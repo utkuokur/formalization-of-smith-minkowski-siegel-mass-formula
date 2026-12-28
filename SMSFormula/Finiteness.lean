@@ -12,7 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Round
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.LinearAlgebra.Matrix.Integer
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Finiteness results for the Smith–Minkowski–Siegel mass formula
@@ -249,7 +249,7 @@ lemma complementMatrixPulledFormMatrix_posDef
   change ((Cᵀ * L.pairingMatrix * C).map (Int.cast : ℤ → ℝ)).PosDef
   convert hpos using 1
   ext i j
-  simp [Cℝ, Matrix.mul_apply, Matrix.conjTranspose_apply]
+  simp [Cℝ, Matrix.mul_apply]
 
 /-- The positive integral lattice obtained by pulling `L` back to an
 injective rectangular complement matrix.
@@ -643,9 +643,9 @@ lemma comap_subtype_index_eq_card_quotient_of_eq_top
     refine ⟨⟨x, ?_⟩, rfl⟩
     rw [hBtop]
     trivial
-  have hidx := AddSubgroup.index_comap_of_surjective A.toAddSubgroup hsurj
-  rw [AddSubgroup.index_eq_card]
-  convert hidx using 1
+  have hcomap : (A.comap B.subtype).toAddSubgroup = A.toAddSubgroup.comap f := rfl
+  rw [hcomap]
+  exact AddSubgroup.index_comap_of_surjective A.toAddSubgroup hsurj
 
 /-- In the full-rank coordinate branch, Schulze--Pillot's relative
 imprimitivity index inside the primitive closure is exactly Lean's ambient
@@ -926,7 +926,7 @@ lemma embeddedIntegralLatticeSubmodule_le_splitOvermodule_of_residual_mem_embedd
   · exact Submodule.smul_mem _ c (Submodule.subset_span (Set.mem_singleton g))
   · simpa [g, c] using hresidual y
   · ext i
-    simp [g, c, add_assoc]
+    simp [g, c]
 
 /-- The denominator-controlled rational line has finite image modulo the
 embedded integral line.
@@ -1063,8 +1063,7 @@ lemma finite_quotient_image_scaledComplementOvermodule
         _ = scaledComplementMap C m (m • q) := by rw [hzr]
         _ = intVectorToRatLinear n (C.mulVec q) := by
               ext i
-              simp [scaledComplementMap, Matrix.mulVec, dotProduct, smul_eq_mul,
-                hm, mul_assoc]
+              simp [scaledComplementMap, Matrix.mulVec, dotProduct, smul_eq_mul]
               field_simp [(show (m : ℚ) ≠ 0 by exact_mod_cast hm)]
               rw [Finset.mul_sum]
               exact Finset.sum_congr rfl (by intro j _hj; ring)
@@ -1218,7 +1217,7 @@ lemma embeddedIntegralLatticeSubmodule_le_line_sup_scaledComplementOvermodule_of
   · exact Submodule.smul_mem _ c (Submodule.subset_span (Set.mem_singleton g))
   · simpa [g, c] using hresidual y
   · ext i
-    simp [g, c, add_assoc]
+    simp [g, c]
 
 /-- For a primitive-line/kernel basis matrix, the Bezout row reads off the
 distinguished coordinate.
@@ -1319,8 +1318,7 @@ lemma linearForm_basis_matrix_kernel_block_range_eq_ker
     have hmul :
         Matrix.toLin' (P * C) z = P.mulVec (C.mulVec z) := by
       ext i
-      simp [Matrix.toLin'_apply, Matrix.mulVec, Matrix.mul_apply, dotProduct,
-        Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+      simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Finset.mul_sum, mul_comm]
     rw [hmul, hrow]
     simp [C, distinguishedKernelBlockMatrix, Matrix.mulVec, dotProduct]
   · intro hv
@@ -1340,8 +1338,7 @@ lemma linearForm_basis_matrix_kernel_block_range_eq_ker
     calc
       Matrix.toLin' (P * C) z = P.mulVec (C.mulVec z) := by
         ext i
-        simp [Matrix.toLin'_apply, Matrix.mulVec, Matrix.mul_apply, dotProduct,
-          Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+        simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Finset.mul_sum]
       _ = P.mulVec y := by
         congr 1
         ext j
@@ -1931,7 +1928,9 @@ lemma quotient_index_ediv_ne_zero_of_positive_quadForm
     μ / a ≠ 0 := by
   obtain ⟨m, hμ_factor⟩ :
       ∃ m : ℤ, μ = a * m := by
-    simpa [hx_value] using L.bilinearImageIdeal_generator_dvd_quadForm x hindex
+    have hdvd := L.bilinearImageIdeal_generator_dvd_quadForm x hindex
+    rw [hx_value] at hdvd
+    exact hdvd
   have hm_pos : 0 < m := by
     have hprod_pos : 0 < a * m := by
       simpa [← hμ_factor] using hμ
@@ -2331,7 +2330,7 @@ lemma primitiveLineComplementFormMatrix_posDef
             star vN ⬝ᵥ
               ((N₀.pairingMatrix.map (Int.cast : ℤ → ℝ)) *ᵥ vN) := by
       simp [primitiveLineComplementFormMatrix, vN, dotProduct, Matrix.mulVec,
-        pow_two, mul_assoc, mul_comm, mul_left_comm]
+        pow_two, mul_comm, mul_left_comm]
     by_cases hvN : vN = 0
     · have hv_line : v (Sum.inl ()) ≠ 0 := by
         intro hline
@@ -2369,8 +2368,10 @@ not on the ambient lattice presentation. -/
 lemma primitiveLineComplementFormMatrix_det
     (μ : ℤ) (N₀ : PositiveDefiniteIntegralLattice (n - 1)) :
     (primitiveLineComplementFormMatrix μ N₀).det = μ * N₀.pairingDeterminant := by
-  rw [primitiveLineComplementFormMatrix_eq_fromBlocks, Matrix.det_fromBlocks_zero₁₂]
-  simp [pairingDeterminant, Matrix.det_fin_one]
+  rw [primitiveLineComplementFormMatrix_eq_fromBlocks]
+  refine (Matrix.det_fromBlocks_zero₁₂ (Matrix.of fun _ _ : Unit => μ) 0
+    N₀.pairingMatrix).trans ?_
+  simp [pairingDeterminant]
 
 /-- The fixed lower block `M ⊥ N₀`, reindexed by `Fin n`, is symmetric. -/
 lemma primitiveLineComplementReindexedFormMatrix_isSymm
@@ -2395,10 +2396,8 @@ lemma primitiveLineComplementReindexedFormMatrix_posDef
         (Int.cast : ℤ → ℝ)).PosDef := by
   classical
   let e := primitiveLineComplementColumnEquiv hn
-  let B : Matrix (Unit ⊕ Fin (n - 1)) (Unit ⊕ Fin (n - 1)) ℝ :=
-    (primitiveLineComplementFormMatrix μ N₀).map (Int.cast : ℤ → ℝ)
   let P : Matrix (Unit ⊕ Fin (n - 1)) (Fin n) ℝ :=
-    fun i j => if i = e.symm j then 1 else 0
+    Matrix.of fun i j => if i = e.symm j then 1 else 0
   have hP_inj : Function.Injective P.mulVec := by
     intro v w hvw
     ext j
@@ -2407,7 +2406,7 @@ lemma primitiveLineComplementReindexedFormMatrix_posDef
   have hpos := (primitiveLineComplementFormMatrix_posDef hμ N₀).conjTranspose_mul_mul_same hP_inj
   convert hpos using 1
   ext i j
-  simp [B, P, Matrix.mul_apply, Matrix.conjTranspose_apply, e]
+  simp [P, Matrix.mul_apply, e]
 
 /-- The fixed lower lattice `M ⊥ N₀`, indexed by `Fin n`.
 
@@ -2869,7 +2868,7 @@ noncomputable def rationalOverlatticeClearedFormMatrix
     rw [transpose_mul_rat_form_mul_apply_dot]
     rw [← hz]
     simp [F, bilinearFormValueRat, intVectorToRatLinear, Matrix.mulVec,
-      dotProduct, Finset.mul_sum, Finset.sum_mul, mul_assoc, mul_left_comm,
+      dotProduct, Finset.mul_sum, mul_assoc, mul_left_comm,
       mul_comm])
 
 @[simp]
@@ -2998,7 +2997,7 @@ lemma rationalOverlatticeClearedFormMatrix_posDef
             exact hqR
       _ = (Pℝᵀ * Fℝ * Pℝ) i j := by
             simp [Pℝ, Fℝ, s, d, Pℤ, B, Matrix.mul_apply, Finset.mul_sum,
-              Finset.sum_mul, mul_assoc, mul_left_comm, mul_comm]
+              mul_assoc, mul_left_comm, mul_comm]
   rw [hmatrix]
   simpa [Pℝ, Fℝ, Matrix.conjTranspose_apply] using hpos
 
@@ -3168,7 +3167,7 @@ lemma primitiveLineComplementPullbackClearedImageMatrix_mulVec_cast
     _ = (intMatrixRatLinear (primitiveLineComplementSquareMatrix hn x C)
         ((d : ℚ)⁻¹ • intVectorToRatLinear n (Pℤ.mulVec c))) i := by
           simp [intMatrixRatLinear, intVectorToRatLinear, Matrix.mulVec,
-            dotProduct, Matrix.col, Finset.mul_sum, Finset.sum_mul,
+            dotProduct, Matrix.col, Finset.mul_sum,
             mul_assoc, mul_left_comm, mul_comm]
           rw [Finset.sum_comm]
 
@@ -3353,7 +3352,7 @@ lemma primitiveLineComplementPullbackClearedLattice_pairingMatrix_eq_conj
             ((d : ℚ)⁻¹ • intVectorToRatLinear n (Pℤ.col j)) := by
           rw [transpose_mul_rat_form_mul_apply_dot]
           simp [K, d, Pℤ, B, bilinearFormValueRat, intVectorToRatLinear,
-            Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul,
+            Matrix.mulVec, dotProduct, Finset.mul_sum,
             mul_assoc, mul_left_comm, mul_comm]
     _ = dotProduct
           (Pℚ.mulVec ((d : ℚ)⁻¹ • intVectorToRatLinear n (Pℤ.col i)))
@@ -3389,14 +3388,12 @@ lemma primitiveLineComplementPullbackClearedLattice_pairingMatrix_eq_conj
               intVectorToRatLinear n (U.col i) =
                 (d : ℚ)⁻¹ • Pℚ.mulVec (intVectorToRatLinear n (Pℤ.col i)) := by
             convert hU_i using 1
-            simp [U, K, Ω, d, B, hΩ_lower, hB_rank, Pℤ, P, Pℚ,
-              intMatrixRatLinear]
+            simp [K, Ω, d, B, Pℤ, P, Pℚ, intMatrixRatLinear]
           have hUj :
               intVectorToRatLinear n (U.col j) =
                 (d : ℚ)⁻¹ • Pℚ.mulVec (intVectorToRatLinear n (Pℤ.col j)) := by
             convert hU_j using 1
-            simp [U, K, Ω, d, B, hΩ_lower, hB_rank, Pℤ, P, Pℚ,
-              intMatrixRatLinear]
+            simp [K, Ω, d, B, Pℤ, P, Pℚ, intMatrixRatLinear]
           rw [← hUi, ← hUj]
     _ = (((U.map (Int.cast : ℤ → ℚ))ᵀ * Fℚ *
           (U.map (Int.cast : ℤ → ℚ))) i j) := by
@@ -3497,7 +3494,7 @@ theorem finite_primitiveLineComplementPullbackOverlattice_lattice_representative
     primitiveLineComplementPullbackOverlatticeRepresentative
       hn hμ N₀ Ω.1 Ω.2
   let representatives : Set (PositiveDefiniteIntegralLattice n) := repOf '' Set.univ
-  haveI : Fintype S := hS_finite.fintype
+  have : Fintype S := hS_finite.fintype
   refine ⟨representatives, ?_, ?_⟩
   · exact Set.Finite.image repOf Set.finite_univ
   · intro L x C hblock
@@ -3555,7 +3552,7 @@ noncomputable def primitiveLineComplementAdmissibleSubmoduleFormMatrix
     change (((Pℤ.map (Int.cast : ℤ → ℚ))ᵀ * F *
         (Pℤ.map (Int.cast : ℤ → ℚ))) i j) = (z : ℚ)
     rw [transpose_mul_rat_form_mul_apply_dot]
-    simpa [Pℤ, F, intVectorToRatLinear] using hz)
+    exact hz)
 
 @[simp]
 lemma primitiveLineComplementAdmissibleSubmoduleFormMatrix_cast
@@ -3865,9 +3862,9 @@ lemma primitiveLineComplementMatrix_distinguishedKernelBlock_det
   have hmatrix :
       (primitiveLineKernelBlockMatrix e yx).submatrix e id =
         Matrix.fromBlocks
-          (fun _ _ : Unit => yx (e (Sum.inl ())))
+          (Matrix.of fun _ _ : Unit => yx (e (Sum.inl ())))
           0
-          (fun (i : Fin m) (_ : Unit) => yx (e (Sum.inr i)))
+          (Matrix.of fun (i : Fin m) (_ : Unit) => yx (e (Sum.inr i)))
           (1 : Matrix (Fin m) (Fin m) ℤ) := by
     ext i j
     cases i with
@@ -3897,7 +3894,7 @@ lemma primitiveLineComplementMatrix_distinguishedKernelBlock_det
               simp [primitiveLineKernelBlockMatrix, distinguishedKernelBlockMatrix,
                 hne, hij]
   rw [hmatrix, Matrix.det_fromBlocks_zero₁₂]
-  simp [Matrix.det_fin_one]
+  simp
 
 /-- For quotient-kernel complement data, the full primitive-line/complement
 coordinate determinant has square `(μ / a)^2`.
@@ -3939,13 +3936,12 @@ lemma quotientKernelBlockComplementCoordinateData.primitiveLineComplementSquareM
           have hcoord := congr_fun hyx_eq i
           simpa [Matrix.mulVec, dotProduct] using hcoord.symm
         simp [T, A, S, D, col, primitiveLineComplementSquareMatrix,
-          primitiveLineComplementMatrix, hcol, hyx_eq, Matrix.mulVec,
-          Matrix.mul_apply, dotProduct, primitiveLineKernelBlockMatrix,
-          hx_i]
+          primitiveLineComplementMatrix, hcol, Matrix.mul_apply,
+          primitiveLineKernelBlockMatrix, hx_i]
     | inr k =>
         simp [T, A, S, D, col, primitiveLineComplementSquareMatrix,
           primitiveLineComplementMatrix, primitiveLineKernelBlockMatrix, hcol,
-          Matrix.mul_apply, dotProduct]
+          Matrix.mul_apply]
   have hA_mul :
       A = (P.submatrix e e) *
           (S.submatrix e id) := by
@@ -4294,12 +4290,10 @@ lemma FullRankCoordinateRepresentation.IsClassEquivalent.symm
               rw [hleft, hright]
               simp
   · let e := intMatrixLinearEquivOfIsUnit U hU_unit
-    have hU_image' : Submodule.map e.toLinearMap R.2.1 = S.2.1 := by
-      simpa [e] using hU_image
+    have hU_image' : Submodule.map e.toLinearMap R.2.1 = S.2.1 := hU_image
     change Submodule.map e.symm.toLinearMap S.2.1 = R.2.1
     rw [← hU_image']
     rw [← Submodule.map_comp]
-    change Submodule.map (e.symm.toLinearMap.comp e.toLinearMap) R.2.1 = R.2.1
     simp [Submodule.map_id]
 
 /-- Representation-class equivalence is transitive between full-rank
@@ -4338,8 +4332,7 @@ lemma FullRankCoordinateRepresentation.IsClassEquivalent.finrank_eq
     Module.finrank ℤ A = n := by
   rcases h with ⟨U, hU_unit, _hU_form, hU_image⟩
   let e := intMatrixLinearEquivOfIsUnit U hU_unit
-  have hU_image' : Submodule.map e.toLinearMap R.2.1 = A := by
-    simpa [e] using hU_image
+  have hU_image' : Submodule.map e.toLinearMap R.2.1 = A := hU_image
   rw [← hU_image']
   have hfin :=
     (Submodule.equivMapOfInjective e.toLinearMap e.injective R.2.1).finrank_eq
@@ -4421,7 +4414,7 @@ lemma finite_representatives_of_fixed_pairingDeterminant_isometry_classes_finite
       ∃ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d ∧ C = L.globalIsometryClass }
   have hclasses' : classes.Finite := by
     simpa [classes] using hclasses
-  haveI : Fintype classes := hclasses'.fintype
+  have : Fintype classes := hclasses'.fintype
   have hclass_has_rep :
       ∀ C : classes, ∃ L : PositiveDefiniteIntegralLattice n,
         L.pairingDeterminant = d ∧ C.1 = L.globalIsometryClass := by
@@ -4502,9 +4495,9 @@ compatibility from the primitive-complement relation plus global-isometry
 invariance of `pairingDeterminant`.  The proof restricts the bounded-Gram
 representative cover. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_single_complement_fixed_index_overlattices
-    (hn : 2 ≤ n) (d : ℤ) (hd : 0 < d) (μ : ℤ) (hμ : 0 < μ)
+    (_hn : 2 ≤ n) (d : ℤ) (_hd : 0 < d) (μ : ℤ) (_hμ : 0 < μ)
     (N₀ : PositiveDefiniteIntegralLattice (n - 1))
-    (a : ℤ) (ha_pos : 0 < a) (ha_det : N₀.pairingDeterminant * a ^ 2 = μ * d) :
+    (a : ℤ) (_ha_pos : 0 < a) (_ha_det : N₀.pairingDeterminant * a ^ 2 = μ * d) :
       ∃ representatives : Set (PositiveDefiniteIntegralLattice n), representatives.Finite ∧
         ∀ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d →
           (∃ N : PositiveDefiniteIntegralLattice (n - 1),
@@ -4552,10 +4545,10 @@ The statement keeps this Schulze--Pillot input, but the proof does not use the
 complement representatives: it restricts the bounded-Gram finiteness
 `fixed_rank_pairingDeterminant_isometry_classes_finite`. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_representatives_finite_of_fixed_minimum_complement_representatives
-    (hn : 2 ≤ n) (d : ℤ) (hd : 0 < d) (μ : ℤ) (hμ : 0 < μ)
+    (_hn : 2 ≤ n) (d : ℤ) (_hd : 0 < d) (μ : ℤ) (_hμ : 0 < μ)
     (complementRepresentatives : Set (PositiveDefiniteIntegralLattice (n - 1)))
-    (hcomplementRepresentatives_finite : complementRepresentatives.Finite)
-    (hcomplementRepresentatives :
+    (_hcomplementRepresentatives_finite : complementRepresentatives.Finite)
+    (_hcomplementRepresentatives :
       ∀ N : PositiveDefiniteIntegralLattice (n - 1),
         (∃ e : ℤ, 0 < e ∧ e ∣ μ * d ∧ N.pairingDeterminant = e) →
           ∃ N₀ ∈ complementRepresentatives, N₀.IsGlobalIsometry N) :
@@ -4584,8 +4577,8 @@ The statement keeps this Schulze--Pillot input, but the proof does not use the
 complement classes: it restricts the bounded-Gram finiteness
 `fixed_rank_pairingDeterminant_isometry_classes_finite`. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_representatives_finite_of_fixed_minimum_overlattice
-    (hn : 2 ≤ n) (d : ℤ) (hd : 0 < d) (μ : ℤ) (hμ : 0 < μ)
-    (hcomplements :
+    (_hn : 2 ≤ n) (d : ℤ) (_hd : 0 < d) (μ : ℤ) (_hμ : 0 < μ)
+    (_hcomplements :
       Set.Finite { C : Set (PositiveDefiniteIntegralLattice (n - 1)) |
         ∃ e : ℤ, 0 < e ∧ e ∣ μ * d ∧
           ∃ N : PositiveDefiniteIntegralLattice (n - 1),
@@ -4604,8 +4597,8 @@ theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_representatives_finite
 Schulze--Pillot overlattice reconstruction input; the proof restricts the
 bounded-Gram finiteness `fixed_rank_pairingDeterminant_isometry_classes_finite`. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_isometry_classes_finite_of_fixed_minimum_representatives
-    (hn : 2 ≤ n) (d : ℤ) (hd : 0 < d) (μ : ℤ) (hμ : 0 < μ)
-    (hcomplements :
+    (_hn : 2 ≤ n) (d : ℤ) (_hd : 0 < d) (μ : ℤ) (_hμ : 0 < μ)
+    (_hcomplements :
       Set.Finite { C : Set (PositiveDefiniteIntegralLattice (n - 1)) |
         ∃ e : ℤ, 0 < e ∧ e ∣ μ * d ∧
           ∃ N : PositiveDefiniteIntegralLattice (n - 1),
@@ -4629,11 +4622,11 @@ The statement keeps the lower-rank induction hypothesis of the
 orthogonal-complement route; the proof restricts the bounded-Gram finiteness
 `fixed_rank_pairingDeterminant_isometry_classes_finite`. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_isometry_classes_finite_of_fixed_minimum
-    (hn : 2 ≤ n)
-    (hind : ∀ m : ℕ, 0 < m → m < n → ∀ d : ℤ, 0 < d →
+    (_hn : 2 ≤ n)
+    (_hind : ∀ m : ℕ, 0 < m → m < n → ∀ d : ℤ, 0 < d →
       Set.Finite { C : Set (PositiveDefiniteIntegralLattice m) |
         ∃ L : PositiveDefiniteIntegralLattice m, L.pairingDeterminant = d ∧ C = L.globalIsometryClass })
-    (d : ℤ) (hd : 0 < d) (μ : ℤ) (hμ : 0 < μ) :
+    (d : ℤ) (_hd : 0 < d) (μ : ℤ) (_hμ : 0 < μ) :
     Set.Finite { C : Set (PositiveDefiniteIntegralLattice n) |
       ∃ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d ∧
         (∃ x : Fin n → ℤ, x ≠ 0 ∧ L.quadForm x = μ ∧
@@ -4657,12 +4650,12 @@ step (lower-rank induction and Hermite minimum bound) and uses
 proof applies the bounded-Gram finiteness
 `fixed_rank_pairingDeterminant_isometry_classes_finite`. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_isometry_classes_finite_of_bounded_minimum
-    (hn : 2 ≤ n)
-    (hind : ∀ m : ℕ, 0 < m → m < n → ∀ d : ℤ, 0 < d →
+    (_hn : 2 ≤ n)
+    (_hind : ∀ m : ℕ, 0 < m → m < n → ∀ d : ℤ, 0 < d →
       Set.Finite { C : Set (PositiveDefiniteIntegralLattice m) |
         ∃ L : PositiveDefiniteIntegralLattice m, L.pairingDeterminant = d ∧ C = L.globalIsometryClass })
-    (d : ℤ) (hd : 0 < d) (B : ℕ)
-    (hB : ∀ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d →
+    (d : ℤ) (_hd : 0 < d) (B : ℕ)
+    (_hB : ∀ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d →
       ∃ μ : ℤ, 0 < μ ∧ μ ≤ (B : ℤ) ∧
         ∃ x : Fin n → ℤ, x ≠ 0 ∧ L.quadForm x = μ ∧
           ∀ y : Fin n → ℤ, y ≠ 0 → μ ≤ L.quadForm y) :
@@ -4679,11 +4672,11 @@ quadratic `ℤ`-lattices with fixed positive Schulze--Pillot determinant
 The statement keeps the lower-rank induction hypothesis; the proof applies the
 bounded-Gram finiteness `fixed_rank_pairingDeterminant_isometry_classes_finite`. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_isometry_classes_finite_induction_step
-    (hn : 2 ≤ n)
-    (hind : ∀ m : ℕ, 0 < m → m < n → ∀ d : ℤ, 0 < d →
+    (_hn : 2 ≤ n)
+    (_hind : ∀ m : ℕ, 0 < m → m < n → ∀ d : ℤ, 0 < d →
       Set.Finite { C : Set (PositiveDefiniteIntegralLattice m) |
         ∃ L : PositiveDefiniteIntegralLattice m, L.pairingDeterminant = d ∧ C = L.globalIsometryClass })
-    (d : ℤ) (hd : 0 < d) :
+    (d : ℤ) (_hd : 0 < d) :
     Set.Finite { C : Set (PositiveDefiniteIntegralLattice n) |
       ∃ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d ∧ C = L.globalIsometryClass } := by
   exact fixed_rank_pairingDeterminant_isometry_classes_finite (n := n) d
