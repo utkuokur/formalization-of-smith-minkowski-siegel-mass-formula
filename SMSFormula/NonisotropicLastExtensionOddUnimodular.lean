@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticPadicCayleyGoodPlaceAlmostAll
-import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorRangeGoodPlace
 
 /-!
 # Good places of the block control the good places of the lower form

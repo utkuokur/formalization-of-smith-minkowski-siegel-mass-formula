@@ -1,6 +1,5 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPadicCayleyTargetRecovery
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPadicCayleyTargetDifferentialTransport
-import SMSFormula.RationalCliffordGeneralSpinLocalDifferentialChartMeasure
 
 /-!
 # P-adic presentation factor for the glued special-orthogonal measure

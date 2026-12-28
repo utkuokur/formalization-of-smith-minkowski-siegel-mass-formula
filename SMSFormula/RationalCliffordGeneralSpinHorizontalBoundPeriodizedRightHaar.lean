@@ -1,4 +1,3 @@
-import SMSFormula.HaarMeasureUnimodularInversion
 import SMSFormula.RationalCliffordGeneralSpinAdelicQuotientMeasurePeriodizedSigmaFinite
 import SMSFormula.RationalCliffordGeneralSpinHorizontalQuotientMeasure
 

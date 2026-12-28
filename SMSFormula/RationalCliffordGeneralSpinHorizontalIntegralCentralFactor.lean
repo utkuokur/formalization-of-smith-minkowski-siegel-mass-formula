@@ -1,9 +1,6 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalIntegralTwoSheetMass
-import SMSFormula.RationalPadicIntegralUnitSquareIndex
 import SMSFormula.QuadraticPadicCayleyStabilizerGlobal
-import SMSFormula.RationalSpecialOrthogonalIntegralLocalFactorNormalization
 import SMSFormula.RationalCliffordGeneralSpinPlacewiseHorizontalUnimodular
-import SMSFormula.RationalCliffordGeneralSpinLatticeFiniteAdelicSOSurjectivity
 
 /-! The GSpin central factor at an odd horizontal good place. For
 the horizontal p-adic `GSpin` Haar, with integral lifts of integral `SO`

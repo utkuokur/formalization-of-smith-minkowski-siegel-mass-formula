@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalFullAdelicDifferentialMeasurableWeilQuotient
-import SMSFormula.SpecialOrthogonalRationalAdelicWeilCarrierTransport
 
 /-!
 # Carrier transport for the measurable differential Weil interface

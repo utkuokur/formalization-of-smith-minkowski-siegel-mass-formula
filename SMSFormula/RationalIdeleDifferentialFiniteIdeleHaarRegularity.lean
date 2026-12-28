@@ -1,7 +1,5 @@
 import SMSFormula.RationalIdeleDifferentialBlockHaar
 import SMSFormula.RationalIdeleDifferentialHaar
-import SMSFormula.RationalAdeleAdditiveMeasure
-import SMSFormula.MeasureOpenCover
 
 /-!
 # Haar regularity and exact normalization of differential finite ideles

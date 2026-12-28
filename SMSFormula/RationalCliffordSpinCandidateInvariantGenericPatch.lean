@@ -1,6 +1,5 @@
 import SMSFormula.GenericPrincipalIsoOfEpi
 import SMSFormula.RationalCliffordSpinCandidateInvariantGroupScheme
-import SMSFormula.RationalSpecialOrthogonalReduced
 import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
 /-!

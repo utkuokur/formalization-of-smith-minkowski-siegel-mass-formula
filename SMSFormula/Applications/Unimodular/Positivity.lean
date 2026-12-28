@@ -1,5 +1,4 @@
 import SMSFormula.Applications.Unimodular.GoodPrimes
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeOddPositivity
 import SMSFormula.FiniteOrthogonalGroupGoodPrimeEvenPositivity
 
 /-!

@@ -1,4 +1,4 @@
-import SMSFormula.PadicCayleyPointwiseDifferential
+import SMSFormula.PadicCayleyRestrictedDifferential
 
 /-!
 # Restricted pointwise differential of the p-adic Cayley map

@@ -1,6 +1,7 @@
 import SMSFormula.RationalSpecialOrthogonalFiniteAdelicMixedPrincipalBlockEmbedding
 import Mathlib.MeasureTheory.Measure.WithDensity
 import SMSFormula.MeasurePiComap
+import SMSFormula.MeasureProdComap
 
 /-!
 # Finite product comap for mixed principal-block transitions

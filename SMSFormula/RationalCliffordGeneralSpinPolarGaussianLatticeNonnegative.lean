@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeSummability
-import SMSFormula.RationalCliffordGeneralSpinAllRationalThetaCalibration
 
 /-!
 # The nonnegative polar Gaussian--lattice test

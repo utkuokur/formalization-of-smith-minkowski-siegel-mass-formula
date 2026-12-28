@@ -1,9 +1,7 @@
 import SMSFormula.AdelicSpinDiagonalBlockProductFormulaReduction
 import SMSFormula.AdelicSpinDiagonalBlockRealMass
 import SMSFormula.PadicSpinDiagonalBlockIntegrality
-import SMSFormula.AdelicGaussianRationalShellFactorProductFormula
-import SMSFormula.AdelicGaussianCapstoneSimpleInputs
-import SMSFormula.RationalCliffordGeneralSpinHorizontalOrbitMassValue
+import SMSFormula.RationalCliffordSpinCandidateLatticeRealSurjectivity
 
 /-!
 # The local block measure data, and the diagonal product formula

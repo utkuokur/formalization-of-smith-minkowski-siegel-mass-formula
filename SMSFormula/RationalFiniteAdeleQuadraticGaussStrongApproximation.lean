@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleRankOneAdelicBruhatFactorization
-import SMSFormula.RationalFiniteAdeleStrongApproximation
 
 /-!
 # Strong-approximation reduction of adelic finite Gauss parameters

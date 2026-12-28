@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinTopology
-import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellHomogeneousSpace
 
 /-!
 # Full-adelic shell orbit transport across a supplied presentation

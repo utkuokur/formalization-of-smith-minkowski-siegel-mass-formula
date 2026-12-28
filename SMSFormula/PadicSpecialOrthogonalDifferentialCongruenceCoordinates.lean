@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDeepCongruence
-import SMSFormula.SkewAdjointPadicCoordinateBallBasis
 
 /-!
 # Deep special congruence kernels in fixed p-adic Cayley coordinates

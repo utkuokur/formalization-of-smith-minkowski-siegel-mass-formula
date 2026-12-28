@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticPadicCayleyStabilizerVolume
-import SMSFormula.RationalCliffordGeneralSpinPadicIntegralCoordinates
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 

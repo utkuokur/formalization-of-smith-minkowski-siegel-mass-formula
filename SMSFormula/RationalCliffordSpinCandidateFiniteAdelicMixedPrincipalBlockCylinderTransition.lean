@@ -1,7 +1,5 @@
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicMixedPrincipalBlockEmbedding
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicLocalCompactness
 import SMSFormula.HaarMeasureEqOfApplyEq
-import SMSFormula.InfinitePiSubtypeProdPartition
 
 /-!
 # Measure transitions for mixed finite-adelic principal-block cylinders

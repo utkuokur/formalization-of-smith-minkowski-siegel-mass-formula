@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialCongruence
-import SMSFormula.PadicCayleyTranslatedChartRecovery
 
 /-!
 # Deep corrected p-adic special congruence subgroups

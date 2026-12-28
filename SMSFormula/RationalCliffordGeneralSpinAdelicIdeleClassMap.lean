@@ -1,7 +1,5 @@
 import SMSFormula.RationalIdeleClassLogSection
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import SMSFormula.RationalCliffordGeneralSpinLatticeAdelicSimilitudeExactness
-import SMSFormula.RationalCliffordGeneralSpinAdelicDiagonalTopology
 
 /-!
 # The adelic general-Spin quotient map to idele classes

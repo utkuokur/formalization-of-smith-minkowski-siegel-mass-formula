@@ -1,6 +1,5 @@
 import SMSFormula.MeasureProdComap
 import SMSFormula.RationalCliffordGeneralSpinHorizontalRestrictedPrincipalBlock
-import SMSFormula.InfinitePiSubtypeProdPartition
 import SMSFormula.MeasurePiComap
 import SMSFormula.MeasurePiScale
 

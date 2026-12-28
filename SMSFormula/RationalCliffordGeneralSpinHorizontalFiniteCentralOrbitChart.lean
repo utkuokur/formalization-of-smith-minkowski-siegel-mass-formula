@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalCentralOrbitChartProduct
-import SMSFormula.RationalCliffordGeneralSpinHorizontalCylinderHaarRestriction
 
 /-!
 # Finite-adelic central-orbit intersection with the horizontal identity chart

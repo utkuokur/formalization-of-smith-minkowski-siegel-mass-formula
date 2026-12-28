@@ -1,4 +1,5 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductLowerDensity
+import SMSFormula.LinearMapUpperBlockDeterminant
 
 /-!
 # Split-carrier density of the identity north-pole product

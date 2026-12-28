@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordGeneralSpinHorizontalCylinderOrbitPadicCentralCutoffCompact
 import SMSFormula.RationalCliffordSpinBlockFiberEmbedCompact
 
 /-!

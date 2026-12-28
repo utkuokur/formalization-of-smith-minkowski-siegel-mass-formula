@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticCartanDieudonneParity
-import SMSFormula.RationalCliffordReflectionPairArbitraryBase
 import SMSFormula.RationalCliffordSpinCandidateKernelFiber
 
 /-!

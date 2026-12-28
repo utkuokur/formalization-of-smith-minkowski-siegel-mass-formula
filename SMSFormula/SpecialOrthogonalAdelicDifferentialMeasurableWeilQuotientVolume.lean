@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalFullAdelicProperDomainDifferentialVolume
-import SMSFormula.SpecialOrthogonalAdelicDifferentialMeasurableWeilTotalMass
 
 /-!
 # Differential measurable-Weil quotient volume

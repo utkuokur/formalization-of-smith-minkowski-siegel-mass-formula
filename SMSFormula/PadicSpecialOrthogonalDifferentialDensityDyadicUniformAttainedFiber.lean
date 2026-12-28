@@ -1,4 +1,5 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicPredecessorTranslation
+import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicAttainedTwoTorsion
 
 /-!
 # Uniform dyadic attained doubling fibers

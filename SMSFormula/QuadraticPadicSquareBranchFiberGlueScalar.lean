@@ -1,7 +1,5 @@
 import Mathlib.MeasureTheory.Measure.Restrict
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-import SMSFormula.QuadraticPadicSquareBranchHaarIndependence
-import SMSFormula.QuadraticPadicSquareBranchFiberPositive
 import SMSFormula.QuadraticPadicCoordinateBranchScalar
 
 noncomputable section

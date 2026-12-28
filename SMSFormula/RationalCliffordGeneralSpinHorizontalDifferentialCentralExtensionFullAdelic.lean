@@ -1,4 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalAmbientCentralFiberScale
+import SMSFormula.RationalCliffordGeneralSpinHorizontalDifferentialHaarConversion
 
 /-!
 # Differential central-extension cylinders on full adelic general Spin

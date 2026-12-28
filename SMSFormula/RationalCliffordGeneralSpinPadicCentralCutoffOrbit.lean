@@ -1,6 +1,4 @@
-import SMSFormula.RationalCliffordGeneralSpinHorizontalPadicCentralCutoff
 import SMSFormula.QuadraticPadicCayleyOrbitAction
-import SMSFormula.RationalCliffordGeneralSpinBlockFieldShell
 
 /-!
 # The shell orbit of a p-adic central cutoff is the special-orthogonal orbit

@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedBaseSourceNormalization
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedTailScalarReassociation
 
 /-!

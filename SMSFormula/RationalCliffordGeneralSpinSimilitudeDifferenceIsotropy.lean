@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinSimilitudeCommonValue
-import SMSFormula.MatrixCongruence
 
 /-!
 # Difference-form isotropy and intrinsic general-Spin similitudes

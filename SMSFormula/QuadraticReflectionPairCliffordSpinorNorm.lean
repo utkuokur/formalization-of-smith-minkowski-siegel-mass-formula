@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticReflectionWordSpinorNormPrecursor
-import SMSFormula.RationalCliffordReflectionPairNormalization
 import SMSFormula.ExteriorAlgebraJointContractionKernel
 
 /-!

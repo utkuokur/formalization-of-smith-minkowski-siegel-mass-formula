@@ -1,5 +1,6 @@
 import SMSFormula.AdelicSignedValueDensity
 import SMSFormula.ShellFiniteSumMajorant
+import SMSFormula.RationalFiniteAdeleStandardFamilyPolarFrequency
 
 /-!
 # Trace positivity on the actual fixed-width adelic Gaussian core

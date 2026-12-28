@@ -1,4 +1,3 @@
-import SMSFormula.MeasureInversionTransport
 import SMSFormula.RationalSpecialOrthogonalFiniteAdelicDifferentialUnimodular
 import SMSFormula.RationalSpecialOrthogonalFullAdelicDifferentialMeasure
 import SMSFormula.SpecialOrthogonalRealDifferentialUnimodular

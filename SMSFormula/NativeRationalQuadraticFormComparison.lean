@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticSpaceAnisotropicDecomposition
-import SMSFormula.RationalSpecialOrthogonalTamagawa
 
 /-! # Gram-matrix expression of the rational lattice quadratic form -/
 

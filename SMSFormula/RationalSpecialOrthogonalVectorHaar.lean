@@ -1,16 +1,10 @@
 import SMSFormula.PadicCoordinateVectorHaar
-import SMSFormula.QuadraticAnisotropicVectorHaar
-import SMSFormula.RationalCliffordGeneralSpinUnitSquareLocalChart
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Topology.Algebra.IsOpenUnits
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Topology.Order.Compact
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-import SMSFormula.ContinuousDensityNormalization
-import SMSFormula.OpenRegionCompactTestMeasureExt
-import SMSFormula.QuadraticIsometryOrthogonalHaarTransport
 import SMSFormula.QuadraticPadicSquareBranchHaarIndependence
-import SMSFormula.RationalSpecialOrthogonalSpinorNorm
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 noncomputable section

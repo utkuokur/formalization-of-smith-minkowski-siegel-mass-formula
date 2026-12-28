@@ -3,8 +3,6 @@ import SMSFormula.RationalCliffordGeneralSpinRawVerticalCrossedCutoff
 import SMSFormula.RationalIdeleClassHaarDilation
 import SMSFormula.RationalCliffordSpinCandidateRawQuotientVolumePositive
 import SMSFormula.RationalCliffordSpinCandidateLatticeRawOnoTamagawaData
-import SMSFormula.RationalCliffordGeneralSpinLatticeFullAdelicSOSurjectivity
-import SMSFormula.SpecialOrthogonalAdelicDifferentialNormalizationCertificate
 
 /-!
 # Extracting the Spin--SO ratio from one crossed cutoff

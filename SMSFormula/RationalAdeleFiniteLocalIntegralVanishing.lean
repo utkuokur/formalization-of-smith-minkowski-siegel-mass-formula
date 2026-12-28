@@ -1,5 +1,5 @@
 import SMSFormula.RationalAdeleArchimedeanLocalIntegralValue
-import SMSFormula.RationalFiniteAdeleQuadraticGaussStrongApproximation
+import SMSFormula.RationalAdeleRankOneAdelicBruhatIntegrable
 
 /-!
 # The finite local integral vanishes at every non-integral frequency

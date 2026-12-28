@@ -1,5 +1,4 @@
 import SMSFormula.RationalRealUnitSquareBranchChangeOfVariables
-import SMSFormula.RationalIdeleDifferentialSquareModulus
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

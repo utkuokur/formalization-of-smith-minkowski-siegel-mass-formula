@@ -1,7 +1,5 @@
 import SMSFormula.FaithfullyFlatRightTensorDescent
 import SMSFormula.RationalCliffordSpinCandidateInvariantAlgebraicClosureCover
-import SMSFormula.RationalCliffordSpinCandidateInvariantGroupScheme
-import SMSFormula.RationalSpecialOrthogonalReduced
 import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
 /-!

@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalAmbientCentralFiber
-import SMSFormula.SpecialOrthogonalRationalAdelicDifferentialHaar
 
 /-!
 # Binding the ambient differential central fiber over adelic SO

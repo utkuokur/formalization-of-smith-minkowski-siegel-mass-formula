@@ -1,4 +1,3 @@
-import SMSFormula.PadicCayleyStrictDifferential
 import SMSFormula.QuadraticPadicCayleyProductTransverse
 
 /-! Strict differentiability of the actual p-adic Cayley product. The

@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleRationalMatrixHaar
-import SMSFormula.RationalSpecialOrthogonalTamagawa
 
 /-!
 # Adelic orthogonal Haar invariance is equivalent to its transpose form

@@ -1,6 +1,4 @@
-import SMSFormula.RationalAdeleAdditiveQuotient
 import Mathlib.MeasureTheory.Group.FundamentalDomain
-import SMSFormula.RationalAdeleRankOneAdelicBruhatIntegrable
 import SMSFormula.ValueDensityPositiveFunctional
 
 /-!

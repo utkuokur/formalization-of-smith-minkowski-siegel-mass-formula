@@ -1,4 +1,5 @@
 import SMSFormula.Applications.Examples.A4FiveResidueLayer
+import SMSFormula.Applications.Examples.A4FiveDiagonal
 
 /-! The actual affine matrix lift for the diagonal A4 model at five. -/
 

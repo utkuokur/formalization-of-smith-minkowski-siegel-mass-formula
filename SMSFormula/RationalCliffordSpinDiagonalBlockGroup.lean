@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordSpinDiagonalBlockProduct
 import SMSFormula.RationalCliffordSpinCandidateTopologicalGroup
-import SMSFormula.RationalCliffordSpinCandidateAdelicCarrier
 
 /-!
 # The block Spin isomorphism on represented points

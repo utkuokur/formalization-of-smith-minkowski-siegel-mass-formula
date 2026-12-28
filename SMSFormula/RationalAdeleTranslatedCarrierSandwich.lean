@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleTranslatedTestCarrier
 import SMSFormula.RationalAdeleFiniteLocalTruncation
 
 /-!

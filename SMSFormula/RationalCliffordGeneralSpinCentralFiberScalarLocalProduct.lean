@@ -1,6 +1,3 @@
-import SMSFormula.RationalCliffordGeneralSpinHorizontalQuotientScalar
-import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolumeRatio
-import SMSFormula.RationalCliffordGeneralSpinHorizontalGoodPlaceLedger
 import SMSFormula.RationalCliffordGeneralSpinHorizontalCylinderOrbitNormalized
 
 /-!

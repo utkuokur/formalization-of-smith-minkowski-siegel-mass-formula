@@ -1,7 +1,5 @@
 import SMSFormula.ModuleBasisDeterminantTransport
 import SMSFormula.RationalPadicNormProductFormula
-import SMSFormula.SkewAdjointCongruenceNormalization
-import SMSFormula.SpecialOrthogonalRealDiagonalScaling
 import SMSFormula.SpecialOrthogonalRealIdentityElementaryBasis
 
 /-!

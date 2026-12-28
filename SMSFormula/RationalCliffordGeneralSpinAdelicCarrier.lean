@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinNaturality
-import SMSFormula.RationalSpecialOrthogonalFullAdelicRealFiniteCarrier
 
 /-!
 # Rational, local, and adelic intrinsic general-Spin carriers

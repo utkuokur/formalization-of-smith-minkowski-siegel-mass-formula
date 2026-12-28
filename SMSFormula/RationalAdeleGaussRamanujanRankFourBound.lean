@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleGaussRamanujanCoefficient
-import SMSFormula.RationalFiniteAdeleQuadraticGaussDenominatorDecay
 import SMSFormula.RationalAdeleSingularSeriesLocalDensity
 import Mathlib.NumberTheory.EulerProduct.Basic
 

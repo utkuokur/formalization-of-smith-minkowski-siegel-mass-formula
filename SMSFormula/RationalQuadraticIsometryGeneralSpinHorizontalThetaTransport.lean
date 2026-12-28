@@ -1,6 +1,5 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinHorizontalQuotientMeasureTransport
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellRationalThetaOrbitEquiv
-import SMSFormula.MeasureMapTransport
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!

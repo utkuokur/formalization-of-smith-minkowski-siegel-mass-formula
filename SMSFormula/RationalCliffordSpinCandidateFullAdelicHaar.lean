@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicHaar
 import SMSFormula.RationalCliffordSpinCandidateAdelicHaarPrecursor
-import SMSFormula.RationalCliffordSpinCandidateAdelicProduct
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!

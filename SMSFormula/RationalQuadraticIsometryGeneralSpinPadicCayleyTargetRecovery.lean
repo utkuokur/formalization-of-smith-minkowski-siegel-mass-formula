@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPadicCayleyTargetMeasureTransport
-import SMSFormula.MeasureSubtypeHomeomorphTransport
 import SMSFormula.RationalSpecialOrthogonalInvariantDifferentialPlacewiseGroupMeasure
 
 /-!

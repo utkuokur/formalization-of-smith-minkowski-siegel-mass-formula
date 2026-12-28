@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinFiniteAdelicOverlapCarrierImage
-import SMSFormula.RationalQuadraticIsometryGeneralSpinHaarFactorization
 
 /-!
 # Finite-Haar restriction to presentation overlap cylinders

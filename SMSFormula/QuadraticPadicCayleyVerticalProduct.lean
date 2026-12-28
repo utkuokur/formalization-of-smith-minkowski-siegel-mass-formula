@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticPadicCayleyArbitraryFrame
-import SMSFormula.PadicCayleyTranslatedChartOverlapTangent
 
 /-! Actual vertical multiplication in the chart. At any supplied higher
 chart point, right multiplication by the embedded Cayley curve has the

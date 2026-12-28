@@ -1,5 +1,4 @@
 import SMSFormula.RationalPadicUnitSquareClass
-import SMSFormula.RationalDyadicSquareClass
 import SMSFormula.RationalTernaryHasseMinkowski
 import SMSFormula.PadicIntegralUnitsSubgroup
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic

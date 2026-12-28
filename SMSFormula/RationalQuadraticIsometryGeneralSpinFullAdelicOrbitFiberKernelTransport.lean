@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinFullAdelicStabilizerTransport
-import SMSFormula.RationalCliffordGeneralSpinBlockFullAdelicStabilizerHaar
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellMeasurableWeil
 
 /-!

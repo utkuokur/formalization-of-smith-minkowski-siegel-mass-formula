@@ -1,7 +1,6 @@
 import SMSFormula.Applications.Unimodular.GenusClosure.BinaryDualQuotient
 import SMSFormula.Applications.Unimodular.GenusClosure.UnimodularBinaryGaussTheta
 import SMSFormula.Applications.Unimodular.GenusClosure.DiagonalClassification
-import SMSFormula.Applications.Unimodular.TypeIIObstruction
 
 noncomputable section
 

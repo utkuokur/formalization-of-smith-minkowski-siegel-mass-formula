@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveSpinWeil
-import SMSFormula.RationalCliffordGeneralSpinLatticeFullAdelicSimilitude
-import SMSFormula.RationalCliffordGeneralSpinHorizontalMeasurableDescent
 
 /-!
 # Descending raw Spin orbital measures to positive ideles

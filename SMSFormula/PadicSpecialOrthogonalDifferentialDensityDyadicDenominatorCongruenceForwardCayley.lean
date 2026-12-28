@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDoubledAttainedResidueCardinality
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceForwardCayley
 
 /-!
 # Forward Cayley construction for the shifted dyadic denominator subgroup

@@ -1,5 +1,3 @@
-import SMSFormula.ENNRealFinitePositiveCancellation
-import SMSFormula.SpecialOrthogonalRealCongruenceHaarScalarFromForm
 import SMSFormula.SpecialOrthogonalRealCongruenceHaarScalarSelectedMass
 
 /-!

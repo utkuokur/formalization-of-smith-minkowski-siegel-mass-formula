@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseTranslatedChartMeasure
-import SMSFormula.MeasureOpenCover
 
 /-!
 # Gluing the placewise Spin chart measures

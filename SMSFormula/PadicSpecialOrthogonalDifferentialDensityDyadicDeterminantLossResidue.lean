@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicResidueCardinalityBoundary
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceDeterminantLossResidue
 
 /-!
 # The one-power-enlarged dyadic determinant-loss residue carrier

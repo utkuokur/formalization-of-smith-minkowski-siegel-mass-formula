@@ -1,5 +1,4 @@
 import SMSFormula.PadicQuadraticLocalDensityCount
-import SMSFormula.RationalPadicSquareClass
 
 /-! The local density at level one. At an odd prime every `t` with
 `‖t − a‖ ≤ p^{-1}` is `u² a` for a `p`-adic unit `u` when `a` is a unit (the

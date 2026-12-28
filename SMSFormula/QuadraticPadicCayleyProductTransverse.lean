@@ -1,4 +1,3 @@
-import SMSFormula.QuadraticSquareBranchRelativeTopForm
 import SMSFormula.QuadraticPadicCayleyProductDensity
 
 /-! Discharging the transverse Jacobian hypothesis of the full p-adic product

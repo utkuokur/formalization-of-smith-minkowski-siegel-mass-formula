@@ -1,4 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinThetaZeroCalibration
+import SMSFormula.RationalCliffordGeneralSpinRepresentedNormThetaQuotient
 
 /-!
 # Probability normalization of the ordinary all-rational theta integral

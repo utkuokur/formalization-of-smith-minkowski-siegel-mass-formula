@@ -1,5 +1,7 @@
 import SMSFormula.AdelicGaussianOneShellWeightLocal
 import SMSFormula.AdelicGaussianCoreOneShellWeightRational
+import SMSFormula.AdelicGaussianRationalShellFactorProductFormula
+import SMSFormula.ShellWeightLocalization
 
 /-!
 # The localized one-shell identity for every nonnegative core test

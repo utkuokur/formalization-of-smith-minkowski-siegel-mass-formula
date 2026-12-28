@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalReduced
-import SMSFormula.RationalCliffordSpinCandidatePointGroup
 
 /-!
 # Coordinate Hopf-data precursor for the affine Spin cover

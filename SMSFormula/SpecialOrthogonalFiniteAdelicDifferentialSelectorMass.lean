@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalAdelicDifferentialMeasurableWeilTotalMass
-import SMSFormula.AdelicLeftCosets
 
 /-!
 # Differential mass of one proper finite-adelic selector

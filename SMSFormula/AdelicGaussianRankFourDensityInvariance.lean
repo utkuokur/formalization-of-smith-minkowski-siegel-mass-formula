@@ -1,8 +1,4 @@
 import SMSFormula.AdelicGaussianRankFourDensityPositivity
-import SMSFormula.AdelicGaussianFiberInvariance
-import SMSFormula.RationalSpecialOrthogonalFullAdelicRealFiniteCarrier
-import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeSummability
-import SMSFormula.RationalAdeleArchimedeanGaussianRepresentation
 
 /-!
 # `SO(𝔸)`-invariance of the rank-four density

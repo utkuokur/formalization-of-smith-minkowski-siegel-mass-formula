@@ -1,6 +1,5 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicFormCoordinateMass
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicGaugeBoundary
-import SMSFormula.ENNRealDenominatorClearing
 
 /-!
 # The dyadic gauge identity as a natural residue-cardinality identity

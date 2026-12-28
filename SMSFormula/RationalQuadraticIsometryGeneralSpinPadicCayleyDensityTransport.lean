@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPadicCayleyTransport
-import SMSFormula.PadicCayleyTranslatedChartDifferentialMeasure
 
 /-!
 # P-adic Cayley density transport across anisotropic presentations

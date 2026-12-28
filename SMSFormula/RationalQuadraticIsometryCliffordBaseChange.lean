@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinBlockFieldShell
-import SMSFormula.RationalCliffordSpinBlockInjectivity
-import SMSFormula.RationalQuadraticSpaceAnisotropicBaseChange
 
 /-!
 # Clifford base change along rational quadratic isometries

@@ -1,10 +1,5 @@
 import SMSFormula.RationalAdeleCutoffNormalizedDualFunctionalEquation
 import SMSFormula.AdelicGaussianDualCarrierCore
-import SMSFormula.AdelicGaussianPolarShellDensity
-import SMSFormula.RationalCliffordGeneralSpinAllRationalThetaCalibration
-import SMSFormula.RationalAdeleRationalDilationHaar
-import SMSFormula.RationalAdeleAdelicBruhatCoefficientActionInvariance
-import SMSFormula.RationalAdeleRankOneFiniteOnlyDilationFourier
 
 /-!
 # Rational dilation of shells: `Θ_b(Φ) = Θ_{q²b}(Φ(q⁻¹ ·))` and `d_Φ(b) = d_{Φ(q⁻¹ ·)}(q² b)`

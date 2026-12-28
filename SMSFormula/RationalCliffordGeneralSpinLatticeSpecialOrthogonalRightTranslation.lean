@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinSpecialOrthogonalCarrierRightTranslation
-import SMSFormula.RationalCliffordSpinCandidateLatticeRawOnoTamagawaData
-import SMSFormula.RationalCliffordSpinCandidateLatticeSpecialOrthogonalQuotientRightTranslation
 
 /-!
 # Right translation of the lattice raw special-orthogonal quotient

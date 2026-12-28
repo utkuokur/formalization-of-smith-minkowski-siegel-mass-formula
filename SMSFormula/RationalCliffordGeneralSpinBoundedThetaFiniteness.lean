@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinThetaCutoffDomination
-import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeCutoffFinite
 
 /-!
 # A bounded quotient theta already gives raw finiteness

@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealFormCongruenceOverlapAmbientMeasure
-import SMSFormula.MeasureMapTransport
 
 /-!
 # Weighted ambient measures for explicit real-congruence overlaps

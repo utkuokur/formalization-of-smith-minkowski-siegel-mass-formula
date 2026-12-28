@@ -1,7 +1,5 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialLocalCorrectionFiniteProduct
 import SMSFormula.RationalPadicNormProductFormula
-import SMSFormula.PadicSpecialOrthogonalDifferentialCoordinateNormalizationCorrection
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityFiberCorrection
 import SMSFormula.ENNRealDenominatorClearing
 
 /-!

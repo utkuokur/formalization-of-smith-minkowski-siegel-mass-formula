@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinRawVerticalCrossedCutoff
-import SMSFormula.RationalCliffordGeneralSpinAdelicFundamentalDomainSection
 import SMSFormula.RationalCliffordSpinCandidateCanonicalRightQuotient
 
 /-!

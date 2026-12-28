@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinAdelicHorizontalAction
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicLocalCompactness
 import Mathlib.Topology.CompactOpen
 
 /-!

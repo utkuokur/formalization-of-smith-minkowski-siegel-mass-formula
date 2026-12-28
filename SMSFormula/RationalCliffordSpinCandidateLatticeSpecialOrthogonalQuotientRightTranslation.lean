@@ -2,7 +2,6 @@ import SMSFormula.RationalCliffordSpinCandidateLatticeRawOnoTamagawaData
 import SMSFormula.RationalCliffordSpinCandidateLatticeProperQuotientFiniteDoubleCoset
 import SMSFormula.RationalSpecialOrthogonalRawOnoRightQuotient
 import SMSFormula.AdelicMeasurableWeilQuotientUniqueness
-import SMSFormula.SpecialOrthogonalFullAdelicDifferentialMeasurableWeilQuotient
 
 /-!
 # Right translation of the concrete special-orthogonal quotient

@@ -1,5 +1,6 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinCentralFiberTransportedTargetDensity
-import SMSFormula.SpecialOrthogonalRealFormCongruenceHaarScalarCancellation
+import SMSFormula.RationalQuadraticIsometryGeneralSpinRealTangentHaar
+import SMSFormula.SpecialOrthogonalRealCongruenceHaarScalarFromForm
 
 /-!
 # Real presentation Haar factor

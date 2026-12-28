@@ -1,5 +1,4 @@
 import SMSFormula.Applications.Examples.A4FiveBlock
-import SMSFormula.Applications.Examples.A4FiveDiagonal
 
 /-! Exact scalar residue layers for the native A4 affine lift at five. -/
 

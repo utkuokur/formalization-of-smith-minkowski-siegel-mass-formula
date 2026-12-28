@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinBlockStabilizerHaar
 import SMSFormula.RationalCliffordGeneralSpinHorizontalFiniteAdelicHaarRegularity
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicLocalCompactness
 
 /-!
 # Finite-adelic Haar on the intrinsic GSpin complement stabilizer

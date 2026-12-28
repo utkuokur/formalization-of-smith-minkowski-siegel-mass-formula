@@ -3,8 +3,8 @@
 > This fork ports the library of
 > [chlee-0/formalization-of-smith-minkowski-siegel-mass-formula](https://github.com/chlee-0/formalization-of-smith-minkowski-siegel-mass-formula)
 > (commit `68f9dd1`, Lean 4.30) to Lean 4.36.0 and Mathlib v4.36.0: no
-> compatibility layer, no `set_option` lines, and `lake build Solution` without
-> warnings. The changes, and the Mathlib changes behind them, are listed in
+> compatibility layer, no `set_option` lines, and `lake build` without warnings,
+> with about 900 unneeded imports removed. The changes, and the Mathlib changes behind them, are listed in
 > [`PORT_NOTES.md`](PORT_NOTES.md).
 
 A Lean 4 / Mathlib formalization of the Smith–Minkowski–Siegel mass formula for

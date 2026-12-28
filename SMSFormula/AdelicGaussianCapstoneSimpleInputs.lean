@@ -1,6 +1,4 @@
 import SMSFormula.AdelicGaussianIntegralPresentationDenominator
-import SMSFormula.SpecialOrthogonalFullAdelicDifferentialHaar
-import SMSFormula.SpecialOrthogonalFullAdelicRealFiniteOpenStabilizer
 
 /-!
 # Existence of the elementary inputs of the theta–Tamagawa identity

@@ -1,4 +1,3 @@
-import SMSFormula.SpecialOrthogonalFullAdelicDifferentialHaar
 import SMSFormula.RationalSpecialOrthogonalTamagawa
 
 /-!

@@ -1,7 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinProperThetaBound
 import SMSFormula.RationalAdelePolarDualStabilizerInvariance
-import SMSFormula.RationalAdeleCongruenceClassThetaInput
-import SMSFormula.RationalFiniteAdeleQuadraticGaussAnnihilatorContainment
 
 /-!
 # Pointwise finiteness of the dual-carrier theta

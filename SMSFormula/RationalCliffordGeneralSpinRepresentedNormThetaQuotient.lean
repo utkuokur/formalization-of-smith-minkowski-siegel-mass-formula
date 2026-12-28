@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateAmbientOneShellCalibration
-import SMSFormula.RationalCliffordGeneralSpinAllRationalThetaQuotient
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!

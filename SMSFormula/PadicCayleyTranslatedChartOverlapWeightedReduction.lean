@@ -1,5 +1,4 @@
 import SMSFormula.PadicCayleyTranslatedChartOverlapMeasure
-import SMSFormula.MeasureMapTransport
 
 /-!
 # Determinant orientation for weighted p-adic Cayley overlaps

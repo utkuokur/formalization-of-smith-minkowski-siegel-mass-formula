@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleFiniteLocalResidueCount
 import SMSFormula.RationalAdeleSingularSeriesEulerProduct
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 

@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalTamagawa
-import SMSFormula.RationalTernaryHasseMinkowski
 
 /-!
 # Good places for the restricted integral Spinor range

@@ -1,5 +1,3 @@
-import SMSFormula.InfinitePiSubtypeProdPartition
-import SMSFormula.HaarMeasureUnimodularInversion
 import SMSFormula.MeasureInversionTransport
 import SMSFormula.PadicCayleySpecialOrthogonalDifferentialUnimodular
 import SMSFormula.RationalSpecialOrthogonalFiniteAdelicDifferentialMeasure

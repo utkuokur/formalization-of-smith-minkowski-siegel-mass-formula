@@ -1,6 +1,5 @@
 import SMSFormula.MeasureSubtypeHomeomorphTransport
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPadicCayleyDensityTransport
-import SMSFormula.PadicCayleyTargetChartMeasureFullSupport
 
 /-!
 # P-adic Cayley source measures across anisotropic presentations

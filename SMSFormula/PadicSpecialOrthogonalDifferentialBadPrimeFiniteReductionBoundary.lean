@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialBadPrimeGaugeDefect
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceIntrinsicCoordinateMass
 
 /-!
 # The bad-prime gauge defect in common finite-reduction coordinates

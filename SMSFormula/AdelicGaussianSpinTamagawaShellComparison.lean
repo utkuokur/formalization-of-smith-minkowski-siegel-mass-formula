@@ -1,9 +1,5 @@
 import SMSFormula.AdelicGaussianDualCarrierCore
 import SMSFormula.RationalAdeleCutoffNormalizedDualFunctionalEquation
-import SMSFormula.AdelicGaussianPolarShellDensity
-import SMSFormula.RationalCliffordGeneralSpinCutoffNormalizedThetaReal
-import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeCutoffFinite
-import SMSFormula.RationalCliffordGeneralSpinAllRationalThetaCalibration
 
 /-! # Comparison of Spin Tamagawa numbers from supplied shell identities
 

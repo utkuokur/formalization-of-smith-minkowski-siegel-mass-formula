@@ -1,4 +1,3 @@
-import SMSFormula.MeasureDirectedSup
 import SMSFormula.RationalIdeleDifferentialGenuinePrincipalBlockOpen
 
 /-!

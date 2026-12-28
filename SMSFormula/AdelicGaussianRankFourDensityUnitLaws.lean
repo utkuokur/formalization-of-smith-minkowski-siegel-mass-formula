@@ -1,6 +1,5 @@
 import SMSFormula.AdelicGaussianRankFourDensityInvariance
 import SMSFormula.AdelicGaussianTracePositiveDensityShellIdentity
-import SMSFormula.AdelicGaussianRealOrbitDensity
 
 /-!
 # The unit-test laws of the rank-four density and the rank-four shell identity

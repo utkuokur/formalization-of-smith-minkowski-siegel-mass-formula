@@ -1,5 +1,4 @@
 import Mathlib.MeasureTheory.Measure.Haar.Quotient
-import SMSFormula.CoveringMapBorel
 import SMSFormula.RationalIdeleClassMeasurableFundamentalDomain
 
 /-!

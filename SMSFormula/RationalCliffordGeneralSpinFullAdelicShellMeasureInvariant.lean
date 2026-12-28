@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellMeasurableWeil
-import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellQuotientInvariant
 
 /-!
 # The native shell measure is invariant under the acting group

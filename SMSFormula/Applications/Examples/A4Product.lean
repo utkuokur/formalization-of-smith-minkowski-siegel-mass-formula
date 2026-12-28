@@ -1,7 +1,6 @@
 import SMSFormula.Applications.Examples.A4Character
 import SMSFormula.Applications.Examples.A4FiveRecovery
 import SMSFormula.Applications.Examples.A4DyadicTransport
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeClosedLimit
 
 /-! Original A4 bad factors and its ordered inverse-density product. -/
 

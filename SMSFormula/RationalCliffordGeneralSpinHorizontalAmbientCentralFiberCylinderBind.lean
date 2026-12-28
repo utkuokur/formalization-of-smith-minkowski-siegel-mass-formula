@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalAmbientCentralFiberRestriction
-import SMSFormula.RationalCliffordGeneralSpinHorizontalDifferentialCentralExtensionFullAdelic
 
 /-!
 # Binding restricted ambient central fibers over the horizontal SO chart

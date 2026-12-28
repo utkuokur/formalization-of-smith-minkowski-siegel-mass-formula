@@ -1,6 +1,5 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinHaarModulus
 import SMSFormula.SkewAdjointScalarExtensionTransport
-import SMSFormula.SkewAdjointPadicMeasureGeneralTransport
 
 /-!
 # P-adic tangent Haar transport for an anisotropic presentation

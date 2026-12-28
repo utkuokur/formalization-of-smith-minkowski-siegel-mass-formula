@@ -1,4 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedBaseTailOrder
+import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedBaseSourceNormalization
 
 /-!
 # Reassociate the outer retained-base normalized source

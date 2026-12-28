@@ -1,5 +1,4 @@
 import SMSFormula.AdelicProperFullPresentation
-import SMSFormula.AdelicWeilQuotient
 import SMSFormula.SkewAdjointBaseChange
 
 /-!

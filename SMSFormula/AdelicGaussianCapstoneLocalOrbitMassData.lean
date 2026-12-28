@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinPadicUnitSimilitudeImage
 import SMSFormula.RationalCliffordGeneralSpinHorizontalOrbitMassLocalDensity
-import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralSpecialOrthogonal
 
 /-!
 # Existence of local orbit-mass data at every place

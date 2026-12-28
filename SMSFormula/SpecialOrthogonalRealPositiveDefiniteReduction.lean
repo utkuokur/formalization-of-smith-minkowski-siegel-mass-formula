@@ -1,4 +1,3 @@
-import SMSFormula.QuadraticComplement
 import SMSFormula.SpecialOrthogonalRealCongruenceHaarScalarFromForm
 
 /-!

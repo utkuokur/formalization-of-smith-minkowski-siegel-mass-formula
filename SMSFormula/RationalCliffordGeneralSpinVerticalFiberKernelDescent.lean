@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalFiberKernelInvariance
-import SMSFormula.RationalCliffordGeneralSpinHorizontalMeasurableDescent
 
 /-!
 # Descent of the vertical Spin kernel to rational idele classes

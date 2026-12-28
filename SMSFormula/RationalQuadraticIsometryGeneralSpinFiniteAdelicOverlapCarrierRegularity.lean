@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinFiniteAdelicOverlapCarrierTransport
-import SMSFormula.RationalCliffordGeneralSpinHorizontalFiniteAdelicHaarRegularity
 
 /-!
 # Regularity of the finite-adelic presentation overlap carrier

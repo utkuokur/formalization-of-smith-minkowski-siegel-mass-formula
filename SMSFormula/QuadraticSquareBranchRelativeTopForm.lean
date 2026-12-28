@@ -1,6 +1,4 @@
 import SMSFormula.QuadraticRelativeTopForm
-import SMSFormula.QuadraticAnisotropicVectorHaar
-import SMSFormula.RationalCliffordGeneralSpinUnitSquareLocalChart
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Topology.Algebra.IsOpenUnits
 import SMSFormula.QuadraticPadicSquareBranchFiberMeasure

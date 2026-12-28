@@ -1,4 +1,5 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralEquivalence
+import SMSFormula.RationalCliffordGeneralSpinAdelicHorizontalBorel
 
 /-!
 # Native topology under arbitrary rational quadratic isometries

@@ -1,7 +1,6 @@
 import SMSFormula.Applications.Unimodular.GenusClosure.BinaryGauss
 import SMSFormula.RationalAdeleRankOneFiniteGaussReciprocity
 import SMSFormula.RationalAdeleGaussRamanujanCoefficient
-import SMSFormula.Applications.Unimodular.Gram
 
 noncomputable section
 

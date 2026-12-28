@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinLocalDifferentialSquareFactor
-import SMSFormula.RationalIdeleDifferentialLocalFactor
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

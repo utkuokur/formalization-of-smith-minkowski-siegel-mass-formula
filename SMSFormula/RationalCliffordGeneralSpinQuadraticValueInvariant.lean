@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordGeneralSpinAdelicCarrier
 import SMSFormula.RationalAdeleRankOneQuadraticPhase
 
 /-!

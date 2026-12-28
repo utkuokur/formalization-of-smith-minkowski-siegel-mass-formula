@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinBlockFieldShell
 import SMSFormula.RationalCliffordGeneralSpinIntegralShellLift
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicRestrictedFamily
 import SMSFormula.RationalCliffordGeneralSpinLatticeFiniteAdelicSimilitude
 
 /-!

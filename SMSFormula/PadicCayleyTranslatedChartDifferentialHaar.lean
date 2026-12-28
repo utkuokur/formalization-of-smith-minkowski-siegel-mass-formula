@@ -1,6 +1,5 @@
 import SMSFormula.PadicCayleyTranslatedChartDifferentialInvariance
 import Mathlib.MeasureTheory.Measure.Haar.Unique
-import SMSFormula.MeasureOpenCover
 
 /-!
 # Haar properties of the corrected p-adic differential

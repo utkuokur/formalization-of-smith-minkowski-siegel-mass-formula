@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleDilationTransportPoisson
-import SMSFormula.RationalFiniteAdeleStandardFamilyCosetFourier
 
 /-!
 # The Gaussian--Compact-OPEN Poisson identity, in genuine Fourier form

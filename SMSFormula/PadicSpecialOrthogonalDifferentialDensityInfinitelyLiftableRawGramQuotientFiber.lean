@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityInfinitelyLiftableRawGramCarrier
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityRawGramQuotientBoundary
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceResidueCardinalityPrimePower
 
 /-!

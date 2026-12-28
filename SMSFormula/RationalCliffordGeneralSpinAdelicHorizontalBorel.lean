@@ -1,7 +1,7 @@
 import SMSFormula.CoveringMapBorel
 import SMSFormula.RationalCliffordGeneralSpinAdelicHorizontalActionTopology
-import SMSFormula.RationalCliffordSpinCandidateRawGeneralSpinQuotientPushforward
 import Mathlib.Topology.Covering.Quotient
+import SMSFormula.RationalCliffordGeneralSpinAdelicDiagonalTopology
 
 /-!
 # The Borel structure on the adelic general-Spin quotient

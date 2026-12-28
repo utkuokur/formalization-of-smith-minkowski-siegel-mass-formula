@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinNaturality
-import SMSFormula.RationalCliffordSpinCandidatePointTopology
 
 /-!
 # Finite-coordinate topology on intrinsic general-Spin points

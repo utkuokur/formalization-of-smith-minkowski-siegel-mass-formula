@@ -1,4 +1,5 @@
 import SMSFormula.SpecialOrthogonalRealCongruenceHaarScalarFiniteMass
+import SMSFormula.SpecialOrthogonalRealCongruenceOverlapGroupTransport
 
 /-!
 # Selected masses for the real congruence comparison

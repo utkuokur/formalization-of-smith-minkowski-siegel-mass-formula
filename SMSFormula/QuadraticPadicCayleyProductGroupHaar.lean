@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticPadicCayleyProductGroupDensity
-import SMSFormula.PadicCayleyTranslatedChartRecovery
 
 /-! Relative fiber product on the group. The repository p-adic group Haar
 (`padicCayleySpecialOrthogonalDifferentialMeasure`) restricts on the identity

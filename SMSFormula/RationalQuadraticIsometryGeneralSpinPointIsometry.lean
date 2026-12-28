@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryCliffordBaseChange
-import SMSFormula.RationalCliffordGeneralSpinNaturality
 
 /-!
 # Intrinsic general-Spin points as quadratic self-isometries

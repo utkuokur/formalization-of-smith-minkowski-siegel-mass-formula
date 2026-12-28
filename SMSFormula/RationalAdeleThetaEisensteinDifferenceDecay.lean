@@ -1,6 +1,4 @@
 import SMSFormula.RationalAdelePolarStandardThetaDecay
-import SMSFormula.RationalAdeleRankOneBruhatSummability
-import SMSFormula.RationalAdeleRankOneEisensteinSiegelFunctional
 
 /-!
 # The actual Theta/E difference tends to zero at large real scale

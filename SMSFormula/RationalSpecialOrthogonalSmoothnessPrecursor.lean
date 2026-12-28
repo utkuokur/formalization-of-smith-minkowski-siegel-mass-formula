@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalAffineScheme
-import SMSFormula.SpecialOrthogonalLinearization
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!

@@ -1,6 +1,4 @@
-import SMSFormula.SpecialOrthogonalRealIdentityLastColumnHomogeneousSpaceTopology
 import SMSFormula.SpecialOrthogonalRealIdentityMappedGroupEquiv
-import SMSFormula.SpecialOrthogonalRealIdentityTangentDetFactorization
 
 /-!
 # Identity last-column pushforward measures

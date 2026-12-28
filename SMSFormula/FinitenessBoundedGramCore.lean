@@ -1,5 +1,3 @@
-import SMSFormula.Genus
-import SMSFormula.IntegralLatticeCoordinates
 import SMSFormula.GenusDeterminantInvariants
 import SMSFormula.RealMatrixSchurComplement
 import Mathlib.Topology.Instances.Matrix

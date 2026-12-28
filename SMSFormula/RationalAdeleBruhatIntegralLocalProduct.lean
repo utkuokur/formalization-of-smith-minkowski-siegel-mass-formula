@@ -1,10 +1,5 @@
-import SMSFormula.RationalAdeleAdditiveQuotientCharacter
-import SMSFormula.RationalCliffordGeneralSpinAllRationalShellTonelli
-import SMSFormula.RationalAdeleThetaEisensteinDifferenceDecay
 import SMSFormula.RationalAdelePolarGaussianScaledLatticeSummability
-import SMSFormula.RationalAdeleAdditiveQuotient
 import Mathlib.MeasureTheory.Group.FundamentalDomain
-import SMSFormula.RationalAdeleRankOneAdelicBruhatIntegrable
 import SMSFormula.RationalAdeleRankOneAdelicBruhatFactorization
 
 /-!

@@ -1,5 +1,4 @@
 import SMSFormula.AdelicGaussianTraceFunctional
-import SMSFormula.RealShellCompactness
 
 /-!
 # Compact carrier pieces of the literal adelic fiber

@@ -1,5 +1,4 @@
 import SMSFormula.ConductorStratumMass
-import SMSFormula.RationalAdeleRankOneAdelicBruhatFactorization
 
 /-!
 # The Bruhat coefficient's finite factor is the local integral

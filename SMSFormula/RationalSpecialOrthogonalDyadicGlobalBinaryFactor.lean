@@ -1,6 +1,4 @@
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicNormalizationProvenance
 import SMSFormula.RationalSpecialOrthogonalRealArchimedeanNormalization
-import SMSFormula.RationalSpecialOrthogonalBadPrimeUnitNormalization
 
 /-!
 # The global real/dyadic binary factor split

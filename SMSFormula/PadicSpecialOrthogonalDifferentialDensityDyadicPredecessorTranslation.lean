@@ -1,4 +1,3 @@
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicAttainedTwoTorsion
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicTranslation
 
 /-!

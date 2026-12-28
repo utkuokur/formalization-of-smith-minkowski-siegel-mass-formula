@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityTangentDecomposition
-import SMSFormula.SkewAdjointCongruenceNormalization
 import SMSFormula.PadicCayleyTargetChartJacobianFormula
 
 /-!

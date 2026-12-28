@@ -1,5 +1,6 @@
 import SMSFormula.RationalCliffordGeneralSpinUnitSquareLocalChart
 import SMSFormula.RationalCliffordSpinCandidateGeneralSpinEmbedding
+import SMSFormula.RationalCliffordGeneralSpinFieldCentralFiber
 
 /-!
 # The local scalar-times-Spin multiplication bridge

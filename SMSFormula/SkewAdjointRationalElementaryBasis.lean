@@ -1,5 +1,4 @@
 import SMSFormula.SkewSymmetricMatrixBasis
-import SMSFormula.SkewAdjointBaseChange
 
 /-!
 # A form-adapted rational basis for skew-adjoint matrices

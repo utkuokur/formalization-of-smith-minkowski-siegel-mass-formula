@@ -1,5 +1,4 @@
 import SMSFormula.PadicCayleyLeftTrivializedEndomorphism
-import SMSFormula.PadicCayleyDeterminant
 
 /-!
 # Inverse of the intrinsic left-trivialized p-adic Cayley differential

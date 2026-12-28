@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalNormalizedDifferentialMeasurableWeilMeasureData
-import SMSFormula.SpecialOrthogonalAdelicDifferentialProperMassRearrangement
 
 /-!
 # Symbolic proper mass for the normalized differential datum

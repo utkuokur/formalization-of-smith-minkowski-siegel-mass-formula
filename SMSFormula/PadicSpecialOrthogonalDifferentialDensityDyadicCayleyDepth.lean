@@ -1,4 +1,3 @@
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicGaugeBoundary
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceSelectedDepthCarrier
 
 /-!

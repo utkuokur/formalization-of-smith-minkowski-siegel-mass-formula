@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellKernelBind
-import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellBorel
 import Mathlib.Probability.Kernel.Composition.MapComap
 
 /-!

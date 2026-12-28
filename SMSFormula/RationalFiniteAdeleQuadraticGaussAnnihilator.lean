@@ -1,4 +1,3 @@
-import SMSFormula.RationalFiniteAdeleIntegralLatticeDilation
 import SMSFormula.RationalAdeleRankOneBruhatFactorization
 
 /-!

@@ -1,4 +1,3 @@
-import SMSFormula.SpecialOrthogonalAdelicDifferentialProperMassRearrangement
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleHemisphereGammaVolume
 
 /-!

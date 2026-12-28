@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinAllRationalThetaQuotient
-import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellHorizontalThetaCutoff
 
 /-!
 # Rational shell cosets and literal rational-vector fibers

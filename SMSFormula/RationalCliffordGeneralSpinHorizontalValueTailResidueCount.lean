@@ -1,6 +1,3 @@
-import SMSFormula.PadicQuadraticLocalDensityTailProduct
-import SMSFormula.RationalPadicPlaceNormProduct
-import SMSFormula.RationalCliffordGeneralSpinHorizontalRestrictedPrincipalBlockCoherence
 import SMSFormula.RationalAdeleSingularSeriesEulerProduct
 
 /-!

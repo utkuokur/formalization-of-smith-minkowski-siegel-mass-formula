@@ -1,5 +1,4 @@
 import SMSFormula.RationalFiniteAdeleVectorPolarDualLattice
-import SMSFormula.SpecialOrthogonalConcreteRationalQuotientCarrier
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!

@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordGeneralSpinVerticalFiberQuotientPeriodized
 import SMSFormula.RationalIdeleDifferentialPositiveWeil
 import SMSFormula.RationalIdeleClassDifferentialWeilComparison
 

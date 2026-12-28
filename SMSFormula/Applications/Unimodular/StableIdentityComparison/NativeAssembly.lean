@@ -1,5 +1,4 @@
 import SMSFormula.Applications.Unimodular.TypeIIdentityMass
-import SMSFormula.Applications.Unimodular.GenusMass
 import SMSFormula.StandardAxiomsGuard
 
 /-!

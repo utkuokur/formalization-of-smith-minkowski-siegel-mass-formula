@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalFiberUniformSigmaFinite
-import SMSFormula.RationalCliffordSpinCandidateAdelicLocalQuotientSlice
 
 /-!
 # Compact finiteness of the vertical Spin source

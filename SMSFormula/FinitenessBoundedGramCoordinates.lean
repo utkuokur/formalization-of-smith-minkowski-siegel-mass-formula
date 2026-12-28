@@ -1,4 +1,5 @@
 import SMSFormula.FinitenessBoundedGramCore
+import SMSFormula.IntegralLatticeCoordinates
 
 /-!
 # Rational coordinate and dual-submodule data for bounded Gram lattices

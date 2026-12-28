@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceFiberTorsor
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceSelectedDepthTranslation
 
 /-!
 # Inverse-Cayley domain for the denominator-congruence subgroup

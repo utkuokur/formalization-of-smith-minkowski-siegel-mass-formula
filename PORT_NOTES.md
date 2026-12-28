@@ -5,7 +5,7 @@ Mathlib c5ea0035, Apache-2.0).  Target: Lean v4.36.0 with Mathlib v4.36.0 (fc4f5
 used without hypotheses in projects on that Mathlib.
 
 Goal: `lake build SMSFormula.Applications.Unimodular.TypeITotalMass` (1696 modules, about 440k lines), then
-`Solution.lean` with `mass_typeI`.
+`Solution.lean` with `mass_typeI`, then the whole library (`lake build`, 1866 modules, and `Challenge.lean`).
 
 ## Method
 
@@ -909,13 +909,22 @@ Lean 4.36 is stricter than 4.30 (most new failures):
 
 ## State (2026-12-28) — port and clean-up done, no `set_option` at all
 
-`lake build Solution` succeeds on Lean v4.36.0 / Mathlib v4.36.0 with **0 errors and 0 warnings** (all
-1814 modules incl. the new `SMSFormula.MatrixOperatorNormMatrixTopology`); the library has **no `set_option` line at
+`lake build` (the whole library, 1866 modules incl. the new `SMSFormula.MatrixOperatorNormMatrixTopology`) and
+`lake build Solution` succeed on Lean v4.36.0 / Mathlib v4.36.0 with **0 errors and 0 warnings**; the library has **no `set_option` line at
 all**: besides the heartbeat, linter-off and diagnostics options of the first clean-up, the 256
 inherited `set_option backward.isDefEq.respectTransparency false` and the 20 `set_option maxRecDepth` were removed
 (from 145 files) and the 112 files that then failed repaired (fix patterns above, from "Without
-`backward.isDefEq.respectTransparency false`").  `mass_typeI`, `mass_typeII`, `genusMass_E8`, `genusMass_A4` use only
-`[propext, Classical.choice, Quot.sound]`.  `lake build Challenge` gives only the 7 `sorry` warnings of the challenge
+`backward.isDefEq.respectTransparency false`").  The seven theorems of `comparator.json` use only
+`[propext, Classical.choice, Quot.sound]`.
+
+Imports: 952 library-internal import lines that the files did not need were removed and 76 direct ones added (74 of
+library files, 2 of Mathlib files; 551 files; 4513 → 3637 import lines).  Found by reading the compiled files: every file keeps the library modules whose
+constants it uses, the files that define syntax or global attributes, and the tactic modules (Mathlib.Tactic, Lean,
+Batteries, Aesop, …) and Mathlib modules whose constants it uses; names used only in `variable` lines or in `example`s
+and `#print` commands (MainResults.lean) were added back by hand.  The longest chain of library imports went from 327
+to 302 files and a file loads on average 398 instead of 436 library files.  Two pairs of library files declare the
+same theorem name (`realQuadraticPhase_mul_polarRealGaussian_real`, `integerVectorReal_zero`); Lean accepts loading
+both, but a file declaring one must not import the other.  `lake build Challenge` gives only the 7 `sorry` warnings of the challenge
 statements (by design).
 
 Statement-level changes, all forced by Mathlib or by linters (no mathematical content changed): those of the port

@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityFiniteDoubleCountCarrier
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceElementaryCoordinates
 
 /-!
 # Relative Cayley comparison for liftable quotient fibers

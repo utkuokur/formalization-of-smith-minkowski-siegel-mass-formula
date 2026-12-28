@@ -1,10 +1,5 @@
 import SMSFormula.AdelicFinitePresentation
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeEven
-import SMSFormula.ProperMass
 import SMSFormula.RationalSpecialOrthogonalMassFormula
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeClosedLimit
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeOddPositivity
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeEvenPositivity
 
 /-!
 # Explicit odd- and even-rank forms of the mass formula

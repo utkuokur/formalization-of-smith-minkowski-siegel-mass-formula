@@ -1,4 +1,3 @@
-import SMSFormula.MeasureMapTransport
 import SMSFormula.SpecialOrthogonalRealChartMeasure
 import SMSFormula.StandardAxiomsGuard
 

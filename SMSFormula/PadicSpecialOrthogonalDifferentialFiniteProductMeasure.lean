@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolume
-import SMSFormula.PadicSpecialOrthogonalDifferentialCongruence
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

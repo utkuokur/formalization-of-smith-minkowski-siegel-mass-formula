@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalGoodPlaceLedger
-import SMSFormula.RationalCliffordGeneralSpinHorizontalRestrictedPrincipalBlockCoherence
 
 /-! The good-place ledger in the baseline weights. The horizontal baseline
 of `V` is `B_V = cliffordGeneralSpinHorizontalIntegralBadPlaces`, and the

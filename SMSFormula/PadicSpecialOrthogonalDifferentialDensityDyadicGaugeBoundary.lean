@@ -1,6 +1,4 @@
-import SMSFormula.PadicSpecialOrthogonalDifferentialGoodPrimeDensityCongruenceElementaryBallMeasure
 import SMSFormula.PadicSpecialOrthogonalDifferentialBadPrimeFiniteReductionBoundary
-import SMSFormula.PadicCayleyTangentModulus
 
 /-!
 # The dyadic density gauge identity

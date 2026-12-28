@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShell
-import SMSFormula.RationalCliffordGeneralSpinBlockFullAdelicStabilizerHaar
 import Mathlib.Topology.Algebra.Group.Quotient
 
 /-!

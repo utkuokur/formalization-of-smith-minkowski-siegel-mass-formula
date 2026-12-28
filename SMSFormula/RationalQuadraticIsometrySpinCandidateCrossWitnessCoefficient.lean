@@ -1,4 +1,3 @@
-import SMSFormula.QuadraticCartanDieudonneOrthogonal
 import SMSFormula.RationalQuadraticIsometrySpinCandidateOneShellCoefficient
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralRawMeasureTransport
 

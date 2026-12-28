@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedExceptionalDifferentialReassociation
-import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedTailScalarReassociation
 
 /-!
 # Reassociate the outer retained cylinder products

@@ -1,6 +1,4 @@
-import SMSFormula.AdelicWeilQuotient
 import Mathlib.MeasureTheory.Group.Measure
-import SMSFormula.SpecialOrthogonalFullAdelicDifferentialMeasurableWeilQuotient
 import SMSFormula.RationalCliffordSpinCandidateOnoRelativeTamagawaData
 import SMSFormula.RationalSpecialOrthogonalFullAdelicDifferentialUnimodular
 

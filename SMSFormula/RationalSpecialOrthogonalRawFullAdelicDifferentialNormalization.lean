@@ -1,6 +1,5 @@
 import SMSFormula.RationalSpecialOrthogonalRawFullAdelicDifferentialInterface
 import SMSFormula.RationalSpecialOrthogonalLatticeGeneralDifferentialMeasureComparison
-import SMSFormula.SpecialOrthogonalAdelicAmbientDifferentialNormalization
 
 /-! # Raw invariant-differential normalization of the lattice realization -/
 

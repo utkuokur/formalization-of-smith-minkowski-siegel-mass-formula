@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateIntegralReflectionFieldBridge
-import SMSFormula.RationalCliffordSpinCandidateIntegralReflectionWordLift
-import SMSFormula.QuadraticCartanDieudonneParity
 
 /-!
 # Determinant-one integral alignment of a unit shell vector

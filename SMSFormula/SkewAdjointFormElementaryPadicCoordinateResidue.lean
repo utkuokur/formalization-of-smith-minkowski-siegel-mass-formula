@@ -1,6 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceSelectedDepthTranslation
-import SMSFormula.PadicSpecialOrthogonalDifferentialBadPrimeFiniteReductionBoundary
-import SMSFormula.SkewAdjointPadicMeasureDilation
 
 /-!
 # Finite residues in the form-adapted p-adic coordinate lattice

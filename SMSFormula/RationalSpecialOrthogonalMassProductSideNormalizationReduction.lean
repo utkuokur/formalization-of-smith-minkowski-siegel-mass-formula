@@ -1,7 +1,6 @@
 import SMSFormula.RationalSpecialOrthogonalNormalizedOrdinaryMassEvaluation
-import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolume
-import SMSFormula.SpecialOrthogonalRealLatticeDifferentialMass
 import SMSFormula.Product
+import SMSFormula.MassFormulaProductSide
 
 /-!
 # Reduce the mass product side to global differential normalization

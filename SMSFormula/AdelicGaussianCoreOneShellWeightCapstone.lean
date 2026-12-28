@@ -1,4 +1,3 @@
-import SMSFormula.AdelicGaussianOneShellWeightLocal
 import SMSFormula.AdelicGaussianShellWeightDeterminantGlue
 import SMSFormula.NonisotropicLastExtensionOddUnimodular
 import SMSFormula.AdelicGaussianCoreOneShellWeightLocal

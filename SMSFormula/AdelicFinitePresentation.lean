@@ -7,6 +7,7 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+import SMSFormula.ArchimedeanMassFactor
 
 /-!
 # Adelic finite-adelic orthogonal presentation

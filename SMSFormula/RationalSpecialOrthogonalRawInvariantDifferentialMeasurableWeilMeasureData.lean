@@ -1,6 +1,5 @@
 import SMSFormula.RationalSpecialOrthogonalRawFullAdelicDifferentialNormalization
 import SMSFormula.RationalSpecialOrthogonalRawInvariantDifferentialMeasurableWeilInterface
-import SMSFormula.SpecialOrthogonalAdelicMeasurableWeilMeasureData
 
 /-! # Differential normalization of the lattice measurable Weil measure data -/
 

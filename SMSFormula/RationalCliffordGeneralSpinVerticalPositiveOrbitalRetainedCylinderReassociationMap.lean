@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedOrbitCancellation
-import SMSFormula.RationalCliffordGeneralSpinHorizontalAmbientCentralFiberCylinderReassociation
 
 /-!
 # Reassociation map for the retained vertical cylinder

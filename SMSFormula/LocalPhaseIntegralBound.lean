@@ -1,5 +1,4 @@
 import SMSFormula.IntegralModelReduction
-import SMSFormula.FiniteConductorSummability
 
 /-!
 # The local integral of the frequency phase, bounded

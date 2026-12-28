@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleRankOneBruhatFactorization
 import SMSFormula.RationalFiniteAdeleQuadraticGaussDenominatorDecay
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
 

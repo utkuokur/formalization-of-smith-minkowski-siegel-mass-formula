@@ -1,5 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedFiniteFactor
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicDifferentialScale
+import SMSFormula.RationalCliffordSpinCandidateDifferentialCoordinateHaar
 
 /-!
 # Retained finite Spin orbital block coefficient

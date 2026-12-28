@@ -1,5 +1,4 @@
 import SMSFormula.AdelicGaussianOrbitRatioCapstone
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicShell
 
 /-!
 # The good places of the orbit Riesz ratio

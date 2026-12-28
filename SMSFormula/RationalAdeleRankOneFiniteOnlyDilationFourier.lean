@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleRationalDilationHaar
 import SMSFormula.RationalAdeleRankOneWeilGenerators
 
 /-!

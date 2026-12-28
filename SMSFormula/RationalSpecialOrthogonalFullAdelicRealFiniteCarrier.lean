@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalInvariantDifferentialPlacewiseGroupMeasure
-import SMSFormula.AdelicProperFullPresentation
 
 /-!
 # General rational special-orthogonal real/finite adelic splitting

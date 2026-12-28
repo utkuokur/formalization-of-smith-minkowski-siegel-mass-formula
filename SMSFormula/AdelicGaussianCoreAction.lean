@@ -1,5 +1,6 @@
 import SMSFormula.AdelicGaussianFiberDetermination
 import SMSFormula.RationalAdeleTranslatedCarrierSandwich
+import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeCutoffFinite
 
 /-!
 # The actual fixed-width real core is stable under the adelic action

@@ -1,5 +1,4 @@
 import SMSFormula.FinitenessBoundedGramCore
-import SMSFormula.FinitenessBoundedGramCoordinates
 
 /-!
 # Bounded Gram reduction and class-number finiteness

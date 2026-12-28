@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordReflectionPairArbitraryBase
-import SMSFormula.RationalCliffordSpinCandidatePointGroup
 import SMSFormula.CliffordAlgebraEvenInvolute
 
 /-!

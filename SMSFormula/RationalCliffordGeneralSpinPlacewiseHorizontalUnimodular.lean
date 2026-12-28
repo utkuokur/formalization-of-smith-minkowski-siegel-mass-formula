@@ -1,8 +1,6 @@
 import SMSFormula.HaarMeasureTwoSheetLocalHomeomorph
-import SMSFormula.MeasureInversionTransport
 import SMSFormula.RationalCliffordGeneralSpinLocalCompactness
 import SMSFormula.RationalCliffordGeneralSpinPlacewiseHorizontalHaar
-import SMSFormula.RationalSpecialOrthogonalFiniteAdelicDifferentialUnimodular
 import SMSFormula.RationalSpecialOrthogonalFullAdelicDifferentialUnimodular
 
 /-!

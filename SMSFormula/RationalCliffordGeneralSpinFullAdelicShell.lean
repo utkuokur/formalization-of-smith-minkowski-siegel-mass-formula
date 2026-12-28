@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicShell
-import SMSFormula.RationalCliffordGeneralSpinAdelicProduct
 
 /-!
 # Full-adelic nonisotropic block shells

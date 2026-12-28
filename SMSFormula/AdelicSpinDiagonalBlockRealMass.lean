@@ -1,7 +1,5 @@
 import SMSFormula.PadicSpinDiagonalBlockLocalMass
-import SMSFormula.RationalCliffordSpinCandidateLatticeRealSurjectivity
 import SMSFormula.RationalSpecialOrthogonalRealMassRatio
-import SMSFormula.RationalCliffordSpinCandidatePlacewiseFiniteSheetHaar
 import SMSFormula.ArchimedeanMassFactorValues
 
 /-!

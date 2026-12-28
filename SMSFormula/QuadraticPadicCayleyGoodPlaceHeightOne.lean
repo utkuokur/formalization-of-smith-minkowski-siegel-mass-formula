@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticPadicCayleyGoodPlaceLedger
-import SMSFormula.RationalSpecialOrthogonalIntegralLocalFactorNormalization
 
 /-! The good-place ledger in the height-one SO volumes. At a height-one prime
 `v` with residue prime `p`, the integral subgroup `padicIntegralSpecialSubgroup`

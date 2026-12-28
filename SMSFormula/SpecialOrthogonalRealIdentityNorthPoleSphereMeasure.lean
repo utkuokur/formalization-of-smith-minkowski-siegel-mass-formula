@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleSection
-import SMSFormula.SpecialOrthogonalRealIdentitySphereMeasureInvariant
 
 /-!
 # Sphere measure in identity north-pole coordinates

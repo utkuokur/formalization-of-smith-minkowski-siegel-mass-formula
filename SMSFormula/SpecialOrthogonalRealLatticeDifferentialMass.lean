@@ -1,6 +1,5 @@
 import SMSFormula.SpecialOrthogonalRealPositiveDiagonalDifferentialMass
 import SMSFormula.SpecialOrthogonalRealPositiveDefiniteReduction
-import SMSFormula.SpecialOrthogonalRealLatticeReference
 
 /-!
 # Lattice real differential mass

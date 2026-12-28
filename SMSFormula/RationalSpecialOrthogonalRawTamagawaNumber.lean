@@ -1,4 +1,3 @@
-import SMSFormula.RationalSpecialOrthogonalRawInvariantDifferentialMeasurableWeilMeasureData
 import SMSFormula.RationalSpecialOrthogonalTamagawaNumberFromSpin
 
 /-!

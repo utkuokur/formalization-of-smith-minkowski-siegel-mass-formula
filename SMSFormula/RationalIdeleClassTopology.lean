@@ -1,8 +1,6 @@
 import SMSFormula.RationalIdeleClassModule
-import SMSFormula.RationalAdeleAdditiveMeasure
 import SMSFormula.CoveringMapBorel
 import SMSFormula.RationalCliffordGeneralSpinAdelicDiagonalTopology
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicLocalCompactness
 import Mathlib.Topology.Covering.Quotient
 
 /-!

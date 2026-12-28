@@ -1,7 +1,6 @@
 import SMSFormula.Applications.Examples.TernaryElevenLift
 import SMSFormula.Applications.Examples.TernaryModelTransport
 import SMSFormula.Applications.Examples.TernaryAnalyticFactors
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeClosedLimit
 
 /-! The actual ordered inverse-density product for the determinant-22 example. -/
 

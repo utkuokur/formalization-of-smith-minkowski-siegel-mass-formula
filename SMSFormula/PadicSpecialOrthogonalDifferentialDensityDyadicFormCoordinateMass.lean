@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicTranslation
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateMass
 
 /-!
 # Dyadic form-coordinate mass of the density source

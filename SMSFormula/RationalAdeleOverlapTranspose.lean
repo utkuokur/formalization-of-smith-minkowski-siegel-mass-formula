@@ -1,5 +1,5 @@
 import SMSFormula.RationalAdeleStandardOverlapTest
-import SMSFormula.RationalAdeleTransposePairing
+import SMSFormula.RationalAdeleCoordinateGaussianEigen
 
 /-!
 # The coordinate character moves a matrix to its transpose

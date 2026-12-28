@@ -1,8 +1,5 @@
-import SMSFormula.AdelicGaussianOneShellWeightRational
-import SMSFormula.AdelicGaussianRationalShellFactorProductFormula
 import SMSFormula.RationalCliffordGeneralSpinCentralFiberScalarLocalProduct
-import SMSFormula.RationalQuadraticIsometrySpinCandidateFiniteCarrierTransport
-import SMSFormula.ShellWeightLocalization
+import SMSFormula.AdelicGaussianFiberFunctional
 
 /-!
 # The one-shell identity as a product of local terms over one finite set of places

@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordSpinMatrixAction
 import SMSFormula.SkewAdjointRectangularConjugation
-import SMSFormula.SkewAdjointAlgebraicBaseChange
 import SMSFormula.RationalPadicNormProductFormula
 
 /-!

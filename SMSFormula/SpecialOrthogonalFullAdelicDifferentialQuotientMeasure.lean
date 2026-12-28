@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalFullAdelicProperFundamentalDomain
-import SMSFormula.AdelicWeilQuotient
 
 /-!
 # Differential measure on the concrete rational full-adelic quotient

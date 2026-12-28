@@ -1,7 +1,3 @@
-import SMSFormula.RationalAdeleTranslatedTestPoisson
-import SMSFormula.RationalAdeleOrthogonalFourierCovariance
-import SMSFormula.RationalAdelePolarDualThetaFiniteness
-import SMSFormula.RationalCliffordGeneralSpinComplexCutoffIntegral
 import SMSFormula.RationalAdeleCovarianceCutoffTransport
 
 /-!

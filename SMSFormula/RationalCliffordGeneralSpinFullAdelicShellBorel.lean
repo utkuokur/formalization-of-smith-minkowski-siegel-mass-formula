@@ -2,6 +2,7 @@ import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellHomogeneousSpace
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicBorelStructure
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Topology.Algebra.ProperAction.Basic
+import SMSFormula.RationalCliffordGeneralSpinBlockStabilizerHaar
 
 /-!
 # The native Borel full-adelic block-shell quotient

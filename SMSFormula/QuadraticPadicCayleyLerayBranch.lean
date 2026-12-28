@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticPadicCayleyLocalVolume
-import SMSFormula.QuadraticSquareBranchRelativeTopForm
 
 /-! The local Leray measure is the square-branch fiber measure. The
 anisotropic complement of the last coordinate vector is read in lower

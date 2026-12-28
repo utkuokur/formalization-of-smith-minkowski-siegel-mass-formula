@@ -1,7 +1,6 @@
 import SMSFormula.AdelicGaussianCarrierFunctional
 import SMSFormula.ShellExtensionPositivity
 import SMSFormula.CompactOpenExhaustionDetermining
-import SMSFormula.RationalAdeleFourierCharacterSeparation
 
 /-!
 # Fixed-width algebra on the compact fiber piece

@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleFiniteLocalReplacementLocalRatio
-import SMSFormula.PadicQuadraticOrbitCarrierResidueData
 import SMSFormula.QuadraticPadicCayleyGoodPlaceMass
 
 /-!

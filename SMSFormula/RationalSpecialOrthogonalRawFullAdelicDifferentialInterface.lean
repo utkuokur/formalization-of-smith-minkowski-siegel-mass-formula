@@ -1,6 +1,5 @@
 import SMSFormula.RationalSpecialOrthogonalFullAdelicDifferentialMeasure
 import SMSFormula.RationalSpecialOrthogonalAdelicTangentTopology
-import SMSFormula.LocalOrthogonalHaar
 
 /-! # Raw full-adelic invariant-differential normalization
 

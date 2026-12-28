@@ -1,4 +1,5 @@
 import SMSFormula.RationalAdeleBruhatIntegralLocalProduct
+import SMSFormula.RationalAdeleRankOneAdelicBruhatSummability
 
 /-!
 # The archimedean local integral converges, with a frequency-free bound

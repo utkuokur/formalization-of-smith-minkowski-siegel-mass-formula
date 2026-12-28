@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealChartMeasure
-import SMSFormula.MeasureMapTransport
 
 /-!
 # Compatibility of differential measures on real chart overlaps

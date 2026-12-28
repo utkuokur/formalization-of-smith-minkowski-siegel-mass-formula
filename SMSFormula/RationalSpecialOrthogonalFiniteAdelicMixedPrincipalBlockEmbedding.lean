@@ -1,4 +1,3 @@
-import SMSFormula.MeasureProdComap
 import SMSFormula.RationalSpecialOrthogonalFiniteAdelicMixedPrincipalBlockTransition
 import Mathlib.Topology.Defs.Induced
 

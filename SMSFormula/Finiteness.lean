@@ -1,7 +1,3 @@
-import SMSFormula.Genus
-import SMSFormula.IntegralLatticeCoordinates
-import SMSFormula.GenusDeterminantInvariants
-import SMSFormula.RealMatrixSchurComplement
 import SMSFormula.FinitenessBoundedGram
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Data.Int.Interval
@@ -13,6 +9,7 @@ import Mathlib.Algebra.Order.Round
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.LinearAlgebra.Matrix.Integer
 import Mathlib.Algebra.Order.Star.Real
+import SMSFormula.FinitenessBoundedGramCoordinates
 
 /-!
 # Finiteness results for the Smith–Minkowski–Siegel mass formula

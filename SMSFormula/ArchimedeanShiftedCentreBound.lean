@@ -1,5 +1,4 @@
 import SMSFormula.ArchimedeanShiftedGaussianBound
-import SMSFormula.ShellFixedWidthGaussian
 import SMSFormula.PolarGaussianQuadraticIdentification
 
 /-!

@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDoubledAttainedResidueSubgroup
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceFiberTorsor
 
 /-!
 # Quotient descent for shifted dyadic Cayley residues

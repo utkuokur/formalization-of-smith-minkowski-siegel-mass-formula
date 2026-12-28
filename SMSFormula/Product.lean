@@ -8,8 +8,6 @@ import Mathlib.FieldTheory.Finite.GaloisField
 import Mathlib.GroupTheory.GroupAction.Quotient
 import SMSFormula.MassProductDefinitions
 import SMSFormula.LocalDensity
-import SMSFormula.ArchimedeanMassFactor
-import SMSFormula.MassFormulaProductSide
 import SMSFormula.QuadraticComplement
 
 /-!

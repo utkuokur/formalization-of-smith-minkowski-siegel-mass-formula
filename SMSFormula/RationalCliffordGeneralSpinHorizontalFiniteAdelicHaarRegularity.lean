@@ -1,5 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalBlockHaar
-import SMSFormula.MeasureOpenCover
+import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicLocalCompactness
 
 /-!
 # Haar regularity of the horizontal finite-adelic general Spin measure

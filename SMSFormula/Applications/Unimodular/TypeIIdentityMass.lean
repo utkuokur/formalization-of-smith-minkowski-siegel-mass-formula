@@ -1,5 +1,3 @@
-import SMSFormula.Applications.Unimodular.GenusMass
-import SMSFormula.Applications.Unimodular.DyadicTypeI
 import SMSFormula.Applications.Unimodular.LowRankMass
 import SMSFormula.Applications.Unimodular.GenusClosure.TypeIModEight
 import SMSFormula.Applications.Unimodular.ModEightTransport.NativeTransport

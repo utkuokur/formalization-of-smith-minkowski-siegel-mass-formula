@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalDifferentialCentralExtensionFullAdelic
-import SMSFormula.RationalSpecialOrthogonalFiniteAdelicDifferentialMeasure
 
 /-!
 # Differential SO chart restrictions for the horizontal central extension

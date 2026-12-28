@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinCentralFiberTransport
-import SMSFormula.RationalCliffordGeneralSpinPlacewiseTranslatedDifferentialChart
 
 /-!
 # Topological central-fiber transport across anisotropic presentations

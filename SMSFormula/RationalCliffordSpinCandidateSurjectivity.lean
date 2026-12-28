@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordIteratedReflectionPairLift
-import SMSFormula.RationalCliffordSpinCandidateFinitePresentation
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 

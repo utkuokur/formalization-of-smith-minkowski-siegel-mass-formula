@@ -1,8 +1,4 @@
-import SMSFormula.RationalCliffordSpinCandidateAdelicGeneralSpinQuotientExactness
-import SMSFormula.RationalCliffordSpinCandidateLocalPointMapRestriction
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedFiniteLocal
-import SMSFormula.RationalCliffordSpinCandidateRawDifferentialVolumeProductPrecursor
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicHaar
 
 /-!
 # Canonical assembly of the finite Spin exceptional/tail source

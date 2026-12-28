@@ -1,6 +1,5 @@
 import SMSFormula.QuadraticPadicCayleyOrbitAction
 import SMSFormula.QuadraticPadicIntegralOrbitTransitivity
-import SMSFormula.LocalOrthogonalHaar
 
 /-! The integral orbit of `x_old` at a good place. For a symmetric Gram matrix `F`
 over `ℚ_p` with integral entries, the polar form of `F.toQuadraticMap'` is

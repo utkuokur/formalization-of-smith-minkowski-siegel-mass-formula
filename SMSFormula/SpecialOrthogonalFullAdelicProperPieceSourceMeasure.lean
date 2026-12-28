@@ -1,4 +1,5 @@
 import SMSFormula.SpecialOrthogonalFullAdelicProperPieceCarrier
+import SMSFormula.SpecialOrthogonalFiniteAdelicDifferentialSelectorMass
 
 /-!
 # Source-product measure of one full-adelic proper piece

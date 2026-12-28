@@ -1,10 +1,8 @@
 import SMSFormula.RationalAdeleRankOneEisensteinPoisson
 import SMSFormula.RationalFiniteAdelePeriodCosetDecomposition
-import SMSFormula.RationalAdeleRankOneWeylBruhatAnalyticReduction
 import SMSFormula.AdelicGaussianDualCarrierCore
 import SMSFormula.RationalAdeleDualTestGeometricCovariance
 import SMSFormula.RationalAdeleRankOneEisensteinSiegelWeyl
-import SMSFormula.RationalAdeleRealCuspGaussianFactorization
 import Mathlib.Algebra.Order.Star.Rat
 
 /-!

@@ -1,6 +1,5 @@
 import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.Covering.Quotient
-import SMSFormula.RationalAdeleAdditiveMeasure
 import SMSFormula.RationalIdeleClassTopology
 
 /-!

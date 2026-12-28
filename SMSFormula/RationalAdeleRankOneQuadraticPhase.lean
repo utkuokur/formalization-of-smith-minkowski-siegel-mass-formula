@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleAdditiveQuotientCharacter
-import SMSFormula.RationalAdeleVectorPolarPairing
 import SMSFormula.RationalCliffordGeneralSpinAllRationalShellIndex
 
 /-!

@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductAmbientDensity
-import SMSFormula.MeasureMapTransport
 
 /-!
 # Weighted square-transition measure for the identity north-pole product

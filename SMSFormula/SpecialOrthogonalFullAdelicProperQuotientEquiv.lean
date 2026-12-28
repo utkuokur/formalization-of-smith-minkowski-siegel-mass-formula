@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalFullAdelicProperFundamentalDomain
-import SMSFormula.SpecialOrthogonalConcreteRationalQuotientCarrier
 
 /-!
 # The proper fundamental domain as the concrete `SO` quotient carrier

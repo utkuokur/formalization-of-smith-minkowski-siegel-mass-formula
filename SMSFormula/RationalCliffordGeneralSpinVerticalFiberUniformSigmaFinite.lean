@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalFiberQuotientPeriodized
-import SMSFormula.RationalCliffordGeneralSpinVerticalEquivalence
 import SMSFormula.RationalCliffordGeneralSpinAdelicQuotientMeasurePeriodizedSigmaFinite
 
 /-!

@@ -1,4 +1,5 @@
 import SMSFormula.AdelicGaussianQuaternionBootstrap
+import SMSFormula.AdelicGaussianRankFourSpinFromRankThree
 
 /-!
 # The diagonal block bootstrap for the rank-three Spin base case

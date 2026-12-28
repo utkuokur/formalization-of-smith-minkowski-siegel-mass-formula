@@ -1,7 +1,5 @@
-import SMSFormula.SpecialOrthogonalRealLatticeDifferentialMass
 import SMSFormula.SpecialOrthogonalAdelicDifferentialProperMassRearrangement
 import SMSFormula.RationalSpecialOrthogonalAdelicTangentTopology
-import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolume
 
 /-!
 # Differential normalization certificate for the sound adelic Weil datum

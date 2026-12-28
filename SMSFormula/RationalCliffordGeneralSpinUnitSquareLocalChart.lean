@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordGeneralSpinFieldCentralFiber
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseChartMeasurePrecursor
 import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions

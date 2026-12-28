@@ -1,7 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicRestrictedFamily
-import SMSFormula.RationalAdeleAdditiveMeasure
 import SMSFormula.RationalSpecialOrthogonalFiniteAdelicDifferentialMeasureRegularity
-import SMSFormula.RationalSpecialOrthogonalFullAdelicRealFiniteCarrier
 
 /-!
 # Local compactness of finite-adelic intrinsic general Spin

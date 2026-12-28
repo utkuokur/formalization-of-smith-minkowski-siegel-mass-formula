@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateAlmostEverywhereIntegralLifting
-import SMSFormula.RationalCliffordSpinCandidateLocalPointMapRestriction
 
 /-!
 # Integral comap volume outside the lifting bad set

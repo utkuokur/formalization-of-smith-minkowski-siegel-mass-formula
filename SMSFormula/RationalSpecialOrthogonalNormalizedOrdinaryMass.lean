@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalNormalizedProperMass
-import SMSFormula.ProperMass
 
 /-!
 # Symbolic ordinary mass for the normalized differential datum

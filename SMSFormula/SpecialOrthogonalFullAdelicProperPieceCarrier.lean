@@ -1,4 +1,3 @@
-import SMSFormula.SpecialOrthogonalFiniteAdelicDifferentialSelectorMassSum
 import SMSFormula.SpecialOrthogonalFullAdelicProperDomainCarrier
 
 /-!

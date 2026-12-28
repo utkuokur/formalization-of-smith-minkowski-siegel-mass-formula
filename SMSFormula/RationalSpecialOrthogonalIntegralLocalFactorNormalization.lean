@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalFiniteAdelicMixedPrincipalBlockCarrier
-import SMSFormula.RationalSpecialOrthogonalInvariantDifferentialPlacewiseGroupMeasure
 
 /-!
 # Normalized integral local factors for the rational invariant differential

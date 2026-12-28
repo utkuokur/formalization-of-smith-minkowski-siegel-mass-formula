@@ -1,4 +1,3 @@
-import SMSFormula.MeasureMapCommutingSquare
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralFiniteCarrierTransport
 
 /-!

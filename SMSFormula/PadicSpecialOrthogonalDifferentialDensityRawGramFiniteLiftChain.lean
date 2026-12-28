@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityRawGramAdjacentCorrection
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityRawGramInitialLiftBoundary
 
 /-!
 # Finite compatible raw Gram lift chains

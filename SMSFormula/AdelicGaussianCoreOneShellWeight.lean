@@ -1,5 +1,4 @@
 import SMSFormula.AdelicGaussianOrbitRatioEulerCancelled
-import SMSFormula.AdelicGaussianPolarShellDifferentialScales
 import SMSFormula.ThetaShellWeightElimination
 import SMSFormula.AdelicGaussianCoreDifferentialScales
 

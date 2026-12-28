@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalFullAdelicProperPieceDifferentialMeasure
-import SMSFormula.SpecialOrthogonalFullAdelicDifferentialCosetCovariance
 
 /-!
 # Identification of transported proper-piece and ambient differential measures

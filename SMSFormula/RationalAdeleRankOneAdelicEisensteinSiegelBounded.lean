@@ -1,6 +1,4 @@
 import SMSFormula.RationalAdeleRankOneAdelicBruhatSummability
-import SMSFormula.RationalAdeleRankOneEisensteinSiegelFunctional
-import SMSFormula.RationalAdeleAdditiveQuotient
 
 /-!
 # A uniform bound for the adelic rank-one cusp functional

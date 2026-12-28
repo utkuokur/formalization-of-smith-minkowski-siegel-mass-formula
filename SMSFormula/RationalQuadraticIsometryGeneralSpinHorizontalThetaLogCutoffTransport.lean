@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinHorizontalThetaTransport
-import SMSFormula.RationalCliffordGeneralSpinQuotientLogCutoff
 
 /-!
 # Logarithmic shell-theta cutoff transport

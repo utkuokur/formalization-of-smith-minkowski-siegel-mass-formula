@@ -1,4 +1,5 @@
 import SMSFormula.IntegralQuadraticFormDyadicLocalFactor
+import SMSFormula.MassFormulaProductSide
 
 /-!
 # Direct all-prime products for integral quadratic forms

@@ -1,4 +1,5 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductJacobianNormalization
+import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleCone
 
 /-!
 # Pointwise derivative of the identity north-pole product

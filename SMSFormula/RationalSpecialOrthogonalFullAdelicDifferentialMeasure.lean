@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalFiniteAdelicDifferentialMeasureRegularity
-import SMSFormula.RationalSpecialOrthogonalFullAdelicRealFiniteCarrier
 import Mathlib.MeasureTheory.Measure.Regular
 
 /-!

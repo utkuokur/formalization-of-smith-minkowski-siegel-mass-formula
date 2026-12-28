@@ -1,6 +1,5 @@
 import SMSFormula.RationalSpecialOrthogonalNormalizedOrdinaryMass
 import SMSFormula.RationalSpecialOrthogonalNormalizedTamagawaNumber
-import SMSFormula.SpecialOrthogonalRealLatticeDifferentialMass
 
 /-!
 # Evaluate normalized ordinary mass

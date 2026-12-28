@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleResidueTubeDecomposition
-import SMSFormula.RationalFiniteAdeleHaarScaling
 
 /-!
 # The tube limit of every standard finite factor

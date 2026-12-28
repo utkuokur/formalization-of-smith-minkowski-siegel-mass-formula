@@ -3,6 +3,7 @@ import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
 
 /-!
 # Finite rational coordinates for the Clifford algebra

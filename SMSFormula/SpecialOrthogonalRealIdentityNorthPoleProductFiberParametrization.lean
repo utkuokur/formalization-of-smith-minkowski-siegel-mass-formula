@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductHigherDifferentialMeasureComparison
-import SMSFormula.SpecialOrthogonalRealIdentityFiberProbability
 
 /-!
 # Local identity north-pole product as a last-column fiber parametrization

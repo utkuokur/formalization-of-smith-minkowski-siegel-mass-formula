@@ -1,8 +1,4 @@
 import SMSFormula.AdelicGaussianResidueRestrictedReplacement
-import SMSFormula.RationalAdeleArchimedeanLocalIntegralValue
-import SMSFormula.RationalAdeleArchimedeanGaussianRepresentation
-import SMSFormula.RationalAdeleRankOneAdelicBruhatFactorization
-import SMSFormula.PolarGaussianQuadraticIdentification
 
 /-!
 # The archimedean density of the orbit test, in closed form

@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseSpinorNormContinuity
-import SMSFormula.RationalSpecialOrthogonalInvariantDifferentialPlacewiseGroupMeasure
 
 /-!
 # Placewise chart measures for the Spin candidate

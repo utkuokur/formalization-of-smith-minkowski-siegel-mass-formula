@@ -1,6 +1,6 @@
 import SMSFormula.AdelicGaussianRankFourLatticeShell
 import SMSFormula.RationalLatticeRowLimitIdentification
-import SMSFormula.RationalAdeleSingularSeriesRepresentation
+import SMSFormula.RationalAdeleOrderedStandardAggregate
 
 /-!
 # The lattice-side aggregate of the rank-four shell densities (the `ρ_Φ` half of `hE`)

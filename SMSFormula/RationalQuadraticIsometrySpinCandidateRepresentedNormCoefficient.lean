@@ -1,6 +1,5 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateCrossWitnessCoefficient
 import SMSFormula.RationalCliffordGeneralSpinAllRationalShellTonelli
-import SMSFormula.RationalCliffordSpinCandidateOnoRelativeTamagawaData
 
 /-!
 # Section-free represented-norm Spin coefficients

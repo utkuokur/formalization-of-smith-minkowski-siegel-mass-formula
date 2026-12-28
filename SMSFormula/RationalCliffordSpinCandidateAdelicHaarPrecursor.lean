@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicLocalCompactness
-import SMSFormula.SpecialOrthogonalFullAdelicDifferentialMeasurableWeilQuotient
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 
 /-!

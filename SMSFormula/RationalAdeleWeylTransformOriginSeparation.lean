@@ -1,6 +1,4 @@
 import SMSFormula.RationalAdeleWeylTransformThetaFiniteness
-import SMSFormula.RationalCliffordGeneralSpinCutoffNormalizedStandardTest
-import SMSFormula.RationalAdeleRankOneBruhatFactorization
 
 /-!
 # The standard test and its Weyl transform are not self-dual at the origin

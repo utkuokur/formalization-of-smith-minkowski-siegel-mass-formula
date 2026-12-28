@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordSpinDiagonalBlockGroup
 import SMSFormula.RationalCliffordSpinCandidateCanonicalRightQuotient
-import SMSFormula.RationalCliffordSpinCandidateRawDifferentialVolumeProductPrecursor
 
 /-!
 # The block quotient volume is the square

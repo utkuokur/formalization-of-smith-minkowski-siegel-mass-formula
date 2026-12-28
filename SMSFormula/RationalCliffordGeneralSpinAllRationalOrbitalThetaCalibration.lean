@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateRepresentedNormNormalizedContribution
-import SMSFormula.RationalQuadraticIsometrySpinCandidateRepresentedNormCoefficient
 
 /-!
 # Section-free orbital calibration of the normalized quotient theta

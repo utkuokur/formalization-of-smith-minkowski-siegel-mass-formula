@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleVectorComplexGaussianTheta
 import SMSFormula.RationalAdeleVectorPeriodicGaussianReparametrized
 import SMSFormula.RationalFiniteAdeleQuadraticGaussRectangularQuotient
 

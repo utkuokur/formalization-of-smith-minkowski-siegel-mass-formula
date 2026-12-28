@@ -1,4 +1,5 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductCompositionTangent
+import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductSplitDensity
 
 /-!
 # Basis-level centered composition of the identity north-pole product

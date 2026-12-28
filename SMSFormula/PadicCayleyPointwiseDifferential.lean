@@ -1,5 +1,4 @@
 import SMSFormula.PadicCayleyIdentityDifferential
-import SMSFormula.PadicCayleyTangentModulus
 
 /-!
 # Pointwise differential of the ambient p-adic Cayley map

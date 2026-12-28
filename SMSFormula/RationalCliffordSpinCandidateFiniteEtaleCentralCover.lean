@@ -1,11 +1,8 @@
-import SMSFormula.RationalCliffordSpinCandidateCanonicalMapIso
 import Mathlib.RingTheory.Etale.Field
 import Mathlib.RingTheory.Etale.Kaehler
 import SMSFormula.RationalCliffordSpinCandidateFppf
 import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import SMSFormula.RationalCliffordSpinCandidateKernelMuTwo
-import SMSFormula.RationalCliffordSpinCandidateSurjectivity
 import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import Mathlib.AlgebraicGeometry.Morphisms.Finite
 

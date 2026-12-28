@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateCoordinates
-import SMSFormula.RationalSpecialOrthogonalGroupScheme
 
 /-!
 # The affine Clifford--Spin candidate and its morphism to `SO`

@@ -1,7 +1,5 @@
 import SMSFormula.IntegralQuadraticFormProduct
 import SMSFormula.IntegralQuadraticFormMassTransportSymbolic
-import SMSFormula.MassFormulaProductSide
-import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolume
 import SMSFormula.RationalSpecialOrthogonalCorrectedBadPrimeProduct
 
 /-!

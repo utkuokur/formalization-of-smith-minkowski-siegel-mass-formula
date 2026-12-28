@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinLatticeFiniteAdelicSimilitude
-import SMSFormula.RationalCliffordGeneralSpinLatticeRealSimilitude
 
 /-!
 # Full-adelic similitudes of the lattice intrinsic general-Spin group

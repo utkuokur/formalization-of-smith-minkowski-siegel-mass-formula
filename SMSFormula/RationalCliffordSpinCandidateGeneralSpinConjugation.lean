@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalEquivalence
-import SMSFormula.RationalCliffordSpinCandidateAdelicLeftQuotientTopology
 
 /-!
 # Conjugation of represented Spin by intrinsic general Spin

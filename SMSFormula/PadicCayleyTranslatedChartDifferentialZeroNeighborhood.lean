@@ -1,5 +1,4 @@
 import SMSFormula.PadicCayleyTranslatedChartDifferentialLocalConstancy
-import SMSFormula.SkewAdjointPadicCoordinateBallBasis
 
 /-!
 # A zero-centered coordinate ball of constant corrected Cayley density

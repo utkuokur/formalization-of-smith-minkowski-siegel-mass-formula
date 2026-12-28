@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalFiberKernel
-import SMSFormula.RationalCliffordGeneralSpinVerticalParametrization
 import SMSFormula.RationalCliffordSpinCandidateGeneralSpinConjugationMeasure
 
 /-!

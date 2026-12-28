@@ -1,5 +1,4 @@
 import SMSFormula.Applications.Unimodular.StableIdentityComparison.SeedNativeAdapter
-import SMSFormula.Applications.Unimodular.StableIdentityComparison.SeedNormAdapter
 import SMSFormula.StandardAxiomsGuard
 
 /-!

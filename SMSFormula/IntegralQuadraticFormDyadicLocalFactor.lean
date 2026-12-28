@@ -1,5 +1,4 @@
 import SMSFormula.IntegralQuadraticFormDyadicDepthShift
-import SMSFormula.PadicCayleyTangentNorm
 
 /-!
 # Direct local factor of the integral quadratic form at the dyadic prime

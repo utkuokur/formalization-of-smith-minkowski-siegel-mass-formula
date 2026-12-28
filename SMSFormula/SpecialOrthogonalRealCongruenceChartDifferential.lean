@@ -1,4 +1,3 @@
-import SMSFormula.SpecialOrthogonalRealCongruenceChartOverlap
 import SMSFormula.SkewAdjointRealCongruenceCompatibility
 
 /-!

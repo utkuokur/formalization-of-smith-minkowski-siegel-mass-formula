@@ -1,7 +1,6 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedPeriodizedRestriction
 import SMSFormula.RationalCliffordGeneralSpinHorizontalQuotientScalar
 import SMSFormula.RationalCliffordSpinCandidateLatticeCofinalRawBlockScaleComparison
-import SMSFormula.RationalCliffordGeneralSpinCrossedCutoffExtraction
 
 /-!
 # The common compact-unit cutoff for the lattice Spin--SO comparison

@@ -1,4 +1,5 @@
 import SMSFormula.AdelicGaussianOneShellWeightRational
+import SMSFormula.RationalQuadraticIsometryGeneralSpinHaarModulus
 
 /-!
 # The rational archimedean shell factor through the product formula

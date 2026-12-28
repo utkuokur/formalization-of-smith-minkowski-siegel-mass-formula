@@ -1,6 +1,4 @@
-import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorNormUnitValued
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseSpinorNormContinuity
-import SMSFormula.RationalSpecialOrthogonalFiniteAdelicRestrictedFamilyCarrier
 import SMSFormula.RationalCliffordIteratedReflectionPairLift
 
 /-!

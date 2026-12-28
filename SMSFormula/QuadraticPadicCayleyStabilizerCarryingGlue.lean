@@ -1,4 +1,3 @@
-import SMSFormula.QuadraticPadicCayleyStabilizerAtlasGlueMass
 import SMSFormula.RationalAdeleFiniteLocalReplacementOrbitBridge
 
 /-!

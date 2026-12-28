@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateMass
-import SMSFormula.SkewAdjointPadicElementaryCoordinateMeasureScale
 import SMSFormula.PadicSpecialOrthogonalDifferentialBadPrimeFiniteReductionBoundary
 
 /-!

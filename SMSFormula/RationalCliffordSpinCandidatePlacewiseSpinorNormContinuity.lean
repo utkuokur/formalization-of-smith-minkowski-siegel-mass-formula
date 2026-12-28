@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordSpinCandidateSpinorNormKernel
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseImageOpennessPrecursor
-import SMSFormula.RationalTernaryHasseMinkowski
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.Topology.Algebra.Group.Quotient
 import Mathlib.Topology.Compactness.Lindelof

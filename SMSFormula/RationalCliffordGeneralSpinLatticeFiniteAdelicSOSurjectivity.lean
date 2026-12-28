@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinLatticeIntegralSimilitude
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicRestrictedFamily
 
 /-!
 # Finite-adelic surjectivity of lattice general Spin onto special orthogonal

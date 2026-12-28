@@ -1,5 +1,4 @@
 import SMSFormula.AdelicGaussianOrbitRatioChartData
-import SMSFormula.QuadraticPadicCayleyIdentityChartData
 
 /-!
 # The orbit Riesz ratio with the chart packages discharged

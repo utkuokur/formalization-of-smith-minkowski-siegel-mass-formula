@@ -1,4 +1,3 @@
-import SMSFormula.CompactOrbitComparison
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 

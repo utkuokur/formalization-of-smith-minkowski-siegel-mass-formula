@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRationalAdelicWeilCarrierTransport
-import SMSFormula.AdelicProperFinitePresentation
 
 /-!
 # Full-adelic carrier of the proper finite transversal

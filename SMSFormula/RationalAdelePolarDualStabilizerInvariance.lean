@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleRankOneWeilGenerators
 import SMSFormula.RationalCliffordGeneralSpinThetaCutoffDomination
 
 /-!

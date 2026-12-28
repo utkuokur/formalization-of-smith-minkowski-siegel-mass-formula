@@ -1,5 +1,4 @@
 import SMSFormula.RationalFiniteAdeleStandardFamilyCovariance
-import SMSFormula.RationalFiniteAdeleIntegralLatticeFiniteQuotient
 
 /-!
 # Scale normalization of the standard compact family

@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicMixedPrincipalBlockCylinderMeasure
-import SMSFormula.MeasurePiScale
 
 /-!
 # Transition scalars for mixed finite-adelic principal blocks

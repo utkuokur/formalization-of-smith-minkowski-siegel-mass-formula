@@ -1,4 +1,3 @@
-import SMSFormula.RationalQuadraticIsometrySpinCandidateRepresentedNormOneShellCalibration
 import SMSFormula.RationalCliffordGeneralSpinRelativeUnitCutoff
 
 /-!

@@ -1,8 +1,6 @@
 import SMSFormula.PadicCayleyTranslatedChartOverlapTangent
 import SMSFormula.PadicCayleyTranslatedChartJacobian
-import SMSFormula.PadicCayleyLeftTrivializedDetInverse
 import SMSFormula.PadicCayleyLeftTrivializedInverseModulus
-import SMSFormula.PadicCayleyTangentModulus
 
 /-!
 # Determinants and Jacobians of translated p-adic Cayley overlaps

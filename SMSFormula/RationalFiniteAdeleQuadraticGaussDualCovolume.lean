@@ -1,5 +1,4 @@
 import SMSFormula.RationalFiniteAdeleQuadraticGaussDualPeriodicity
-import SMSFormula.RationalAdeleRationalMatrixHaar
 
 /-!
 # The exact polar-dual covolume and denominator index

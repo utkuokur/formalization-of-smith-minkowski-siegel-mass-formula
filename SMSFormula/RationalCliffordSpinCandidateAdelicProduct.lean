@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateTopologicalGroup
-import SMSFormula.RationalSpecialOrthogonalFullAdelicRealFiniteCarrier
 
 /-!
 # Real/finite product splitting for full-adelic Spin-candidate points

@@ -1,5 +1,4 @@
 import SMSFormula.SkewSymmetricGeneralCongruenceCharacter
-import SMSFormula.SpecialOrthogonalRealFormCongruenceHaarScalarCancellation
 
 /-!
 # The real special-orthogonal adjoint determinant

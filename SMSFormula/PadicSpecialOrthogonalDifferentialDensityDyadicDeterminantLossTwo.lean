@@ -1,6 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceScaledCayley
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicFormCoordinateMass
-import SMSFormula.PadicSpecialOrthogonalDifferentialSignSeparatedDensityDepth
 
 /-!
 # Multiplication by two on the enlarged dyadic determinant-loss carrier

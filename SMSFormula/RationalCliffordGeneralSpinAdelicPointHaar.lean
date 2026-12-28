@@ -1,6 +1,5 @@
 import SMSFormula.RationalAdeleOrthogonalFourierCovariance
 import SMSFormula.RationalCliffordGeneralSpinQuadraticValueInvariant
-import SMSFormula.RationalAdeleRationalMatrixHaar
 
 /-!
 # The full-adelic acting group preserves both the coordinate Haar and the value

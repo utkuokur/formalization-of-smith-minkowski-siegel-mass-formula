@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleGeometricCovariance
-import SMSFormula.RationalCliffordGeneralSpinComplexThetaBound
 import SMSFormula.RationalCliffordGeneralSpinComplexCutoffIntegral
 
 /-!

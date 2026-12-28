@@ -1,5 +1,6 @@
 import SMSFormula.BinaryDedekindLValue
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import SMSFormula.ArchimedeanMassFactor
 
 /-!
 # The actual binary density product and its finite remaining identity

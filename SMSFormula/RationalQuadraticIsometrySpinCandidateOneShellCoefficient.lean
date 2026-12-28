@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellHorizontalThetaDensity
 import SMSFormula.RationalCliffordGeneralSpinAllRationalShellIndex
-import SMSFormula.RationalQuadraticIsometrySpinCandidateFiniteCarrierTransport
 import SMSFormula.RationalCliffordSpinCandidateRawNormalizationUniqueness
 
 /-!

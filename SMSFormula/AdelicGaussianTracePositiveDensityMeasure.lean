@@ -1,4 +1,3 @@
-import SMSFormula.AdelicGaussianFiberDetermination
 import SMSFormula.AdelicGaussianFiberOrbitalComparison
 import SMSFormula.AdelicGaussianResidueRestrictedReplacement
 

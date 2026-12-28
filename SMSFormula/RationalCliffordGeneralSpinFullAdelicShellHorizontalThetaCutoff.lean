@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellOneShellCalibration
-import SMSFormula.RationalCliffordGeneralSpinHorizontalFundamentalDomainComparison
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!

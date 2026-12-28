@@ -1,5 +1,6 @@
 import SMSFormula.AdelicGaussianOneShellWeightRational
 import SMSFormula.AdelicGaussianCoreOneShellWeight
+import SMSFormula.AdelicGaussianRealShellFactor
 
 /-!
 # The rational one-shell weight for every nonnegative core test

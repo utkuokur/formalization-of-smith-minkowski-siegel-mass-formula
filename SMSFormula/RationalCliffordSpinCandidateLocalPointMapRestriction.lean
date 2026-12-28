@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseFiniteSheetHaar
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicMixedPrincipalBlockCylinderMeasure
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

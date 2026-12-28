@@ -1,7 +1,4 @@
-import SMSFormula.InfinitePiSubtypeProdPartition
-import SMSFormula.RationalCliffordGeneralSpinHorizontalIntegralSOMarginal
 import SMSFormula.RationalCliffordGeneralSpinHorizontalCentralExtensionCylinder
-import SMSFormula.RationalIdeleDifferentialExceptionalTailMeasure
 
 /-!
 # The normalized good horizontal GSpin factor projects to normalized ideles

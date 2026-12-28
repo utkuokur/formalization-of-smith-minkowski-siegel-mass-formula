@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicAdmissiblePrincipalBlockTopology
 import SMSFormula.RationalCliffordSpinCandidateIntegralLocalFactorNormalization
 import SMSFormula.InfinitePiSubtypeProdPartition
 

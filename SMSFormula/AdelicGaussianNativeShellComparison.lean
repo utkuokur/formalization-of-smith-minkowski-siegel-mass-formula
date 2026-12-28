@@ -1,7 +1,5 @@
 import SMSFormula.AdelicGaussianFiberOrbitalComparison
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellRegular
-import SMSFormula.RationalQuadraticIsometryGeneralSpinFullAdelicShellMeasureTransport
-import SMSFormula.RationalCliffordGeneralSpinLatticeFullAdelicSOSurjectivity
 
 /-!
 # Native orbital comparison on a supplied complement presentation

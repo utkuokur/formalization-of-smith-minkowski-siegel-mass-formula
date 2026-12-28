@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalFiniteAdelicMeasure
-import SMSFormula.RationalCliffordGeneralSpinHorizontalGenuinePrincipalBlockMeasure
 import SMSFormula.RationalCliffordGeneralSpinBlockIntrinsicPoint
 
 /-!

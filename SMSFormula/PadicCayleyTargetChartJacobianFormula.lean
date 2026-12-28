@@ -1,5 +1,6 @@
 import SMSFormula.PadicCayleyTargetChartCoordinateComparison
 import SMSFormula.SkewSymmetricMatrixBasis
+import SMSFormula.PadicCayleyTangentModulus
 
 /-!
 # Explicit Jacobian density on the p-adic Cayley target chart

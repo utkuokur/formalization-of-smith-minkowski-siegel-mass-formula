@@ -1,10 +1,7 @@
 import SMSFormula.HaarMeasureTwoSheetLocalHomeomorph
-import SMSFormula.MeasureInversionTransport
-import SMSFormula.RationalCliffordSpinCandidateKernelMuTwo
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseHaar
-import SMSFormula.RationalCliffordSpinCandidatePlacewiseSpinorNormContinuity
-import SMSFormula.RationalSpecialOrthogonalFiniteAdelicDifferentialUnimodular
 import SMSFormula.RationalSpecialOrthogonalFullAdelicDifferentialUnimodular
+import SMSFormula.RationalCliffordSpinCandidateRankTwoInvolution
 
 /-!
 # Placewise unimodularity of the Clifford--Spin candidate

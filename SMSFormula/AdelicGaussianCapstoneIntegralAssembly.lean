@@ -1,8 +1,6 @@
 import SMSFormula.AdelicGaussianCapstoneSimpleInputs
 import SMSFormula.AdelicGaussianCapstoneLocalOrbitMassData
 import SMSFormula.AdelicGaussianIntegralRepresentativeShells
-import SMSFormula.AdelicGaussianSpinTamagawaShellComparison
-import SMSFormula.RationalAdeleShellRepresentationNumber
 
 /-!
 # The theta–Tamagawa identity at an integral representative

@@ -1,5 +1,4 @@
 import SMSFormula.RationalFiniteAdeleStandardFamilyIntegerCongruence
-import SMSFormula.RationalAdeleVectorComplexGaussianTheta
 
 /-!
 # The integer congruence-class sum as a centered matrix theta sum

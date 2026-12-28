@@ -1,5 +1,4 @@
 import SMSFormula.RationalFiniteAdeleStandardFamilyRationalDiagonal
-import SMSFormula.RationalAdeleVectorPolarThetaSpecialization
 import SMSFormula.RationalAdeleRealCuspGaussianMajorant
 
 /-!

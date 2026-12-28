@@ -1,7 +1,5 @@
-import SMSFormula.AdelicGaussianRankFourSpinFromRankThree
 import SMSFormula.RationalLatticeQuaternionComplementSimilarity
 import SMSFormula.RationalQuadraticIsometrySpinCandidateCrossWitnessCoefficient
-import SMSFormula.RationalCliffordSpinCandidateRawQuotientVolumePositive
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!

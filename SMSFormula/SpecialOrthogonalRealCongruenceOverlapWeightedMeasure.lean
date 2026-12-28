@@ -1,4 +1,3 @@
-import SMSFormula.MeasureMapTransport
 import SMSFormula.SpecialOrthogonalRealCongruenceOverlapAmbientCocycle
 
 /-!

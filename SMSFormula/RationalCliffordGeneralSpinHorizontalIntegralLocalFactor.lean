@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinPlacewiseHorizontalHaar
 import SMSFormula.RationalCliffordGeneralSpinLatticeIntegralSimilitude
-import SMSFormula.AdelicDoubleCosets
 
 /-!
 # Normalized horizontal integral factors for local general Spin

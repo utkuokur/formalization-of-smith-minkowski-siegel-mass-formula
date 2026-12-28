@@ -1,4 +1,3 @@
-import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleConeRadialSector
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleLocalInverse
 import SMSFormula.SpecialOrthogonalRealIdentityTangentDetFactorization
 

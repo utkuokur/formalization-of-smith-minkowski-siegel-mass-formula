@@ -1,4 +1,3 @@
-import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductSplitDensity
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductHigherDensity
 
 /-!

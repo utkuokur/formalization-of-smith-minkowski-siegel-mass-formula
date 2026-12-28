@@ -1,4 +1,3 @@
-import SMSFormula.FiniteOrthogonalGroupStandardModelTransport
 import SMSFormula.FiniteOrthogonalGroupIdentityOrder
 
 /-!

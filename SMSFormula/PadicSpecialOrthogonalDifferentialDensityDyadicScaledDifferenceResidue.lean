@@ -1,6 +1,5 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicRelativeFactorStability
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDoubledAttainedResidue
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicPredecessorTranslation
 
 /-!
 # Halving relative scaled dyadic Cayley differences

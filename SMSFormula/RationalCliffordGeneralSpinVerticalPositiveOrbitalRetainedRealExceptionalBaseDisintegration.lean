@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedTailSimilitudeDisintegration
-import SMSFormula.RationalRealUnitSquareBranchChangeOfVariables
 
 /-!
 # Disintegrate the retained real and exceptional idelic base

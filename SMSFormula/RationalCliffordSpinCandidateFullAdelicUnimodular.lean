@@ -1,4 +1,3 @@
-import SMSFormula.MeasureInversionTransport
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicUnimodular
 import SMSFormula.RationalCliffordSpinCandidateFullAdelicHaar
 

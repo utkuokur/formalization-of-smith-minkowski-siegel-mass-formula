@@ -1,5 +1,3 @@
-import SMSFormula.InfinitePiSubtypeProdPartition
-import SMSFormula.MeasureInversionTransport
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicHaar
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseUnimodular
 

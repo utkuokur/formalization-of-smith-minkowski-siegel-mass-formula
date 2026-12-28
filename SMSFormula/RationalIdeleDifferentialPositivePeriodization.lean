@@ -1,5 +1,4 @@
 import SMSFormula.RationalIdeleDifferentialPositiveWeil
-import SMSFormula.AdelicPeriodization
 
 /-!
 # Ambient periodization on positive rational idèles

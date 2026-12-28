@@ -1,6 +1,4 @@
 import SMSFormula.SkewAdjointPadicElementaryCoordinateBall
-import SMSFormula.SkewAdjointPadicElementaryCoordinateMeasureTransport
-import SMSFormula.SkewAdjointPadicUniformCoordinateBallMeasure
 
 /-!
 # Haar mass of form-adapted p-adic uniform coordinate balls

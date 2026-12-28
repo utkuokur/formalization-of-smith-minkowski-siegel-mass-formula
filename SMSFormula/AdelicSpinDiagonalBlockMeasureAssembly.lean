@@ -1,6 +1,5 @@
 import SMSFormula.AdelicSpinDiagonalBlockQuotientVolume
 import SMSFormula.AdelicSpinFiniteBlockCylinder
-import SMSFormula.HaarMeasureEqOfApplyEq
 
 /-!
 # The adelic block measure identity from local identities

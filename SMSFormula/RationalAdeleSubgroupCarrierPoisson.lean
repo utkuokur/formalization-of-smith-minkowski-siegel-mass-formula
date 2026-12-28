@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleCompactOpenCosetPoisson
-import SMSFormula.RationalFiniteAdeleStandardFamilySpanning
 
 /-!
 # Poisson for the Gaussian times the indicator of a sandwiched subgroup

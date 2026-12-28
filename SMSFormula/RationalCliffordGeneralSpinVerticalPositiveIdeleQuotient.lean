@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalRationalDiagonalReindexing
-import SMSFormula.RationalCliffordGeneralSpinLatticeAdelicSimilitudeExactness
 
 /-!
 # Positive-idèle quotient for the vertical GSpin disintegration

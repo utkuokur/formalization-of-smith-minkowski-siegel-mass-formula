@@ -1,6 +1,5 @@
 import SMSFormula.RationalAdeleRankOnePolarGaussianLatticeFourierSquare
 import SMSFormula.RationalAdeleRealCuspGaussianFactorization
-import SMSFormula.RationalAdeleVectorComplexGaussianTheta
 
 noncomputable section
 

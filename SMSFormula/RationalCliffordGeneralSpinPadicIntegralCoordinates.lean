@@ -1,6 +1,5 @@
 import SMSFormula.PadicIntegralUnitsSubgroup
 import SMSFormula.RationalCliffordGeneralSpinLocalCompactness
-import SMSFormula.RationalSpecialOrthogonalIntegralLocalFactorNormalization
 
 /-!
 # Compact-open integral coordinates in local intrinsic general Spin

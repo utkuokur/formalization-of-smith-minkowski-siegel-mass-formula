@@ -1,5 +1,4 @@
 import SMSFormula.RationalLatticeCosetGroupedBound
-import SMSFormula.RationalAdeleSingularSeriesLocalDensity
 import Mathlib.NumberTheory.EulerProduct.Basic
 
 /-!

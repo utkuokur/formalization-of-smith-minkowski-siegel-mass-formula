@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticFppfRootCover
-import SMSFormula.RationalCliffordSpinCandidatePointData
 import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
 import Mathlib.LinearAlgebra.Reflection
 

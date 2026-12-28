@@ -1,5 +1,5 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicScaledDifferenceResidue
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDoubledAttainedResidueCardinality
+import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceForwardCayley
 
 /-!
 # The doubled attained dyadic residues as an additive subgroup

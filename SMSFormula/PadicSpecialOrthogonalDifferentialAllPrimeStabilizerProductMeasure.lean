@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialNormalizedStabilizerProductMeasure
-import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolume
 
 /-!
 # Absolutely scaled all-prime differential stabilizer product measure

@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductTransition
-import SMSFormula.SpecialOrthogonalRealIdentityTangentMeasure
 
 /-!
 # Change of variables for the identity north-pole product transition

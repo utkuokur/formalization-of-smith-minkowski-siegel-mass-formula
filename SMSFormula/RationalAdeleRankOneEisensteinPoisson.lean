@@ -1,8 +1,9 @@
 import Mathlib.Analysis.Fourier.PoissonSummation
 import SMSFormula.RationalFiniteAdeleIntegralCosetDecomposition
 import SMSFormula.RationalAdeleZeroFrequencyVanishing
-import SMSFormula.RationalAdeleBruhatIntegralLocalProduct
 import SMSFormula.RationalAdeleRankOneEisensteinFourierDensity
+import SMSFormula.RationalAdeleRankOneEisensteinSiegelFunctional
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Rank-one adelic Poisson summation for the Eisenstein aggregate at the identity

@@ -1,4 +1,5 @@
 import SMSFormula.Applications.Examples.TernaryElevenBlock
+import SMSFormula.Applications.Examples.TernaryDyadicQuotient
 
 /-! Exact residue-layer arithmetic and the actual affine block lift at 11. -/
 

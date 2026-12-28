@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleRankOneAdelicEisensteinSiegelIntegrable
-import SMSFormula.RationalAdeleAdditiveQuotientCharacter
 
 noncomputable section
 

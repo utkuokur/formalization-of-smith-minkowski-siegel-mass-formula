@@ -1,6 +1,5 @@
 import SMSFormula.Applications.Examples.TernaryElevenSymmetricFiber
 import SMSFormula.Product
-import SMSFormula.Applications.Examples.TernaryDyadicQuotient
 
 /-! The actual nonsingular binary block and its derivative coefficient at 11. -/
 

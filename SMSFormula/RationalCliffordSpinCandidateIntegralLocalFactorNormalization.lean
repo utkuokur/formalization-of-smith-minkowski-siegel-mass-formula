@@ -1,6 +1,4 @@
-import SMSFormula.RationalCliffordSpinCandidateLocalCompactnessPrecursor
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseHaar
-import SMSFormula.AdelicDoubleCosets
 
 /-!
 # Normalized integral local factors for the Clifford--Spin candidate

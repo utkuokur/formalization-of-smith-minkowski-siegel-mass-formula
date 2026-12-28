@@ -1,7 +1,5 @@
 import SMSFormula.RationalAdeleAdelicBruhatL1Class
 import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeNonnegative
-import SMSFormula.RationalAdeleRankOneFiniteOnlyDilationBruhat
-import SMSFormula.RationalAdeleElementaryGaussianFourier
 
 /-!
 # The value pushforward determines the adelic Bruhat coefficient

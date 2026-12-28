@@ -1,9 +1,6 @@
 import SMSFormula.MathlibQuadraticForm
 import SMSFormula.IntegralQuadraticFormPositiveRank
-import SMSFormula.IntegralQuadraticFormFinal
-import SMSFormula.IntegralQuadraticFormExplicitFinal
 import SMSFormula.IntegralQuadraticFormGenusScaling
-import SMSFormula.MassProductConvergence
 import SMSFormula.StandardAxiomsGuard
 
 /-!

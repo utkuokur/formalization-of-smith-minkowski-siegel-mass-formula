@@ -1,5 +1,3 @@
-import SMSFormula.RationalCliffordSpinCandidateLocalPointMapRestriction
-import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorNormUnitValued
 import SMSFormula.RationalCliffordSpinCandidateRawDifferentialVolumeProductConvergence
 
 /-!

@@ -1,6 +1,4 @@
 import SMSFormula.RationalAdeleVectorPolarGaussian
-import SMSFormula.RationalFiniteAdeleVectorPolarDualLattice
-import SMSFormula.RationalAdeleCoordinateElementaryFourier
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!

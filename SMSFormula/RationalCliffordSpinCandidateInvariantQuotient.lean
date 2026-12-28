@@ -1,7 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateInvariantFlatness
-import SMSFormula.RationalCliffordSpinCandidateFinitePresentation
-import SMSFormula.RationalCliffordSpinCandidateSurjectivity
-import SMSFormula.RationalCliffordSpinCandidateTorsorPoints
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite

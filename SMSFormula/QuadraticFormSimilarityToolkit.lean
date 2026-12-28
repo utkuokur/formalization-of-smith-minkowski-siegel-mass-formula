@@ -1,6 +1,4 @@
 import Mathlib.Algebra.Quaternion
-import SMSFormula.QuadraticCartanDieudonneOrthogonal
-import SMSFormula.RationalQuadraticSpaceAnisotropicDecomposition
 import SMSFormula.RationalCliffordGeneralSpinAllRationalShellTonelli
 
 /-!

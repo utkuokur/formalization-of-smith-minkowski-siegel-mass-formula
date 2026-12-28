@@ -1,5 +1,4 @@
 import SMSFormula.Applications.Examples.BinaryInstantiation
-import SMSFormula.ArchimedeanMassFactorValues
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
 /-! Concrete special values for the product computations of the ternary example.  The

@@ -1,9 +1,4 @@
-import SMSFormula.AdelicGaussianOrbitRatioEulerCancelled
 import SMSFormula.AdelicGaussianPolarShellDifferentialScales
-import SMSFormula.ThetaShellWeightElimination
-import SMSFormula.AdelicGaussianRealShellFactor
-import SMSFormula.RationalCliffordGeneralSpinHorizontalOrbitMassValue
-import SMSFormula.RationalQuadraticIsometryGeneralSpinFiniteAdelicHaarFactor
 
 /-!
 # The explicit shell weight with a rational archimedean factor

@@ -1,9 +1,9 @@
 import SMSFormula.PadicSpinDiagonalBlockLocal
 import SMSFormula.BlockCayleyLinearization
 import SMSFormula.PadicUnitHaarLinearImage
-import SMSFormula.UltrametricApproximatesLinearImage
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import SMSFormula.HaarMeasureEqOfApplyEq
+import SMSFormula.SkewAdjointPadicElementaryCoordinateFormula
 
 /-!
 # The local block measure identity at a finite place

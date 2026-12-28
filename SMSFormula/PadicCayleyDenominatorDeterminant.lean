@@ -1,4 +1,3 @@
-import SMSFormula.PadicCayleyDenominatorConjugation
 import SMSFormula.SkewSymmetricPadicGeneralCongruenceCharacter
 
 /-!

@@ -1,7 +1,5 @@
 import SMSFormula.AdelicGaussianCapstoneIntegralAssembly
 import SMSFormula.AdelicGaussianLowRankSpinTamagawa
-import SMSFormula.RationalCliffordGeneralSpinRelativeUnitCutoff
-import SMSFormula.RationalCliffordSpinCandidateRawQuotientVolumePositive
 
 /-!
 # `τ(SO) = 2` in every rank `≥ 4` from the rank-four Spin base case

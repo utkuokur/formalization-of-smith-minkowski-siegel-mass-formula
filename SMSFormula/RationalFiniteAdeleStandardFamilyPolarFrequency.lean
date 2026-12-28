@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleCongruenceClassPoisson
-import SMSFormula.RationalAdeleRealFiniteTensorOperators
 import SMSFormula.RationalFiniteAdeleQuadraticGaussAnnihilatorContainment
 
 /-!

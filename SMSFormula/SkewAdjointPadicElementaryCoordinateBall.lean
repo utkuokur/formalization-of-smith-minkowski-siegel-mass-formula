@@ -1,5 +1,4 @@
 import SMSFormula.SkewAdjointPadicElementaryCoordinateFormula
-import SMSFormula.SkewAdjointPadicCoordinateBallTopology
 
 /-!
 # Form-adapted p-adic uniform coordinate balls

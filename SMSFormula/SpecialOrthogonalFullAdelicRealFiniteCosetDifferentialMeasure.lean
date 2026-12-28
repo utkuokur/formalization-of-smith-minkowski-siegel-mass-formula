@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalFullAdelicRealFiniteCosetTransport
-import SMSFormula.SpecialOrthogonalFullAdelicRealFiniteDifferentialStabilizerMeasure
 
 /-!
 # One translated full-adelic stabilizer-coset differential measure

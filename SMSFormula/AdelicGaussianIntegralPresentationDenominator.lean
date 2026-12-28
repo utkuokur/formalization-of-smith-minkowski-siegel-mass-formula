@@ -1,5 +1,4 @@
 import SMSFormula.AdelicGaussianCapstoneBadSetRequirement
-import SMSFormula.AdelicGaussianShellWeightRationalIdentity
 import SMSFormula.RationalQuadraticComplementIntegralLattice
 
 /-!

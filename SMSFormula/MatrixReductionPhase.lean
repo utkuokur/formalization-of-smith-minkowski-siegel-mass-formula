@@ -1,5 +1,4 @@
 import SMSFormula.IntegralFiniteAdeleRingResidue
-import SMSFormula.FiniteQuadraticSumModulusBound
 
 /-!
 # The reduced matrix, and the phase as an affine quadratic

@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordGeneralSpinLatticePadicSimilitude
 import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorNormUnitValued
 
 /-!

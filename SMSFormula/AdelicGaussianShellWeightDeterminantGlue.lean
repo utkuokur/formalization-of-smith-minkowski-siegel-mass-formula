@@ -1,9 +1,6 @@
 import SMSFormula.AdelicGaussianShellWeightGoodPlaceTerm
-import SMSFormula.AdelicGaussianOneShellWeightLocal
 import SMSFormula.AdelicGaussianShellWeightRationalIdentity
 import SMSFormula.PadicQuadraticLatticeGlueDensityGeneral
-import SMSFormula.PadicCoordinateVectorHaar
-import SMSFormula.RationalQuadraticIsometryGeneralSpinPadicCayleyTransport
 
 /-!
 # The bad-place scale at every horizontal bad place

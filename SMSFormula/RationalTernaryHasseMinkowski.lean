@@ -1,6 +1,4 @@
-import SMSFormula.MatrixCongruence
 import SMSFormula.RationalLegendre
-import SMSFormula.RationalPadicNorm
 import Mathlib.Analysis.Normed.Ring.Ultra
 
 /-!

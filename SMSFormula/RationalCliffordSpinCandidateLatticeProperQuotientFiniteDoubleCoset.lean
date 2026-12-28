@@ -1,5 +1,5 @@
 import SMSFormula.RationalCliffordSpinCandidateLatticeProperDomainSelectorSourceMap
-import SMSFormula.RationalCliffordGeneralSpinVerticalSpecialOrthogonalProjection
+import SMSFormula.SpecialOrthogonalFullAdelicProperQuotientEquiv
 
 /-!
 # The finite proper double coset of a full-adelic `SO` quotient point

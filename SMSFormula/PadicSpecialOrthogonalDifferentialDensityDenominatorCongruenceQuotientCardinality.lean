@@ -1,6 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceQuotientDescent
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityFiniteDoubleCountCarrier
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceResidueCardinalityPrimePower
 
 /-!
 # Cardinality of the odd-prime denominator Cayley quotient

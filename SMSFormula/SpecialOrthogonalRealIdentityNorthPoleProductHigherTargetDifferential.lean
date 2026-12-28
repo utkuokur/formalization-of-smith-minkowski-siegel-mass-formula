@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductWeightedProductMeasure
-import SMSFormula.SpecialOrthogonalRealDifferentialInvariance
 
 /-!
 # Higher differential target for the identity north-pole product

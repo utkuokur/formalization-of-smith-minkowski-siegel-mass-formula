@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinAdelicHorizontalBorel
-import SMSFormula.RationalCliffordGeneralSpinQuotientLogCutoff
 
 /-!
 # Right translation on the rational adelic general-Spin quotient

@@ -1,4 +1,5 @@
 import SMSFormula.RationalFiniteAdeleQuadraticGaussAnnihilator
+import SMSFormula.RationalFiniteAdeleIntegralLatticeDilation
 
 /-!
 # Denominator containment for the finite quadratic Gauss annihilator

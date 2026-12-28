@@ -1,5 +1,5 @@
-import SMSFormula.SpecialOrthogonalRealCongruenceChartJacobian
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductTransitionChangeOfVariables
+import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleSphereMeasure
 
 /-!
 # Pointwise normalization of the identity north-pole product Jacobian

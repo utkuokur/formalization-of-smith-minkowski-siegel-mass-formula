@@ -1,4 +1,3 @@
-import SMSFormula.Applications.Examples.A4FiveSetup
 import SMSFormula.FiniteOrthogonalGroupIdentityOrder
 
 /-! Actual nondegenerate block and symmetric derivative fibers for A4 at five. -/

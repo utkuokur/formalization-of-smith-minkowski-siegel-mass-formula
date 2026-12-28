@@ -1,6 +1,6 @@
 import SMSFormula.RationalAdeleResidueTubeDecomposition
-import SMSFormula.RationalAdeleFiniteResidueLocalComponent
 import SMSFormula.AdelicGaussianResidueRestrictedOrbitRatioAssembly
+import SMSFormula.RationalPadicStandardGaussFactorization
 
 /-!
 # Residue classes that meet the finite fiber

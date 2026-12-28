@@ -1,4 +1,5 @@
 import SMSFormula.SpecialOrthogonalConcreteRationalQuotientCarrier
+import SMSFormula.SpecialOrthogonalFullAdelicDifferentialHaar
 
 /-!
 # Differential Haar on the rational quadratic-space adelic carrier

@@ -1,5 +1,4 @@
 import SMSFormula.AdelicGaussianPolarShellDensity
-import SMSFormula.RationalCliffordGeneralSpinHorizontalQuotientScalar
 import SMSFormula.RationalCliffordGeneralSpinAllRationalOrbitalThetaCalibration
 
 /-!

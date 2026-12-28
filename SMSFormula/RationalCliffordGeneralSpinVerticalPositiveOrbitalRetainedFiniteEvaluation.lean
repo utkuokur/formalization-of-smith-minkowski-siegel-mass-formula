@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedFiniteBlock
-import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedRealFactor
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicUnimodular
 
 /-!
 # Evaluation of the retained finite Spin orbit

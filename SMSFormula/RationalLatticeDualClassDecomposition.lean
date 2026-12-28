@@ -1,6 +1,5 @@
 import SMSFormula.RationalLatticeCosetClassTube
 import SMSFormula.AdelicGaussianShellRationalDilationBasics
-import SMSFormula.RationalAdeleDilatedFactorTubeLimit
 
 /-!
 # The dilated dual indicator as a sum over the discriminant group (dual test)

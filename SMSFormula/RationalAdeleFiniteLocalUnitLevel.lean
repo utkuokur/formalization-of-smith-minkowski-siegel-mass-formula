@@ -1,4 +1,5 @@
 import SMSFormula.RationalAdeleShellRepresentationNumber
+import SMSFormula.RationalFiniteAdeleHaarScaling
 
 /-!
 # The finite local integrand at unit level

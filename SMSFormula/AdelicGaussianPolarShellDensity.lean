@@ -1,6 +1,5 @@
 import SMSFormula.AdelicGaussianNativeShellComparison
 import SMSFormula.AdelicGaussianResidueRestrictedUnit
-import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeNonnegative
 import SMSFormula.RationalQuadraticIsometrySpinCandidateRepresentedNormNormalizedContribution
 
 /-!

@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedBaseOrigin
-import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalCarrierRestriction
 
 /-!
 # Restrict the retained Spin orbital integral to its positive-idèle base carrier

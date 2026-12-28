@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalAdelicDifferentialMeasurableWeilQuotientVolume
-import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolume
 
 /-!
 # Symbolic proper-mass rearrangement of the differential quotient volume

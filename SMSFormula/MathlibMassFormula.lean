@@ -1,5 +1,4 @@
 import SMSFormula.MathlibMassFormulaGeneral
-import SMSFormula.Applications.Unimodular.GenusClassification
 import SMSFormula.Applications.Unimodular.TypeITotalMass
 import SMSFormula.Applications.Unimodular.TypeIITotalMass
 import SMSFormula.StandardAxiomsGuard

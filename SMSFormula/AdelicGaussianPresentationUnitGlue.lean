@@ -1,6 +1,4 @@
 import SMSFormula.AdelicGaussianPresentationGlueTransport
-import SMSFormula.PadicUnitCoordinateHaar
-import SMSFormula.PadicQuadraticLocalDensityExplicit
 import SMSFormula.RationalAdeleSingularSeriesLocalDensity
 
 /-!

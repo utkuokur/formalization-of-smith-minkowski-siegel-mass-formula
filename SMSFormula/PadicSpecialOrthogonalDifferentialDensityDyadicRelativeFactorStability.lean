@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceRelativeCayley
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceRelativeResidue
 
 /-!
 # Integral unit factors in the shifted dyadic relative Cayley identity

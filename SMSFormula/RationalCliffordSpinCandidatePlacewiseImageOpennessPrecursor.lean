@@ -1,7 +1,5 @@
 import SMSFormula.RationalCliffordSpinCandidatePlacewiseLocalHomeomorphPrecursor
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicLocalCompactness
-import SMSFormula.SpecialOrthogonalRealDifferentialHaar
-import SMSFormula.PadicCayleyTranslatedChartDifferentialHaar
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
 

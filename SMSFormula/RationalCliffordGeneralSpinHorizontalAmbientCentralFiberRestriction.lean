@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalFullCentralOrbitChart
-import SMSFormula.RationalCliffordGeneralSpinHorizontalAmbientCentralFiberBind
-import SMSFormula.RationalIdeleDifferentialSquareChartRestriction
 
 /-!
 # Restricting ambient differential central fibers to the horizontal chart

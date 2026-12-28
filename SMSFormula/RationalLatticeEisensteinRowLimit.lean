@@ -3,6 +3,7 @@ import SMSFormula.RationalLatticeCosetGroupedBound
 import SMSFormula.RationalLatticeRowKernelZero
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.Complex.LocallyUniformLimit
+import SMSFormula.RationalAdelePolarStandardThetaDecay
 
 /-!
 # The row limit `H_s → E_row` and its holomorphy

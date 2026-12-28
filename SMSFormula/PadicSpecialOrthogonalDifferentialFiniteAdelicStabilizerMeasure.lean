@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteAdelicStabilizerCarrier
-import SMSFormula.PadicSpecialOrthogonalDifferentialAllPrimeStabilizerProductMeasure
 import Mathlib.Topology.Bases
 
 /-!

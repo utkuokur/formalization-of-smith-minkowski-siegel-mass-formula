@@ -1,4 +1,3 @@
-import SMSFormula.Genus
 import SMSFormula.RationalMatrixHasseMinkowski
 
 /-!

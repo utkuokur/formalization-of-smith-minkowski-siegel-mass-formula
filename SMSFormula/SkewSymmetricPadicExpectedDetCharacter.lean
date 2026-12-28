@@ -1,5 +1,4 @@
 import SMSFormula.SkewSymmetricPadicCongruenceDetCharacter
-import SMSFormula.SkewSymmetricPadicDiagonalClosedDeterminant
 import Mathlib.Algebra.Group.Pi.Units
 
 /-!

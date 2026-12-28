@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateIntegralReflectionFieldBridge
-import SMSFormula.RationalPadicUnitSquareClass
 
 /-!
 # Integral p-adic spinor norms are unit-valued at odd unimodular places

@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinLatticeFullAdelicSimilitude
-import SMSFormula.RationalCliffordGeneralSpinLatticeRationalSimilitude
 
 /-!
 # Rational exactness for lattice general-Spin adelic similitudes

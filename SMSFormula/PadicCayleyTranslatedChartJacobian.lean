@@ -1,11 +1,6 @@
 import SMSFormula.PadicCayleyTargetChartCoordinateTopology
 import SMSFormula.PadicCayleyTranslatedChartTopology
-import SMSFormula.PadicCayleyHomeomorph
-import SMSFormula.PadicCayleyCoordinateJacobianDensityENNRealPositive
-import SMSFormula.PadicCayleyDomainOpenness
 import Mathlib.MeasureTheory.Measure.Regular
-import SMSFormula.PadicCayleyTargetChartMeasureFullSupport
-import SMSFormula.PadicCayleyTargetChartJacobianFormula
 
 /-!
 # Explicit Jacobian densities on translated p-adic Cayley charts

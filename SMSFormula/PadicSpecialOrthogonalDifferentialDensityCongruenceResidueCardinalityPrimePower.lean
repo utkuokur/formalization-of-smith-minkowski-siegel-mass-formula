@@ -1,7 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceResidueCardinalityBoundary
-import SMSFormula.PadicSpecialOrthogonalDifferentialGoodPrimeDensityCongruenceElementaryBallMeasure
-import SMSFormula.PadicCayleyTangentModulus
-import SMSFormula.ENNRealDenominatorClearing
 
 /-!
 # The odd-prime density condition as a natural cardinality identity

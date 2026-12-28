@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateLatticeFiniteScaleComparison
-import SMSFormula.RationalSpecialOrthogonalFullAdelicDifferentialMeasure
 
 /-!
 # The common lattice Spin--SO raw block scale

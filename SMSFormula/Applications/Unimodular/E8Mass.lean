@@ -1,6 +1,3 @@
-import SMSFormula.Applications.Unimodular.GenusMass
-import SMSFormula.Applications.Unimodular.Genus
-import SMSFormula.Applications.Unimodular.DyadicE8CorrectionFiber
 import SMSFormula.Applications.Unimodular.TypeIIDirectHMass
 
 /-!

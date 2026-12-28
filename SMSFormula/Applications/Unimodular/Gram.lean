@@ -1,4 +1,3 @@
-import SMSFormula.Lattice
 import SMSFormula.IntegralQuadraticFormBridge
 
 /-!

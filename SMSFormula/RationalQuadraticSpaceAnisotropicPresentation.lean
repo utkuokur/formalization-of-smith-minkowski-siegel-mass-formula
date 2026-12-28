@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticSpaceAnisotropicBaseChange
-import SMSFormula.RationalCliffordSpinBlockInjectivity
 import SMSFormula.RationalCliffordGeneralSpinBlockFieldShell
 
 /-!

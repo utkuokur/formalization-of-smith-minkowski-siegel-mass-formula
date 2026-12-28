@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicDirectedMeasure
 import Mathlib.MeasureTheory.Measure.Regular
-import SMSFormula.MeasureOpenCover
 
 /-!
 # Haar packaging for the directed finite-adelic Clifford--Spin measure

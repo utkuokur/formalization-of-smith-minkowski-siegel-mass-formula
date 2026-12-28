@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealFormCongruencePointCentered
-import SMSFormula.SpecialOrthogonalRealCongruencePointCenteredDifferential
 
 /-!
 # Derivative factorization for explicit real-congruence point-centered charts

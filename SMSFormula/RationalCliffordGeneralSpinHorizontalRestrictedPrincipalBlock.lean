@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalExceptionalTailMeasure
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicRestrictedFamily
 
 /-!
 # Horizontal GSpin principal blocks in the restricted-family carrier

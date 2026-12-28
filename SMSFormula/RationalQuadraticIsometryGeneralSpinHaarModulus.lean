@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticSpaceAnisotropicPresentation
-import SMSFormula.SkewAdjointAlgebraicBaseChange
 import SMSFormula.RationalPadicNormProductFormula
 import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 import SMSFormula.SkewAdjointRectangularConjugation

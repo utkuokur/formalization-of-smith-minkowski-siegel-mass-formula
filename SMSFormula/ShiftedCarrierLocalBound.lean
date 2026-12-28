@@ -1,5 +1,4 @@
 import SMSFormula.AffineLocalPhaseBound
-import SMSFormula.RationalFiniteAdeleHaarScaling
 import SMSFormula.FiniteFactorIdentification
 
 /-!

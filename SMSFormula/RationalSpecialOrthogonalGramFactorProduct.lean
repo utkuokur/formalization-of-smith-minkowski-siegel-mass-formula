@@ -1,5 +1,4 @@
 import SMSFormula.RationalSpecialOrthogonalDyadicGlobalBinaryFactor
-import SMSFormula.RationalPadicNormProductFormula
 
 /-!
 # Finite product of the Schulze--Pillot Gram factors

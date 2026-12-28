@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeCutoffFinite
-import SMSFormula.RationalAdeleCompactOpenCosetPoisson
 
 /-!
 # The translated standard test: the real factor is untouched, only the carrier moves

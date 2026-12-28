@@ -1,5 +1,4 @@
 import SMSFormula.PadicCayleyTranslatedChartOverlapRawHaar
-import SMSFormula.PadicCayleyTranslatedChartOverlapWeightedReduction
 
 /-!
 # Forward-weighted local p-adic overlap pushforward

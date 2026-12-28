@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordCoordinateBasisMonomial
-import SMSFormula.RationalCliffordGeneralSpinBlockIntrinsicPoint
-import SMSFormula.RationalCliffordGeneralSpinPadicIntegralCoordinates
 import SMSFormula.RationalCliffordGeneralSpinHorizontalFiniteSourceCylinder
 
 /-!

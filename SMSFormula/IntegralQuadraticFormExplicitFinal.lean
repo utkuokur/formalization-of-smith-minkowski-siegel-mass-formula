@@ -1,7 +1,4 @@
 import SMSFormula.IntegralQuadraticFormFinal
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeClosedLimit
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeOddPositivity
-import SMSFormula.FiniteOrthogonalGroupGoodPrimeEvenPositivity
 
 /-!
 # Explicit odd and even mass formulas for integral quadratic forms

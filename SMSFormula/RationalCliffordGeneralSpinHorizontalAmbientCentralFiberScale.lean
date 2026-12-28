@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalCylinderHaarRestriction
-import SMSFormula.RationalCliffordGeneralSpinHorizontalDifferentialHaarConversion
-import SMSFormula.RationalSpecialOrthogonalLatticeGeneralDifferentialMeasureComparison
 
 /-!
 # The finite stabilizer scale in the ambient central-fiber bind

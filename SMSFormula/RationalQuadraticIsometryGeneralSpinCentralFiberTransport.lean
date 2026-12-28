@@ -1,4 +1,3 @@
-import SMSFormula.RationalQuadraticIsometryGeneralSpinRealTangentHaar
 import SMSFormula.RationalQuadraticIsometryGeneralSpinHaarFactorization
 
 /-!

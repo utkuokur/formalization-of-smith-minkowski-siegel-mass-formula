@@ -1,6 +1,4 @@
-import SMSFormula.MeasureMapTransport
 import SMSFormula.SpecialOrthogonalRealCongruenceAmbientSourceDensity
-import SMSFormula.SpecialOrthogonalRealCongruenceOverlapGroupTransport
 
 /-!
 # The real congruence Haar scalar

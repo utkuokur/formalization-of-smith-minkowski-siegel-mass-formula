@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleSphereMeasure
-import SMSFormula.SpecialOrthogonalRealIdentitySphereVolume
 
 /-!
 # The positive north-pole hemisphere has half the sphere mass

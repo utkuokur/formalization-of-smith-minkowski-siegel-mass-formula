@@ -1,6 +1,5 @@
 import SMSFormula.AdelicGaussianPresentationUnitGlue
 import SMSFormula.AdelicGaussianPresentationIntegralVolume
-import SMSFormula.AdelicGaussianLocalRatioBadPlace
 import SMSFormula.QuadraticPadicSquareBranchAtlasGlueScalar
 
 /-!

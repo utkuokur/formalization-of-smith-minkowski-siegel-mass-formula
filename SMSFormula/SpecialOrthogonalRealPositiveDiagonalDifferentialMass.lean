@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityRawDifferentialMass
-import SMSFormula.SpecialOrthogonalRealFormCongruenceHaarScalarCancellation
 
 /-!
 # Positive-diagonal real differential mass

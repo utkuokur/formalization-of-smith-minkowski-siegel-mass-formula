@@ -1,6 +1,5 @@
 import SMSFormula.TranslatedHomChartTwoSheet
 import SMSFormula.RationalCliffordGeneralSpinPlacewiseHorizontalHaar
-import SMSFormula.RationalCliffordGeneralSpinFieldCentralFiber
 
 /-! Two-sheet mass of the horizontal p-ADIC GSpin Haar. The horizontal
 differential Haar on intrinsic `GSpin(V)(ℚ_p)` is glued from

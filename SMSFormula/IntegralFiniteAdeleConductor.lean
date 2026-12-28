@@ -1,5 +1,4 @@
 import SMSFormula.IntegralFiniteAdelePhaseLevel
-import SMSFormula.RationalFiniteAdeleAdditiveCharacter
 import Mathlib.Topology.LocallyConstant.Basic
 
 /-!

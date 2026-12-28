@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleResidueRestrictedTubeRankFour
 import SMSFormula.RationalAdeleSingularSeriesDivisibilityLimit
 import SMSFormula.RationalAdeleRestrictedTubeLimitExistence
 

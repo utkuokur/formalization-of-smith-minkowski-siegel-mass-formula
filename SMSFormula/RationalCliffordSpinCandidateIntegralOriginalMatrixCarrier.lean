@@ -1,6 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateIntegralReflectionGeneration
-import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorRangeGoodPlace
-import SMSFormula.RationalSpecialOrthogonalIntegralLocalFactorNormalization
 
 /-!
 # The original integral special-orthogonal matrix as a recursive form isometry

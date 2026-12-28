@@ -1,5 +1,4 @@
 import SMSFormula.AdelicFinitePresentation
-import SMSFormula.QuadraticReflection
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.Topology.Instances.ZMod
 

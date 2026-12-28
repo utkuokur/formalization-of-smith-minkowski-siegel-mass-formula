@@ -1,4 +1,3 @@
-import SMSFormula.GeneralCarrierL1
 import SMSFormula.RationalAdeleAdelicBruhatL1Class
 import SMSFormula.ShiftedGaussianCoordinateEvaluation
 

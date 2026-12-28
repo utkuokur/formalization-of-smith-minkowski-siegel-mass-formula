@@ -1,5 +1,4 @@
 import SMSFormula.PadicCayleyTranslatedChartOverlapForwardWeightedCountableCover
-import SMSFormula.SkewAdjointPadicCoordinateBallFiltration
 import Mathlib.Topology.Compactness.Lindelof
 
 /-!

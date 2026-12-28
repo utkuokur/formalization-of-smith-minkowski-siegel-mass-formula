@@ -1,4 +1,3 @@
-import SMSFormula.SkewAdjointBaseChange
 import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorRange
 import SMSFormula.QuadraticRegularValueDifferential
 import SMSFormula.RationalCliffordSpinBlockIdentityTangent

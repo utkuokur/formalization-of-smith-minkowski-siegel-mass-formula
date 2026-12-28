@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleFiniteLocalTruncation
 import SMSFormula.AdelicValueDensityLocalProduct
 
 /-!

@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralIntegralSupport
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicHaar
 
 /-!
 # Canonical raw good Spin tails under an arbitrary rational isometry

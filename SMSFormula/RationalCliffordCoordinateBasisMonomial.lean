@@ -1,4 +1,3 @@
-import SMSFormula.RationalCliffordCoordinateBasis
 import SMSFormula.CliffordAlgebraChangeFormNaturality
 import SMSFormula.RationalCliffordSpinBlockCliffordEmbedding
 

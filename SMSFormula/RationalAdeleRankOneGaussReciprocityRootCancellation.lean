@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleRankOneWeylBruhatAnalyticReduction
-import SMSFormula.RationalFiniteAdeleQuadraticGaussDualQuotient
 
 /-!
 # Principal-root cancellation in the nonzero rank-one Bruhat relation

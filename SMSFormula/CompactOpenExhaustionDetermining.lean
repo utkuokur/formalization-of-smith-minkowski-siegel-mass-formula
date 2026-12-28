@@ -1,12 +1,10 @@
 import SMSFormula.AdelicFinitePresentation
 import SMSFormula.RealShellCompactness
-import SMSFormula.ShiftedGaussianQuadratic
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.Algebra.Indicator
 import Mathlib.Topology.Separation.Regular
-import SMSFormula.RationalFiniteAdeleStandardCompactFamily
 import SMSFormula.RationalAdeleFiniteLocalTruncation
 import SMSFormula.FiniteAdelicEntryMap
 

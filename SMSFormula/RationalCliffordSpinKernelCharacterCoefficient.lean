@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateKernelMuTwo
-import SMSFormula.RationalMuTwoCharacterCohomology
 import SMSFormula.RationalQuadraticKummerLocalization
 
 /-!

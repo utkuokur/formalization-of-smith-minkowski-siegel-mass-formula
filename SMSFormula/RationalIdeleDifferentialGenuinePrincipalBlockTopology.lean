@@ -1,5 +1,4 @@
 import SMSFormula.RationalIdeleDifferentialExceptionalTailTransition
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicLocalEvaluation
 import SMSFormula.RationalCliffordGeneralSpinLatticeFiniteAdelicSimilitude
 
 /-!

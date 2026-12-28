@@ -1,5 +1,4 @@
 import SMSFormula.FiniteFactorIdentification
-import SMSFormula.FiniteConductorSummability
 
 /-!
 # The finite-adelic `L^1` estimate, assembled

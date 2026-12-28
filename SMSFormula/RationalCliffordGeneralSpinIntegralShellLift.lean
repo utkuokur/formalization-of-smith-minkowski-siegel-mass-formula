@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordSpinCandidateIntegralShellAlignment
 import SMSFormula.RationalCliffordGeneralSpinLatticeIntegralSimilitude
-import SMSFormula.RationalSpecialOrthogonalSpinorNorm
 
 /-!
 # Integral intrinsic GSpin lift of a local shell alignment

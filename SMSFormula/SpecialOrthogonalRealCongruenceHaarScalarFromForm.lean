@@ -1,4 +1,3 @@
-import SMSFormula.SkewAdjointRealCongruenceCompatibility
 import SMSFormula.StandardAxiomsGuard
 import SMSFormula.SpecialOrthogonalRealFormCongruenceHaarScalarCancellation
 

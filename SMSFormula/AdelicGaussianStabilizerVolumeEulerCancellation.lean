@@ -2,7 +2,6 @@ import SMSFormula.AdelicGaussianPresentationVolumeDensity
 import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteStabilizerVolumeRatio
 import SMSFormula.EulerProductPartialRatioCancellation
 import SMSFormula.RationalPadicPlaceNormProduct
-import SMSFormula.RationalCliffordSpinCandidateRawDifferentialVolumeProductConvergence
 
 /-!
 # The Euler product of the Riesz ratio cancels against the finite stabilizer volumes

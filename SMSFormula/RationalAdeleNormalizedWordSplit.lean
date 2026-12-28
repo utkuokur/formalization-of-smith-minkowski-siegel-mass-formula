@@ -1,6 +1,4 @@
-import SMSFormula.RationalFiniteAdeleAdditiveCharacter
 import Mathlib.Topology.LocallyConstant.Basic
-import SMSFormula.QuadraticRegularValueDifferential
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.Algebra.Support
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
@@ -10,34 +8,21 @@ import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import SMSFormula.LocalScalarCoordinateHaar
-import SMSFormula.QuadraticScalarOrthogonalTransport
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.NumberTheory.Padics.PadicNumbers
-import SMSFormula.PadicCayleyTangentNorm
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib.Topology.Algebra.Indicator
-import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorRangeGoodPlace
-import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorRange
-import SMSFormula.RationalFiniteAdeleIntegralLatticeDilation
-import SMSFormula.PadicScalarAdditiveHaar
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Pi
-import SMSFormula.RationalFiniteAdeleQuadraticGaussStandardQuotient
-import SMSFormula.RationalFiniteAdeleHaarScaling
-import SMSFormula.RationalFiniteAdeleStandardFamilyScaleNormalization
-import SMSFormula.RationalPadicStandardGaussFactorization
-import SMSFormula.RationalIdeleFiniteModule
 import SMSFormula.RationalFiniteAdeleStandardFamilyPolarFrequency
-import SMSFormula.RationalAdeleRankOnePolarGaussianLatticeFourierSquare
-import SMSFormula.RealPolarGaussianOperators
 import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import SMSFormula.RationalAdeleRealFiniteTensorOperators
 
 /-! Actual rational WN words split into the normalized real operators and
 the finite fold with its explicit real raw amplitude. These pointwise identities

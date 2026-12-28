@@ -1,6 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceForwardCayley
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidue
-import SMSFormula.PadicCayleyTranslatedChartOverlapAlgebra
 
 /-!
 # Relative Cayley algebra for the denominator-congruence chart

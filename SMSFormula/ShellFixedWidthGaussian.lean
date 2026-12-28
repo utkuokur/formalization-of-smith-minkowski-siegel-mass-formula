@@ -1,5 +1,4 @@
 import SMSFormula.RealShellCompactness
-import SMSFormula.ShiftedGaussianQuadratic
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.Topology.ContinuousMap.CompactlySupported

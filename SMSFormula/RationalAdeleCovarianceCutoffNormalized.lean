@@ -1,7 +1,5 @@
 import SMSFormula.RationalAdeleCovarianceCutoffTransport
 import SMSFormula.RationalAdeleWeylTransformNonnegative
-import SMSFormula.RationalCliffordGeneralSpinCutoffNormalizedStandardTest
-import SMSFormula.RationalCliffordGeneralSpinBoundedThetaFiniteness
 
 /-!
 # `I_V(Phi) = I_V(W Phi)` for the standard test and its polar Weyl transform

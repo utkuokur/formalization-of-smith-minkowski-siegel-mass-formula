@@ -1,6 +1,4 @@
 import SMSFormula.Applications.Unimodular.DirectPeeling.TargetBridge
-import SMSFormula.Applications.Unimodular.LowRankMass
-import SMSFormula.Applications.Unimodular.TypeIIObstruction
 import SMSFormula.StandardAxiomsGuard
 
 /-!

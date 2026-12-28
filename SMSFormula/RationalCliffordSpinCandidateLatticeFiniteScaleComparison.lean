@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateLatticeRawOnoTamagawaData
-import SMSFormula.RationalCliffordSpinCandidatePlacewiseFiniteSheetHaar
 
 /-!
 # Exact comparison of the lattice Spin and special-orthogonal finite scales

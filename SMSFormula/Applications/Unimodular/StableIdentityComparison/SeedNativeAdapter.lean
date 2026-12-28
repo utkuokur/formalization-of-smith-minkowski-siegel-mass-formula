@@ -1,7 +1,5 @@
 import SMSFormula.Applications.Unimodular.StableIdentityComparison.SeedNormAdapter
 import SMSFormula.Applications.Unimodular.StableIdentityComparison.NativeAssembly
-import SMSFormula.Applications.Unimodular.StableIdentityComparison.NativeQuadraticLift
-import SMSFormula.RationalAdeleFiniteLocalResidueCount
 import SMSFormula.StandardAxiomsGuard
 
 noncomputable section

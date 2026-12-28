@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleFiniteLocalReplacementAssembly
 import SMSFormula.RationalAdeleFiniteLocalReplacementGlueRatio
 import SMSFormula.RationalAdeleSingularSeriesLocalDensity
 

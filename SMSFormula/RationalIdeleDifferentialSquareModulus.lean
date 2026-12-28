@@ -1,5 +1,4 @@
 import SMSFormula.RationalIdeleDifferentialFiniteIdeleHaar
-import SMSFormula.PadicCayleyTangentModulus
 
 /-!
 # Square moduli for differential rational ideles

@@ -1,4 +1,4 @@
-import SMSFormula.SpecialOrthogonalRealCongruenceHaarScalar
+import SMSFormula.SpecialOrthogonalRealCongruenceChartOverlap
 
 /-!
 # A finite positive common mass for real congruence charts

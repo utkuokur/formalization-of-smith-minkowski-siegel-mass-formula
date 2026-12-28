@@ -1,4 +1,3 @@
-import SMSFormula.ModuleBasisDeterminantTransport
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductCompositionBasis
 
 /-!

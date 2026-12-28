@@ -1,5 +1,4 @@
 import SMSFormula.SkewAdjointPadicElementaryCoordinateBall
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceCoordinateMass
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Analysis.SpecificLimits.Normed
 

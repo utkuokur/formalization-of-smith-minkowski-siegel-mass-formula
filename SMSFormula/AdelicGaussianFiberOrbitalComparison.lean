@@ -1,6 +1,5 @@
 import SMSFormula.AdelicGaussianFiberInvariance
 import SMSFormula.FiniteAdelicClosedRange
-import SMSFormula.CoareaRieszInvariance
 import SMSFormula.CompactOpenSubgroupOrbit
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Basic.ENNReal.Operations

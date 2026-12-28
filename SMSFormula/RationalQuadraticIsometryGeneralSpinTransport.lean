@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryCliffordTransport
-import SMSFormula.RationalCliffordGeneralSpinNaturality
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPointIsometry
 
 /-!

@@ -1,6 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialGoodPrimeDensityCongruenceElementaryBallMeasure
-import SMSFormula.PadicSpecialOrthogonalDifferentialGoodPrimeCoordinateTarget
-import SMSFormula.SkewAdjointPadicElementaryCoordinateMeasureScale
 
 /-!
 # The exact rational-basis correction at Schulze--Pillot good primes

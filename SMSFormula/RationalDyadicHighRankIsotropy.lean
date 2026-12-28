@@ -1,4 +1,3 @@
-import SMSFormula.RationalDyadicNorm
 import SMSFormula.RationalPadicHighRankIsotropy
 
 /-!

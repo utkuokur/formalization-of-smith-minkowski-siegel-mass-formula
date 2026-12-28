@@ -1,6 +1,5 @@
 import SMSFormula.RationalAdeleCompactOpenPoissonFourierForm
 import SMSFormula.RationalAdeleRealFiniteTensorOperators
-import SMSFormula.RationalCliffordGeneralSpinAllRationalThetaQuotient
 
 /-!
 # The compact-open Poisson identity in the repository's own Weyl-operator form

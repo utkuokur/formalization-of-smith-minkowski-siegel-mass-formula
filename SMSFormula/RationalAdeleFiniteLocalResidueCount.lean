@@ -1,5 +1,6 @@
 import SMSFormula.RationalAdeleFiniteLocalTruncation
 import SMSFormula.RationalFiniteAdeleQuadraticGaussRectangularQuotient
+import SMSFormula.RationalFiniteAdeleStandardFamilyIntegerCongruence
 
 /-!
 # The level-`m` congruence measure is a residue count

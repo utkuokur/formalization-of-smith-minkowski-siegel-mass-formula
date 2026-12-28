@@ -1,4 +1,3 @@
-import SMSFormula.SkewAdjointRealDeterminantResidualAssembly
 import SMSFormula.RationalPadicNormProductFormula
 import SMSFormula.PadicSpecialOrthogonalDifferentialLocalCorrectionFiniteProduct
 

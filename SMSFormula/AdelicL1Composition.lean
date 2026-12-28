@@ -1,6 +1,4 @@
 import SMSFormula.GeneralCarrierL1
-import SMSFormula.RationalAdeleBruhatIntegralLocalProduct
-import SMSFormula.RationalAdeleArchimedeanLocalIntegral
 
 /-!
 # Multiplying the two halves

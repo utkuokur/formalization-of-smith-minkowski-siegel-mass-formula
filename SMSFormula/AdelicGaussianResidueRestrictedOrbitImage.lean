@@ -1,8 +1,8 @@
 import SMSFormula.AdelicGaussianNativeShellOrbitRatio
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicCentralCutoffOrbit
 import SMSFormula.RationalAdeleFiniteResidueLocalComponent
-import SMSFormula.RationalQuadraticIsometryGeneralSpinHaarModulus
 import SMSFormula.AdelicGaussianResidueRestrictedReplacement
+import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicCylinderOrbit
 
 /-!
 # The presentation image of a central-cutoff orbit is a carried fiber set

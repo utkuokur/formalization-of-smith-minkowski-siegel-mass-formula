@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceResidueCardinalityPrimePower
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityQuotientFiber
 
 /-!
 # The determinant-loss residue carrier at an odd prime

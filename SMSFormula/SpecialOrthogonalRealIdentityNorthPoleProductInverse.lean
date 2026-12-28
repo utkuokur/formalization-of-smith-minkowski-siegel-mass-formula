@@ -1,6 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProduct
-import SMSFormula.SpecialOrthogonalRealIdentityLastColumnHomogeneousSpace
-import SMSFormula.SpecialOrthogonalRealIdentityMappedGroupEquiv
 
 /-!
 # Inverse architecture for the identity north-pole product chart

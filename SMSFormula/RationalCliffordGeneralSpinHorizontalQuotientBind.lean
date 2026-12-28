@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalMeasurableDescent
-import SMSFormula.RationalCliffordGeneralSpinHorizontalQuotientMeasure
 import SMSFormula.RationalCliffordGeneralSpinRawHorizontalCrossedCutoff
 
 /-!

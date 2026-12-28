@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinPadicIntegralCoordinates
-import SMSFormula.RationalCliffordSpinCandidateFiniteAdelicLocalEvaluation
 
 /-!
 # Finite-adelic local evaluation for intrinsic general Spin

@@ -1,6 +1,6 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalFiberQuotientProper
 import SMSFormula.RationalCliffordGeneralSpinHorizontalAdelicUnimodular
-import SMSFormula.HaarMeasureUnimodularInversion
+import SMSFormula.RationalCliffordGeneralSpinHorizontalQuotientMeasure
 
 /-!
 # Haar scale of the vertical Spin-fiber periodization

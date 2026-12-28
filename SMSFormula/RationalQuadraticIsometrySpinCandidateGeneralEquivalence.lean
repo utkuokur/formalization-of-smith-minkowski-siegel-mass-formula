@@ -1,8 +1,6 @@
-import SMSFormula.RationalCliffordGeneralSpinPointTopology
-import SMSFormula.RationalCliffordGeneralSpinAdelicHorizontalBorel
-import SMSFormula.RationalQuadraticIsometryCliffordBaseChange
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPointIsometry
 import SMSFormula.RationalCliffordSpinCandidateAdelicGeneralSpinQuotientExactness
+import SMSFormula.QuadraticIsometryBaseChange
 
 /-!
 # Spin transport along an arbitrary rational quadratic isometry

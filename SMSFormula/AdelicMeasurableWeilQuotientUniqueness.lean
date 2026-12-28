@@ -1,4 +1,3 @@
-import SMSFormula.AdelicWeilQuotient
 import Mathlib.MeasureTheory.Group.Measure
 import SMSFormula.SpecialOrthogonalFullAdelicDifferentialMeasurableWeilQuotient
 import Mathlib.MeasureTheory.Measure.Haar.Quotient

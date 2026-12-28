@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinCentralFiberOverlap
-import SMSFormula.RationalQuadraticIsometryGeneralSpinHaarFactorization
 
 /-!
 # Fixed real Haar measures on the presentation chart overlap

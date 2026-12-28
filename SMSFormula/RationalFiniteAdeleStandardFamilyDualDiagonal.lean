@@ -1,5 +1,4 @@
 import SMSFormula.RationalFiniteAdeleStandardFamilyCosetFourier
-import SMSFormula.RationalFiniteAdeleStandardFamilyRationalDiagonal
 import SMSFormula.RationalAdelePolarGaussianScaledLatticeSummability
 
 /-!

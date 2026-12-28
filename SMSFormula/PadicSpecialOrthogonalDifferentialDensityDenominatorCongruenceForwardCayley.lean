@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceCayleyBoundary
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceSelectedDepthCarrier
 
 /-!
 # Forward Cayley transform for the denominator-congruence subgroup

@@ -1,6 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductTransverseDeterminant
-import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductJacobianNormalization
-import SMSFormula.LinearMapUpperBlockDeterminant
 
 /-!
 # Lower density of the identity north-pole product

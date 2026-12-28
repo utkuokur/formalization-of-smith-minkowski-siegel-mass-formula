@@ -1,6 +1,5 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceCayleyDepth
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDeterminantLossResidue
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceCayleyBoundary
 
 /-!
 # Scaled Cayley coordinates for the shifted dyadic denominator subgroup

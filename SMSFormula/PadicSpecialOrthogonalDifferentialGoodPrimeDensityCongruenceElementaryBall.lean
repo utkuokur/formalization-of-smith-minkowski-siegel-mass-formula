@@ -1,7 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceElementaryCoordinates
-import SMSFormula.PadicSpecialOrthogonalDifferentialGoodPrimeCoordinateTarget
-import SMSFormula.SkewAdjointPadicElementaryCoordinateMeasureScale
-import SMSFormula.CayleyRingAlgebra
 
 /-!
 # The good-prime density kernel is an elementary coordinate ball

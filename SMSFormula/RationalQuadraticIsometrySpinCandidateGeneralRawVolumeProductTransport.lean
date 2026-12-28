@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralIntegralSupport
-import SMSFormula.RationalCliffordSpinCandidateRawDifferentialVolumeProductPrecursor
 
 /-!
 # Raw Spin volume-product transport across an arbitrary rational isometry

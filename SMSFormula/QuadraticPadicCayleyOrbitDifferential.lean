@@ -1,7 +1,4 @@
 import SMSFormula.QuadraticOrbitRelativeTopForm
-import SMSFormula.QuadraticComplement
-import SMSFormula.PadicCayleyLeftTrivializedDetNonzero
-import SMSFormula.PadicCayleySpecialOrthogonal
 
 /-!
 # The orbit differential throughout the p-adic Cayley source

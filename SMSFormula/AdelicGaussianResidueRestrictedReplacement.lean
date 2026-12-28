@@ -1,5 +1,4 @@
 import SMSFormula.AdelicGaussianResidueRestrictedUnit
-import SMSFormula.AdelicValueDensityLocalProduct
 import SMSFormula.RationalAdeleFiniteLocalReplacementAssembly
 
 /-!

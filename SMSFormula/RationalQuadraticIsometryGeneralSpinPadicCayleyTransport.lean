@@ -1,7 +1,5 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinPadicTangentHaar
 import SMSFormula.RationalQuadraticIsometryGeneralSpinCentralFiberTopology
-import SMSFormula.PadicCayleyHomeomorph
-import SMSFormula.PadicCayleyTranslatedChartTopology
 import SMSFormula.RationalQuadraticSpacePadicCayleyIdentityChart
 
 /-!

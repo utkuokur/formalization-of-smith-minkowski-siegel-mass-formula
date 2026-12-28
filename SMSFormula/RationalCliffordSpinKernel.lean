@@ -1,6 +1,3 @@
-import SMSFormula.CliffordEvenCentralizer
-import SMSFormula.ExteriorAlgebraJointContractionKernel
-import SMSFormula.CliffordSpinAction
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import SMSFormula.RationalCliffordSpinMatrixAction
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots

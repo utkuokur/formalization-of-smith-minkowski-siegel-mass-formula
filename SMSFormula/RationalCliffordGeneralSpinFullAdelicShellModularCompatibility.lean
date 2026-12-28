@@ -1,5 +1,6 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellBorel
 import SMSFormula.RationalCliffordGeneralSpinHorizontalAdelicUnimodular
+import SMSFormula.RationalCliffordGeneralSpinBlockFullAdelicStabilizerHaar
 
 /-!
 # Modular compatibility for the full-adelic block shell

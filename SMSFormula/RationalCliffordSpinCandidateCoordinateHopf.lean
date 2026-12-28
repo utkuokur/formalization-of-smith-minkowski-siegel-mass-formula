@@ -1,6 +1,5 @@
 import SMSFormula.AffinePointGroupHopf
 import SMSFormula.RationalCliffordSpinCandidateCoordinateHopfPrecursor
-import SMSFormula.RationalSpecialOrthogonalReduced
 import Mathlib.RingTheory.Bialgebra.Hom
 
 noncomputable section

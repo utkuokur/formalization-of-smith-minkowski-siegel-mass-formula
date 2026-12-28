@@ -1,5 +1,4 @@
 import SMSFormula.AdelicSpinDiagonalBlockLocalData
-import SMSFormula.AdelicGaussianRankFourSpinFromRankThree
 import SMSFormula.AdelicGaussianSpecialOrthogonalTamagawaFromRankFour
 
 /-!

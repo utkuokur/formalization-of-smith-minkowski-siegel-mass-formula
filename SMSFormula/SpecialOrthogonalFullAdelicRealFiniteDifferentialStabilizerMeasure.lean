@@ -1,4 +1,5 @@
 import SMSFormula.SpecialOrthogonalFullAdelicRealFiniteStabilizerCarrier
+import SMSFormula.SpecialOrthogonalRealFiniteDifferentialStabilizerProductMeasure
 
 /-!
 # Differential measure on the full-adelic real/finite stabilizer subgroup

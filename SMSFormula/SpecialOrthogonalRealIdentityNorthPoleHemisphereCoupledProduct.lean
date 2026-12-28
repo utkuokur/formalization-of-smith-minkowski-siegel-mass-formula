@@ -1,5 +1,4 @@
 import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleHemisphereFiberKernelProduct
-import SMSFormula.SpecialOrthogonalRealIdentityNorthPoleProductLiteralSphereFiberMeasure
 
 /-!
 # The coupled positive-hemisphere product in sphere-first coordinates

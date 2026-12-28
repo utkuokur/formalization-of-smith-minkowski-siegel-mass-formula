@@ -1,6 +1,4 @@
 import SMSFormula.RationalAdeleCongruenceClassPoisson
-import SMSFormula.RationalAdelePolarGaussianScaledLatticeSummability
-import SMSFormula.RationalAdeleVectorComplexGaussianTheta
 
 /-!
 # Finite linearity of the congruence-class Poisson identity

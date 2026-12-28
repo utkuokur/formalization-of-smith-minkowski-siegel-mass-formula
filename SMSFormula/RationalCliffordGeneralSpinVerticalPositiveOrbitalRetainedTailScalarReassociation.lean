@@ -1,4 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedTailBind
+import SMSFormula.RationalCliffordGeneralSpinHorizontalAmbientCentralFiberCylinderReassociation
 
 /-!
 # Insert the differential scalar tail into the retained Spin-tail bind

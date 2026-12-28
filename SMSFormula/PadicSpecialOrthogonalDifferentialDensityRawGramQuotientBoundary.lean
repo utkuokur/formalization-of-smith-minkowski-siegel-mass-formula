@@ -1,4 +1,3 @@
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceDeterminantLossResidue
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityQuotientFiber
 
 /-!

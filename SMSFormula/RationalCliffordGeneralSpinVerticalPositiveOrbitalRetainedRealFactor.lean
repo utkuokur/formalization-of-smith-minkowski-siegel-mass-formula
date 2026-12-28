@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveOrbitalRetainedOriginPreimage
-import SMSFormula.RationalCliffordSpinCandidatePlacewiseUnimodular
 
 /-!
 # Evaluation of the retained real Spin-orbit factor

@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleCoordinateGaussianEigen
 import SMSFormula.RationalAdeleHaarOverlap
 
 /-!

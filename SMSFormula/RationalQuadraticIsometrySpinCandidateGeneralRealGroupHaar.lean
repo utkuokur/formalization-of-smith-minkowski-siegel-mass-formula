@@ -1,6 +1,6 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralEquivalence
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralRealTangentHaar
-import SMSFormula.SpecialOrthogonalRealFormCongruenceHaarScalarCancellation
+import SMSFormula.SpecialOrthogonalRealCongruenceHaarScalarFromForm
 
 /-!
 # Real SO Haar transport under an arbitrary rational isometry

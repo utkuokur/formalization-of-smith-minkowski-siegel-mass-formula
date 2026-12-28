@@ -1,7 +1,5 @@
 import SMSFormula.RationalSpecialOrthogonalBinaryResidualCancellation
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicResidueCardinalityBoundary
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceQuotientCardinality
-import SMSFormula.ENNRealDenominatorClearing
+import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicNormalizationProvenance
 
 /-!
 # The corrected dyadic pointwise gauge factor

@@ -1,7 +1,6 @@
 import SMSFormula.AdelicFinitePresentation
 import SMSFormula.MeasureProdComap
 import SMSFormula.RationalIdeleDifferentialExceptionalTailMeasure
-import SMSFormula.InfinitePiSubtypeProdPartition
 import SMSFormula.MeasurePiComap
 
 /-!

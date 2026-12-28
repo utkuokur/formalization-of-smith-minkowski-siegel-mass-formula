@@ -1,6 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinAdelicQuotient
-import SMSFormula.RationalQuadraticSpaceAnisotropicPresentationTopology
-import SMSFormula.RationalCliffordGeneralSpinPointTopology
 import SMSFormula.RationalCliffordGeneralSpinAdelicHorizontalBorel
 
 /-!

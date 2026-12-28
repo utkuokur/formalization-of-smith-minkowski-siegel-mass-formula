@@ -1,7 +1,5 @@
 import SMSFormula.AdelicGaussianTracePositiveDensityMeasure
 import SMSFormula.AdelicGaussianFiberEulerRatioIntegralAssembly
-import SMSFormula.AdelicGaussianFiberInvariance
-import SMSFormula.AdelicGaussianIntegralCarrierEulerProduct
 
 /-!
 # The shell identity for any trace-positive invariant core density (rank at least four)

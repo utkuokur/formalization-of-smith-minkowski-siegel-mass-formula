@@ -1,8 +1,5 @@
-import SMSFormula.RationalCliffordGeneralSpinPadicShellOrbitOpen
 import SMSFormula.RationalCliffordGeneralSpinHorizontalCylinderOrbitPadicCentralCutoffCompact
 import SMSFormula.RationalCliffordGeneralSpinFieldSurjectivity
-import SMSFormula.RationalCliffordGeneralSpinAdelicTopology
-import SMSFormula.RationalCliffordSpinCandidatePlacewiseImageOpennessPrecursor
 
 /-!
 # Compact open subgroups of `SO(ℚ_p)` with unit-similitude `GSpin` lifts

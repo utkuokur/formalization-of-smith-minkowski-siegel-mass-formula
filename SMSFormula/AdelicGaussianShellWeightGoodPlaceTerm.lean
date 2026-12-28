@@ -1,6 +1,6 @@
 import SMSFormula.AdelicGaussianPresentationVolumeDensity
-import SMSFormula.RationalCliffordGeneralSpinHorizontalBaselineLedger
 import SMSFormula.AdelicGaussianRationalShellFactorProductFormula
+import SMSFormula.RationalCliffordGeneralSpinHorizontalCylinderOrbitIntegralCompletion
 
 /-!
 # The local shell-weight term at a fully good place

@@ -1,5 +1,4 @@
 import SMSFormula.RationalIdeleClassTopology
-import SMSFormula.RationalIdeleClassLogSection
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!

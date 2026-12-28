@@ -1,6 +1,5 @@
 import SMSFormula.RationalQuadraticIsometryPadicIntegralVolume
 import SMSFormula.AdelicGaussianResidueRestrictedOrbitCarrying
-import SMSFormula.QuadraticPadicCayleyGoodPlaceHeightOne
 
 /-!
 # Ambient and block integral volumes through the presentation

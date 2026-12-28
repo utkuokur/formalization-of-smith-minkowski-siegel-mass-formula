@@ -1,5 +1,4 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateGeneralPadicGroupHaar
-import SMSFormula.RationalSpecialOrthogonalIntegralLocalFactorNormalization
 
 /-!
 # Integral special-orthogonal volumes under a rational isometry

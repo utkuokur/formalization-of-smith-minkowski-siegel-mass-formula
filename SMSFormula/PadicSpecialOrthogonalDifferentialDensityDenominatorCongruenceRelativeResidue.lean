@@ -1,6 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceRelativeCayleyAlgebra
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceDeterminantLossResidue
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidue
 
 /-!
 # Relative denominator-Cayley residues

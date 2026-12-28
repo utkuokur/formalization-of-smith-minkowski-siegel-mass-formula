@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellOrbitCentralSubgroup
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicCylinderOrbit
 
 /-!
 # The full-adelic orbit of a central cutoff with full real special orthogonal group

@@ -1,4 +1,3 @@
-import SMSFormula.SpecialOrthogonalRealFiniteDifferentialStabilizerProductMeasure
 import SMSFormula.AdelicProperFullPresentation
 
 /-!

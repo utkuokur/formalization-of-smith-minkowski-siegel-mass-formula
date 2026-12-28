@@ -3,7 +3,6 @@
 -- as in its former owner `UnimodularBinaryGauss`.
 import Mathlib.Analysis.CStarAlgebra.Classes
 import SMSFormula.Applications.Unimodular.GenusClosure.BinaryGauss
-import SMSFormula.Applications.Unimodular.Seeds
 import SMSFormula.Applications.Unimodular.TypeIIObstruction
 import SMSFormula.RationalAdeleVectorPeriodicGaussianAbel
 

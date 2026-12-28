@@ -1,7 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalFiberHaarKernel
-import SMSFormula.RationalCliffordGeneralSpinLatticeFullAdelicSOSurjectivity
 import SMSFormula.SpecialOrthogonalFullAdelicProperQuotientMeasurableEquiv
-import SMSFormula.SpecialOrthogonalFullAdelicRealFiniteCosetTransport
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!

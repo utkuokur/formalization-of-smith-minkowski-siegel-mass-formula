@@ -1,4 +1,3 @@
-import SMSFormula.InfinitePiSubtypeProdPartition
 import SMSFormula.RationalIdeleDifferentialLocalFactor
 
 /-!

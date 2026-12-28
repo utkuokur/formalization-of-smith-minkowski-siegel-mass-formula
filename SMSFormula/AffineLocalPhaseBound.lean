@@ -1,4 +1,3 @@
-import SMSFormula.LocalPhaseIntegralBound
 import SMSFormula.ResidueCharacterInjectivity
 
 /-!

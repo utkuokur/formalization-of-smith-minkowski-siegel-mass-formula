@@ -2,7 +2,6 @@ import SMSFormula.BlockConjugationIntegrality
 import SMSFormula.RationalCliffordSpinDiagonalBlockCayley
 import SMSFormula.AdelicSpinDiagonalBlockMeasureAssembly
 import SMSFormula.RationalCliffordSpinCandidateIntegralComapVolume
-import SMSFormula.RationalSpecialOrthogonalIntegralLocalFactorNormalization
 import SMSFormula.RationalCliffordGeneralSpinBlockIntegrality
 
 /-!

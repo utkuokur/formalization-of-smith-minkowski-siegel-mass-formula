@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalLocalCentralOrbitChart
-import SMSFormula.RationalCliffordGeneralSpinHorizontalIntegralCentralFiber
 
 /-!
 # Exceptional-product and integral-tail central-orbit intersections

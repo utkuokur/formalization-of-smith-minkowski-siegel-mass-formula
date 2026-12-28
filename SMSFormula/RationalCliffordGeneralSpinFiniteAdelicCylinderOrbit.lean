@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalCylinderOrbitIdentity
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicShell
 
 /-!
 # The finite-adelic orbit of a cylinder subgroup is the product of the local orbits

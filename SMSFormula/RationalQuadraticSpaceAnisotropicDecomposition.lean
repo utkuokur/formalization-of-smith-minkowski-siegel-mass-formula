@@ -1,5 +1,4 @@
 import SMSFormula.QuadraticAnisotropicDecompositionIsometry
-import SMSFormula.RationalCliffordReflectionPairArbitraryBase
 
 /-!
 # Intrinsic anisotropic decomposition of a rational quadratic space

@@ -1,5 +1,4 @@
 import SMSFormula.RationalAdeleStandardThetaShellGap
-import SMSFormula.RationalCliffordGeneralSpinPolarGaussianLatticeNonnegative
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinBlockOrthogonalComplement
-import SMSFormula.SkewAdjointBaseChange
 
 /-!
 # The identity tangent of the nonisotropic block stabilizer

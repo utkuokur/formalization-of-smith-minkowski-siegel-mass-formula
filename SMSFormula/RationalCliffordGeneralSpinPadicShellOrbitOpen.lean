@@ -1,6 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinLocalCompactness
 import SMSFormula.RationalCliffordGeneralSpinBlockFieldShell
-import SMSFormula.RationalCliffordSpinCandidatePlacewiseSpinorNormContinuity
 import SMSFormula.RationalCliffordGeneralSpinPlacewiseTranslatedDifferentialChart
 import Mathlib.Topology.Algebra.Group.OpenMapping
 

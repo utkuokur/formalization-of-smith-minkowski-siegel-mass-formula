@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateInvariantAlgebraicClosurePatch
-import SMSFormula.RationalCliffordSpinCandidateInvariantGroupScheme
 
 /-!
 # Algebraic-closure points and translations for the Spin invariant quotient

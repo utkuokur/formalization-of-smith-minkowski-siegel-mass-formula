@@ -1,5 +1,4 @@
 import SMSFormula.FiniteOrthogonalGroupIdentityShellInduction
-import SMSFormula.FiniteOrthogonalGroupIdentityOrderRecurrence
 
 /-!
 # Identity-form orthogonal-order recurrence multipliers

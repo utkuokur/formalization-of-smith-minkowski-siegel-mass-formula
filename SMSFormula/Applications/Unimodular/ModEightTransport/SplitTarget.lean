@@ -1,5 +1,4 @@
 import SMSFormula.Applications.Unimodular.ModEightTransport.SplitTargetMatrix
-import SMSFormula.Applications.Unimodular.ModEightTransport.NativeTransport
 import SMSFormula.Applications.Unimodular.E8PowerSeedMass
 
 /-!

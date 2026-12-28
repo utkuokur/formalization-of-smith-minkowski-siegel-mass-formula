@@ -1,6 +1,7 @@
 import SMSFormula.CompactOrbitAveraging
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import SMSFormula.CompactOrbitComparison
 
 /-!
 # The three pieces assembled

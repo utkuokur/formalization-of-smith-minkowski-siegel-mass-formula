@@ -1,4 +1,3 @@
-import SMSFormula.RationalAdeleAdditiveMeasure
 import SMSFormula.RationalFiniteAdeleStrongApproximation
 import Mathlib.Topology.Covering.Quotient
 

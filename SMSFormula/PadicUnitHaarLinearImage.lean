@@ -1,6 +1,4 @@
-import SMSFormula.PadicCoordinateVectorHaar
 import SMSFormula.QuadraticPadicCayleyProductSourceHaar
-import SMSFormula.SkewAdjointPadicElementaryCoordinateFormula
 import SMSFormula.SkewAdjointPadicElementaryCoordinateMeasureScale
 
 /-!

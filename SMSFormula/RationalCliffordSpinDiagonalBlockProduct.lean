@@ -1,7 +1,6 @@
 import SMSFormula.CliffordBlockIdempotentSplitting
 import SMSFormula.BlockConjugationCoordinates
 import SMSFormula.RationalCliffordSpinBlockIntrinsicStabilizer
-import SMSFormula.RationalCliffordSpinBlockCentralizer
 
 /-!
 # The diagonal block product map `Spin(T) × Spin(T) → Spin(T ⊥ ⟨f₀f₁f₂⟩)`

@@ -1,5 +1,4 @@
 import SMSFormula.BinarySplitPrimeForms
-import SMSFormula.BinaryOrderUnitCounts
 
 /-!
 # Odd-prime characters on the original order-unit norm quotient

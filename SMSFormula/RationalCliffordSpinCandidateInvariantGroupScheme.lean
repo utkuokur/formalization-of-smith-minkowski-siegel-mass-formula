@@ -1,6 +1,5 @@
 import SMSFormula.HopfAlgebraAffinePointGroup
 import SMSFormula.RationalCliffordSpinCandidateInvariantHopf
-import SMSFormula.RationalCliffordSpinCandidateInvariantQuotient
 import Mathlib.Algebra.Category.Ring.Epi
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 

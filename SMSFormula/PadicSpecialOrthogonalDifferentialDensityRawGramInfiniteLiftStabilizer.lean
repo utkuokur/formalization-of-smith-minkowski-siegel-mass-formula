@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityRawGramInfiniteLiftUnit
-import SMSFormula.LocalOrthogonalHaar
 
 /-!
 # Stabilizer represented by an infinite compatible raw Gram branch

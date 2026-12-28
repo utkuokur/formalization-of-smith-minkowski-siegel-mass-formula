@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveWeilBind
-import SMSFormula.RationalCliffordGeneralSpinVerticalPositiveIdeleQuotient
 import SMSFormula.AdelicCrossedPeriodization
 
 /-!

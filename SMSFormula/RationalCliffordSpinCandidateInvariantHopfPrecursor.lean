@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordSpinCandidateInvariantEpi
-import SMSFormula.RationalCliffordSpinCandidateCoordinateHopf
 
 /-!
 # Hopf-operation stability of the literal Spin invariant quotient

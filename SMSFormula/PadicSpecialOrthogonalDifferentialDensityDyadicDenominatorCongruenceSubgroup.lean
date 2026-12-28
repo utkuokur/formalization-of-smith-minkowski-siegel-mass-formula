@@ -1,4 +1,3 @@
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDyadicDeterminantLossResidue
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceSubgroup
 
 /-!

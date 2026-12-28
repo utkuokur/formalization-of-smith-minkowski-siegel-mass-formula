@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityAttainedResidueSubgroup
-import SMSFormula.PadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceFiberTorsor
 
 /-!
 # Quotient descent for odd-prime denominator Cayley residues

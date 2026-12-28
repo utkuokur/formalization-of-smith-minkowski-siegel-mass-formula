@@ -1,6 +1,4 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinHorizontalThetaLogCutoffTransport
-import SMSFormula.RationalQuadraticIsometryGeneralSpinFullAdelicShellMeasureTransport
-import SMSFormula.RationalQuadraticIsometrySpinCandidateOneShellCoefficient
 
 /-!
 # Ambient calibration of one rational Spin shell

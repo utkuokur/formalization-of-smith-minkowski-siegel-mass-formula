@@ -1,5 +1,4 @@
 import SMSFormula.RationalFiniteAdeleStandardCompactFamily
-import SMSFormula.RationalAdeleVectorPolarPoissonReduction
 
 /-!
 # The standard compact family on the rational diagonal

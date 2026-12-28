@@ -1,5 +1,4 @@
 import SMSFormula.RationalLatticeEisensteinRowLimit
-import SMSFormula.RationalAdeleOrderedStandardAggregate
 
 /-!
 # The standard coordinate of the row limit is the standard aggregate

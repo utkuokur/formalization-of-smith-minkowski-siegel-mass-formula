@@ -1,5 +1,4 @@
 import SMSFormula.RationalCliffordGeneralSpinHorizontalRestrictedPrincipalBlockCoherence
-import SMSFormula.RationalCliffordGeneralSpinFiniteAdelicLocalCompactness
 
 /-!
 # Fixed-block topology for horizontal finite-adelic GSpin

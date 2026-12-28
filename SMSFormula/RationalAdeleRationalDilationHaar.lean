@@ -1,6 +1,5 @@
 import SMSFormula.RationalFiniteAdeleIntegralLatticeDilation
 import SMSFormula.RationalIdeleModule
-import SMSFormula.RationalAdeleCoordinateElementaryFourier
 import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 
 /-!

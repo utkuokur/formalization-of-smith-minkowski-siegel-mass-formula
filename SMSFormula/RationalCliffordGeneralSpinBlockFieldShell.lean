@@ -1,8 +1,6 @@
 import SMSFormula.RationalCliffordSpinBlockIntrinsicStabilizer
 import SMSFormula.RationalCliffordGeneralSpinFieldSurjectivity
 import SMSFormula.RationalCliffordSpinCandidateIntegralSpinorRange
-import SMSFormula.MatrixCongruence
-import SMSFormula.QuadraticReflection
 
 /-!
 # Field-valued nonisotropic block shells

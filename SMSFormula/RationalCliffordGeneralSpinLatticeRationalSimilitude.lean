@@ -1,8 +1,6 @@
 import SMSFormula.RationalCliffordGeneralSpinLatticeRealSimilitude
 import SMSFormula.RationalCliffordGeneralSpinSimilitudeDifferenceIsotropy
 import SMSFormula.RationalDyadicHighRankIsotropy
-import SMSFormula.RationalPadicHighRankIsotropy
-import SMSFormula.RationalWeakApproximation
 
 /-!
 # Rational lattice general-Spin similitudes from local difference isotropy

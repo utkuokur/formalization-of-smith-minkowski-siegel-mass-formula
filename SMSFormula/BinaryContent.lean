@@ -1,4 +1,3 @@
-import SMSFormula.Genus
 import SMSFormula.GenusDeterminantInvariants
 import SMSFormula.StandardAxiomsGuard
 import Mathlib.Data.Int.GCD

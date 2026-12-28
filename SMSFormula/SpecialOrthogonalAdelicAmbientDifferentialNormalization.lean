@@ -1,6 +1,4 @@
 import SMSFormula.SpecialOrthogonalAdelicDifferentialNormalizationCertificate
-import SMSFormula.SpecialOrthogonalRationalAdelicDifferentialHaar
-import SMSFormula.SpecialOrthogonalFullAdelicDifferentialHaar
 
 /-!
 # Ambient-only differential normalization on the rational adelic carrier

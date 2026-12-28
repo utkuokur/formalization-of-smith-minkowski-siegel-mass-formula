@@ -1,5 +1,4 @@
 import SMSFormula.PadicSpecialOrthogonalDifferentialDensityFiberCorrection
-import SMSFormula.PadicSpecialOrthogonalDifferentialGoodPrimeAlphaCancellation
 import SMSFormula.PadicSpecialOrthogonalDifferentialGoodPrimeRationalBasisCorrection
 
 /-!

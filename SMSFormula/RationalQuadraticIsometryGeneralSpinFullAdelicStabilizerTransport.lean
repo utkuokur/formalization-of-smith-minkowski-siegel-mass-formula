@@ -1,4 +1,6 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinFullAdelicShellOrbitTransport
+import SMSFormula.RationalCliffordGeneralSpinBlockStabilizerHaar
+import SMSFormula.RationalCliffordGeneralSpinFullAdelicShell
 
 /-!
 # Full-adelic stabilizer transport across a supplied presentation

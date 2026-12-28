@@ -1,4 +1,3 @@
-import SMSFormula.PadicCayleyTranslatedChartJacobian
 import SMSFormula.PadicCayleyTranslatedChartOverlapJacobian
 
 /-!
