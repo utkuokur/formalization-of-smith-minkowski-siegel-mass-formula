@@ -879,6 +879,10 @@ Changes of Mathlib met so far, and how the library now follows them:
   `e.symm … = e.symm (Submodule.Quotient.mk y)` need a private `e.symm (Submodule.Quotient.mk x) = Submodule.Quotient.mk x
   := (LinearEquiv.symm_apply_eq _).mpr (e_mkQ x).symm` in the simp set (or `using!`).  `simp [def,
   Submodule.Quotient.equiv]` now closes the `_mkQ` lemma itself: delete a trailing `rfl`.
+* `Matrix.PosSemidef.dotProduct_mulVec_zero_iff` takes `x` implicitly: `(hA.dotProduct_mulVec_zero_iff (x := x)).mp`.
+  `simp only [myDef, mk.injEq]` does nothing when a Prop field of `myDef … where` is an anonymous constructor for a
+  def-Prop (`Even` as `⟨r, h⟩`): `exact (mk.injEq _ _ …).mpr h`.  `simpa using (Equiv.sum_comp e.toEquiv f).symm` for
+  `e : _ ≃+ _` failing with identically printed types: `using!`.
 
 Lean 4.36 is stricter than 4.30 (most new failures):
 
@@ -915,7 +919,8 @@ uses `.coeff`); those of the clean-up (omitted unused instance arguments, Prop `
 `@[instance_reducible]` on class-valued defs, `_`-prefixed unused binders, two unused hypotheses dropped, redundant
 `[IsAddLeftInvariant]` next to `[IsAddHaarMeasure]` removed, two `@[simp]` removed from lambda-headed lemmas,
 `CartanMatrix.E₈` written `CartanMatrix.E 8`, also in Challenge.lean, same matrix; explicit `.toAlgHom` in two
-statements); of the option removal: a type ascription on one right-hand side
+statements; `QuadraticMap.polarMatrix_toQuadraticMap'` states its claim with `Matrix.toQuadraticForm'`, the new
+name of the same map); of the option removal: a type ascription on one right-hand side
 (`blockFiniteExceptionalOverlapToExceptionalProduct_apply`, reads the same), two public helper theorems
 (`real/padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite`) and private helpers.
 

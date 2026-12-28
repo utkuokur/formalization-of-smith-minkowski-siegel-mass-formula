@@ -58,7 +58,7 @@ theorem quadraticShiftedGaussian_add_shift (Q : QuadraticForm ℝ E) (hQ : Conti
     have : polar Q (i x - u) v = Q ((i x - u) + v) - Q (i x - u) - Q v := rfl
     linarith
   simp only [quadraticShiftedGaussian_apply, hsub, hadd, h1, h2, mul_add, ← Real.exp_add]
-  congr 1 <;> ring
+  congr 1 <;> ring_nf
 
 /-- The growth: the bracket dominates `e^(|t|)`, so the pair sum grows in the direction `v`. -/
 theorem exp_abs_le_exp_add_exp_neg (t : ℝ) : Real.exp |t| ≤ Real.exp t + Real.exp (-t) := by

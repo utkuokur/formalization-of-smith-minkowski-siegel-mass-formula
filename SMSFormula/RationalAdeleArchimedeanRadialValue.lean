@@ -159,7 +159,7 @@ theorem integral_value_unitGaussian {n : ℕ} (hn : 0 < n) :
       (b := Real.pi) one_pos hq Real.pi_pos
     simp only [Real.rpow_one, div_one] at h
     rw [h]
-    congr 2 <;> ring
+    congr 2 <;> ring_nf
   rw [← hreal, ← integral_complex_ofReal]
   refine setIntegral_congr_fun measurableSet_Ioi fun u hu => ?_
   have hu0 : (0 : ℝ) < u := hu
