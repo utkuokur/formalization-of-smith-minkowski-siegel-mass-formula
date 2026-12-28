@@ -96,7 +96,7 @@ Haar measure sigma-finite. -/
 noncomputable instance
     fullAdelicCliffordGeneralSpinReferenceHaarMeasureSigmaFinite :
     SigmaFinite V.fullAdelicCliffordGeneralSpinReferenceHaarMeasure := by
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
   unfold fullAdelicCliffordGeneralSpinReferenceHaarMeasure Measure.haar
   infer_instance
@@ -160,7 +160,7 @@ noncomputable def ofFundamentalDomain
   quotientMeasure :=
     V.fullAdelicCliffordGeneralSpinReferenceFundamentalDomainQuotientMeasure F
   isMeasurableWeilQuotientMeasure := by
-    letI : Countable
+    let : Countable
         V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
       V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
     constructor

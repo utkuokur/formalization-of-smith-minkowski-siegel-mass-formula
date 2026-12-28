@@ -83,7 +83,7 @@ theorem map_gaussianFiberMeasure_specialOrthogonal (L : PositiveDefiniteIntegral
     Measure.map (specialOrthogonalFiberHomeomorph L a h) (gaussianFiberMeasure L hn hb a) =
       gaussianFiberMeasure L hn hb a := by
   let e := specialOrthogonalFiberHomeomorph L a h
-  haveI : (Measure.map e (gaussianFiberMeasure L hn hb a)).Regular := Measure.Regular.map e
+  have : (Measure.map e (gaussianFiberMeasure L hn hb a)).Regular := Measure.Regular.map e
   apply eq_gaussianFiberMeasure_of_core_integrals L hn hb a
   intro f
   change (∫ x, realGaussianTrace L b a f x ∂Measure.map e (gaussianFiberMeasure L hn hb a)) = _
@@ -116,7 +116,8 @@ theorem map_gaussianFiberMeasure_generalSpin (L : PositiveDefiniteIntegralLattic
 theorem specialOrthogonalFiberHomeomorph_generalSpin_val (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele)
     (g : L.rationalQuadraticSpaceMatrix.FullAdelicCliffordGeneralSpinGroup) (x : adelicValueFiber L a) :
     (specialOrthogonalFiberHomeomorph L a g.matrixGroup x).val = g.matrixPoint.1.mulVec x.val := by
-  rw [specialOrthogonalFiberHomeomorph_val, CliffordGeneralSpinIntrinsicPoint.matrixGroup_coe]
+  refine (specialOrthogonalFiberHomeomorph_val L a g.matrixGroup x).trans ?_
+  exact congrArg (fun M ↦ Matrix.mulVec M x.val) (CliffordGeneralSpinIntrinsicPoint.matrixGroup_coe _ _ g)
 
 /-- Invariance extends to the actual global functional on every C_c test.
 No core-membership premise remains in this conclusion. -/

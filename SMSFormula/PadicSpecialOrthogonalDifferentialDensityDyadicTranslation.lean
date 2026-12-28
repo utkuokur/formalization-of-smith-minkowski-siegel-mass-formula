@@ -12,6 +12,8 @@ selected determinant-loss inner ball.
 No residue count or dyadic gauge value is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -37,7 +39,7 @@ theorem entriesMemIdeal_cayleyRingForwardMatrix_add_sub_dyadic_pred
         (Ideal.span {(2 : ℤ_[2]) ^ k})
         (cayleyRingForwardMatrix (X + Y) -
           cayleyRingForwardMatrix X) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hkpred : 1 ≤ k - 1 := by omega
   have hXY : entriesMemIdeal
       (Ideal.span {(2 : ℤ_[2]) ^ (k - 1)}) (X + Y) := by
@@ -124,7 +126,7 @@ theorem
             {(2 : ℤ_[2]) ^
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 2 - 1)} : Ideal ℤ_[2]) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let k :=
     L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2
   rcases
@@ -154,7 +156,7 @@ theorem
     intro i j
     have hij := hbound0 i j
     rw [hGmap, ← hformula] at hij
-    simpa using hij
+    rwa [Matrix.map_one _ (map_zero _) (map_one _), one_mul] at hij
   have hpow_le_one : ‖(2 : ℚ_[2]) ^ (k - 1)‖ ≤ 1 := by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (le_of_lt Padic.norm_p_lt_one)
@@ -311,7 +313,7 @@ theorem mem_dyadicDensityCongruenceSource_of_forwardCayley_sub
         (cayleyRingForwardMatrix (Yz : Matrix (Fin n) (Fin n) ℤ_[2]) -
           cayleyRingForwardMatrix (Xz : Matrix (Fin n) (Fin n) ℤ_[2])) i j ∈
           RingHom.ker (PadicInt.toZModPow k) := by
-      simpa only [PadicInt.ker_toZModPow] using hforwardDiff i j
+      rw [PadicInt.ker_toZModPow, Nat.cast_ofNat]; exact hforwardDiff i j
     rw [RingHom.mem_ker] at hker
     change PadicInt.toZModPow k
       (cayleyRingForwardMatrix (Yz : Matrix (Fin n) (Fin n) ℤ_[2]) i j -
@@ -346,7 +348,7 @@ theorem
     X + Y ∈
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet
         2 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let k :=
     L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2
   obtain ⟨Xz, hXzmap, hXzmem⟩ :=
@@ -397,14 +399,22 @@ theorem
       X ∈
         L.localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet
           2 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   constructor
   · intro hXY
     have h :=
       L.add_mem_dyadicDensityCongruenceSourceAmbientSet_of_mem_formElementaryBall_add_pairingDeterminantVal
         (X + Y) (-Y) hXY (by
-          simpa only [mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper,
-            Submodule.coe_neg, Matrix.mul_neg, Matrix.neg_apply, norm_neg] using hY)
+          have hY' := (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper 2
+            (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 +
+              padicValInt 2 L.pairingDeterminant)
+            L.rationalFormMatrix (L.form_symm.map _) L.rationalFormMatrix_det_ne_zero Y).mp hY
+          refine (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper 2
+            (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 +
+              padicValInt 2 L.pairingDeterminant)
+            L.rationalFormMatrix (L.form_symm.map _) L.rationalFormMatrix_det_ne_zero (-Y)).mpr ?_
+          intro q
+          simpa only [Submodule.coe_neg, Matrix.mul_neg, Matrix.neg_apply, norm_neg] using hY' q)
     simpa [add_assoc] using h
   · intro hX
     exact

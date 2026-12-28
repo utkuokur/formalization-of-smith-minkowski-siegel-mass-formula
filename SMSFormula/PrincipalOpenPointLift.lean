@@ -46,7 +46,7 @@ theorem exists_algHom_comp_eq_of_awayMap_bijective
       e.symm (algebraMap E (Localization.Away (f x)) (f d)) =
         algebraMap D (Localization.Away x) d := by
     apply e.injective
-    simp only [e, AlgEquiv.ofBijective_apply, AlgEquiv.apply_symm_apply]
+    simp only [e, AlgEquiv.apply_symm_apply]
     change (algebraMap E (Localization.Away (f x))) (f d) =
       IsLocalization.Away.map
         (Localization.Away x) (Localization.Away (f x)) f.toRingHom x

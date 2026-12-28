@@ -9,6 +9,8 @@ packages that pointwise output, but does not bundle an intrinsic continuous
 linear endomorphism, compute its determinant, or transport a measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology

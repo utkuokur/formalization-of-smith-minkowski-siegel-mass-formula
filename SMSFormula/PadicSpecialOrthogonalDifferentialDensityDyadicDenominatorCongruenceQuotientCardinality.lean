@@ -15,6 +15,8 @@ Combining these natural-number identities gives the precise power
 of two forced by the shifted dyadic quotient.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

@@ -44,7 +44,6 @@ local instance ciaPrimeFact (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
 local instance ciaPadicMeasurableSpace (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p] := borel _
 local instance ciaPadicBorelSpace (p : ℕ) [Fact p.Prime] : BorelSpace ℚ_[p] := ⟨rfl⟩
 
-set_option maxHeartbeats 8000000 in
 /-- The complement identity at an integral representative:
 `Θ_b(ψ) · τ_L = τ_{L_W} · ofReal ρ_ψ(b)` for an integral complement lattice `L_W` of the supplied
 integral representative. -/
@@ -153,7 +152,7 @@ theorem spinTamagawaNumberENNReal_eq_one_of_complementSpinTamagawa
         = 1) :
     (cliffordSpinCandidateRawOnoTamagawaDataOfLattice L (by omega) instA hPA0 hA).spinTamagawaNumberENNReal
       = 1 := by
-  haveI : Nonempty (Fin (s + 2 + 1)) := ⟨0⟩
+  have : Nonempty (Fin (s + 2 + 1)) := ⟨0⟩
   obtain ⟨a, ha, hC⟩ := exists_pos_dilationConstant_ne_one (N := s + 2 + 1) (by omega)
     ((L.polarRealDeterminantScale : ℝ)⁻¹)
   refine L.spinTamagawaNumberENNReal_eq_one_of_integralRepresentativeShellIdentities (r := s + 1)

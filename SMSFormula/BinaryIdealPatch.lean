@@ -95,8 +95,8 @@ theorem binaryPadicIdealExtension_patch_eq_span (K : PositiveDefiniteIntegralLat
     K.binaryPadicIdealExtension p J=
       Submodule.span (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant) {(y p).val} := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   by_cases hpS : p ∈ S
   · apply le_antisymm (K.binaryPadicIdealExtension_le_patch_span y J hJ p)
     apply (Submodule.span_singleton_le_iff_mem _ _).mpr
@@ -106,7 +106,7 @@ theorem binaryPadicIdealExtension_patch_eq_span (K : PositiveDefiniteIntegralLat
     have hn (q : ℕ) (hq : q ∈ T) :
         letI : Fact (Nat.Prime q) := ⟨hT q hq⟩
         ∃ n : ℕ, (M : ℤ_[q])^2 ∣ (q : ℤ_[q])^n := by
-      letI : Fact (Nat.Prime q) := ⟨hT q hq⟩
+      let : Fact (Nat.Prime q) := ⟨hT q hq⟩
       exact exists_padic_pow_dvd_natCast_square q M hM
     choose n hn using hn
     let e (q : ℕ) : ℕ := if hq : q ∈ T then n q hq else 0
@@ -121,9 +121,9 @@ theorem binaryPadicIdealExtension_patch_eq_span (K : PositiveDefiniteIntegralLat
         target q-orderScalarMap 1 (K.binaryPrimitiveDiscriminant%2)
           (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ℤ_[q] w ∈
           Ideal.span {(M : DiscriminantAlgebra ℤ_[q] K.binaryPrimitiveDiscriminant)^2} := by
-      letI : Fact (Nat.Prime q) := ⟨hT q hq⟩
+      let : Fact (Nat.Prime q) := ⟨hT q hq⟩
       exact padicOrder_congruence_mem_natCast_square q _ M (e q)
-        (by simpa only [e,dif_pos hq] using hn q hq) _ (hw q hq)
+        (by simpa only [e,dite_eq_left hq] using hn q hq) _ (hw q hq)
     let x : FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant) :=
       algebraMap _ _ w/(M : FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))
     have hm0 : (M : FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)) ≠ 0 := by
@@ -137,7 +137,7 @@ theorem binaryPadicIdealExtension_patch_eq_span (K : PositiveDefiniteIntegralLat
           (orderScalarMap 1 (K.binaryPrimitiveDiscriminant%2)
             (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ℤ_[q] w)=
           (M : DiscriminantAlgebra ℚ_[q] K.binaryPrimitiveDiscriminant)*K.binaryPadicFractionMap q x := by
-      letI := padicOrderAlgebra q K.binaryPrimitiveDiscriminant
+      let := padicOrderAlgebra q K.binaryPrimitiveDiscriminant
       have hh := congrArg (K.binaryPadicFractionMap q) hx
       rw [map_mul,map_natCast,K.binaryPadicFractionMap_compatible] at hh
       exact hh.symm
@@ -147,23 +147,28 @@ theorem binaryPadicIdealExtension_patch_eq_span (K : PositiveDefiniteIntegralLat
         (M : DiscriminantAlgebra ℚ_[q] K.binaryPrimitiveDiscriminant)*
           padicOrderMap q K.binaryPrimitiveDiscriminant r ∈
           Submodule.span (DiscriminantAlgebra ℤ_[q] K.binaryPrimitiveDiscriminant) {(y q).val} := by
-      letI := padicOrderAlgebra q K.binaryPrimitiveDiscriminant
+      let := padicOrderAlgebra q K.binaryPrimitiveDiscriminant
       have hh := (Submodule.span (DiscriminantAlgebra ℤ_[q] K.binaryPrimitiveDiscriminant)
         {(y q).val}).smul_mem r
           (natCast_mem_padic_unit_span q _ (y q) M (hbound q).2)
-      simpa only [Algebra.smul_def,mul_comm] using hh
+      have e : (M : DiscriminantAlgebra ℚ_[q] K.binaryPrimitiveDiscriminant)*
+          padicOrderMap q K.binaryPrimitiveDiscriminant r =
+          r • (M : DiscriminantAlgebra ℚ_[q] K.binaryPrimitiveDiscriminant) :=
+        (mul_comm _ _).trans (Algebra.smul_def r _).symm
+      rw [e]
+      exact hh
     obtain ⟨r,hr⟩ := exists_order_residual_of_square_congruence M
       (isUnit_natCast_padicAlgebra p _ M hM) (target p)
       (orderScalarMap 1 (K.binaryPrimitiveDiscriminant%2)
         (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ℤ_[p] w)
       (y p).val (K.binaryPadicFractionMap p x)
-      (by simpa only [target,dif_pos rfl] using ht) (hxq p) (hcong p hpT)
+      (by simpa only [target,dite_eq_left rfl] using ht) (hxq p) (hcong p hpT)
     have hxJ : x ∈ J := by
       change x ∈ (J : Submodule (DiscriminantOrder K.binaryPrimitiveDiscriminant)
         (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)))
       rw [hJ]
       intro q hq
-      letI := padicOrderAlgebra q K.binaryPrimitiveDiscriminant
+      let := padicOrderAlgebra q K.binaryPrimitiveDiscriminant
       by_cases hqp : q=p
       · subst q
         have he : (y p).val-(M : DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant)*
@@ -177,7 +182,7 @@ theorem binaryPadicIdealExtension_patch_eq_span (K : PositiveDefiniteIntegralLat
             (orderScalarMap 1 (K.binaryPrimitiveDiscriminant%2)
               (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ℤ_[q] w)
             0 (K.binaryPadicFractionMap q x) (by simp) (hxq q)
-            (by simpa only [target,dif_neg hqp] using hcong q hqT)
+            (by simpa only [target,dite_eq_right hqp] using hcong q hqT)
           have he : -(M : DiscriminantAlgebra ℚ_[q] K.binaryPrimitiveDiscriminant)*
               padicOrderMap q K.binaryPrimitiveDiscriminant s=K.binaryPadicFractionMap q x := by
             linear_combination hs
@@ -223,7 +228,7 @@ theorem exists_binaryIdealPatch_unit (K : PositiveDefiniteIntegralLattice 2) (S 
         letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
         K.binaryPadicIdealExtension p J.val=
           Submodule.span (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant) {(y p).val} := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨M,hM,hsupp,hbound,I,Iprime,hI,hIprime,hMI,hMIprime,hupper,hupperprime,hprod⟩ :=
     K.exists_binaryIdealPatch_pair S y hy
   have hi (p : ℕ) [Fact (Nat.Prime p)] :
@@ -234,13 +239,13 @@ theorem exists_binaryIdealPatch_unit (K : PositiveDefiniteIntegralLattice 2) (S 
       letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
       K.binaryPadicIdealExtension p Iprime=Submodule.span _ {((y p)⁻¹).val} := by
     exact K.binaryPadicIdealExtension_patch_eq_span S (fun p _ => (y p)⁻¹)
-      (by intro p hp hpn; change (y p)⁻¹=1; rw [hy p hpn,inv_one]) M hM hsupp
+      (by intro p hp hpn; rw [hy p hpn,inv_one]) M hM hsupp
       (fun p _ => ⟨(hbound p).2,by simpa only [inv_inv] using (hbound p).1⟩)
       Iprime hIprime hMIprime p
   obtain ⟨J,hJ,hJinv⟩ := K.exists_binaryFractionalIdeal_unit_of_local_product I Iprime
     (M^2) (pow_pos hM 2) (by simpa only [Nat.cast_pow] using hprod) (by
       intro p hp
-      letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+      let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
       rw [hi p,hj p]
       calc
         Submodule.span _ {(y p).val}*Submodule.span _ {((y p)⁻¹).val}=
@@ -274,7 +279,7 @@ theorem exists_binaryKernelClass_global_patch (K : PositiveDefiniteIntegralLatti
               toPrincipalIdeal (DiscriminantOrder K.binaryPrimitiveDiscriminant)
                 (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)) beta * J := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨L,hg,hD,hclass,beta,hb,S,hlocal⟩ := K.exists_binaryKernelClass_finite_local_factors xi hxi
   choose y hyone hylocal using hlocal
   obtain ⟨J,hJ,hJinv,hpatch⟩ := K.exists_binaryIdealPatch_unit S y hyone

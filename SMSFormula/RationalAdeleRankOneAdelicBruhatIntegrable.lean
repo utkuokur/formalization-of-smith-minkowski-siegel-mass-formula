@@ -10,12 +10,12 @@ namespace PositiveDefiniteIntegralLattice
 variable {rank : ℕ}
 
 local instance : T2Space RationalAdele := by
-  letI (place : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (place : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv place).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv place).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
   change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
   infer_instance
 

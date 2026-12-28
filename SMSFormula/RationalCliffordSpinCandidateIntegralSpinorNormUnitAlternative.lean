@@ -36,7 +36,7 @@ theorem isUnit_left_or_right_of_isUnit_add
     {a b : R} (hab : IsUnit (a + b)) :
     IsUnit a ∨ IsUnit b := by
   by_contra h
-  push_neg at h
+  push Not at h
   have ha : a ∈ IsLocalRing.maximalIdeal R := by
     rw [IsLocalRing.mem_maximalIdeal]
     exact h.1

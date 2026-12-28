@@ -29,8 +29,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 /-- Two ambient adelic `GSpin` origins with the same rational idele class
 differ on the left by a rational `GSpin` diagonal and an adelic Spin point. -/
@@ -170,15 +168,15 @@ theorem measurable_verticalSpinFiberMeasure
     QuotientGroup.mk'
       RationalQuadraticSpaceMatrix.rationalIdeleDiagonalSubgroup
       (V.fullAdelicCliffordGeneralSpinSimilitudeHom g)
-  letI : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
+  let : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupStandardBorelSpaceForMeasurableDescent
-  letI : CountablyGenerated
+  let : CountablyGenerated
       RationalQuadraticSpaceMatrix.RationalIdeleClassGroup :=
     BorelSpace.countablyGenerated
-  letI : SeparatesPoints
+  let : SeparatesPoints
       RationalQuadraticSpaceMatrix.RationalIdeleClassGroup := by
     infer_instance
-  letI : CountablySeparated
+  let : CountablySeparated
       RationalQuadraticSpaceMatrix.RationalIdeleClassGroup :=
     countablySeparated_of_separatesPoints
   have hf : Measurable f := by

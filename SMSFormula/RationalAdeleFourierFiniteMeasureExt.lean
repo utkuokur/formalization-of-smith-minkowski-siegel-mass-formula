@@ -11,20 +11,20 @@ open scoped Uniformity
 namespace PositiveDefiniteIntegralLattice
 
 local instance : T2Space RationalAdele := by
-  letI (place : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (place : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv place).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv place).2⟩
-  letI : T2Space RationalInfiniteAdele := rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalInfiniteAdele := rationalInfiniteAdeleHomeomorphReal.symm.t2Space
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
   change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
   infer_instance
 
 theorem polishSpace_rationalAdele : PolishSpace RationalAdele := by
-  letI := IsTopologicalAddGroup.rightUniformSpace RationalAdele
-  letI : IsUniformAddGroup RationalAdele := isUniformAddGroup_of_addCommGroup
-  letI : CompleteSpace RationalAdele :=
-    IsRightUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace
-  letI : (𝓤 RationalAdele).IsCountablyGenerated :=
+  let := IsTopologicalAddGroup.rightUniformSpace RationalAdele
+  let : IsUniformAddGroup RationalAdele := isUniformAddGroup_of_addCommGroup
+  let : CompleteSpace RationalAdele :=
+    IsRightUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace _
+  let : (𝓤 RationalAdele).IsCountablyGenerated :=
     IsUniformAddGroup.uniformity_countably_generated
   infer_instance
 
@@ -67,29 +67,28 @@ def rationalAdeleFourierCharAlgHom :
 theorem rationalAdeleFourierCharAlgHom_apply
     (polynomial : AddMonoidAlgebra ℂ RationalAdele) (value : RationalAdele) :
     rationalAdeleFourierCharAlgHom polynomial value =
-      ∑ frequency ∈ polynomial.support,
-        polynomial frequency * (rationalAdeleFourierChar (frequency * value) : ℂ) := by
+      ∑ frequency ∈ polynomial.coeff.support,
+        polynomial.coeff frequency * (rationalAdeleFourierChar (frequency * value) : ℂ) := by
   classical
   simp only [rationalAdeleFourierCharAlgHom, AddMonoidAlgebra.lift_apply]
-  rw [Finsupp.sum_of_support_subset polynomial Set.Subset.rfl]
-  · simp only [coe_sum, coe_smul, smul_eq_mul, Finset.sum_apply]
-    rfl
-  · simp
+  rw [Finsupp.sum]
+  simp only [FunLike.coe_sum, FunLike.coe_smul, Finset.sum_apply]
+  rfl
 
 theorem star_mem_range_rationalAdeleFourierCharAlgHom
     {test : RationalAdele →ᵇ ℂ} (htest : test ∈ rationalAdeleFourierCharAlgHom.range) :
     star test ∈ rationalAdeleFourierCharAlgHom.range := by
   classical
   obtain ⟨polynomial, rfl⟩ := htest
-  let conjugate := Finsupp.mapRange star (star_zero _) polynomial
+  let conjugate := Finsupp.mapRange star (star_zero _) polynomial.coeff
   let negate : RationalAdele ↪ RationalAdele := ⟨Neg.neg, neg_injective⟩
-  refine ⟨conjugate.embDomain negate, ?_⟩
+  refine ⟨AddMonoidAlgebra.ofCoeff (conjugate.embDomain negate), ?_⟩
   ext value
-  change rationalAdeleFourierCharAlgHom (conjugate.embDomain negate) value =
-    star (rationalAdeleFourierCharAlgHom polynomial value)
-  simp only [rationalAdeleFourierCharAlgHom_apply, Finsupp.support_embDomain,
-    Finset.sum_map, Finsupp.embDomain_apply_self, star_sum, star_mul']
-  rw [Finsupp.support_mapRange_of_injective (star_zero _) polynomial star_injective]
+  change rationalAdeleFourierCharAlgHom (AddMonoidAlgebra.ofCoeff (conjugate.embDomain negate))
+    value = star (rationalAdeleFourierCharAlgHom polynomial value)
+  simp only [rationalAdeleFourierCharAlgHom_apply,
+    Finsupp.support_embDomain, Finset.sum_map, Finsupp.embDomain_apply_self, star_sum, star_mul']
+  rw [Finsupp.support_mapRange_of_injective (star_zero _) polynomial.coeff star_injective]
   simp only [conjugate, negate, Finsupp.mapRange_apply, Function.Embedding.coeFn_mk,
     neg_mul, AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj, Complex.star_def]
 
@@ -103,11 +102,11 @@ theorem rationalAdeleBoundedFourierChar_mem_algebra (frequency : RationalAdele) 
   refine ⟨AddMonoidAlgebra.single frequency 1, ?_⟩
   ext value
   change rationalAdeleFourierCharAlgHom (AddMonoidAlgebra.single frequency 1) value = _
-  simp only [rationalAdeleFourierCharAlgHom_apply, AddMonoidAlgebra.single,
+  simp only [rationalAdeleFourierCharAlgHom_apply, AddMonoidAlgebra.coeff_single,
     rationalAdeleBoundedFourierChar_apply]
   rw [Finset.sum_eq_single frequency]
   · simp only [Finsupp.single_eq_same, one_mul]
-  · simp [Finsupp.single_apply_ne_zero]
+  · simp
   · simp
 
 theorem rationalAdeleFourierCharAlgebra_separatesPoints :
@@ -127,7 +126,7 @@ theorem rationalAdele_measure_eq_of_integral_fourierChar_eq
       ∫ value, (rationalAdeleFourierChar (frequency * value) : ℂ) ∂left =
         ∫ value, (rationalAdeleFourierChar (frequency * value) : ℂ) ∂right) : left = right := by
   classical
-  letI := polishSpace_rationalAdele
+  let := polishSpace_rationalAdele
   apply ext_of_forall_mem_subalgebra_integral_eq_of_polish
     rationalAdeleFourierCharAlgebra_separatesPoints
   intro test htest
@@ -136,12 +135,12 @@ theorem rationalAdele_measure_eq_of_integral_fourierChar_eq
     ∫ value, rationalAdeleFourierCharAlgHom polynomial value ∂right
   simp only [rationalAdeleFourierCharAlgHom_apply]
   have hsum (measure : Measure RationalAdele) [IsFiniteMeasure measure] :
-      ∫ value, ∑ frequency ∈ polynomial.support,
-          polynomial frequency * (rationalAdeleFourierChar (frequency * value) : ℂ) ∂measure =
-        ∑ frequency ∈ polynomial.support,
-          ∫ value, polynomial frequency *
+      ∫ value, ∑ frequency ∈ polynomial.coeff.support,
+          polynomial.coeff frequency * (rationalAdeleFourierChar (frequency * value) : ℂ) ∂measure =
+        ∑ frequency ∈ polynomial.coeff.support,
+          ∫ value, polynomial.coeff frequency *
             (rationalAdeleFourierChar (frequency * value) : ℂ) ∂measure :=
-    integral_finset_sum polynomial.support fun frequency _ =>
+    integral_finsetSum polynomial.coeff.support fun frequency _ =>
       (integrable measure (rationalAdeleBoundedFourierChar frequency)).const_mul _
   rw [hsum left, hsum right]
   apply Finset.sum_congr rfl

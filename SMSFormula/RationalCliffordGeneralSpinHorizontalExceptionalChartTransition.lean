@@ -26,8 +26,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 local instance horizontalExceptionalChartTransitionPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -48,9 +46,9 @@ noncomputable local instance horizontalExceptionalChartTransitionPadicUnitBorelS
 noncomputable local instance
     horizontalExceptionalChartTransitionPadicUnitSecondCountable
     (p : ℕ) [Fact (Nat.Prime p)] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 noncomputable local instance horizontalExceptionalChartTransitionPadicSOMeasurableSpace
@@ -265,9 +263,9 @@ theorem restrict_cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_ident
         ((V.cliffordGeneralSpinHorizontalExceptionalIdentityChartCarrier S) ×ˢ
           Set.univ) =
       V.cliffordGeneralSpinHorizontalExceptionalIdentityChartTailSourceMeasure S := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   unfold cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure
@@ -288,26 +286,26 @@ theorem
       (V.cliffordGeneralSpinHorizontalExceptionalIdentityChartRestrictedMeasure S).prod
         ((V.cliffordGeneralSpinHorizontalNewExceptionalIdentityChartRestrictedMeasure S T).prod
           (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure T) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalIdentityChartRestrictedMeasure T) := by
     rw [← V.restrict_cliffordGeneralSpinHorizontalExceptionalProductMeasure_identityChart T]
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalIdentityChartRestrictedMeasure S) := by
     rw [← V.restrict_cliffordGeneralSpinHorizontalExceptionalProductMeasure_identityChart S]
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNewExceptionalProductMeasure S T) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNewExceptionalIdentityChartRestrictedMeasure S T) := by
     rw [← V.restrict_cliffordGeneralSpinHorizontalNewExceptionalProductMeasure_identityChart
       S T]
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T) :=
     IsFiniteMeasure.toSigmaFinite _
   have hidTail :

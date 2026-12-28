@@ -37,7 +37,6 @@ local instance horizontalUnimodularRealSchemeSOIsTopologicalGroup :
       (V.pairingMatrix.map (algebraMap ℚ ℝ)))
   infer_instance
 
-set_option synthInstance.maxHeartbeats 400000
 
 noncomputable local instance placewiseHorizontalUnimodularRealSchemeSOMeasurableSpace :
     MeasurableSpace
@@ -164,14 +163,14 @@ noncomputable instance
     realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isInvInvariant :
     Measure.IsInvInvariant
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure := by
-  letI : Measure.IsInvInvariant V.realInvariantDifferentialGroupMeasure :=
+  let : Measure.IsInvInvariant V.realInvariantDifferentialGroupMeasure :=
     V.realInvariantDifferentialGroupMeasure_isInvInvariant
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) := by infer_instance
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) := by infer_instance
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SFinite (Measure.haar : Measure ℝˣ) := by infer_instance
-  letI : SFinite V.realInvariantDifferentialGroupMeasure := by infer_instance
+  let : SFinite (Measure.haar : Measure ℝˣ) := by infer_instance
+  let : SFinite V.realInvariantDifferentialGroupMeasure := by infer_instance
   unfold realCliffordGeneralSpinHorizontalDifferentialProductMeasure
   exact Measure.isInvInvariant_prod
     (Measure.haar : Measure ℝˣ) V.realInvariantDifferentialGroupMeasure
@@ -181,14 +180,14 @@ noncomputable instance
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsInvInvariant
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) := by
-  letI : Measure.IsInvInvariant (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : Measure.IsInvInvariant (V.padicInvariantDifferentialGroupMeasure p) :=
     V.padicInvariantDifferentialGroupMeasure_isInvInvariant p
-  letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) := by infer_instance
-  letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) := by infer_instance
+  let : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SFinite (Measure.haar : Measure ℚ_[p]ˣ) := by infer_instance
-  letI : SFinite (V.padicInvariantDifferentialGroupMeasure p) := by infer_instance
+  let : SFinite (Measure.haar : Measure ℚ_[p]ˣ) := by infer_instance
+  let : SFinite (V.padicInvariantDifferentialGroupMeasure p) := by infer_instance
   unfold padicCliffordGeneralSpinHorizontalDifferentialProductMeasure
   exact Measure.isInvInvariant_prod
     (Measure.haar : Measure ℚ_[p]ˣ)
@@ -213,7 +212,7 @@ noncomputable instance
     realCliffordGeneralSpinCentralFiberImageDifferentialMeasure_isHaar :
     Measure.IsHaarMeasure
       V.realCliffordGeneralSpinCentralFiberImageDifferentialMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
   unfold realCliffordGeneralSpinCentralFiberImageDifferentialMeasure
@@ -223,18 +222,18 @@ noncomputable instance
     (mH := ContinuousMul.measurableMul)
     V.isOpen_realCliffordGeneralSpinCentralFiberImage.isOpenEmbedding_subtypeVal
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable instance
     realCliffordGeneralSpinCentralFiberImageDifferentialMeasure_isInvInvariant :
     Measure.IsInvInvariant
       V.realCliffordGeneralSpinCentralFiberImageDifferentialMeasure := by
-  letI : Measure.IsInvInvariant
-      V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
+  -- The product measure lives on `ℝˣ × V.RealSpecialOrthogonalGroup`, the image subgroup on
+  -- `ℝˣ × V.specialOrthogonalMatrixGroup ℝ`: retype the measure to the subgroup's spelling.
+  let μ : Measure (ℝˣ × V.specialOrthogonalMatrixGroup ℝ) :=
+    V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
+  have : Measure.IsInvInvariant μ :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isInvInvariant
   unfold realCliffordGeneralSpinCentralFiberImageDifferentialMeasure
-  exact Measure.subgroup_comap_measure_isInvInvariant_of_subtype_mspace
-    (G := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
-    (muG := V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure)
+  exact Measure.subgroup_comap_measure_isInvInvariant_of_subtype_mspace (muG := μ)
     V.RealCliffordGeneralSpinCentralFiberImage rfl
     V.isOpen_realCliffordGeneralSpinCentralFiberImage.measurableSet
 
@@ -243,7 +242,7 @@ noncomputable instance
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinCentralFiberImageDifferentialMeasure p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure p
   unfold padicCliffordGeneralSpinCentralFiberImageDifferentialMeasure
@@ -258,7 +257,7 @@ noncomputable instance
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsInvInvariant
       (V.padicCliffordGeneralSpinCentralFiberImageDifferentialMeasure p) := by
-  letI : Measure.IsInvInvariant
+  let : Measure.IsInvInvariant
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isInvInvariant p
   unfold padicCliffordGeneralSpinCentralFiberImageDifferentialMeasure
@@ -268,20 +267,19 @@ noncomputable instance
 
 /-! ## Descent to the normalized intrinsic local measures -/
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable instance
     map_realCliffordGeneralSpinCentralFiberRangeRestrict_horizontalMeasure_isHaar :
     Measure.IsHaarMeasure
       (Measure.map
         (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ).rangeRestrict
         V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
   exact
     MeasureTheory.TranslatedHomChart.isHaarMeasure_map_rangeRestrict_of_two_point_local_chart
       (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-      (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+      (H := ℝˣ × V.RealSpecialOrthogonalGroup)
       (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
       V.realCliffordGeneralSpinCentralFiberIdentityChart
       (V.continuous_cliffordGeneralSpinCentralFiberGroupHom ℝ)
@@ -310,7 +308,7 @@ noncomputable instance
     realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isInvInvariant :
     Measure.IsInvInvariant
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
   have hf : Continuous
@@ -325,7 +323,7 @@ noncomputable instance
     realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isMulRightInvariant :
     Measure.IsMulRightInvariant
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
   exact Measure.isMulRightInvariant_of_isInvInvariant
@@ -338,7 +336,7 @@ noncomputable instance
       (Measure.map
         (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p]).rangeRestrict
         (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p)) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure p
   exact
@@ -373,7 +371,7 @@ noncomputable instance
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsInvInvariant
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure p
   have hf : Continuous
@@ -389,7 +387,7 @@ noncomputable instance
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsMulRightInvariant
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure p
   exact Measure.isMulRightInvariant_of_isInvInvariant

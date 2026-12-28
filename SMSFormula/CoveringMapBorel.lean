@@ -22,10 +22,10 @@ theorem map_borel_eq_borel_of_covering
     [SecondCountableTopology Y]
     {f : X → Y} (hf : IsCoveringMap f) (hsurj : Function.Surjective f) :
     MeasurableSpace.map f (borel X) = borel Y := by
-  letI : MeasurableSpace X := borel X
-  letI : BorelSpace X := ⟨rfl⟩
-  letI : MeasurableSpace Y := borel Y
-  letI : BorelSpace Y := ⟨rfl⟩
+  let : MeasurableSpace X := borel X
+  let : BorelSpace X := ⟨rfl⟩
+  let : MeasurableSpace Y := borel Y
+  let : BorelSpace Y := ⟨rfl⟩
   apply MeasurableSpace.ext
   intro s
   change (@MeasurableSet X (borel X) (f ⁻¹' s) ↔

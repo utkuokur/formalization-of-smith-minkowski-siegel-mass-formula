@@ -25,7 +25,6 @@ local instance presentationIntegralTailTransportPrimeFact
 
 namespace AnisotropicComplementPresentation
 
-set_option maxHeartbeats 1000000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -123,22 +122,22 @@ theorem blockToAmbientPadicHorizontalIntegralSubgroup_measurePreserving
   let μ := (P.blockSpace hx)
     |>.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v
   let ν := V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S w
-  letI : CompactSpace
+  let : CompactSpace
       ((P.blockSpace hx).padicCliffordGeneralSpinHorizontalIntegralSubgroup S v) :=
     isCompact_iff_compactSpace.mp
       ((P.blockSpace hx)
         |>.isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
-  letI : CompactSpace
+  let : CompactSpace
       (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S w) :=
     isCompact_iff_compactSpace.mp
       (V.isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup S w)
-  letI : Measure.IsHaarMeasure μ := by
+  let : Measure.IsHaarMeasure μ := by
     apply Measure.isHaarMeasure_of_isCompact_nonempty_interior μ Set.univ
     · exact isCompact_univ
     · simp
     · simp
     · simp
-  letI : Measure.IsHaarMeasure ν := by
+  let : Measure.IsHaarMeasure ν := by
     apply Measure.isHaarMeasure_of_isCompact_nonempty_interior ν Set.univ
     · exact isCompact_univ
     · simp
@@ -146,9 +145,9 @@ theorem blockToAmbientPadicHorizontalIntegralSubgroup_measurePreserving
     · simp
   have hmapHaar : Measure.IsHaarMeasure (Measure.map e μ) :=
     e.toMulEquiv.isHaarMeasure_map μ e.continuous e.symm.continuous
-  letI : Measure.IsHaarMeasure (Measure.map e μ) := hmapHaar
-  letI : IsProbabilityMeasure (Measure.map e μ) :=
-    Measure.isProbabilityMeasure_map e.measurable.aemeasurable
+  let : Measure.IsHaarMeasure (Measure.map e μ) := hmapHaar
+  let : IsProbabilityMeasure (Measure.map e μ) :=
+    inferInstance
   refine ⟨e.measurable, ?_⟩
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure (Measure.map e μ) ν
 
@@ -213,12 +212,12 @@ theorem blockToAmbientHorizontalIntegralTail_measurePreserving
       w : V.CliffordGeneralSpinHorizontalIntegralPlace S ↦
     (P.blockToAmbientPadicHorizontalIntegralSubgroupContinuousMulEquiv
       hx hS (e.symm w)).toMeasurableEquiv
-  letI (v : (P.blockSpace hx).CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : (P.blockSpace hx).CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure (μ v) :=
     (P.blockSpace hx)
       |>.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability
         S v
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure (ν v) :=
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability S v
   have hReindexBack : MeasurePreserving reindex.symm
@@ -241,9 +240,7 @@ theorem blockToAmbientHorizontalIntegralTail_measurePreserving
       hx hS (e.symm w)
     exact Measure.infinitePi_map_pi_eq (fun w ↦ μ (e.symm w)) ν
       (fun w ↦ (hLocal w).measurable) (fun w ↦ (hLocal w).map_eq)
-  simpa only [blockToAmbientHorizontalIntegralTailMeasurableEquiv,
-    cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure,
-    e, μ, ν, reindex, fiber] using hFiber.comp hReindex
+  exact hFiber.comp hReindex
 
 end AnisotropicComplementPresentation
 end RationalQuadraticSpaceMatrix

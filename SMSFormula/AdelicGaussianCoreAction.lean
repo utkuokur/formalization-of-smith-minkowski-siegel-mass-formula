@@ -27,11 +27,11 @@ theorem standardFamily_matrixUnit_pullback_scales
   obtain ⟨N, hN, hlow, hhigh⟩ := exists_natScale_translatedCarrier_sandwich M
   have hlow' (u : Fin n → RationalFiniteAdele) (hu : u ∈ integralFiniteAdeleVectors n) :
       M.val.mulVec (N • u) ∈ integralFiniteAdeleVectors n := by
-    simpa only [Pi.smul_apply, nsmul_eq_mul] using hlow u hu
+    simpa only [Pi.smul_apply, nsmul_eq_mul] using! hlow u hu
   have hhigh' (y : Fin n → RationalFiniteAdele)
       (hy : M.val.mulVec y ∈ integralFiniteAdeleVectors n) :
       N • y ∈ integralFiniteAdeleVectors n := by
-    simpa only [Pi.smul_apply, nsmul_eq_mul] using hhigh y hy
+    simpa only [Pi.smul_apply, nsmul_eq_mul] using! hhigh y hy
   refine ⟨N, hN, ?_, ?_⟩
   · intro x hx
     apply hcar
@@ -41,7 +41,7 @@ theorem standardFamily_matrixUnit_pullback_scales
       rw [Matrix.mulVec_smul]
       exact hMx
     have h := hhigh' (c • x) hm
-    simpa only [smul_smul, mul_comm N c] using h
+    simpa only [smul_smul, mul_comm N c, mem_standardDividedLattice_iff] using h
   · intro x u hu
     dsimp only
     rw [Matrix.mulVec_add, mul_smul, Matrix.mulVec_smul]

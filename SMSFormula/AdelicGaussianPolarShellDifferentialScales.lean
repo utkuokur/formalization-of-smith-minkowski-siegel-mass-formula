@@ -52,7 +52,6 @@ noncomputable local instance polarShellDiffTargetBorelSpace
     BorelSpace (V.anisotropicRationalAmbientShell x RationalAdele) :=
   ⟨rfl⟩
 
-set_option maxHeartbeats 3200000 in
 /-- The idele-free one-shell identity: the periodization scalars are `h = a · t · b` with the
 global idele-class conversion `a` common to both ranks, so it cancels, leaving
 `r_a · Θ_a · (t_W · b_W) · τ_V = (t_V · b_V) · τ_W · ofReal(Re d_Φ(a))`

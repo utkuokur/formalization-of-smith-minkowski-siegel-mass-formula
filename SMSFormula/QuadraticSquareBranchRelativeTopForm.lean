@@ -186,9 +186,9 @@ theorem padicSquareBranch_relativeForm_eq_jacobian (value : ℚ_[p])
       (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha) value z).property.trans_ne hvalue), Module.Basis.det_self, mul_one]
   unfold padicSquareBranchFiberJacobianInverse
   rw [W.padicSquareBranch_last_coordinate, W.nonisotropicLastExtension_quadratic_last]
-  simp only [nnnorm_div, nnnorm_pow, nnnorm_neg, nnnorm_one, one_pow, one_div]
+  simp only [nnNorm_div, nnNorm_pow, nnNorm_neg, nnNorm_one, one_pow, one_div]
   apply ENNReal.coe_inv
-  apply nnnorm_ne_zero_iff.mpr
+  apply nnNorm_ne_zero_iff.mpr
   apply mul_ne_zero (mul_ne_zero two_ne_zero ((map_ne_zero _).mpr ha))
   have h := W.padicSquareBranch_last_coordinate_ne_zero a ha p value z
   dsimp only at h

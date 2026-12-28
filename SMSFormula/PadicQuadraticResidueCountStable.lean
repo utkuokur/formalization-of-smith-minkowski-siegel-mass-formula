@@ -44,18 +44,18 @@ local instance rcsPadicBorelSpace : BorelSpace ℚ_[p] := ⟨rfl⟩
 `p^{(k-1) n}` times the level-one count, in dimension `n + 1`. -/
 theorem card_residue_pow_eq_pow_mul_card_levelOne (hp : p ≠ 2) {n : ℕ}
     (F : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ_[p]) (a : ℤ_[p]) (ha : ‖(a : ℚ_[p])‖ = 1)
-    (hform : ∃ v, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' v ≠ 0)
+    (hform : ∃ v, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' v ≠ 0)
     {k : ℕ} (hk : 1 ≤ k) :
     (Finset.univ.filter (fun r : Fin (n + 1) → ZMod (p ^ k) ↦
         r ⬝ᵥ (F.map (toZModPow k)) *ᵥ r = toZModPow k a)).card =
       p ^ ((k - 1) * n) * (Finset.univ.filter (fun r : Fin (n + 1) → ZMod (p ^ 1) ↦
         r ⬝ᵥ (F.map (toZModPow 1)) *ᵥ r = toZModPow 1 a)).card := by
   obtain ⟨point, hpoint, hcover⟩ :=
-    ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').exists_padicSquareBranchAtlas_cover
+    ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').exists_padicSquareBranchAtlas_cover
       p hform
-  let tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal
+  let tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal
       (point i)) := fun _ ↦ Measure.addHaar
-  haveI : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
+  have : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
   let νs : Measure ℚ_[p] := Measure.addHaar
   let νv : Measure (Fin (n + 1) → ℚ_[p]) := Measure.addHaar
   have hk' := card_eq_pow_mul_localDensity hp F a ha point hpoint tH νs νv hcover hk
@@ -108,9 +108,9 @@ theorem card_residueSet_eq_card_filter_padic (L : PositiveDefiniteIntegralLattic
 /-- The positive-definite form is not identically zero over `ℚ_p` in positive rank. -/
 theorem exists_padic_pairingMatrix_ne_zero (L : PositiveDefiniteIntegralLattice (n + 1)) (p : ℕ) [Fact p.Prime] :
     ∃ v, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') v ≠ 0 := by
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') v ≠ 0 := by
   refine ⟨Pi.single 0 1, ?_⟩
-  simp only [Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+  simp only [Matrix.toQuadraticForm', Matrix.toQuadraticForm',
     LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply']
   simp only [mulVec_single_one, single_dotProduct, one_mul, Matrix.col_apply, Matrix.map_apply]
   change ((((L.pairingMatrix 0 0 : ℤ) : ℤ_[p]) : ℚ_[p])) ≠ 0
@@ -132,7 +132,7 @@ theorem card_residueSet_primePow_eq (L : PositiveDefiniteIntegralLattice (n + 1)
         L.zmodQuadForm (p ^ 1) z = ((M : ℤ) : ZMod (p ^ 1))} := by
   rw [L.card_residueSet_eq_card_filter_padic p M k, L.card_residueSet_eq_card_filter_padic p M 1]
   have ha : ‖(((M : ℤ) : ℤ_[p]) : ℚ_[p])‖ = 1 := by
-    rw [PadicInt.padic_norm_e_of_padicInt]
+    rw [PadicInt.norm_coe]
     exact le_antisymm (PadicInt.norm_le_one _)
       (not_lt.1 fun h ↦ hM ((PadicInt.norm_int_lt_one_iff_dvd M).1 h))
   exact PadicInt.card_residue_pow_eq_pow_mul_card_levelOne hp _ _ ha

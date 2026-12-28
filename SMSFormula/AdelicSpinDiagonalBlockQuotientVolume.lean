@@ -22,7 +22,6 @@ open scoped ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 400000
 
 local instance diagonalBlockQuotientDiagonalCountable {n : ℕ} (V : RationalQuadraticSpaceMatrix n) :
     Countable V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
@@ -32,7 +31,7 @@ theorem fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_sFinite {n : 
     (V : RationalQuadraticSpaceMatrix n) (s : ℝ≥0) :
     SFinite (V.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure s) := by
   unfold fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-  haveI := V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
+  have := V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   infer_instance
 
 variable (T : RationalQuadraticSpaceMatrix 3) {f : Fin 3 → ℚ} (hT : T.pairingMatrix = diagonal f)
@@ -106,7 +105,6 @@ theorem existsUnique_diagonalSubgroup_mul_mem_diagonalBlockFundamentalDomain
     rw [← congrArg Subtype.val e₁, ← congrArg Subtype.val e₂]
     exact (E.apply_symm_apply w).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The block quotient volume is the square, given the adelic measure identity. -/
 theorem diagonalBlock_quotientVolume_eq_mul_of_map (sT sU : ℝ≥0)
     (hmap : Measure.map (T.diagonalBlockFullAdelicEquiv hT hδ)
@@ -122,14 +120,16 @@ theorem diagonalBlock_quotientVolume_eq_mul_of_map (sT sU : ℝ≥0)
       sU).isMeasurableWeilQuotientMeasure.eq_leftQuotientFundamentalDomainMeasure _ rfl
     (T.measurableSet_diagonalBlockFundamentalDomain hT hδ)
     (T.existsUnique_diagonalSubgroup_mul_mem_diagonalBlockFundamentalDomain hT hδ)
-  rw [CliffordSpinCandidateMeasurableWeilMeasureData.quotientVolumeENNReal_eq, hq,
-    leftQuotientFundamentalDomainMeasure_univ_map_mspace
+  rw [CliffordSpinCandidateMeasurableWeilMeasureData.quotientVolumeENNReal_eq, hq]
+  -- The goal measures `Set.univ` with the quotient instance, the lemma with the
+  -- `MeasurableSpace.map` structure (equal by definition): use the lemma as a term.
+  refine (leftQuotientFundamentalDomainMeasure_univ_map_mspace
       (Gamma := (T.nonisotropicLastExtension (f 0 * f 1 * f 2)
         hδ).rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup)
       (μG := ((T.nonisotropicLastExtension (f 0 * f 1 * f 2)
         hδ).fullAdelicCliffordSpinCandidateRawDifferentialMeasurableWeilData sU).adelicMeasure)
-      (F := T.diagonalBlockFundamentalDomain hT hδ) rfl,
-    fullAdelicCliffordSpinCandidateRawDifferentialMeasurableWeilData_adelicMeasure, ← hmap,
+      (F := T.diagonalBlockFundamentalDomain hT hδ) rfl).trans ?_
+  rw [fullAdelicCliffordSpinCandidateRawDifferentialMeasurableWeilData_adelicMeasure, ← hmap,
     Measure.map_apply (map_continuous (T.diagonalBlockFullAdelicEquiv hT hδ)).measurable
       (T.measurableSet_diagonalBlockFundamentalDomain hT hδ)]
   have hpre : (T.diagonalBlockFullAdelicEquiv hT hδ) ⁻¹' T.diagonalBlockFundamentalDomain hT hδ =
@@ -137,7 +137,7 @@ theorem diagonalBlock_quotientVolume_eq_mul_of_map (sT sU : ℝ≥0)
         T.fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain := by
     ext p
     simp only [diagonalBlockFundamentalDomain, Set.mem_preimage, ContinuousMulEquiv.symm_apply_apply]
-  haveI := T.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_sFinite sT
+  have := T.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_sFinite sT
   rw [hpre, Measure.prod_prod,
     T.fullAdelicCliffordSpinCandidateRawDifferentialQuotientVolume_eq_domainMass]
 

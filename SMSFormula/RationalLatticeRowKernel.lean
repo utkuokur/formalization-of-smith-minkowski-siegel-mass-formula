@@ -118,8 +118,7 @@ theorem hasDerivAt_zeroModeG (s u : ℝ) :
     simpa using ((hasDerivAt_pow 2 u).const_add 1)
   have h2 := h1.rpow_const (p := -(1 + s)) (Or.inl (one_add_sq_pos u).ne')
   rw [one_add_sq_rpow_sub_one] at h2
-  convert h2 using 1
-  ring
+  exact h2.congr_deriv (by ring)
 
 theorem hasDerivAt_zeroModeF (s u : ℝ) :
     HasDerivAt (zeroModeF s)
@@ -177,7 +176,7 @@ theorem integrable_zeroModeF_deriv {s : ℝ} (hs : 0 ≤ s) :
       have hc : Continuous fun u : ℝ ↦ (1 + u ^ 2) ^ (-(1 + s)) :=
         Continuous.rpow_const (by fun_prop) fun u ↦ Or.inl (one_add_sq_pos u).ne'
       have hi : Continuous fun u : ℝ ↦ (1 + u ^ 2)⁻¹ :=
-        Continuous.inv₀ (by fun_prop) fun u ↦ (one_add_sq_pos u).ne'
+        Continuous.inv₀ (f := fun u : ℝ ↦ 1 + u ^ 2) (by fun_prop) fun u ↦ (one_add_sq_pos u).ne'
       fun_prop)
   · have hP := one_add_sq_rpow_le_inv' hs u
     have hP0 : 0 ≤ (1 + u ^ 2) ^ (-(1 + s)) := Real.rpow_nonneg (one_add_sq_pos u).le _
@@ -193,7 +192,7 @@ theorem integrable_zeroModeG_deriv {s : ℝ} (hs : 0 ≤ s) :
       have hc : Continuous fun u : ℝ ↦ (1 + u ^ 2) ^ (-(1 + s)) :=
         Continuous.rpow_const (by fun_prop) fun u ↦ Or.inl (one_add_sq_pos u).ne'
       have hi : Continuous fun u : ℝ ↦ (1 + u ^ 2)⁻¹ :=
-        Continuous.inv₀ (by fun_prop) fun u ↦ (one_add_sq_pos u).ne'
+        Continuous.inv₀ (f := fun u : ℝ ↦ 1 + u ^ 2) (by fun_prop) fun u ↦ (one_add_sq_pos u).ne'
       fun_prop)
   · have hP := one_add_sq_rpow_le_inv' hs u
     have hP0 : 0 ≤ (1 + u ^ 2) ^ (-(1 + s)) := Real.rpow_nonneg (one_add_sq_pos u).le _
@@ -369,7 +368,7 @@ theorem hasDerivAt_kerB (s : ℝ) {y : ℝ} (hy : 0 < y) (t : ℝ) :
   have hρ := sq_add_sq_pos hy t
   have h := (hasDerivAt_sq_add_sq y t).rpow_const (p := -s) (Or.inl hρ.ne')
   rw [Real.rpow_sub_one hρ.ne'] at h
-  convert h using 1
+  refine h.congr_deriv ?_
   unfold kerB1
   rw [div_eq_mul_inv]
   ring

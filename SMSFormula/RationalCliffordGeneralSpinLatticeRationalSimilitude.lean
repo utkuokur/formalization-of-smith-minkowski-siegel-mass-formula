@@ -97,7 +97,7 @@ theorem exists_rationalCliffordGeneralSpin_similitude_eq_of_pos_of_padic_isotrop
           (algebraMap ℚ ℚ_[p]))) :
     ∃ x : L.rationalQuadraticSpaceMatrix.RationalCliffordGeneralSpinGroup,
       similitudeGroupHom L.rationalQuadraticSpaceMatrix ℚ x = a := by
-  letI : NeZero n := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
   let A := L.rationalQuadraticSpaceMatrix.specialOrthogonalMappedFormMatrix ℚ
   let M := differenceGramBlock A ((a : ℚ) • A)
   have hA_symm : A.IsSymm := by

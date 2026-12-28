@@ -47,8 +47,6 @@ theorem fullAdelicCliffordSpinCandidateLeftQuotientEquivRangeTarget_bijective :
   · rintro ⟨z, x, rfl⟩
     exact ⟨x, rfl⟩
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2200000
 
 /-- The Spin quotient topology is exactly the subspace topology inherited
 from its range in the rational adelic `GSpin` quotient. -/

@@ -128,8 +128,7 @@ def localPadicLatticeStabilizerLocalDualDenominatorCongruenceSubgroup
     have hinv_mul : Ainv * A = 1 := by
       have hinv := (L.localPadicLatticeStabilizerIntegralGLHom p).map_inv g
       have hval := congrArg Units.val hinv
-      simpa only [A, Ainv, hval] using
-        (L.localPadicLatticeStabilizerIntegralGL p g).inv_val
+      exact (congrArg (· * A) hval).trans (Units.inv_mul _)
     convert hneg using 1
     funext i
     simp only [A, Ainv, dA, Matrix.mulVec, dotProduct, Pi.neg_apply]
@@ -170,13 +169,11 @@ theorem mul_inv_mem_localPadicLatticeStabilizerLocalDualDenominatorCongruenceSub
   have hB_Binv : B * Binv = 1 := by
     have hinv := (L.localPadicLatticeStabilizerIntegralGLHom p).map_inv h
     have hval := congrArg Units.val hinv
-    simpa only [B, Binv, hval] using
-      (L.localPadicLatticeStabilizerIntegralGL p h).val_inv
+    exact (congrArg (B * ·) hval).trans (Units.mul_inv _)
   have hBinv_B : Binv * B = 1 := by
     have hinv := (L.localPadicLatticeStabilizerIntegralGLHom p).map_inv h
     have hval := congrArg Units.val hinv
-    simpa only [B, Binv, hval] using
-      (L.localPadicLatticeStabilizerIntegralGL p h).inv_val
+    exact (congrArg (· * B) hval).trans (Units.inv_mul _)
   have hC : C = A * Binv := by
     exact congrArg Units.val
       ((L.localPadicLatticeStabilizerIntegralGLHom p).map_mul g h⁻¹)
@@ -257,10 +254,7 @@ theorem
         p k
         (fun i ↦ L.localPadicLatticeStabilizerIntegralGL p g i j)
         (fun i ↦ L.localPadicLatticeStabilizerIntegralGL p h i j)).2
-    simpa only [k,
-      localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionColumnDifference,
-      localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionOfStabilizer,
-      localPadicLatticeStabilizerReduction_apply] using hstd
+    exact hstd
   · intro hcols
     apply
       (L.localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRangeToQuotientFamily_eq_iff_columnDifference_mem
@@ -272,10 +266,7 @@ theorem
         (fun i ↦ L.localPadicLatticeStabilizerIntegralGL p g i j)
         (fun i ↦ L.localPadicLatticeStabilizerIntegralGL p h i j)).1
         (hcols j)
-    simpa only [k,
-      localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionColumnDifference,
-      localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionOfStabilizer,
-      localPadicLatticeStabilizerReduction_apply] using hstd
+    exact hstd
 
 /-- The selected-depth denominator-congruence subgroup `H_k`. -/
 def localPadicSpecialOrthogonalDifferentialDensityDenominatorCongruenceSubgroup

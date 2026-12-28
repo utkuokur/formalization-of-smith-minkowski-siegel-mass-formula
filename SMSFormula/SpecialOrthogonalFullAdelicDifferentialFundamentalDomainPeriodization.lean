@@ -19,8 +19,6 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-set_option synthInstance.maxHeartbeats 100000
-set_option maxHeartbeats 500000
 
 namespace PositiveDefiniteIntegralLattice
 
@@ -52,17 +50,17 @@ theorem lintegral_restrict_concreteFullAdelicSpecialOrthogonalLeftPeriodize_eq_l
     rcases gamma.2 with ⟨q, hq⟩
     refine ⟨q, Subtype.ext ?_⟩
     exact hq
-  letI : Countable
+  let : Countable
       L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup :=
     diagonalLift_surjective.countable
-  letI : MulAction L.ConcreteFullAdelicSpecialOrthogonalGroup
+  let : MulAction L.ConcreteFullAdelicSpecialOrthogonalGroup
       L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     Monoid.toMulAction L.ConcreteFullAdelicSpecialOrthogonalGroup
-  letI : MulAction
+  let : MulAction
       L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup
       L.ConcreteFullAdelicSpecialOrthogonalGroup :=
-    Subgroup.instMulAction
-  letI : MeasurableConstSMul
+    inferInstance
+  let : MeasurableConstSMul
       L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup
       L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     ⟨fun c => by
@@ -70,7 +68,7 @@ theorem lintegral_restrict_concreteFullAdelicSpecialOrthogonalLeftPeriodize_eq_l
         (fun x : L.ConcreteFullAdelicSpecialOrthogonalGroup =>
           (c : L.ConcreteFullAdelicSpecialOrthogonalGroup) * x)
       exact measurable_const_mul _⟩
-  letI : SMulInvariantMeasure
+  let : SMulInvariantMeasure
       L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup
       L.ConcreteFullAdelicSpecialOrthogonalGroup
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) := by
@@ -84,6 +82,7 @@ theorem lintegral_restrict_concreteFullAdelicSpecialOrthogonalLeftPeriodize_eq_l
     exact Measure.measure_preimage_of_map_eq_self
       (L.map_mul_left_fullAdelicSpecialOrthogonalDifferentialMeasure hP
         (c : L.ConcreteFullAdelicSpecialOrthogonalGroup))
+      (measurable_const_mul _).aemeasurable
       hs.nullMeasurableSet
   exact
     lintegral_restrict_leftPeriodize_eq_lintegral_of_isFundamentalDomain

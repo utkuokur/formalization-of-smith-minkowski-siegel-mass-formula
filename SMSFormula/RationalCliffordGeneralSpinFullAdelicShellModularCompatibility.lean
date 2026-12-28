@@ -84,7 +84,7 @@ theorem
     Measure.IsMulRightInvariant
       (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
         a ha) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
         a ha) :=
     (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure_isHaarMeasure
@@ -98,7 +98,7 @@ theorem fullAdelicNonisotropicLastComplementGeneralSpinStabilizer_modularCharact
     (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0) :
     ∀ h : W.FullAdelicNonisotropicLastComplementGeneralSpinStabilizer a ha,
       Measure.modularCharacterFun h = 1 := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
         a ha) :=
     W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure_isHaarMeasure
@@ -118,7 +118,7 @@ theorem fullAdelicNonisotropicLastExtensionGeneralSpin_modularCharacterFun_eq_on
         |>.FullAdelicCliffordGeneralSpinGroup,
       Measure.modularCharacterFun g = 1 := by
   let V := W.nonisotropicLastExtension a ha
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   exact

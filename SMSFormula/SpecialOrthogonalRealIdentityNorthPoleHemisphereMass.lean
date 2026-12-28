@@ -106,17 +106,17 @@ theorem neg_preimage_identitySpecialOrthogonalNorthPoleHemisphere_radialSector
   constructor
   · rintro ⟨r, hr, _, ⟨y, hy, rfl⟩, hxy⟩
     let z : identitySpecialOrthogonalLastColumnSphere n :=
-      ⟨-y.1, by simpa [norm_neg] using y.2⟩
+      ⟨-y.1, by simp [norm_neg]⟩
     refine ⟨r, hr, _, ⟨z, ?_, rfl⟩, ?_⟩
     · change -y.1 (Fin.last n) < 0
-      simpa using hy
+      simpa [identitySpecialOrthogonalNorthPoleHemisphere] using hy
     · simp [z, hxy]
   · rintro ⟨r, hr, _, ⟨y, hy, rfl⟩, hxy⟩
     let z : identitySpecialOrthogonalLastColumnSphere n :=
-      ⟨-y.1, by simpa [norm_neg] using y.2⟩
+      ⟨-y.1, by simp [norm_neg]⟩
     refine ⟨r, hr, _, ⟨z, ?_, rfl⟩, ?_⟩
     · change 0 < -y.1 (Fin.last n)
-      simpa using hy
+      simpa [identitySpecialOrthogonalSouthPoleHemisphere] using hy
     · simp [z, hxy]
 
 /-- Antipodal symmetry gives equal raw sphere mass to the two open
@@ -300,7 +300,7 @@ theorem
       (2 : ℝ≥0∞)⁻¹ := by
   rw [
     identitySpecialOrthogonalNorthPoleCoordinateNormalizedSphereMeasure_eq_smul,
-    Measure.smul_apply,
+    smul_apply,
     identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure_univ_eq_sphereStep,
     euclideanVolumeToSphere_univ_eq_two_mul_identitySpecialOrthogonalSphereStep
       (n + 1) (by omega),
@@ -345,7 +345,7 @@ theorem
         Set.univ = 1 := by
   rw [
     identitySpecialOrthogonalNorthPoleCoordinateHemisphereProbabilityMeasure,
-    Measure.smul_apply,
+    smul_apply,
     identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure_univ_eq_sphereStep]
   change
     (identitySpecialOrthogonalSphereStep (n + 1))⁻¹ *

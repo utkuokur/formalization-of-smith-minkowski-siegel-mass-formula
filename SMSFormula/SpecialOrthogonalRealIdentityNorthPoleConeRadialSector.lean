@@ -149,7 +149,8 @@ theorem
     have hqU := hR hqR
     have hqp' : q = p :=
       injOn_identitySpecialOrthogonalNorthPoleConeSquareMap n hqU hpU hqp
-    simpa [hqp'] using hqR
+    rw [← hqp']
+    exact hqR
   · intro hpR
     refine ⟨hR hpR, ?_⟩
     change f p ∈ T
@@ -298,7 +299,6 @@ theorem volume_identitySpecialOrthogonalNorthPoleCoordinateRadialSector (n : ℕ
           (identitySpecialOrthogonalNorthPoleCoordinateDensity (n := n)))
             (identitySpecialOrthogonalNorthPoleCoordinateAmbientSet n s) *
           identitySpecialOrthogonalNorthPoleConeRadialMeasure n univ := by
-    change _ = _
     rw [identitySpecialOrthogonalNorthPoleConeWeightedMeasure_preimage_coordinateRadialSector n hs,
       identitySpecialOrthogonalNorthPoleConeWeightedMeasure_coordinateRectangle n s]
   have hTpre : E ⁻¹' identitySpecialOrthogonalNorthPoleCoordinateRadialSector n s = T := by

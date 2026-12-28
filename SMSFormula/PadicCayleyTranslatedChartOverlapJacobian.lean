@@ -19,6 +19,8 @@ identity is transported pointwise to the two exact translated target
 subtypes.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -87,7 +89,7 @@ theorem nnnorm_det_skewAdjointPadicCayleyTransitionTangentEquiv
           (Matrix.skewAdjointPadicCayleyLeftTrivializedEndomorphism
             F p Y hY).toLinearMap‖₊⁻¹ := by
   rw [det_skewAdjointPadicCayleyTransitionTangentEquiv,
-    nnnorm_mul, nnnorm_inv, mul_comm]
+    nnNorm_mul, nnNorm_inv, mul_comm]
 
 /-- On the Cayley source, the coordinate Jacobian density is exactly
 the inverse nonnegative modulus of the intrinsic left-trivialized tangent
@@ -281,8 +283,9 @@ theorem padicCayleySpecialOrthogonalTranslatedTargetJacobianDensityENNReal_cente
           X.1.2
           (skewAdjointPadicCayleyTranslatedSourceOverlapTransitionHomeomorph
             F p hF c d X).1.2)
-  simpa only [
+  simp only [
     Matrix.skewAdjointPadicCayleyCoordinateJacobianDensityENNReal,
-    ENNReal.coe_mul] using h
+    ENNReal.coe_mul] at h ⊢
+  exact h
 
 end PositiveDefiniteIntegralLattice

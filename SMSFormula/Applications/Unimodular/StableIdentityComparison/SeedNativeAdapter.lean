@@ -87,7 +87,7 @@ theorem typeIISeedDepthThreeCoordinateSolutionMatrix_to_seedNormIsometry_mem
       congrArg (seedNormModEight k) hvec.symm
     _ = ((typeIISeed k).quadForm y : ZMod 8) := seedNormModEight_intCast k y
     _ = ((typeIISeed k).quadForm x : ZMod 8) := by
-      simpa [primePowModulus] using hquad
+      exact hquad
     _ = seedNormModEight k (fun i => (x i : ZMod 4)) := (seedNormModEight_intCast k x).symm
     _ = seedNormModEight k v := by rw [hxv]
 

@@ -33,7 +33,7 @@ variable [LocallyCompactSpace space] [SecondCountableTopology space]
   (transverseHaar : Measure (form.anisotropicOrthogonal point)) (scalarHaar : Measure field)
   (vectorHaar : Measure space)
   [Measure.IsAddHaarMeasure transverseHaar] [Measure.IsAddHaarMeasure scalarHaar]
-  [Measure.IsAddHaarMeasure vectorHaar] [SigmaFinite transverseHaar] [SigmaFinite scalarHaar]
+  [Measure.IsAddHaarMeasure vectorHaar] [SigmaFinite scalarHaar]
 
 def anisotropicOrthogonalProductHaarScalar : ℝ≥0 :=
   Measure.addHaarScalarFactor
@@ -44,7 +44,7 @@ omit [LocallyCompactSpace space] in
 theorem anisotropicOrthogonalProductHaarScalar_pos :
     0 < form.anisotropicOrthogonalProductHaarScalar point hpoint transverseHaar scalarHaar vectorHaar := by
   let equivalence := form.anisotropicOrthogonalDecompositionContinuousLinearEquiv point hpoint
-  letI : Measure.IsAddHaarMeasure (Measure.map equivalence (transverseHaar.prod scalarHaar)) :=
+  let : Measure.IsAddHaarMeasure (Measure.map equivalence (transverseHaar.prod scalarHaar)) :=
     equivalence.isAddHaarMeasure_map _
   exact Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _
 
@@ -54,7 +54,7 @@ theorem map_anisotropicOrthogonal_productHaar :
       form.anisotropicOrthogonalProductHaarScalar point hpoint transverseHaar scalarHaar vectorHaar •
         vectorHaar := by
   let equivalence := form.anisotropicOrthogonalDecompositionContinuousLinearEquiv point hpoint
-  letI : Measure.IsAddHaarMeasure (Measure.map equivalence (transverseHaar.prod scalarHaar)) :=
+  let : Measure.IsAddHaarMeasure (Measure.map equivalence (transverseHaar.prod scalarHaar)) :=
     equivalence.isAddHaarMeasure_map _
   exact Measure.isAddLeftInvariant_eq_smul _ _
 
@@ -96,8 +96,9 @@ theorem lintegral_quadraticValue_anisotropicOrthogonal
   congr 2
   have hvalue := (form.anisotropicOrthogonalDecompositionIsometryEquiv point hpoint).map_app
     (transverse, scalar)
-  simpa only [anisotropicOrthogonalDecompositionIsometryEquiv_apply, anisotropicOrthogonalSum,
-    prod_apply, anisotropicScalarLine_apply_eq_sq_mul] using hvalue
+  simp only [anisotropicOrthogonalSum, prod_apply, anisotropicScalarLine_apply_eq_sq_mul] at hvalue
+  rw [← anisotropicOrthogonalDecompositionIsometryEquiv_apply form point hpoint transverse scalar]
+  exact hvalue
 
 theorem lintegral_quadraticValueMeasure_anisotropicOrthogonal
     (weight : space → ℝ≥0∞) (hweight : Measurable weight)

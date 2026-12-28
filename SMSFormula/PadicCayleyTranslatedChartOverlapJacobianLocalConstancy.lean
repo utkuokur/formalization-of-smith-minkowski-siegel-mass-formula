@@ -18,6 +18,8 @@ coordinate ball, contained in the overlap, on which the ambient reciprocal
 Jacobian density is constant.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
@@ -59,7 +61,7 @@ theorem continuous_skewAdjointPadicCayleyLeftTrivializedInverse
       (fun X : (skewAdjointMatricesLieSubalgebra
           (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule =>
         skewAdjointPadicCayleyLeftTrivializedInverse F p X) := by
-  letI : NormedSpace ℚ_[p] (Matrix ι ι ℚ_[p]) :=
+  let : NormedSpace ℚ_[p] (Matrix ι ι ℚ_[p]) :=
     Matrix.linftyOpNormedSpace
   let E :=
     (skewAdjointMatricesLieSubalgebra
@@ -109,7 +111,7 @@ theorem continuous_skewAdjointPadicCayleyLeftTrivializedEndomorphism
       (fun X : skewAdjointPadicCayleySource F p =>
         skewAdjointPadicCayleyLeftTrivializedEndomorphism
           F p X.1 X.2) := by
-  letI : NormedSpace ℚ_[p] (Matrix ι ι ℚ_[p]) :=
+  let : NormedSpace ℚ_[p] (Matrix ι ι ℚ_[p]) :=
     Matrix.linftyOpNormedSpace
   let E :=
     (skewAdjointMatricesLieSubalgebra
@@ -171,9 +173,9 @@ theorem continuous_skewAdjointPadicCayleyLeftTrivializedEndomorphism
               (1 + (X.1 : Matrix ι ι ℚ_[p]))⁻¹
               (1 - (X.1 : Matrix ι ι ℚ_[p]))⁻¹).comp
                 (skewAdjointPadicAmbientInclusion F p)) :=
-    continuous_const.smul (hmul.clm_comp continuous_const)
-  convert hambient using 1
-  funext X
+    continuous_const.fun_smul (hmul.clm_comp continuous_const)
+  refine hambient.congr fun X => ?_
+  symm
   apply ContinuousLinearMap.ext
   intro H
   change
@@ -300,10 +302,9 @@ theorem
             (skewAdjointPadicCayleyTranslatedSourceOverlapTransitionEndomorphism
               F p hF c d X).toLinearMap‖₊ : ENNReal)⁻¹)) :=
     hnorm.comp (fun r : NNReal => ((r : ENNReal)⁻¹))
-  simpa only [
-    skewAdjointPadicCayleyTranslatedSourceOverlapTransitionJacobianInverse,
-    skewAdjointPadicCayleyTranslatedSourceOverlapTransitionEndomorphism_eq]
-    using hinv
+  simp only [
+    skewAdjointPadicCayleyTranslatedSourceOverlapTransitionEndomorphism_eq] at hinv
+  exact hinv
 
 /-- Every ambient overlap point is contained in a uniform translated
 coordinate ball lying in the overlap on which the ambient reciprocal

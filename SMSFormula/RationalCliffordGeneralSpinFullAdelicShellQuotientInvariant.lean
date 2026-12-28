@@ -19,7 +19,6 @@ open scoped CompactlySupported Topology
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 variable {n : ℕ}
 
@@ -175,7 +174,7 @@ theorem fullAdelicNonisotropicLastShellQuotientIntegral_leftTranslate
         (W.fullAdelicNonisotropicLastShellQuotientLeftTranslate a ha g φ) =
       W.fullAdelicNonisotropicLastShellQuotientIntegral a ha φ := by
   let F := W.fullAdelicNonisotropicLastShellChosenAverageLift a ha φ
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       ((W.nonisotropicLastExtension a ha)
         |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure) :=
     (W.nonisotropicLastExtension a ha)
@@ -205,9 +204,9 @@ theorem map_fullAdelicNonisotropicLastShellQuotientMeasure_smul
   let μ := W.fullAdelicNonisotropicLastShellQuotientMeasure a ha
   let e : X ≃ₜ X := Homeomorph.smul g
   change Measure.map e μ = μ
-  letI : μ.Regular := RealRMK.regular_rieszMeasure
+  let : μ.Regular := RealRMK.regular_rieszMeasure
     (W.fullAdelicNonisotropicLastShellPositiveLinearMap a ha)
-  letI : (Measure.map e μ).Regular := Measure.Regular.map e
+  let : (Measure.map e μ).Regular := Measure.Regular.map e
   apply Measure.ext_of_integral_eq_on_compactlySupported
   intro φ
   change (∫ x, φ x ∂Measure.map e.toMeasurableEquiv μ) = ∫ x, φ x ∂μ

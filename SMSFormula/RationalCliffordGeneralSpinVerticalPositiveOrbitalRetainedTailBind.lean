@@ -26,8 +26,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 local instance retainedTailBindDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -55,7 +53,7 @@ theorem measurable_retainedIntegralSpinTailElement
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (L.retainedIntegralSpinTailElement S) := by
   unfold retainedIntegralSpinTailElement
-  exact measurable_pi_lambda _ fun v => L.measurable_retainedIntegralSpinTailAction S v
+  exact Measurable.of_eval fun v => L.measurable_retainedIntegralSpinTailAction S v
 
 @[simp]
 theorem retainedIntegralSpinTailElement_apply
@@ -109,7 +107,7 @@ theorem lintegral_retainedIntegralSpinTail_centralFiberBind
     (L.cliffordGeneralSpinHorizontalCentralFiberExceptionalPlaces_good_odd
       (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S))
   let μG := V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure E
-  letI : IsProbabilityMeasure μSpin :=
+  let : IsProbabilityMeasure μSpin :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability B
   have hbind : kappa ∘ₘ μSO = μG :=
     L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_comp_normalizedSO_canonical

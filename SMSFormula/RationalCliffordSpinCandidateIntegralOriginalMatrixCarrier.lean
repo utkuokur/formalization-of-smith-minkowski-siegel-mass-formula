@@ -116,7 +116,7 @@ def heightOnePadicSpecialOrthogonalIntegralGL
         apply Matrix.ext
         intro i j
         apply PadicInt.ext
-        rw [coe_padicInt_matrix_mul_apply_original]
+        refine (coe_padicInt_matrix_mul_apply_original _ _ _ i j).trans ?_
         calc
           _ = (g.1.1.1.1 * (g.1.1.1⁻¹).1) i j := rfl
           _ = (1 : Matrix (Fin n) (Fin n) ℚ_[p]) i j :=
@@ -127,7 +127,7 @@ def heightOnePadicSpecialOrthogonalIntegralGL
         apply Matrix.ext
         intro i j
         apply PadicInt.ext
-        rw [coe_padicInt_matrix_mul_apply_original]
+        refine (coe_padicInt_matrix_mul_apply_original _ _ _ i j).trans ?_
         calc
           _ = ((g.1.1.1⁻¹).1 * g.1.1.1.1) i j := rfl
           _ = (1 : Matrix (Fin n) (Fin n) ℚ_[p]) i j :=

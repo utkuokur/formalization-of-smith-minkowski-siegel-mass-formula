@@ -92,9 +92,8 @@ private theorem finiteAdeleApproximationModulus_pairwise_coprime
     Set.univ.Pairwise
       (Function.onFun Nat.Coprime (finiteAdeleApproximationModulus a)) := by
   intro p _ q _ hpq
-  simpa [finiteAdeleApproximationModulus] using
-    (Nat.pairwise_coprime_pow_primeFactors_factorization
-      (n := finiteAdelePositiveDenominator a) hpq)
+  exact Nat.pairwise_coprime_pow_primeFactors_factorization
+    (n := finiteAdelePositiveDenominator a) hpq
 
 private noncomputable def finiteAdeleApproximationNumerator
     (a : RationalFiniteAdele) : ℕ :=
@@ -156,7 +155,6 @@ private theorem finiteAdeleApproximationNumerator_residue
           (finiteAdeleDenominatorPlace a p)) := by
       rfl
 
-set_option maxHeartbeats 200000 in
 private theorem finiteAdeleScaledPadicIntAt_coe
     (a : RationalFiniteAdele)
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -191,7 +189,8 @@ private theorem finiteAdeleApproximationNumerator_residue_at
     ⟨(Rat.HeightOneSpectrum.primesEquiv v : ℕ), hpMem⟩
   have hv : finiteAdeleDenominatorPlace a pp = v := by
     apply Rat.HeightOneSpectrum.primesEquiv.injective
-    exact Subtype.ext (by simp [finiteAdeleDenominatorPlace, pp])
+    exact (Rat.HeightOneSpectrum.primesEquiv.apply_symm_apply _).trans
+      (Subtype.ext rfl)
   have h := finiteAdeleApproximationNumerator_residue a pp
   have htransport := hv ▸ h
   simpa only [pp] using htransport
@@ -216,18 +215,8 @@ private theorem finiteAdeleScaledPadicIntAt_sub_numerator_norm_le
             (Rat.HeightOneSpectrum.primesEquiv v : ℕ))) := by
     rw [RingHom.mem_ker, map_sub, sub_eq_zero]
     exact (finiteAdeleApproximationNumerator_residue_at a v hvD).symm
-  have hspan :
-      finiteAdeleScaledPadicIntAt a v -
-          (finiteAdeleApproximationNumerator a :
-            ℤ_[Rat.HeightOneSpectrum.primesEquiv v]) ∈
-        (Ideal.span {((Rat.HeightOneSpectrum.primesEquiv v : ℕ) :
-          ℤ_[Rat.HeightOneSpectrum.primesEquiv v]) ^
-            (finiteAdelePositiveDenominator a).factorization
-              (Rat.HeightOneSpectrum.primesEquiv v : ℕ)} :
-          Ideal ℤ_[Rat.HeightOneSpectrum.primesEquiv v]) := by
-    rw [← PadicInt.ker_toZModPow]
-    exact hker
-  exact (PadicInt.norm_le_pow_iff_mem_span_pow _ _).2 hspan
+  rw [PadicInt.ker_toZModPow] at hker
+  exact (PadicInt.norm_le_pow_iff_mem_span_pow _ _).2 hker
 
 /-- Every rational finite adele differs from one diagonal rational point by
 an everywhere-integral finite adele.  The rational point is constructed by

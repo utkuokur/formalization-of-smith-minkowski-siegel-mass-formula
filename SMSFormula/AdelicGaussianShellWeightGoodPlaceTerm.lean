@@ -71,13 +71,13 @@ theorem addHaar_mul_blockGlue_integral_eq_localResidueDensity
             (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)) {y | ‖y.1‖ ≤ 1} =
       ENNReal.ofReal (L.localResidueDensity M (Rat.HeightOneSpectrum.primesEquiv v).1) := by
   set p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  haveI : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
+  have : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
   have hM0 : M ≠ 0 := by
     rintro rfl; exact hx (by rw [hM]; simp)
   set G := (L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])
   have hvalue : algebraMap ℚ ℚ_[p] (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) ≠ 0 :=
     (map_ne_zero _).mpr hx
-  have hform : ∃ w, G.toQuadraticMap' w ≠ 0 := by
+  have hform : ∃ w, G.toQuadraticForm' w ≠ 0 := by
     refine ⟨P.blockToAmbientPadicContinuousLinearEquiv hx p lastCoordinateVector, ?_⟩
     rw [latticeGram_blockToAmbient L P hx p]
     have hsh := P.lowerSpace.lastCoordinateVector_mem_nonisotropicLastQuadraticShell
@@ -86,7 +86,7 @@ theorem addHaar_mul_blockGlue_integral_eq_localResidueDensity
       algebraMap ℚ ℚ_[p] _ at hsh
     rw [hsh]; exact hvalue
   obtain ⟨point₂, hpoint₂, hcover₂⟩ := QuadraticMap.exists_padicSquareBranchAtlas_cover p
-    (G.toQuadraticMap') hform
+    (G.toQuadraticForm') hform
   have hbl := blockGlue_integralPoints_eq_latticeGlue L P hx p hp point hpoint tH hcover point₂
     hpoint₂ (fun _ ↦ Measure.addHaar) hcover₂ ν hvalue
   have e1 : ({y | ‖y.1‖ ≤ 1} : Set {w // (P.blockSpace hx).commutativeScalarExtensionQuadraticForm
@@ -95,12 +95,12 @@ theorem addHaar_mul_blockGlue_integral_eq_localResidueDensity
     ext w; simp [mem_closedBall, dist_zero_right]
   rw [e1, hbl]
   have key : ∀ value : ℚ_[p], (hv : value ≠ 0) → value = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) →
-      ν (closedBall 0 1) * (G.toQuadraticMap').padicSquareBranchAtlasGlue p point₂ hpoint₂
+      ν (closedBall 0 1) * (G.toQuadraticForm').padicSquareBranchAtlasGlue p point₂ hpoint₂
         (fun _ ↦ Measure.addHaar) ν (Padic.unitHaar p (Fin (m + 1))) value
           (Subtype.val ⁻¹' closedBall 0 1) =
         ENNReal.ofReal (L.localResidueDensity M p) := by
     rintro value hv rfl
-    have e2 : (Subtype.val ⁻¹' closedBall 0 1 : Set {w // G.toQuadraticMap' w =
+    have e2 : (Subtype.val ⁻¹' closedBall 0 1 : Set {w // G.toQuadraticForm' w =
         (((M : ℤ) : ℤ_[p]) : ℚ_[p])}) = {y | ‖y.1‖ ≤ 1} := by
       ext w
       change dist (w : Fin (m + 1) → ℚ_[p]) (0 : Fin (m + 1) → ℚ_[p]) ≤ 1 ↔
@@ -196,13 +196,13 @@ theorem localNumerator_eq_padicNorm_mul_localDenominator (hm : 2 ≤ m)
             (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx then 1
           else (P.blockSpace hx).cliffordGeneralSpinHorizontalBaselineScale v) *
           ENNReal.ofReal (L.localResidueDensity M (Rat.HeightOneSpectrum.primesEquiv v).1)) := by
-  rw [if_neg hvB, if_neg hvB, lowerBaselineScale_eq_gauge_mul_localResidueDensity_mul_block L P hx hm
+  rw [ite_eq_right hvB, ite_eq_right hvB, lowerBaselineScale_eq_gauge_mul_localResidueDensity_mul_block L P hx hm
     M hM v hvB hvOddB hvOddW hgood hp hp2 hpM]
   have hmul : ∀ c d : ℚ, Rat.padicNormENNRealAtPrime (c * d) (Rat.HeightOneSpectrum.primesEquiv v) =
       Rat.padicNormENNRealAtPrime c (Rat.HeightOneSpectrum.primesEquiv v) *
         Rat.padicNormENNRealAtPrime d (Rat.HeightOneSpectrum.primesEquiv v) := by
     intro c d
-    simp only [Rat.padicNormENNRealAtPrime, map_mul, nnnorm_mul, ENNReal.coe_mul]
+    simp only [Rat.padicNormENNRealAtPrime, map_mul, nnNorm_mul, ENNReal.coe_mul]
   rw [hmul]
   ring
 

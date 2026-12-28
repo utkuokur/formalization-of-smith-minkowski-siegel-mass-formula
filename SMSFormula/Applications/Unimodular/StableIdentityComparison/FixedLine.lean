@@ -38,7 +38,6 @@ lemma tail_mulVec {n : ℕ} (A : Mat (n+1)) (v : Vec n) :
   funext i
   simp [tail, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
 
-set_option maxHeartbeats 800000 in
 lemma two_lift_injective :
     Function.Injective (fun a : R => (2 : ZMod 8) * zmodFourLiftToZModEight a) := by
   intro a b h
@@ -79,7 +78,8 @@ lemma top_zero {n : ℕ} {q : Vec n → ZMod 8}
       1 + q v := by
     have h := A.1.2 (Fin.cons 1 v)
     rw [hz] at h
-    simpa [lineNorm, e, Pi.single_apply, zmodFourLiftToZModEight] using h
+    have hone : zmodFourLiftToZModEight (1 : R) = 1 := by decide
+    simpa [lineNorm, e, Pi.single_apply, hone] using h
   rw [square_one_add] at h1
   have htwo : (2 : ZMod 8) * zmodFourLiftToZModEight (z 0) = 0 := by
     linear_combination h1 - h0

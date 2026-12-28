@@ -14,6 +14,8 @@ The pointwise gauge target is proved equivalent exactly to equality of their
 cardinalities.  No map or equivalence between these carriers is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 namespace PositiveDefiniteIntegralLattice
@@ -162,7 +164,7 @@ theorem
         Nat.card
           (L.localPadicSpecialOrthogonalDifferentialDensityRightDoubleCountCarrier
             q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_densityResidueCardinality_mul_sum_infinitelyLiftableRawGramFibers
       q hq2,

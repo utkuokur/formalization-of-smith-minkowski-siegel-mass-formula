@@ -8,6 +8,8 @@ chart-source differential measures. It then compares the induced ambient chart
 measures on every same-point overlap.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

@@ -76,7 +76,7 @@ theorem tendsto_normalizedResidueCount_of_eventually_dvd (L : PositiveDefiniteIn
       L.normalizedResidueCount M (p ^ (m k).factorization p) = L.localResidueDensity M p := by
     rw [Filter.eventually_all_finset]
     intro p hp
-    haveI : Fact p.Prime := ⟨(Finset.mem_filter.1 hp).2⟩
+    have : Fact p.Prime := ⟨(Finset.mem_filter.1 hp).2⟩
     exact (tendsto_factorization_of_eventually_dvd hm0 hdvd (Finset.mem_filter.1 hp).2).eventually
       (L.eventually_normalizedResidueCount_eq_localResidueDensity p hM)
   filter_upwards [hTdvd, hTstab] with k hkdvd hkstab
@@ -94,24 +94,23 @@ theorem tendsto_normalizedResidueCount_of_eventually_dvd (L : PositiveDefiniteIn
       exact ⟨⟨hp, hkdvd p (Finset.mem_filter.2 ⟨hpT, hp⟩), hm0 k⟩, hpT⟩
   have hgood1 : ∏ p ∈ P.filter (· ∈ T), L.goodResidueFactor M T p = 1 :=
     Finset.prod_eq_one fun p hp ↦ by
-      simp only [goodResidueFactor, if_pos (Finset.mem_filter.1 hp).2]
+      simp only [goodResidueFactor, ite_eq_left (Finset.mem_filter.1 hp).2]
   have hrest : ∏ p ∈ P.filter (· ∉ T), L.normalizedResidueCount M (p ^ (m k).factorization p) =
       ∏ p ∈ P.filter (· ∉ T), L.goodResidueFactor M T p := by
     refine Finset.prod_congr rfl fun p hp ↦ ?_
     obtain ⟨hpP, hpT⟩ := Finset.mem_filter.1 hp
     have hprime := Nat.prime_of_mem_primeFactors hpP
-    haveI : Fact p.Prime := ⟨hprime⟩
+    have : Fact p.Prime := ⟨hprime⟩
     have hp2 : p ≠ 2 := fun h ↦ hpT (h ▸ hT.1)
     have hpM : ¬ (p : ℤ) ∣ M := fun h ↦ hpT (hT.2.1 p hprime h)
     have hv : 1 ≤ (m k).factorization p :=
       hprime.factorization_pos_of_dvd (hm0 k) (Nat.dvd_of_mem_primeFactors hpP)
-    simp only [goodResidueFactor, if_neg hpT]
+    simp only [goodResidueFactor, ite_eq_right hpT]
     exact L.normalizedResidueCount_primePow_eq hp2 hpM hv
   rw [hgood1, one_mul, hrest, hblock]
   congr 1
   exact Finset.prod_congr rfl fun p hp ↦ (hkstab p hp).symm
 
-set_option maxHeartbeats 2000000 in
 /-- The rank-four tube density along any divisibility-cofinal levels: the `m_k`-tube masses of the
 integral indicator at `M ≠ 0` converge to `∏'_p δ_p(M)`. -/
 theorem tendsto_mul_congruenceIntegral_of_eventually_dvd (L : PositiveDefiniteIntegralLattice (n + 1))

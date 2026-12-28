@@ -26,7 +26,7 @@ noncomputable instance
     concreteFullAdelicSpecialOrthogonalGroupSecondCountableTopology
     (L : PositiveDefiniteIntegralLattice n) :
     SecondCountableTopology L.ConcreteFullAdelicSpecialOrthogonalGroup := by
-  letI :
+  let :
       SecondCountableTopology L.ConcreteRealSpecialOrthogonalGroup :=
     L.concreteRealSpecialOrthogonalGroup_secondCountable
   exact
@@ -46,11 +46,11 @@ noncomputable instance
     fullAdelicRealFiniteLatticeStabilizerCosetIndexCountable
     (L : PositiveDefiniteIntegralLattice n) :
     Countable L.FullAdelicRealFiniteLatticeStabilizerCosetIndex := by
-  letI :
+  let :
       DiscreteTopology
         L.FullAdelicRealFiniteLatticeStabilizerCosetIndex :=
     L.fullAdelicRealFiniteLatticeStabilizerCosetIndex_discreteTopology
-  letI :
+  let :
       SecondCountableTopology
         L.FullAdelicRealFiniteLatticeStabilizerCosetIndex :=
     QuotientGroup.instSecondCountableTopology
@@ -77,8 +77,8 @@ def fullAdelicRealFiniteLatticeStabilizerCosetEquiv
   invFun g :=
     ⟨(Quotient.out C)⁻¹ * g, by
       rcases g.property with ⟨h, hh, hEq⟩
-      rw [← hEq]
-      simpa only [inv_mul_cancel_left] using hh⟩
+      rw [← hEq, inv_mul_cancel_left]
+      exact hh⟩
   left_inv h := by
     ext
     simp only [inv_mul_cancel_left]

@@ -47,7 +47,7 @@ theorem e8PolarBilinear_eq_quadratic_add
   ring_nf
   have h2 : (2 : ZMod 2) = 0 := by decide
   have hneg (entry : ZMod 2) : -entry = entry := by
-    fin_cases entry <;> decide
+    revert entry; decide
   simp [h2, sub_eq_add_neg, hneg]
 
 /-- The standard split quadratic polynomial on four hyperbolic planes in
@@ -135,7 +135,7 @@ theorem e8QuadraticPolynomial_hyperbolicBasis_mulVec_zmod_two
         dotProduct, Fin.sum_univ_eight]
   rw [hvec]
   have hsquare (a : ZMod 2) : a ^ 2 = a := by
-    fin_cases a <;> decide
+    revert a; decide
   simp only [e8QuadraticPolynomial, e8SplitQuadraticPolynomial]
   ring_nf
   have h2 : (2 : ZMod 2) = 0 := by decide
@@ -166,14 +166,14 @@ theorem e8QuadraticPolynomial_eq_split_hyperbolicBasisInv_mulVec_zmod_two
       simp [e8HyperbolicBasisMatrixInvModTwo, Matrix.mulVec, dotProduct, Fin.sum_univ_eight]
   rw [hvec]
   have hsquare (a : ZMod 2) : a ^ 2 = a := by
-    fin_cases a <;> decide
+    revert a; decide
   simp only [e8QuadraticPolynomial, e8SplitQuadraticPolynomial]
   ring_nf
   have h2 : (2 : ZMod 2) = 0 := by decide
   have h3 : (3 : ZMod 2) = 1 := by decide
   have hneg (a : ZMod 2) : -a = a := by
-    fin_cases a <;> decide
-  simp [sub_eq_add_neg, hsquare, h2, h3, hneg] <;> ring_nf
+    revert a; decide
+  simp [sub_eq_add_neg, hsquare, h2, h3, hneg]
 
 /-- The stored E8 quadratic form is twice the integral polynomial `Q_E8`. -/
 theorem e8Lattice_quadForm_eq_two_mul_e8QuadraticPolynomial (x : Fin 8 → ℤ) :
@@ -476,20 +476,18 @@ noncomputable def e8SplitSingularPartners (v : Fin 8 → ZMod 2) :
   classical
   exact e8SplitSingularVectors.filter fun w => e8SplitPolarBilinear v w = 1
 
-set_option maxRecDepth 100000
-
 /-- The split four-hyperbolic-plane model has `136` singular vectors over
 `𝔽₂`, including zero.  This is the first finite-field count in the
 base-count recurrence. -/
 theorem e8SplitSingularVectors_card :
     e8SplitSingularVectors.card = 136 := by
-  decide
+  decide +kernel
 
 /-- The split four-hyperbolic-plane model has `135` nonzero singular vectors
 over `𝔽₂`. -/
 theorem e8SplitNonzeroSingularVectors_card :
     e8SplitNonzeroSingularVectors.card = 135 := by
-  decide
+  decide +kernel
 
 /-- A fixed nonzero singular vector in the first split hyperbolic plane. -/
 def e8SplitFirstBasisVector : Fin 8 → ZMod 2 :=
@@ -831,7 +829,6 @@ def e8SplitSymmetryMatrix (a : Fin 8 → ZMod 2) :
   fun i j => (1 : Matrix (Fin 8) (Fin 8) (ZMod 2)) i j +
     a i * e8SplitPolarDualVector a j
 
-set_option maxHeartbeats 800000 in
 /-- The matrix formula for the characteristic-two split symmetry. -/
 theorem e8SplitSymmetryMatrix_mulVec
     (a x : Fin 8 → ZMod 2) :
@@ -865,7 +862,7 @@ theorem e8SplitQuadraticPolynomial_symmetry_apply
   let b : ZMod 2 := e8SplitPolarBilinear x a
   change e8SplitQuadraticPolynomial x + b ^ 2 + b * b = e8SplitQuadraticPolynomial x
   have hsquare (z : ZMod 2) : z ^ 2 = z := by
-    fin_cases z <;> decide
+    revert z; decide
   have hbsq : b ^ 2 = b := hsquare b
   have hbmul : b * b = b := by
     simpa [pow_two] using hsquare b
@@ -943,7 +940,6 @@ theorem e8SplitQuadraticIsometryModTwoFirstVectorMap_exists_of_pair_one
   apply Subtype.ext
   exact e8SplitSymmetry_mulVec_of_singular_pair hfirstQ hvQ hpair
 
-set_option maxHeartbeats 2000000 in
 /-- If a nonzero singular vector is orthogonal to the fixed first vector and is
 not the first vector itself, then it has a singular common partner with the
 fixed first vector.  This finite-field lemma is the only remaining geometric
@@ -956,7 +952,7 @@ theorem e8SplitFirstBasisCommonSingularPartner_exists
       e8SplitQuadraticPolynomial w = 0 ∧
         e8SplitPolarBilinear e8SplitFirstBasisVector w = 1 ∧
           e8SplitPolarBilinear v.1 w = 1 := by
-  decide +revert
+  decide +revert +kernel
 
 /-- The first-vector map from split quadratic isometries to nonzero singular
 vectors is surjective.  If the target vector pairs to `1` with the fixed first
@@ -979,8 +975,8 @@ theorem e8SplitQuadraticIsometryModTwoFirstVectorMap_surjective :
       e8SplitQuadraticIsometryModTwoIdentity, hvfirst]
   · by_cases hpair : e8SplitPolarBilinear e8SplitFirstBasisVector v.1 = 1
     · exact e8SplitQuadraticIsometryModTwoFirstVectorMap_exists_of_pair_one v hpair
-    · have horth : e8SplitPolarBilinear e8SplitFirstBasisVector v.1 = 0 := by
-        decide +revert
+    · have horth : e8SplitPolarBilinear e8SplitFirstBasisVector v.1 = 0 :=
+        (by decide : ∀ z : ZMod 2, ¬z = 1 → z = 0) _ hpair
       rcases e8SplitFirstBasisCommonSingularPartner_exists v horth hvfirst with
         ⟨w, hwQ, hfirstw, hvw⟩
       have hwv : e8SplitPolarBilinear w v.1 = 1 := by
@@ -1027,7 +1023,7 @@ theorem e8SplitSecondBasisPartnerCommonPartner_exists
         e8SplitPolarBilinear e8SplitFirstBasisVector z = 1 ∧
           e8SplitPolarBilinear e8SplitSecondBasisVector z = 1 ∧
             e8SplitPolarBilinear w.1 z = 1 := by
-  decide +revert
+  decide +revert +kernel
 
 /-- The first-vector stabilizer can send the fixed second basis vector to any
 partner that pairs to `1` with it. -/
@@ -1772,7 +1768,7 @@ theorem e8SplitTailQuadraticPolynomial_symmetry_apply
   let b : ZMod 2 := e8SplitTailPolarBilinear x a
   change e8SplitTailQuadraticPolynomial x + b ^ 2 + b * b = e8SplitTailQuadraticPolynomial x
   have hsquare (z : ZMod 2) : z ^ 2 = z := by
-    fin_cases z <;> decide
+    revert z; decide
   have hbsq : b ^ 2 = b := hsquare b
   have hbmul : b * b = b := by
     simpa [pow_two] using hsquare b
@@ -2610,7 +2606,7 @@ theorem e8SplitTailTailQuadraticPolynomial_symmetry_apply
   change e8SplitTailTailQuadraticPolynomial x + b ^ 2 + b * b =
     e8SplitTailTailQuadraticPolynomial x
   have hsquare (z : ZMod 2) : z ^ 2 = z := by
-    fin_cases z <;> decide
+    revert z; decide
   have hbsq : b ^ 2 = b := hsquare b
   have hbmul : b * b = b := by
     simpa [pow_two] using hsquare b
@@ -4242,7 +4238,6 @@ theorem e8Lattice_massLocalFactor_two_eq_of_depthThreeCoordinateSolutionFamily_n
       rw [← e8Lattice_depthThreeCoordinateSolutionFamily_natCard]
       exact hcount)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A depth-three E8 `ZMod 4` matrix solution preserves the corrected
 quadratic polynomial `Q_E8` modulo `4`.  The quotient condition preserves the
 stored form `q_E8 = 2 * Q_E8` modulo `8`, and the final step cancels that
@@ -4293,7 +4288,9 @@ theorem e8LatticeDepthThreeCoordinateSolutionMatrix_to_e8QuadraticIsometryModFou
   have hquadQ :
       ((2 * e8QuadraticPolynomial y : ℤ) : ZMod 8) =
         ((2 * e8QuadraticPolynomial x : ℤ) : ZMod 8) := by
-    simpa [primePowModulus, e8Lattice_quadForm_eq_two_mul_e8QuadraticPolynomial] using hquad
+    rw [e8Lattice_quadForm_eq_two_mul_e8QuadraticPolynomial,
+      e8Lattice_quadForm_eq_two_mul_e8QuadraticPolynomial] at hquad
+    exact hquad
   have hQint :
       ((e8QuadraticPolynomial y : ℤ) : ZMod 4) =
         ((e8QuadraticPolynomial x : ℤ) : ZMod 4) :=
@@ -4315,7 +4312,6 @@ def e8LatticeDepthThreeCoordinateSolutionMatrixToQuadraticIsometryModFour
     (X : e8LatticeDepthThreeCoordinateSolutionMatrix) : e8QuadraticIsometryModFour :=
   ⟨X.1, e8LatticeDepthThreeCoordinateSolutionMatrix_to_e8QuadraticIsometryModFour_mem X⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Conversely, a `ZMod 4` matrix preserving `Q_E8` is a depth-three E8
 coordinate solution.  The quotient condition asks for preservation of
 `q_E8 = 2 * Q_E8` modulo `8`; the `ZMod 4` equality for `Q_E8` supplies this
@@ -4339,7 +4335,7 @@ theorem e8QuadraticIsometryModFour_to_e8LatticeDepthThreeCoordinateSolutionMatri
     have hm : localDualQuotientFamilyMatrix (n := 8) 2 2 Y = X.1 := by
       exact localDualQuotientFamilyMatrix_liftFamily (n := 8) 2 2 X.1
     calc
-      (fun i : Fin 8 => (y i : ZMod 4)) =
+      (fun i : Fin 8 => (y i : ZMod (primePowModulus 2 2 : ℕ))) =
           primePowQuotientVector (n := 8) 2 2 (D.mkQ y) := by
             exact (primePowQuotientVector_mkQ (n := 8) 2 2 y).symm
       _ = primePowQuotientVector (n := 8) 2 2
@@ -4348,7 +4344,8 @@ theorem e8QuadraticIsometryModFour_to_e8LatticeDepthThreeCoordinateSolutionMatri
       _ = (localDualQuotientFamilyMatrix (n := 8) 2 2 Y).mulVec
             (fun j : Fin 8 => (x j : ZMod 4)) := by
             exact hmat.symm
-      _ = X.1.mulVec (fun j : Fin 8 => (x j : ZMod 4)) := by
+      _ = Matrix.mulVec (α := ZMod (primePowModulus 2 2 : ℕ)) X.1
+            (fun j : Fin 8 => (x j : ZMod 4)) := by
             rw [hm]
   have hQmod4 :
       ((e8QuadraticPolynomial y : ℤ) : ZMod 4) =
@@ -4370,7 +4367,9 @@ theorem e8QuadraticIsometryModFour_to_e8LatticeDepthThreeCoordinateSolutionMatri
       ((2 * e8QuadraticPolynomial y : ℤ) : ZMod 8) =
         ((2 * e8QuadraticPolynomial x : ℤ) : ZMod 8) :=
     two_mul_eq_zmod_eight_of_zmod_four_intCast_eq _ _ hQmod4
-  simpa [primePowModulus, e8Lattice_quadForm_eq_two_mul_e8QuadraticPolynomial] using hquadQ
+  rw [e8Lattice_quadForm_eq_two_mul_e8QuadraticPolynomial,
+    e8Lattice_quadForm_eq_two_mul_e8QuadraticPolynomial]
+  exact hquadQ
 
 /-- The corrected `ZMod 4` quadratic-isometry target maps back to the
 depth-three E8 matrix-solution subtype. -/
@@ -4498,16 +4497,12 @@ noncomputable def
     ⟨Y.1, by
       rcases Y.2 with ⟨X, hX⟩
       refine ⟨e8LatticeDepthThreeCoordinateSolutionMatrixToQuadraticIsometryModFour X, ?_⟩
-      simpa [e8LatticeDepthThreeCoordinateSolutionMatrixToQuadraticIsometryModFour,
-        e8LatticeDepthThreeCoordinateSolutionMatrixModFourToModTwo,
-        e8QuadraticIsometryModFourToModTwoMatrix, primePowModulus] using hX⟩
+      exact hX⟩
   invFun Y :=
     ⟨Y.1, by
       rcases Y.2 with ⟨X, hX⟩
       refine ⟨e8QuadraticIsometryModFourToDepthThreeCoordinateSolutionMatrix X, ?_⟩
-      simpa [e8QuadraticIsometryModFourToDepthThreeCoordinateSolutionMatrix,
-        e8LatticeDepthThreeCoordinateSolutionMatrixModFourToModTwo,
-        e8QuadraticIsometryModFourToModTwoMatrix, primePowModulus] using hX⟩
+      exact hX⟩
   left_inv Y := by
     apply Subtype.ext
     rfl
@@ -4530,7 +4525,8 @@ noncomputable def e8QuadraticIsometryModFourReductionModTwoImageToQuadraticIsome
     e8QuadraticIsometryModTwo :=
   ⟨Y.1, by
     rcases Y.2 with ⟨X, hX⟩
-    simpa [← hX] using (e8QuadraticIsometryModFourToModTwo X).2⟩
+    rw [← hX]
+    exact e8QuadraticIsometryModFourToModTwo_mem X⟩
 
 /-- The map from the corrected `ZMod 4` reduction image into the mod-`2`
 quadratic-isometry target keeps the same underlying matrix. -/
@@ -4662,7 +4658,6 @@ theorem zmodFour_mul_add_two_zmodTwoLiftToFour (x y : ZMod 4) (a b : ZMod 2) :
       x * y + zmodTwoLiftToFour ((x.cast : ZMod 2) * b + a * (y.cast : ZMod 2)) *
         (2 : ZMod 4)) x y a b
 
-set_option maxHeartbeats 2000000 in
 /-- The first-order correction matrix acts only on the mod-two reduction of the
 input vector.  This is the finite-level linearization used in the remaining
 E8 mod-`4` fiber count. -/
@@ -5036,22 +5031,12 @@ noncomputable def
     ⟨e8LatticeDepthThreeCoordinateSolutionMatrixToQuadraticIsometryModFour X.1, by
       apply Subtype.ext
       have h := congrArg Subtype.val X.2
-      simpa [e8LatticeDepthThreeCoordinateSolutionMatrixReductionModTwo,
-        e8QuadraticIsometryModFourReductionModTwo,
-        e8LatticeDepthThreeCoordinateSolutionMatrixModTwoImageEquivQuadraticIsometryModFourReductionModTwoImage,
-        e8LatticeDepthThreeCoordinateSolutionMatrixToQuadraticIsometryModFour,
-        e8LatticeDepthThreeCoordinateSolutionMatrixModFourToModTwo,
-        e8QuadraticIsometryModFourToModTwoMatrix, primePowModulus] using h⟩
+      exact h⟩
   invFun X :=
     ⟨e8QuadraticIsometryModFourToDepthThreeCoordinateSolutionMatrix X.1, by
       apply Subtype.ext
       have h := congrArg Subtype.val X.2
-      simpa [e8LatticeDepthThreeCoordinateSolutionMatrixReductionModTwo,
-        e8QuadraticIsometryModFourReductionModTwo,
-        e8LatticeDepthThreeCoordinateSolutionMatrixModTwoImageEquivQuadraticIsometryModFourReductionModTwoImage,
-        e8QuadraticIsometryModFourToDepthThreeCoordinateSolutionMatrix,
-        e8LatticeDepthThreeCoordinateSolutionMatrixModFourToModTwo,
-        e8QuadraticIsometryModFourToModTwoMatrix, primePowModulus] using h⟩
+      exact h⟩
   left_inv X := by
     apply Subtype.ext
     apply Subtype.ext
@@ -5289,7 +5274,6 @@ theorem e8LatticeModTwoGramCongruenceMatrices_eq_univ :
   rw [mem_e8LatticeModTwoGramCongruenceMatrices_iff]
   simp [matrixMod_e8Lattice_polarGramMatrix_two_eq_zero]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A depth-three E8 `ZMod 4` matrix solution is also a depth-two solution
 for the same coordinate denominator.  This is only a reduction of the modulus
 in the quadratic congruence, not a count. -/
@@ -5305,7 +5289,7 @@ theorem e8LatticeDepthThreeCoordinateSolutionMatrix_mem_depthTwo
   have hdiv : (primePowModulus 2 2 : ℕ) ∣ (primePowModulus 2 3 : ℕ) := by
     norm_num [primePowModulus]
   have hcast := congrArg (ZMod.castHom hdiv (ZMod (primePowModulus 2 2 : ℕ))) h8
-  simpa [primePowModulus] using hcast
+  simpa only [map_intCast] using hcast
 
 /-- A lifted coordinate solution family gives a Gram-congruence matrix at
 the same prime-power level.  This packages the existing family-matrix bridge
@@ -5349,7 +5333,7 @@ theorem gramCongruenceSolutionMatrices_map_castHom_mem
   rw [Matrix.map_mul, Matrix.map_mul, Matrix.transpose_map] at hcast
   simp only [matrixMod, Matrix.map_map] at hcast
   rw [hfun] at hcast
-  simpa [f] using hcast
+  simpa [f, matrixMod] using hcast
 
 /-- Combining the coordinate lifted-family bridge with reduction of
 Gram-congruence matrices: a coordinate solution at level `p^k` reduces to a

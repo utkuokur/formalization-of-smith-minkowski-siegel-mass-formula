@@ -21,7 +21,6 @@ open scoped CompactlySupported Topology ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 variable {n : ℕ}
 
@@ -166,7 +165,7 @@ theorem lintegral_fullAdelicNonisotropicLastShellOrbitFiberBindMeasure
   let μG := (W.nonisotropicLastExtension a ha)
     |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure
   let A := W.fullAdelicNonisotropicLastShellStabilizerAverageMap a ha f.toReal
-  letI : μX.Regular := by
+  let : μX.Regular := by
     dsimp [μX]
     change (RealRMK.rieszMeasure
       (W.fullAdelicNonisotropicLastShellPositiveLinearMap a ha)).Regular
@@ -296,8 +295,8 @@ theorem fullAdelicNonisotropicLastShellOrbitFiberBindMeasure_eq_horizontal
   let μB := W.fullAdelicNonisotropicLastShellOrbitFiberBindMeasure a ha
   let μG := (W.nonisotropicLastExtension a ha)
     |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure
-  letI : μB.Regular := by infer_instance
-  letI : μG.Regular := by infer_instance
+  let : μB.Regular := by infer_instance
+  let : μG.Regular := by infer_instance
   apply Measure.ext_of_integral_eq_on_compactlySupported_nnreal
   exact W.integral_fullAdelicNonisotropicLastShellOrbitFiberBindMeasure a ha
 

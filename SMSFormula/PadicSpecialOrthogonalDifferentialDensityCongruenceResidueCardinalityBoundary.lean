@@ -16,6 +16,8 @@ prime-power identity.  No equality between the residue image and either
 stabilizer-reduction carrier is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -55,7 +57,7 @@ theorem
             L.rationalFormMatrix_det_ne_zero
           (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet
             q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let s :=
     skewAdjointFixedFormElementaryDetScalar
       L.rationalFormMatrix
@@ -93,7 +95,7 @@ theorem
       (cNN⁻¹ •
         skewAdjointPadicCoordinateMeasure L.rationalFormMatrix q.1) C
       at happly
-  rw [Measure.smul_apply] at happly
+  rw [smul_apply] at happly
   have hscale :
       skewAdjointFormElementaryPadicCoordinateMeasure q.1
           L.rationalFormMatrix
@@ -149,7 +151,7 @@ theorem
                 Module.finrank ℚ
                   (skewAdjointMatricesLieSubalgebra
                     L.rationalFormMatrix)))⁻¹)) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold
     localPadicSpecialOrthogonalDifferentialIntrinsicCoordinateNormalization
   rw [
@@ -193,7 +195,7 @@ theorem
           (associatedBilinearDualQuotientCount L q.1
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 q.1) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_intrinsicCoordinate_mul_ordinaryReductionRangeCard_eq_inv_primePow_mul_comparison_mul_quotientCount
       q,

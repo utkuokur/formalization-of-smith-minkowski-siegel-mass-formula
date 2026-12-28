@@ -10,6 +10,8 @@ to compare with the group/stabilizer determinant forms; that comparison,
 and every Haar multiplier it needs, remain separate.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 

@@ -189,10 +189,10 @@ private theorem existsUnique_fiberValue (hb : 0 < b) (f : C_c(adelicValueFiber L
     ∃! r : ℝ, ∀ (c : ℕ) (hc : c ≠ 0), FiberCarried L a c f →
       r = @carrierExtension n L b a D c ⟨hc⟩ (fiberCarrierRestriction L a c f.toContinuousMap) := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   refine ⟨D.carrierExtension c (fiberCarrierRestriction L a c f.toContinuousMap), ?_, ?_⟩
   · intro d hd hfd
-    letI : NeZero d := ⟨hd⟩
+    let : NeZero d := ⟨hd⟩
     exact D.carrierExtension_independent hb f.toContinuousMap hf hfd
   · intro r hr
     exact hr c hc hf
@@ -210,7 +210,7 @@ theorem fiberValue_add (hb : 0 < b) (f g : C_c(adelicValueFiber L a, ℝ)) :
     D.fiberValue hb (f + g) = D.fiberValue hb f + D.fiberValue hb g := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
   obtain ⟨d, hd, hg⟩ := exists_fiberCarried L a g
-  letI : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
+  let : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
   have hf' := hf.mono (dvd_mul_right c d)
   have hg' := hg.mono (dvd_mul_left d c)
   have hsum : FiberCarried L a (c*d) (f+g) := fun x hx ↦ by
@@ -225,7 +225,7 @@ theorem fiberValue_add (hb : 0 < b) (f g : C_c(adelicValueFiber L a, ℝ)) :
 theorem fiberValue_smul (hb : 0 < b) (r : ℝ) (f : C_c(adelicValueFiber L a, ℝ)) :
     D.fiberValue hb (r • f) = r * D.fiberValue hb f := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   have hsmul : FiberCarried L a c (r • f) := fun x hx ↦ by
     change r * f x = 0
     rw [hf x hx, mul_zero]
@@ -242,7 +242,7 @@ def fiberFunctional (hb : 0 < b) : C_c(adelicValueFiber L a, ℝ) →ₚ[ℝ] �
     intro f g hfg
     obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
     obtain ⟨d, hd, hg⟩ := exists_fiberCarried L a g
-    letI : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
+    let : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
     change D.fiberValue hb f ≤ D.fiberValue hb g
     rw [D.fiberValue_eq hb f (c*d) (hf.mono (dvd_mul_right c d)),
       D.fiberValue_eq hb g (c*d) (hg.mono (dvd_mul_left d c))]
@@ -262,7 +262,7 @@ theorem fiberFunctional_eq (hb : 0 < b) (f : C_c(adelicValueFiber L a, ℝ)) (c 
 theorem fiberFunctional_trace (hb : 0 < b) (f : realGaussianCore L b) :
     D.fiberFunctional hb (realGaussianTraceCc L b a f) = D.toLinearMap f := by
   obtain ⟨c, hc, hf⟩ := exists_carrier_realGaussianCore L b f.property
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   have hloc : localizeGaussianCore L b c f = f := by
     ext x
     by_cases hx : rationalAdeleVectorFinitePart n x ∈ standardDividedLattice n c
@@ -310,7 +310,7 @@ theorem integral_eq_fiberFunctional_of_core (hb : 0 < b) (μ : Measure (adelicVa
     (f : C_c(adelicValueFiber L a, ℝ)) :
     ∫ x, f x ∂μ = D.fiberFunctional hb f := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   have hind : (fiberDividedCarrier L a c).indicator f = f := by
     funext x
     by_cases hx : x ∈ fiberDividedCarrier L a c
@@ -345,7 +345,7 @@ theorem map_fiberMeasure_specialOrthogonal (hb : 0 < b) (hD : D.IsSpecialOrthogo
     (h : L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup) :
     Measure.map (specialOrthogonalFiberHomeomorph L a h) (D.fiberMeasure hb) = D.fiberMeasure hb := by
   let e := specialOrthogonalFiberHomeomorph L a h
-  haveI : (Measure.map e (D.fiberMeasure hb)).Regular := Measure.Regular.map e
+  have : (Measure.map e (D.fiberMeasure hb)).Regular := Measure.Regular.map e
   apply D.eq_fiberMeasure_of_core_integrals hb
   intro f
   change (∫ x, realGaussianTrace L b a f x ∂Measure.map e (D.fiberMeasure hb)) = _
@@ -385,7 +385,7 @@ theorem fiberMeasure_fiberResidueRestrictedSet (hb : 0 < b) (N₀ : ℕ) [NeZero
         {x : adelicValueFiber L a |
           realGaussianTraceCc L b a (gaussianResidueRestrictedUnit L b a N₀ R) x = 1} := by
       ext x
-      simp only [fiberResidueRestrictedSet, Set.mem_setOf_eq, realGaussianTraceCc_apply,
+      simp only [fiberResidueRestrictedSet, Set.mem_ofPred_eq, realGaussianTraceCc_apply,
         gaussianResidueRestrictedUnit_apply_of_value L b a N₀ R x.property]
     rw [hset]
     exact isClosed_eq hcont continuous_const

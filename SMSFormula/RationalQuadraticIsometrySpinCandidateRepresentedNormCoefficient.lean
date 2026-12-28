@@ -36,7 +36,7 @@ theorem nonempty_cliffordSpinCandidateRawOnoTamagawaData_of_rankAtLeastThree
       (L.rationalQuadraticSpaceMatrix
         |>.CliffordSpinCandidateRawOnoTamagawaData) := by
   obtain ⟨r, rfl⟩ : ∃ r, m = r + 3 := ⟨m - 3, by omega⟩
-  letI : Nonempty (Fin (r + 3)) :=
+  let : Nonempty (Fin (r + 3)) :=
     Fin.pos_iff_nonempty.mp (by omega)
   exact nonempty_cliffordSpinCandidateRawOnoTamagawaData
     L inferInstance
@@ -332,7 +332,7 @@ theorem rationalVectorOneShellSpinTamagawaWeight_eq_of_mem_fiber
   have hx : V.nativeRationalQuadraticForm x.1 ≠ 0 := by
     rw [x.property]
     exact a.property.1
-  rw [rationalVectorOneShellSpinTamagawaWeight, dif_pos hx]
+  rw [rationalVectorOneShellSpinTamagawaWeight, dite_eq_left hx]
   congr 1
   exact Subtype.ext x.property
 

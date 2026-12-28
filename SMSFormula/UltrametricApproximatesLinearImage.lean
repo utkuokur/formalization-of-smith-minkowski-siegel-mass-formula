@@ -126,7 +126,7 @@ theorem measure_image_closedBall [CompleteSpace E]
     [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
     [LocallyCompactSpace E] [SecondCountableTopology E]
     (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
-    (ν : MeasureTheory.Measure F) [ν.IsAddHaarMeasure] [ν.IsAddLeftInvariant]
+    (ν : MeasureTheory.Measure F) [ν.IsAddHaarMeasure]
     (hf : ApproximatesLinearOn f (A : E →L[𝕜] F) (closedBall x ρ) c)
     (hc : ‖(A.symm : F →L[𝕜] E)‖₊ * c < 1) :
     ν (f '' closedBall x ρ) =
@@ -142,7 +142,7 @@ theorem measure_image_closedBall [CompleteSpace E]
   rw [hmap]
   have h := MeasureTheory.Measure.isAddLeftInvariant_eq_smul (ν.map A.symm) μ
   refine (congrArg (fun m : MeasureTheory.Measure E ↦ m (closedBall (0 : E) ρ)) h).trans ?_
-  simp only [MeasureTheory.Measure.smul_apply]
+  simp only [smul_apply]
   congr 1
   have hb : closedBall x ρ = (fun h ↦ -x + h) ⁻¹' closedBall (0 : E) ρ := by
     ext y
@@ -167,7 +167,7 @@ image of Haar measure (Haar modulus of `A`) times its own measure. Only the
 supplied Haar measures and the strict derivative enter; no chart is chosen. -/
 theorem exists_measure_image_closedBall
     (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
-    (ν : MeasureTheory.Measure F) [ν.IsAddHaarMeasure] [ν.IsAddLeftInvariant]
+    (ν : MeasureTheory.Measure F) [ν.IsAddHaarMeasure]
     (hf : HasStrictFDerivAt f (A : E →L[𝕜] F) a) :
     ∃ δ > 0, ∀ (x : E) (ρ : ℝ), closedBall x ρ ⊆ ball a δ →
       f '' closedBall x ρ = (fun u ↦ f x + A u) '' closedBall (0 : E) ρ ∧
@@ -180,7 +180,7 @@ theorem exists_measure_image_closedBall
     · rw [hcdef, mul_div_assoc', mul_inv_cancel₀ h0]
       exact NNReal.half_lt_self one_ne_zero
   have hc' : Subsingleton E ∨ 0 < c :=
-    A.subsingleton_or_nnnorm_symm_pos.imp id fun h ↦ half_pos (inv_pos.2 h)
+    A.subsingleton_or_nnNorm_symm_pos.imp id fun h ↦ half_pos (inv_pos.2 h)
   obtain ⟨s, hs, happ⟩ := hf.approximates_deriv_on_nhds hc'
   obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hs
   refine ⟨δ, hδ, fun x ρ hsub ↦ ?_⟩

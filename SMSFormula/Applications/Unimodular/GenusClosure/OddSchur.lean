@@ -243,12 +243,16 @@ def pairEmbedding {ι : Type*} (left right : ι) (hdistinct : left ≠ right) : 
     intro first second heq
     fin_cases first <;> fin_cases second <;> simp_all
 
+private theorem pairEmbedding_apply {ι : Type*} (left right : ι) (hdistinct : left ≠ right)
+    (index : Fin 2) :
+    pairEmbedding left right hdistinct index = if index = 0 then left else right := rfl
+
 theorem pairEmbedding_head {ι : Type*} (gram : Matrix ι ι R8) (hsymm : gram.IsSymm)
     (left right : ι) (hdistinct : left ≠ right) :
     gram.submatrix (pairEmbedding left right hdistinct) (pairEmbedding left right hdistinct) =
       !![gram left left, gram left right; gram left right, gram right right] := by
   ext row col
-  fin_cases row <;> fin_cases col <;> simp [pairEmbedding, hsymm.apply]
+  fin_cases row <;> fin_cases col <;> simp [pairEmbedding_apply, hsymm.apply]
 
 theorem evenBinary_det_isUnit (left cross right : R8)
     (hleft : ¬ IsUnit left) (hright : ¬ IsUnit right) (hcross : IsUnit cross) :

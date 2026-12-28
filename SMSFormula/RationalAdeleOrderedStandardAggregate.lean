@@ -167,7 +167,7 @@ theorem tendsto_orderedStandardAggregate (L : PositiveDefiniteIntegralLattice (n
     ((L.summable_norm_fourier_polarArchimedeanBruhatFactor_mul_pow hc hn1 e).mul_left K)
     (fun k ↦ ?_) (Eventually.of_forall fun Q k ↦ ?_)
   · by_cases hk : 0 < k
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       exact ((L.hasSum_gaussRamanujanCoefficient_tprod_localResidueDensity hn
         hk.ne').tendsto_sum_nat).const_mul _
     · simp only [hFzero k hk, zero_mul]

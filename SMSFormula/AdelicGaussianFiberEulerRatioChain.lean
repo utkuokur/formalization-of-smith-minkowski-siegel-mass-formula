@@ -171,7 +171,6 @@ local instance fercLocalScaleShellBorelSpace : BorelSpace (P.lowerSpace.nonisotr
 
 variable {b : ℝ}
 
-set_option maxHeartbeats 4000000 in
 /-- Ratio-parametric form of `exists_div_nativeShellMeasure_eq_localScale_eulerProduct` (any ratio `ρ` with `IsFiberEulerRatio`): the orbit Riesz ratio with the local densities cancelled. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -244,7 +243,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_ratio
               (Kv v : Set ((P.blockSpace hx).specialOrthogonalMatrixGroup ℚ_[(primesEquiv v.1).1]))) *
             ((Measure.addHaar : Measure ℚ_[(primesEquiv v.1).1]) (Metric.closedBall 0 1) * ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v.1).1]).padicSquareBranchAtlasGlue (primesEquiv v.1).1 point₁ hpoint₁ (fun _ ↦ Measure.addHaar) Measure.addHaar (Padic.unitHaar (primesEquiv v.1).1 (Fin (m + 1))) (((M : ℤ) : ℤ_[(primesEquiv v.1).1]) : ℚ_[(primesEquiv v.1).1]) (Subtype.val ⁻¹' Tb)))
     (hgood : ∀ (v : IsDedekindDomain.HeightOneSpectrum ℤ) (h : v ∈ (S ∪ (P.blockSpace hx).cliffordGeneralSpinHorizontalIntegralBadPlaces)), v ∉ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx →
-      ∀ w : Fin (n + 1) → ℚ_[(primesEquiv v).1], (((L.pairingMatrix.map (Int.castRingHom ℤ_[(primesEquiv v).1])).map (PadicInt.Coe.ringHom : ℤ_[(primesEquiv v).1] →+* ℚ_[(primesEquiv v).1])).toQuadraticMap') w = (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) →
+      ∀ w : Fin (n + 1) → ℚ_[(primesEquiv v).1], (((L.pairingMatrix.map (Int.castRingHom ℤ_[(primesEquiv v).1])).map (PadicInt.Coe.ringHom : ℤ_[(primesEquiv v).1] →+* ℚ_[(primesEquiv v).1])).toQuadraticForm') w = (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) →
         (w ∈ ((P.blockToAmbientPadicContinuousLinearEquiv hx (primesEquiv v).1)) '' (Subtype.val '' ((CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap P.lowerSpace (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[(primesEquiv v).1]) '' ((P.lowerSpace.integralCompletedLocalSubgroups (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx S
           (fun v ↦ (P.blockSpace hx).padicCentralCutoffSubgroup v.1 (Uv v) (Kv v))) ⟨v, h⟩ : Set _))) ↔ ‖w‖ ≤ 1)) :
     ∃ (e : ℕ → ℕ) (R : ∀ p : ℕ, Set (Fin (n + 1) → ZMod (p ^ e p))) (gF gR : ℕ → ℝ≥0∞)
@@ -304,7 +303,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_ratio
   let D : IsDedekindDomain.HeightOneSpectrum ℤ → ℝ≥0∞ := fun v ↦
     if h : v ∈ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx then Dv ⟨v, h⟩ else 1
   have hDeq : ∀ (v : IsDedekindDomain.HeightOneSpectrum ℤ) (h : v ∈ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx), D v = Dv ⟨v, h⟩ :=
-    fun v h ↦ dif_pos h
+    fun v h ↦ dite_eq_left h
   have hrest : ∀ v ∈ (S ∪ (P.blockSpace hx).cliffordGeneralSpinHorizontalIntegralBadPlaces) \ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx, gR (primesEquiv v).1 = gF (primesEquiv v).1 := by
     intro v hv
     obtain ⟨hvT, hvB⟩ := Finset.mem_sdiff.1 hv
@@ -336,7 +335,7 @@ section GoodPlaces
 
 open PositiveDefiniteIntegralLattice RationalQuadraticSpaceMatrix Rat.HeightOneSpectrum MeasureTheory
 open scoped ENNReal
-open scoped Matrix
+open scoped _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n m : ℕ} (L : PositiveDefiniteIntegralLattice (n + 1)) {x : Fin (n + 1) → ℚ}
 variable (P : L.rationalQuadraticSpaceMatrix.AnisotropicComplementPresentation x m) [NeZero m]
@@ -356,7 +355,6 @@ local instance fercGoodPlacesShellBorelSpace : BorelSpace (P.lowerSpace.nonisotr
 
 variable {b : ℝ}
 
-set_option maxHeartbeats 4000000 in
 /-- Ratio-parametric form of `exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces` (any ratio `ρ` with `IsFiberEulerRatio`): the orbit Riesz ratio with the local densities cancelled, with the good-orbit traces
 discharged from local good-place conditions on `S \ B`. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces_of_ratio
@@ -471,7 +469,7 @@ end GoodPlaces
 
 section BadIntegral
 
-open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
 open Rat.HeightOneSpectrum RationalQuadraticSpaceMatrix
 
@@ -493,7 +491,6 @@ local instance fercBadIntegralShellBorelSpace : BorelSpace (P.lowerSpace.nonisot
 
 variable {b : ℝ}
 
-set_option maxHeartbeats 4000000 in
 /-- Ratio-parametric form of `exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces_badIntegral` (any ratio `ρ` with `IsFiberEulerRatio`): the cancelled orbit Riesz ratio with orbit integrality required only at the bad places. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces_badIntegral_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -604,7 +601,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces_b
           (fun v ↦ (P.blockSpace hx).padicCentralCutoffSubgroup v.1 (Uv v) (Kv v))) ⟨v, h⟩ : Set ((P.blockSpace hx).HeightOnePadicCliffordGeneralSpinGroup v)) =
             {g | (P.blockSpace hx).PadicCliffordGeneralSpinIsIntegral (primesEquiv v).1 g} := by
           unfold integralCompletedLocalSubgroups
-          rw [dif_neg hvB]
+          rw [dite_eq_right hvB]
           rfl
         rw [hs] at hz
         obtain ⟨g, hg, rfl⟩ := hz
@@ -617,7 +614,7 @@ end BadIntegral
 
 section ChartData
 
-open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
 open Rat.HeightOneSpectrum RationalQuadraticSpaceMatrix
 
@@ -639,7 +636,6 @@ local instance fercChartDataShellBorelSpace : BorelSpace (P.lowerSpace.nonisotro
 
 variable {b : ℝ}
 
-set_option maxHeartbeats 4000000 in
 /-- Ratio-parametric form of `exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_chartData` (any ratio `ρ` with `IsFiberEulerRatio`): the cancelled orbit Riesz ratio from one chart package per bad place. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_chartData_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -729,7 +725,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_chartData_of
   exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces_badIntegral_of_ratio L P hx M hM hρ S hodd haunit hden hT hneg hT0 hTtop hSB Uv hU hUc Kv hK hKc hlift c hloc hW ha0
     hc0 hct hOintB
     (fun v ↦ (‖P.lowerSpace.lastOrbitGaugeRatio (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[(primesEquiv v.1).1]‖₊ : ℝ≥0∞))
-    (fun v ↦ ENNReal.coe_ne_zero.mpr (nnnorm_ne_zero_iff.mpr
+    (fun v ↦ ENNReal.coe_ne_zero.mpr (nnNorm_ne_zero_iff.mpr
       (P.lowerSpace.lastOrbitGaugeRatio_ne_zero (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx _)))
     (fun v ↦ ENNReal.coe_ne_top)
     (fun v point₁ hpoint₁ hcover₁ Tb hTb hTO ↦ by
@@ -742,7 +738,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_chartData_of
           CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom (P.blockSpace hx)
             ℚ_[(primesEquiv v.1).1] ⁻¹' (((Uv v) : Set _) ×ˢ ((Kv v) : Set _)) := by
         unfold integralCompletedLocalSubgroups
-        rw [dif_pos v.2]
+        rw [dite_eq_left v.2]
         rfl
       rw [hs] at hTO
       exact (chart v).stabilizerIdentity P.lowerSpace (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx _ (Uv v) (Kv v) (hKc v) (hK v)
@@ -753,7 +749,7 @@ end ChartData
 
 section IdentityChart
 
-open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
 open Rat.HeightOneSpectrum RationalQuadraticSpaceMatrix
 
@@ -775,7 +771,6 @@ local instance fercIdentityChartShellBorelSpace : BorelSpace (P.lowerSpace.nonis
 
 variable {b : ℝ}
 
-set_option maxHeartbeats 4000000 in
 /-- Ratio-parametric form of `exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_identityChart` (any ratio `ρ` with `IsFiberEulerRatio`): the cancelled orbit Riesz ratio with no supplied chart data: the identity chart
 `S(c) = Cayley(H(c))` is the chart package at every bad place. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_identityChart_of_ratio
@@ -866,7 +861,6 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_identityChar
     (fun v ↦ P.lowerSpace.identityCarryingChartData
       (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx (primesEquiv v.1).1) hgp
 
-set_option maxHeartbeats 4000000 in
 /-- Ratio-parametric form of `exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_latticeStable` (any ratio `ρ` with `IsFiberEulerRatio`): the cancelled orbit Riesz ratio from lattice-stable bad-place cutoffs: no chart data, and the
 orbit integrality at the bad places follows from `K_v` preserving `E_v⁻¹ ℤ_p^N` and `x` being
 `p`-integral. -/
@@ -963,7 +957,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_latticeStabl
           CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom (P.blockSpace hx)
             ℚ_[(primesEquiv v).1] ⁻¹' (((Uv ⟨v, h⟩) : Set _) ×ˢ ((Kv ⟨v, h⟩) : Set _)) := by
         unfold integralCompletedLocalSubgroups
-        rw [dif_pos h]
+        rw [dite_eq_left h]
         rfl
       rw [hs] at hz
       exact P.integral_of_mem_image_centralCutoffOrbit_of_latticeStable hx (primesEquiv v).1
@@ -974,7 +968,7 @@ end IdentityChart
 
 section EulerCancelled
 
-open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
 open Rat.HeightOneSpectrum RationalQuadraticSpaceMatrix
 
@@ -996,7 +990,6 @@ local instance fercEulerCancelledShellBorelSpace : BorelSpace (P.lowerSpace.noni
 
 variable {b : ℝ}
 
-set_option maxHeartbeats 4000000 in
 /-- Ratio-parametric form of `exists_div_nativeShellMeasure_mul_prod_eq_eulerCancelled` (any ratio `ρ` with `IsFiberEulerRatio`): the orbit Riesz ratio with its Euler product cancelled against the finite stabilizer volumes. -/
 theorem exists_div_nativeShellMeasure_mul_prod_eq_eulerCancelled_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))

@@ -2,6 +2,8 @@ import SMSFormula.QuadraticPadicCayleyVerticalProduct
 
 /-! Compatibility of the lower embedding with both Cayley maps and
 full differentials. Exact source equivalence, no new chart or Haar. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 open scoped Matrix.Norms.Operator
@@ -100,8 +102,16 @@ theorem lastCayley_embedded_differential
     W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]
       (skewAdjointPadicCayleyLeftTrivializedEndomorphism W.pairingMatrix p Y hY H) := by
   apply Subtype.ext
-  simp only [skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply,
-    coe_skewAdjointPadicCayleyLeftTrivializedPoint, coe_nonisotropicLastSkewAdjointEmbed_apply]
+  refine (coe_skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply
+    (W.nonisotropicLastExtension a ha).pairingMatrix p
+    (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p] Y)
+    (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p] H)
+    ((W.lastCayley_embedded_source_iff a ha p Y).mpr hY)).trans ?_
+  refine Eq.trans ?_ (congrArg zeroLastBlockMatrix
+    (coe_skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply W.pairingMatrix p Y H hY).symm)
+  change 2 • ((1 + zeroLastBlockMatrix Y.1)⁻¹ * zeroLastBlockMatrix H.1 *
+      (1 - zeroLastBlockMatrix Y.1)⁻¹) =
+    zeroLastBlockMatrix (2 • ((1 + Y.1)⁻¹ * H.1 * (1 - Y.1)⁻¹))
   rw [one_add_zeroLast, one_sub_zeroLast,
     fixLast_inv _ (isUnit_one_add_of_mem_skewAdjointPadicCayleySource W.pairingMatrix p W.form_det_ne_zero Y hY),
     fixLast_inv _ hY, fixLast_mul_zeroLast, zeroLast_mul_fixLast]

@@ -37,12 +37,12 @@ theorem anisotropicOrthogonalProductHaarScalar_last_unitHaar :
     rw [hq, W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha
   set e := W.lastOrthogonalLowerEquiv a ha p with he
   set D := q.anisotropicOrthogonalDecompositionContinuousLinearEquiv lastCoordinateVector hx with hD
-  haveI : (Measure.map e.symm (Padic.unitHaar p (Fin n))).IsAddHaarMeasure :=
+  have : (Measure.map e.symm (Padic.unitHaar p (Fin n))).IsAddHaarMeasure :=
     e.symm.isAddHaarMeasure_map _
-  haveI : ProperSpace (q.anisotropicOrthogonal lastCoordinateVector) := FiniteDimensional.proper ℚ_[p] _
-  haveI : SigmaFinite (Measure.map e.symm (Padic.unitHaar p (Fin n))) := inferInstance
-  haveI : SigmaFinite ν := inferInstance
-  haveI : (Measure.map D ((Measure.map e.symm (Padic.unitHaar p (Fin n))).prod ν)).IsAddHaarMeasure := D.isAddHaarMeasure_map _
+  have : ProperSpace (q.anisotropicOrthogonal lastCoordinateVector) := FiniteDimensional.proper ℚ_[p] _
+  have : SigmaFinite (Measure.map e.symm (Padic.unitHaar p (Fin n))) := inferInstance
+  have : SigmaFinite ν := inferInstance
+  have : (Measure.map D ((Measure.map e.symm (Padic.unitHaar p (Fin n))).prod ν)).IsAddHaarMeasure := D.isAddHaarMeasure_map _
   have hsmul := Measure.isAddLeftInvariant_eq_smul (Measure.map D ((Measure.map e.symm (Padic.unitHaar p (Fin n))).prod ν))
     (Padic.unitHaar p (Fin (n+1)))
   have hball : MeasurableSet (closedBall (0 : Fin (n+1) → ℚ_[p]) 1) := measurableSet_closedBall
@@ -69,7 +69,7 @@ theorem anisotropicOrthogonalProductHaarScalar_last_unitHaar :
       ext w; simp
     rw [hid, Padic.unitHaar_unitCube, one_mul]
   have h := congrArg (fun m : Measure (Fin (n+1) → ℚ_[p]) ↦ m (closedBall 0 1)) hsmul
-  simp only [Measure.smul_apply, Padic.unitHaar_unitCube, ENNReal.smul_def, smul_eq_mul, mul_one] at h
+  simp only [smul_apply, Padic.unitHaar_unitCube, ENNReal.smul_def, smul_eq_mul, mul_one] at h
   rw [hcube] at h
   exact h.symm
 
@@ -118,7 +118,7 @@ theorem normalized_fiberMeasure_translate
           p lastCoordinateVector
           (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha)
           (Measure.map (W.lastOrthogonalLowerEquiv a ha p).symm (Padic.unitHaar p (Fin n))) value) := by
-  haveI : (Measure.map (W.lastOrthogonalLowerEquiv a ha p).symm (Padic.unitHaar p (Fin n))).IsAddHaarMeasure :=
+  have : (Measure.map (W.lastOrthogonalLowerEquiv a ha p).symm (Padic.unitHaar p (Fin n))).IsAddHaarMeasure :=
     (W.lastOrthogonalLowerEquiv a ha p).symm.isAddHaarMeasure_map _
   rw [← W.normalized_lastSquareBranchFiberMeasure_eq a ha p ν value]
   exact (W.nonisotropicLastExtension a ha).padicSpecialOrthogonal_normalized_branch_covariance p g
@@ -156,8 +156,8 @@ theorem normalized_fiberMeasure_translate_apply
         ((((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] g).valueFiberMap
           ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]) value) ⁻¹' T) := by
   have h := congrArg (fun m ↦ m T) (W.normalized_fiberMeasure_translate a ha p ν g targetHaar value)
-  simp only [Measure.smul_apply, smul_eq_mul] at h
+  simp only [smul_apply, smul_eq_mul] at h
   rw [h, Measure.map_apply ((QuadraticMap.IsometryEquiv.continuous_valueFiberMap _ _ _).measurable) hT,
-    Measure.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
 
 end RationalQuadraticSpaceMatrix

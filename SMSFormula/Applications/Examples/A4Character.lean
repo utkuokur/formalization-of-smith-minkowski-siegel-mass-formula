@@ -138,11 +138,11 @@ theorem a4_character_changeLevel :
       DirichletCharacter.changeLevel
         (show 5 ∣ PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletModulus a4.latticeOfPolarForm 2 by
           rw [a4_latticeOfPolarForm_characterModulus]; decide) a4ChiFive := by
-  letI : NeZero (PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletModulus a4.latticeOfPolarForm 2) :=
+  let : NeZero (PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletModulus a4.latticeOfPolarForm 2) :=
     ⟨by rw [a4_latticeOfPolarForm_characterModulus]; decide⟩
   apply MulChar.ext
   intro u
-  rw [PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletCharacter, dif_pos (by decide),
+  rw [PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletCharacter, dite_eq_left (by decide),
     PositiveDefiniteIntegralLattice.goodPrimeEvenJacobiDirichletCharacter_apply_unit,
     DirichletCharacter.changeLevel_def, MulChar.ofUnitHom_coe]
   simp only [MonoidHom.coe_comp, Function.comp_apply, MulChar.coe_toUnitHom,
@@ -157,7 +157,7 @@ theorem a4_retained_LSeries_two :
     LSeries (fun n : ℕ =>
       PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletCharacter a4.latticeOfPolarForm 2 n) 2 =
       (Real.pi : ℂ)^2 / (5 * (Real.sqrt 5 : ℂ)) := by
-  letI : NeZero (PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletModulus a4.latticeOfPolarForm 2) :=
+  let : NeZero (PositiveDefiniteIntegralLattice.goodPrimeEvenDirichletModulus a4.latticeOfPolarForm 2) :=
     ⟨by rw [a4_latticeOfPolarForm_characterModulus]; decide⟩
   rw [a4_character_changeLevel]
   have h := DirichletCharacter.LSeries_changeLevel

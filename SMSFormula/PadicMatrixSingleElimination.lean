@@ -60,8 +60,8 @@ theorem normalizedMatrix_firstColumn
       A ((Equiv.swap 0 P.row) i) P.col := by
   simp [normalizedMatrix, leftNormalization, pivotUnitScale, rowSwap,
     rightNormalization, colSwap, GeneralLinearGroup.coordinateUnit]
-  rw [Matrix.mul_assoc, Matrix.diagonal_mul]
-  simp only [hi, ↓reduceIte, PadicInt.coe_one, one_mul]
+  rw [Matrix.diagonal_map (map_zero _), Matrix.mul_assoc, Matrix.diagonal_mul]
+  simp only [hi, ↓reduceIte, map_one, one_mul]
   change (Matrix.swap ℚ_[p] 0 P.row * A) i P.col =
     A ((Equiv.swap 0 P.row) i) P.col
   simp [Matrix.swap, PEquiv.toMatrix_toPEquiv_mul]

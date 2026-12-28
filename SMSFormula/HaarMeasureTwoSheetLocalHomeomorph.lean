@@ -25,7 +25,6 @@ open scoped ENNReal
 
 namespace MeasureTheory.TranslatedHomChart
 
-set_option linter.unusedSectionVars false
 
 variable {G H : Type*}
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -33,6 +32,8 @@ variable {G H : Type*}
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [T2Space H] [MeasurableSpace H] [BorelSpace H]
 
+omit [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] [T2Space H] [MeasurableSpace H]
+    [BorelSpace H] in
 /-- A homomorphism whose restriction is a local homeomorphism at the identity
 has open range.  The chart target is an open identity neighborhood contained
 in the range, so subgroup translations open the whole image. -/
@@ -64,6 +65,8 @@ def identityTargetToRange (f : G →* H) (e : OpenPartialHomeomorph G H)
     rcases hy with ⟨x, hx, hxy⟩
     exact ⟨x, (congrFun hfe x).trans hxy⟩⟩
 
+omit [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] [IsTopologicalGroup H] [T2Space H]
+    [MeasurableSpace H] [BorelSpace H] in
 theorem identityTargetToRange_isOpenEmbedding
     (f : G →* H) (e : OpenPartialHomeomorph G H)
     (hfe : (f : G → H) = e)
@@ -71,8 +74,7 @@ theorem identityTargetToRange_isOpenEmbedding
     IsOpenEmbedding (identityTargetToRange f e hfe) := by
   let j := identityTargetToRange f e hfe
   apply IsOpenEmbedding.of_comp j hrange.isOpenEmbedding_subtypeVal
-  simpa [j, identityTargetToRange, Function.comp_def] using
-    e.open_target.isOpenEmbedding_subtypeVal
+  exact e.open_target.isOpenEmbedding_subtypeVal
 
 /-- A two-point-kernel local chart makes the pushforward of Haar measure a
 Haar measure on the actual image subgroup. -/
@@ -91,9 +93,9 @@ theorem isHaarMeasure_map_rangeRestrict_of_two_point_local_chart
   let j : e.target → R := identityTargetToRange f e hfe
   have hj : IsOpenEmbedding j :=
     identityTargetToRange_isOpenEmbedding f e hfe hrange
-  letI : LocallyCompactSpace e.target := e.open_target.locallyCompactSpace
+  let : LocallyCompactSpace e.target := e.open_target.locallyCompactSpace
   let y0 : e.target := ⟨e 1, e.map_source hone⟩
-  letI : Nonempty e.target := ⟨y0⟩
+  let : Nonempty e.target := ⟨y0⟩
   let K0 : PositiveCompacts e.target := Classical.arbitrary _
   let K : PositiveCompacts R := K0.map j hj.continuous hj.isOpenMap
   have hKcoe : (K : Set R) = j '' (K0 : Set e.target) := by
@@ -120,8 +122,7 @@ theorem isHaarMeasure_map_rangeRestrict_of_two_point_local_chart
       have hfxu : f (x * u⁻¹) = 1 := by
         rw [map_mul, map_inv, hfu]
         have hfx : f x = y.1 := by
-          simpa [j, identityTargetToRange, fR] using
-            (congrArg Subtype.val hfy).symm
+          exact (congrArg Subtype.val hfy).symm
         rw [hfx]
         simp
       rcases hker (x * u⁻¹) hfxu with hxone | hxk
@@ -166,12 +167,12 @@ theorem isHaarMeasure_map_rangeRestrict_of_two_point_local_chart
   have hfR : Continuous fR :=
     continuous_induced_rng.mpr hf
   let m : Measure R := Measure.map fR μ
-  letI : Measure.IsMulLeftInvariant m :=
+  let : Measure.IsMulLeftInvariant m :=
     MeasureTheory.isMulLeftInvariant_map fR.toMulHom hfR.measurable
       f.rangeRestrict_surjective
   have hmopen : Measure.IsOpenPosMeasure m :=
     hfR.isOpenPosMeasure_map f.rangeRestrict_surjective
-  letI : Measure.IsOpenPosMeasure m := hmopen
+  let : Measure.IsOpenPosMeasure m := hmopen
   have hmKpos : m (K : Set R) ≠ 0 :=
     ne_of_gt (Measure.measure_pos_of_nonempty_interior
       m K.interior_nonempty)
@@ -198,7 +199,8 @@ theorem isInvInvariant_of_isHaarMeasure_of_exists
   have hμ : μ = haarScalarFactor μ ν • ν :=
     isMulLeftInvariant_eq_smul μ ν
   constructor
-  rw [hμ, Measure.inv_def, Measure.map_smul, Measure.map_inv_eq_self]
+  rw [hμ, Measure.inv_def, Measure.map_smul _ measurable_inv.aemeasurable,
+    Measure.map_inv_eq_self]
 
 /-- A two-sided Haar measure on a second-countable locally compact group is
 inversion invariant. -/
@@ -224,7 +226,7 @@ theorem isInvInvariant_of_map_of_isHaarMeasure
     [IsHaarMeasure (Measure.map f μ)]
     [IsInvInvariant (Measure.map f μ)] :
     IsInvInvariant μ := by
-  letI : IsMulRightInvariant (Measure.map f μ) :=
+  let : IsMulRightInvariant (Measure.map f μ) :=
     isMulRightInvariant_of_isInvInvariant (Measure.map f μ)
   have hright : IsMulRightInvariant μ := by
     refine ⟨fun g => ?_⟩
@@ -248,7 +250,7 @@ theorem isInvInvariant_of_map_of_isHaarMeasure
       calc
         Measure.map f μ = Measure.map f νg := hpush.symm
         _ = Measure.map f (c • μ) := by rw [hc]
-        _ = c • Measure.map f μ := Measure.map_smul c μ f
+        _ = c • Measure.map f μ := Measure.map_smul c hf.aemeasurable
     have K : PositiveCompacts H := Classical.arbitrary _
     have hc_one : c = 1 := by
       apply (ENNReal.mul_left_inj
@@ -259,7 +261,7 @@ theorem isInvInvariant_of_map_of_isHaarMeasure
       simp
     change νg = μ
     rw [hc, hc_one, one_smul]
-  letI : IsMulRightInvariant μ := hright
+  let : IsMulRightInvariant μ := hright
   exact isInvInvariant_of_isMulRightInvariant μ
 
 end MeasureTheory.Measure

@@ -262,6 +262,6 @@ theorem
         rw [← ContinuousLinearMap.comp_assoc,
           identitySpecialOrthogonalNorthPoleProductHigherCenteredMovingDerivative_ambient,
           identitySpecialOrthogonalHigherMovingDerivative_comp_transition_eq_leftTrivialized])
-  simpa using hambient
+  exact hambient
 
 end PositiveDefiniteIntegralLattice

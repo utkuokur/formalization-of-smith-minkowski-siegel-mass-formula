@@ -106,11 +106,11 @@ theorem mem_fullAdelicRealFiniteLatticeStabilizerCoset_iff
     g ∈ L.fullAdelicRealFiniteLatticeStabilizerCoset C ↔
       (g :
         L.FullAdelicRealFiniteLatticeStabilizerCosetIndex) = C := by
-  letI :
+  let :
       SMul L.ConcreteFullAdelicSpecialOrthogonalGroup
         L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     instSMulOfMul
-  letI :
+  let :
       SMul L.ConcreteFullAdelicSpecialOrthogonalGroup
         (Set L.ConcreteFullAdelicSpecialOrthogonalGroup) :=
     ⟨fun a s => (fun x => a * x) '' s⟩

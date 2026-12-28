@@ -797,6 +797,7 @@ theorem quadraticNorm_valuation_eq_of_ramified_dyadic_unit_and_equal
           (((Q * Q - d * 1 * 1 : ℤ_[2]) : ℚ_[2])).valuation := by
             congr 1
             simp [Q]
+            rfl
       _ = ((Q * Q - d * 1 * 1).valuation : ℤ) := by
         rw [PadicInt.valuation_coe]
       _ = 1 := by exact_mod_cast hbracket

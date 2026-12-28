@@ -36,7 +36,7 @@ theorem padicCoordinateBranch_normalized_scalar (form : QuadraticForm ℚ_[prime
     have hreal := congrArg (fun number : ℝ≥0 ↦ (number : ℝ)) hzero
     exact (norm_pos_iff.mpr hscalar).ne' hreal
   have hJacobian : (‖scalar ^ 2‖₊ : ℝ≥0∞) = (‖scalar‖₊ : ℝ≥0∞) ^ 2 := by
-    simp only [nnnorm_pow, ENNReal.coe_pow]
+    simp only [nnNorm_pow, ENNReal.coe_pow]
   rw [form.padicSquareBranchFiberMeasure_normalized_eq prime (scalar • point)
     (form.quadratic_smul_ne_zero point hpoint scalar hscalar) targetHaar
     (Measure.map (form.scalarOrthogonalContinuousLinearEquiv point scalar hscalar) sourceHaar)
@@ -60,7 +60,7 @@ theorem padicCoordinateBranch_map_normalized_scalar (form : QuadraticForm ℚ_[p
       (form.quadratic_smul_ne_zero point hpoint scalar hscalar) targetHaar scalarHaar vectorHaar : ℝ≥0∞)⁻¹ •
       form.padicSquareBranchFiberMeasure prime (scalar • point)
         (form.quadratic_smul_ne_zero point hpoint scalar hscalar) targetHaar (scalar ^ 2 * value)) := by
-  have hnorm : (‖scalar‖₊ : ℝ≥0∞) ≠ 0 := by simp only [ne_eq, ENNReal.coe_eq_zero, nnnorm_eq_zero]; exact hscalar
+  have hnorm : (‖scalar‖₊ : ℝ≥0∞) ≠ 0 := by simp only [ne_eq, ENNReal.coe_eq_zero, nnNorm_eq_zero]; exact hscalar
   rw [form.padicCoordinateBranch_normalized_scalar prime point hpoint scalar hscalar
     sourceHaar targetHaar scalarHaar vectorHaar value, smul_smul,
     ← ENNReal.zpow_add hnorm ENNReal.coe_ne_top]

@@ -110,9 +110,9 @@ private theorem quinaryDiagonal_gramIsotropic_of_ternary_indices
       rcases hr' with ⟨⟨hri, hrj⟩, hrk⟩
       simp [F, w, hri, hrj, hrk]
     change ∑ r, F r = 0
-    rw [Finset.sum_eq_add_sum_diff_singleton_of_mem hi_mem F]
-    rw [Finset.sum_eq_add_sum_diff_singleton_of_mem hj_mem F]
-    rw [Finset.sum_eq_add_sum_diff_singleton_of_mem hk_mem F]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem hi_mem F]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem hj_mem F]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem hk_mem F]
     rw [hrest]
     simp [F, w, hij, hik, hjk]
     linear_combination hzero
@@ -147,9 +147,8 @@ theorem ternaryDiagonal_gramIsotropic_padic_of_valuationParity_eq
             ((b * sb ^ 2 : ℚ) : ℚ_[p]),
             ((c * sc ^ 2 : ℚ) : ℚ_[p])]) := by
       convert hUiso using 1
-      all_goals
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [U, hAcast, hBcast, hCcast]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [U, hAcast, hBcast, hCcast]
     exact (Rat.ternaryDiagonal_gramIsotropic_mul_sq_each_iff
       (a : ℚ_[p]) (b : ℚ_[p]) (c : ℚ_[p])
       (sa : ℚ_[p]) (sb : ℚ_[p]) (sc : ℚ_[p])
@@ -177,9 +176,16 @@ theorem ternaryDiagonal_gramIsotropic_padic_of_valuationParity_eq
         (Matrix.diagonal
           ![(D : ℚ_[p]), ((D * B : ℤ_[p]) : ℚ_[p]),
             ((D * C : ℤ_[p]) : ℚ_[p])]) := by
+      have hUmap : U.map PadicInt.Coe.ringHom =
+          Matrix.diagonal ![(1 : ℚ_[p]), (B : ℚ_[p]), (C : ℚ_[p])] := by
+        change (Matrix.diagonal ![1, B, C]).map PadicInt.Coe.ringHom = _
+        rw [Matrix.diagonal_map (map_zero _)]
+        congr 1
+        ext m
+        fin_cases m <;> simp
       have h := (Rat.ternaryDiagonal_gramIsotropic_mul_scalar_iff
         (1 : ℚ_[p]) (B : ℚ_[p]) (C : ℚ_[p]) (D : ℚ_[p]) hDne).2
-          (by simpa [U] using hUiso)
+          (hUmap ▸ hUiso)
       simpa using h
     have hnormalized : GramIsotropic
         (Matrix.diagonal
@@ -187,9 +193,8 @@ theorem ternaryDiagonal_gramIsotropic_padic_of_valuationParity_eq
             ((b * sb ^ 2 : ℚ) : ℚ_[p]),
             ((c * sc ^ 2 : ℚ) : ℚ_[p])]) := by
       convert hscaled using 1
-      all_goals
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [hDcast, hBcast, hCcast]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [hDcast, hBcast, hCcast]
     exact (Rat.ternaryDiagonal_gramIsotropic_mul_sq_each_iff
       (a : ℚ_[p]) (b : ℚ_[p]) (c : ℚ_[p])
       (sa : ℚ_[p]) (sb : ℚ_[p]) (sc : ℚ_[p])

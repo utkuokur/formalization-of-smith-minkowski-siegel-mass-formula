@@ -20,17 +20,17 @@ a unit of the same field. No principal-ideal certificate is supplied. -/
 theorem exists_unit_generator_of_class_eq_one (U : (FractionalIdeal R⁰ F)ˣ)
     (h : ClassGroup.mk F U=1) :
     ∃ x : Fˣ, (U : FractionalIdeal R⁰ F)=spanSingleton R⁰ x.val := by
-  letI := ClassGroup.mk_eq_one_iff.mp h
+  let := ClassGroup.mk_eq_one_iff.mp h
   let x := Submodule.IsPrincipal.generator (U : Submodule R F)
   have hx : (U : FractionalIdeal R⁰ F)=spanSingleton R⁰ x := by
     apply FractionalIdeal.coeToSubmodule_injective
     change (U : Submodule R F)=(spanSingleton R⁰ x : Submodule R F)
-    rw [coe_spanSingleton]
+    rw [coeToSubmodule_spanSingleton]
     exact (Submodule.IsPrincipal.span_singleton_generator _).symm
   have hx0 : x ≠ 0 := by
     intro hzero
     apply Units.ne_zero U
-    rw [hx,hzero,spanSingleton_zero]
+    rw [hx,hzero,map_zero]
   exact ⟨Units.mk0 x hx0,hx⟩
 
 end FractionalIdeal
@@ -311,7 +311,7 @@ theorem binaryConductorResidueQuotientClassHom_ker (K : PositiveDefiniteIntegral
     K.binaryConductorResidueQuotientClassHom.ker =
       (BinaryNormIdeal.integerConductorResidueQuotientHom 1 (K.binaryPrimitiveDiscriminant%2)
         (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)).range := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact BinaryNormIdeal.conductorResidueQuotientClassHom_ker _ _ _
     K.binaryDiscriminantOrder_discriminant_neg
 
@@ -319,14 +319,14 @@ theorem binaryConductorResidueQuotientClassHom_ker (K : PositiveDefiniteIntegral
 theorem card_binaryConductorResidueQuotientClassHom_ker (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Nat.card K.binaryConductorResidueQuotientClassHom.ker = K.binaryOrderUnitIndex := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact BinaryNormIdeal.card_conductorResidueQuotientClassHom_ker _ _ _
     K.binaryDiscriminantOrder_discriminant_neg
 
 theorem finite_binaryConductorResidueQuotientClassHom_ker (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Finite K.binaryConductorResidueQuotientClassHom.ker := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact BinaryNormIdeal.finite_conductorResidueQuotientClassHom_ker _ _ _
     K.binaryDiscriminantOrder_discriminant_neg
 
@@ -336,8 +336,8 @@ theorem binaryConductorResidueUnitQuotient_card_pos (K : PositiveDefiniteIntegra
     letI := K.binaryDiscriminantOrder_isDomain
     0 < Nat.card (BinaryNormIdeal.ConductorResidueUnitQuotient 1 (K.binaryPrimitiveDiscriminant%2)
       (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.finite_binaryClassGroup
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.finite_binaryClassGroup
   rw [BinaryNormIdeal.card_conductorResidueQuotient_eq_image_mul_unitIndex _ _ _
     K.binaryDiscriminantOrder_discriminant_neg]
   exact mul_pos Nat.card_pos K.binaryOrderUnitIndex_pos
@@ -346,7 +346,7 @@ theorem finite_binaryConductorResidueUnitQuotient (K : PositiveDefiniteIntegralL
     letI := K.binaryDiscriminantOrder_isDomain
     Finite (BinaryNormIdeal.ConductorResidueUnitQuotient 1 (K.binaryPrimitiveDiscriminant%2)
       (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact Nat.finite_of_card_ne_zero (ne_of_gt K.binaryConductorResidueUnitQuotient_card_pos)
 
 end PositiveDefiniteIntegralLattice

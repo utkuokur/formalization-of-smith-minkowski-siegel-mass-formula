@@ -186,7 +186,7 @@ theorem exists_binaryKernelClass_global_norm (K : PositiveDefiniteIntegralLattic
           ∀ (p : ℕ) [Fact (Nat.Prime p)],
             ∃ z : (DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant)ˣ,
               z.val.norm=((L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) : ℚ_[p]) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨L,hg,hD,hclass,hA,hfinite,zReal,hReal⟩ := K.exists_binaryKernelClass_local_norms xi hxi
   obtain ⟨beta,hbeta⟩ := exists_fractionNorm_unit_eq_of_real_and_padic
     1 (K.binaryPrimitiveDiscriminant%2)

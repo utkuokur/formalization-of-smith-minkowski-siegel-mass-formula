@@ -10,6 +10,8 @@ rank, and cancels it against the certified inverse dyadic Cayley tangent
 modulus.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

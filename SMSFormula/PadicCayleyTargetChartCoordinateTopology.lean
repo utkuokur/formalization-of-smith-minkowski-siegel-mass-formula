@@ -11,6 +11,8 @@ together with positivity on nonempty open sets, to the unweighted coordinate
 measure on the exact special-orthogonal inverse-domain subtype.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -46,7 +48,6 @@ local instance padicCayleyTargetCoordinateTopologyGroupBorelSpace
       (specialOrthogonalMatrixSet (F.map (algebraMap ℚ ℚ_[p]))) :=
   ⟨rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The unweighted coordinate measure on the exact Cayley source subtype is
 locally finite. -/
 theorem
@@ -55,17 +56,17 @@ theorem
     IsLocallyFiniteMeasure
       (skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F) := by
   let μ := skewAdjointPadicCoordinateMeasure F p
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
-  letI : ProperSpace
+  let : LocallyCompactSpace
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-    FiniteDimensional.proper ℚ_[p] _
+    @locallyCompact_of_proper _ _ (FiniteDimensional.proper ℚ_[p] _)
   let hsource := isOpen_skewAdjointPadicCayleySource F p
-  letI : LocallyCompactSpace (skewAdjointPadicCayleySource F p) :=
+  let : LocallyCompactSpace (skewAdjointPadicCayleySource F p) :=
     hsource.locallyCompactSpace
   rw [skewAdjointPadicCayleySourceCoordinateSubtypeMeasure]
-  letI := IsFiniteMeasureOnCompacts.comap' μ continuous_subtype_val
+  let := IsFiniteMeasureOnCompacts.comap' μ continuous_subtype_val
     (MeasurableEmbedding.subtype_coe hsource.measurableSet)
   infer_instance
 
@@ -76,26 +77,37 @@ theorem
     (F : Matrix (Fin n) (Fin n) ℚ) :
     IsFiniteMeasureOnCompacts
       (skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F) :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_isLocallyFinite
       p n F
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The unweighted coordinate measure on the exact Cayley source subtype is
 regular. -/
 theorem skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_regular
     (F : Matrix (Fin n) (Fin n) ℚ) :
     Measure.Regular
       (skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F) := by
-  letI : ProperSpace
+  let hproper : ProperSpace
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
     FiniteDimensional.proper ℚ_[p] _
-  letI : LocallyCompactSpace (skewAdjointPadicCayleySource F p) :=
+  let : LocallyCompactSpace
+      (skewAdjointMatricesLieSubalgebra
+        (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
+    @locallyCompact_of_proper _ _ hproper
+  let : SecondCountableTopology
+      (skewAdjointMatricesLieSubalgebra
+        (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
+    @secondCountable_of_proper _ _ hproper
+  let : TopologicalSpace.PseudoMetrizableSpace
+      (skewAdjointMatricesLieSubalgebra
+        (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
+    @PseudoEMetricSpace.pseudoMetrizableSpace _ _
+  let : LocallyCompactSpace (skewAdjointPadicCayleySource F p) :=
     (isOpen_skewAdjointPadicCayleySource F p).locallyCompactSpace
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F) :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_isLocallyFinite
       p n F
@@ -110,7 +122,7 @@ theorem
       (padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure
         p n F hF) := by
   let μ := skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F
-  letI : IsLocallyFiniteMeasure μ :=
+  let : IsLocallyFiniteMeasure μ :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_isLocallyFinite p n F
   rw [padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure]
   exact PositiveDefiniteIntegralLattice.isLocallyFiniteMeasure_map_homeomorph
@@ -125,7 +137,7 @@ theorem
       (padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure
         p n F hF) := by
   let μ := skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F
-  letI : IsFiniteMeasureOnCompacts μ :=
+  let : IsFiniteMeasureOnCompacts μ :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_isFiniteOnCompacts
       p n F
   rw [padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure]
@@ -140,7 +152,7 @@ theorem padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure_regular
       (padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure
         p n F hF) := by
   let μ := skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F
-  letI : Measure.Regular μ :=
+  let : Measure.Regular μ :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_regular p n F
   rw [padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure]
   exact Measure.Regular.map
@@ -155,7 +167,7 @@ theorem
       (padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure
         p n F hF) := by
   let μ := skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F
-  letI : Measure.IsOpenPosMeasure μ :=
+  let : Measure.IsOpenPosMeasure μ :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_isOpenPosMeasure
       p n F
   rw [padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure]
@@ -172,12 +184,12 @@ theorem
     0 <
       padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure
         p n F hF Set.univ := by
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure
         p n F hF) :=
     padicCayleySpecialOrthogonalInverseDomainCoordinateMeasure_isOpenPosMeasure
       p n F hF
-  letI : Nonempty (padicCayleySpecialOrthogonalInverseDomain F p) :=
+  let : Nonempty (padicCayleySpecialOrthogonalInverseDomain F p) :=
     ⟨⟨specialOrthogonalMatrixIdentity
       (F.map (algebraMap ℚ ℚ_[p])),
       specialOrthogonalMatrixIdentity_mem_padicCayleyInverseDomain F p⟩⟩

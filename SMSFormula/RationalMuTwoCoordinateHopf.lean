@@ -112,16 +112,15 @@ theorem muTwoRootOfPoint_muTwoPointOfRoot {K : Type*}
   apply rootsOfUnity.coe_injective
   exact muTwoPointOfRoot_generator z
 
-set_option backward.isDefEq.respectTransparency false in
 theorem muTwoPointOfRoot_muTwoRootOfPoint {K : Type*}
     [CommRing K] [Algebra ℚ K] (F : RationalMuTwoPoint K) :
     muTwoPointOfRoot (muTwoRootOfPoint F) = F := by
-  apply AddMonoidAlgebra.algHom_ext'
-  ext g
-  fin_cases g
-  · simp [muTwoPointOfRoot, muTwoCyclicHom]
-    rw [← AddMonoidAlgebra.one_def, map_one]
-  · simp [muTwoPointOfRoot, muTwoCyclicHom]
+  apply AddMonoidAlgebra.algHom_ext
+  · intro g
+    obtain rfl | rfl : g = 0 ∨ g = 1 := by revert g; decide
+    · rw [← AddMonoidAlgebra.one_def, map_one, map_one]
+    · exact (muTwoPointOfRoot_generator _).trans (muTwoRootOfPoint_coe F)
+  · exact Subsingleton.elim _ _
 
 def muTwoPointEquivRootsOfUnity {K : Type*} [CommRing K] [Algebra ℚ K] :
     RationalMuTwoPoint K ≃ rootsOfUnity 2 K where
@@ -152,7 +151,7 @@ def muTwoMonomialGroupLike :
   toFun g :=
     { val := AddMonoidAlgebra.single g.toAdd 1
       isGroupLikeElem_val := by
-        constructor <;> simp [AddMonoidAlgebra.comul_single] }
+        constructor <;> simp }
   map_one' := by
     apply GroupLike.val_injective
     simp [AddMonoidAlgebra.one_def]
@@ -164,7 +163,7 @@ theorem muTwoMonomialGroupLike_injective :
     Function.Injective muTwoMonomialGroupLike := by
   intro g h hgh
   apply Multiplicative.toAdd.injective
-  apply Finsupp.single_left_injective (one_ne_zero : (1 : ℚ) ≠ 0)
+  apply AddMonoidAlgebra.single_left_injective (one_ne_zero : (1 : ℚ) ≠ 0)
   exact congrArg GroupLike.val hgh
 
 theorem finrank_rationalMuTwoCoordinateRing :
@@ -173,16 +172,16 @@ theorem finrank_rationalMuTwoCoordinateRing :
   decide
 
 noncomputable instance : Finite RationalMuTwoCharacterGroup := by
-  letI : Module.Finite ℚ RationalMuTwoCoordinateRing :=
+  let : Module.Finite ℚ RationalMuTwoCoordinateRing :=
     Module.Finite.of_basis (AddMonoidAlgebra.basis (ZMod 2) ℚ)
   exact (linearIndep_groupLikeVal (R := ℚ)
     (A := RationalMuTwoCoordinateRing)).finite
 
 theorem natCard_rationalMuTwoCharacterGroup_eq_two :
     Nat.card RationalMuTwoCharacterGroup = 2 := by
-  letI : Module.Finite ℚ RationalMuTwoCoordinateRing :=
+  let : Module.Finite ℚ RationalMuTwoCoordinateRing :=
     Module.Finite.of_basis (AddMonoidAlgebra.basis (ZMod 2) ℚ)
-  letI := Fintype.ofFinite RationalMuTwoCharacterGroup
+  let := Fintype.ofFinite RationalMuTwoCharacterGroup
   apply Nat.le_antisymm
   · rw [Nat.card_eq_fintype_card, ← finrank_rationalMuTwoCoordinateRing]
     exact (linearIndep_groupLikeVal (R := ℚ)

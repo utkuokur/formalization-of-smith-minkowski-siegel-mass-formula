@@ -83,7 +83,7 @@ theorem norm_algebraMap_det_blockToAmbient_eq_one (hx : V.nativeRationalQuadrati
   simp only [map_mul, norm_mul, map_one, norm_one] at hn
   refine le_antisymm h1 ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : ‖algebraMap ℚ ℚ_[p] (P.blockToAmbientRationalMatrix hx).det‖ *
       ‖algebraMap ℚ ℚ_[p] (P.ambientToBlockRationalMatrix hx).det‖ < 1 :=
     lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) h2) hlt
@@ -109,7 +109,6 @@ local instance dgbPrimeFact (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option maxHeartbeats 1600000 in
 /-- The bad-place scale at every place: `D_v = ‖r‖_v · ‖det E‖_v⁻¹ · δ_v(a)`. -/
 theorem badPlaceScale_eq_gauge_mul_inv_det_mul_localResidueDensity
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -135,7 +134,7 @@ theorem badPlaceScale_eq_gauge_mul_inv_det_mul_localResidueDensity
       (Rat.padicNormENNRealAtPrime (P.blockToAmbientRationalMatrix hx).det (primesEquiv v))⁻¹ *
       ENNReal.ofReal (L.localResidueDensity M (primesEquiv v).1) := by
   set p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  haveI : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
+  have : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
   have hM0 : M ≠ 0 := by
     rintro rfl; exact hx (by rw [hM]; simp)
   have hvalue : ((((M : ℤ) : ℤ_[p]) : ℚ_[p])) ≠ 0 := by
@@ -152,7 +151,7 @@ theorem badPlaceScale_eq_gauge_mul_inv_det_mul_localResidueDensity
   obtain ⟨point, hpoint, hcover⟩ := QuadraticMap.exists_padicSquareBranchAtlas_cover p _ hbform
   -- lattice atlas
   have hform : ∃ w, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0 := by
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0 := by
     refine ⟨P.blockToAmbientPadicContinuousLinearEquiv hx p lastCoordinateVector, ?_⟩
     rw [latticeGram_blockToAmbient L P hx p]
     obtain ⟨w, hw⟩ := hbform
@@ -182,7 +181,7 @@ theorem badPlaceScale_eq_gauge_mul_inv_det_mul_localResidueDensity
     (isCompact_closedBall 0 1).measure_lt_top.ne
   have e1 : (Subtype.val ⁻¹' Metric.closedBall 0 1 :
       Set {w // ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w = (((M : ℤ) : ℤ_[p]) : ℚ_[p])}) =
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w = (((M : ℤ) : ℤ_[p]) : ℚ_[p])}) =
       {y | ‖y.1‖ ≤ 1} := by
     ext w
     change dist (w : Fin (m + 1) → ℚ_[p]) (0 : Fin (m + 1) → ℚ_[p]) ≤ 1 ↔
@@ -190,14 +189,14 @@ theorem badPlaceScale_eq_gauge_mul_inv_det_mul_localResidueDensity
     rw [dist_zero_right]
   have hglue : (Measure.addHaar : Measure ℚ_[p]) (Metric.closedBall 0 1) *
       (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
         p point₂ hpoint₂ (fun _ ↦ Measure.addHaar) Measure.addHaar (Padic.unitHaar p (Fin (m + 1)))
         (((M : ℤ) : ℤ_[p]) : ℚ_[p]) (Subtype.val ⁻¹' Metric.closedBall 0 1) =
       ENNReal.ofReal (L.localResidueDensity M p) := by
     rw [e1, ← hdens, ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hgt,
       ENNReal.ofReal_toReal hνt, mul_comm]
   have hdet0 : (‖algebraMap ℚ ℚ_[p] (P.blockToAmbientRationalMatrix hx).det‖₊ : ℝ≥0) ≠ 0 := by
-    rw [nnnorm_ne_zero_iff]
+    rw [nnNorm_ne_zero_iff]
     exact (map_ne_zero _).mpr (P.blockToAmbientRationalMatrix_det_ne_zero hx)
   rw [hD point hpoint hcover, htr, lastOrbitGaugeRatio_scalarExtension, ← hglue]
   simp only [Rat.padicNormENNRealAtPrime]
@@ -234,7 +233,7 @@ theorem localNumerator_eq_localDenominator_of_mem_badPlaces
             (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx then 1
           else (P.blockSpace hx).cliffordGeneralSpinHorizontalBaselineScale v) *
         ENNReal.ofReal (L.localResidueDensity M (primesEquiv v).1) := by
-  rw [if_pos hvB, if_pos hvB, one_mul,
+  rw [ite_eq_left hvB, ite_eq_left hvB, one_mul,
     badPlaceScale_eq_gauge_mul_inv_det_mul_localResidueDensity L P hx M hM D v hD]
   have hn := Rat.padicNormENNRealAtPrime_eq_of_abs_eq
     (P.abs_lastOrbitGaugeRatio_mul_rationalShellFactor hx) (primesEquiv v)
@@ -244,9 +243,9 @@ theorem localNumerator_eq_localDenominator_of_mem_badPlaces
       Rat.padicNormENNRealAtPrime (P.lowerSpace.lastOrbitGaugeRatio
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ) (primesEquiv v) *
         Rat.padicNormENNRealAtPrime (P.rationalShellFactor hx) (primesEquiv v) := by
-    simp only [Rat.padicNormENNRealAtPrime, map_mul, nnnorm_mul, ENNReal.coe_mul]
+    simp only [Rat.padicNormENNRealAtPrime, map_mul, nnNorm_mul, ENNReal.coe_mul]
   have hE0 : Rat.padicNormENNRealAtPrime (P.blockToAmbientRationalMatrix hx).det (primesEquiv v) ≠ 0 := by
-    simp only [Rat.padicNormENNRealAtPrime, ne_eq, ENNReal.coe_eq_zero, nnnorm_eq_zero, map_eq_zero]
+    simp only [Rat.padicNormENNRealAtPrime, ne_eq, ENNReal.coe_eq_zero, nnNorm_eq_zero, map_eq_zero]
     exact P.blockToAmbientRationalMatrix_det_ne_zero hx
   have hEt : Rat.padicNormENNRealAtPrime (P.blockToAmbientRationalMatrix hx).det (primesEquiv v) ≠ ⊤ := by
     simp only [Rat.padicNormENNRealAtPrime]; exact ENNReal.coe_ne_top
@@ -340,14 +339,14 @@ theorem theta_mul_eq_of_localized (hm : 2 ≤ m)
     intro v hv
     by_cases hvB : v ∈ P.lowerSpace.lastExtensionHorizontalBadPlaces
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx
-    · rw [if_pos hvB, one_mul]
+    · rw [ite_eq_left hvB, one_mul]
       refine ⟨fun hδ ↦ (hD v hvB).1 ?_, ENNReal.ofReal_ne_top⟩
       rw [badPlaceScale_eq_gauge_mul_inv_det_mul_localResidueDensity L P hx M hM D v (hD v hvB).2.2,
         hδ, mul_zero]
     · obtain ⟨h2, h3, h4, h5, h6, h7⟩ := hoff v hv hvB
       have hs := lowerBaselineScale_eq_gauge_mul_localResidueDensity_mul_block L P hx hm M hM v
         hvB h2 h3 h4 h5 h6 h7
-      rw [if_neg hvB]
+      rw [ite_eq_right hvB]
       refine ⟨mul_ne_zero ((P.blockSpace hx).cliffordGeneralSpinHorizontalBaselineScale_ne_zero v) ?_,
         ENNReal.mul_ne_top ((P.blockSpace hx).cliffordGeneralSpinHorizontalBaselineScale_ne_top v)
           ENNReal.ofReal_ne_top⟩

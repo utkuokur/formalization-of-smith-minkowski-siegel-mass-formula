@@ -21,8 +21,6 @@ follows.
 
 noncomputable section
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 1000000
 
 open MeasureTheory RationalQuadraticSpaceMatrix Matrix
 
@@ -72,10 +70,10 @@ theorem integralIndicator_intDiv (m : ℕ) (hm : m ≠ 0) (k : ℤ) :
     have hq : (((m : ℤ) * c : ℤ) : ℚ) / (m : ℚ) = ((c : ℤ) : ℚ) := by
       push_cast
       field_simp
-    rw [hq, if_pos ⟨c, rfl⟩]
+    rw [hq, ite_eq_left ⟨c, rfl⟩]
     exact rationalFiniteAdeleIntegralIndicator_of_mem
       ((rational_mem_integralFiniteAdeleSubring_iff ((c : ℤ) : ℚ)).mpr ⟨c, by simp⟩)
-  · rw [if_neg hd]
+  · rw [ite_eq_right hd]
     refine rationalFiniteAdeleIntegralIndicator_of_not_mem ?_
     intro hmem
     obtain ⟨c, hc⟩ := (rational_mem_integralFiniteAdeleSubring_iff _).mp hmem
@@ -275,7 +273,7 @@ theorem congruenceResidueIndicator_eq_ite (L : PositiveDefiniteIntegralLattice n
     (M : ℤ) (z : Fin n → ZMod m) :
     L.congruenceResidueIndicator m hm M z =
       if L.zmodQuadForm m z = ((M : ℤ) : ZMod m) then 1 else 0 := by
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
   have hrep : (fun i => (((((z i).val : ℕ) : ℤ)) : ZMod m)) = z := by
     funext i
     push_cast
@@ -286,7 +284,6 @@ theorem congruenceResidueIndicator_eq_ite (L : PositiveDefiniteIntegralLattice n
   rw [eq_iff_iff, ← sub_eq_zero, ← Int.cast_sub,
     ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-set_option maxHeartbeats 2000000 in
 /-- The level-`m` congruence measure is the residue count. -/
 theorem measure_congruenceSet_eq_residueCount (L : PositiveDefiniteIntegralLattice n) {m : ℕ} (hm : m ≠ 0)
     (M : ℤ) :
@@ -299,7 +296,7 @@ theorem measure_congruenceSet_eq_residueCount (L : PositiveDefiniteIntegralLatti
         ∂rationalFiniteAdeleCoordinateAddHaarMeasure n) =
       (((m : ℝ) ^ n : ℂ))⁻¹ *
         (Nat.card {z : Fin n → ZMod m // L.zmodQuadForm m z = ((M : ℤ) : ZMod m)} : ℂ) := by
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
   classical
   rw [integral_congruence_eq_subtype L m M,
     integralFiniteAdeleCoordinate_integral_periodic_eq_inv_pow_sum n m
@@ -319,7 +316,6 @@ theorem measure_congruenceSet_eq_residueCount (L : PositiveDefiniteIntegralLatti
   rw [Finset.sum_congr rfl fun z _ => hterm z, Finset.sum_boole]
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
 
-set_option maxHeartbeats 2000000 in
 /-- The finite local integral is the limit of the normalized residue counts:
 `lim_k k!^(1-n) * #{z mod k! : Q(z) = M mod k!}`.  This is the classical singular series,
 with no Euler product assumed. -/

@@ -59,12 +59,12 @@ theorem card_discriminantAlgebraUnits_prime (p : ℕ) [Fact p.Prime]
     rw [hd] at h
     unfold DiscriminantAlgebra CoefficientAlgebra
     rw [Int.cast_one,neg_one_mul,← Int.cast_neg]
-    simpa only [conductorPrimeSign_eq,if_pos rfl,Nat.cast_ofNat,Int.reduceSub,one_mul] using h
+    simpa only [conductorPrimeSign_eq,ite_true,Nat.cast_ofNat,Int.reduceSub,one_mul] using h
   · have h := card_quadraticUnits_odd p hp (-(((D%2)^2-D)/4)) (D%2)
     rw [hd] at h
     unfold DiscriminantAlgebra CoefficientAlgebra
     rw [Int.cast_one,neg_one_mul,← Int.cast_neg]
-    simpa only [conductorPrimeSign_eq,if_neg hp] using h
+    simpa only [conductorPrimeSign_eq,ite_eq_right hp] using h
 
 /-- Evaluated finite order-unit count at every positive prime-power depth. -/
 theorem card_discriminantAlgebraUnits_prime_power (p : ℕ) [Fact p.Prime]
@@ -111,11 +111,11 @@ theorem conductorPrimeSign_mul_nat_sq (d : ℤ) (I p : ℕ) [Fact p.Prime] :
   by_cases hp : p = 2
   · subst p
     simpa only [Int.cast_mul, Int.cast_pow, Int.cast_natCast,
-      map_natCast, ZMod.natCast_eq_zero_iff] using chi_eight_mul_square (I : ZMod 8) (d : ZMod 8)
-  · simp only [if_neg hp]
+      map_natCast, ZMod.natCast_eq_zero_iff, ite_true] using chi_eight_mul_square (I : ZMod 8) (d : ZMod 8)
+  · simp only [ite_eq_right hp]
     rw [legendreSym.mul]
     by_cases hI : p ∣ I
-    · rw [if_pos hI]
+    · rw [ite_eq_left hI]
       have hz : legendreSym p ((I : ℤ)^2) = 0 := by
         rw [legendreSym.eq_zero_iff]
         simp only [Int.cast_pow, Int.cast_natCast,
@@ -125,7 +125,7 @@ theorem conductorPrimeSign_mul_nat_sq (d : ℤ) (I p : ℕ) [Fact p.Prime] :
     · have hI' : ((I : ℤ) : ZMod p) ≠ 0 := by
         rw [Int.cast_natCast]
         exact mt (ZMod.natCast_eq_zero_iff I p).mp hI
-      rw [if_neg hI, legendreSym.sq_one' p hI', one_mul]
+      rw [ite_eq_right hI, legendreSym.sq_one' p hI', one_mul]
 
 end BinaryNormIdeal
 
@@ -142,8 +142,8 @@ theorem binaryPrimitivePrimeSign_eq_masked_fieldSign (K : PositiveDefiniteIntegr
     conductorPrimeSign K.binaryPrimitiveDiscriminant p =
       if p ∣ K.binaryOrderIndex then 0 else conductorPrimeSign
         (NumberField.discr (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   calc
     _ = conductorPrimeSign ((K.binaryOrderIndex : ℤ)^2 * NumberField.discr
         (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p :=
@@ -162,8 +162,8 @@ theorem card_binaryOrderUnits_prime_power (K : PositiveDefiniteIntegralLattice 2
         (if p ∣ K.binaryOrderIndex then 1 else 1-
           (conductorPrimeSign (NumberField.discr
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℚ)/(p : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have h : (Nat.card (DiscriminantAlgebra (ZMod (p^k)) K.binaryPrimitiveDiscriminant)ˣ : ℚ) =
       ((p : ℚ)-1)*((p : ℚ)-(conductorPrimeSign K.binaryPrimitiveDiscriminant p : ℚ))*
         (p : ℚ)^(2*(k-1)) := by
@@ -177,9 +177,9 @@ theorem card_binaryOrderUnits_prime_power (K : PositiveDefiniteIntegralLattice 2
     rw [he, pow_add]
   rw [hpow]
   by_cases hI : p ∣ K.binaryOrderIndex
-  · simp only [if_pos hI, Int.cast_zero, sub_zero]
+  · simp only [ite_eq_left hI, Int.cast_zero, sub_zero]
     field_simp [hp]
-  · simp only [if_neg hI]
+  · simp only [ite_eq_right hI]
     field_simp [hp]
 
 /-- The literal finite norm-one kernel at every stable depth has the
@@ -193,8 +193,8 @@ theorem card_binaryOrderNormKernel_prime_power (K : PositiveDefiniteIntegralLatt
         (if p ∣ K.binaryOrderIndex then 1 else 1-
           (conductorPrimeSign (NumberField.discr
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℚ)/(p : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have h : (Nat.card (orderUnitNorm (ZMod (p^k)) K.binaryPrimitiveDiscriminant).ker : ℚ) =
       (Nat.card (OrderUnitNormQuotient ℤ_[p] K.binaryPrimitiveDiscriminant) : ℚ)*
         ((p : ℚ)-(conductorPrimeSign K.binaryPrimitiveDiscriminant p : ℚ))*(p : ℚ)^(k-1) := by
@@ -206,9 +206,9 @@ theorem card_binaryOrderNormKernel_prime_power (K : PositiveDefiniteIntegralLatt
   have he : k = (k-1)+1 := by omega
   conv_rhs => rw [he, pow_add, pow_one]
   by_cases hI : p ∣ K.binaryOrderIndex
-  · simp only [if_pos hI, Int.cast_zero, sub_zero]
+  · simp only [ite_eq_left hI, Int.cast_zero, sub_zero]
     ring
-  · simp only [if_neg hI]
+  · simp only [ite_eq_right hI]
     field_simp [hp]
 
 end PositiveDefiniteIntegralLattice

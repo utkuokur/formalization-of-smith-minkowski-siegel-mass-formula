@@ -205,14 +205,14 @@ theorem mem_of_mul_mem {f0 f1 f2 : ℚ_[p]} (hf0 : f0 ∈ PadicInt.subring p) (h
     (hhk : ∀ m j, h m * k j ∈ PadicInt.subring p) (m : Fin 4) : h m ∈ PadicInt.subring p := by
   rw [PadicInt.mem_subring_iff] at hf0 hf1 hf2 ⊢
   by_contra hm
-  push_neg at hm
+  push Not at hm
   have hpos : 0 < ‖h m‖ := lt_trans zero_lt_one hm
   have hsmall : ∀ j, ‖k j‖ < 1 := by
     intro j
     have := (PadicInt.mem_subring_iff p).1 (hhk m j)
     rw [norm_mul] at this
     by_contra hj
-    push_neg at hj
+    push Not at hj
     have : 1 < ‖h m‖ * ‖k j‖ := by nlinarith
     linarith
   have hsq : ∀ (c : ℚ_[p]), ‖c‖ ≤ 1 → ∀ j, ‖c * k j ^ 2‖ < 1 := by

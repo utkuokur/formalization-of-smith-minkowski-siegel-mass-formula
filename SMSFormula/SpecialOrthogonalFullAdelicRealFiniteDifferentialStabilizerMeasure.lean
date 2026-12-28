@@ -97,7 +97,7 @@ theorem fullAdelicRealFiniteDifferentialStabilizerMeasure_isFinite
       (L.fullAdelicRealFiniteDifferentialStabilizerMeasure P) where
   measure_univ_lt_top := by
     rw [L.fullAdelicRealFiniteDifferentialStabilizerMeasure_univ hP]
-    letI : IsFiniteMeasure
+    let : IsFiniteMeasure
         L.concreteRealSpecialOrthogonalDifferentialMeasure :=
       L.concreteRealSpecialOrthogonalDifferentialMeasure_isFinite
     exact ENNReal.mul_lt_top
@@ -111,7 +111,7 @@ theorem fullAdelicRealFiniteDifferentialStabilizerMeasure_isMulLeftInvariant
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P) :
     Measure.IsMulLeftInvariant
       (L.fullAdelicRealFiniteDifferentialStabilizerMeasure P) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (L.realFiniteDifferentialStabilizerProductMeasure P) :=
     L.realFiniteDifferentialStabilizerProductMeasure_isMulLeftInvariant hP
   unfold fullAdelicRealFiniteDifferentialStabilizerMeasure

@@ -33,8 +33,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicSpinIntegralTailDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -440,7 +438,8 @@ def
             V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailToMixed
               S h
       simpa only [
-        finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailToMixedHom]
+        finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailToMixedHom,
+        MonoidHom.coe_mk, OneHom.coe_mk]
         using
           (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailToMixedHom
             S).map_mul g h)
@@ -466,7 +465,7 @@ instance
     IsProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       IsProbabilityMeasure
         (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v) :=
@@ -488,7 +487,7 @@ theorem
       Measure.pi fun v : {v // v ∈ T} =>
         V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v.1 := by
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       IsProbabilityMeasure
         (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v) :=
@@ -512,13 +511,13 @@ instance
     Measure.IsMulLeftInvariant
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       IsProbabilityMeasure
         (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
       S v
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       Measure.IsMulLeftInvariant
         (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v) :=
@@ -586,7 +585,7 @@ theorem
           (V.padicCliffordSpinCandidateChartGluedMeasure
             (Rat.HeightOneSpectrum.primesEquiv v.1).1).restrict
               {g | V.HeightOnePadicCliffordSpinCandidateIsIntegral v.1 g} := by
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       IsProbabilityMeasure
         (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v) :=

@@ -16,6 +16,8 @@ are `lift(e_j) = Σ_k (F_W)_{kj} F_B⁻¹(E_{k,last} − E_{last,k})`.  The arbi
 change the sign.  Nothing is chosen.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -32,7 +34,10 @@ theorem nonisotropicLastBlockMatrix_inv (F : Matrix (Fin n) (Fin n) ℚ) (hF : F
     (nonisotropicLastBlockMatrix F a)⁻¹ = nonisotropicLastBlockMatrix F⁻¹ a⁻¹ := by
   apply Matrix.inv_eq_right_inv
   have hFu : IsUnit F.det := isUnit_iff_ne_zero.mpr hF
-  unfold nonisotropicLastBlockMatrix
+  change Matrix.reindex finSumFinEquiv finSumFinEquiv
+      (Matrix.fromBlocks F 0 0 (Matrix.of fun _ _ : Fin 1 => a)) *
+    Matrix.reindex finSumFinEquiv finSumFinEquiv
+      (Matrix.fromBlocks F⁻¹ 0 0 (Matrix.of fun _ _ : Fin 1 => a⁻¹)) = 1
   simp only [Matrix.reindex_apply]
   rw [Matrix.submatrix_mul_equiv, Matrix.fromBlocks_multiply]
   simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, Matrix.mul_nonsing_inv F hFu]
@@ -81,7 +86,12 @@ theorem strictUpperPairLastSplitEquiv_apply (x : StrictUpperPair n ⊕ Fin n) :
 theorem nonisotropicLastBlockMatrix_mul (G X : Matrix (Fin n) (Fin n) ℚ) (c d : ℚ) :
     nonisotropicLastBlockMatrix G c * nonisotropicLastBlockMatrix X d =
       nonisotropicLastBlockMatrix (G * X) (c * d) := by
-  unfold nonisotropicLastBlockMatrix
+  change Matrix.reindex finSumFinEquiv finSumFinEquiv
+      (Matrix.fromBlocks G 0 0 (Matrix.of fun _ _ : Fin 1 => c)) *
+    Matrix.reindex finSumFinEquiv finSumFinEquiv
+      (Matrix.fromBlocks X 0 0 (Matrix.of fun _ _ : Fin 1 => d)) =
+    Matrix.reindex finSumFinEquiv finSumFinEquiv
+      (Matrix.fromBlocks (G * X) 0 0 (Matrix.of fun _ _ : Fin 1 => c * d))
   simp only [Matrix.reindex_apply]
   rw [Matrix.submatrix_mul_equiv, Matrix.fromBlocks_multiply]
   simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
@@ -108,7 +118,7 @@ theorem mul_single_one_apply {m : ℕ} (M : Matrix (Fin m) (Fin m) ℚ) (i j r c
     (M * Matrix.single i j (1 : ℚ)) r c = if c = j then M r i else 0 := by
   by_cases hc : c = j
   · subst hc; simp
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     simp [Matrix.mul_apply, Ne.symm hc]
 
 theorem coe_skewAdjoint_finset_sum {m : ℕ} {ι : Type*} (F : Matrix (Fin m) (Fin m) ℚ)
@@ -280,7 +290,8 @@ theorem lastOrbitFrame_naturalIndex_eq_sum (c : StrictUpperPair (n + 1)) :
     Matrix.submatrix_apply, Equiv.symm_apply_apply, lastOrbitNaturalIndexEquiv, Equiv.trans_apply]
   rcases y with q | j
   · simp only [Equiv.sumCongr_apply, Sum.map_inl, lastOrbitFrame_inl,
-      Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₂₁, Matrix.zero_apply, zero_smul,
+      Matrix.fromBlocks, Matrix.of_apply, Sum.elim_inl, Sum.elim_inr,
+      Matrix.zero_apply, zero_smul,
       Finset.sum_const_zero, add_zero, strictUpperPairLastSplitEquiv_apply]
     change zeroLastBlockMatrix (skewAdjointScalarExtensionFinBasis (K := ℚ) W.pairingMatrix _).1 = _
     simp only [skewAdjointScalarExtensionFinBasis]
@@ -300,14 +311,14 @@ theorem lastOrbitFrame_naturalIndex_eq_sum (c : StrictUpperPair (n + 1)) :
     exact map_sum (zeroLastBlockMatrixLinearMap (R := ℚ) (n := n)) _ _ |>.trans
       (Finset.sum_congr rfl fun q' _ ↦ (zeroLastBlockMatrixLinearMap (R := ℚ) (n := n)).map_smul _ _)
   · simp only [Equiv.sumCongr_apply, Sum.map_inr, Equiv.refl_apply, lastOrbitFrame_inr,
-      Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₂, Matrix.zero_apply, zero_smul,
+      Matrix.fromBlocks, Matrix.of_apply, Sum.elim_inl, Sum.elim_inr,
+      Matrix.zero_apply, zero_smul,
       Finset.sum_const_zero, zero_add, strictUpperPairLastSplitEquiv_apply]
     rw [coe_lastOrbitLift_basisFun_eq_sum]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     rw [coe_skewAdjointFormElementaryRationalBasis_apply]
     rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The rational orbit determinant in elementary bases: `|J| = |e_B| · |det F_W| / |e_W|`. -/
 theorem abs_lastOrbitDeterminant_eq :
     |W.lastOrbitDeterminant a ha ℚ| =
@@ -327,8 +338,7 @@ theorem abs_lastOrbitDeterminant_eq :
         (fun j ↦ (W.lastOrbitFrame a ha ℚ (W.lastOrbitIndexEquiv a ha j) :
           skewAdjointMatricesLieSubalgebra (W.nonisotropicLastExtension a ha).pairingMatrix)) := by
     unfold lastOrbitDeterminant lastOrbitGroupForm
-    rw [AlternatingMap.domDomCongr_apply]
-    exact hQ.trans (by simp; rfl)
+    exact (AlternatingMap.domDomCongr_apply _ _ _).trans (hQ.trans (by simp; rfl))
   have hN := Module.Basis.abs_det_eq_of_coordinates
     (skewAdjointFinBasis (W.nonisotropicLastExtension a ha).pairingMatrix)
     (skewAdjointFormElementaryRationalBasis (W.nonisotropicLastExtension a ha).pairingMatrix
@@ -347,8 +357,7 @@ theorem abs_lastOrbitDeterminant_eq :
           (skewAdjointFormElementaryIndexEquiv W.pairingMatrix W.form_symm W.form_det_ne_zero q))).det *
         W.pairingMatrix.det := by
     unfold lastOrbitElementaryCoordinateMatrix
-    rw [Matrix.det_submatrix_equiv_self, Matrix.det_fromBlocks_zero₂₁]
-    rfl
+    exact (Matrix.det_submatrix_equiv_self _ _).trans (Matrix.det_fromBlocks_zero₂₁ _ _ _)
   have h6 : ((skewAdjointFormElementaryRationalBasis W.pairingMatrix W.form_symm
         W.form_det_ne_zero).toMatrix
         (fun q ↦ skewAdjointFinBasis W.pairingMatrix

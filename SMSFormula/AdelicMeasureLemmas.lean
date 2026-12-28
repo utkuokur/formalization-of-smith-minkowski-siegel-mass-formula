@@ -227,7 +227,7 @@ theorem const_mul_scaled_pushforward_measure_apply
     (μA : Measure A) (f : A → X)
     {c : ℝ≥0∞} (hc0 : c ≠ 0) (hctop : c ≠ ∞) (B : Set X) :
     c * ((c⁻¹ • Measure.map f μA) B) = (Measure.map f μA) B := by
-  rw [Measure.smul_apply]
+  rw [smul_apply]
   simp only [smul_eq_mul]
   calc
     c * (c⁻¹ * Measure.map f μA B) =
@@ -273,7 +273,7 @@ theorem measure_eq_scaled_pushforward_of_const_mul_apply_eq_preimage
     _ = c⁻¹ * (Measure.map f μA) B := by
       rw [Measure.map_apply hf hB]
     _ = (c⁻¹ • Measure.map f μA) B := by
-      rw [Measure.smul_apply]
+      rw [smul_apply]
       rfl
 
 /-- A setwise slice formula on a measurable target piece identifies the
@@ -303,7 +303,7 @@ theorem restrict_measure_eq_scaled_map_of_apply_eq_preimage_on_piece
       exact ha.1
     · intro ha
       exact ⟨ha, hfY a⟩
-  rw [hpre, Measure.smul_apply, Measure.map_apply hf hE]
+  rw [hpre, smul_apply, Measure.map_apply hf hE]
   rfl
 
 /-- Periodized-indicator form of
@@ -438,7 +438,7 @@ theorem scaled_pushforward_measure_map_comp
     (hq : Measurable q) (he : Measurable e) {c : ℝ≥0∞} :
     Measure.map e (c⁻¹ • Measure.map q μA) =
       c⁻¹ • Measure.map (fun a => e (q a)) μA := by
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ he.aemeasurable]
   rw [Measure.map_map he hq]
   rfl
 
@@ -481,7 +481,7 @@ theorem scaled_pushforward_measure_univ_eq_ofReal_div_nat
   calc
     (((c : ℝ≥0∞)⁻¹ • Measure.map f μA) Set.univ) =
         (c : ℝ≥0∞)⁻¹ * μA Set.univ := by
-          rw [Measure.smul_apply, Measure.map_apply hf MeasurableSet.univ]
+          rw [smul_apply, Measure.map_apply hf MeasurableSet.univ]
           simp
     _ = (c : ℝ≥0∞)⁻¹ * ENNReal.ofReal M := by
           rw [hμA]

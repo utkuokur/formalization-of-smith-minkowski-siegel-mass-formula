@@ -26,9 +26,10 @@ theorem padicSquareBranch_inverse_vector_value (form : QuadraticForm ℚ_[prime]
     ((value - form.orthogonalRestriction point transverse) / form point)
   have hquadratic : form (scalar • point + transverse) =
       form.orthogonalRestriction point transverse + scalar ^ 2 * form point := by
-    simpa only [anisotropicOrthogonalDecompositionIsometryEquiv_apply, anisotropicOrthogonalSum,
-      prod_apply, anisotropicScalarLine_apply_eq_sq_mul] using
+    have h :=
       (form.anisotropicOrthogonalDecompositionIsometryEquiv point hpoint).map_app (transverse, scalar)
+    rw [anisotropicOrthogonalDecompositionIsometryEquiv_apply] at h
+    simpa only [anisotropicOrthogonalSum, prod_apply, anisotropicScalarLine_apply_eq_sq_mul] using h
   rw [hquadratic, mul_comm (scalar ^ 2)]
   exact Rat.padicUnitSquareScalarInverse_affine_target prime _ _ hpoint
     ((Rat.mem_padicUnitSquareScalarAffineTarget_iff prime _ _ hpoint _).mpr htarget)

@@ -26,8 +26,6 @@ the finite denominator set.
 
 noncomputable section
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 400000
 
 open PositiveDefiniteIntegralLattice
 open scoped Matrix
@@ -272,7 +270,7 @@ theorem cliffordSpinCandidateCliffordCoordinate_mem_padicInt
       _ = F (Polynomial.eval₂
           V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom.toRingHom
           (V.cliffordSpinCandidateCliffordCoordinate s) P) := by
-        simpa [G] using
+        simpa [G] using!
           (Polynomial.hom_eval₂ P
             V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom.toRingHom
             F.toRingHom
@@ -315,7 +313,6 @@ theorem heightOnePadicCliffordSpinCandidateForwardCoordinates_mem_padicInt
   rw [V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom_coordinate]
   exact hM i j
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Outside the named finite denominator set, every integral p-adic `SO`
 point of trivial spinor norm has an integral Clifford--Spin lift. -/
 theorem cliffordSpinCandidateIntegralLiftingAt_of_not_mem_badPlaces

@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 /-- Bind the genuine idele-class-indexed vertical Spin fibers against the
 independently selected rational idele-class Haar measure. -/

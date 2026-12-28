@@ -94,7 +94,9 @@ theorem
           identityRationalForm_det_ne_zero).restrict
             (identitySpecialOrthogonalNorthPoleProductHigherChartGroupSet
               (n + 1)) := by
-  rw [← Measure.map_smul]
+  rw [← Measure.map_smul _
+    (measurable_identitySpecialOrthogonalNorthPoleProductMappedFiberParametrizationOnLiteral
+      n).aemeasurable]
   rw [←
     identitySpecialOrthogonalNorthPoleProductRestrictedLiteralLowerDifferentialSphereMeasure_eq_sphereStep_smul_normalized]
   exact

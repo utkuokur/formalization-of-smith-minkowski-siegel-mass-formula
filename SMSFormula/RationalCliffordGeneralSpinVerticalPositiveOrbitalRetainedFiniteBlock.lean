@@ -23,8 +23,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance retainedFiniteBlockPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -52,7 +50,6 @@ def retainedSpinExceptionalIdentityCarrier
     (V.padicCliffordSpinCandidateIdentityChart
       (Rat.HeightOneSpectrum.primesEquiv v.1).1).source
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The exceptional chart-glued product evaluates on the identity carrier as
 the total mass of the already fixed product of identity-source measures. -/
 theorem finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_identityCarrier
@@ -63,22 +60,16 @@ theorem finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_ide
           V.cliffordSpinCandidateAdmissibleExceptionalPlaces S} =>
         V.padicCliffordSpinCandidateIdentityChartSourceMeasure
           (Rat.HeightOneSpectrum.primesEquiv v.1).1) Set.univ := by
-  letI (v : {v // v ∈
+  let (v : {v // v ∈
       V.cliffordSpinCandidateAdmissibleExceptionalPlaces S}) :
       SigmaFinite
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
           (Rat.HeightOneSpectrum.primesEquiv v.1).1) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
     rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
   rw [retainedSpinExceptionalIdentityCarrier,
@@ -115,6 +106,11 @@ theorem finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSource
           V.cliffordSpinCandidateAdmissibleExceptionalPlaces S} =>
         V.padicCliffordSpinCandidateIdentityChartSourceMeasure
           (Rat.HeightOneSpectrum.primesEquiv v.1).1) Set.univ := by
+  have : IsProbabilityMeasure
+      (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure S) :=
+    V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability S
+  have : SFinite (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure S) :=
+    @instSFiniteOfSigmaFinite _ _ _ (IsFiniteMeasure.toSigmaFinite _)
   rw [retainedSpinExceptionalTailIdentityCylinder,
     finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure]
   rw [Measure.prod_prod]
@@ -140,8 +136,29 @@ theorem finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_block_sourc
           V.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight S) •
         V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
           S := by
+  -- Borel structures needed for the measurability side conditions of `Measure.map_smul`.
+  have (v : IsDedekindDomain.HeightOneSpectrum ℤ) : SecondCountableTopology
+      (V.FiniteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactor S v) :=
+    TopologicalSpace.Subtype.secondCountableTopology _
+  have : SecondCountableTopology
+      (V.FiniteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlock S) :=
+    TopologicalSpace.instSecondCountableTopologyForallOfCountable
+  have : BorelSpace (V.FiniteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlock S) :=
+    Pi.borelSpace
+  have (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) : SecondCountableTopology
+      (V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactor S v) :=
+    TopologicalSpace.Subtype.secondCountableTopology _
+  have : SecondCountableTopology (V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralTail S) :=
+    TopologicalSpace.instSecondCountableTopologyForallOfCountable
+  have : BorelSpace (V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralTail S) :=
+    Pi.borelSpace
   unfold finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-  rw [Measure.comap_smul, Measure.map_smul, Measure.map_smul]
+  rw [Measure.comap_smul,
+    Measure.map_smul _
+      (V.finiteAdelicCliffordSpinCandidateGenuineAdmissibleBlockHomeomorph S).measurable.aemeasurable,
+    Measure.map_smul _
+      (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailMixedHomeomorph
+        S).symm.measurable.aemeasurable]
   rw [V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_block_source S]
   rw [smul_smul]
   rfl
@@ -169,7 +186,7 @@ theorem finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_block_sourc
           V.padicCliffordSpinCandidateIdentityChartSourceMeasure
             (Rat.HeightOneSpectrum.primesEquiv v.1).1) Set.univ := by
   rw [V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_block_source]
-  rw [Measure.smul_apply]
+  rw [smul_apply]
   rw [V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure_identityCylinder]
   rw [smul_eq_mul]
 

@@ -26,8 +26,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 noncomputable local instance clomdSOMeasurableSpace (V : RationalQuadraticSpaceMatrix n)
     (p : ℕ) [Fact (Nat.Prime p)] :
@@ -95,7 +93,6 @@ theorem blockToAmbient_mulVec_mem_of_mem_padicPresentationLatticeStabilizer (p :
 
 end AnisotropicComplementPresentation
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A compact open subgroup has positive finite volume for the block Haar measure. -/
 theorem padicInvariantDifferentialGroupMeasure_ne_zero_ne_top_of_compactOpen
     (U : RationalQuadraticSpaceMatrix n) (p : ℕ) [Fact (Nat.Prime p)]
@@ -104,12 +101,10 @@ theorem padicInvariantDifferentialGroupMeasure_ne_zero_ne_top_of_compactOpen
     (hKc : IsCompact (K : Set (U.specialOrthogonalMatrixGroup ℚ_[p]))) :
     U.padicInvariantDifferentialGroupMeasure p (K : Set (U.specialOrthogonalMatrixGroup ℚ_[p])) ≠ 0 ∧
       U.padicInvariantDifferentialGroupMeasure p (K : Set (U.specialOrthogonalMatrixGroup ℚ_[p])) ≠ ⊤ := by
-  haveI := U.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  haveI : Measure.IsOpenPosMeasure (U.padicInvariantDifferentialGroupMeasure p) :=
-    (U.padicInvariantDifferentialGroupMeasure_isHaarMeasure p).toIsOpenPosMeasure
-  haveI : IsFiniteMeasureOnCompacts (U.padicInvariantDifferentialGroupMeasure p) :=
-    (U.padicInvariantDifferentialGroupMeasure_isHaarMeasure p).toIsFiniteMeasureOnCompacts
-  exact ⟨hKo.measure_ne_zero _ ⟨1, K.one_mem⟩, hKc.measure_lt_top.ne⟩
+  -- the measure retyped to the carrier of `K`
+  let μ : Measure (U.specialOrthogonalMatrixGroup ℚ_[p]) := U.padicInvariantDifferentialGroupMeasure p
+  have : μ.IsHaarMeasure := U.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
+  exact ⟨hKo.measure_ne_zero μ ⟨1, K.one_mem⟩, (hKc.measure_lt_top (μ := μ)).ne⟩
 
 local instance clomdPrimeFact (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=

@@ -26,8 +26,6 @@ representation number follows.
 
 noncomputable section
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 1000000
 
 open MeasureTheory RationalQuadraticSpaceMatrix Filter Topology
 open scoped NNReal ENNReal
@@ -167,7 +165,6 @@ theorem continuous_quadraticPhaseAt_uncurry (L : PositiveDefiniteIntegralLattice
   refine continuous_rationalFiniteAdeleFourierChar.comp ?_
   fun_prop
 
-set_option maxHeartbeats 1000000 in
 /-- The truncated finite local integral is a level-`m` congruence measure. -/
 theorem integral_natScaleTruncated_finiteLocal (L : PositiveDefiniteIntegralLattice n) {m : ℕ} (hm : m ≠ 0)
     (b : ℚ) :

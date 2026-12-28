@@ -15,6 +15,8 @@ form-congruence Haar theorem therefore evaluates the SO transport factor.
 No new chart or Haar normalization is selected.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix
@@ -199,13 +201,19 @@ theorem rationalIsometryRealFormCongruenceData_tangentEquiv_eq :
     coe_rationalIsometryRealFormCongruenceUnit]
   exact (coe_rationalIsometryRealSkewAdjointLinearEquiv_apply U V e X).symm
 
-set_option maxRecDepth 10000 in
 theorem rationalIsometryRealFormCongruenceData_detScalar :
     (rationalIsometryRealFormCongruenceData U V e).detScalar =
       (rationalIsometrySkewAdjointDetScalar U V e : ℝ) := by
   rw [SpecialOrthogonalRealFormCongruenceData.detScalar,
-    rationalIsometryRealFormCongruenceData_tangentEquiv_eq]
-  exact rationalIsometryRealSkewAdjointDet_apply U V e
+    rationalIsometryRealFormCongruenceData_tangentEquiv_eq,
+    Matrix.skewAdjointRealLinearEquivDetScalar, ← rationalIsometryRealSkewAdjointDet_apply U V e]
+  -- The source basis is spelled for `↥L.toSubmodule`, the determinant for `↥L`: compare the
+  -- vectors with `Basis.map_apply` instead of letting `exact` unfold both bases.
+  refine congrArg (Matrix.skewAdjointScalarExtensionFinBasis (K := ℝ) V.pairingMatrix).det ?_
+  funext i
+  rw [Module.Basis.map_apply, rationalIsometryRealSkewAdjointContinuousLinearEquiv,
+    LinearEquiv.coe_toContinuousLinearEquiv', Matrix.skewAdjointRealLinearEquivSourceBasis,
+    rationalIsometryRealSkewAdjointSourceBasis]
 
 /-- Over the reals, the scalar-extended rational isometry is multiplication
 by its entrywise scalar-extended matrix. -/
@@ -299,7 +307,6 @@ theorem rationalIsometryRealFormCongruenceData_groupEquiv_apply
   apply Subtype.ext
   apply Subtype.ext
   apply Units.ext
-  rw [SpecialOrthogonalRealFormCongruenceData.coe_groupEquiv_apply]
   change
     (((rationalIsometryRealFormCongruenceUnit U V e)⁻¹ : GL (Fin n) ℝ) :
         Matrix (Fin n) (Fin n) ℝ) * g.1.1.1 *
@@ -346,7 +353,8 @@ theorem preimage_rationalIsometrySpinCandidate_realSpecialOrthogonal_range :
     refine ⟨z, ?_⟩
     apply (rationalIsometryRealFormCongruenceData U V e).groupEquiv.injective
     rw [rationalIsometrySpinCandidate_realSpecialOrthogonal_commutes]
-    simpa [z] using ht
+    simp only [z, MulEquiv.apply_symm_apply]
+    exact ht
   · rintro ⟨z, rfl⟩
     exact ⟨rationalIsometrySpinCandidateMulEquiv U V e ℝ z,
       (rationalIsometrySpinCandidate_realSpecialOrthogonal_commutes U V e z).symm⟩
@@ -363,13 +371,13 @@ theorem map_rationalIsometryRealInvariantDifferentialGroupMeasure :
       (Real.toNNReal
         |((rationalIsometrySkewAdjointDetScalar U V e : ℚ) : ℝ)|)⁻¹ •
         V.realInvariantDifferentialGroupMeasure := by
-  letI : MeasurableSpace (U.specialOrthogonalMatrixGroup ℝ) :=
+  let : MeasurableSpace (U.specialOrthogonalMatrixGroup ℝ) :=
     U.realSpecialOrthogonalGroupMeasurableSpace_spinorNorm
-  letI : BorelSpace (U.specialOrthogonalMatrixGroup ℝ) :=
+  let : BorelSpace (U.specialOrthogonalMatrixGroup ℝ) :=
     U.realSpecialOrthogonalGroupBorelSpace_spinorNorm
-  letI : MeasurableSpace (V.specialOrthogonalMatrixGroup ℝ) :=
+  let : MeasurableSpace (V.specialOrthogonalMatrixGroup ℝ) :=
     V.realSpecialOrthogonalGroupMeasurableSpace_spinorNorm
-  letI : BorelSpace (V.specialOrthogonalMatrixGroup ℝ) :=
+  let : BorelSpace (V.specialOrthogonalMatrixGroup ℝ) :=
     V.realSpecialOrthogonalGroupBorelSpace_spinorNorm
   let c := rationalIsometryRealFormCongruenceData U V e
   have hmap :=

@@ -23,6 +23,7 @@ variable {Γ X : Type*} [Group Γ] [MulAction Γ X] (N : Subgroup Γ) [hN : N.No
 def normalOrbitTranslate (q : Γ ⧸ (N ⊔ stabilizer Γ x₀)) : Set X :=
   (fun g : Γ ↦ (q.out * g) • x₀) '' (N : Set Γ)
 
+omit hN in
 /-- Each piece is the translate by its coset representative of the `N`-orbit. -/
 theorem normalOrbitTranslate_eq_image (q : Γ ⧸ (N ⊔ stabilizer Γ x₀)) :
     normalOrbitTranslate N x₀ q =
@@ -83,7 +84,7 @@ theorem measure_orbit_eq_index_mul [MeasurableSpace X] (μ : Measure X)
     (hc : ∀ q, μ (normalOrbitTranslate N x₀ q) = c) :
     μ (range (fun γ : Γ ↦ γ • x₀)) = ((N ⊔ stabilizer Γ x₀).index : ℝ≥0∞) * c := by
   classical
-  letI := Fintype.ofFinite (Γ ⧸ (N ⊔ stabilizer Γ x₀))
+  let := Fintype.ofFinite (Γ ⧸ (N ⊔ stabilizer Γ x₀))
   rw [← iUnion_normalOrbitTranslate N x₀,
     measure_iUnion (pairwise_disjoint_normalOrbitTranslate N x₀) hmeas, tsum_fintype]
   simp only [hc, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]

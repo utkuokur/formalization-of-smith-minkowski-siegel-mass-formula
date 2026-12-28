@@ -76,7 +76,7 @@ lemma leftRightDoubleCoset_mk_eq_iff {G : Type u} [Group G]
       IsLeftRightDoubleCosetRelated Gamma H x y := by
   constructor
   · intro hxy
-    simpa [leftRightDoubleCosetSetoid] using Quotient.exact hxy
+    exact Quotient.exact hxy
   · intro hxy
     exact Quotient.sound hxy
 
@@ -1241,7 +1241,7 @@ theorem subgroup_measure_isMulLeftInvariant_of_map_subtype_eq_restrict
       @Measure.map H G mH mG (fun h : H => (h : G)) μH =
         μG.restrict (H : Set G)) :
     Measure.IsMulLeftInvariant μH := by
-  letI : MeasurableMul H := subgroup_measurableMul_of_comap H hsub_comap
+  let : MeasurableMul H := subgroup_measurableMul_of_comap H hsub_comap
   let val : H → G := fun h => (h : G)
   have hval_emb : @MeasurableEmbedding H G mH mG val :=
     subgroup_val_measurableEmbedding_of_comap H hsub_comap hH
@@ -1538,8 +1538,7 @@ theorem finiteRightTransversalFundamentalDomain_isFundamentalDomain_of_unique
     finiteRightTransversalFundamentalDomain_measurableSet_of_subgroup_comap
       H rep slice hsub_comap hH hslice
   exact
-    IsFundamentalDomain.mk' hmeas.nullMeasurableSet (by
-      simpa using hunique)
+    IsFundamentalDomain.mk' hmeas.nullMeasurableSet hunique
 
 /-- Local-witness form of the finite-transversal fundamental-domain
 constructor.
@@ -1657,7 +1656,6 @@ theorem local_right_cover_of_stabilizer_transversal
     _ = g * (c : G) := by
           simp [mul_assoc]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Local uniqueness in the stabilizer transversal gives same-`Γ` uniqueness
 for finite-transversal witnesses.
 
@@ -1717,10 +1715,7 @@ theorem finiteRightTransversalFundamentalDomain_gamma_unique_of_local_stabilizer
         Quot.mk (leftRightDoubleCosetSetoid Gamma H) (rep C₁) =
           Quot.mk (leftRightDoubleCosetSetoid Gamma H) (rep C₂) :=
       (leftRightDoubleCoset_mk_eq_iff Gamma H (rep C₁) (rep C₂)).mpr hrel
-    calc
-      C₁ = Quot.mk (leftRightDoubleCosetSetoid Gamma H) (rep C₁) := (hrep C₁).symm
-      _ = Quot.mk (leftRightDoubleCosetSetoid Gamma H) (rep C₂) := hmk
-      _ = C₂ := hrep C₂
+    exact ((hrep C₁).symm.trans hmk).trans (hrep C₂)
   subst C₂
   have hstab :
       ∃ gamma : Gamma,
@@ -1830,8 +1825,7 @@ theorem leftCosetMap_mem_leftRightDoubleCosetPieceSet_of_mem_rightTranslateSlice
       leftRightDoubleCosetPieceSet Gamma H
         (Quot.mk (leftRightDoubleCosetSetoid Gamma H) g) := by
   rcases hy with ⟨h, _hhA, rfl⟩
-  simpa [leftCosetMap, leftRightDoubleCosetPieceSet] using
-    leftRightDoubleCosetPiece_mk_mem Gamma H g h
+  exact leftRightDoubleCosetPiece_mk_mem Gamma H g h
 
 /-- The preimage in `G` of the selected fiber over the double coset of `g`
 is the strict set-theoretic double coset `Gamma * g * H`.
@@ -2037,9 +2031,8 @@ theorem rightOrbitToLeftRightDoubleCosetPieceOfRepresentative_measurable_of_map_
         (fun h : H =>
           (rightOrbitToLeftRightDoubleCosetPieceOfRepresentative
             Gamma H g h).1) := by
-    simpa [rightOrbitToLeftRightDoubleCosetPieceOfRepresentative, leftCosetMap]
-      using hleft.comp htranslate
-  simpa using hval.subtype_mk
+    exact hleft.comp htranslate
+  exact hval.subtype_mk
 
 /-- Left saturation of a subset by a subgroup. -/
 def leftSubgroupSaturation {G : Type u} [Group G]
@@ -2068,7 +2061,7 @@ theorem leftSetPeriodize_leftCosetMap_eq_zero_iff_not_mem_leftSubgroupSaturation
     {G : Type u} [Group G] (Gamma : Subgroup G) (S : Set G) (y : G) :
     leftSetPeriodize Gamma S (leftCosetMap Gamma y) = 0 ↔
       y ∉ leftSubgroupSaturation Gamma S := by
-  rw [leftSetPeriodize_leftCosetMap, ENNReal.tsum_eq_zero]
+  rw [leftSetPeriodize_leftCosetMap, tsum_eq_zero_iff]
   constructor
   · intro hzero hy
     rcases hy with ⟨gamma, x, hxS, rfl⟩
@@ -2127,7 +2120,7 @@ theorem nat_card_leftTranslateSupport_ne_zero_iff_mem_leftSubgroupSaturation
         Gamma S hy)
   · rintro ⟨gamma, x, hxS, rfl⟩
     let T : Type u := { delta : Gamma // (delta : G) * ((gamma : G) * x) ∈ S }
-    haveI : Nonempty T := ⟨⟨gamma⁻¹, by simpa [T] using hxS⟩⟩
+    have : Nonempty T := ⟨⟨gamma⁻¹, by simpa [T] using hxS⟩⟩
     have hpos : 0 < Nat.card T := Nat.card_pos
     exact Nat.pos_iff_ne_zero.mp hpos
 
@@ -2832,9 +2825,8 @@ theorem rightOrbitToLeftRightDoubleCosetPiece_measurable_of_map_subtype_comap
   have hval :
       @Measurable H (leftCosetSet Gamma) mH mX
         (fun h : H => (rightOrbitToLeftRightDoubleCosetPiece Gamma H C h).1) := by
-    simpa [rightOrbitToLeftRightDoubleCosetPiece, leftCosetMap] using
-      hleft.comp htranslate
-  simpa using hval.subtype_mk
+    exact hleft.comp htranslate
+  exact hval.subtype_mk
 
 /-- The selected right-`H` orbit map is measurable for the standard
 quotient/subtype measurable structures when `H` carries the default subtype
@@ -2988,8 +2980,8 @@ theorem leftSetPeriodize_rightTranslateSliceSet_orbitPreimage_eq_representativeC
           exact hX
         left_inv := by intro gamma; rfl
         right_inv := by intro gamma; rfl }
-    haveI : Finite raw := hfinite X
-    haveI : Finite support := Finite.of_equiv raw e.symm
+    have : Finite raw := hfinite X
+    have : Finite support := Finite.of_equiv raw e.symm
     rw [leftSetPeriodize_leftCosetMap_eq_nat_card_of_finite]
     change (Nat.card support : ℝ≥0∞) = _
     have hh₀ : h₀ ∈
@@ -3001,7 +2993,7 @@ theorem leftSetPeriodize_rightTranslateSliceSet_orbitPreimage_eq_representativeC
       Set.indicator_of_mem hh₀]
     change (Nat.card support : ℝ≥0∞) = (Nat.card raw : ℝ≥0∞)
     exact_mod_cast Nat.card_congr e
-  · haveI : IsEmpty support := ⟨fun gamma => by
+  · have : IsEmpty support := ⟨fun gamma => by
       apply hX
       rcases gamma.2 with ⟨h, hhB, hgamma⟩
       have horbit : rightOrbitToLeftRightDoubleCosetPiece Gamma H C h = X :=
@@ -3010,7 +3002,7 @@ theorem leftSetPeriodize_rightTranslateSliceSet_orbitPreimage_eq_representativeC
           (by simpa [mul_assoc] using hgamma)
       rw [← horbit]
       exact hhB⟩
-    haveI : Finite support := inferInstance
+    have : Finite support := inferInstance
     rw [leftSetPeriodize_leftCosetMap_eq_nat_card_of_finite]
     change (Nat.card support : ℝ≥0∞) = _
     have hh₀ : h₀ ∉

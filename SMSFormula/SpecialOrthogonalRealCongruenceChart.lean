@@ -12,6 +12,8 @@ The transported chart is kept separate from the identity chart chosen
 independently for `F'`. No equality of those chart domains is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

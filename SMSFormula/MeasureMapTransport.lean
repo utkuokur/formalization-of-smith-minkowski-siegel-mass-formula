@@ -86,7 +86,7 @@ theorem map_left_eq_smul_map_right_of_map_trans_symm
       filter_upwards [] with x
       exact (R.apply_symm_apply (S x)).symm
     _ = Measure.map R (c • ν) := by rw [hmap]
-    _ = c • Measure.map R ν := by rw [Measure.map_smul]
+    _ = c • Measure.map R ν := by rw [Measure.map_smul _ R.measurable.aemeasurable]
 
 /-- A measure known on a native source restriction recovers the corresponding
 ambient restriction after composing the two measurable inclusions. -/

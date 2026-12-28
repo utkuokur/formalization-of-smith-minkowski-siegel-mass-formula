@@ -36,7 +36,7 @@ theorem CliffordSpinCandidateRawOnoTamagawaData.spinTamagawaNumberENNReal_ne_top
       |>.CliffordSpinCandidateRawOnoTamagawaData) :
     D.spinTamagawaNumberENNReal ≠ ⊤ := by
   obtain ⟨t, rfl⟩ : ∃ t, m = t + 3 := ⟨m - 3, by omega⟩
-  letI : Nonempty (Fin (t + 3)) :=
+  let : Nonempty (Fin (t + 3)) :=
     Fin.pos_iff_nonempty.mp (by omega)
   let inst : Fintype L.ConcreteProperRationalDoubleCosetSet := inferInstance
   obtain ⟨P, hP, hconv⟩ :=

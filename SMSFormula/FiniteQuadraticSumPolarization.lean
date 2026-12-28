@@ -38,12 +38,14 @@ constant. -/
 def affineQuadratic (B : Matrix m m R) (l : m → R) (c : R) (x : m → R) : R :=
   x ⬝ᵥ (B *ᵥ x) + l ⬝ᵥ x + c
 
+omit [DecidableEq m] in
 /-- Symmetry, used once: for a symmetric matrix the two cross terms agree. -/
 theorem dotProduct_mulVec_comm_of_isSymm {B : Matrix m m R} (hB : B.IsSymm) (w h : m → R) :
     w ⬝ᵥ (B *ᵥ h) = h ⬝ᵥ (B *ᵥ w) := by
   rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hB.eq]
   exact dotProduct_comm _ _
 
+omit [DecidableEq m] in
 /-- The polarization identity.  Translating the argument by `h` changes the affine quadratic by a
 term free of `w`, plus the pairing of `w` with `(B + B) h`.  The matrix `B + B = 2B` is exactly
 `H`. -/
@@ -56,10 +58,12 @@ theorem affineQuadratic_add {B : Matrix m m R} (hB : B.IsSymm) (l : m → R) (c 
     add_dotProduct]
   linear_combination -hswap - 2 * hcomm
 
+omit [Fintype m] [DecidableEq m] in
 /-- `H` is `2B`, literally. -/
 theorem add_self_eq_two_smul (B : Matrix m m R) : B + B = (2 : R) • B := by
   rw [two_smul]
 
+omit [DecidableEq m] in
 /-- The consequence that drives the estimate: on the kernel of `H = 2B` the translation changes the
 affine quadratic by a quantity independent of `w`.  Off the kernel the change still depends on `w`
 only through the pairing with `H h`, which is what character orthogonality then annihilates. -/

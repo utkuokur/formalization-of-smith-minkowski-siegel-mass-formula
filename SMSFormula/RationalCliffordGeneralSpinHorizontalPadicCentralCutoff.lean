@@ -31,8 +31,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 noncomputable local instance padicCutoffUnitMeasurableSpace (p : ℕ) [Fact (Nat.Prime p)] :
     MeasurableSpace ℚ_[p]ˣ := borel _
@@ -50,7 +48,6 @@ noncomputable local instance padicCutoffSOBorelSpace (V : RationalQuadraticSpace
     BorelSpace (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
   V.padicSpecialOrthogonalGroupBorelSpace_spinorNorm p
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The p-ADIC central cutoff at every prime: for a measurable subgroup `U ≤ ℚ_p^×` and a
 measurable `S ⊆ SO(V)(ℚ_p)` whose points lift with similitude in `U`,
 `μ_GSpin(φ⁻¹(U × S)) = 2 · Haar(U ⊓ (ℚ_p^×)²) · μ_SO(S)`. -/
@@ -64,9 +61,9 @@ theorem padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber
         (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p] ⁻¹' ((U : Set ℚ_[p]ˣ) ×ˢ S)) =
       2 * (Measure.haar : Measure ℚ_[p]ˣ) ((U ⊓ Subgroup.square ℚ_[p]ˣ : Subgroup ℚ_[p]ˣ) : Set ℚ_[p]ˣ) *
         V.padicInvariantDifferentialGroupMeasure p S := by
-  haveI := padicCayleySpecialOrthogonalDifferentialMeasure_isHaarMeasure
+  have := padicCayleySpecialOrthogonalDifferentialMeasure_isHaarMeasure
     p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  haveI : SigmaFinite (padicCayleySpecialOrthogonalDifferentialMeasure
+  have : SigmaFinite (padicCayleySpecialOrthogonalDifferentialMeasure
       p n V.pairingMatrix V.form_det_ne_zero) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p n V.pairingMatrix V.form_symm V.form_det_ne_zero
@@ -129,12 +126,21 @@ theorem padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber
       rw [hsl, measure_preimage_mul]
     · rw [Set.indicator_of_notMem hg]
       exact measure_mono_null (fun t ht ↦ (hg ht.1.2).elim) measure_empty
-  rw [V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage p (hU.prod hS),
-    padicCliffordGeneralSpinHorizontalDifferentialProductMeasure, padicInvariantDifferentialGroupMeasure,
-    Measure.prod_apply_symm hA]
+  rw [V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage p (hU.prod hS)]
+  -- the special orthogonal factor retyped to the carrier of `S`
+  let μSO : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) := V.padicInvariantDifferentialGroupMeasure p
+  have : SigmaFinite μSO := padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
+    p n V.pairingMatrix V.form_symm V.form_det_ne_zero
+  have hprod : V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p
+      (((U : Set ℚ_[p]ˣ) ×ˢ S) ∩
+        Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p])) =
+      ∫⁻ g, (Measure.haar : Measure ℚ_[p]ˣ) ((fun t ↦ (t, g)) ⁻¹' (((U : Set ℚ_[p]ˣ) ×ˢ S) ∩
+        Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p]))) ∂μSO :=
+    Measure.prod_apply_symm (μ := (Measure.haar : Measure ℚ_[p]ˣ)) (ν := μSO) hA
+  rw [hprod]
   simp_rw [hslice]
-  rw [lintegral_indicator_const hS, mul_assoc]
-  rfl
+  rw [lintegral_indicator_const hS]
+  exact (mul_assoc _ _ _).symm
 
 /-- At an odd prime with `U = ℤ_p^×`, the central constant is the common mass `Haar(ℤ_p^×)`. -/
 theorem padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber_integralUnits
@@ -244,7 +250,6 @@ theorem padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage_block
   rw [W.preimage_centralFiber_nonisotropicLastComplementGeneralSpinPoint_of a ha ℚ_[p]]
   exact W.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber p U hU _ hSW hliftW
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The relative p-ADIC local factor at every prime: for `t = φ_V⁻¹(U × S)` with supplied
 measurable `U`, `S`, measurable `e⁻¹S`, and lifts of `S` with similitude in `U`,
 
@@ -278,6 +283,6 @@ theorem padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber_r
     (W.nonisotropicLastExtension a ha).padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber
       p U hU S hS hlift,
     W.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber p U hU _ hSW hliftW]
-  ring_nf <;> rfl
+  exact mul_right_comm _ _ _
 
 end RationalQuadraticSpaceMatrix

@@ -30,7 +30,8 @@ theorem padicSquareBranchFiberMeasure_restrict_range (form : QuadraticForm ℚ_[
       ((form.anisotropicOrthogonalDecompositionContinuousLinearEquiv point hpoint).symm.continuous.snd.comp
         continuous_subtype_val)
   exact Measure.restrict_eq_self_of_ae_mem
-    (ae_map_mem_range _ hopen.measurableSet _)
+    (ae_map_mem_range hopen.measurableSet
+      (form.continuous_padicSquareBranchFiberMap prime point hpoint value).measurable.aemeasurable)
 
 variable [LocallyCompactSpace space]
 
@@ -50,7 +51,7 @@ theorem padicSquareBranchFiberMeasure_normalized_eq (form : QuadraticForm ℚ_[p
       Set.range (form.padicSquareBranchFiberMap prime point hpoint value) := by
     rw [form.range_padicSquareBranchFiberMap prime point hpoint value]
     ext vector
-    simp only [padicSquareBranchOverlap, Set.mem_preimage, Set.mem_setOf_eq, and_self]
+    simp only [padicSquareBranchOverlap, Set.mem_preimage, Set.mem_ofPred_eq, and_self]
   rw [hregion, Measure.restrict_smul, Measure.restrict_smul,
     form.padicSquareBranchFiberMeasure_restrict_range prime point hpoint firstHaar value,
     form.padicSquareBranchFiberMeasure_restrict_range prime point hpoint secondHaar value] at hequal

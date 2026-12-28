@@ -31,7 +31,7 @@ injectivity.  No new object is introduced: the strata are described, not defined
 
 namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
-open SMSFormula.QuadraticPhaseDescent Matrix
+open SMSFormula.QuadraticPhaseDescent _root_.PositiveDefiniteIntegralLattice.Matrix
 
 /-! ## The stratum is a dilate -/
 

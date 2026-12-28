@@ -15,6 +15,8 @@ Away from the finite rational comparison support this scalar is one.  The
 support remains separate from the Schulze--Pillot bad-prime set.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -66,7 +68,8 @@ theorem det_skewAdjointFormElementaryToFixedPadicBasisChange_symm
       symm
       have hcomp :=
         Module.Basis.det_comp b e.symm.toLinearMap b
-      simpa only [Module.Basis.det_self, mul_one] using hcomp
+      simp only [Module.Basis.det_self, mul_one] at hcomp
+      exact hcomp
     _ = b.det c := by
       congr 1
       funext i
@@ -115,7 +118,7 @@ theorem skewAdjointFormElementaryPadicCoordinateMeasure_eq_of_not_mem
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     skewAdjointFormElementaryPadicCoordinateMeasure q.1 F hF hdet =
       skewAdjointPadicCoordinateMeasure F q.1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [skewAdjointFormElementaryPadicCoordinateMeasure_eq_smul]
   rw [nnnorm_skewAdjointFixedFormElementaryDetScalar_eq_one_of_not_mem
     F hF hdet q hq]

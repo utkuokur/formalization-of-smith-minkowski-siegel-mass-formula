@@ -72,8 +72,13 @@ theorem rationalFiniteAdeleQuadraticPhase_add_intCast_mul_indicator
     have hq :
         L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue x ∈
           integralFiniteAdeleSubring := by
-      simpa [finiteAdelicQuadraticFormValue] using
-        L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring x x hx hx
+      have hmat : L.rationalQuadraticSpaceMatrix.finiteAdelicFormMatrix =
+          L.finiteAdelicFormMatrix := by
+        rw [RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
+          rationalQuadraticSpaceMatrix_pairingMatrix,
+          ← L.finiteAdelicFormMatrix_eq_map_rationalFormMatrix]
+      rw [finiteAdelicQuadraticFormValue, hmat]
+      exact L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring x x hx hx
     have hz :
         algebraMap ℚ RationalFiniteAdele (z : ℚ) *
             L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue x ∈
@@ -259,7 +264,7 @@ theorem rationalAdeleRankOneBruhatCoefficient_polarGaussianLattice_eq_real_mul_f
         (rationalAdeleVectorPolarGaussianLatticeTest L b) t =
       polarRealGaussianFourierProduct L (b - (t : ℂ) * Complex.I) 0 *
         L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticGaussIntegral t := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance

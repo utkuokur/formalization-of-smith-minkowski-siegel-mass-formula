@@ -52,8 +52,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 local instance cliffordSpinCandidateMixedPrincipalBlockCylinderTransitionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -167,7 +165,7 @@ theorem
     Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) := by
-  letI (v : {v // v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces S}) :
+  let (v : {v // v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces S}) :
       Measure.IsHaarMeasure
         (V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1) :=
     V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isHaarMeasure
@@ -184,15 +182,15 @@ theorem
     Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       CompactSpace
         (V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactor S v) :=
     V.finiteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactorCompactSpace
       S v.1 v.2
-  letI : CompactSpace
+  let : CompactSpace
       (V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralTail S) := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isMulLeftInvariant
@@ -214,35 +212,35 @@ theorem
     Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
         S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isHaarMeasure
       S
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isHaarMeasure
       S
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite
       S
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability
       S
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by
     infer_instance
@@ -261,7 +259,7 @@ theorem
     Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure
         S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure_isHaarMeasure
@@ -290,7 +288,7 @@ private theorem mixedCylinderMeasure_exceptionalRectangle
           (g v).1 ∈ A v} =
       ∏ v : {v // v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces S},
         V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1 (A v.1) := by
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability
@@ -308,7 +306,7 @@ private theorem mixedCylinderMeasure_exceptionalRectangle
           (e x v).1 = x.1 ⟨v, hv⟩ := fun v hv =>
       V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailToMixed_apply_mem
         S x v hv
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_prod, Set.mem_pi,
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_prod, Set.mem_pi,
       Set.mem_univ, true_implies, and_true]
     constructor
     · intro h v
@@ -344,12 +342,12 @@ theorem
       V.finiteAdelicCliffordSpinCandidateAdmissibleTransitionVolume S T •
         V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure S := by
   classical
-  letI := V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockLocallyCompactSpace S
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let := V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockLocallyCompactSpace S
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Measure.IsHaarMeasure (V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v) :=
     V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isHaarMeasure v
-  letI := V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure_isHaarMeasure T
-  letI := V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure_isHaarMeasure S
+  let := V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure_isHaarMeasure T
+  let := V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure_isHaarMeasure S
   have hE :
       V.cliffordSpinCandidateAdmissibleExceptionalPlaces S ⊆
         V.cliffordSpinCandidateAdmissibleExceptionalPlaces T :=
@@ -370,12 +368,12 @@ theorem
     unfold finiteAdelicCliffordSpinCandidateAdmissibleTransitionVolume
     exact ENNReal.prod_ne_top fun v _ =>
       V.heightOnePadicCliffordSpinCandidateChartGluedIntegralVolume_ne_top v.1
-  letI : ((V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure
+  let : ((V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure
       T).comap
         (V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockTransitionEmbeddingHom
           S T hST)).IsHaarMeasure :=
     Measure.IsHaarMeasure.comap (mH := inferInstance) _ hOpen
-  letI : (V.finiteAdelicCliffordSpinCandidateAdmissibleTransitionVolume S T •
+  let : (V.finiteAdelicCliffordSpinCandidateAdmissibleTransitionVolume S T •
       V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure
         S).IsHaarMeasure :=
     Measure.IsHaarMeasure.smul _ hc0 hctop
@@ -396,24 +394,24 @@ theorem
     ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
-      simp only [Set.mem_setOf_eq] at hx ⊢
+      simp only [Set.mem_ofPred_eq] at hx ⊢
       intro v _
       by_cases hvS : v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces S
-      · simp only [D, if_pos hvS]
+      · simp only [D, ite_eq_left hvS]
         exact hx v hvS
-      · simp only [D, if_neg hvS]
+      · simp only [D, ite_eq_right hvS]
         exact (x v).2 hvS
     · intro hy
-      simp only [Set.mem_setOf_eq] at hy
+      simp only [Set.mem_ofPred_eq] at hy
       refine ⟨fun v => ⟨(y v).1, fun hvS => ?_⟩, fun v hv => ?_, ?_⟩
       · by_cases hvT : v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces T
         · have h := hy v hvT
-          simp only [D, if_neg hvS] at h
+          simp only [D, ite_eq_right hvS] at h
           exact h
         · exact (y v).2 hvT
       · show (y v).1 ∈ C v
         have h := hy v (hE hv)
-        simp only [D, if_pos hv] at h
+        simp only [D, ite_eq_left hv] at h
         exact h
       · funext v
         apply Subtype.ext
@@ -438,12 +436,12 @@ theorem
   refine Measure.eq_of_isHaarMeasure_of_apply_eq _ _
     (E := {g | ∀ v (_ : v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces S),
       (g v).1 ∈ C v}) ?_ ?_ ?_
-  · rw [Measure.smul_apply, smul_eq_mul, hK]
+  · rw [smul_apply, smul_eq_mul, hK]
     exact mul_ne_zero hc0 hK0
-  · rw [Measure.smul_apply, smul_eq_mul, hK]
+  · rw [smul_apply, smul_eq_mul, hK]
     exact ENNReal.mul_ne_top hctop hKtop
   · rw [hOpen.measurableEmbedding.comap_apply, himage,
-      mixedCylinderMeasure_exceptionalRectangle V T D, Measure.smul_apply,
+      mixedCylinderMeasure_exceptionalRectangle V T D, smul_apply,
       smul_eq_mul, hK,
       finiteAdelicCliffordSpinCandidateAdmissibleTransitionVolume_eq_prod_sdiff]
     rw [Finset.prod_coe_sort (s := V.cliffordSpinCandidateAdmissibleExceptionalPlaces T)
@@ -453,9 +451,9 @@ theorem
       ← Finset.prod_sdiff hE]
     congr 1
     · refine Finset.prod_congr rfl fun v hv => ?_
-      simp only [D, if_neg (Finset.mem_sdiff.mp hv).2]
+      simp only [D, ite_eq_right (Finset.mem_sdiff.mp hv).2]
       rfl
     · refine Finset.prod_congr rfl fun v hv => ?_
-      simp only [D, if_pos hv]
+      simp only [D, ite_eq_left hv]
 
 end RationalQuadraticSpaceMatrix

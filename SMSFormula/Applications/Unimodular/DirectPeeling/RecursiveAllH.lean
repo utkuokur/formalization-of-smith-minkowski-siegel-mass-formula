@@ -87,7 +87,7 @@ theorem exists_recursiveAllHCertificateData :
             simpa [Gres, Nat.mul_succ] using D.residualSymm
           have hdiag_res : ∀ i : Fin (2 * Nat.succ m),
               Even8 ((show Matrix (Fin (2 * Nat.succ m)) (Fin (2 * Nat.succ m)) R from Gres) i i) := by
-            simpa [Gres, Nat.mul_succ] using D.residualDiagEven
+            exact D.residualDiagEven
           have hdet_res : (show Matrix (Fin (2 * Nat.succ m)) (Fin (2 * Nat.succ m)) R from Gres).det =
               (-1 : R) ^ Nat.succ m := by
             simpa [Gres, Nat.mul_succ] using D.residualDetSign

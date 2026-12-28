@@ -108,7 +108,8 @@ def red8to2 : R →+* F := ZMod.castHom (by norm_num : 2 ∣ 8) F
 
 /-- Internal evenness in `ZMod 8` is the same as vanishing after reduction to `ZMod 2`. -/
 theorem even8_iff_red8to2_eq_zero (a : R) : Even8 a ↔ red8to2 a = 0 := by
-  fin_cases a <;> decide
+  revert a
+  decide
 
 /-- A symmetric zero-diagonal matrix over `ZMod 2` has identically zero quadratic diagonal. -/
 theorem zmod2_dot_mulVec_zero_of_isSymm_zero_diag {n : ℕ}

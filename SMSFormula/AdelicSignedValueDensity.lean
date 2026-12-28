@@ -71,7 +71,7 @@ theorem hasSignedValueDensity_of_nonneg (V : RationalQuadraticSpaceMatrix n)
       (V.valueFourierDensity_real_nonnegative (Phi := F) hm.ennreal_ofReal
         (fun _ ↦ ENNReal.ofReal_ne_top) hc a).2
   have hint : Integrable (V.realValueDensity f) rationalAdeleAddHaarMeasure := by
-    simpa only [hd] using
+    simpa only [hd] using!
       (V.integrable_valueFourierDensity (Phi := F) hm.ennreal_ofReal
         (fun _ ↦ ENNReal.ofReal_ne_top) hc).re
   refine ⟨hf, hint, ?_⟩
@@ -79,7 +79,6 @@ theorem hasSignedValueDensity_of_nonneg (V : RationalQuadraticSpaceMatrix n)
   have heq := congrArg (fun m : Measure RationalAdele ↦ m s)
     (V.valuePushforward_eq_withDensity (Phi := F) hm.ennreal_ofReal
       (fun _ ↦ ENNReal.ofReal_ne_top) hc)
-  dsimp only at heq
   rw [valuePushforward, Measure.map_apply V.continuous_fullAdelicQuadraticFormValue.measurable hs,
     withDensity_apply _ (hs.preimage V.continuous_fullAdelicQuadraticFormValue.measurable),
     withDensity_apply _ hs] at heq
@@ -118,7 +117,7 @@ theorem HasSignedValueDensity.add {V : RationalQuadraticSpaceMatrix n}
     (hf : V.HasSignedValueDensity f) (hg : V.HasSignedValueDensity g) :
     V.HasSignedValueDensity (f + g) := by
   have hclass : V.IsAdelicBruhatL1 (fun x ↦ ((f + g) x : ℂ)) := by
-    simpa using hf.1.add hg.1
+    simpa using! hf.1.add hg.1
   refine ⟨hclass, ?_, ?_⟩
   · rw [V.realValueDensity_add hf.1 hg.1]; exact hf.2.1.add hg.2.1
   · intro s hs
@@ -133,7 +132,7 @@ theorem HasSignedValueDensity.smul {V : RationalQuadraticSpaceMatrix n}
     {f : (Fin n → RationalAdele) → ℝ} (hf : V.HasSignedValueDensity f) (c : ℝ) :
     V.HasSignedValueDensity (c • f) := by
   have hclass : V.IsAdelicBruhatL1 (fun x ↦ ((c • f) x : ℂ)) := by
-    simpa using hf.1.const_smul (c : ℂ)
+    simpa using! hf.1.const_smul (c : ℂ)
   refine ⟨hclass, ?_, ?_⟩
   · rw [V.realValueDensity_smul]; exact hf.2.1.smul c
   · intro s hs
@@ -151,7 +150,7 @@ theorem hasSignedValueDensity_of_majorant (V : RationalQuadraticSpaceMatrix n)
     (hh : V.IsAdelicBruhatL1 (fun x ↦ (h x : ℂ)))
     (hhpos : ∀ x, 0 ≤ h x) (hdom : ∀ x, -h x ≤ f x) :
     V.HasSignedValueDensity f := by
-  have hsum : V.IsAdelicBruhatL1 (fun x ↦ ((f + h) x : ℂ)) := by simpa using hf.add hh
+  have hsum : V.IsAdelicBruhatL1 (fun x ↦ ((f + h) x : ℂ)) := by simpa using! hf.add hh
   have hp := V.hasSignedValueDensity_of_nonneg (hfm.add hhm)
     (fun x ↦ by have := hdom x; change 0 ≤ f x + h x; linarith) hsum
   have hm := (V.hasSignedValueDensity_of_nonneg hhm hhpos hh).smul (-1)
@@ -194,7 +193,8 @@ theorem hasSignedValueDensity_shiftedGaussian (L : PositiveDefiniteIntegralLatti
     apply Complex.continuous_re.comp (hpol.comp ?_)
     unfold rationalAdeleVectorRealPart
     fun_prop
-  have hgcont : Continuous g := by simpa using Complex.continuous_re.comp (hper.continuous hd)
+  have hgcont : Continuous g := by
+    simpa [Function.comp_def] using Complex.continuous_re.comp (hper.continuous hd)
   have hgfin : Continuous (rationalAdeleVectorFinitePart n) := by
     unfold rationalAdeleVectorFinitePart
     fun_prop
@@ -220,7 +220,7 @@ theorem hasSignedValueDensity_shiftedGaussian (L : PositiveDefiniteIntegralLatti
   · intro x; exact mul_nonneg (hGpos x) (abs_nonneg _)
   · intro x
     have h := mul_le_mul_of_nonneg_left (neg_abs_le (g (rationalAdeleVectorFinitePart n x))) (hGpos x)
-    simpa only [mul_neg] using h
+    simpa only [mul_neg, Pi.mul_apply, Function.comp_apply] using h
 
 /-- Every finite real linear combination of the actual real generators has a
 signed value density. This is the real coefficient core, not an assertion that
@@ -240,7 +240,7 @@ theorem hasSignedValueDensity_of_mem_real_span (L : PositiveDefiniteIntegralLatt
   | zero =>
     have h := hasSignedValueDensity_shiftedGaussian L hn hb (0 : Fin n → ℝ)
       one_ne_zero one_ne_zero (g := 0) (fun _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
-    simpa using h
+    simpa using! h
   | add f g _ _ hf hg => exact hf.add hg
   | smul c f _ hf => exact hf.smul c
 

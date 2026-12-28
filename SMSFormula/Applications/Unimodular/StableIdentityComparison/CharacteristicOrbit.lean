@@ -18,7 +18,6 @@ def characteristic (n : ℕ) : Vec n := fun _ => 1
 abbrev Fixed (n : ℕ) :=
   {X : Iso n // X.1.mulVec (characteristic n) = characteristic n}
 
-set_option maxHeartbeats 800000 in
 lemma twice_lift_injective :
     Function.Injective (fun a : R => (2 : ZMod 8) * zmodFourLiftToZModEight a) := by
   intro a b h
@@ -77,7 +76,7 @@ lemma mul_transpose {n : ℕ} (X : Iso n) : X.1 * X.1.transpose = 1 := by
   rw [← Matrix.mulVec_mulVec, transpose_left_inverse X y]
   simp
 
-lemma bit_mul_self (a : ZMod 2) : a * a = a := by fin_cases a <;> decide
+lemma bit_mul_self (a : ZMod 2) : a * a = a := by revert a; decide
 
 lemma odd_of_parity_one (a : R) (h : zmodFourToZModTwo a = 1) :
     a = 1 ∨ a = 3 := by

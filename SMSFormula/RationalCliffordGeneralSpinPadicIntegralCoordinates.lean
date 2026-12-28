@@ -22,8 +22,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-! ## Integral special-orthogonal factors -/
 
@@ -150,7 +148,7 @@ theorem isCompact_padicCliffordGeneralSpinIntegralCoordinateTarget
     (p : ℕ) [Fact p.Prime] :
     IsCompact (V.padicCliffordGeneralSpinIntegralCoordinateTarget p) := by
   have hp : IsCompact (PadicInt.subring p : Set ℚ_[p]) := by
-    simpa only [isCompact_iff_compactSpace] using PadicInt.compactSpace p
+    simpa only [isCompact_iff_compactSpace] using! PadicInt.compactSpace p
   have hc : IsCompact
       {c : Finset (Fin n) → ℚ_[p] | ∀ s, c s ∈ PadicInt.subring p} := by
     rw [show

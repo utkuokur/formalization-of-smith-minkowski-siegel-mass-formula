@@ -187,7 +187,7 @@ theorem rationalFiniteAdeleModIntegralFourierChar_eq_one_iff
 that quotient is discrete. -/
 theorem continuous_rationalFiniteAdeleModIntegralFourierChar :
     Continuous rationalFiniteAdeleModIntegralFourierChar := by
-  letI : DiscreteTopology RationalFiniteAdeleModIntegral :=
+  let : DiscreteTopology RationalFiniteAdeleModIntegral :=
     discreteTopology_rationalFiniteAdeleModIntegral
   exact continuous_of_discreteTopology
 
@@ -311,7 +311,7 @@ point: the finite phase cancels the positive archimedean phase. -/
 @[simp]
 theorem rationalAdeleFourierChar_algebraMap (q : ℚ) :
     rationalAdeleFourierChar (algebraMap ℚ RationalAdele q) = 1 := by
-  rw [rationalAdeleFourierChar, AddChar.mul_apply,
+  rw [rationalAdeleFourierChar, mul_apply,
     rationalAdeleArchimedeanFourierChar_algebraMap,
     rationalAdeleFiniteFourierChar_algebraMap]
   simp

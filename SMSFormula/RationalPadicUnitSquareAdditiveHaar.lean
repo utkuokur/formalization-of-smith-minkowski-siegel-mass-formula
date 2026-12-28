@@ -33,11 +33,15 @@ private theorem map_unitSquare_restrict_multiplicative :
     funext value
     exact (unitSquareIdentityChart_apply ℚ_[prime] value).symm
   change Measure.map _ (‖(2 : ℚ_[prime])‖₊ • (Measure.haar : Measure ℚ_[prime]ˣ).restrict chart.source) = _
-  rw [← hsource, Measure.map_smul, Measure.map_map (g := fun value : ℚ_[prime]ˣ ↦ value ^ 2)
+  rw [← hsource, Measure.map_smul _ (f := fun value : ℚ_[prime]ˣ ↦ value ^ 2)
+      (continuous_id.pow 2).measurable.aemeasurable,
+    Measure.map_map (g := fun value : ℚ_[prime]ˣ ↦ value ^ 2)
     (continuous_id.pow 2).measurable measurable_subtype_coe]
   change ‖(2 : ℚ_[prime])‖₊ • Measure.map (fun value : chart.source ↦ (value : ℚ_[prime]ˣ) ^ 2) _ = _
   rw [hcomp, ← Measure.map_map measurable_subtype_coe chart.toHomeomorphSourceTarget.measurable,
-    ← Measure.map_smul, ← Measure.map_smul]
+    ← Measure.map_smul _ (f := (Subtype.val : chart.target → ℚ_[prime]ˣ))
+      measurable_subtype_coe.aemeasurable,
+    ← Measure.map_smul _ chart.toHomeomorphSourceTarget.measurable.aemeasurable]
   change Measure.map (Subtype.val : chart.target → ℚ_[prime]ˣ)
     (Measure.map chart.toHomeomorphSourceTarget
       (RationalQuadraticSpaceMatrix.rationalIdelePadicSquareModulus prime •
@@ -56,9 +60,9 @@ theorem map_unitSquare_additiveUnitJacobian :
   let unitHaar := (Measure.haar : Measure ℚ_[prime]ˣ)
   let scalar := Padic.additiveToMultiplicativeHaarScalar prime haar unitHaar
   let weight := fun value : ℚ_[prime]ˣ ↦ (‖(value : ℚ_[prime])‖₊ : ℝ≥0∞)
-  have hweight : Measurable weight := Units.continuous_val.nnnorm.measurable.coe_nnreal_ennreal
+  have hweight : Measurable weight := Units.continuous_val.nnNorm.measurable.coe_nnreal_ennreal
   have hjacobian : Measurable (fun value : ℚ_[prime]ˣ ↦ (‖2 * (value : ℚ_[prime])‖₊ : ℝ≥0∞)) :=
-    (continuous_const.mul Units.continuous_val).nnnorm.measurable.coe_nnreal_ennreal
+    (continuous_const.mul Units.continuous_val).nnNorm.measurable.coe_nnreal_ennreal
   have hsource :
       ((Padic.additiveUnitMeasure prime haar).restrict chart.source).withDensity
         (fun value : ℚ_[prime]ˣ ↦ (‖2 * (value : ℚ_[prime])‖₊ : ℝ≥0∞)) =
@@ -76,9 +80,10 @@ theorem map_unitSquare_additiveUnitJacobian :
       (hweight.comp (continuous_id.pow 2).measurable)]
     congr 1
     funext value
-    simp [weight, nnnorm_mul, pow_two, mul_left_comm]
+    simp [weight, pow_two, mul_left_comm]
   change Measure.map _ (((Padic.additiveUnitMeasure prime haar).restrict chart.source).withDensity _) = _
-  rw [hsource, Measure.map_smul,
+  rw [hsource, Measure.map_smul _ (f := fun value : ℚ_[prime]ˣ ↦ value ^ 2)
+      (continuous_id.pow 2).measurable.aemeasurable,
     PositiveDefiniteIntegralLattice.map_withDensity_comp_of_measurable (fun value : ℚ_[prime]ˣ ↦ value ^ 2) _ weight
       (continuous_id.pow 2).measurable hweight,
     map_unitSquare_restrict_multiplicative]
@@ -99,7 +104,7 @@ private theorem map_padicUnitSquareScalarSource_squareJacobian :
       haar.restrict (Units.val '' (unitSquareIdentityChart ℚ_[prime]).target) := by
   have hval : Measurable (Units.val : ℚ_[prime]ˣ → ℚ_[prime]) := Units.continuous_val.measurable
   have hweight : Measurable (fun value : ℚ_[prime] ↦ (‖2 * value‖₊ : ℝ≥0∞)) :=
-    (continuous_const.mul continuous_id).nnnorm.measurable.coe_nnreal_ennreal
+    (continuous_const.mul continuous_id).nnNorm.measurable.coe_nnreal_ennreal
   unfold padicUnitSquareScalarSource
   rw [← Padic.map_additiveUnitMeasure_restrict prime haar
     (unitSquareIdentityChart ℚ_[prime]).source]
@@ -122,11 +127,11 @@ theorem map_padicUnitSquareScalarSource_additiveJacobian
       haar.restrict ((fun value : ℚ_[prime]ˣ ↦ offset + coefficient * (value : ℚ_[prime])) ''
         (unitSquareIdentityChart ℚ_[prime]).target) := by
   have hweight : Measurable (fun value : ℚ_[prime] ↦ (‖2 * value‖₊ : ℝ≥0∞)) :=
-    (continuous_const.mul continuous_id).nnnorm.measurable.coe_nnreal_ennreal
+    (continuous_const.mul continuous_id).nnNorm.measurable.coe_nnreal_ennreal
   have hfactor : (fun value : ℚ_[prime] ↦ (‖2 * coefficient * value‖₊ : ℝ≥0∞)) =
       (‖coefficient‖₊ : ℝ≥0∞) • (fun value : ℚ_[prime] ↦ (‖2 * value‖₊ : ℝ≥0∞)) := by
     funext value
-    simp [nnnorm_mul, mul_assoc, mul_left_comm]
+    simp [nnNorm_mul, mul_assoc, mul_left_comm]
   rw [hfactor, withDensity_smul _ hweight]
   change Measure.map ((fun value : ℚ_[prime] ↦ offset + coefficient * value) ∘
     (fun value : ℚ_[prime] ↦ value ^ 2)) (‖coefficient‖₊ • _) = _
@@ -134,7 +139,9 @@ theorem map_padicUnitSquareScalarSource_additiveJacobian
     (f := fun value : ℚ_[prime] ↦ value ^ 2)
     (continuous_const.add (continuous_const.mul continuous_id)).measurable
     (continuous_id.pow 2).measurable,
-    Measure.map_smul, map_padicUnitSquareScalarSource_squareJacobian,
+    Measure.map_smul _ (f := fun value : ℚ_[prime] ↦ value ^ 2)
+      (continuous_id.pow 2).measurable.aemeasurable,
+    map_padicUnitSquareScalarSource_squareJacobian,
     Padic.map_additiveHaar_affine_restrict prime haar offset coefficient hcoefficient]
   congr 1
   rw [Set.image_image]
@@ -150,7 +157,7 @@ theorem lintegral_padicUnitSquareScalarSource_additiveJacobian
     lintegral_map (g := fun value : ℚ_[prime] ↦ offset + coefficient * value ^ 2)
       htest (continuous_const.add (continuous_const.mul (continuous_id.pow 2))).measurable]
   exact lintegral_withDensity_eq_lintegral_mul _
-    (continuous_const.mul continuous_id).nnnorm.measurable.coe_nnreal_ennreal
+    (continuous_const.mul continuous_id).nnNorm.measurable.coe_nnreal_ennreal
     (htest.comp (continuous_const.add (continuous_const.mul (continuous_id.pow 2))).measurable)
 
 end Rat

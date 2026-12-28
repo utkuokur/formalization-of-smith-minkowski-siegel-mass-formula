@@ -9,6 +9,8 @@ their tangent coordinate measures use the fixed rational differential
 bases.  The congruence itself is supplied by a real matrix unit.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

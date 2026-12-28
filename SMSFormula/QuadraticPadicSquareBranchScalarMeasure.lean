@@ -17,7 +17,6 @@ variable {space : Type*} [NormedAddCommGroup space] [NormedSpace ℚ_[prime] spa
   [FiniteDimensional ℚ_[prime] space] [MeasurableSpace space] [BorelSpace space]
   [SecondCountableTopology space]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem padicSquareBranchFiberMeasure_scalar (form : QuadraticForm ℚ_[prime] space)
     (point : space) (hpoint : form point ≠ 0) (scalar : ℚ_[prime]) (hscalar : scalar ≠ 0)
     (transverseMeasure : Measure (form.anisotropicOrthogonal point)) (value : ℚ_[prime]) :
@@ -29,18 +28,23 @@ theorem padicSquareBranchFiberMeasure_scalar (form : QuadraticForm ℚ_[prime] s
       (form.padicSquareBranchFiberMeasure prime point hpoint transverseMeasure value) := by
   have hform : Continuous form := continuous_iff_continuousAt.mpr
     (fun vector ↦ (form.hasStrictFDerivAt_valueDifferential vector).continuousAt)
-  apply (MeasurableEmbedding.subtype_coe (isClosed_eq hform continuous_const).measurableSet).map_injective
-  rw [Measure.map_smul]
+  have hemb : MeasurableEmbedding
+      (Subtype.val : {vector : space // form vector = scalar ^ 2 * value} → space) :=
+    MeasurableEmbedding.subtype_coe (isClosed_eq hform continuous_const).measurableSet
+  apply hemb.map_injective
+  rw [Measure.map_smul _ measurable_subtype_coe.aemeasurable]
   apply Measure.ext_of_lintegral
   intro weight hweight
-  erw [lintegral_map hweight measurable_subtype_coe, lintegral_smul_measure,
+  rw [lintegral_map hweight measurable_subtype_coe, lintegral_smul_measure,
     lintegral_map hweight measurable_subtype_coe,
-    lintegral_map (hweight.comp measurable_subtype_coe)
+    lintegral_map (f := fun vector : {vector : space // form vector = scalar ^ 2 * value} ↦
+      weight vector.val)
+      (hweight.comp measurable_subtype_coe)
       (form.continuous_scalarValueFiberMap scalar value).measurable]
   change (∫⁻ vector : {vector : space // form vector = scalar ^ 2 * value}, weight vector.val ∂_) =
     (‖scalar ^ 2‖₊ : ℝ≥0∞)⁻¹ *
       ∫⁻ vector : {vector : space // form vector = value}, weight (scalar • vector.val) ∂_
-  erw [form.lintegral_padicSquareBranchFiberMeasure_restrict_weight prime (scalar • point)
+  rw [form.lintegral_padicSquareBranchFiberMeasure_restrict_weight prime (scalar • point)
     (form.quadratic_smul_ne_zero point hpoint scalar hscalar) _ (scalar ^ 2 * value) weight hweight,
     form.lintegral_padicSquareBranchFiberMeasure_restrict_weight prime point hpoint transverseMeasure value
       (fun vector ↦ weight (scalar • vector))
@@ -65,11 +69,12 @@ theorem padicSquareBranchFiberMeasure_normalized_scalar [LocallyCompactSpace spa
       Measure.map (form.scalarValueFiberMap scalar value)
         ((form.anisotropicOrthogonalProductHaarScalar point hpoint transverseHaar scalarHaar vectorHaar : ℝ≥0∞)⁻¹ •
           form.padicSquareBranchFiberMeasure prime point hpoint transverseHaar value) := by
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
-    (form.anisotropicOrthogonal point).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
+    (form.anisotropicOrthogonal point).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
   rw [form.padicSquareBranchFiberMeasure_scalar prime point hpoint scalar hscalar transverseHaar value,
     form.anisotropicOrthogonalProductHaarScalar_scalar point hpoint scalar hscalar transverseHaar scalarHaar vectorHaar,
-    Measure.map_smul, smul_smul, smul_smul, ENNReal.coe_mul,
+    Measure.map_smul _ (form.continuous_scalarValueFiberMap scalar value).measurable.aemeasurable,
+    smul_smul, smul_smul, ENNReal.coe_mul,
     ENNReal.mul_inv (Or.inr ENNReal.coe_ne_top) (Or.inl ENNReal.coe_ne_top)]
   congr 1
   ac_rfl

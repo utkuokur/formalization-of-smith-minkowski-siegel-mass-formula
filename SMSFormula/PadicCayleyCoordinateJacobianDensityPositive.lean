@@ -13,6 +13,8 @@ This file does not coerce the density to `ℝ≥0∞`, apply
 orthogonal group, or glue charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator NNReal
@@ -40,7 +42,7 @@ theorem skewAdjointPadicCayleyCoordinateJacobianDensity_pos
         (1 - (X : Matrix (Fin n) (Fin n) ℚ_[p]))).mp hX)
   unfold skewAdjointPadicCayleyCoordinateJacobianDensity
   exact mul_pos
-    (pow_pos (inv_pos.mpr (nnnorm_pos.mpr htwo)) _)
-    (pow_pos (nnnorm_pos.mpr hdet) _)
+    (pow_pos (inv_pos.mpr (nnNorm_pos.mpr htwo)) _)
+    (pow_pos (nnNorm_pos.mpr hdet) _)
 
 end Matrix

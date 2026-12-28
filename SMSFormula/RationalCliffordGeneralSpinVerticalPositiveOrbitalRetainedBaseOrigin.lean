@@ -22,8 +22,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedBaseOriginDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -180,12 +178,12 @@ theorem finiteAdelicCliffordGeneralSpinSimilitude_fullSOChartBaseOrigin_componen
   by_cases hv : v ∈
       L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces S ∪
         V.cliffordGeneralSpinHorizontalIntegralBadPlaces
-  · rw [dif_pos hv, dif_pos hv]
+  · rw [dite_eq_left hv, dite_eq_left hv]
     exact V.cliffordSpinCandidateToCliffordGeneralSpinHom_apply_similitude
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]
       (1 : V.PadicCliffordSpinCandidateGroup
         (Rat.HeightOneSpectrum.primesEquiv v).1)
-  · rw [dif_neg hv, dif_neg hv]
+  · rw [dite_eq_right hv, dite_eq_right hv]
     rfl
 
 /-- The idèle displayed by the retained-base disintegration is the
@@ -260,7 +258,7 @@ theorem rationalIdeleDifferential_retainedBasePoint_eq_square_mul_originSimilitu
     rw [show ((((z.1 : ℝˣ), rootFinite) : ℝˣ × RationalFiniteAdeleˣ) ^ 2).2 =
       rootFinite ^ 2 by rfl]
     apply Units.ext
-    ext v
+    ext v : 1
     apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
     have hcomponent (u : RationalFiniteAdeleˣ) :
         (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).toAlgEquiv
@@ -310,15 +308,15 @@ theorem rationalIdeleDifferential_retainedBasePoint_eq_square_mul_originSimilitu
               q ⟨v, hv⟩) at horigin
     rw [horigin]
     by_cases hv : v ∈ B
-    · rw [dif_pos hv, dif_pos hv, dif_pos hv, mul_one]
+    · rw [dite_eq_left hv, dite_eq_left hv, dite_eq_left hv, mul_one]
       unfold RationalQuadraticSpaceMatrix.rationalIdeleDifferentialExceptionalSquareChartToTarget
-      simpa only using congrArg
+      exact congrArg
         (fun u : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ =>
           (u : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]))
         (Rat.unitSquareIdentityChart_apply
           ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]
           (z.2 ⟨v, hv⟩ : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ))
-    · rw [dif_neg hv, dif_neg hv, dif_neg hv]
+    · rw [dite_eq_right hv, dite_eq_right hv, dite_eq_right hv]
       rfl
 
 /-- The positive similitude of every literal retained Spin cylinder over the

@@ -27,8 +27,8 @@ theorem ordinaryGenusMass_eq_massFormulaProductSide_ENNReal
     ENNReal.ofReal (((L.ordinaryGenusMass : ℚ) : ℝ)) =
       ENNReal.ofReal (massFormulaProductSide L P) := by
   have hnpos : 0 < n := lt_of_lt_of_le (by norm_num) hn
-  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
-  letI : NeZero n := ⟨Nat.ne_of_gt hnpos⟩
+  let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
+  let : NeZero n := ⟨Nat.ne_of_gt hnpos⟩
   exact
     (L.ordinaryGenusMassENNReal_eq_ofReal_massFormulaProductSide_iff_globalDifferentialUnitNormalization
       hn inferInstance hP hconv).2 L.globalDifferentialUnitNormalization

@@ -19,8 +19,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- Membership after proper normalization is detected by one rational
 diagonal translate landing in the corresponding subtype set. -/
@@ -69,7 +67,7 @@ theorem measurable_concreteFullAdelicProperNormalization
     (L : PositiveDefiniteIntegralLattice n) [Nonempty (Fin n)]
     (inst : Fintype L.ConcreteProperRationalDoubleCosetSet) :
     Measurable L.concreteFullAdelicProperNormalization := by
-  letI : Countable L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup :=
+  let : Countable L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup :=
     L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup_countable
   intro s hs
   rw [L.preimage_concreteFullAdelicProperNormalization s]
@@ -89,8 +87,8 @@ theorem measurable_concreteFullAdelicSpecialOrthogonalLeftQuotientToProperDomain
   rw [measurable_iff_comap_le]
   refine MeasurableSpace.comap_le_iff_le_map.mp ?_
   have hnorm := L.measurable_concreteFullAdelicProperNormalization inst
-  simpa [concreteFullAdelicSpecialOrthogonalLeftQuotientToProperDomain,
-    Function.comp_def] using measurable_iff_comap_le.mp hnorm
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hnorm
 
 /-- The exact proper fundamental domain and the concrete rational adelic
 `SO` quotient are measurably equivalent. -/

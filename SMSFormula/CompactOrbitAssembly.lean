@@ -69,13 +69,13 @@ theorem measure_mul_setIntegral_eq {K X : Type*} [Group K] [MeasurableSpace K] [
       μ.real (Set.range fun l : K ↦ l • x₀) *
         (∫ x in Set.range fun l : K ↦ l • x₀, f x ∂nu) := by
   set U : Set X := Set.range fun l : K ↦ l • x₀ with hUdef
-  haveI : IsFiniteMeasure (μ.restrict U) :=
+  have : IsFiniteMeasure (μ.restrict U) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hμtop.lt_top⟩
-  haveI : IsFiniteMeasure (nu.restrict U) :=
+  have : IsFiniteMeasure (nu.restrict U) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hnutop.lt_top⟩
-  haveI : SMulInvariantMeasure K X (μ.restrict U) :=
+  have : SMulInvariantMeasure K X (μ.restrict U) :=
     smulInvariantMeasure_restrict μ hUm fun k ↦ preimage_smul_orbit x₀ k
-  haveI : SMulInvariantMeasure K X (nu.restrict U) :=
+  have : SMulInvariantMeasure K X (nu.restrict U) :=
     smulInvariantMeasure_restrict nu hUm fun k ↦ preimage_smul_orbit x₀ k
   have hae : ∀ eta : Measure X, ∀ᵐ x ∂(eta.restrict U),
       (∫ k, f (k⁻¹ • x) ∂haar) = ∫ k, f (k⁻¹ • x₀) ∂haar := by
@@ -98,7 +98,7 @@ to the cross-multiplied pair without normalising anything. -/
 theorem smulInvariantMeasure_smul {G X : Type*} [Group G] [MeasurableSpace X] [MulAction G X]
     (nu : Measure X) [SMulInvariantMeasure G X nu] (c : ℝ≥0∞) :
     SMulInvariantMeasure G X (c • nu) :=
-  ⟨fun g s _ ↦ by simp [Measure.smul_apply, measure_preimage_smul]⟩
+  ⟨fun g s _ ↦ by simp [measure_preimage_smul]⟩
 
 /-- The assembled comparison.  From the cross-multiplied comparison on one nonempty open orbit,
 holding for every compactly supported continuous test, regular uniqueness upgrades integrals to
@@ -115,11 +115,11 @@ theorem smul_measure_eq_of_setIntegral_eq {G X : Type*} [Group G] [TopologicalSp
     (h : ∀ f : C_c(X, ℝ), nu.real U * (∫ x in U, (f : X → ℝ) x ∂μ) =
       μ.real U * (∫ x in U, (f : X → ℝ) x ∂nu)) :
     (nu U) • μ = (μ U) • nu := by
-  haveI : (μ.restrict U).Regular := Measure.Regular.restrict_of_measure_ne_top hμtop
-  haveI : (nu.restrict U).Regular := Measure.Regular.restrict_of_measure_ne_top hnutop
-  haveI : ((nu U) • μ.restrict U).Regular := Measure.Regular.smul hnutop
-  haveI : ((μ U) • nu.restrict U).Regular := Measure.Regular.smul hμtop
-  haveI : SMulInvariantMeasure G X ((nu U) • μ) := smulInvariantMeasure_smul μ _
+  have : (μ.restrict U).Regular := Measure.Regular.restrict_of_measure_ne_top hμtop
+  have : (nu.restrict U).Regular := Measure.Regular.restrict_of_measure_ne_top hnutop
+  have : ((nu U) • μ.restrict U).Regular := Measure.Regular.smul hnutop
+  have : ((μ U) • nu.restrict U).Regular := Measure.Regular.smul hμtop
+  have : SMulInvariantMeasure G X ((nu U) • μ) := smulInvariantMeasure_smul μ _
   have hlocal : ((nu U) • μ).restrict U = ((μ U) • nu).restrict U := by
     rw [Measure.restrict_smul, Measure.restrict_smul]
     refine Measure.ext_of_integral_eq_on_compactlySupported fun f ↦ ?_

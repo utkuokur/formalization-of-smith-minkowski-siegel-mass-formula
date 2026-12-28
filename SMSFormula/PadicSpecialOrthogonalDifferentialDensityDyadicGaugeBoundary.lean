@@ -15,6 +15,8 @@ associated-bilinear quotient count unevaluated.
 No dyadic density-source mass or pointwise gauge value is computed.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -39,7 +41,7 @@ theorem
       (ENNReal.ofReal
         ((((2 : ℚ) ^ n : ℚ) : ℝ) *
           gramDetPadicNormFactor L 2))⁻¹ := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   unfold
     localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime
     localPadicSpecialOrthogonalDifferentialDyadicPrime
@@ -59,7 +61,7 @@ theorem
         skewAdjointPadicCoordinateMeasure L.rationalFormMatrix 2
           (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet
             2) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   unfold
     localPadicSpecialOrthogonalDifferentialIntrinsicCoordinateNormalization
   rw [Matrix.nnnorm_two_dyadic]
@@ -80,7 +82,7 @@ theorem
                     (skewAdjointMatricesLieSubalgebra L.rationalFormMatrix)))⁻¹ :
             ℚ) : ℝ) *
           gramDetPadicNormFactor L 2) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   unfold selectedCoordinateNormalizationENNReal
   rw [twoPadicNormInvPow_eq_two_pow]
   rw [
@@ -118,7 +120,7 @@ theorem
           (associatedBilinearDualQuotientCount L 2
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 2) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_intrinsicCoordinate_mul_ordinaryReductionRangeCard_eq_inv_primePow_mul_comparison_mul_quotientCount
       localPadicSpecialOrthogonalDifferentialDyadicPrime]
@@ -158,7 +160,7 @@ theorem
                 (level * Module.finrank ℚ
                   (skewAdjointMatricesLieSubalgebra
                     L.rationalFormMatrix)))⁻¹ := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact
     L.exists_localPadicSpecialOrthogonalDifferentialDensityCongruenceSource_coordinateMeasure_commonBall
       2
@@ -216,7 +218,7 @@ theorem
                 (associatedBilinearDualQuotientCount L 2
                     (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                       2) : ℝ≥0∞)) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   obtain ⟨level, balls, center, hcenter, hpairwise, hcover, hmeasure⟩ :=
     L.exists_dyadicDensityCongruenceSource_coordinateMeasure_commonBall
   refine ⟨level, balls, center, hcenter, hpairwise, hcover, ?_⟩

@@ -16,6 +16,8 @@ giving an exact equivalence between `H_k` and the selected-level form-adapted
 ball.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -44,7 +46,7 @@ theorem cayleyRingForwardMatrix_sub_one_column_mem_submodule
         (2 : R) • X by
       rw [smul_eq_diagonal_mul]
       rfl]
-    simpa [Matrix.smul_apply, Pi.smul_apply] using hsmul
+    exact hsmul
   rw [cayleyRingForwardMatrix_sub_one X hsource]
   exact Matrix.mul_col_mem_submodule (R := R) D P B hP
 
@@ -102,7 +104,7 @@ theorem
       (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper
         p k L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero X).1 hX q
-    simpa only [coe_skewAdjointFormPadicSkewSymmetricLinearEquiv_apply] using hq
+    exact hq
   have hYall : ∀ i j,
       ‖(Y : Matrix (Fin n) (Fin n) ℚ_[p]) i j‖ ≤
         ‖(p : ℚ_[p]) ^ k‖ :=
@@ -151,7 +153,7 @@ theorem
   intro i _
   apply dvd_mul_of_dvd_right
   rw [Matrix.mulVec, dotProduct]
-  simpa using Ideal.mem_span_singleton.mp (hFXdiv i j)
+  exact Ideal.mem_span_singleton.mp (hFXdiv i j)
 
 /-- An integral skew-adjoint lift `Xz` of `X` whose entries lie in `p ^ e`
 with `1 ≤ e` gives an actual lattice stabilizer whose integral matrix is
@@ -230,11 +232,12 @@ theorem
     change IsUnit
       ((1 - (Xz : Matrix (Fin n) (Fin n) ℤ_[p])).map
         PadicInt.Coe.ringHom) at hmap
-    simpa only [Matrix.map_sub _ (fun a b ↦
+    simp only [Matrix.map_sub _ (fun a b ↦
       map_sub PadicInt.Coe.ringHom a b),
       Matrix.map_one PadicInt.Coe.ringHom
         (map_zero PadicInt.Coe.ringHom) (map_one PadicInt.Coe.ringHom),
-      hXzmap] using hmap
+      hXzmap] at hmap
+    exact hmap
   let xSource :
       Matrix.skewAdjointPadicCayleySource L.rationalFormMatrix p :=
     ⟨X, hsourceQ⟩
@@ -296,7 +299,6 @@ theorem
   have hsU :
       (L.localPadicLatticeStabilizerIntegralGL p s).1 = U.1 := by
     ext i j
-    apply PadicInt.ext
     rw [L.localPadicLatticeStabilizerIntegralGL_apply]
     change gq.1.1.1 i j = ((U.1 i j : ℤ_[p]) : ℚ_[p])
     rw [hgqunits, Matrix.GeneralLinearGroup.map_apply]
@@ -454,18 +456,20 @@ theorem
       G.map PadicInt.Coe.ringHom ∈ cayleyRingInverseDomain := by
     have hm := hGz.map (RingHom.mapMatrix PadicInt.Coe.ringHom)
     change IsUnit ((G + 1).map PadicInt.Coe.ringHom) at hm
-    simpa only [Matrix.map_add _ (fun a b ↦
+    simp only [Matrix.map_add _ (fun a b ↦
       map_add PadicInt.Coe.ringHom a b),
       Matrix.map_one PadicInt.Coe.ringHom
-        (map_zero PadicInt.Coe.ringHom) (map_one PadicInt.Coe.ringHom)] using hm
+        (map_zero PadicInt.Coe.ringHom) (map_one PadicInt.Coe.ringHom)] at hm
+    exact hm
   have hHq :
       H.map PadicInt.Coe.ringHom ∈ cayleyRingInverseDomain := by
     have hm := hHz.map (RingHom.mapMatrix PadicInt.Coe.ringHom)
     change IsUnit ((H + 1).map PadicInt.Coe.ringHom) at hm
-    simpa only [Matrix.map_add _ (fun a b ↦
+    simp only [Matrix.map_add _ (fun a b ↦
       map_add PadicInt.Coe.ringHom a b),
       Matrix.map_one PadicInt.Coe.ringHom
-        (map_zero PadicInt.Coe.ringHom) (map_one PadicInt.Coe.ringHom)] using hm
+        (map_zero PadicInt.Coe.ringHom) (map_one PadicInt.Coe.ringHom)] at hm
+    exact hm
   have h2q : IsUnit (2 : ℚ_[p]) :=
     isUnit_iff_ne_zero.mpr (by norm_num)
   have hmap : G.map PadicInt.Coe.ringHom = H.map PadicInt.Coe.ringHom := by
@@ -488,7 +492,6 @@ theorem
   apply Units.ext
   apply Matrix.ext
   intro i j
-  change g.1.1.1.1 i j = h.1.1.1.1 i j
   change
     (((G i j : ℤ_[p]) : ℚ_[p])) = (((H i j : ℤ_[p]) : ℚ_[p]))
   exact congr_fun (congr_fun hmap i) j

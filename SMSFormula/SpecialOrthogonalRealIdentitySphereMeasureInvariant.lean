@@ -18,8 +18,6 @@ open TopologicalSpace
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 def identitySpecialOrthogonalOrthogonalMatrix
     (n : ℕ) (g : identitySpecialOrthogonalGroup n) :
@@ -98,7 +96,7 @@ theorem identitySpecialOrthogonalMatrixAction_preimage_radialSector
     let z : identitySpecialOrthogonalLastColumnSphere n :=
       ⟨L.symm y, by
         rw [Metric.mem_sphere, dist_zero_right, L.symm.norm_map]
-        simpa [Metric.mem_sphere, dist_zero_right] using y.2⟩
+        simp⟩
     have haz : a z = y := by
       apply Subtype.ext
       rw [coe_identitySpecialOrthogonalLastColumnSphereActionHomeomorph]
@@ -183,7 +181,7 @@ theorem identitySpecialOrthogonalNormalizedSphereMeasure_univ
     (n : ℕ) :
     identitySpecialOrthogonalNormalizedSphereMeasure n Set.univ = 1 := by
   rw [identitySpecialOrthogonalNormalizedSphereMeasure,
-    Measure.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
   apply ENNReal.inv_mul_cancel
   · rw [
       euclideanVolumeToSphere_univ_eq_two_mul_identitySpecialOrthogonalSphereStep
@@ -209,7 +207,9 @@ theorem map_identitySpecialOrthogonalNormalizedSphereMeasure_sphereAction
         (identitySpecialOrthogonalNormalizedSphereMeasure n) =
       identitySpecialOrthogonalNormalizedSphereMeasure n := by
   rw [identitySpecialOrthogonalNormalizedSphereMeasure,
-    Measure.map_smul,
+    Measure.map_smul _
+      (identitySpecialOrthogonalLastColumnSphereActionHomeomorph n hn
+        g).continuous.aemeasurable,
     map_identitySpecialOrthogonalSphereMeasure_sphereAction]
 
 end PositiveDefiniteIntegralLattice

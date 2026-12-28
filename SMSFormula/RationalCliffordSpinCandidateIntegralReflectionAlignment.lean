@@ -27,7 +27,7 @@ def LocalPadicIntegralUnimodularForm.quadraticForm
     {p : ℕ} [Fact p.Prime]
     (U : LocalPadicIntegralUnimodularForm p) :
     QuadraticForm ℤ_[p] (Fin U.rank → ℤ_[p]) :=
-  U.pairingMatrix.toQuadraticMap'
+  U.pairingMatrix.toQuadraticForm'
 
 @[simp]
 theorem LocalPadicIntegralUnimodularForm.quadraticForm_apply
@@ -36,7 +36,7 @@ theorem LocalPadicIntegralUnimodularForm.quadraticForm_apply
     (x : Fin U.rank → ℤ_[p]) :
     U.quadraticForm x = x ⬝ᵥ Matrix.mulVec U.pairingMatrix x := by
   simp only [LocalPadicIntegralUnimodularForm.quadraticForm,
-    Matrix.toQuadraticMap', LinearMap.BilinMap.toQuadraticMap]
+    Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap]
   exact Matrix.toLinearMap₂'_apply' U.pairingMatrix x x
 
 /-- Integral vector whose value is a unit. -/
@@ -108,7 +108,7 @@ theorem LocalPadicIntegralUnimodularForm.quadraticForm_unitReflection
     (U : LocalPadicIntegralUnimodularForm p) (x : U.UnitVector)
     (y : Fin U.rank → ℤ_[p]) :
     U.quadraticForm (U.unitReflection x y) = U.quadraticForm y := by
-  letI : Invertible (U.quadraticForm x) := x.property.invertible
+  let : Invertible (U.quadraticForm x) := x.property.invertible
   exact CliffordAlgebra.quadraticReflection_map_app U.quadraticForm x y
 
 /-- A unit reflection as an integral quadratic self-isometry. -/
@@ -208,7 +208,7 @@ theorem LocalPadicIntegralUnimodularForm.unitReflection_sub_map_right
     (hxy : U.quadraticForm y = U.quadraticForm x)
     (hsub : IsUnit (U.quadraticForm (y - x))) :
     U.unitReflection ⟨y - x, hsub⟩ y = x := by
-  letI : Invertible (U.quadraticForm (y - x)) := hsub.invertible
+  let : Invertible (U.quadraticForm (y - x)) := hsub.invertible
   change CliffordAlgebra.quadraticReflection U.quadraticForm (y - x) y = x
   rw [CliffordAlgebra.quadraticReflection_apply,
     U.polar_sub_right_eq_quadraticForm_sub x y hxy]
@@ -223,7 +223,7 @@ theorem LocalPadicIntegralUnimodularForm.unitReflection_add_map_right
     (hxy : U.quadraticForm y = U.quadraticForm x)
     (hadd : IsUnit (U.quadraticForm (y + x))) :
     U.unitReflection ⟨y + x, hadd⟩ y = -x := by
-  letI : Invertible (U.quadraticForm (y + x)) := hadd.invertible
+  let : Invertible (U.quadraticForm (y + x)) := hadd.invertible
   change CliffordAlgebra.quadraticReflection U.quadraticForm (y + x) y = -x
   rw [CliffordAlgebra.quadraticReflection_apply,
     U.polar_add_right_eq_quadraticForm_add x y hxy]
@@ -237,7 +237,7 @@ theorem LocalPadicIntegralUnimodularForm.unitReflection_self_map_neg
     (x : Fin U.rank → ℤ_[p])
     (hx : IsUnit (U.quadraticForm x)) :
     U.unitReflection ⟨x, hx⟩ (-x) = x := by
-  letI : Invertible (U.quadraticForm x) := hx.invertible
+  let : Invertible (U.quadraticForm x) := hx.invertible
   change CliffordAlgebra.quadraticReflection U.quadraticForm x (-x) = x
   rw [CliffordAlgebra.quadraticReflection_apply,
     QuadraticMap.polar_neg_right, QuadraticMap.polar_self]
@@ -428,7 +428,7 @@ theorem LocalPadicIntegralUnimodularForm.isGeneratedByUnitReflections_of_rank_eq
   refine ⟨[], ?_⟩
   apply DFunLike.coe_injective
   funext x
-  haveI : Subsingleton (Fin U.rank → ℤ_[p]) := by
+  have : Subsingleton (Fin U.rank → ℤ_[p]) := by
     rw [hzero]
     infer_instance
   exact Subsingleton.elim _ _

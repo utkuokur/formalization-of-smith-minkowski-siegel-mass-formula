@@ -53,7 +53,7 @@ theorem anisotropicRationalDecompositionBaseChangeIsometryEquiv_tmul
         (r ⊗ₜ[ℚ] (z, a)) =
       commutativeScalarExtensionModuleEquiv (n := n) A
         (r ⊗ₜ[ℚ] (a • x + z)) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   rw [anisotropicRationalDecompositionBaseChangeIsometryEquiv]
   change commutativeScalarExtensionModuleEquiv (n := n) A
       ((V.anisotropicRationalDecompositionIsometryEquiv x hx
@@ -77,7 +77,7 @@ theorem anisotropicRationalDecompositionBaseChangeIsometryEquiv_normLinePoint
     V.anisotropicRationalDecompositionBaseChangeIsometryEquiv x hx A
         (V.anisotropicRationalBaseChangeNormLinePoint x A) =
       fun i ↦ algebraMap ℚ A (x i) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   rw [anisotropicRationalBaseChangeNormLinePoint]
   rw [V.anisotropicRationalDecompositionBaseChangeIsometryEquiv_tmul x hx A]
   ext i
@@ -114,7 +114,7 @@ theorem anisotropicRationalBaseChangeNormLinePoint_mem_shell
     (A : Type*) [CommRing A] [Algebra ℚ A] :
     V.anisotropicRationalBaseChangeNormLinePoint x A ∈
       V.anisotropicRationalOrthogonalSumShell x A := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   let e := V.anisotropicRationalDecompositionBaseChangeIsometryEquiv x hx A
   have hmap := e.map_app (V.anisotropicRationalBaseChangeNormLinePoint x A)
   rw [V.anisotropicRationalDecompositionBaseChangeIsometryEquiv_normLinePoint

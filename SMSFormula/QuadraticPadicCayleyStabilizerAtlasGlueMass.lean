@@ -14,6 +14,8 @@ point lies in the branch range at itself, branch ranges are open, and
 of the covering family. No chart, section, baseline or Haar normalization is
 chosen: the family and the transverse Haars are supplied or obtained by
 existence. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -59,7 +61,6 @@ theorem range_lastBranch_congr {x y : Fin (n+1) → ℚ_[p]} (h : x = y)
       Set.range (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMap p y hy (algebraMap ℚ ℚ_[p] a)) := by
   subst h; rfl
 
-set_option maxHeartbeats 800000 in
 /-- Covering families exist: for a compact subgroup `K` there is a sequence of
 points of `K · x_old` whose branch ranges cover `K · x_old`. -/
 theorem exists_lastFiberOrbit_branchCover (K : Subgroup (specialFormPreservingMatrixSubgroup
@@ -70,7 +71,7 @@ theorem exists_lastFiberOrbit_branchCover (K : Subgroup (specialFormPreservingMa
       range (fun γ : K ↦ γ • W.lastFiberBasePoint p a ha) ⊆
         ⋃ i, Set.range (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMap p (pts i).1 (by rw [(pts i).2]; exact (map_ne_zero _).mpr ha) (algebraMap ℚ ℚ_[p] a)) := by
   classical
-  haveI : CompactSpace K := isCompact_iff_compactSpace.mp hKc
+  have : CompactSpace K := isCompact_iff_compactSpace.mp hKc
   have hcont : Continuous (fun γ : K ↦ γ • W.lastFiberBasePoint p a ha) :=
     (W.continuous_smul_lastFiberBasePoint p a ha).comp continuous_subtype_val
   have hOc : IsCompact (range (fun γ : K ↦ γ • W.lastFiberBasePoint p a ha)) :=
@@ -99,8 +100,9 @@ theorem exists_lastFiberOrbit_branchCover (K : Subgroup (specialFormPreservingMa
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p]))) lastCoordinateVector := by
     rw [hpts]
     simp only [hget]
-    rw [lastFiberMulAction_smul_val, specialOrthogonalMatrixGroupIsometryEquiv_padic_apply]
-    rfl
+    rw [lastFiberMulAction_smul_val]
+    exact ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv_padic_apply
+      p _ lastCoordinateVector).symm
   have hrange : Set.range (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMap p (pts i).1 (by rw [(pts i).2]; exact (map_ne_zero _).mpr ha) (algebraMap ℚ ℚ_[p] a)) =
       U γ := by
     rw [hU]
@@ -169,7 +171,7 @@ theorem lastCayleyProduct_measure_compactOpen_eq_atlasGlue
         ⋃ i, Set.range (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMap p (pts i).1 (by rw [(pts i).2]; exact (map_ne_zero _).mpr ha) (algebraMap ℚ ℚ_[p] a)) :=
     fun y hy ↦ ⟨hTr hy, hcover (hTo hy)⟩
   have h' := congrArg (fun m : Measure {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦ m T) h
-  simp only [Measure.restrict_apply hT, Set.inter_eq_left.mpr hTS, Measure.smul_apply,
+  simp only [Measure.restrict_apply hT, Set.inter_eq_left.mpr hTS, smul_apply,
     smul_eq_mul] at h'
   exact h'
 

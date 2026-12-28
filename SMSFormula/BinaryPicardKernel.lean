@@ -1,5 +1,6 @@
 import SMSFormula.BinaryPicardExtension
-import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 import Mathlib.RingTheory.Spectrum.Maximal.Basic
 
 /-!
@@ -66,7 +67,7 @@ theorem exists_unit_pair_mod_conductor (J : (FractionalIdeal R⁰ F)ˣ) (C : Ide
     ∃ (x : J.val) (y : J⁻¹.val), (x : F)*(y : F)-1 ∈ (C : FractionalIdeal R⁰ F) := by
   classical
   let ι := {m : MaximalSpectrum R // C ≤ m.asIdeal}
-  letI : Fintype ι := Fintype.ofFinite ι
+  let : Fintype ι := Fintype.ofFinite ι
   choose u v huv using (fun i : ι => exists_unit_pair_not_mem_maximal J i.val)
   have hcop : Pairwise (fun (i j : ι) => IsCoprime i.val.asIdeal j.val.asIdeal) := by
     intro i j hij
@@ -103,15 +104,15 @@ theorem exists_unit_pair_mod_conductor (J : (FractionalIdeal R⁰ F)ˣ) (C : Ide
           (∑ j : ι, f (e i)*f (e j)*f (unitPairCoefficient J (u i) (v j))) =
             f (e i)*f (unitPairCoefficient J (u i) (v m)) := by
         rw [Finset.sum_eq_single m]
-        · rw [show f (e m)=1 from by simpa only [if_pos rfl] using he m m,mul_one]
+        · rw [show f (e m)=1 from (he m m).trans (ite_eq_left rfl),mul_one]
         · intro j _ hj
-          rw [show f (e j)=0 from by simpa only [if_neg hj] using he j m,mul_zero,zero_mul]
+          rw [show f (e j)=0 from by simpa only [ite_eq_right hj] using he j m,mul_zero,zero_mul]
         · simp
       simp_rw [hi]
       rw [Finset.sum_eq_single m]
-      · rw [show f (e m)=1 from by simpa only [if_pos rfl] using he m m,one_mul]
+      · rw [show f (e m)=1 from (he m m).trans (ite_eq_left rfl),one_mul]
       · intro i _ hi
-        rw [show f (e i)=0 from by simpa only [if_neg hi] using he i m,zero_mul]
+        rw [show f (e i)=0 from by simpa only [ite_eq_right hi] using he i m,zero_mul]
       · simp
     intro hm
     have hz := (Ideal.Quotient.eq_zero_iff_mem).mpr hm
@@ -130,7 +131,7 @@ theorem exists_unit_pair_mod_conductor (J : (FractionalIdeal R⁰ F)ˣ) (C : Ide
     rw [hh]
     exact C.neg_mem hc
   refine ⟨⟨x,hx⟩,⟨algebraMap R F s*y,?_⟩,?_⟩
-  · simpa only [Algebra.smul_def] using (J⁻¹.val : Submodule R F).smul_mem s hy
+  · simpa only [Algebra.smul_def,FractionalIdeal.mem_coeToSubmodule] using (J⁻¹.val : Submodule R F).smul_mem s hy
   · have hmap : algebraMap R F (r*s-1) ∈ (C : FractionalIdeal R⁰ F) :=
       mem_coeIdeal_of_mem R⁰ hrs
     rw [map_sub,map_mul,map_one,hr] at hmap
@@ -155,6 +156,7 @@ theorem unit_eq_conductorLine_of_pair (J : (FractionalIdeal R⁰ F)ˣ)
       exact mul_mem_mul hxy (hJ hz)
     have hd : z-algebraMap R F r*(x : F) ∈ C := by
       have hh := (C : Submodule R F).neg_mem hm
+      rw [FractionalIdeal.mem_coeToSubmodule] at hh
       convert hh using 1
       rw [hr]
       ring
@@ -189,10 +191,10 @@ theorem finite_maximalSpectrum_above_originalConductor (hD : b^2-4*a*c<0) :
   have hd0 : d ≠ 0 := by
     dsimp [d]
     exact_mod_cast (ne_of_gt (orderIndex_pos a b c hD))
-  letI : Ring.HasFiniteQuotients (CoefficientOrder a b c) :=
+  let : Ring.HasFiniteQuotients (CoefficientOrder a b c) :=
     Ring.HasFiniteQuotients.of_module_finite ℤ (CoefficientOrder a b c)
-  letI : Fintype {P : Ideal (CoefficientOrder a b c) // d ∈ P} :=
-    (Ring.HasFiniteQuotients.finite_setOf_mem d hd0).fintype
+  let : Fintype {P : Ideal (CoefficientOrder a b c) // d ∈ P} :=
+    (Ring.HasFiniteQuotients.finite_setOfPred_mem d hd0).fintype
   apply Finite.of_injective (fun m =>
     (⟨m.val.asIdeal,m.prop (index_mem_originalConductorIdeal a b c hD)⟩ :
       {P : Ideal (CoefficientOrder a b c) // d ∈ P}))
@@ -209,7 +211,7 @@ theorem exists_residueConnectingIdealUnit_of_extension_one (hD : b^2-4*a*c<0)
     ∃ q : ConductorResidueUnits a b c,
       (residueConnectingIdealUnit a b c hD q :
         FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c)))=J.val := by
-  letI := finite_maximalSpectrum_above_originalConductor a b c hD
+  let := finite_maximalSpectrum_above_originalConductor a b c hD
   obtain ⟨x,y,hxy⟩ := FractionalIdeal.exists_unit_pair_mod_conductor J (originalConductorIdeal a b c)
   obtain ⟨hC,hJT,hprod⟩ := conductor_bounds_of_extension_one a b c hD J.val hJ
   obtain ⟨_,hJinvT,_⟩ := conductor_bounds_of_extension_one a b c hD J⁻¹.val
@@ -289,7 +291,7 @@ namespace PositiveDefiniteIntegralLattice
 theorem binaryOrderPicardExtension_ker (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryOrderPicardExtension.ker=K.binaryConductorResidueQuotientClassHom.range := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact BinaryNormIdeal.orderPicardExtension_ker _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 /-- The exact count in terms of the maximal-order extension image. -/
@@ -299,7 +301,7 @@ theorem card_binaryClassGroup_mul_unitIndex_eq_extensionImage_mul_residueQuotien
       K.binaryOrderUnitIndex = Nat.card K.binaryOrderPicardExtension.range *
         Nat.card (BinaryNormIdeal.ConductorResidueUnitQuotient 1 (K.binaryPrimitiveDiscriminant%2)
           (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact BinaryNormIdeal.card_classGroup_mul_unitIndex_eq_extensionImage_mul_residueQuotient _ _ _
     K.binaryDiscriminantOrder_discriminant_neg
 

@@ -22,8 +22,6 @@ No section, cutoff or Haar normalization is chosen.
 
 noncomputable section
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 1000000
 
 open MeasureTheory Filter Topology PositiveDefiniteIntegralLattice
 open scoped NNReal ENNReal

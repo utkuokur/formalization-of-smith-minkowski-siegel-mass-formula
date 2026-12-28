@@ -60,7 +60,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 around the point, with the constant Haar modulus of the strict derivative. -/
 theorem exists_forall_lintegral_image_closedBall
     (μ : Measure E) [μ.IsAddHaarMeasure]
-    (ν : Measure F) [ν.IsAddHaarMeasure] [ν.IsAddLeftInvariant]
+    (ν : Measure F) [ν.IsAddHaarMeasure]
     (hf : HasStrictFDerivAt f (A : E →L[𝕜] F) a) :
     ∃ δ > 0, ∀ r : ℝ, 0 < r → r < δ → IsOpen (closedBall a r) ∧ InjOn f (closedBall a r) ∧
       ContinuousOn f (closedBall a r) ∧ ∀ g : F → ℝ≥0∞, ∫⁻ y in f '' closedBall a r, g y ∂ν =
@@ -75,9 +75,9 @@ theorem exists_forall_lintegral_image_closedBall
     · rw [hcdef, mul_div_assoc', mul_inv_cancel₀ h0]
       exact NNReal.half_lt_self one_ne_zero
   have hpos : Subsingleton E ∨ 0 < c :=
-    A.subsingleton_or_nnnorm_symm_pos.imp id fun h ↦ half_pos (inv_pos.2 h)
+    A.subsingleton_or_nnNorm_symm_pos.imp id fun h ↦ half_pos (inv_pos.2 h)
   have hinj : Subsingleton E ∨ c < N⁻¹ :=
-    A.subsingleton_or_nnnorm_symm_pos.imp id fun h ↦
+    A.subsingleton_or_nnNorm_symm_pos.imp id fun h ↦
       NNReal.half_lt_self (inv_pos.2 h).ne'
   obtain ⟨s, hs, happ⟩ := hf.approximates_deriv_on_nhds hpos
   obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hs
@@ -118,9 +118,9 @@ theorem exists_forall_lintegral_image_closedBall
     · rintro ⟨x, ⟨hxS, hxU⟩, rfl⟩; exact ⟨x, hxU, hxS, rfl⟩
   have hlam₂apply : ∀ S, MeasurableSet S → lam₂ S = m * μ (S ∩ U) := by
     intro S hS
-    rw [hlam₂, Measure.smul_apply, Measure.restrict_apply hS, smul_eq_mul]
+    rw [hlam₂, smul_apply, Measure.restrict_apply hS, smul_eq_mul]
   have hUlt : μ U < ∞ := (isCompact_closedBall a r).measure_lt_top
-  haveI : IsFiniteMeasure lam₂ := by
+  have : IsFiniteMeasure lam₂ := by
     refine ⟨?_⟩
     rw [hlam₂apply univ MeasurableSet.univ, univ_inter]
     exact ENNReal.mul_lt_top ENNReal.coe_lt_top hUlt
@@ -153,7 +153,7 @@ theorem exists_forall_lintegral_image_closedBall
 of lintegrals carry the constant Haar modulus of the strict derivative. -/
 theorem exists_lintegral_image_closedBall
     (μ : Measure E) [μ.IsAddHaarMeasure]
-    (ν : Measure F) [ν.IsAddHaarMeasure] [ν.IsAddLeftInvariant]
+    (ν : Measure F) [ν.IsAddHaarMeasure]
     (hf : HasStrictFDerivAt f (A : E →L[𝕜] F) a) :
     ∃ r > 0, IsOpen (closedBall a r) ∧ InjOn f (closedBall a r) ∧
       ∀ g : F → ℝ≥0∞, ∫⁻ y in f '' closedBall a r, g y ∂ν =

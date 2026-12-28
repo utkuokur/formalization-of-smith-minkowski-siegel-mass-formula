@@ -8,6 +8,8 @@ conjugating its tangent coordinates through an arbitrary continuous linear
 equivalence. It is independent of rational congruence data.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator

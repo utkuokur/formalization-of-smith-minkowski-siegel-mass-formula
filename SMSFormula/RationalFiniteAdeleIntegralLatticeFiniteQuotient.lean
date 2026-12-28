@@ -43,7 +43,7 @@ theorem measurableSet_quotientAddGroup_singleton
       rw [heq]
       exact hH.preimage (measurable_const.add measurable_id)
 
-local instance quotientAddGroupMeasurableSingletonClass
+theorem quotientAddGroupMeasurableSingletonClass
     (hH : MeasurableSet (H : Set G)) :
     MeasurableSingletonClass (G ⧸ H) :=
   ⟨measurableSet_quotientAddGroup_singleton H hH⟩
@@ -96,7 +96,7 @@ theorem integral_comp_quotientAddGroupMk_eq_measure_mul_sum
     (hH : MeasurableSet (H : Set G)) (f : (G ⧸ H) → ℂ) :
     ∫ x : G, f (x : G ⧸ H) ∂mu =
       (mu H).toReal * ∑ q : G ⧸ H, f q := by
-  letI : MeasurableSingletonClass (G ⧸ H) :=
+  let : MeasurableSingletonClass (G ⧸ H) :=
     quotientAddGroupMeasurableSingletonClass H hH
   have hf_meas : Measurable f := measurable_of_finite f
   have hf_int : Integrable f (Measure.map (fun x : G ↦ (x : G ⧸ H)) mu) := by
@@ -152,7 +152,7 @@ noncomputable instance integralFiniteAdeleCoordinateDilationQuotientFintype
 
 noncomputable instance integralFiniteAdeleAddHaarMeasure_isAddLeftInvariant' :
     Measure.IsAddLeftInvariant integralFiniteAdeleAddHaarMeasure := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   exact Measure.IsAddLeftInvariant.comap
     (G := IntegralFiniteAdele)
@@ -187,14 +187,13 @@ noncomputable instance integralFiniteAdeleCoordinateAddHaarMeasure_isAddLeftInva
     (fun _ : Fin n ↦ integralFiniteAdeleAddHaarMeasure)
     (fun i ↦ measurePreserving_add_left
       integralFiniteAdeleAddHaarMeasure (g i))).map_eq
-  simpa [integralFiniteAdeleCoordinateAddHaarMeasure] using h
+  exact h
 
 noncomputable instance integralFiniteAdeleCoordinateAddHaarMeasure_isProbability
     (n : ℕ) :
     IsProbabilityMeasure (integralFiniteAdeleCoordinateAddHaarMeasure n) :=
   ⟨by simp [integralFiniteAdeleCoordinateAddHaarMeasure]⟩
 
-set_option synthInstance.maxHeartbeats 100000 in
 /-- Exact Haar-to-counting conversion on the literal quotient
 `Zhat^n / m Zhat^n`.  The function lives on the quotient itself, so the
 statement chooses no residue representatives. -/

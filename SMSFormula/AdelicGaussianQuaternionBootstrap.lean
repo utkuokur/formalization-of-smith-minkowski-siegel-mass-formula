@@ -57,7 +57,7 @@ def QuaternionSpinProductFormula : Prop :=
 theorem smul_weightedSumSquares_three (k a b c : ℚ) :
     k • weightedSumSquares ℚ ![a, b, c] = weightedSumSquares ℚ ![k * a, k * b, k * c] := by
   ext v
-  simp only [QuadraticMap.smul_apply, weightedSumSquares_apply, Fin.sum_univ_three, smul_eq_mul,
+  simp only [smul_apply, weightedSumSquares_apply, Fin.sum_univ_three, smul_eq_mul,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   ring
 

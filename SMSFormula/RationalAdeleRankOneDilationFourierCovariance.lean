@@ -89,9 +89,8 @@ private theorem fullAdelicPolarMatrix_mulVec_rationalDilation
         (fun i ↦ algebraMap ℚ RationalAdele q * y i) =
       fun i ↦ algebraMap ℚ RationalAdele q *
         V.fullAdelicPolarMatrix.mulVec y i := by
-  simpa only [Pi.smul_apply, smul_eq_mul] using
-    (Matrix.mulVec_smul V.fullAdelicPolarMatrix
-      (algebraMap ℚ RationalAdele q) y)
+  exact Matrix.mulVec_smul V.fullAdelicPolarMatrix
+    (algebraMap ℚ RationalAdele q) y
 
 private theorem rationalDilation_mul_inversePolarDilation
     (q : ℚ) (hq : q ≠ 0)
@@ -135,11 +134,9 @@ theorem rationalAdeleRankOneWeylOperator_dilation
     simpa only [dilate] using
       (measurePreserving_rationalAdeleCoordinate_rationalDilation n q hq)
   have hemb : MeasurableEmbedding dilate := by
-    simpa only [dilate, Pi.smul_apply, Units.smul_def,
-      rationalUnitFullAdelicDiagonalHom] using
-      (measurableEmbedding_const_smul
-        (c := rationalUnitFullAdelicDiagonalHom (Units.mk0 q hq))
-        (α := Fin n → RationalAdele))
+    exact measurableEmbedding_const_smul
+      (c := rationalUnitFullAdelicDiagonalHom (Units.mk0 q hq))
+      (α := Fin n → RationalAdele)
   let targetIntegrand : (Fin n → RationalAdele) → ℂ :=
     fun x ↦ rationalAdeleCoordinateFourierChar n
         (-(x * (fun i ↦ algebraMap ℚ RationalAdele q⁻¹ *
@@ -185,7 +182,7 @@ theorem rationalAdeleRankOneWeylOperator_dilation_zero
         (rationalAdeleRankOneDilationOperator q Phi) 0 =
       V.rationalAdeleRankOneWeylOperator Phi 0 := by
   have h := congrFun (V.rationalAdeleRankOneWeylOperator_dilation q hq Phi) 0
-  simpa using h
+  simpa using! h
 
 /-- The central reflection commutes with the concrete polar Fourier operator.
 The negative Fourier kernel introduces no extra scalar or character. -/

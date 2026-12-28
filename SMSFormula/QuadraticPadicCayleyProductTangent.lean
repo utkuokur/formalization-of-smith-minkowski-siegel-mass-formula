@@ -3,6 +3,8 @@ import SMSFormula.QuadraticPadicCayleyProductDifferential
 /-! Intrinsic tangency of the actual product derivative for a supplied locally
 SO-valued left factor. Differentiate the inverse-Cayley skew equation;
 no tangent membership or horizontal lifting operator is assumed. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 open scoped Matrix.Norms.Operator Topology
@@ -64,15 +66,14 @@ local instance lastProductTangentSkewLiteralIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (W.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance lastProductTangentSkewLiteralContinuousAdd :
     ContinuousAdd
       (skewAdjointMatricesLieSubalgebra
         (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  (Submodule.topologicalAddGroup _).toContinuousAdd
+  (Submodule.isTopologicalAddGroup _).toContinuousAdd
 
-set_option backward.isDefEq.respectTransparency false in
 include hS hSO hY hX hproduct in
 /-- Near the base point the actual product stays special orthogonal and in
 the inverse Cayley domain. Only local SO-values of the supplied factor,
@@ -90,7 +91,10 @@ theorem lastCayleyProduct_eventually_specialOrthogonal :
     fixLastBlockMatrix (skewAdjointPadicCayleyForwardMatrix W.pairingMatrix p Z)
   let g := fun q : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) × E ↦
     S q.2 * B q.1
-  have hB : ContinuousAt B Y := (W.hasFDerivAt_lastCayleyLowerMatrix a ha p Y hY).continuousAt
+  have hB : ContinuousAt B Y :=
+    HasFDerivAt.continuousAt
+      (E := skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]))
+      (W.hasFDerivAt_lastCayleyLowerMatrix a ha p Y hY)
   have hB' : ContinuousAt (fun q : _ × E ↦ B q.1) (Y,z) :=
     ContinuousAt.comp (g := B) (f := Prod.fst) hB continuousAt_fst
   have hc : ContinuousAt g (Y,z) :=

@@ -69,9 +69,9 @@ theorem not_hasEvenNorms_iff_hasOddNorm :
   constructor
   · intro h
     rw [HasEvenNorms] at h
-    push_neg at h
+    push Not at h
     rcases h with ⟨x, hx⟩
-    exact ⟨x, Int.not_even_iff_odd.mp hx⟩
+    exact ⟨x, hx⟩
   · rintro ⟨x, hx⟩ hII
     exact (Int.not_even_iff_odd.mpr hx) (hII x)
 
@@ -116,8 +116,8 @@ theorem hasOddNorm_iff_exists_diag_odd :
     L.HasOddNorm ↔ ∃ i, Odd (L.pairingMatrix i i) := by
   rw [← L.not_hasEvenNorms_iff_hasOddNorm,
     L.hasEvenNorms_iff_forall_diag_even]
-  push_neg
-  simp [Int.not_even_iff_odd]
+  push Not
+  simp
 
 namespace MatrixParity
 
@@ -126,6 +126,9 @@ entries as `A`.  It is used to compare even-diagonal symmetric matrices modulo
 `2` with odd-rank skew-symmetric matrices. -/
 def skewOfUpper {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : Matrix (Fin n) (Fin n) ℤ :=
   fun i j => if i < j then A i j else if j < i then - A j i else 0
+
+private theorem skewOfUpper_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (i j : Fin n) :
+    skewOfUpper A i j = if i < j then A i j else if j < i then - A j i else 0 := rfl
 
 theorem skewOfUpper_transpose {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) :
     (skewOfUpper A).transpose = - skewOfUpper A := by
@@ -162,7 +165,7 @@ theorem mapMatrix_skewOfUpper_eq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     (Int.castRingHom (ZMod 2)).mapMatrix (skewOfUpper A) =
       (Int.castRingHom (ZMod 2)).mapMatrix A := by
   ext i j
-  dsimp [skewOfUpper]
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, skewOfUpper_apply]
   by_cases hij : i < j
   · simp [hij]
   · by_cases hji : j < i

@@ -48,7 +48,7 @@ theorem isOpen_isRationalIdeleDifferentialGenuinePrincipalBlock
       (hU.preimage (Units.continuous_val.comp continuous_inv))
   convert hopen using 1
   ext a
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, U]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, U]
   constructor
   · intro ha
     constructor

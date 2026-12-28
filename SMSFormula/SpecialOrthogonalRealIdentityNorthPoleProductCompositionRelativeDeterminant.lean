@@ -65,7 +65,6 @@ theorem
     identitySpecialOrthogonalNorthPoleProductSourceContinuousLinearEquiv,
     identitySpecialOrthogonalNorthPoleProductSplitPlainSourceEquiv,
     identitySpecialOrthogonalNorthPoleProductSplitMappedTargetEquiv]
-  rfl
 
 /-- The determinant of the fixed higher-to-mapped-split equivalence relative
 to the transported source basis is reciprocal to the transition

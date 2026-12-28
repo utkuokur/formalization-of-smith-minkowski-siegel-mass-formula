@@ -92,7 +92,6 @@ theorem isStandardPeriodic_mul_comp_scale {c d : ℕ} (hc : c ≠ 0)
   rw [coordinateScale_add, coordinateScale_inv_nsmul_mul hc d u]
   exact hg _ u hu
 
-set_option maxHeartbeats 1600000 in
 /-- The dilation law of tube masses: `T_w(g)(M) · c² = c^n · T_{c²w}(g(·/c))(c²M)`. -/
 theorem finiteTubeMass_mul_sq_eq_dilate (L : PositiveDefiniteIntegralLattice n) (g : (Fin n → RationalFiniteAdele) → ℂ)
     {c : ℕ} (hc : c ≠ 0) (w : ℕ) (M : ℤ) :
@@ -154,9 +153,9 @@ theorem eq_sum_residueRestrictedIndicator {N : ℕ} [NeZero N] {g : (Fin n → R
     have hind : ∀ ρ : Fin n → ZMod N, residueRestrictedIndicator n N {ρ} x =
         if integralVectorResidue n N xh = ρ then 1 else 0 := by
       intro ρ
-      simp only [residueRestrictedIndicator, dif_pos hx, Set.mem_singleton_iff, xh]
+      simp only [residueRestrictedIndicator, dite_eq_left hx, Set.mem_singleton_iff, xh]
     simp_rw [hind, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ _)]
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ _)]
     -- the lift of the residue differs from `x` by the `N`-dilated lattice
     set ρ₀ := integralVectorResidue n N xh with hρ₀
     set w : Fin n → IntegralFiniteAdele :=
@@ -185,7 +184,7 @@ theorem eq_sum_residueRestrictedIndicator {N : ℕ} [NeZero N] {g : (Fin n → R
   · have hx1 : x ∉ standardDividedLattice n 1 := by simpa [standardDividedLattice] using hx
     rw [hcar x hx1]
     refine (Finset.sum_eq_zero fun ρ _ ↦ ?_).symm
-    rw [residueRestrictedIndicator, dif_neg hx, mul_zero]
+    rw [residueRestrictedIndicator, dite_eq_right hx, mul_zero]
 
 theorem continuous_finiteAdelicQuadraticFormValue (V : RationalQuadraticSpaceMatrix n) :
     Continuous V.finiteAdelicQuadraticFormValue := by
@@ -235,7 +234,7 @@ theorem finiteTubeMass_eq_sum_residue (L : PositiveDefiniteIntegralLattice n)
                 algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ))) := by
     funext x
     rw [hdecomp x, Finset.sum_mul]
-  rw [hint, integral_finset_sum _ fun ρ _ ↦ ?_]
+  rw [hint, integral_finsetSum _ fun ρ _ ↦ ?_]
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun ρ _ ↦ ?_
     simp_rw [mul_assoc]
@@ -244,7 +243,6 @@ theorem finiteTubeMass_eq_sum_residue (L : PositiveDefiniteIntegralLattice n)
   · simp_rw [mul_assoc]
     exact (L.integrable_residueRestrictedIndicator_mul_tube _ _ _ _).const_mul _
 
-set_option maxHeartbeats 4000000 in
 /-- The tube limit of every standard finite factor exists (rank at least four, `M ≠ 0`). -/
 theorem exists_tendsto_finiteTubeMass_factorial (L : PositiveDefiniteIntegralLattice (n + 1)) (hn : 3 ≤ n)
     {M : ℤ} (hM : M ≠ 0) {c d : ℕ} (hc : c ≠ 0) (hd : d ≠ 0)
@@ -263,8 +261,8 @@ theorem exists_tendsto_finiteTubeMass_factorial (L : PositiveDefiniteIntegralLat
       (Nat.Prime.factorization_pos_of_dvd (Nat.prime_of_mem_primeFactors hp)
         (mul_ne_zero hc hd) (Nat.dvd_of_mem_primeFactors hp))⟩
   have hlevel : localRestrictionLevel P e = c * d :=
-    Nat.factorization_prod_pow_eq_self (mul_ne_zero hc hd)
-  haveI : NeZero (localRestrictionLevel P e) :=
+    Nat.prod_factorization_pow_eq_self (mul_ne_zero hc hd)
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hper' : IsStandardPeriodic (localRestrictionLevel P e) gt := by
     rw [hlevel]; exact isStandardPeriodic_mul_comp_scale hc hper
@@ -280,7 +278,7 @@ theorem exists_tendsto_finiteTubeMass_factorial (L : PositiveDefiniteIntegralLat
     exact (Nat.dvd_factorial (Nat.pos_of_ne_zero hN) hk).mul_left _
   have hcC : (c : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hc
   refine ⟨(c : ℂ) ^ (n + 1) / (c : ℂ) ^ 2 * ∑ ρ, gt (residueFiniteAdeleLift _ ρ) * D ρ, ?_⟩
-  have hlim := (tendsto_finset_sum Finset.univ fun ρ _ ↦
+  have hlim := (tendsto_finsetSum Finset.univ fun ρ _ ↦
     (hD ρ m hm0 hmdvd).const_mul (gt (residueFiniteAdeleLift _ ρ))).const_mul ((c : ℂ) ^ (n + 1) / (c : ℂ) ^ 2)
   refine hlim.congr fun k ↦ ?_
   have hdil := L.finiteTubeMass_mul_sq_eq_dilate g hc (Nat.factorial k) M
@@ -293,7 +291,6 @@ theorem exists_tendsto_finiteTubeMass_factorial (L : PositiveDefiniteIntegralLat
   exact (L.finiteTubeMass_eq_sum_residue
     (c ^ 2 * Nat.factorial k) ((c : ℤ) ^ 2 * M) hcar1 hper').symm
 
-set_option maxHeartbeats 2000000 in
 /-- Width independence for `Ẑⁿ`-carried periodic finite factors. -/
 theorem exists_forall_tendsto_finiteTubeMass_of_carried_one (L : PositiveDefiniteIntegralLattice (n + 1))
     (hn : 3 ≤ n) {M : ℤ} (hM : M ≠ 0) {N : ℕ} (hN : N ≠ 0)
@@ -308,15 +305,15 @@ theorem exists_forall_tendsto_finiteTubeMass_of_carried_one (L : PositiveDefinit
     ⟨Nat.prime_of_mem_primeFactors hp,
       (Nat.Prime.factorization_pos_of_dvd (Nat.prime_of_mem_primeFactors hp) hN
         (Nat.dvd_of_mem_primeFactors hp))⟩
-  have hlevel : localRestrictionLevel P e = N := Nat.factorization_prod_pow_eq_self hN
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have hlevel : localRestrictionLevel P e = N := Nat.prod_factorization_pow_eq_self hN
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hper' : IsStandardPeriodic (localRestrictionLevel P e) g := by rw [hlevel]; exact hper
   have hsing := fun ρ : Fin (n + 1) → ZMod (localRestrictionLevel P e) ↦
     L.exists_forall_tendsto_mul_residueTube_of_eventually_dvd hn hM P e hP {ρ}
   choose D hD using hsing
   refine ⟨∑ ρ, g (residueFiniteAdeleLift _ ρ) * D ρ, fun m hm0 hmdvd ↦ ?_⟩
-  refine (tendsto_finset_sum Finset.univ fun ρ _ ↦ (hD ρ m hm0 hmdvd).const_mul
+  refine (tendsto_finsetSum Finset.univ fun ρ _ ↦ (hD ρ m hm0 hmdvd).const_mul
     (g (residueFiniteAdeleLift _ ρ))).congr fun k ↦ ?_
   exact (L.finiteTubeMass_eq_sum_residue (m k) M hcar hper').symm
 

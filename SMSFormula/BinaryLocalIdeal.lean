@@ -115,7 +115,7 @@ lemma scalarSpanExtension_spanSingleton [IsLocalization R⁰ K] (f : R →+* S) 
     (hg : ∀ r, g (algebraMap R K r)=algebraMap S A (f r)) (x : K) :
     scalarSpanExtension f g hg (spanSingleton R⁰ x)=Submodule.span S {g x} := by
   change Submodule.ringSpanExtension g ((spanSingleton R⁰ x : FractionalIdeal R⁰ K) : Submodule R K)=_
-  rw [coe_spanSingleton,Submodule.ringSpanExtension_span f g hg,Set.image_singleton]
+  rw [coeToSubmodule_spanSingleton,Submodule.ringSpanExtension_span f g hg,Set.image_singleton]
 
 /-- Extending an integral ideal span extends its actual generators. -/
 lemma scalarSpanExtension_coeIdeal_span [IsLocalization R⁰ K]
@@ -124,7 +124,7 @@ lemma scalarSpanExtension_coeIdeal_span [IsLocalization R⁰ K]
     scalarSpanExtension f g hg (Ideal.span s : FractionalIdeal R⁰ K)=
       Submodule.span S ((algebraMap S A) '' (f '' s)) := by
   change Submodule.ringSpanExtension g ((Ideal.span s : FractionalIdeal R⁰ K) : Submodule R K)=_
-  rw [coe_coeIdeal,IsLocalization.coeSubmodule_span,Submodule.ringSpanExtension_span f g hg]
+  rw [coeToSubmodule_coeIdeal,IsLocalization.coeSubmodule_span,Submodule.ringSpanExtension_span f g hg]
   rw [← Set.image_comp]
   have hh : (g : K → A) ∘ (algebraMap R K)=(algebraMap S A) ∘ f := funext hg
   rw [hh,Set.image_comp]
@@ -237,8 +237,8 @@ theorem map_normIdeal_principal (a b c a' b' c' : ℤ)
     Ideal.map (orderScalarMap a' b' c' R)
       (Ideal.map (coefficientOrderEquivOfDiscriminant a b c a' b' c' hD).toRingHom
         (normIdeal a b c))=
-    Ideal.span {coefficientAlgebraEquivOfDiscriminant a b c a' b' c' hD
-      (normVector (a : R) (b : R) (c : R) v)} := by
+    Ideal.span {(coefficientAlgebraEquivOfDiscriminant a b c a' b' c' hD
+      (normVector (a : R) (b : R) (c : R) v))} := by
   have hcomp : (orderScalarMap a' b' c' R).comp
       (coefficientOrderEquivOfDiscriminant a b c a' b' c' hD).toRingHom=
       (coefficientAlgebraEquivOfDiscriminant (R := R) a b c a' b' c' hD).toRingHom.comp
@@ -283,7 +283,8 @@ lemma norm_binaryLocalIdealGeneratorAt (L : PositiveDefiniteIntegralLattice 2) (
     (L.binaryLocalIdealGeneratorAt D hD R v).norm=
       ((L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) : R)*L.binaryPrimitivePolynomialOver R v := by
   unfold binaryLocalIdealGeneratorAt
-  rw [norm_coefficientAlgebraEquivOfDiscriminant,norm_normVector]
+  refine (norm_coefficientAlgebraEquivOfDiscriminant _ _ _ _ _ _ _ _).trans ?_
+  rw [norm_normVector]
   simp only [polynomialOver,binaryPrimitivePolynomialOver_apply]
 
 /-- Any actual represented unit makes the integral scalar extension principal. -/
@@ -313,7 +314,7 @@ lemma binaryPadicFractionMap_compatible (K : PositiveDefiniteIntegralLattice 2)
       padicOrderMap p K.binaryPrimitiveDiscriminant
         (orderScalarMap 1 (K.binaryPrimitiveDiscriminant%2)
           (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ℤ_[p] z) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [binaryPadicFractionMap,fractionScalarMap_algebraMap]
   apply QuadraticAlgebra.ext <;> simp [orderScalarMap,padicOrderMap,coefficientScalarMap]
 
@@ -340,8 +341,8 @@ lemma binaryPadicIdealExtension_spanSingleton (K : PositiveDefiniteIntegralLatti
     letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
     K.binaryPadicIdealExtension p (FractionalIdeal.spanSingleton _ z)=
       Submodule.span _ {K.binaryPadicFractionMap p z} := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   exact FractionalIdeal.scalarSpanExtension_spanSingleton _ _ _ z
 
 /-- Every actual normalized ideal has the explicit local generator in the
@@ -354,10 +355,10 @@ theorem binaryPadicIdealExtension_principal (K L : PositiveDefiniteIntegralLatti
     letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
     K.binaryPadicIdealExtension p
       (L.binaryFractionalNormIdealUnitAt K.binaryPrimitiveDiscriminant hD : K.BinaryDiscriminantFractionalIdeals)=
-      Submodule.span _ {padicOrderMap p K.binaryPrimitiveDiscriminant
-        (L.binaryLocalIdealGeneratorAt K.binaryPrimitiveDiscriminant hD ℤ_[p] v)} := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+      Submodule.span _ {(padicOrderMap p K.binaryPrimitiveDiscriminant
+        (L.binaryLocalIdealGeneratorAt K.binaryPrimitiveDiscriminant hD ℤ_[p] v))} := by
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   rw [binaryFractionalNormIdealUnitAt_val]
   change FractionalIdeal.scalarSpanExtension _ _ _ _=_
   rw [FractionalIdeal.scalarSpanExtension_coeIdeal,
@@ -424,8 +425,8 @@ theorem exists_binaryLocalIdealProduct_unit (K L M : PositiveDefiniteIntegralLat
           (K.binaryLocalIdealGeneratorAt K.binaryPrimitiveDiscriminant rfl ℤ_[p] v1)*
         padicOrderMap p K.binaryPrimitiveDiscriminant
           (L.binaryLocalIdealGeneratorAt K.binaryPrimitiveDiscriminant hL ℤ_[p] v2) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   have hh := congrArg (K.binaryPadicIdealExtension p) hprod
   rw [map_mul,map_mul,binaryPadicIdealExtension_spanSingleton,
     K.binaryPadicIdealExtension_principal K rfl p v1 u1 hv1,
@@ -441,8 +442,10 @@ theorem exists_binaryLocalIdealProduct_unit (K L M : PositiveDefiniteIntegralLat
     (padicOrderMap_injective p K.binaryPrimitiveDiscriminant)
     (binaryPadicIdealGeneratorUnit K K rfl p v1 u1 hv1*binaryPadicIdealGeneratorUnit K L hL p v2 u2 hv2)
     (Units.map (K.binaryPadicFractionMap p) gamma*binaryPadicIdealGeneratorUnit K M hM p v3 u3 hv3)
-    (by simpa only [Units.val_mul,Units.coe_map,binaryPadicIdealGeneratorUnit_val] using hh)
-  exact ⟨e,by simpa only [Units.val_mul,Units.coe_map,binaryPadicIdealGeneratorUnit_val] using he⟩
+    (by simpa only [Units.val_mul,Units.coe_map,binaryPadicIdealGeneratorUnit_val,
+      MonoidHom.coe_ofClass] using hh)
+  exact ⟨e,by simpa only [Units.val_mul,Units.coe_map,binaryPadicIdealGeneratorUnit_val,
+    MonoidHom.coe_ofClass,RingHom.algebraMap_toAlgebra] using he⟩
 
 /-- The canonical class product preserves the actual local unit-norm
 invariant, for any chosen represented units. This includes split algebras,
@@ -461,7 +464,7 @@ theorem exists_binaryLocalNormProduct_unit (K L M : PositiveDefiniteIntegralLatt
     (hv3 : M.binaryPrimitivePolynomialOver ℤ_[p] v3=(u3 : ℤ_[p])) :
     ∃ e : (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant)ˣ,
       (u1 : ℤ_[p])*(u2 : ℤ_[p])=(u3 : ℤ_[p])*e.val.norm := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨gamma,hprod,hscale⟩ := K.exists_binaryIdealProduct_scaling_of_class_mul L M hL hM hclass
   obtain ⟨e,he⟩ := K.exists_binaryLocalIdealProduct_unit L M hL hM gamma hprod p
     v1 v2 v3 u1 u2 u3 hv1 hv2 hv3

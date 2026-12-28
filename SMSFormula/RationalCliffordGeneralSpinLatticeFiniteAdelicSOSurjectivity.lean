@@ -25,8 +25,6 @@ local instance latticeFiniteAdelicGeneralSpinSOPrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- At a good odd-unimodular place with integral Clifford structure, every
 integral `SO` point has an integral intrinsic `GSpin` lift. -/
@@ -181,15 +179,19 @@ theorem finiteAdelicCliffordGeneralSpinToSpecialOrthogonalHom_surjective
         (RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.mapGroupHom V
           (RationalQuadraticSpaceMatrix.finiteAdelicCliffordGeneralSpinHeightOneAlgHom v) y)
       at hnatur
-  calc
-    V.specialOrthogonalMatrixGroupMap
-        (RationalQuadraticSpaceMatrix.finiteAdelicCliffordGeneralSpinHeightOneAlgHom v)
-        (V.finiteAdelicCliffordGeneralSpinToSpecialOrthogonalHom y) =
+  have h1 :
+      V.specialOrthogonalMatrixGroupMap
+          (RationalQuadraticSpaceMatrix.finiteAdelicCliffordGeneralSpinHeightOneAlgHom v)
+          (V.finiteAdelicCliffordGeneralSpinToSpecialOrthogonalHom y) =
         V.padicCliffordGeneralSpinToSpecialOrthogonalHom
           (Rat.HeightOneSpectrum.primesEquiv v).1
           (V.finiteAdelicCliffordGeneralSpinHeightOneComponentHom v y) := hnatur
-    _ = V.padicCliffordGeneralSpinToSpecialOrthogonalHom
+  have h2 :
+      V.padicCliffordGeneralSpinToSpecialOrthogonalHom
+          (Rat.HeightOneSpectrum.primesEquiv v).1
+          (V.finiteAdelicCliffordGeneralSpinHeightOneComponentHom v y) =
+        V.padicCliffordGeneralSpinToSpecialOrthogonalHom
           (Rat.HeightOneSpectrum.primesEquiv v).1 (x.1 v) := by rw [hy]
-    _ = V.finiteAdelicSpecialOrthogonalHeightOneComponentHom v g := hx v
+  exact (h1.trans h2).trans (hx v)
 
 end PositiveDefiniteIntegralLattice

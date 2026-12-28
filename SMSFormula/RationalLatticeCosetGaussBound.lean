@@ -85,7 +85,7 @@ theorem intCast_mulVec_general {m : ℕ} (A : Matrix (Fin k) (Fin k) ℤ) (z : F
       A.map (Int.castRingHom (ZMod m)) *ᵥ (fun i ↦ ((z i : ℤ) : ZMod m)) := by
   have h := RingHom.map_mulVec (Int.castRingHom (ZMod m)) A z
   funext i
-  simpa using h i
+  simpa [Function.comp_def] using h i
 
 /-- `q(y + h) = q(y) + yᵀSh + q(h)` modulo `c`. -/
 theorem zmodQuadForm_add (L : PositiveDefiniteIntegralLattice k) (c : ℕ) [NeZero c] (y h : Fin k → ZMod c) :
@@ -272,7 +272,7 @@ theorem norm_cosetGaussRamanujanCoefficient_le (L : PositiveDefiniteIntegralLatt
 theorem norm_cosetGRCoeff_primePow_le (L : PositiveDefiniteIntegralLattice 4) (u : Fin 4 → ℤ) (lam : ℤ) {p : ℕ}
     (hp : p.Prime) (j : ℕ) :
     ‖L.cosetGRCoeff u lam (p ^ j)‖ ≤ (L.polarGramMatrix.det.natAbs : ℝ) ^ 2 / (p : ℝ) ^ j := by
-  haveI : NeZero (p ^ j) := ⟨pow_ne_zero j hp.ne_zero⟩
+  have : NeZero (p ^ j) := ⟨pow_ne_zero j hp.ne_zero⟩
   rw [L.cosetGRCoeff_eq_cosetGaussRamanujanCoefficient]
   refine (L.norm_cosetGaussRamanujanCoefficient_le u lam (p ^ j)).trans ?_
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
@@ -322,7 +322,7 @@ theorem norm_cosetGaussRamanujanCoefficient_le_of_coprime (L : PositiveDefiniteI
 theorem norm_cosetGRCoeff_primePow_le_of_not_dvd (L : PositiveDefiniteIntegralLattice 4) (u : Fin 4 → ℤ) (lam : ℤ)
     {p : ℕ} (hp : p.Prime) (hpD : ¬ p ∣ L.polarGramMatrix.det.natAbs) (j : ℕ) :
     ‖L.cosetGRCoeff u lam (p ^ j)‖ ≤ 1 / (p : ℝ) ^ j := by
-  haveI : NeZero (p ^ j) := ⟨pow_ne_zero j hp.ne_zero⟩
+  have : NeZero (p ^ j) := ⟨pow_ne_zero j hp.ne_zero⟩
   have hcop : Nat.Coprime L.polarGramMatrix.det.natAbs (p ^ j) :=
     Nat.Coprime.pow_right j ((Nat.coprime_comm).1 ((Nat.Prime.coprime_iff_not_dvd hp).2 hpD))
   rw [L.cosetGRCoeff_eq_cosetGaussRamanujanCoefficient]

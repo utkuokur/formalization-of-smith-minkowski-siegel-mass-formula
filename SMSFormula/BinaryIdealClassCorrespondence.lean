@@ -52,7 +52,7 @@ theorem exists_coordinates_equiv_of_principal_scaling (a b c d e f k : ℤ)
     ∃ V : (Fin 2 → ℤ) ≃ₗ[ℤ] (Fin 2 → ℤ), ∀ v,
       x * (coordinates d e f hd (V v)).val =
         y * coefficientOrderEquivOfShift a b c d e f k hk hac (coordinates a b c ha v).val := by
-  letI := coefficientOrder_isDomain d e f hD
+  let := coefficientOrder_isDomain d e f hD
   let E := coefficientOrderEquivOfShift a b c d e f k hk hac
   let F : (Fin 2 → ℤ) →ₗ[ℤ] CoefficientOrder d e f :=
     { toFun v := x * (coordinates d e f hd v).val
@@ -159,7 +159,7 @@ theorem exists_proper_polynomial_matrix_of_principal_scaling (a b c d e f k : �
       y * coefficientOrderEquivOfShift a b c d e f k hk hac
         (coordinates a b c (ne_of_gt ha) v).val := by
     intro v
-    simpa only [U, LinearMap.toMatrix'_mulVec] using hV v
+    simpa only [U, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_coe] using hV v
   have hu : IsUnit U := by
     apply LinearMap.isUnit_toMatrix'_iff.mpr
     exact ⟨⟨V.toLinearMap, V.symm.toLinearMap,
@@ -231,7 +231,8 @@ private lemma principal_scaling_map {R S : Type*} [CommRing R] [CommRing S]
   · exact fun hzero => hx (F.injective (hzero.trans (map_zero F).symm))
   · exact fun hzero => hy (F.injective (hzero.trans (map_zero F).symm))
   · have hh := congrArg (Ideal.map F.toRingHom) h
-    simpa only [Ideal.map_mul, Ideal.map_span, Set.image_singleton] using hh
+    simp only [Ideal.map_mul, Ideal.map_span, Set.image_singleton] at hh
+    exact hh
 
 private lemma principal_scaling_map_iff {R S : Type*} [CommRing R] [CommRing S]
     (E : R ≃+* S) (I J : Ideal R) :
@@ -329,7 +330,7 @@ theorem isProperGlobalIsometry_iff_binaryNormIdeal_principal_scaling
     have hh := (binaryPrimitivePolynomialOver_matrix_congruence_iff K L hg U).mpr (by
       intro v
       simpa only [binaryPrimitivePolynomialOver_apply, Int.cast_id] using hp v)
-    simpa only [Int.cast_id, Matrix.map_id] using hh
+    exact hh
 
 end PositiveDefiniteIntegralLattice
 

@@ -26,8 +26,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 local instance mixedPrincipalBlockProductComapDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -158,7 +156,7 @@ theorem
         (V.finiteAdelicSpecialOrthogonalNewIntegralExceptionalInclusionHom
           S T) =
       V.finiteAdelicSpecialOrthogonalNewIntegralProductMeasure S T := by
-  letI (v : {v // v ∈ T \ S}) :
+  let (v : {v // v ∈ T \ S}) :
       SigmaFinite
         (V.heightOnePadicSpecialOrthogonalIntegralMeasure v.1) :=
     IsFiniteMeasure.toSigmaFinite _
@@ -206,33 +204,33 @@ theorem
           ((V.finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
               S T).prod
             (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T))) := by
-  letI (v : {v // v ∈ T \ S}) :
+  let (v : {v // v ∈ T \ S}) :
       SigmaFinite
         (V.heightOnePadicSpecialOrthogonalIntegralMeasure v.1) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI (v : {v // v ∈ T \ S}) :
+  let (v : {v // v ∈ T \ S}) :
       SigmaFinite
         (V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) :=
     finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure_isProbability
       V T
-  letI : IsZeroOrProbabilityMeasure
+  let : IsZeroOrProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) := by
     infer_instance
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) :=
     IsZeroOrProbabilityMeasure.toIsFiniteMeasure _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
         S T) := by
     unfold finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       ((V.finiteAdelicSpecialOrthogonalNewExceptionalProductMeasure S T).comap
         (V.finiteAdelicSpecialOrthogonalNewIntegralExceptionalInclusionHom
           S T)) := by
@@ -242,18 +240,25 @@ theorem
     unfold finiteAdelicSpecialOrthogonalNewIntegralProductMeasure
     infer_instance
   unfold finiteAdelicSpecialOrthogonalTransitionSourceInclusion
-  rw [
-    Measure.comap_id_prodMap_id
+  -- A term-mode chain, not `rw`: the measurable-space instances in this goal
+  -- are small as shared terms but huge as trees (nested subgroup subtypes),
+  -- and every `rw` walks the whole tree.
+  refine (Measure.comap_id_prodMap_id
       (V.finiteAdelicSpecialOrthogonalNewIntegralExceptionalInclusion_measurableEmbedding
         S T)
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S)
       (V.finiteAdelicSpecialOrthogonalNewExceptionalProductMeasure S T)
-      (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T),
-    V.finiteAdelicSpecialOrthogonalNewExceptionalProductMeasure_comap_integralInclusion
-      S T,
-    V.finiteAdelicSpecialOrthogonalNewIntegralProductMeasure_eq_transitionVolume_smul
-      S T,
-    Measure.prod_smul_left,
-    Measure.prod_smul_right]
+      (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T)).trans ?_
+  refine (congrArg
+    (Measure.prod (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S))
+    (congrArg (fun m => Measure.prod m
+        (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T))
+      ((V.finiteAdelicSpecialOrthogonalNewExceptionalProductMeasure_comap_integralInclusion
+          S T).trans
+        (V.finiteAdelicSpecialOrthogonalNewIntegralProductMeasure_eq_transitionVolume_smul
+          S T)))).trans ?_
+  exact (congrArg
+    (Measure.prod (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S))
+    (Measure.prod_smul_left _)).trans (Measure.prod_smul_right _)
 
 end RationalQuadraticSpaceMatrix

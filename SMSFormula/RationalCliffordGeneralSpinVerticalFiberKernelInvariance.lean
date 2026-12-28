@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} {V : RationalQuadraticSpaceMatrix n}
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-- Spin quotient right translation commutes with inclusion into the rational
 adelic `GSpin` quotient. -/

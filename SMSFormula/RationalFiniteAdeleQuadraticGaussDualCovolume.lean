@@ -128,7 +128,7 @@ private theorem realPolarMap_preimage_cube_volume
       (ENNReal.ofReal
         L.rationalQuadraticSpaceMatrix.realPolarMatrix.det⁻¹ •
         (volume : Measure (Fin n → ℝ))) (realUnitCube n) at h
-  rw [Measure.smul_apply, volume_realUnitCube, smul_eq_mul, mul_one] at h
+  rw [smul_apply, volume_realUnitCube, smul_eq_mul, mul_one] at h
   exact h
 
 private theorem realFinitePolarMatrixMap_preimage_rectangle
@@ -148,7 +148,7 @@ theorem rationalFiniteAdeleCoordinateAddHaarMeasure_finitePolarDualLattice
     rationalFiniteAdeleCoordinateAddHaarMeasure n
         L.rationalQuadraticSpaceMatrix.finitePolarDualLattice =
       ENNReal.ofReal L.rationalQuadraticSpaceMatrix.realPolarMatrix.det := by
-  letI : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
+  let : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
   have hrect := (measurePreserving_realFinitePolarMatrixMap L).measure_preimage
@@ -294,8 +294,8 @@ private theorem finitePolarDualDiscDenDilationAddSubgroup_le_denDilation
       fun i ↦ (y i : RationalFiniteAdele)) hz
   have hCx :
       (m * L.polarDeterminant.natAbs) • za =
-        L.rationalQuadraticSpaceMatrix.finiteAdelicPolarMatrix.mulVec x.1 := by
-    simpa [za, integralFiniteAdeleCoordinateNatDilation, nsmul_eq_mul] using hzval
+        L.rationalQuadraticSpaceMatrix.finiteAdelicPolarMatrix.mulVec x.1 :=
+    hzval
   rw [hC] at hCx
   change
     L.rationalQuadraticSpaceMatrix.finiteAdelicPolarMatrix.mulVec
@@ -374,7 +374,7 @@ local instance rationalFiniteAdeleCoordinateAddHaarMeasure_isAddLeftInvariant_du
     (d : ℕ) :
     Measure.IsAddLeftInvariant
       (rationalFiniteAdeleCoordinateAddHaarMeasure d) := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   refine ⟨fun z ↦ ?_⟩
   change Measure.map (fun x ↦ z + x)

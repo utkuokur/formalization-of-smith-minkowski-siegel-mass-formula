@@ -18,9 +18,10 @@ sign is replaced by one.  No local norm product, adelic measure,
 reference Haar measure, or Tamagawa theorem is used here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
-set_option maxRecDepth 2000
 
 open scoped Matrix
 open PositiveDefiniteIntegralLattice
@@ -81,7 +82,7 @@ theorem skewAdjointFixedRealBasis_det_formElementary
     simp
   rw [hv] at h
   simpa only [skewAdjointScalarExtensionFinBasis,
-    skewAdjointFixedFormElementaryDetScalar] using h
+    skewAdjointFixedFormElementaryDetScalar, eq_ratCast] using h
 
 /-- The source form-elementary real basis, with the same
 `Fin.castOrderIso` reindexing used by the real determinant of a
@@ -160,15 +161,16 @@ theorem
     (skewAdjointCongruenceForm_det_ne_zero F hdet W)
   have hABC := Module.Basis.det_mul_det A B C
   have hADC := Module.Basis.det_mul_det A D C
+  have hAB : skewAdjointRealCongruenceDetScalar F W = A.det B := by
+    have h : (fun i => e (skewAdjointRealLinearEquivSourceBasis F
+        (skewAdjointCongruenceForm F W) e i)) = ⇑B :=
+      funext fun i => (Module.Basis.map_apply _ _ i).symm
+    exact congrArg A.det h
   have hBC : B.det C =
       (skewAdjointFixedFormElementaryDetScalar F hF hdet : ℝ) := by
-    rw [show B.det C =
-        ((skewAdjointRealLinearEquivSourceBasis
-          F (skewAdjointCongruenceForm F W) e).map e.toLinearEquiv).det
-          ((skewAdjointRealLinearEquivSourceFormElementaryBasis
-            F hF hdet (skewAdjointCongruenceForm F W) e).map
-              e.toLinearEquiv) by rfl]
-    rw [Module.Basis.det_map_map]
+    rw [show C = (skewAdjointRealLinearEquivSourceFormElementaryBasis
+          F hF hdet (skewAdjointCongruenceForm F W) e).map e.toLinearEquiv from rfl,
+      Module.Basis.det_map_map]
     rw [show
         (skewAdjointRealLinearEquivSourceBasis
           F (skewAdjointCongruenceForm F W) e).det
@@ -181,11 +183,10 @@ theorem
   calc
     skewAdjointRealCongruenceDetScalar F W *
         (skewAdjointFixedFormElementaryDetScalar F hF hdet : ℝ) =
-      A.det B * B.det C := by
-        rw [hBC]
-        rfl
-    _ = A.det C := hABC
-    _ = A.det D * D.det C := hADC.symm
+      A.det B * B.det C := by rw [hAB, hBC]
+    -- `A` and `D` are bases of `↥L`, `B` and `C` of `↥L.toSubmodule` (two spellings of one
+    -- carrier); at reducible transparency they unify without unfolding the base-change bases.
+    _ = A.det D * D.det C := by with_reducible exact hABC.trans hADC.symm
     _ = (skewAdjointFixedFormElementaryDetScalar
           (skewAdjointCongruenceForm F W)
           (skewAdjointCongruenceForm_isSymm F hF W)
@@ -196,8 +197,8 @@ theorem
             (skewAdjointCongruenceForm F W)
             (skewAdjointCongruenceForm_isSymm F hF W)
             (skewAdjointCongruenceForm_det_ne_zero F hdet W) : ℝ) by
-        exact skewAdjointFixedRealBasis_det_formElementary _ _ _]
-      rfl
+        exact skewAdjointFixedRealBasis_det_formElementary _ _ _,
+        skewAdjointRealCongruenceFormElementaryDetScalar]
 
 /-- The positive-diagonal source elementary basis after square-root scaling,
 still indexed by the identity-form fixed tangent dimension. -/

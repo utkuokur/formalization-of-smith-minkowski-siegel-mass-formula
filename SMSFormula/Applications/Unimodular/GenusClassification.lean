@@ -15,8 +15,9 @@ theorem isLocallyIsometricAtInfinity_of_positiveDefinite {rank : ℕ}
     obtain ⟨root, hroot, hgram⟩ :=
       CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.mp model.form_posDef.isStrictlyPositive
     refine ⟨root, hroot, ?_⟩
-    simpa only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
-      using hgram
+    simp only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
+      at hgram
+    exact hgram
   obtain ⟨left, hleft, hleftGram⟩ := factor lattice
   obtain ⟨right, hright, hrightGram⟩ := factor reference
   refine ⟨right⁻¹ * left, (Matrix.isUnit_nonsing_inv_iff.mpr hright).mul hleft, ?_⟩

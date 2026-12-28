@@ -21,8 +21,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1200000
-set_option maxHeartbeats 3800000
 
 local instance retainedBaseOuterOrderDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -100,7 +98,6 @@ local instance retainedBaseOuterOrderIntegralSOTailBorelSpace
       (L.rationalQuadraticSpaceMatrix.FiniteAdelicSpecialOrthogonalIntegralTail S) :=
   Pi.borelSpace
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The fixed normalized Spin source is exactly the real chart
 source, the retained exceptional identity restriction, and the normalized
 integral Spin tail. -/
@@ -123,25 +120,18 @@ theorem cliffordGeneralSpinVerticalRetainedSpinSourceMeasure_eq_split
   let μE := V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure B
   let μT := V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B
   let CE := V.retainedSpinExceptionalIdentityCarrier B
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    let chart := V.realCliffordSpinCandidateIdentityChart
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe chart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
     let chart := V.realCliffordSpinCandidateIdentityChart
     rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact chart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite μE :=
+  let : SigmaFinite μE :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite B
-  letI : IsProbabilityMeasure μT :=
+  let : IsProbabilityMeasure μT :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability B
-  letI : IsFiniteMeasure μT := by infer_instance
-  letI : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
+  let : IsFiniteMeasure μT := by infer_instance
+  let : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
   unfold cliffordGeneralSpinVerticalRetainedSpinSourceMeasure
     RationalQuadraticSpaceMatrix.retainedSpinExceptionalTailIdentityCylinder
     RationalQuadraticSpaceMatrix.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
@@ -150,7 +140,6 @@ theorem cliffordGeneralSpinVerticalRetainedSpinSourceMeasure_eq_split
   rw [← Measure.prod_restrict (μ := μR) (ν := μE.prod μT), Measure.restrict_univ]
   rw [← Measure.prod_restrict (μ := μE) (ν := μT), Measure.restrict_univ]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A measurable parameter may remain inside the retained-base scalar/Spin
 integral.  Kernelization makes it legitimate to move that parameter across
 the normalized `SO` coordinate, after which the base-order tail theorem
@@ -189,7 +178,10 @@ theorem lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder_para
   let B := E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces
   let μSpin :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B
-  let μSO := V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure B
+  -- retyped: the measurable space of the `SO` tail found here differs from the one in the
+  -- type of the tail measure (two spellings of the local carriers)
+  let μSO : Measure (V.FiniteAdelicSpecialOrthogonalIntegralTail B) :=
+    V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure B
   let μScalar :=
     RationalQuadraticSpaceMatrix.rationalIdeleDifferentialNormalizedIntegralTailMeasure B
   let hA :=
@@ -199,15 +191,19 @@ theorem lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder_para
     (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S)
   let g := L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailLift E hA hO
   let kappa := L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO E hA hO
+  have : ProbabilityTheory.IsMarkovKernel kappa :=
+    L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_isMarkov E hA hO
   let μG := V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure E
-  letI : IsProbabilityMeasure μSpin :=
+  let : IsProbabilityMeasure μSpin :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability B
-  letI : IsFiniteMeasure μSpin := by infer_instance
-  letI : SigmaFinite μSpin := IsFiniteMeasure.toSigmaFinite _
-  letI : IsFiniteMeasure μSO := by infer_instance
-  letI : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
-  letI : IsFiniteMeasure μScalar := by infer_instance
-  letI : SigmaFinite μScalar := IsFiniteMeasure.toSigmaFinite _
+  let : IsFiniteMeasure μSpin := by infer_instance
+  let : SigmaFinite μSpin := IsFiniteMeasure.toSigmaFinite _
+  let : IsProbabilityMeasure μSO :=
+    V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure_isProbability B
+  let : IsFiniteMeasure μSO := by infer_instance
+  let : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
+  let : IsFiniteMeasure μScalar := by infer_instance
+  let : SigmaFinite μScalar := IsFiniteMeasure.toSigmaFinite _
   have htailJoint
       (q : V.FiniteAdelicSpecialOrthogonalIntegralTail B) :
       Measurable (fun z :
@@ -218,7 +214,7 @@ theorem lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder_para
             L.retainedIntegralSpinTailAction S z.2 v * g q v)) := by
     apply hf.comp
     exact measurable_snd.comp measurable_fst |>.prodMk
-      (measurable_pi_lambda _ fun v =>
+      (Measurable.of_eval fun v =>
         Measurable.subtype_mk
           (((continuous_subtype_val.measurable.comp
             ((V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom E v).measurable.comp
@@ -272,7 +268,7 @@ theorem lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder_para
         V.padicCliffordGeneralSpinHorizontalIntegralScalarHom E v (z.1 v) *
           L.retainedIntegralSpinTailAction S z.2 v * g q v)
     have hF : Measurable F := by
-      simpa only [Prod.fst, Prod.snd] using
+      exact
         (htailJoint q).comp
           (((measurable_fst.prodMk measurable_const).prodMk measurable_snd))
     have hswap :
@@ -290,7 +286,7 @@ theorem lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder_para
       fun a v =>
         V.padicCliffordGeneralSpinHorizontalIntegralScalarHom E v (a v) * g q v
     have htailMap : Measurable tailMap :=
-      measurable_pi_lambda _ fun v =>
+      Measurable.of_eval fun v =>
         measurable_mul_const (g q v) |>.comp
           ((V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom E v).measurable.comp
             (measurable_pi_apply v))
@@ -330,7 +326,7 @@ theorem lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder_para
       f (z.1.1.1, L.retainedIntegralSpinTailElement S z.1.2 * z.2)) := by
     apply hf.comp
     exact (measurable_fst.comp (measurable_fst.comp measurable_fst)).prodMk
-      (measurable_pi_lambda _ fun v =>
+      (Measurable.of_eval fun v =>
         Measurable.subtype_mk
           ((continuous_subtype_val.measurable.comp
             ((measurable_pi_apply v).comp
@@ -388,10 +384,9 @@ theorem lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder_para
     _ = ∫⁻ p, ∫⁻ w, f (p, w) ∂μG ∂ρ := by
       apply lintegral_congr
       intro p
-      simpa only [H, V, E, B, μSpin, μSO, μScalar, g, μG] using
-        L.lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder S
-          (fun w => f (p, w))
-          (hf.comp (measurable_const.prodMk measurable_id))
+      exact L.lintegral_retainedIntegralScalarSpinTail_centralFiberBind_baseOrder S
+        (fun w => f (p, w))
+        (hf.comp (measurable_const.prodMk measurable_id))
 
 end PositiveDefiniteIntegralLattice
 

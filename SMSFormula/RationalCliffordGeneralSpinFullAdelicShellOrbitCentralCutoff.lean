@@ -27,7 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 300000
 
 local instance orbitCentralCutoffInfiniteT2Space :
     T2Space RationalInfiniteAdele :=

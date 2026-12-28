@@ -40,8 +40,8 @@ theorem rationalIdeleDyadicPlace_mem_cliffordSpinCandidateOddUnimodularBadPlaces
       V.cliffordSpinCandidateOddUnimodularBadPlaces := by
   rw [RationalQuadraticSpaceMatrix.mem_cliffordSpinCandidateOddUnimodularBadPlaces_iff]
   have hv : (Rat.HeightOneSpectrum.primesEquiv
-      RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace).1 = 2 := by
-    simp [RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace]
+      RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace).1 = 2 :=
+    congrArg Subtype.val (Rat.HeightOneSpectrum.primesEquiv.apply_symm_apply ⟨2, Nat.prime_two⟩)
   rw [hv, Rat.matrixPairBadPrimeSet, Nat.mem_primeFactors]
   refine ⟨Nat.prime_two, ?_, ?_⟩
   · unfold Rat.matrixPairBadPrimeSupportNat
@@ -128,7 +128,7 @@ theorem capstone_haunit_self (v : IsDedekindDomain.HeightOneSpectrum ℤ)
         (Units.map (algebraMap ℚ RationalFiniteAdele).toMonoidHom
           (Units.mk0 (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx)) ∈
       padicIntegralUnitsSubgroup (Rat.HeightOneSpectrum.primesEquiv v).1 := by
-  haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
+  have : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
   have hvB : v ∉ P.lowerSpace.lastExtensionHorizontalBadPlaces
       (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx :=

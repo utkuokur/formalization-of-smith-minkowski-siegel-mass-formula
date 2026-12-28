@@ -219,7 +219,7 @@ theorem exists_orthogonalUniversalIndependentRelationDifferential_rightInverse :
               (V.form_symm.map
                 (algebraMap ℚ V.orthogonalCoordinateRing))).comp g =
         LinearMap.id := by
-  letI : Invertible (2 : V.orthogonalCoordinateRing) :=
+  let : Invertible (2 : V.orthogonalCoordinateRing) :=
     Invertible.copy
       (Invertible.map (algebraMap ℚ V.orthogonalCoordinateRing) (2 : ℚ))
       (2 : V.orthogonalCoordinateRing)

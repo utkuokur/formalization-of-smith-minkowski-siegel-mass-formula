@@ -35,7 +35,7 @@ theorem _root_.Matrix.PosDef.exists_pos_mul_sum_sq_le
       have hcompact : IsCompact {v : Fin n → ℝ | (∑ i, v i ^ 2) = 1} := by
         refine Metric.isCompact_iff_isClosed_bounded.mpr ?_
         exact ⟨isClosed_eq
-            (continuous_finset_sum _ fun _ _ => Continuous.pow (continuous_apply _) _)
+            (continuous_finsetSum _ fun _ _ => Continuous.pow (continuous_apply _) _)
             continuous_const,
           isBounded_iff_forall_norm_le.mpr ⟨1, by
             rintro v (hv : ∑ i, v i ^ 2 = 1)
@@ -74,7 +74,7 @@ theorem _root_.Matrix.PosDef.exists_pos_mul_sum_sq_le
       have hN_nonneg : 0 ≤ N := Finset.sum_nonneg fun _ _ => sq_nonneg _
       have hN_pos : 0 < N := by
         exact lt_of_le_of_ne hN_nonneg <| Ne.symm <| by
-          contrapose! hv
+          contrapose hv
           ext i
           simp_all +decide [N, Finset.sum_eq_zero_iff_of_nonneg, sq_nonneg]
       have hunit : (∑ i, (v i / Real.sqrt N) ^ 2) = 1 := by
@@ -126,7 +126,7 @@ theorem summable_int_gaussian_of_posReal
       (fun x : ℝ => Complex.exp (-Real.pi * (a : ℂ) * (x : ℂ) ^ 2))
           =O[cocompact ℝ] (fun x : ℝ => |x| ^ (-2 : ℝ)) := by
     convert (isLittleO_exp_neg_mul_sq_cocompact hpi (-2)).isBigO using 1
-    all_goals simp [mul_assoc]
+    simp [mul_assoc]
   exact summable_of_isBigO
     (Real.summable_abs_int_rpow (by norm_num))
     (hdecay.comp_tendsto Int.tendsto_coe_cofinite)
@@ -182,7 +182,7 @@ theorem summable_fin_coordinate_product
     Summable (fun x : Fin n → α => ∏ i, f (x i)) := by
   induction n with
   | zero =>
-      apply summable_of_finite_support
+      apply summable_of_hasFiniteSupport
       exact Set.toFinite _
   | succ n ih =>
       let e : (Fin (n + 1) → α) ≃ α × (Fin n → α) :=
@@ -316,7 +316,7 @@ theorem norm_schurDualGaussianFamilyOfRealLinear
         ‖shiftedMatrixGaussianSummand (sumInrSchurComplement S)
           (a : ℂ) 0 u‖ := by
   rw [schurDualGaussianFamilyOfRealLinear, norm_mul]
-  congr 1
+  refine congrArg₂ (· * ·) ?_ ?_
   · rw [Complex.norm_exp, Complex.norm_exp]
     congr 1
     simp [pureImaginaryLinear, div_eq_mul_inv, pow_two, Complex.mul_re,

@@ -15,6 +15,8 @@ This module proves only equivalences with that identity.  It does not prove
 the identity or construct the required dyadic finite correspondence.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -42,7 +44,7 @@ theorem
               Module.finrank ℚ
                 (skewAdjointMatricesLieSubalgebra
                   L.rationalFormMatrix)))⁻¹) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [
     L.skewAdjointPadicCoordinateMeasure_densityCongruenceSourceAmbientSet_eq_comparisonNorm_mul_formCoordinateMeasure
       localPadicSpecialOrthogonalDifferentialDyadicPrime,
@@ -82,7 +84,7 @@ theorem
           (associatedBilinearDualQuotientCount L 2
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 2) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_dyadicCoordinateMass,
     L.skewAdjointPadicCoordinateMeasure_dyadicDensityCongruenceSourceAmbientSet_eq_comparisonNorm_mul_residueImage_ncard_mul_inv_pow]
@@ -133,7 +135,7 @@ theorem
           associatedBilinearDualQuotientCount L 2
             (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
               2) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   simpa only [zero_mul, pow_zero, one_mul, add_zero] using
     ENNReal.dyadic_residue_cardinality_iff
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2)

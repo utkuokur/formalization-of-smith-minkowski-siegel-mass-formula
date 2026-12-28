@@ -29,8 +29,6 @@ local instance horizontalAmbientFiberRestrictionFullGSpinMeasurableSpace :
 local instance horizontalAmbientFiberRestrictionFullGSpinBorelSpace :
     BorelSpace V.FullAdelicCliffordGeneralSpinGroup := ⟨rfl⟩
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-- The literal full central orbit is measurable. -/
 theorem measurable_cliffordGeneralSpinHorizontalFullCentralOrbit

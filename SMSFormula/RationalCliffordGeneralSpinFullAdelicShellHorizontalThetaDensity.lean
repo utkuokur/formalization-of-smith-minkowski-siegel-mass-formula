@@ -1,4 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellHorizontalThetaCutoff
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # Identifying the horizontal theta density with the weighted raw shell bind
@@ -79,7 +80,7 @@ noncomputable local instance horizontalThetaDensityCountable
         |>.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup) ⧸
           W.nonisotropicLastComplementGeneralSpinDiagonalImage a ha) := by
   let V := W.nonisotropicLastExtension a ha
-  letI : Countable V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
+  let : Countable V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   exact Function.Surjective.countable
     (f := QuotientGroup.mk) Quotient.mk_surjective
@@ -199,7 +200,7 @@ private theorem lintegral_fullAdelicHorizontalGSpin_transform_eq_self
           |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure) := by
   let V := W.nonisotropicLastExtension a ha
   let muG := V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure
-  letI : Measure.IsMulLeftInvariant muG :=
+  let : Measure.IsMulLeftInvariant muG :=
     (V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
       |>.toIsMulLeftInvariant)
   have hinv : Measure.map
@@ -351,7 +352,7 @@ theorem fullAdelicNonisotropicLastShellHorizontal_withDensity_thetaOrbitSum_eq_w
       Measurable (W.fullAdelicNonisotropicLastShellThetaOrbitSum a ha phi) :=
     by
       unfold fullAdelicNonisotropicLastShellThetaOrbitSum
-      apply Measurable.ennreal_tsum
+      apply Measurable.tsum
       intro xi
       rw [show xi = QuotientGroup.mk (Quot.out xi) by
         exact (Quot.out_eq xi).symm]
@@ -400,12 +401,6 @@ theorem fullAdelicNonisotropicLastShellHorizontal_withDensity_thetaOrbitSum_eq_w
         unfold fullAdelicNonisotropicLastShellThetaOrbitSum density
         apply tsum_congr
         intro xi
-        change phi (orbit (z⁻¹ *
-            ((Quot.out xi :
-              V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup) :
-              V.FullAdelicCliffordGeneralSpinGroup))) =
-          phi (W.fullAdelicNonisotropicLastRationalShellCosetInvOrbit
-            a ha z xi)
         congr 1
         have hm :=
           W.fullAdelicNonisotropicLastRationalShellCosetInvOrbit_mk

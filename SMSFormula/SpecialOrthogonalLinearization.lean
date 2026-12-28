@@ -24,6 +24,8 @@ The finite-order (`ContDiff`) versions of the identity zero-fiber charts are in 
 module `SMSFormula.SpecialOrthogonalLinearizationContDiff`; no production result uses them.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix
 
 namespace Matrix
@@ -39,11 +41,11 @@ open Filter
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K]
 
 noncomputable local instance : CompleteSpace (Matrix ι ι K) :=
-  FiniteDimensional.complete K _
+  FiniteDimensional.completeSpace K _
 
 noncomputable local instance :
     CompleteSpace (symmetricMatricesSubmodule (R := K) (ι := ι)) :=
-  FiniteDimensional.complete K _
+  FiniteDimensional.completeSpace K _
 
 /-- Matrix transpose as a continuous linear map for the operator norm. -/
 noncomputable def transposeContinuousLinearMap :
@@ -73,7 +75,6 @@ theorem skewAdjointOperatorContinuousLinearMap_apply (F X : Matrix ι ι K) :
     skewAdjointOperatorContinuousLinearMap F X = Xᵀ * F + F * X :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Over every complete nontrivially normed field, the Fréchet derivative at
 the identity of the form-preserving constraint is the skew-adjoint operator. -/
 theorem hasFDerivAt_formPreservingConstraint_one (F : Matrix ι ι K) :
@@ -81,14 +82,12 @@ theorem hasFDerivAt_formPreservingConstraint_one (F : Matrix ι ι K) :
       (skewAdjointOperatorContinuousLinearMap F) 1 := by
   have htranspose : HasFDerivAt (fun g : Matrix ι ι K ↦ gᵀ)
       transposeContinuousLinearMap 1 := by
-    simpa [transposeContinuousLinearMap] using
-      (transposeContinuousLinearMap (K := K) (ι := ι)).hasFDerivAt
-  convert ((htranspose.mul_const' F).mul' (hasFDerivAt_id 1)).sub_const F using 1
-  ext X i j
-  simp [skewAdjointOperatorContinuousLinearMap_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, add_comm]
+    exact (transposeContinuousLinearMap (K := K) (ι := ι)).hasFDerivAt
+  refine (((htranspose.mul_const' F).mul' (hasFDerivAt_id 1)).sub_const F).congr_fderiv
+    (ContinuousLinearMap.ext fun X => ?_)
+  change (1ᵀ * F) * X + Xᵀ * F * 1 = Xᵀ * F + F * X
+  simp [add_comm]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The form-preserving constraint is strictly Fréchet differentiable at the
 identity, with derivative the skew-adjoint operator. -/
 theorem hasStrictFDerivAt_formPreservingConstraint_one (F : Matrix ι ι K) :
@@ -96,12 +95,11 @@ theorem hasStrictFDerivAt_formPreservingConstraint_one (F : Matrix ι ι K) :
       (skewAdjointOperatorContinuousLinearMap F) 1 := by
   have htranspose : HasStrictFDerivAt (fun g : Matrix ι ι K ↦ gᵀ)
       transposeContinuousLinearMap 1 := by
-    simpa [transposeContinuousLinearMap] using
-      (transposeContinuousLinearMap (K := K) (ι := ι)).hasStrictFDerivAt
-  convert ((htranspose.mul_const' F).mul' (hasStrictFDerivAt_id 1)).sub_const F using 1
-  ext X i j
-  simp [skewAdjointOperatorContinuousLinearMap_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, add_comm]
+    exact (transposeContinuousLinearMap (K := K) (ι := ι)).hasStrictFDerivAt
+  refine (((htranspose.mul_const' F).mul' (hasStrictFDerivAt_id 1)).sub_const F).congr_fderiv
+    (ContinuousLinearMap.ext fun X => ?_)
+  change (1ᵀ * F) * X + Xᵀ * F * 1 = Xᵀ * F + F * X
+  simp [add_comm]
 
 omit [CompleteSpace K] in
 /-- A Leibniz-formula bound used to make the determinant alternating map
@@ -118,7 +116,7 @@ theorem norm_det_le_card_perm_mul_prod_row_norm (M : Matrix ι ι K) :
       have hsign (z : K) : ‖Equiv.Perm.sign σ • z‖ = ‖z‖ := by
         rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h] <;> simp
       rw [hsign, norm_prod]
-      refine Finset.prod_le_prod (fun i hi ↦ norm_nonneg _) ?_
+      refine Finset.prod_le_prod₀ (fun i hi ↦ norm_nonneg _) ?_
       intro i hi
       exact norm_le_pi_norm (M (σ i)) i
     _ = ∑ _σ : Equiv.Perm ι, ∏ i, ‖M i‖ := by
@@ -151,40 +149,47 @@ theorem traceContinuousLinearMap_apply (M : Matrix ι ι K) :
 
 omit [CompleteSpace K] in
 private theorem det_updateRow_one (X : Matrix ι ι K) (i : ι) :
-    Matrix.det (Function.update (1 : Matrix ι ι K) i (X i)) = X i i := by
-  rw [show Function.update (1 : Matrix ι ι K) i (X i) =
-      (1 : Matrix ι ι K).updateRow i (∑ k, (X i k) • (1 : Matrix ι ι K) k) by
-    ext j k
-    by_cases hji : j = i
-    · subst j
-      simpa [Matrix.mul_apply] using
-        (congrArg (fun M : Matrix ι ι K ↦ M i k) (Matrix.mul_one X)).symm
-    · simp [hji]]
-  rw [det_updateRow_sum, det_one]
-  simp
+    ((1 : Matrix ι ι K).updateRow i (X i)).det = X i i := by
+  calc ((1 : Matrix ι ι K).updateRow i (X i)).det
+      = ((1 : Matrix ι ι K).updateRow i (∑ k, (X i k) • (1 : Matrix ι ι K) k)).det := by
+        congr 2
+        ext k
+        simp [Matrix.one_apply]
+    _ = X i i := by
+        rw [det_updateRow_sum, det_one]
+        simp
+
+/-- `Matrix.of.symm` as a continuous linear map: it lets the derivative of the row-multilinear
+determinant on `ι → ι → K` be read on `Matrix ι ι K`. -/
+private noncomputable def ofSymmContinuousLinearMap : Matrix ι ι K →L[K] (ι → ι → K) :=
+  LinearMap.toContinuousLinearMap (ofLinearEquiv (m := ι) (n := ι) (α := K) K).symm.toLinearMap
 
 /-- The Fréchet derivative of matrix determinant at the identity is trace. -/
 theorem hasFDerivAt_det_one :
     HasFDerivAt (det : Matrix ι ι K → K) traceContinuousLinearMap 1 := by
-  convert (detRowContinuousAlternatingMap (K := K) (ι := ι)).toContinuousMultilinearMap
-    |>.hasFDerivAt (1 : Matrix ι ι K) using 1
-  ext X
-  rw [traceContinuousLinearMap_apply]
+  let e : Matrix ι ι K →L[K] (ι → ι → K) := ofSymmContinuousLinearMap
+  have h := ((detRowContinuousAlternatingMap (K := K) (ι := ι)).toContinuousMultilinearMap.hasFDerivAt
+    (e 1)).comp (1 : Matrix ι ι K) e.hasFDerivAt
+  have hf : (detRowContinuousAlternatingMap (K := K) (ι := ι)).toContinuousMultilinearMap ∘ e =
+      (det : Matrix ι ι K → K) :=
+    rfl
+  rw [hf] at h
+  refine h.congr_fderiv (ContinuousLinearMap.ext fun X ↦ ?_)
   calc
-    X.trace = ∑ i, detRowContinuousAlternatingMap
-        (Function.update (1 : Matrix ι ι K) i (X i)) := by
-      simp only [detRowContinuousAlternatingMap_apply, det_updateRow_one]
-      rfl
-    _ = _ := (ContinuousMultilinearMap.linearDeriv_apply
-      (f := (detRowContinuousAlternatingMap (K := K) (ι := ι)).toContinuousMultilinearMap)
-      (x := (1 : Matrix ι ι K)) (y := X)).symm
+    _ = (detRowContinuousAlternatingMap (K := K) (ι := ι)).toContinuousMultilinearMap.linearDeriv
+        (e 1) (e X) := rfl
+    _ = ∑ i, (detRowContinuousAlternatingMap (K := K) (ι := ι)).toContinuousMultilinearMap
+        (Function.update (e 1) i (e X i)) := ContinuousMultilinearMap.linearDeriv_apply _ _ _
+    _ = ∑ i, ((1 : Matrix ι ι K).updateRow i (X i)).det := rfl
+    _ = ∑ i, X i i := Finset.sum_congr rfl fun i _ ↦ det_updateRow_one X i
+    _ = traceContinuousLinearMap X := rfl
 
 /-- The Fréchet derivative of the determinant-one constraint at the identity
 is trace. -/
 theorem hasFDerivAt_determinantOneConstraint_one :
     HasFDerivAt (determinantOneConstraint : Matrix ι ι K → K)
       traceContinuousLinearMap 1 := by
-  convert (hasFDerivAt_det_one (K := K) (ι := ι)).sub_const 1 using 1
+  exact (hasFDerivAt_det_one (K := K) (ι := ι)).sub_const 1
 
 /-- The paired equations cutting out determinant-one form-preserving matrices
 inside the ambient matrix space. -/
@@ -283,16 +288,13 @@ theorem coe_symmetricSkewAdjointOperatorContinuousLinearMap_apply
       skewAdjointOperator F X :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The symmetric-valued form constraint is strictly Fréchet differentiable
 at the identity, with the restricted skew-adjoint derivative. -/
 theorem hasStrictFDerivAt_symmetricFormPreservingConstraint_one
     (F : Matrix ι ι K) (hF : F.IsSymm) :
     HasStrictFDerivAt (symmetricFormPreservingConstraint F hF)
       (symmetricSkewAdjointOperatorContinuousLinearMap F hF) 1 := by
-  constructor
-  rw [Asymptotics.isLittleOTVS_iff_isLittleO, Asymptotics.isLittleO_iff]
-  intro c hc
+  refine ⟨Asymptotics.isLittleOTVS_iff_isLittleO.2 (Asymptotics.isLittleO_iff.2 fun c hc => ?_)⟩
   filter_upwards [
     (hasStrictFDerivAt_formPreservingConstraint_one F).isLittleO.bound hc] with p hp
   change ‖((symmetricFormPreservingConstraint F hF p.1 -
@@ -413,15 +415,16 @@ theorem one_mem_symmetricFormPreservingIdentityChart_source
       (symmetricSkewAdjointOperator_range_eq_top F hF hdet hchar)
       (symmetricSkewAdjointOperator_ker_closedComplemented F hF)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The chart sends the matrix identity to the two zero coordinates. -/
 @[simp]
 theorem symmetricFormPreservingIdentityChart_one
     (F : Matrix ι ι K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) :
     symmetricFormPreservingIdentityChart F hF hdet hchar 1 = (0, 0) := by
-  rw [symmetricFormPreservingIdentityChart]
-  rw [HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented_self]
+  refine ((hasStrictFDerivAt_symmetricFormPreservingConstraint_one F hF)
+    |>.implicitToOpenPartialHomeomorphOfComplemented_self
+      (symmetricSkewAdjointOperator_range_eq_top F hF hdet hchar)
+      (symmetricSkewAdjointOperator_ker_closedComplemented F hF)).trans ?_
   apply Prod.ext
   · apply Subtype.ext
     simp
@@ -637,7 +640,7 @@ noncomputable def specialOrthogonalIdentityZeroFiberHomeomorph
     specialOrthogonalIdentityZeroFiber F hF hdet hchar ≃ₜ
       specialOrthogonalIdentityKernelNeighborhood F hF hdet hchar :=
   ((symmetricFormPreservingDetOneIdentityChart F hF hdet hchar)
-    |>.homeomorphOfImageSubsetSource (fun _ hg ↦ hg.1)
+    |>.homeomorphOfImageSubsetSource (fun _ hg ↦ by exact hg.1)
       (image_specialOrthogonalIdentityZeroFiber F hF hdet hchar)).trans
     (specialOrthogonalIdentityProductZeroSliceHomeomorph F hF hdet hchar)
 
@@ -691,7 +694,7 @@ theorem coe_symmetricSkewAdjointOperatorKerContinuousLinearEquiv_apply
 
 /-- The skew-adjoint coordinates available in the local special-orthogonal
 identity chart. -/
-def specialOrthogonalIdentitySkewAdjointNeighborhood
+noncomputable def specialOrthogonalIdentitySkewAdjointNeighborhood
     (F : Matrix ι ι K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) :
     Set ((skewAdjointMatricesLieSubalgebra F).toSubmodule) :=
@@ -837,17 +840,18 @@ open scoped Matrix.Norms.Operator Topology ContDiff
 variable {K : Type*} [RCLike K]
 
 noncomputable local instance : CompleteSpace (Matrix ι ι K) :=
-  FiniteDimensional.complete K _
+  FiniteDimensional.completeSpace K _
 
 noncomputable local instance :
     CompleteSpace (symmetricMatricesSubmodule (R := K) (ι := ι)) :=
-  FiniteDimensional.complete K _
+  FiniteDimensional.completeSpace K _
 
 /-- Over a real or complex scalar field, the symmetric-valued form constraint
 has maximal global `ContDiff` regularity. -/
 theorem contDiff_symmetricFormPreservingConstraint
     (F : Matrix ι ι K) (hF : F.IsSymm) :
     ContDiff K ⊤ (symmetricFormPreservingConstraint F hF) := by
+  have : PolynormableSpace K (Matrix ι ι K) := inferInstanceAs (PolynormableSpace K (ι → ι → K))
   let hcomp : (symmetricMatricesSubmodule (R := K) (ι := ι)).ClosedComplemented :=
     Submodule.ClosedComplemented.of_finiteDimensional _
   let p : Matrix ι ι K →L[K]
@@ -905,7 +909,8 @@ theorem contDiffAt_symmetricFormPreservingIdentityChart_symm_zero
     simp [coe_symmetricFormPreservingConstraint_apply]
   change ContDiffAt K ⊤ φ.toOpenPartialHomeomorph.symm (0, 0)
   convert h using 1
-  simp [φ, hzero, HasStrictFDerivAt.implicitFunctionDataOfComplemented]
+  · rfl
+  · simp [φ, hzero, HasStrictFDerivAt.implicitFunctionDataOfComplemented]
 
 /-- The real or complex identity-chart inverse is smooth on one open
 neighborhood of zero contained in the chart target. The existing
@@ -1149,9 +1154,8 @@ theorem hasFDerivAt_specialOrthogonalSmoothIdentityInverseCoordinate_zero
     hasFDerivAt_symmetricFormPreservingSmoothDetOneIdentityChart_symm_zero
       F hF hdet hchar
   have hcomp := hchart.comp 0 e.symm.hasFDerivAt
-  convert hcomp using 1
+  convert hcomp using 1 <;> rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Along a skew-adjoint line through the identity, the forward chart
 coordinate is exactly the supplied tangent vector. -/
 theorem specialOrthogonalSmoothIdentityForwardCoordinate_one_add
@@ -1197,9 +1201,8 @@ theorem specialOrthogonalSmoothIdentityForwardCoordinate_one_add
     symmetricFormPreservingIdentityChart F hF hdet hchar =
       hf.implicitToOpenPartialHomeomorphOfComplemented
         (symmetricFormPreservingConstraint F hF)
-        (symmetricSkewAdjointOperatorContinuousLinearMap F hF) hf' hker from rfl,
-    himp]
-  exact e.apply_symm_apply X
+        (symmetricSkewAdjointOperatorContinuousLinearMap F hF) hf' hker from rfl]
+  exact (congrArg (fun z => e z.2) himp).trans (e.apply_symm_apply X)
 
 /-- The constant derivative of the ambient forward skew-adjoint coordinate:
 project to the complemented kernel, then identify that kernel with the
@@ -1213,7 +1216,6 @@ noncomputable def specialOrthogonalSmoothIdentityForwardCoordinateDerivative
       (Classical.choose
         (symmetricSkewAdjointOperator_ker_closedComplemented F hF))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The ambient forward skew-adjoint coordinate has its explicit constant
 derivative at every matrix. -/
 theorem hasFDerivAt_specialOrthogonalSmoothIdentityForwardCoordinate
@@ -1233,16 +1235,7 @@ theorem hasFDerivAt_specialOrthogonalSmoothIdentityForwardCoordinate
       symmetricSkewAdjointOperatorKerContinuousLinearEquiv F hF
         (symmetricFormPreservingSmoothDetOneIdentityChart
           F hF hdet hchar q).snd) =
-      fun q => e (p (q - 1)) by
-    funext q
-    simp only [symmetricFormPreservingSmoothDetOneIdentityChart,
-      OpenPartialHomeomorph.coe_restrOpen,
-      symmetricFormPreservingSmoothIdentityChart,
-      OpenPartialHomeomorph.symm_symm,
-      OpenPartialHomeomorph.coe_restrOpen_symm,
-      symmetricFormPreservingIdentityChart,
-      HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented_apply,
-      e, p]]
+      fun q => e (p (q - 1)) from rfl]
   exact e.hasFDerivAt.comp q
     (p.hasFDerivAt.comp q ((hasFDerivAt_id q).sub_const 1))
 
@@ -1461,13 +1454,13 @@ noncomputable def specialOrthogonalSmoothIdentityZeroFiberHomeomorph
     specialOrthogonalSmoothIdentityZeroFiber F hF hdet hchar ≃ₜ
       specialOrthogonalSmoothIdentityKernelNeighborhood F hF hdet hchar :=
   ((symmetricFormPreservingSmoothDetOneIdentityChart F hF hdet hchar)
-    |>.homeomorphOfImageSubsetSource (fun _ hg ↦ hg.1)
+    |>.homeomorphOfImageSubsetSource (fun _ hg ↦ by exact hg.1)
       (image_specialOrthogonalSmoothIdentityZeroFiber F hF hdet hchar)).trans
     (specialOrthogonalSmoothIdentityProductZeroSliceHomeomorph
       F hF hdet hchar)
 
 /-- The common smooth skew-adjoint coordinate neighborhood at the identity. -/
-def specialOrthogonalSmoothIdentitySkewAdjointNeighborhood
+noncomputable def specialOrthogonalSmoothIdentitySkewAdjointNeighborhood
     (F : Matrix ι ι K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) :
     Set ((skewAdjointMatricesLieSubalgebra F).toSubmodule) :=
@@ -1555,7 +1548,7 @@ theorem contDiffOn_infty_specialOrthogonalSmoothIdentityZeroFiberCoordinate_symm
       (symmetricSkewAdjointOperatorKerContinuousLinearEquiv
         F hF).symm.contDiff).contDiffOn
   · rintro y ⟨x, hx, rfl⟩
-    simpa using hx
+    simpa [specialOrthogonalSmoothIdentityKernelNeighborhood] using hx
 
 /-- The open identity neighborhood in the matrix-valued special-orthogonal
 carrier cut out by the common smooth zero-fiber chart source. -/

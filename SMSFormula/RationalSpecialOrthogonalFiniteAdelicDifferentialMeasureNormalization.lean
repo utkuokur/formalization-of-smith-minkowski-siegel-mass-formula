@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 400000
 
 local instance finiteAdelicDifferentialNormalizationFiniteGroupMeasurableSpace
     (V : RationalQuadraticSpaceMatrix n) :
@@ -43,22 +41,22 @@ countable. -/
 noncomputable instance finiteAdelicSpecialOrthogonalGroupSecondCountableTopology
     (V : RationalQuadraticSpaceMatrix n) :
     SecondCountableTopology V.FiniteAdelicSpecialOrthogonalGroup := by
-  letI : SecondCountableTopology (Fin n → RationalFiniteAdele) :=
+  let : SecondCountableTopology (Fin n → RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele)ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele ×
         (Matrix (Fin n) (Fin n) RationalFiniteAdele)ᵐᵒᵖ) :=
     inferInstance
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
-  letI : SecondCountableTopology V.finiteAdelicOrthogonalMatrixSubgroup :=
+  let : SecondCountableTopology V.finiteAdelicOrthogonalMatrixSubgroup :=
     TopologicalSpace.secondCountableTopology_induced
       V.finiteAdelicOrthogonalMatrixSubgroup
       (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ

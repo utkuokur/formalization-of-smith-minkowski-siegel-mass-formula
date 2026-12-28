@@ -15,6 +15,8 @@ This module does not identify the residue image of a density-congruence source
 with any stabilizer-reduction or associated-bilinear carrier.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

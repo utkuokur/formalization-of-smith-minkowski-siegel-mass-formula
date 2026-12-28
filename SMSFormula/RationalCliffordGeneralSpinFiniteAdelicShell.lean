@@ -32,8 +32,6 @@ local instance finiteAdelicBlockShellPrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- At one certified good place, an integral local coordinate of a finite-
 adelic block-shell point has an integral intrinsic GSpin lift. -/
@@ -103,7 +101,7 @@ theorem exists_integral_heightOne_nonisotropicLastShellOrbitMap_eq
       exact (finiteAdelicCliffordGeneralSpinHeightOneAlgHom v).commutes a |>.symm
     rw [hxa]
     exact Units.isUnit au
-  letI : NeZero (P.unimodularForm.orthogonalUnimodularForm xInt hxUnit).rank :=
+  let : NeZero (P.unimodularForm.orthogonalUnimodularForm xInt hxUnit).rank :=
     ⟨by
       have hr := P.unimodularForm.orthogonalUnimodularForm_rank_add_one
         xInt hxUnit
@@ -199,15 +197,15 @@ theorem CliffordGeneralSpinIntrinsicPoint.finiteAdelic_nonisotropicLastShellOrbi
   let z := V.finiteAdelicCliffordGeneralSpinRestrictedFamilyAssembly x
   refine ⟨z, Subtype.ext ?_⟩
   funext i
-  ext v
+  ext v : 1
   apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
   let f := finiteAdelicCliffordGeneralSpinHeightOneAlgHom v
   have hzComponent := congrFun
     (V.finiteAdelicCliffordGeneralSpinHeightOneComponents_assembly x) v
   have hzLocal :
       V.finiteAdelicCliffordGeneralSpinHeightOneComponentHom v z =
-        localLift v := by
-    simpa only [z, x] using hzComponent
+        localLift v :=
+    hzComponent
   have hnaturality := congrArg Subtype.val
     (CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap_naturality
       W a ha f z)

@@ -28,14 +28,14 @@ variable {K D : Type u} [Field K] [IsAlgClosed K]
 algebraically closed field is the kernel of a point valued in that field. -/
 theorem exists_algHom_ker_eq (M : Ideal D) (hM : M.IsMaximal) :
     ∃ φ : D →ₐ[K] K, RingHom.ker φ.toRingHom = M := by
-  letI : M.IsMaximal := hM
-  letI : Field (D ⧸ M) := Ideal.Quotient.field M
-  letI : Algebra.FiniteType K (D ⧸ M) :=
+  let : M.IsMaximal := hM
+  let : Field (D ⧸ M) := Ideal.Quotient.field M
+  let : Algebra.FiniteType K (D ⧸ M) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K M)
       (Ideal.Quotient.mkₐ_surjective K M)
-  letI : Module.Finite K (D ⧸ M) :=
+  let : Module.Finite K (D ⧸ M) :=
     finite_of_finite_type_of_isJacobsonRing K (D ⧸ M)
-  letI : Algebra.IsAlgebraic K (D ⧸ M) :=
+  let : Algebra.IsAlgebraic K (D ⧸ M) :=
     Algebra.IsAlgebraic.of_finite K (D ⧸ M)
   let ψ : D ⧸ M →ₐ[K] K := IsAlgClosed.lift
   refine ⟨ψ.comp (Ideal.Quotient.mkₐ K M), ?_⟩
@@ -54,22 +54,22 @@ algebraically closed field contains a point valued in that field. -/
 theorem exists_algHom_apply_ne_zero_of_not_isNilpotent
     (x : D) (hx : ¬ IsNilpotent x) :
     ∃ φ : D →ₐ[K] K, φ x ≠ 0 := by
-  letI : IsJacobsonRing D := isJacobsonRing_of_finiteType (A := K) (B := D)
+  let : IsJacobsonRing D := isJacobsonRing_of_finiteType (A := K) (B := D)
   have hxnil : x ∉ nilradical D := by
     simpa only [mem_nilradical] using hx
   have hrad : (nilradical D).IsRadical := by
-    simpa only [nilradical] using Ideal.radical_isRadical (⊥ : Ideal D)
+    exact Ideal.radical_isRadical (0 : Ideal D)
   obtain ⟨M, ⟨_, hM⟩, hxM⟩ :=
     Ideal.eq_jacobson_iff_notMem.mp
       (IsJacobsonRing.out (R := D) inferInstance hrad) x hxnil
-  letI : M.IsMaximal := hM
-  letI : Field (D ⧸ M) := Ideal.Quotient.field M
-  letI : Algebra.FiniteType K (D ⧸ M) :=
+  let : M.IsMaximal := hM
+  let : Field (D ⧸ M) := Ideal.Quotient.field M
+  let : Algebra.FiniteType K (D ⧸ M) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K M)
       (Ideal.Quotient.mkₐ_surjective K M)
-  letI : Module.Finite K (D ⧸ M) :=
+  let : Module.Finite K (D ⧸ M) :=
     finite_of_finite_type_of_isJacobsonRing K (D ⧸ M)
-  letI : Algebra.IsAlgebraic K (D ⧸ M) :=
+  let : Algebra.IsAlgebraic K (D ⧸ M) :=
     Algebra.IsAlgebraic.of_finite K (D ⧸ M)
   let ψ : D ⧸ M →ₐ[K] K := IsAlgClosed.lift
   refine ⟨ψ.comp (Ideal.Quotient.mkₐ K M), ?_⟩
@@ -91,22 +91,22 @@ theorem exists_algHom_algebraicClosure_apply_ne_zero_of_not_isNilpotent
     [Algebra.FiniteType K D]
     (x : D) (hx : ¬ IsNilpotent x) :
     ∃ φ : D →ₐ[K] AlgebraicClosure K, φ x ≠ 0 := by
-  letI : IsJacobsonRing D := isJacobsonRing_of_finiteType (A := K) (B := D)
+  let : IsJacobsonRing D := isJacobsonRing_of_finiteType (A := K) (B := D)
   have hxnil : x ∉ nilradical D := by
     simpa only [mem_nilradical] using hx
   have hrad : (nilradical D).IsRadical := by
-    simpa only [nilradical] using Ideal.radical_isRadical (⊥ : Ideal D)
+    exact Ideal.radical_isRadical (0 : Ideal D)
   obtain ⟨M, ⟨_, hM⟩, hxM⟩ :=
     Ideal.eq_jacobson_iff_notMem.mp
       (IsJacobsonRing.out (R := D) inferInstance hrad) x hxnil
-  letI : M.IsMaximal := hM
-  letI : Field (D ⧸ M) := Ideal.Quotient.field M
-  letI : Algebra.FiniteType K (D ⧸ M) :=
+  let : M.IsMaximal := hM
+  let : Field (D ⧸ M) := Ideal.Quotient.field M
+  let : Algebra.FiniteType K (D ⧸ M) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K M)
       (Ideal.Quotient.mkₐ_surjective K M)
-  letI : Module.Finite K (D ⧸ M) :=
+  let : Module.Finite K (D ⧸ M) :=
     finite_of_finite_type_of_isJacobsonRing K (D ⧸ M)
-  letI : Algebra.IsAlgebraic K (D ⧸ M) :=
+  let : Algebra.IsAlgebraic K (D ⧸ M) :=
     Algebra.IsAlgebraic.of_finite K (D ⧸ M)
   let ψ : D ⧸ M →ₐ[K] AlgebraicClosure K := IsAlgClosed.lift
   refine ⟨ψ.comp (Ideal.Quotient.mkₐ K M), ?_⟩

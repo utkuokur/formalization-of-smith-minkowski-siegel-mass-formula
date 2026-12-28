@@ -14,6 +14,8 @@ choices.
 No measure, sphere factor, disintegration, or rank recurrence is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator
 
 noncomputable section

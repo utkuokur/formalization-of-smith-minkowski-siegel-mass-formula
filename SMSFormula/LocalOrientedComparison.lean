@@ -66,8 +66,11 @@ theorem exists_orientedPadicIntegralMatrixUnit_of_isLocallyIsometricAt
         have hmap := congrArg
           (fun B : Matrix (Fin n) (Fin n) ℚ ↦
             B.map (algebraMap ℚ ℚ_[p])) hP
+        have hc : (⇑PadicInt.Coe.ringHom ∘ Int.cast : ℤ → ℚ_[p]) =
+            (Int.cast : ℤ → ℚ_[p]) := by
+          funext z; simp
         simpa [Pp, pairingMatrix_padicField, pairingMatrix_padic,
-          rationalFormMatrix, Matrix.map_mul, Matrix.transpose_map] using hmap
+          rationalFormMatrix, Matrix.map_mul, Matrix.transpose_map, hc] using hmap
       have hU₀field :
           U₀p.1ᵀ * M.pairingMatrix_padicField p * U₀p.1 =
             L.pairingMatrix_padicField p := by
@@ -167,7 +170,7 @@ theorem orientedSameGenusHeightOneLocalIntegralMatrixUnit_form_eq
     Uv.1ᵀ * M.pairingMatrix.map (algebraMap ℤ (v.adicCompletion ℚ)) * Uv.1 =
       L.pairingMatrix.map (algebraMap ℤ (v.adicCompletion ℚ)) := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v : ℕ)
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).property⟩
   let A := Classical.choose
     (L.exists_orientedPadicIntegralMatrixUnit_of_isLocallyIsometricAt
@@ -248,7 +251,7 @@ theorem orientedSameGenusHeightOneLocalIntegralMatrixUnit_det_eq_one
         (orientedSameGenusHeightOneLocalIntegralMatrixUnit L M h P hP v)
     (Pv * Uv).1.det = 1 := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v : ℕ)
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).property⟩
   let A := Classical.choose
     (L.exists_orientedPadicIntegralMatrixUnit_of_isLocallyIsometricAt

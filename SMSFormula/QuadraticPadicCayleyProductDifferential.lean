@@ -3,6 +3,8 @@ import SMSFormula.QuadraticPadicCayleyBlockCompatibility
 /-! The actual two-variable matrix product and inverse-Cayley coordinate.
 The left factor is supplied and differentiable; no section or chart is selected.
 This computes derivatives, not injectivity, an inverse or change of variables. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 open scoped Matrix.Norms.Operator Topology RightActions
@@ -14,7 +16,7 @@ local instance lastProductSkewLiteralIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 /-- The own lower group chart, embedded as actual fixed-last matrices, has
 the derivative of the embedded higher chart on the same exact source. -/
@@ -79,7 +81,6 @@ theorem hasFDerivAt_lastCayleyProduct
     exact padicCayleyForwardMatrix_mem_inverseDomain p X.1 hX
   exact (hasFDerivAt_padicCayleyInverseMatrix p _ hi).comp (Y,z) (hl.mul' hr)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The vertical columns of the full derivative are the derivative of the
 actual translated Cayley curve, throughout the own lower source. -/
 theorem lastCayleyProductDerivative_vertical
@@ -95,11 +96,23 @@ theorem lastCayleyProductDerivative_vertical
     change (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p] Y :
       Matrix (Fin (n+1)) (Fin (n+1)) ℚ_[p]) = _
     exact W.coe_nonisotropicLastSkewAdjointEmbed_apply a ha ℚ_[p] Y
+  have hB : fixLastBlockMatrix (skewAdjointPadicCayleyForwardMatrix W.pairingMatrix p Y) =
+      padicCayleyForwardMatrix p (zeroLastBlockMatrix Y.1) :=
+    (W.lastCayley_embedded_forward a ha p Y hY).symm.trans
+      (congrArg (padicCayleyForwardMatrix p)
+        (W.coe_nonisotropicLastSkewAdjointEmbed_apply a ha ℚ_[p] Y))
+  have hdB : ∀ Z, ((skewAdjointPadicCayleyForwardDerivative
+      (W.nonisotropicLastExtension a ha).pairingMatrix p
+      (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p] Y)).comp
+        (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]).toContinuousLinearMap) Z =
+      padicCayleyForwardDerivative p (zeroLastBlockMatrix Y.1)
+        (W.lastSkewAmbientInclusion a ha p Z) := fun Z ↦
+    congrArg (fun M ↦ padicCayleyForwardDerivative p M (W.lastSkewAmbientInclusion a ha p Z))
+      (W.coe_nonisotropicLastSkewAdjointEmbed_apply a ha ℚ_[p] Y)
   rw [hYembed]
   dsimp only [lastCayleyProductDerivative]
-  rw [← W.lastCayley_embedded_forward a ha p Y hY]
-  simp [padicCayleyRelativeTransitionDerivative,
-    skewAdjointPadicCayleyForwardDerivative, lastSkewAmbientInclusion]
+  rw [hB]
+  simp [hdB, padicCayleyRelativeTransitionDerivative, -nonisotropicLastExtension_pairingMatrix]
 
 /-- The horizontal columns keep the actual derivative of the supplied left
 factor and the lower group matrix. No horizontal lift is substituted. -/

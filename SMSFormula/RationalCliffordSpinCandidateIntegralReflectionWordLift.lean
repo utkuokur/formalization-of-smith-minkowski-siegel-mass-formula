@@ -73,7 +73,7 @@ theorem LocalPadicIntegralUnimodularForm.unitReflection_liftOrthogonal_apply_dis
     (x : Fin U.rank → ℤ_[p]) (hx : IsUnit (U.quadraticForm x))
     (y : (U.orthogonalUnimodularForm x hx).UnitVector) :
     U.unitReflection (U.liftOrthogonalUnitVector x hx y) x = x := by
-  letI : Invertible (U.quadraticForm (U.liftOrthogonalUnitVector x hx y)) :=
+  let : Invertible (U.quadraticForm (U.liftOrthogonalUnitVector x hx y)) :=
     (U.liftOrthogonalUnitVector x hx y).property.invertible
   rw [LocalPadicIntegralUnimodularForm.unitReflection,
     CliffordAlgebra.quadraticReflection_apply]
@@ -97,9 +97,9 @@ theorem LocalPadicIntegralUnimodularForm.unitReflection_liftOrthogonal_apply
         ((U.orthogonalUnimodularForm x hx).unitReflection y z) :
           U.orthogonal x) := by
   let V := U.orthogonalUnimodularForm x hx
-  letI : Invertible (U.quadraticForm (U.liftOrthogonalUnitVector x hx y)) :=
+  let : Invertible (U.quadraticForm (U.liftOrthogonalUnitVector x hx y)) :=
     (U.liftOrthogonalUnitVector x hx y).property.invertible
-  letI : Invertible (V.quadraticForm y) := y.property.invertible
+  let : Invertible (V.quadraticForm y) := y.property.invertible
   rw [LocalPadicIntegralUnimodularForm.unitReflection,
     LocalPadicIntegralUnimodularForm.unitReflection,
     CliffordAlgebra.quadraticReflection_apply,
@@ -262,11 +262,6 @@ theorem LocalPadicIntegralUnimodularForm.UnitReflectionWord.eval_liftOrthogonal_
   funext m
   obtain ⟨⟨y, z⟩, rfl⟩ := (U.decompositionEquiv x hx).surjective m
   rw [U.decompositionEquiv_apply]
-  change
-    LocalPadicIntegralUnimodularForm.UnitReflectionWord.eval U
-        (LocalPadicIntegralUnimodularForm.UnitReflectionWord.liftOrthogonal
-          U x hx ys) ((y : Fin U.rank → ℤ_[p]) + (z : Fin U.rank → ℤ_[p])) =
-      g ((y : Fin U.rank → ℤ_[p]) + (z : Fin U.rank → ℤ_[p]))
   rw [map_add, map_add]
   congr 1
   · obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp y.property

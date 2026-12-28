@@ -19,6 +19,8 @@ cancels the comparison scalar.  No chart domains are equated and no
 Haar normalization is chosen or rescaled.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -120,7 +122,6 @@ theorem coe_blockToAmbientRealFormCongruenceUnit_inv
           GL (Fin (m + 1)) ℝ) : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) * (N * M) := by rw [hNM]
     _ = M := by rw [← Matrix.mul_assoc, hu, Matrix.one_mul]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem coe_blockToAmbientRealSkewAdjointLinearEquiv_apply
     (hx : V.nativeRationalQuadraticForm x ≠ 0)
     (X : (skewAdjointMatricesLieSubalgebra
@@ -234,14 +235,20 @@ theorem blockToAmbientRealFormCongruenceData_tangentEquiv_eq
         Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ)
   exact (P.coe_blockToAmbientRealSkewAdjointLinearEquiv_apply hx X).symm
 
-set_option maxRecDepth 10000 in
 theorem blockToAmbientRealFormCongruenceData_detScalar
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     (P.blockToAmbientRealFormCongruenceData hx).detScalar =
       (P.blockToAmbientSkewAdjointDetScalar hx : ℝ) := by
-  rw [SpecialOrthogonalRealFormCongruenceData.detScalar]
-  rw [P.blockToAmbientRealFormCongruenceData_tangentEquiv_eq hx]
-  exact P.blockToAmbientRealSkewAdjointDet_apply hx
+  rw [SpecialOrthogonalRealFormCongruenceData.detScalar,
+    P.blockToAmbientRealFormCongruenceData_tangentEquiv_eq hx,
+    Matrix.skewAdjointRealLinearEquivDetScalar, ← P.blockToAmbientRealSkewAdjointDet_apply hx]
+  -- The source basis is spelled for `↥L.toSubmodule`, the determinant for `↥L`: compare the
+  -- vectors with `Basis.map_apply` instead of letting `exact` unfold both bases.
+  refine congrArg (Matrix.skewAdjointScalarExtensionFinBasis (K := ℝ) V.pairingMatrix).det ?_
+  funext i
+  rw [Module.Basis.map_apply, blockToAmbientRealSkewAdjointContinuousLinearEquiv,
+    LinearEquiv.coe_toContinuousLinearEquiv', Matrix.skewAdjointRealLinearEquivSourceBasis,
+    blockToAmbientRealSkewAdjointSourceBasis]
 
 theorem blockToAmbientBaseChangeIsometryEquiv_real_eq_mulVec
     (hx : V.nativeRationalQuadraticForm x ≠ 0)
@@ -379,7 +386,17 @@ theorem map_blockToAmbientRealInvariantDifferentialGroupMeasure
     P.blockToAmbientRealFormCongruenceData_detScalar hx] at hmap
   exact hmap
 
-set_option backward.isDefEq.respectTransparency false in
+/-- `Prod.map id g` carries `μ.prod ν` to `c • μ.prod ν'` when `g` carries `ν` to `c • ν'`.
+Stated for abstract carriers: the concrete real special-orthogonal carriers below have
+several spellings, which `rw` does not identify. -/
+private theorem map_prodMap_id_prod_eq_smul {α β γ : Type*} {_ : MeasurableSpace α}
+    {_ : MeasurableSpace β} {_ : MeasurableSpace γ} (μ : Measure α) (ν : Measure β) [SFinite ν]
+    (ν' : Measure γ) [SFinite ν'] {g : β → γ} (hg : Measurable g) (c : ℝ≥0)
+    (h : ν.map g = c • ν') :
+    (μ.prod ν).map (Prod.map id g) = c • μ.prod ν' := by
+  rw [← Measure.map_prod_map _ _ measurable_id hg, Measure.map_id, h,
+    Measure.prod_smul_right]
+
 theorem map_blockToAmbientRealCentralFiberProductMeasure
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     Measure.map
@@ -388,36 +405,36 @@ theorem map_blockToAmbientRealCentralFiberProductMeasure
       (Real.toNNReal
         |((P.blockToAmbientSkewAdjointDetScalar hx : ℚ) : ℝ)|)⁻¹ •
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure := by
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
-    Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℝˣ)
-  letI : SigmaFinite
+  let : SigmaFinite
       (P.blockSpace hx).realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       (P.blockSpace hx).pairingMatrix (P.blockSpace hx).form_symm
       (P.blockSpace hx).form_det_ne_zero
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  have hunit : Measurable (id : ℝˣ → ℝˣ) := measurable_id
   have hso : Measurable
       (P.blockToAmbientSpecialOrthogonalGroupContinuousMulEquiv hx ℝ) :=
     (P.blockToAmbientSpecialOrthogonalGroupContinuousMulEquiv hx ℝ).measurable
-  change Measure.map
-      (Prod.map id
-        (P.blockToAmbientSpecialOrthogonalGroupContinuousMulEquiv hx ℝ))
-      ((Measure.haar : Measure ℝˣ).prod
-        (P.blockSpace hx).realInvariantDifferentialGroupMeasure) = _
-  rw [← Measure.map_prod_map _ _ hunit hso, Measure.map_id,
-    P.map_blockToAmbientRealInvariantDifferentialGroupMeasure hx]
-  rw [realCliffordGeneralSpinHorizontalDifferentialProductMeasure]
-  exact Measure.prod_smul_right
-    (μ := (Measure.haar : Measure ℝˣ))
-    (ν := V.realInvariantDifferentialGroupMeasure)
-    (((Real.toNNReal
-      |((P.blockToAmbientSkewAdjointDetScalar hx : ℚ) : ℝ)|)⁻¹ : ℝ≥0) :
-        ℝ≥0∞)
+  exact map_prodMap_id_prod_eq_smul (Measure.haar : Measure ℝˣ)
+    (P.blockSpace hx).realInvariantDifferentialGroupMeasure
+    V.realInvariantDifferentialGroupMeasure hso _
+    (P.map_blockToAmbientRealInvariantDifferentialGroupMeasure hx)
 
-set_option backward.isDefEq.respectTransparency false in
+/-- For measurable `S = T`, a map `e : S → T` fixing every point carries the
+restriction of `μ = c • ν` to `S` to `c` times the restriction of `ν` to `T` (abstract
+carrier: the concrete measures use different spellings of the special-orthogonal group). -/
+private theorem map_comap_subtype_eq_smul_of_val {α : Type*} {_ : MeasurableSpace α}
+    {S T : Set α} (hS : MeasurableSet S) (hST : S = T) {e : S → T} (he : Measurable e)
+    (he_val : ∀ y, (e y : α) = y) {μ ν : Measure α} {c : ℝ≥0} (h : μ = c • ν) :
+    Measure.map e (Measure.comap Subtype.val μ) = c • Measure.comap Subtype.val ν := by
+  subst hST
+  apply (MeasurableEmbedding.subtype_coe hS).map_injective
+  rw [Measure.map_map measurable_subtype_coe he,
+    show (Subtype.val ∘ e) = (Subtype.val : S → α) from funext he_val,
+    map_comap_subtype_coe hS, Measure.map_smul _ measurable_subtype_coe.aemeasurable,
+    map_comap_subtype_coe hS, h, Measure.restrict_smul]
+
 /-- The exact target-overlap transition carries the transported block product
 density by the reciprocal archimedean tangent modulus. -/
 theorem map_transportedRealCentralFiberTargetOverlapProductMeasure
@@ -427,36 +444,13 @@ theorem map_transportedRealCentralFiberTargetOverlapProductMeasure
         (P.transportedRealCentralFiberTargetOverlapProductMeasure hx) =
       (Real.toNNReal
         |((P.blockToAmbientSkewAdjointDetScalar hx : ℚ) : ℝ)|)⁻¹ •
-        P.ambientRealCentralFiberTargetOverlapProductMeasure hx := by
-  let e := P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph hx
-  let S := P.transportedRealCentralFiberTargetOverlap hx
-  let T := P.ambientRealCentralFiberTargetOverlap hx
-  let μ := P.transportedBlockRealCentralFiberProductMeasure hx
-  let ν := V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
-  let q : ℝ≥0 :=
-    (Real.toNNReal
-      |((P.blockToAmbientSkewAdjointDetScalar hx : ℚ) : ℝ)|)⁻¹
-  have hS : MeasurableSet S :=
+        P.ambientRealCentralFiberTargetOverlapProductMeasure hx :=
+  map_comap_subtype_eq_smul_of_val
     (P.isOpen_transportedRealCentralFiberTargetOverlap hx).measurableSet
-  have hT : MeasurableSet T :=
-    (P.isOpen_ambientRealCentralFiberTargetOverlap hx).measurableSet
-  apply (MeasurableEmbedding.subtype_coe hT).map_injective
-  rw [Measure.map_map continuous_subtype_val.measurable e.measurable]
-  rw [show (Subtype.val ∘ e) =
-      (Subtype.val : S → ℝˣ × V.specialOrthogonalMatrixGroup ℝ) by
-        funext y
-        exact P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph_apply
-          hx y]
-  rw [transportedRealCentralFiberTargetOverlapProductMeasure,
-    ambientRealCentralFiberTargetOverlapProductMeasure]
-  rw [map_comap_subtype_coe hS, Measure.map_smul,
-    map_comap_subtype_coe hT]
-  change μ.restrict S = q • ν.restrict T
-  rw [show S = T by
-    exact P.transportedRealCentralFiberTargetOverlap_eq_ambient hx]
-  rw [← Measure.restrict_smul]
-  congr 1
-  exact P.map_blockToAmbientRealCentralFiberProductMeasure hx
+    (P.transportedRealCentralFiberTargetOverlap_eq_ambient hx)
+    (P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph hx).measurable
+    (P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph_apply hx)
+    (P.map_blockToAmbientRealCentralFiberProductMeasure hx)
 
 /-- The real presentation Haar factor is the reciprocal archimedean norm of
 the rational tangent determinant. -/
@@ -523,13 +517,14 @@ theorem blockToAmbientRealGeneralSpinHorizontalHaarScalar_fin_add_one_eq
     (Measure.map
       (Subtype.val : P.ambientRealCentralFiberTargetOverlap hx →
         ℝˣ × V.specialOrthogonalMatrixGroup ℝ)) hscalarMeasure
-  rw [Measure.map_smul, Measure.map_smul, hμmap] at hpush
+  rw [Measure.map_smul _ measurable_subtype_coe.aemeasurable,
+    Measure.map_smul _ measurable_subtype_coe.aemeasurable, hμmap] at hpush
   have hmass := congrArg
     (fun ρ : Measure (ℝˣ × V.specialOrthogonalMatrixGroup ℝ) => ρ K) hpush
   change (c : ℝ≥0∞) * (ν.restrict T) K =
     (q : ℝ≥0∞) * (ν.restrict T) K at hmass
   rw [Measure.restrict_apply hKmeas, Set.inter_eq_left.mpr hKT] at hmass
-  letI : Measure.IsHaarMeasure ν :=
+  let : Measure.IsHaarMeasure ν :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
   have hν0 : ν K ≠ 0 :=
     (Measure.measure_pos_of_nonempty_interior ν ⟨y, hyK⟩).ne'

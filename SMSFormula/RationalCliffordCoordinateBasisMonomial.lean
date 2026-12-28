@@ -80,7 +80,7 @@ theorem exteriorMap_complementInclude_exteriorAlgebraBasis (s : Finset (Fin n)) 
 theorem commutativeScalarExtensionQuadraticForm_rat_eq (V : RationalQuadraticSpaceMatrix n) :
     V.commutativeScalarExtensionQuadraticForm ℚ = V.quadraticForm := by
   simp [commutativeScalarExtensionQuadraticForm, commutativeScalarExtensionFormMatrix,
-    quadraticForm]
+    quadraticForm, Matrix.toQuadraticForm']
 
 /-- The complement inclusion as a rational isometry of the rational forms. -/
 def nonisotropicLastComplementRationalIsometry (W : RationalQuadraticSpaceMatrix n) (a : ℚ)

@@ -11,6 +11,8 @@ No left translation, determinant, measure transport, chart gluing, or
 stabilizer-volume calculation is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology
@@ -58,6 +60,6 @@ theorem hasFDerivAt_skewAdjointPadicCayleyForwardMatrix
     (hasFDerivAt_padicCayleyForwardMatrix p
       (X : Matrix ι ι ℚ_[p]) hX).comp
         X (skewAdjointPadicAmbientInclusion F p).hasFDerivAt
-  convert hcomp using 1
+  exact hcomp
 
 end Matrix

@@ -62,15 +62,15 @@ theorem exists_periodizedHorizontalRawSOFiberHaarBoundMeasure_eq_smul_inv_horizo
     (L.horizontalRawSOFiberHaarBoundMeasure inst
       (cliffordSpinCandidateRawOnoTamagawaDataOfLattice
         L hn inst hP hconv))
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
-  letI : SigmaFinite μ :=
+  let : SigmaFinite μ :=
     L.periodizedHorizontalRawSOFiberHaarBoundMeasure_sigmaFinite
       hn inst hP hconv
-  letI : Measure.IsMulRightInvariant μ := ⟨fun x =>
+  let : Measure.IsMulRightInvariant μ := ⟨fun x =>
     L.map_periodizedHorizontalRawSOFiberHaarBoundMeasure_rightMul
       hn inst hP hconv x⟩
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   exact Measure.eq_smul_inv_of_sigmaFinite_rightInvariant
@@ -150,10 +150,10 @@ theorem periodizedHorizontalRawSOFiberHaarBoundMeasure_isFiniteMeasureOnCompacts
     hn inst hP hconv
   rw [L.periodizedHorizontalRawSOFiberHaarBoundMeasure_eq_smul_inv_horizontal
     hn inst hP hconv]
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
-  letI : IsFiniteMeasureOnCompacts
+  let : IsFiniteMeasureOnCompacts
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure.inv := by
     infer_instance
   exact IsFiniteMeasureOnCompacts.smul _
@@ -176,10 +176,10 @@ theorem periodizedHorizontalRawSOFiberHaarBoundMeasure_isOpenPosMeasure
   let V := L.rationalQuadraticSpaceMatrix
   rw [L.periodizedHorizontalRawSOFiberHaarBoundMeasure_eq_smul_inv_horizontal
     hn inst hP hconv]
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure.inv := by
     infer_instance
   exact Measure.isOpenPosMeasure_smul _

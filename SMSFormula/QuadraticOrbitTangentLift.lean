@@ -13,6 +13,8 @@ an algebraic linear lift, not a group section, chart, or choice of complement.
 No determinant of top forms, Haar comparison, or local volume is evaluated.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix PositiveDefiniteIntegralLattice

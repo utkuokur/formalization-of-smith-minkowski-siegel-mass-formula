@@ -56,7 +56,7 @@ positive-definite real bound already proved for the compact pieces. -/
 theorem hasCompactSupport_of_fiberCarried (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele)
     {c : ℕ} (hc : c ≠ 0) {f : adelicValueFiber L a → ℝ} (hf : FiberCarried L a c f) :
     HasCompactSupport f := by
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   apply HasCompactSupport.intro (isCompact_range (gaussianCarrierToFiber L a c).continuous)
   intro x hx
   apply hf x
@@ -93,7 +93,7 @@ The carrier is supplied by the test and disappears from the conclusion. -/
     gaussianFiberFunctional L hn hb a (realGaussianTraceCc L b a f) =
       L.rationalQuadraticSpaceMatrix.realValueDensity f.val a := by
   obtain ⟨c, hc, hf⟩ := exists_carrier_realGaussianCore L b f.property
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   have hloc : localizeGaussianCore L b c f = f := by
     ext x
     by_cases hx : rationalAdeleVectorFinitePart n x ∈ standardDividedLattice n c
@@ -193,7 +193,7 @@ theorem range_gaussianCarrierToFiber (L : PositiveDefiniteIntegralLattice n) (a 
 
 theorem isCompact_fiberDividedCarrier (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele)
     {c : ℕ} (hc : c ≠ 0) : IsCompact (fiberDividedCarrier L a c) := by
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   rw [← range_gaussianCarrierToFiber]
   exact isCompact_range (gaussianCarrierToFiber L a c).continuous
 
@@ -210,7 +210,6 @@ theorem gaussianCarrierUnit_trace_indicator (L : PositiveDefiniteIntegralLattice
   · rw [Set.indicator_of_notMem hx]
     have hloc := congrArg (fun f : realGaussianCore L b ↦ f.val x.val)
       (localizeGaussianCore_unit L b a hc)
-    dsimp only at hloc
     rw [localizeGaussianCore_off L b c _ hx] at hloc
     exact hloc.symm
 

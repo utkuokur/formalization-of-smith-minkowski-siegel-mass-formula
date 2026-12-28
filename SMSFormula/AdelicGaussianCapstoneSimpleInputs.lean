@@ -61,7 +61,7 @@ theorem exists_realUnitCentralCutoffSet :
     rw [Metric.mem_closedBall, Real.dist_eq, sub_zero]
     exact hy.2
   refine ⟨T, hclosed.measurableSet, fun t ↦ ?_, fun h ↦ ?_, hcompact.measure_lt_top.ne⟩
-  · simp only [T, Set.mem_setOf_eq, Units.val_neg, abs_neg]
+  · simp only [T, Set.mem_ofPred_eq, Units.val_neg, abs_neg]
   · exact hUo.measure_ne_zero _ hUne (measure_mono_null hUT h)
 
 end PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase

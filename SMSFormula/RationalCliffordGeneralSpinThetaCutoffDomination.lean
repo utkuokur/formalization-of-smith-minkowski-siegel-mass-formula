@@ -38,7 +38,7 @@ theorem fullAdelicCliffordGeneralSpinTheta_mono
     (g : V.FullAdelicCliffordGeneralSpinGroup) :
     V.fullAdelicCliffordGeneralSpinTheta Phi g ≤
       V.fullAdelicCliffordGeneralSpinTheta Psi g :=
-  ENNReal.tsum_le_tsum fun _ => h _
+  tsum_le_tsum fun _ => h _
 
 /-- Monotonicity descends to the left quotient. -/
 theorem fullAdelicCliffordGeneralSpinThetaOnLeftQuotient_mono

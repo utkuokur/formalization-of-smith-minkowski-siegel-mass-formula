@@ -213,7 +213,7 @@ theorem
           (twoPadicNormInvPowRealAtPrime n q)⁻¹ *
         ENNReal.ofReal
           (gramDetPadicNormFactorAtPrime L q)⁻¹ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   have htwo :
       0 < (((twoPadicNormInvPow q.1 n : ℚ) : ℝ)) := by
     exact_mod_cast twoPadicNormInvPow_pos q.1 n
@@ -276,7 +276,7 @@ theorem
   symm
   apply ENNReal.ofReal_prod_of_nonneg
   intro q hq
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   exact (inv_pos.mpr
     (by
       unfold gramDetPadicNormFactorAtPrime

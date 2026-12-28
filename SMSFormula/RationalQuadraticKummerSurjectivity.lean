@@ -79,13 +79,13 @@ theorem zmod_two_eq_one_of_ne_zero (z : ZMod 2) (hz : z ≠ 0) : z = 1 := by
   have hv0 : z.val ≠ 0 := fun hval => hz ((ZMod.val_eq_zero _).mp hval)
   have hval : z.val = 1 := by omega
   apply ZMod.val_injective
-  simpa using hval
+  simpa [ZMod.val_one] using hval
 
 theorem exists_eq_one_of_ne_zero (χ : MuTwoContinuousH1 K) (hχ : χ ≠ 0) :
     ∃ σ : Field.absoluteGaloisGroup K, χ (Additive.ofMul σ) = 1 := by
   have hex : ∃ σ : Additive (Field.absoluteGaloisGroup K), χ σ ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     apply hχ
     ext σ
     exact h σ
@@ -109,15 +109,13 @@ theorem exists_fixedField_element_not_fixed
   have hτker : τ ∉ muTwoContinuousCharacterKernel K χ := by
     rw [mem_muTwoContinuousCharacterKernel_iff]
     simp [hτ]
-  have hτfix : τ ∉ (IntermediateField.fixedField
-      (muTwoContinuousCharacterKernel K χ).toSubgroup).fixingSubgroup := by
-    rw [InfiniteGalois.fixingSubgroup_fixedField]
-    exact hτker
-  change absoluteGaloisAlgEquiv K τ ∉ (IntermediateField.fixedField
-    (muTwoContinuousCharacterKernel K χ).toSubgroup).fixingSubgroup at hτfix
-  rw [IntermediateField.mem_fixingSubgroup_iff] at hτfix
-  push_neg at hτfix
-  obtain ⟨x, hx, hτx⟩ := hτfix
+  have hτfix : absoluteGaloisAlgEquiv K τ ∉ (IntermediateField.fixedField
+      (muTwoContinuousCharacterKernel K χ).toSubgroup).fixingSubgroup := fun hmem =>
+    hτker ((SetLike.ext_iff.mp (InfiniteGalois.fixingSubgroup_fixedField
+      (muTwoContinuousCharacterKernel K χ)) _).mp hmem)
+  have hτfix' := mt (IntermediateField.mem_fixingSubgroup_iff _ _).mpr hτfix
+  push Not at hτfix'
+  obtain ⟨x, hx, hτx⟩ := hτfix'
   exact ⟨τ, x, hτ, hx, hτx⟩
 
 omit [CharZero K] in
@@ -128,8 +126,8 @@ theorem fixedField_apply_eq_of_character_eq_zero
     (σ : Field.absoluteGaloisGroup K)
     (hσ : χ (Additive.ofMul σ) = 0) :
     absoluteGaloisAlgEquiv K σ x = x := by
-  rw [IntermediateField.mem_fixedField_iff] at hx
-  exact hx σ ((mem_muTwoContinuousCharacterKernel_iff K χ σ).mpr hσ)
+  exact (IntermediateField.mem_fixedField_iff _ _).mp hx σ
+    ((mem_muTwoContinuousCharacterKernel_iff K χ σ).mpr hσ)
 
 omit [CharZero K] in
 /-- Two automorphisms with the same character value act identically on the
@@ -174,7 +172,7 @@ theorem antiInvariantElement_apply
         x - absoluteGaloisAlgEquiv K τ x
       else -(x - absoluteGaloisAlgEquiv K τ x) := by
   by_cases hσ0 : χ (Additive.ofMul σ) = 0
-  · rw [if_pos hσ0, map_sub]
+  · rw [ite_eq_left hσ0, map_sub]
     have hσx := fixedField_apply_eq_of_character_eq_zero K χ x hx σ hσ0
     rw [hσx]
     have hστ : χ (Additive.ofMul (σ * τ)) = χ (Additive.ofMul τ) := by
@@ -183,7 +181,7 @@ theorem antiInvariantElement_apply
     have hστx := fixedField_apply_eq_of_character_eq K χ x hx (σ * τ) τ hστ
     rw [absoluteGaloisAlgEquiv_mul_apply] at hστx
     rw [hστx]
-  · rw [if_neg hσ0, map_sub]
+  · rw [ite_eq_right hσ0, map_sub]
     have hσ1 := zmod_two_eq_one_of_ne_zero (χ (Additive.ofMul σ)) hσ0
     have hσx := fixedField_apply_eq_of_character_eq K χ x hx σ τ (hσ1.trans hτ.symm)
     rw [hσx]
@@ -235,7 +233,7 @@ theorem quadraticCharacter_eq_of_sq_eq_and_action
   · have hact := hy_action σ.toMul
     change absoluteGaloisAlgEquiv K σ.toMul y =
       (if χ σ = 0 then y else -y) at hact
-    rw [if_pos hσ0] at hact
+    rw [ite_eq_left hσ0] at hact
     rw [hσ0]
     rcases hry with hry | hry <;>
       simp [quadraticCharacterValue, hry, hact]
@@ -243,7 +241,7 @@ theorem quadraticCharacter_eq_of_sq_eq_and_action
     have hact := hy_action σ.toMul
     change absoluteGaloisAlgEquiv K σ.toMul y =
       (if χ σ = 0 then y else -y) at hact
-    rw [if_neg hσ0] at hact
+    rw [ite_eq_right hσ0] at hact
     rw [hσ1]
     rcases hry with hry | hry <;>
       simp [quadraticCharacterValue, hry, hact, hyn, Ne.symm hyn]

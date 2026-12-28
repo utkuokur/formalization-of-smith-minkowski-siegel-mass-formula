@@ -16,6 +16,8 @@ elementary basis and the standard coordinate basis. Its comparison determinant
 is therefore one.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator
 
 noncomputable section

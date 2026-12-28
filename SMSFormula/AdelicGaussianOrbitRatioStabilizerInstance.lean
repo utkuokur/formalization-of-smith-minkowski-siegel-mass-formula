@@ -17,6 +17,8 @@ import SMSFormula.RationalCliffordGeneralSpinPadicCentralCutoffOrbit
 Nothing is chosen.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
@@ -145,7 +147,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 4000000 in
 /-- The cancelled orbit Riesz ratio with orbit integrality required only at the bad places. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces_badIntegral
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -259,7 +260,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces_b
           (fun v ↦ (P.blockSpace hx).padicCentralCutoffSubgroup v.1 (Uv v) (Kv v))) ⟨v, h⟩ : Set ((P.blockSpace hx).HeightOnePadicCliffordGeneralSpinGroup v)) =
             {g | (P.blockSpace hx).PadicCliffordGeneralSpinIsIntegral (primesEquiv v).1 g} := by
           unfold integralCompletedLocalSubgroups
-          rw [dif_neg hvB]
+          rw [dite_eq_right hvB]
           rfl
         rw [hs] at hz
         obtain ⟨g, hg, rfl⟩ := hz

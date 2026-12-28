@@ -8,6 +8,8 @@ derivative certificate as the two chart densities and the cross-form
 Jacobian.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -70,10 +72,8 @@ theorem specialFormPreservingSmoothRealCongruenceTargetPointTransitionDerivative
               F hF hdet W y))
           (Matrix.skewAdjointRealCongruenceContinuousLinearEquiv
             F W x)).toLinearMap := by
-  rw [specialFormPreservingSmoothRealCongruenceTargetPointTransitionDerivativeAt,
-    ← ContinuousLinearMap.comp_assoc]
-  simpa only [ContinuousLinearMap.comp_assoc] using
-    LinearMap.det_conj
+  refine Eq.trans (congrArg LinearMap.det (LinearMap.ext fun v => rfl))
+    (LinearMap.det_conj
       (fderiv ℝ
         (specialFormPreservingSmoothRealSkewAdjointTransition
           (Matrix.skewAdjointCongruenceForm F W)
@@ -84,7 +84,7 @@ theorem specialFormPreservingSmoothRealCongruenceTargetPointTransitionDerivative
         (Matrix.skewAdjointRealCongruenceContinuousLinearEquiv
           F W x)).toLinearMap
       (Matrix.skewAdjointRealCongruenceContinuousLinearEquiv
-        F W).symm.toLinearEquiv
+        F W).symm.toLinearEquiv)
 
 /-- The target moving-transition determinant is the target identity-chart
 coordinate density. -/

@@ -28,8 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance horizontalExceptionalTailDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -96,7 +94,7 @@ instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     IsProbabilityMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
           S v) :=
@@ -117,7 +115,7 @@ theorem
       Measure.pi fun v : {v // v ∈ T} ↦
         V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
           S v.1 := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
           S v) :=
@@ -139,13 +137,13 @@ instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsMulLeftInvariant
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
           S v) :=
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability
       S v
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       Measure.IsMulLeftInvariant
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
           S v) :=
@@ -201,7 +199,7 @@ theorem map_cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure
             (Rat.HeightOneSpectrum.primesEquiv v.1).1).restrict
               {g | V.PadicCliffordGeneralSpinIsIntegral
                 (Rat.HeightOneSpectrum.primesEquiv v.1).1 g} := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
           S v) :=
@@ -239,7 +237,7 @@ instance heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure_isSigmaFinite
     (V : RationalQuadraticSpaceMatrix n)
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SigmaFinite (V.heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure v) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure v) :=
     V.heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure_isHaarMeasure v
   infer_instance
@@ -323,22 +321,22 @@ theorem cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_univ
     V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure S Set.univ =
       ∏ v : {v // v ∈ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces},
         V.heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure v.1 Set.univ := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) :=
     V.cliffordGeneralSpinHorizontalExceptionalProductMeasure_isSigmaFinite S
-  letI : SFinite
+  let : SFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isProbability S
-  letI : IsZeroOrProbabilityMeasure
+  let : IsZeroOrProbabilityMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) := by
     infer_instance
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     IsZeroOrProbabilityMeasure.toIsFiniteMeasure _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   rw [cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure,
@@ -354,22 +352,22 @@ instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsMulLeftInvariant
       (V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure S) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) :=
     V.cliffordGeneralSpinHorizontalExceptionalProductMeasure_isSigmaFinite S
-  letI : SFinite
+  let : SFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isProbability S
-  letI : IsZeroOrProbabilityMeasure
+  let : IsZeroOrProbabilityMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) := by
     infer_instance
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     IsZeroOrProbabilityMeasure.toIsFiniteMeasure _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   unfold cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure

@@ -60,7 +60,7 @@ theorem isSameGenus_iff_binaryIdealLocalNormKernel_mem (K L : PositiveDefiniteIn
     K.IsSameGenus L ↔
       L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD*
         (K.binaryIdealClassAt K.binaryPrimitiveDiscriminant rfl)⁻¹ ∈ K.binaryIdealLocalNormKernel := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.isSameGenus_iff_binaryIdealLocalNormKernel L hg hD]
   exact and_iff_left (K.nonempty_binaryPrimitivePolynomialOver_real_isometry_of_discriminant L hD)
 
@@ -76,7 +76,7 @@ coset. This does not identify that kernel with the class-square subgroup. -/
 theorem binaryProperGenusIdealClass_range_eq_kernelCoset (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Set.range (K.binaryProperGenusIdealClass)=K.binaryIdealKernelCoset := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   ext xi
   constructor
   · rintro ⟨C,rfl⟩
@@ -125,14 +125,14 @@ No finiteness of the full Picard group is assumed. -/
 theorem finite_binaryIdealLocalNormKernel (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Finite K.binaryIdealLocalNormKernel := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact Finite.of_injective K.binaryProperGenusKernelEquiv.symm K.binaryProperGenusKernelEquiv.symm.injective
 
 /-- The actual proper-genus count equals the simultaneous-kernel count. -/
 theorem card_binaryIdealLocalNormKernel (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Nat.card K.binaryIdealLocalNormKernel=Fintype.card K.properGenus := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [Nat.card_congr K.binaryProperGenusKernelEquiv.symm]
   exact Nat.card_eq_fintype_card
 
@@ -144,7 +144,7 @@ theorem ordinaryGenusMass_eq_card_binaryIdealLocalNormKernel_div_two_normOneUnit
     K.ordinaryGenusMass=
       (Nat.card K.binaryIdealLocalNormKernel : ℚ)/
         (2*(Nat.card (DiscriminantNormOneUnits K.binaryPrimitiveDiscriminant) : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.card_binaryIdealLocalNormKernel]
   exact K.ordinaryGenusMass_eq_card_properGenus_div_two_discriminantNormOneUnits
 

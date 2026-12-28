@@ -62,7 +62,7 @@ theorem continuous_polarQuadraticForm (L : PositiveDefiniteIntegralLattice n) :
     rw [polarQuadraticForm_apply]
     simp [dotProduct, Matrix.mulVec, Finset.mul_sum]
   rw [this]
-  exact continuous_finset_sum _ fun i _ ↦ continuous_finset_sum _ fun j _ ↦
+  exact continuous_finsetSum _ fun i _ ↦ continuous_finsetSum _ fun j _ ↦
     ((continuous_apply i).mul (continuous_const.mul (continuous_apply j)))
 
 /-- And positive definite, which is the one place the abstract separation uses definiteness. -/

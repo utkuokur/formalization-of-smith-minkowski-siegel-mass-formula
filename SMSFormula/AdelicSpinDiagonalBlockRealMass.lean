@@ -37,7 +37,6 @@ noncomputable local instance realMassSOGroupMeasurableSpace {n : ℕ} (V : Ratio
 noncomputable local instance realMassSOGroupBorelSpace {n : ℕ} (V : RationalQuadraticSpaceMatrix n) :
     BorelSpace (V.specialOrthogonalMatrixGroup ℝ) := ⟨rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real two-sheet law: under real surjectivity the real Spin total mass is twice the real
 special-orthogonal total mass. -/
 theorem realCliffordSpinCandidateChartGluedMeasure_univ_eq_two_mul {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
@@ -45,11 +44,10 @@ theorem realCliffordSpinCandidateChartGluedMeasure_univ_eq_two_mul {n : ℕ} (V 
     V.realCliffordSpinCandidateChartGluedMeasure Set.univ = 2 * V.realInvariantDifferentialGroupMeasure Set.univ := by
   have h := congrArg (fun μ : Measure V.RealCliffordSpinCandidateImage ↦ μ Set.univ)
     V.map_realCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure
-  simp only at h
   have hmeas : Measurable V.realCliffordSpinCandidateToSpecialOrthogonalHom.rangeRestrict :=
     ((V.continuous_cliffordSpinCandidateGroupToSpecialOrthogonal ℝ).subtype_mk _).measurable
   rw [Measure.map_apply hmeas MeasurableSet.univ, Set.preimage_univ] at h
-  rw [h, Measure.smul_apply, realCliffordSpinCandidateImageDifferentialMeasure]
+  rw [h, smul_apply, realCliffordSpinCandidateImageDifferentialMeasure]
   have hrange : ((V.RealCliffordSpinCandidateImage : Set V.RealSpecialOrthogonalGroup)) = Set.univ := by
     ext g
     simp only [Set.mem_univ, iff_true, SetLike.mem_coe, MonoidHom.mem_range]
@@ -57,9 +55,12 @@ theorem realCliffordSpinCandidateChartGluedMeasure_univ_eq_two_mul {n : ℕ} (V 
   have hemb : MeasurableEmbedding (V.RealCliffordSpinCandidateImage.subtype :
       V.RealCliffordSpinCandidateImage → V.RealSpecialOrthogonalGroup) :=
     MeasurableEmbedding.subtype_coe V.isOpen_realCliffordSpinCandidateImage.measurableSet
-  rw [hemb.comap_apply, Set.image_univ, Subgroup.coe_subtype, Subtype.range_coe, hrange, ENNReal.smul_def,
-    smul_eq_mul, ENNReal.coe_ofNat]
-  congr 1
+  -- the measure retyped to `V.RealSpecialOrthogonalGroup`, the codomain of the embedding
+  let ν : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  have hcomap : Measure.comap V.RealCliffordSpinCandidateImage.subtype ν Set.univ = ν Set.univ := by
+    rw [hemb.comap_apply, Set.image_univ, Subgroup.coe_subtype, Subtype.range_coe, hrange]
+  rw [ENNReal.smul_def, smul_eq_mul, ENNReal.coe_ofNat]
+  exact congrArg (2 * ·) hcomap
 
 theorem two_mul_ofReal_sq_eq (x y k : ℝ) (hx : 0 ≤ x) (hk : 0 ≤ k)
     (h : 2 * x * (2 * x) = k * (2 * y)) :

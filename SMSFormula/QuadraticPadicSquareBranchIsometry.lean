@@ -57,16 +57,18 @@ theorem padicSquareBranchFiberMeasure_isometry (form : QuadraticForm ℚ_[prime]
       (form.padicSquareBranchFiberMeasure prime point hpoint transverseMeasure value) := by
   have hform : Continuous form := continuous_iff_continuousAt.mpr
     (fun vector ↦ (form.hasStrictFDerivAt_valueDifferential vector).continuousAt)
-  apply (MeasurableEmbedding.subtype_coe (isClosed_eq hform continuous_const).measurableSet).map_injective
+  have hemb : MeasurableEmbedding
+      (Subtype.val : {vector : space // form vector = value} → space) :=
+    MeasurableEmbedding.subtype_coe (isClosed_eq hform continuous_const).measurableSet
+  apply hemb.map_injective
   apply Measure.ext_of_lintegral
   intro weight hweight
-  erw [lintegral_map hweight measurable_subtype_coe,
-    lintegral_map hweight measurable_subtype_coe,
-    lintegral_map (hweight.comp measurable_subtype_coe)
-      (isometry.continuous_valueFiberMap form value).measurable]
+  rw [lintegral_map hweight hemb.measurable, lintegral_map hweight hemb.measurable,
+    lintegral_map (f := fun vector : {vector : space // form vector = value} ↦ weight vector.val)
+      (hweight.comp hemb.measurable) (isometry.continuous_valueFiberMap form value).measurable]
   change (∫⁻ vector : {vector : space // form vector = value}, weight vector.val ∂_) =
     ∫⁻ vector : {vector : space // form vector = value}, weight (isometry vector.val) ∂_
-  erw [form.lintegral_padicSquareBranchFiberMeasure_restrict_weight prime (isometry point)
+  rw [form.lintegral_padicSquareBranchFiberMeasure_restrict_weight prime (isometry point)
     (by simpa only [isometry.map_app] using hpoint) _ value weight hweight,
     form.lintegral_padicSquareBranchFiberMeasure_restrict_weight prime point hpoint transverseMeasure value
       (fun vector ↦ weight (isometry vector))
@@ -89,8 +91,8 @@ theorem padicSquareBranch_normalized_density_isometry (form : QuadraticForm ℚ_
     (isometry.vectorHaarModulus form vectorHaar : ℝ≥0∞)⁻¹ *
       (form.padicSquareBranchValueDensity prime point transverseHaar (fun vector ↦ weight (isometry vector)) value /
         (form.anisotropicOrthogonalProductHaarScalar point hpoint transverseHaar scalarHaar vectorHaar : ℝ≥0∞)) := by
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
-    (form.anisotropicOrthogonal point).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
+    (form.anisotropicOrthogonal point).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
   rw [form.padicSquareBranchValueDensity_isometry prime isometry point transverseHaar weight hweight value,
     isometry.anisotropicOrthogonalProductHaarScalar_transport form point hpoint transverseHaar scalarHaar vectorHaar]
   simp only [ENNReal.coe_mul, div_eq_mul_inv]
@@ -113,11 +115,12 @@ theorem padicSquareBranchFiberMeasure_normalized_isometry (form : QuadraticForm 
       Measure.map (isometry.valueFiberMap form value)
         ((form.anisotropicOrthogonalProductHaarScalar point hpoint transverseHaar scalarHaar vectorHaar : ℝ≥0∞)⁻¹ •
           form.padicSquareBranchFiberMeasure prime point hpoint transverseHaar value) := by
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
-    (form.anisotropicOrthogonal point).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
+    (form.anisotropicOrthogonal point).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
   rw [form.padicSquareBranchFiberMeasure_isometry prime isometry point hpoint transverseHaar value,
     isometry.anisotropicOrthogonalProductHaarScalar_transport form point hpoint transverseHaar scalarHaar vectorHaar,
-    Measure.map_smul, smul_smul, ENNReal.coe_mul,
+    Measure.map_smul _ (isometry.continuous_valueFiberMap form value).measurable.aemeasurable,
+    smul_smul, ENNReal.coe_mul,
     ENNReal.mul_inv (Or.inr ENNReal.coe_ne_top) (Or.inl ENNReal.coe_ne_top), mul_comm]
 
 end QuadraticMap

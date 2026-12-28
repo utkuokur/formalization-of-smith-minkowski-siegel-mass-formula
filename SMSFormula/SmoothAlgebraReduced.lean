@@ -39,9 +39,9 @@ namespace AlgebraicGeometry
 theorem isReduced_of_etale_to_spec_field
     {K : Type u} [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [Etale f] : IsReduced X := by
-  letI (i : X.affineCover.I₀) : IsReduced (X.affineCover.X i) := by
+  let (i : X.affineCover.I₀) : IsReduced (X.affineCover.X i) := by
     let g := X.affineCover.f i ≫ f
-    haveI : Etale g := Etale.etale_comp _ _
+    have : Etale g := Etale.etale_comp _ _
     let A := Γ(X.affineCover.X i, ⊤)
     let φ : K →+* A :=
       (g.appLE ⊤ ⊤ (by simp)).hom.comp (Scheme.ΓSpecIso (.of K)).inv.hom
@@ -51,8 +51,8 @@ theorem isReduced_of_etale_to_spec_field
     have hφ : φ.Etale := RingHom.Etale.stableUnderComposition _ _
       (RingHom.Etale.of_bijective
         (Scheme.ΓSpecIso (.of K)).symm.commRingCatIsoToRingEquiv.bijective) happ
-    haveI : Algebra.Etale K A := RingHom.etale_algebraMap.mp hφ
-    haveI : _root_.IsReduced A :=
+    have : Algebra.Etale K A := RingHom.etale_algebraMap.mp hφ
+    have : _root_.IsReduced A :=
       Algebra.FormallyUnramified.isReduced_of_field K A
     exact isReduced_of_isAffine_isReduced (X.affineCover.X i)
   exact IsReduced.of_openCover X X.affineCover
@@ -62,7 +62,7 @@ instance (priority := 900) etale_geometricallyReduced
     {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] : GeometricallyReduced f where
   geometrically_isReduced := by
     intro K _ y Z fst snd h
-    haveI : Etale snd := MorphismProperty.of_isPullback h inferInstance
+    have : Etale snd := MorphismProperty.of_isPullback h inferInstance
     exact isReduced_of_etale_to_spec_field snd
 
 end AlgebraicGeometry
@@ -76,13 +76,13 @@ theorem Etale.isReduced_of_isReduced_of_isNoetherianRing
     IsReduced S := by
   let sf : Spec (.of S) ⟶ Spec (.of R) :=
     Spec.map (CommRingCat.ofHom f)
-  haveI : AlgebraicGeometry.Etale sf :=
+  have : AlgebraicGeometry.Etale sf :=
     AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr hf
-  haveI : AlgebraicGeometry.GeometricallyReduced sf :=
+  have : AlgebraicGeometry.GeometricallyReduced sf :=
     AlgebraicGeometry.etale_geometricallyReduced sf
-  haveI : AlgebraicGeometry.Flat sf := inferInstance
-  haveI : AlgebraicGeometry.IsReduced (Spec (.of R)) := inferInstance
-  haveI : AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)) := inferInstance
+  have : AlgebraicGeometry.Flat sf := inferInstance
+  have : AlgebraicGeometry.IsReduced (Spec (.of R)) := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)) := inferInstance
   have h : AlgebraicGeometry.IsReduced (Spec (.of S)) :=
     AlgebraicGeometry.GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian sf
   exact (AlgebraicGeometry.affine_isReduced_iff (.of S)).mp h
@@ -92,8 +92,8 @@ theorem IsStandardSmooth.isReduced_of_field
     {K A : Type u} [Field K] [CommRing A]
     (f : K →+* A) (hf : f.IsStandardSmooth) : IsReduced A := by
   obtain ⟨n, g, _, hg⟩ := hf.exists_etale_mvPolynomial
-  letI : IsReduced (MvPolynomial (Fin n) K) := inferInstance
-  letI : IsNoetherianRing (MvPolynomial (Fin n) K) := inferInstance
+  let : IsReduced (MvPolynomial (Fin n) K) := inferInstance
+  let : IsNoetherianRing (MvPolynomial (Fin n) K) := inferInstance
   exact hg.isReduced_of_isReduced_of_isNoetherianRing g
 
 /-- A smooth algebra over a field is reduced. -/
@@ -106,7 +106,7 @@ theorem Smooth.isReduced_of_field
   suffices x ∈ (⊥ : Submodule A A) by simpa using this
   apply (⊥ : Submodule A A).mem_of_span_eq_top_of_smul_pow_mem s hs x
   intro r
-  letI : IsReduced (Localization.Away (r : A)) :=
+  let : IsReduced (Localization.Away (r : A)) :=
     IsStandardSmooth.isReduced_of_field _ (hlocal r r.property)
   have hz : algebraMap A (Localization.Away (r : A)) x = 0 :=
     (hx.map (algebraMap A (Localization.Away (r : A)))).eq_zero

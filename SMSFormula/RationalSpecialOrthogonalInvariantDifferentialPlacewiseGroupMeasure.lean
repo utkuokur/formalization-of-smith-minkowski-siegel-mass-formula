@@ -28,6 +28,8 @@ product of the local special-orthogonal groups, its cylinder measure, or an
 equivalence with the matrix group over the rational adeles.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

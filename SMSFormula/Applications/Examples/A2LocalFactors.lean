@@ -25,7 +25,7 @@ theorem a2_normUnitResiduePairs_three : (normUnitResiduePairs 3 (-3)).card = 6 :
 
 theorem a2_normIndex_three :
     Nat.card (OrderUnitNormQuotient ℤ_[3] (-3)) = 2 := by
-  letI : Fact (Nat.Prime 3) := ⟨by decide⟩
+  let : Fact (Nat.Prime 3) := ⟨by decide⟩
   rw [card_orderUnitNormQuotient_eq_finiteNorm]
   change Nat.card (OrderUnitNormQuotient (ZMod 3) (-3)) = 2
   have h := card_orderUnitNorm_ker_mul_scalarUnits (ZMod 3) (-3)
@@ -61,8 +61,8 @@ theorem a2_localNormIndexProduct : a2.latticeOfPolarForm.binaryLocalNormIndexPro
   simp [a2_latticeOfPolarForm_binaryPrimitiveDiscriminant, a2_normIndex_two, a2_normIndex_three]
 
 theorem a2_orderIndex : a2.latticeOfPolarForm.binaryOrderIndex = 1 := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   have h := congrArg Int.natAbs
     a2.latticeOfPolarForm.binaryPrimitiveDiscriminant_eq_orderIndex_sq_mul_fieldDiscr
   simp only [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast,
@@ -91,8 +91,8 @@ theorem a2_fieldDiscriminant :
     letI := a2.latticeOfPolarForm.binaryFractionNumberField
     NumberField.discr
       (FractionRing (DiscriminantOrder a2.latticeOfPolarForm.binaryPrimitiveDiscriminant)) = -3 := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   have h := a2.latticeOfPolarForm.binaryPrimitiveDiscriminant_eq_orderIndex_sq_mul_fieldDiscr
   have hfield : NumberField.discr
       (FractionRing (DiscriminantOrder a2.latticeOfPolarForm.binaryPrimitiveDiscriminant)) =
@@ -103,35 +103,35 @@ theorem a2_fieldDiscriminant :
 theorem a2_fieldSign_two : conductorPrimeSign (-3) 2 = -1 := by decide
 
 theorem a2_fieldSign_three : conductorPrimeSign (-3) 3 = 0 := by
-  letI : Fact (Nat.Prime 3) := ⟨by decide⟩
-  rw [conductorPrimeSign_eq, if_neg (by decide : 3 ≠ 2)]
+  let : Fact (Nat.Prime 3) := ⟨by decide⟩
+  rw [conductorPrimeSign_eq, ite_eq_right (by decide : 3 ≠ 2)]
   rw [legendreSym.eq_zero_iff]
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd (-3) 3).mpr (by norm_num)
 
 theorem a2_massLocalFactor_two : massLocalFactor a2.latticeOfPolarForm 2 = 6 := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   rw [a2.latticeOfPolarForm.binaryMassLocalFactor_eq_orderNormIndex, a2_fieldDiscriminant]
   norm_num [a2_latticeOfPolarForm_binaryPrimitiveDiscriminant, a2_orderIndex,
     a2_normIndex_two, a2_fieldSign_two]
-  rw [padicValNat.eq_zero_of_not_dvd (by norm_num : ¬2 ∣ 3)]
+  rw [Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd (by norm_num : ¬2 ∣ 3)]
   norm_num
 
 theorem a2_massLocalFactor_three :
     massLocalFactor a2.latticeOfPolarForm 3 = 2 / Real.sqrt 3 := by
-  letI : Fact (Nat.Prime 3) := ⟨by decide⟩
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let : Fact (Nat.Prime 3) := ⟨by decide⟩
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   rw [a2.latticeOfPolarForm.binaryMassLocalFactor_eq_orderNormIndex, a2_fieldDiscriminant]
   norm_num [a2_latticeOfPolarForm_binaryPrimitiveDiscriminant, a2_orderIndex,
-    a2_normIndex_three, a2_fieldSign_three]
+    a2_normIndex_three, a2_fieldSign_three, Nat.padicValNat_def]
   rw [Real.rpow_neg (by norm_num), ← Real.sqrt_eq_rpow]
   ring
 
 theorem a2_badDensityCorrection :
     a2.latticeOfPolarForm.binaryBadDensityCorrection = Real.sqrt 3 / 8 := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   rw [a2.latticeOfPolarForm.binaryBadDensityCorrection_eq_sqrt_div_normIndexProduct]
   norm_num [a2_latticeOfPolarForm_binaryPrimitiveDiscriminant, a2_orderIndex,
     a2_localNormIndexProduct]

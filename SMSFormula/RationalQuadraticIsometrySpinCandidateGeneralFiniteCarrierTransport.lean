@@ -20,8 +20,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 200000
 
 variable {m : ℕ}
 variable (W Z : RationalQuadraticSpaceMatrix (m + 1))
@@ -166,7 +164,9 @@ theorem map_spinCandidateCoherentRawExceptionalTailToFiniteAdeles
           V.spinCandidateRawExceptionalTailSourceMeasure hV) =
       V.finiteAdelicCliffordSpinCandidateCoherentGenuineAdmissiblePrincipalBlockAmbientMeasure
         S := by
-  rw [Measure.map_smul, V.map_spinCandidateRawExceptionalTailToFiniteAdeles hV]
+  rw [Measure.map_smul _
+      (V.measurable_spinCandidateRawExceptionalTailToFiniteAdeles hV).aemeasurable,
+    V.map_spinCandidateRawExceptionalTailToFiniteAdeles hV]
   exact
     (V.finiteAdelicCliffordSpinCandidateCoherentGenuineAdmissiblePrincipalBlockAmbientMeasure_eq_weight_smul
       S).symm

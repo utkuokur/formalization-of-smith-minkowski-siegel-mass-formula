@@ -8,8 +8,8 @@ import Mathlib.GroupTheory.GroupAction.CardCommute
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.ENNReal.Real
+import Mathlib.Basic.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.FieldSimp
 import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteAdelicStabilizerCarrier
 import SMSFormula.SpecialOrthogonalFiniteAdelicDifferentialSelectorMass
@@ -36,8 +36,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- The full-adelic carrier identification preserves the literal real and
 finite components. -/
@@ -82,11 +80,16 @@ theorem rationalQuadraticSpaceMatrixFullAdelicLeftQuotientEquiv_rightMul
         (L.rationalQuadraticSpaceMatrixFullAdelicLeftQuotientEquiv q) := by
   induction q using Quot.inductionOn with
   | _ g =>
-    change L.concreteFullAdelicSpecialOrthogonalLeftQuotientMap
-        (L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalEquiv (g * x)) =
-      L.concreteFullAdelicSpecialOrthogonalLeftQuotientMap
-        (L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalEquiv g *
-          L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalEquiv x)
-    rw [map_mul]
+    change L.rationalQuadraticSpaceMatrixFullAdelicLeftQuotientEquiv
+        (L.rationalQuadraticSpaceMatrix.fullAdelicSpecialOrthogonalLeftQuotientRightMul x
+          (L.rationalQuadraticSpaceMatrix.fullAdelicSpecialOrthogonalLeftQuotientMap g)) =
+      L.concreteFullAdelicSpecialOrthogonalLeftQuotientRightMul
+        (L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalEquiv x)
+        (L.rationalQuadraticSpaceMatrixFullAdelicLeftQuotientEquiv
+          (L.rationalQuadraticSpaceMatrix.fullAdelicSpecialOrthogonalLeftQuotientMap g))
+    rw [RationalQuadraticSpaceMatrix.fullAdelicSpecialOrthogonalLeftQuotientRightMul_mk,
+      rationalQuadraticSpaceMatrixFullAdelicLeftQuotientEquiv_mk,
+      rationalQuadraticSpaceMatrixFullAdelicLeftQuotientEquiv_mk,
+      concreteFullAdelicSpecialOrthogonalLeftQuotientRightMul_mk, map_mul]
 
 end PositiveDefiniteIntegralLattice

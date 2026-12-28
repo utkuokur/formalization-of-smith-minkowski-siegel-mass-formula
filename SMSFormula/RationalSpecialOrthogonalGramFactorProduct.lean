@@ -49,9 +49,9 @@ theorem polarDeterminant_padicInt_norm_eq_padicNorm
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     polarDeterminantPadicIntNormAtPrime L q =
       ((padicNorm q.1 (L.polarDeterminant : ℚ) : ℚ) : ℝ) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold polarDeterminantPadicIntNormAtPrime
-  simpa using (Padic.eq_padicNorm (p := q.1) (L.polarDeterminant : ℚ))
+  simpa using! (Padic.eq_padicNorm (p := q.1) (L.polarDeterminant : ℚ))
 
 /-- The finite product of the positive integral discriminant norms over its
 exact rational support is the reciprocal real discriminant. -/
@@ -105,14 +105,14 @@ theorem polarDeterminantPadicIntNormAtPrime_eq_one_of_not_mem_padicNormPrimeSupp
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p})
     (hq : q ∉ Rat.padicNormPrimeSupport (L.polarDeterminant : ℚ)) :
     polarDeterminantPadicIntNormAtPrime L q = 1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [L.polarDeterminant_padicInt_norm_eq_padicNorm q]
   have hdisc_ne : (L.polarDeterminant : ℚ) ≠ 0 := by
     exact_mod_cast (ne_of_gt L.polarDeterminant_pos)
   have hval : padicValRat q.1 (L.polarDeterminant : ℚ) = 0 :=
     Rat.padicValRat_eq_zero_of_not_mem_padicNormPrimeSupport
       hdisc_ne q hq
-  rw [padicNorm.eq_zpow_of_nonzero hdisc_ne, hval]
+  rw [padicNorm.eq_zpow_of_ne_zero hdisc_ne, hval]
   norm_num
 
 /-- Outside the exact discriminant support, the local Gram factor is one. -/
@@ -120,7 +120,7 @@ theorem gramDetPadicNormFactorAtPrime_eq_one_of_not_mem_padicNormPrimeSupport
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p})
     (hq : q ∉ Rat.padicNormPrimeSupport (L.polarDeterminant : ℚ)) :
     gramDetPadicNormFactorAtPrime L q = 1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold gramDetPadicNormFactorAtPrime
   unfold gramDetPadicNormFactor
   rw [show ‖(L.polarDeterminant : ℤ_[q.1])‖ = 1 by
@@ -172,7 +172,7 @@ theorem prod_inv_gramDetPadicNormFactorAtPrime_support
           (polarDeterminantPadicIntNormAtPrime L q) ^ (-a) := by
       apply Finset.prod_congr rfl
       intro q hq
-      letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+      let : Fact (Nat.Prime q.1) := ⟨q.2⟩
       unfold gramDetPadicNormFactorAtPrime
         gramDetPadicNormFactor
       change (‖(L.polarDeterminant : ℤ_[q.1])‖ ^ a)⁻¹ =
@@ -180,7 +180,7 @@ theorem prod_inv_gramDetPadicNormFactorAtPrime_support
       rw [Real.rpow_neg (norm_nonneg _) a]
     _ = (∏ q ∈ Rat.padicNormPrimeSupport (L.polarDeterminant : ℚ),
           polarDeterminantPadicIntNormAtPrime L q) ^ (-a) := by
-      exact Real.finset_prod_rpow _ _ hnonneg (-a)
+      exact Real.finsetProd_rpow _ _ hnonneg (-a)
     _ = ((L.polarDeterminant : ℝ)⁻¹) ^ (((n : ℝ) - 1) / 2) := by
       rw [L.prod_padicInt_norm_padicNormPrimeSupport_polarDeterminant]
       congr 1

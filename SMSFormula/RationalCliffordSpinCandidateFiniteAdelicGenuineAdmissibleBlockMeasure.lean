@@ -30,8 +30,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 300000
-set_option maxHeartbeats 1000000
 
 local instance finiteAdelicSpinGenuineMeasurePrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -190,7 +188,7 @@ instance
     Measure.IsMulLeftInvariant
       (V.finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockMeasure
         S) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure_isMulLeftInvariant

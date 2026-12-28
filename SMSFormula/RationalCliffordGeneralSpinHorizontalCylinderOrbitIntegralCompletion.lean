@@ -26,8 +26,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance cylIntARestrictedDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -323,12 +321,12 @@ theorem prod_normalized_integralCompletedLocalSubgroups
     intro v
     unfold integralCompletedLocalSubgroups
     by_cases h : v.1 ∈ W.lastExtensionHorizontalBadPlaces a ha
-    · conv_lhs => rw [dif_pos h]
+    · conv_lhs => rw [dite_eq_left h]
       conv_rhs => simp only [g]
-      rw [dif_pos h]
-    · conv_lhs => rw [dif_neg h]
+      rw [dite_eq_left h]
+    · conv_lhs => rw [dite_eq_right h]
       conv_rhs => simp only [g]
-      rw [dif_neg h]
+      rw [dite_eq_right h]
       exact (W.nonisotropicLastExtension a ha).cliffordGeneralSpinHorizontalBaselineScale_mul_integralSubgroup
         ∅ ⟨v.1, by
           simp only [Finset.empty_union]
@@ -339,9 +337,9 @@ theorem prod_normalized_integralCompletedLocalSubgroups
   rw [Finset.prod_congr rfl (fun v _ ↦ h1 v),
     Finset.prod_coe_sort (S ∪
       (W.nonisotropicLastExtension a ha).cliffordGeneralSpinHorizontalIntegralBadPlaces) g,
-    ← Finset.prod_subset hBsub (fun v _ hv ↦ dif_neg hv),
+    ← Finset.prod_subset hBsub (fun v _ hv ↦ dite_eq_right hv),
     ← Finset.prod_coe_sort (W.lastExtensionHorizontalBadPlaces a ha) g]
-  exact Finset.prod_congr rfl fun v _ ↦ dif_pos v.2
+  exact Finset.prod_congr rfl fun v _ ↦ dite_eq_left v.2
 
 /-- The `W`-side normalized product reduces to the bad places. -/
 theorem prod_normalized_preimage_integralCompletedLocalSubgroups
@@ -378,12 +376,12 @@ theorem prod_normalized_preimage_integralCompletedLocalSubgroups
     intro v
     unfold integralCompletedLocalSubgroups
     by_cases h : v.1 ∈ W.lastExtensionHorizontalBadPlaces a ha
-    · conv_lhs => rw [dif_pos h]
+    · conv_lhs => rw [dite_eq_left h]
       conv_rhs => simp only [g]
-      rw [dif_pos h]
-    · conv_lhs => rw [dif_neg h]
+      rw [dite_eq_left h]
+    · conv_lhs => rw [dite_eq_right h]
       conv_rhs => simp only [g]
-      rw [dif_neg h, W.preimage_integralSubgroup_eq a ha h]
+      rw [dite_eq_right h, W.preimage_integralSubgroup_eq a ha h]
       exact W.cliffordGeneralSpinHorizontalBaselineScale_mul_integralSubgroup ∅ ⟨v.1, by
         simp only [Finset.empty_union]
         exact fun hb ↦ h (W.mem_lastExtensionHorizontalBadPlaces_of_lower a ha hb)⟩
@@ -392,9 +390,9 @@ theorem prod_normalized_preimage_integralCompletedLocalSubgroups
     hSB.trans Finset.subset_union_left
   rw [Finset.prod_congr rfl (fun v _ ↦ h1 v),
     Finset.prod_coe_sort (S ∪ W.cliffordGeneralSpinHorizontalIntegralBadPlaces) g,
-    ← Finset.prod_subset hBsub (fun v _ hv ↦ dif_neg hv),
+    ← Finset.prod_subset hBsub (fun v _ hv ↦ dite_eq_right hv),
     ← Finset.prod_coe_sort (W.lastExtensionHorizontalBadPlaces a ha) g]
-  exact Finset.prod_congr rfl fun v _ ↦ dif_pos v.2
+  exact Finset.prod_congr rfl fun v _ ↦ dite_eq_left v.2
 
 /-- A block containing both bad sets has equal exceptional sets for the two forms. -/
 theorem exceptional_eq_of_badPlaces_subset {S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)}
@@ -459,8 +457,8 @@ theorem fullAdelicNonisotropicLastShellMeasure_cylinderOrbit_badPlaces [NeZero n
     intro v
     unfold integralCompletedLocalSubgroups
     by_cases h : v.1 ∈ W.lastExtensionHorizontalBadPlaces a ha
-    · rw [dif_pos h]; exact ht ⟨v.1, h⟩
-    · rw [dif_neg h]
+    · rw [dite_eq_left h]; exact ht ⟨v.1, h⟩
+    · rw [dite_eq_right h]
       exact (W.nonisotropicLastExtension a ha).measurableSet_padicCliffordGeneralSpinHorizontalIntegralSubgroup
         ∅ _
   have hsW : ∀ v : {v // v ∈ S ∪ W.cliffordGeneralSpinHorizontalIntegralBadPlaces},
@@ -470,8 +468,8 @@ theorem fullAdelicNonisotropicLastShellMeasure_cylinderOrbit_badPlaces [NeZero n
     intro v
     unfold integralCompletedLocalSubgroups
     by_cases h : v.1 ∈ W.lastExtensionHorizontalBadPlaces a ha
-    · rw [dif_pos h]; exact htW ⟨v.1, h⟩
-    · rw [dif_neg h, W.preimage_integralSubgroup_eq a ha h]
+    · rw [dite_eq_left h]; exact htW ⟨v.1, h⟩
+    · rw [dite_eq_right h, W.preimage_integralSubgroup_eq a ha h]
       exact W.measurableSet_padicCliffordGeneralSpinHorizontalIntegralSubgroup ∅ _
   have hmain := W.fullAdelicNonisotropicLastShellMeasure_cylinderOrbit_normalized a ha hT hneg hT0
     hTtop SR hSR hSRW S hE (W.integralCompletedLocalSubgroups a ha S t) hs hsW hOm

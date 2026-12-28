@@ -41,7 +41,7 @@ theorem measurable_padicSquareBranchValueKernel (form : QuadraticForm ℚ_[prime
         ((pair.2 - form.orthogonalRestriction point pair.1) / form point) • point + pair.1) :=
     (hinverse.smul measurable_const).add (measurable_subtype_coe.comp measurable_fst)
   exact ((hweight.comp hvector).div
-    (measurable_const.mul hinverse).nnnorm.coe_nnreal_ennreal).indicator
+    (measurable_const.mul hinverse).nnNorm.coe_nnreal_ennreal).indicator
     (hparameter (Rat.isOpen_padicUnitSquareScalarTarget prime).measurableSet)
 
 omit [SecondCountableTopology space] [FiniteDimensional ℚ_[prime] space]
@@ -84,8 +84,8 @@ theorem lintegral_padicSquareBranch_valueMeasure_kernel
         (vectorHaar.withDensity (form.padicSquareBranchWeight prime point hpoint weight))) =
       ∫⁻ value, (∫⁻ transverse, form.padicSquareBranchValueKernel prime point weight (transverse, value)
         ∂transverseHaar) * test value ∂scalarHaar := by
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
-    (form.anisotropicOrthogonal point).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
+    (form.anisotropicOrthogonal point).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
   rw [form.lintegral_padicSquareBranch_valueMeasure prime point hpoint transverseHaar scalarHaar vectorHaar
     weight hweight test htest]
   have hkernel := form.measurable_padicSquareBranchValueKernel prime point weight hweight
@@ -120,8 +120,8 @@ theorem measurable_padicSquareBranchValueDensity (form : QuadraticForm ℚ_[prim
     (point : space) (transverseHaar : Measure (form.anisotropicOrthogonal point))
     [transverseHaar.IsAddHaarMeasure] (weight : space → ℝ≥0∞) (hweight : Measurable weight) :
     Measurable (form.padicSquareBranchValueDensity prime point transverseHaar weight) := by
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
-    (form.anisotropicOrthogonal point).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
+    (form.anisotropicOrthogonal point).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
   exact (form.measurable_padicSquareBranchValueKernel prime point weight hweight).lintegral_prod_left'
 
 theorem map_padicSquareBranch_withDensity

@@ -155,6 +155,8 @@ theorem exists_nativeRationalQuadraticForm_eq_of_tprod_localResidueDensity_ne_ze
     rw [hmv] at hcoe
     rw [gramQuadraticValue, hmap]
     convert hcoe using 1
+    · rfl
+    · simp
   obtain ⟨x, hx⟩ := Rat.exists_gramQuadraticValue_eq_rat_of_real_and_padic (by omega) A hA_symm
     hA_det (M : ℚ) (by exact_mod_cast hM0) hreal hpadic
   exact ⟨x, (L.nativeRationalQuadraticForm_eq_gramQuadraticValue x).trans hx⟩

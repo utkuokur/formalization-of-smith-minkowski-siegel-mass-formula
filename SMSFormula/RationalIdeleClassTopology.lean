@@ -101,10 +101,10 @@ noncomputable instance rationalIdeleDiagonalSubgroupDiscreteTopology :
 /-- The quotient by the discrete rational diagonal is a covering map. -/
 theorem rationalIdeleClassQuotientMap_isCoveringMap :
     IsCoveringMap rationalIdeleClassQuotientMap := by
-  letI : MulAction RationalAdeleˣ RationalAdeleˣ :=
+  let : MulAction RationalAdeleˣ RationalAdeleˣ :=
     Monoid.toMulAction RationalAdeleˣ
-  letI : MulAction rationalIdeleDiagonalSubgroup RationalAdeleˣ :=
-    Subgroup.instMulAction
+  let : MulAction rationalIdeleDiagonalSubgroup RationalAdeleˣ :=
+    inferInstance
   unfold rationalIdeleClassQuotientMap
   exact
     (rationalIdeleDiagonalSubgroup.isQuotientCoveringMap_of_comm
@@ -112,31 +112,31 @@ theorem rationalIdeleClassQuotientMap_isCoveringMap :
 
 theorem isClosed_rationalIdeleDiagonalSubgroup :
     IsClosed (rationalIdeleDiagonalSubgroup : Set RationalAdeleˣ) := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  exact Subgroup.isClosed_of_discrete
+  exact Subgroup.isClosed_of_discreteTopology
 
 /-- The closed rational diagonal makes the idele-class quotient Hausdorff
 (indeed regular). -/
 noncomputable instance rationalIdeleClassGroupT3Space :
     T3Space RationalIdeleClassGroup := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  letI : IsClosed (rationalIdeleDiagonalSubgroup : Set RationalAdeleˣ) :=
+  let : IsClosed (rationalIdeleDiagonalSubgroup : Set RationalAdeleˣ) :=
     isClosed_rationalIdeleDiagonalSubgroup
   infer_instance
 
@@ -144,38 +144,38 @@ noncomputable instance rationalIdeleClassGroupT3Space :
 topology inherited from the existing idele group. -/
 noncomputable instance rationalIdeleClassGroupLocallyCompactSpace :
     LocallyCompactSpace RationalIdeleClassGroup := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
   let hUnits : LocallyCompactSpace RationalAdeleˣ := inferInstance
-  letI := hUnits
+  let := hUnits
   exact QuotientGroup.isOpenQuotientMap_mk.locallyCompactSpace
 
 /-- The rational idele-class quotient is second countable. -/
 noncomputable instance rationalIdeleClassGroupSecondCountableTopology :
     SecondCountableTopology RationalIdeleClassGroup := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  letI : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
+  let : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (RationalAdele × RationalAdeleᵐᵒᵖ) :=
+  let : SecondCountableTopology (RationalAdele × RationalAdeleᵐᵒᵖ) :=
     inferInstance
   let hUnits : SecondCountableTopology RationalAdeleˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
-  letI := hUnits
+  let := hUnits
   infer_instance
 
 /-- The quotient-generated idele-class measurable structure is exactly the
@@ -183,9 +183,9 @@ Borel structure of its locally compact quotient topology. -/
 theorem rationalIdeleClassGroup_measurableSpace_eq_borel :
     rationalIdeleClassGroupMeasurableSpace =
       borel RationalIdeleClassGroup := by
-  letI : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
+  let : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology RationalAdeleˣ :=
+  let : SecondCountableTopology RationalAdeleˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
   unfold rationalIdeleClassGroupMeasurableSpace QuotientGroup.measurableSpace
     Quotient.instMeasurableSpace

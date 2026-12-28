@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 /-- Ambient right multiplication carries the vertical kernel through `g` to
 the kernel through `g * x`. -/

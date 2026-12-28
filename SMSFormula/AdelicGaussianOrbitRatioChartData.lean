@@ -12,6 +12,8 @@ identity; the gauge is the `‖lastOrbitGaugeRatio‖₊`, positive and finite b
 nonvanishing.  Nothing is chosen.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
@@ -87,8 +89,8 @@ theorem CarryingChartData.stabilizerIdentity (C : W.CarryingChartData a ha p)
               ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm
                 ℚ_[p]).padicSquareBranchAtlasGlue p point' hpoint' (fun _ ↦ Measure.addHaar)
                 Measure.addHaar (Padic.unitHaar p (Fin (n + 1))) value (Subtype.val ⁻¹' Tb)) := by
-  letI := C.instNormedAddCommGroup
-  letI := C.instNormedSpace
+  let := C.instNormedAddCommGroup
+  let := C.instNormedSpace
   exact W.stabilizerIdentity_centralCutoff_carrying p a ha C.S C.dS C.z C.hSs C.hSO C.Y C.hY C.X C.hX
     C.hproduct C.v C.hs C.hv C.hbase U K hKc hKo hlift value hvalue
 
@@ -127,7 +129,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 4000000 in
 /-- The cancelled orbit Riesz ratio from one chart package per bad place. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_chartData
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -221,7 +222,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_chartData
     K hc ho M hM S hodd haunit hden hT hneg hT0 hTtop hSB Uv hU hUc Kv hK hKc hlift c hloc hW ha0
     hc0 hct hOintB
     (fun v ↦ (‖P.lowerSpace.lastOrbitGaugeRatio (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[(primesEquiv v.1).1]‖₊ : ℝ≥0∞))
-    (fun v ↦ ENNReal.coe_ne_zero.mpr (nnnorm_ne_zero_iff.mpr
+    (fun v ↦ ENNReal.coe_ne_zero.mpr (nnNorm_ne_zero_iff.mpr
       (P.lowerSpace.lastOrbitGaugeRatio_ne_zero (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx _)))
     (fun v ↦ ENNReal.coe_ne_top)
     (fun v point₁ hpoint₁ hcover₁ Tb hTb hTO ↦ by
@@ -234,7 +235,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_chartData
           CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom (P.blockSpace hx)
             ℚ_[(primesEquiv v.1).1] ⁻¹' (((Uv v) : Set _) ×ˢ ((Kv v) : Set _)) := by
         unfold integralCompletedLocalSubgroups
-        rw [dif_pos v.2]
+        rw [dite_eq_left v.2]
         rfl
       rw [hs] at hTO
       exact (chart v).stabilizerIdentity P.lowerSpace (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx _ (Uv v) (Kv v) (hKc v) (hK v)

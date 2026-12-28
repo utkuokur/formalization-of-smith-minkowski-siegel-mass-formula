@@ -27,8 +27,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2500000
 
 local instance relativeUnitCutoffDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -86,7 +84,7 @@ theorem
         hr D hsurj S
   have hblock :
       (D.spinFiniteScale : ℝ≥0∞) * spinBlock = t * soBlock := by
-    simpa only [V, D, t, spinBlock, soBlock] using
+    exact
       L.cliffordSpinCandidateRawOnoTamagawaDataOfLattice_spinScale_mul_blockWeight_eq_soScale_mul_blockWeight_of_comparisonBadPlaces_subset
         (by omega) inst hP hconv B hSB
   have hhorizontal :

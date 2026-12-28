@@ -37,7 +37,7 @@ theorem flatAllHTarget_allH (m : ℕ) : AllHTarget (flatAllHTarget m) := by
   | zero =>
       simpa [flatAllHTarget] using AllHTarget.nil
   | succ m ih =>
-      simpa [flatAllHTarget] using
+      exact
         (AllHTarget.reindex
           ((finSumFinEquiv : Fin 2 ⊕ Fin (2 * m) ≃ Fin (2 + 2 * m)).trans
             (finCongr (by omega : 2 + 2 * m = 2 * (m + 1))))
@@ -381,10 +381,11 @@ def AllHTargetFlatCertificateData.cons {ι : Type} [Fintype ι] [DecidableEq ι]
       reindexCertificate (flatAllHTargetStepEquiv D.m)
         (sumBlockCertificate (reflGramCongruenceCertificate H) D.certificate)
     convert C using 1
-    ext i j
-    obtain ⟨i, rfl⟩ := (flatAllHTargetStepEquiv D.m).surjective i
-    obtain ⟨j, rfl⟩ := (flatAllHTargetStepEquiv D.m).surjective j
-    cases i <;> cases j <;> simp [Matrix.reindex_apply]
+    · ext i j
+      obtain ⟨i, rfl⟩ := (flatAllHTargetStepEquiv D.m).surjective i
+      obtain ⟨j, rfl⟩ := (flatAllHTargetStepEquiv D.m).surjective j
+      cases i <;> cases j <;> simp [Matrix.reindex_apply]
+    · rfl
 
 /-- Every iterated all-H target can be flattened to the canonical flat target after
 choosing finite coordinates. -/

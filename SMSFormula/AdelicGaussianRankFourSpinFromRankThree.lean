@@ -40,7 +40,7 @@ theorem spinTamagawaNumberENNReal_eq_of_complementSpinTamagawa_rankFour (L : Pos
         = t) :
     (cliffordSpinCandidateRawOnoTamagawaDataOfLattice L (by norm_num) inst hP hconv).spinTamagawaNumberENNReal
       = t := by
-  haveI : Nonempty (Fin 4) := ⟨0⟩
+  have : Nonempty (Fin 4) := ⟨0⟩
   obtain ⟨a, ha, hC⟩ := exists_pos_dilationConstant_ne_one (N := 4) (by norm_num)
     ((L.polarRealDeterminantScale : ℝ)⁻¹)
   obtain ⟨hΦnn, hΦsum, -⟩ := L.latticeShellDensity_aggregate ha

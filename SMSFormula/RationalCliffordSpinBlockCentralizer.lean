@@ -124,9 +124,7 @@ theorem nonisotropicLastLineClifford_exists_normalForm
       have hsy : e * algebraMap A _ sy = algebraMap A _ sy * e :=
         (Algebra.commutes sy e).symm
       have he : e * e = algebraMap A _ (algebraMap ℚ A a) := by
-        simpa [e, nonisotropicLastLineQuadraticForm_apply] using
-          (CliffordAlgebra.ι_sq_scalar
-            (nonisotropicLastLineQuadraticForm a A) (1 : A))
+        simp [e, nonisotropicLastLineQuadraticForm_apply]
       change
         (algebraMap A _ rx + algebraMap A _ sx * e) *
             (algebraMap A _ ry + algebraMap A _ sy * e) = _
@@ -177,8 +175,7 @@ theorem nonisotropicLastLineClifford_scalarPart_normalForm_mul_generator
     simpa [e, QL, Algebra.smul_def] using
       (map_smul (CliffordAlgebra.ι QL) r (1 : A)).symm
   have he : e * e = algebraMap A (CliffordAlgebra QL) (algebraMap ℚ A a) := by
-    simpa [e, QL, nonisotropicLastLineQuadraticForm_apply] using
-      (CliffordAlgebra.ι_sq_scalar QL (1 : A))
+    simp [e, QL, nonisotropicLastLineQuadraticForm_apply]
   change CliffordAlgebra.scalarPart QL
     ((algebraMap A _ r + algebraMap A _ s * e) * e) = _
   rw [add_mul, hr, mul_assoc, he,
@@ -222,7 +219,7 @@ theorem nonisotropicLastLineCliffordGeneratorPart_normalForm
     nonisotropicLastLineCliffordGeneratorPart a ha A
         (algebraMap A _ r + algebraMap A _ s *
           CliffordAlgebra.ι (nonisotropicLastLineQuadraticForm a A) 1) = s := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   rw [nonisotropicLastLineCliffordGeneratorPart]
   change algebraMap ℚ A a⁻¹ *
       CliffordAlgebra.scalarPart (nonisotropicLastLineQuadraticForm a A)
@@ -261,7 +258,7 @@ theorem nonisotropicLastLineCliffordNormalFormLinearMap_bijective
     (A : Type*) [CommRing A] [Algebra ℚ A] :
     Function.Bijective
       (nonisotropicLastLineCliffordNormalFormLinearMap a A) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   constructor
   · intro p q hpq
     apply Prod.ext
@@ -696,7 +693,7 @@ theorem existsUnique_even_complementCliffordMap_of_commute_lastGenerator
     ∃! x : CliffordAlgebra (W.commutativeScalarExtensionQuadraticForm A),
       x ∈ CliffordAlgebra.even (W.commutativeScalarExtensionQuadraticForm A) ∧
         W.nonisotropicLastComplementCliffordMap a ha A x = z := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   let E := W.nonisotropicLastBlockCliffordNormalFormLinearEquiv a ha A
   rcases hp : E.symm z with ⟨x, y⟩
   have hz : E (x, y) = z := by

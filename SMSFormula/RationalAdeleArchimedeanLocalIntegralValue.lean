@@ -101,7 +101,6 @@ theorem continuousAt_valueProfileIndicator {b x₀ : ℝ} (hx₀ : 0 < x₀) :
   filter_upwards [Ioi_mem_nhds hx₀] with u hu
   rw [Set.indicator_of_mem hu]
 
-set_option maxHeartbeats 1000000 in
 /-- The peak limit: at a negative parameter the regulator concentrates at the positive
 value `-2t`, and mathlib's existing peak-function theorem evaluates the limit. -/
 theorem tendsto_valueIntegral_peak (hn : 0 < n) {b t : ℝ} (hb : 0 < b) (ht : t < 0) :
@@ -149,7 +148,6 @@ theorem tendsto_valueIntegral_peak (hn : 0 < n) {b t : ℝ} (hb : 0 < b) (ht : t
   have h2 := hpeak.const_mul (2 : ℝ)
   exact h2
 
-set_option maxHeartbeats 1000000 in
 /-- The Gaussian-regularized archimedean integral, written in the value variable and in the
 exact shape of the peak limit. -/
 theorem integral_regularized_eq_valueIntegral (L : PositiveDefiniteIntegralLattice n) (hn0 : 0 < n)
@@ -219,7 +217,6 @@ theorem tendsto_regulatorScale :
   have hs : 0 < Real.sqrt ((k : ℝ) + 1) := Real.sqrt_pos.mpr hk
   field_simp
 
-set_option maxHeartbeats 1000000 in
 /-- The archimedean local density: at every negative parameter the archimedean local
 integral equals the classical value, in the raw form produced by the peak limit. -/
 theorem integral_archimedeanBruhatFactor_eq_value_raw (L : PositiveDefiniteIntegralLattice n) {c t : ℝ}
@@ -269,7 +266,6 @@ theorem integral_archimedeanBruhatFactor_eq_value_raw (L : PositiveDefiniteInteg
     refine hcast.congr fun k => (hrw k).symm
   rw [tendsto_nhds_unique hlim hfinal, Complex.real_smul, ← Complex.ofReal_mul]
 
-set_option maxHeartbeats 1000000 in
 /-- The classical archimedean local density, in closed form:
 `detScale^{-1} (2 pi)^{n/2} / Gamma(n/2) * (-t)^{n/2 - 1} * exp(-2 pi c (-t))`. -/
 theorem integral_archimedeanBruhatFactor_eq_value (L : PositiveDefiniteIntegralLattice n) {c t : ℝ}

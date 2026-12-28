@@ -25,8 +25,6 @@ open scoped Matrix
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 500000
 
 variable {r s : ℕ}
 variable (U : RationalQuadraticSpaceMatrix r)
@@ -383,37 +381,37 @@ theorem rationalIsometrySpinCandidateIntegralPrincipalLocal_measurePreserving
   let ν :=
     Z.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
       S vZ
-  letI : CompactSpace
+  let : CompactSpace
       (W.FiniteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactor S v) :=
     W.finiteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactorCompactSpace
       S v hvW
-  letI : CompactSpace
+  let : CompactSpace
       (Z.FiniteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactor S v) :=
     Z.finiteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactorCompactSpace
       S v hvZ
-  letI : Measure.IsMulLeftInvariant μ := by
+  let : Measure.IsMulLeftInvariant μ := by
     exact
       W.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isMulLeftInvariant
         S vW
-  letI : Measure.IsMulLeftInvariant ν := by
+  let : Measure.IsMulLeftInvariant ν := by
     exact
       Z.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isMulLeftInvariant
         S vZ
-  letI : IsProbabilityMeasure μ := by
+  let : IsProbabilityMeasure μ := by
     exact
       W.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
         S vW
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     exact
       Z.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
         S vZ
-  letI : Measure.IsHaarMeasure μ := by
+  let : Measure.IsHaarMeasure μ := by
     apply Measure.isHaarMeasure_of_isCompact_nonempty_interior μ Set.univ
     · exact isCompact_univ
     · simp
     · simp
     · simp
-  letI : Measure.IsHaarMeasure ν := by
+  let : Measure.IsHaarMeasure ν := by
     apply Measure.isHaarMeasure_of_isCompact_nonempty_interior ν Set.univ
     · exact isCompact_univ
     · simp
@@ -421,9 +419,9 @@ theorem rationalIsometrySpinCandidateIntegralPrincipalLocal_measurePreserving
     · simp
   have hmap : Measure.IsHaarMeasure (Measure.map E μ) :=
     E.toMulEquiv.isHaarMeasure_map μ E.continuous E.symm.continuous
-  letI : Measure.IsHaarMeasure (Measure.map E μ) := hmap
-  letI : IsProbabilityMeasure (Measure.map E μ) :=
-    Measure.isProbabilityMeasure_map E.measurable.aemeasurable
+  let : Measure.IsHaarMeasure (Measure.map E μ) := hmap
+  let : IsProbabilityMeasure (Measure.map E μ) :=
+    inferInstance
   refine ⟨E.measurable, ?_⟩
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure (Measure.map E μ) ν
 

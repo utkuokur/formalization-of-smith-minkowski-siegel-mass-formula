@@ -19,7 +19,6 @@ flatness theorem is used.
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 
 open Coalgebra WithConv
 open scoped TensorProduct
@@ -235,9 +234,9 @@ theorem algHomConvolution_eq_mul (G : AffinePointGroupData R A)
     letI := G.pointGroup D
     letI : HopfAlgebra R A := G.hopfAlgebra
     HopfAlgebra.algHomConvolution f g = f * g := by
-  letI := G.pointGroup D
-  letI := G.pointGroup (A ⊗[R] A)
-  letI : HopfAlgebra R A := G.hopfAlgebra
+  let := G.pointGroup D
+  let := G.pointGroup (A ⊗[R] A)
+  let : HopfAlgebra R A := G.hopfAlgebra
   let q : A ⊗[R] A →ₐ[R] D :=
     (mulAlgHom (R := R) (A := D)).comp
       (Algebra.TensorProduct.map f g)
@@ -262,16 +261,15 @@ theorem algHomConvolution_eq_mul (G : AffinePointGroupData R A)
       congr 1 <;> apply AlgHom.ext <;> intro a <;>
         simp [q, mulAlgHom]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The convolution unit for the reconstructed Hopf algebra is the original
 point-group unit. -/
 theorem algHomUnit_eq_one (G : AffinePointGroupData R A) :
     letI := G.pointGroup D
     letI : HopfAlgebra R A := G.hopfAlgebra
     (HopfAlgebra.algHomUnit : A →ₐ[R] D) = 1 := by
-  letI := G.pointGroup R
-  letI := G.pointGroup D
-  letI : HopfAlgebra R A := G.hopfAlgebra
+  let := G.pointGroup R
+  let := G.pointGroup D
+  let : HopfAlgebra R A := G.hopfAlgebra
   calc
     (HopfAlgebra.algHomUnit : A →ₐ[R] D) =
         (unitAlgHom (R := R) (A := D)).comp G.counit := by rfl

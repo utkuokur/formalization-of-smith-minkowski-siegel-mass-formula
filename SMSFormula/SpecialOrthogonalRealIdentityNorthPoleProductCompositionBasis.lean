@@ -12,6 +12,8 @@ No determinant scalar cancellation, `ENNReal` density cocycle, nonlinear
 measure comparison, fiber identification, or rank recurrence is asserted here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator
 
 noncomputable section

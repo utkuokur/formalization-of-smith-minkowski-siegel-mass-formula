@@ -64,7 +64,7 @@ namespace RationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationCertifi
 /-- An actual cutoff convergence certificate produces the complete
 differential normalization certificate for the constructed
 measurable-Weil datum. -/
-def of_massLocalInverseProductTendsTo
+theorem of_massLocalInverseProductTendsTo
     (L : PositiveDefiniteIntegralLattice n) [Nonempty (Fin n)]
     (inst : Fintype L.ConcreteProperRationalDoubleCosetSet)
     {P : ℝ} (hP : 0 < P)
@@ -73,7 +73,7 @@ def of_massLocalInverseProductTendsTo
       L inst hP
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasurableWeilMeasureData
         inst hP) := by
-  letI : NeZero n := ⟨by
+  let : NeZero n := ⟨by
     intro hn
     subst n
     exact Fin.elim0 (Classical.choice (inferInstance : Nonempty (Fin 0)))⟩

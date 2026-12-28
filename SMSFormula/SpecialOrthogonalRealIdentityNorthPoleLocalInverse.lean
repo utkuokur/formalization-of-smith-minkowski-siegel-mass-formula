@@ -34,11 +34,6 @@ theorem continuous_identitySpecialOrthogonalNorthPoleSection (n : ℕ) :
             by
               constructor
               · apply (Matrix.formPreservingConstraint_eq_zero_iff _ _).mpr
-                change
-                  (identitySpecialOrthogonalNorthPoleSectionMatrix n v.1)ᵀ *
-                      1 *
-                      identitySpecialOrthogonalNorthPoleSectionMatrix n v.1 =
-                    1
                 simpa using
                   identitySpecialOrthogonalNorthPoleSectionMatrix_transpose_mul_self
                     n v.1 v.2
@@ -249,7 +244,7 @@ theorem continuous_identitySpecialOrthogonalNorthPoleCommonToProduct
 
 theorem continuous_identitySpecialOrthogonalLowerChartGroup (n : ℕ) :
     Continuous (identitySpecialOrthogonalLowerChartGroup n) := by
-  exact continuousOn_iff_continuous_restrict.mp
+  exact continuousOn_iff_continuous_domRestrict.mp
     (specialFormPreservingSmoothRealIdentityChart
       (1 : Matrix (Fin n) (Fin n) ℚ)
       identityRationalForm_isSymm

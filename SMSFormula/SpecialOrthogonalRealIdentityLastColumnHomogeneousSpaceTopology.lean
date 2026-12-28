@@ -30,7 +30,7 @@ theorem isClosed_identitySpecialOrthogonalMatrixSet :
         (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)) := by
   let I : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := 1
   have hc : Continuous (Matrix.formPreservingConstraint I) := by
-    simpa [Matrix.formPreservingConstraint] using
+    exact
       (((continuous_id.matrix_transpose.matrix_mul continuous_const).matrix_mul
         continuous_id).sub continuous_const)
   have hd : Continuous
@@ -80,7 +80,7 @@ theorem isCompact_identitySpecialOrthogonalMatrixSet :
 /-- The project identity-form special orthogonal group is compact. -/
 noncomputable instance identitySpecialOrthogonalGroupCompactSpace :
     CompactSpace (identitySpecialOrthogonalGroup n) := by
-  letI : CompactSpace
+  let : CompactSpace
       (Matrix.specialOrthogonalMatrixSet
         (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)) :=
     isCompact_iff_compactSpace.mp

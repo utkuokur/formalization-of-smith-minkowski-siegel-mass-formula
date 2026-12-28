@@ -17,6 +17,8 @@ For the unit-cube Haar measure on `κ → ℚ_p`:
 Everything is an identification of existing normalizations; nothing is chosen.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Metric Set
@@ -45,8 +47,8 @@ theorem unitHaar_image_toLin' {κ : Type*} [Fintype κ] [DecidableEq κ] (M : Ma
     rw [Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
     exact inv_ne_zero hM
   rw [himg, ← Measure.map_apply (LinearMap.continuous_of_finiteDimensional _).measurable hS,
-    map_vectorHaar_matrix p Measure.addHaar (unitHaar p κ) M⁻¹ hdet, Measure.smul_apply,
-    Matrix.det_nonsing_inv, Ring.inverse_eq_inv', nnnorm_inv, inv_inv, ENNReal.smul_def, smul_eq_mul]
+    map_vectorHaar_matrix p Measure.addHaar (unitHaar p κ) M⁻¹ hdet, smul_apply,
+    Matrix.det_nonsing_inv, Ring.inverse_eq_inv', nnNorm_inv, inv_inv, ENNReal.smul_def, smul_eq_mul]
 
 /-- Coordinate permutations preserve unit-cube Haar masses of images. -/
 theorem unitHaar_image_funCongrLeft {κ ι : Type*} [Fintype κ] [Fintype ι] (e : κ ≃ ι)
@@ -79,7 +81,7 @@ theorem map_skewAdjointFormElementaryPadicCoordinateMeasure :
     (skewAdjointFormElementaryPadicCoordinateMeasure p F hF hdet).map
         (skewAdjointFormElementaryPadicCoordinateEquiv p F hF hdet) =
       Padic.unitHaar p (Fin (Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F))) := by
-  haveI := skewAdjointFormElementaryPadicCoordinateMeasure_isAddHaarMeasure p F hF hdet
+  have := skewAdjointFormElementaryPadicCoordinateMeasure_isAddHaarMeasure p F hF hdet
   apply Padic.eq_unitHaar_of_unitCube
   rw [Measure.map_apply (skewAdjointFormElementaryPadicCoordinateEquiv p F hF hdet).continuous.measurable
     isClosed_closedBall.measurableSet]
@@ -101,14 +103,14 @@ theorem skewAdjointPadicCoordinateMeasure_eq_elementary
           (skewAdjointFormElementaryPadicCoordinateEquiv p F hF hdet '' S) := by
   set c := ‖algebraMap ℚ ℚ_[p] (skewAdjointFixedFormElementaryDetScalar F hF hdet)‖₊ with hc
   have hc0 : c ≠ 0 := by
-    rw [hc, nnnorm_ne_zero_iff, map_ne_zero]
+    rw [hc, nnNorm_ne_zero_iff, map_ne_zero]
     exact skewAdjointFixedFormElementaryDetScalar_ne_zero F hF hdet
   set E := skewAdjointFormElementaryPadicCoordinateEquiv p F hF hdet
   have h : (skewAdjointFormElementaryPadicCoordinateMeasure p F hF hdet).map E (E '' S) =
       skewAdjointFormElementaryPadicCoordinateMeasure p F hF hdet (E ⁻¹' (E '' S)) :=
     E.toHomeomorph.toMeasurableEquiv.map_apply _
   rw [← map_skewAdjointFormElementaryPadicCoordinateMeasure p F hF hdet, h, Set.preimage_image_eq S E.injective,
-    skewAdjointFormElementaryPadicCoordinateMeasure_eq_smul p F hF hdet, Measure.smul_apply, ← hc]
+    skewAdjointFormElementaryPadicCoordinateMeasure_eq_smul p F hF hdet, smul_apply, ← hc]
   rw [ENNReal.smul_def, smul_eq_mul, ← mul_assoc, ← ENNReal.coe_mul, mul_inv_cancel₀ hc0,
     ENNReal.coe_one, one_mul]
 

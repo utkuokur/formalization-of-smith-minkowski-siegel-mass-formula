@@ -270,7 +270,7 @@ theorem binaryPrimitivePolynomialOver_zmod_pow_exists_unit (K : PositiveDefinite
   refine ⟨fun i => f (v i),Units.map f.toMonoidHom u,?_⟩
   have hh := congrArg f hu.symm
   simp only [binaryPrimitivePolynomialOver_apply,map_add,map_mul,map_pow,map_intCast] at hh
-  simpa only [binaryPrimitivePolynomialOver_apply] using hh
+  simpa only [binaryPrimitivePolynomialOver_apply,Units.coe_map] using! hh
 
 /-- The raw matrices preserving the original primitive polynomial have
 exactly the norm-kernel times trace/norm-fiber cardinality. -/
@@ -298,8 +298,8 @@ theorem card_rawBinaryPrimitiveMatrices_prime_power (K : PositiveDefiniteIntegra
         (if p ∣ K.binaryOrderIndex then 1 else 1-
           (conductorPrimeSign (NumberField.discr
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℚ)/(p : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have ht : (Nat.card (TraceNormFiber ((K.binaryPrimitiveDiscriminant%2 : ℤ) : ZMod (p^k))
       ((((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4 : ℤ) : ZMod (p^k))) : ℚ) =
       2*(p : ℚ)^(padicValNat p K.binaryPrimitiveDiscriminant.natAbs) := by

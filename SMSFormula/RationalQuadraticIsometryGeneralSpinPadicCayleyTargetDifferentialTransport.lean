@@ -10,6 +10,8 @@ carrier and commuting function square are imported as opaque named data so
 kernel checking does not expand their dependent subtype constructions.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix

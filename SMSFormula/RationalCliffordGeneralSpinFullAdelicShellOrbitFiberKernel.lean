@@ -161,7 +161,7 @@ theorem fullAdelicNonisotropicLastShellAmbientOrbitFiberKernel_mul
       W.fullAdelicNonisotropicLastShellAmbientOrbitFiberKernel a ha g := by
   let μH :=
     W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure a ha
-  letI : Measure.IsMulLeftInvariant μH :=
+  let : Measure.IsMulLeftInvariant μH :=
     (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure_isHaarMeasure
       a ha).toIsMulLeftInvariant
   rw [W.fullAdelicNonisotropicLastShellAmbientOrbitFiberKernel_apply a ha,
@@ -220,10 +220,10 @@ theorem measurable_fullAdelicNonisotropicLastShellQuotientOrbitFiberMeasure
     (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0) :
     Measurable
       (W.fullAdelicNonisotropicLastShellQuotientOrbitFiberMeasure a ha) := by
-  letI : T2Space
+  let : T2Space
       (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellFiberKernelQuotientT2Space a ha
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellFiberKernelQuotientSecondCountable a ha
   let G := (W.nonisotropicLastExtension a ha)

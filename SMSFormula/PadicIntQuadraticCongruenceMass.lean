@@ -101,7 +101,7 @@ theorem card_mul_measure_ker_vectorReduction (μ : Measure (Fin N → ℤ_[p]))
   have hindex : (vectorReduction (p := p) (N := N) k).ker.index = (p ^ k) ^ N := by
     rw [AddSubgroup.index_ker, AddMonoidHom.range_eq_top.mpr (vectorReduction_surjective k),
       AddSubgroup.card_top, Nat.card_eq_fintype_card, Fintype.card_fun, ZMod.card, Fintype.card_fin]
-  haveI : (vectorReduction (p := p) (N := N) k).ker.FiniteIndex :=
+  have : (vectorReduction (p := p) (N := N) k).ker.FiniteIndex :=
     ⟨by rw [hindex]; exact pow_ne_zero _ (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)⟩
   have h := AddSubgroup.index_mul_measure (vectorReduction (p := p) (N := N) k).ker hker μ
   rw [hindex] at h
@@ -135,7 +135,7 @@ theorem card_mul_measure_quadraticCongruence (μ : Measure (Fin N → ℤ_[p]))
       vectorReduction k ⁻¹' ((Finset.univ.filter (fun r : Fin N → ZMod (p ^ k) ↦
         r ⬝ᵥ (F.map (toZModPow k)) *ᵥ r = toZModPow k a) : Finset _) : Set _) := by
     ext x
-    simp only [mem_setOf_eq, mem_preimage, Finset.coe_filter, Finset.mem_univ, true_and]
+    simp only [mem_ofPred_eq, mem_preimage, Finset.coe_filter, Finset.mem_univ, true_and]
     rw [← toZModPow_eq_zero_iff, map_sub, sub_eq_zero, RingHom.map_dotProduct]
     have hmv : (toZModPow k) ∘ (F *ᵥ x) = F.map (toZModPow k) *ᵥ ((toZModPow k) ∘ x) := by
       funext i; exact RingHom.map_mulVec _ _ _ i

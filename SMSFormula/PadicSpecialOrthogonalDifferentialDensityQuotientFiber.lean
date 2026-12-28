@@ -196,7 +196,7 @@ theorem
       L.localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRange p :=
     L.localPadicSpecialOrthogonalDifferentialDensityQuotientFamilyToOrdinaryReductionRange
       p Y
-  letI : Nonempty
+  let : Nonempty
       {v :
           L.localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRange
             p //

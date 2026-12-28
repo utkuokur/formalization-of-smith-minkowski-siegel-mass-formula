@@ -15,6 +15,8 @@ No selected chart domain, general-Spin group measure, or finite cylinder is
 transported here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix

@@ -43,7 +43,7 @@ theorem
     localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime_ne_zero
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q ≠ 0 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [
     localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime] using
     (L.localPadicSpecialOrthogonalDifferentialStabilizerVolume_pos q.1).ne'
@@ -53,7 +53,7 @@ theorem
     localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime_ne_top
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q ≠ ⊤ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [
     localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime] using
     (L.localPadicSpecialOrthogonalDifferentialStabilizerVolume_lt_top q.1).ne
@@ -62,7 +62,7 @@ theorem
 theorem normalizedLocalDensityENNRealAtPrime_ne_zero
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.normalizedLocalDensityENNRealAtPrime q ≠ 0 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [normalizedLocalDensityENNRealAtPrime] using
     ENNReal.ofReal_ne_zero_iff.mpr (normalizedLocalDensity_pos L q.1)
 
@@ -70,7 +70,7 @@ theorem normalizedLocalDensityENNRealAtPrime_ne_zero
 theorem normalizedLocalDensityENNRealAtPrime_ne_top
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.normalizedLocalDensityENNRealAtPrime q ≠ ⊤ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [normalizedLocalDensityENNRealAtPrime] using
     (ENNReal.ofReal_ne_top :
       ENNReal.ofReal (normalizedLocalDensity L q.1) ≠ ⊤)
@@ -84,7 +84,7 @@ theorem
     L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q =
       L.localPadicSpecialOrthogonalDifferentialLocalCorrectionAtPrime q *
         L.normalizedLocalDensityENNRealAtPrime q := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [
     localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime,
     localPadicSpecialOrthogonalDifferentialLocalCorrectionAtPrime,

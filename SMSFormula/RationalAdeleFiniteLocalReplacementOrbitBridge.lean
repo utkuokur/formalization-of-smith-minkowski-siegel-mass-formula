@@ -53,18 +53,18 @@ theorem eventually_restrictedResidueCount_primePow_mul_glue_eq_of_eq (L : Positi
     (hG : (L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
       (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p]) = G)
     (value : ℚ_[p]) (hvalue : (((M : ℤ) : ℤ_[p]) : ℚ_[p]) = value) (hM : value ≠ 0)
-    (point : ℕ → Fin n → ℚ_[p]) (hpoint : ∀ i, G.toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure ((G.toQuadraticMap').anisotropicOrthogonal (point i)))
+    (point : ℕ → Fin n → ℚ_[p]) (hpoint : ∀ i, G.toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure ((G.toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin n → ℚ_[p])) [νv.IsAddHaarMeasure]
-    (hcover : {w | G.toQuadraticMap' w ≠ 0} ⊆
-      ⋃ i, (G.toQuadraticMap').padicSquareBranchAtlasRegion p point hpoint i) :
+    (hcover : {w | G.toQuadraticForm' w ≠ 0} ⊆
+      ⋃ i, (G.toQuadraticForm').padicSquareBranchAtlasRegion p point hpoint i) :
     ∀ᶠ v : ℕ in atTop,
       (L.restrictedResidueCount M P e R (p ^ v) : ℝ≥0∞) *
-          (G.toQuadraticMap').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
+          (G.toQuadraticForm').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
             {x | ‖x.1‖ ≤ 1} =
         (L.fullResidueCount M (p ^ v) : ℝ≥0∞) *
-          (G.toQuadraticMap').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
+          (G.toQuadraticForm').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
             (Subtype.val ⁻¹' PadicInt.restrictedIntegralVectors (e p) (R p)) := by
   subst hG hvalue
   exact L.eventually_restrictedResidueCount_primePow_mul_glue_eq M P e R hP hpP hM point hpoint
@@ -76,13 +76,13 @@ theorem eventually_fullResidueCount_primePow_ne_zero_of_eq (L : PositiveDefinite
     (hG : (L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
       (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p]) = G)
     (value : ℚ_[p]) (hvalue : (((M : ℤ) : ℤ_[p]) : ℚ_[p]) = value) (hM : value ≠ 0)
-    (point : ℕ → Fin n → ℚ_[p]) (hpoint : ∀ i, G.toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure ((G.toQuadraticMap').anisotropicOrthogonal (point i)))
+    (point : ℕ → Fin n → ℚ_[p]) (hpoint : ∀ i, G.toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure ((G.toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin n → ℚ_[p])) [νv.IsAddHaarMeasure]
-    (hcover : {w | G.toQuadraticMap' w ≠ 0} ⊆
-      ⋃ i, (G.toQuadraticMap').padicSquareBranchAtlasRegion p point hpoint i)
-    (hg0 : (G.toQuadraticMap').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
+    (hcover : {w | G.toQuadraticForm' w ≠ 0} ⊆
+      ⋃ i, (G.toQuadraticForm').padicSquareBranchAtlasRegion p point hpoint i)
+    (hg0 : (G.toQuadraticForm').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
       {x | ‖x.1‖ ≤ 1} ≠ 0) :
     ∀ᶠ v : ℕ in atTop, L.fullResidueCount M (p ^ v) ≠ 0 := by
   subst hG hvalue

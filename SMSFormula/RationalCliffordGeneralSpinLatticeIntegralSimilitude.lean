@@ -27,8 +27,6 @@ local instance integralGeneralSpinSimilitudePrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- The finite rational Clifford-coordinate denominator condition needed for
 integral reflection-word products at one height-one place. -/
@@ -154,7 +152,7 @@ theorem cliffordGeneralSpinIntegralStructureAt_vector
           ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] x) u ∈
       PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1 := by
   rw [cliffordCoordinateBaseChangeVectorOfCoordinates, map_sum,
-    Finsupp.coe_finset_sum, Finset.sum_apply]
+    Finsupp.coe_finsetSum, Finset.sum_apply]
   exact Subring.sum_mem _ fun i _ => by
     rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
     apply Subring.mul_mem _ (hx i)
@@ -403,8 +401,11 @@ theorem ofReflectionPairs_isIntegral
     V.reflectionPairsCoordinateCliffordUnit_inv_integral
       v hv g.1 ps hword hps, ?_, ?_⟩
   · exact V.reflectionPairsQuadraticUnit_mem_padicIntegralUnitsSubgroup v ps hps
-  · rw [CliffordGeneralSpinIntrinsicPoint.ofReflectionPairs_matrixGroup]
-    rw [V.mem_padicSpecialOrthogonalIntegralSubgroup_iff]
+  · refine Eq.mpr (congrArg (· ∈ V.padicSpecialOrthogonalIntegralSubgroup
+        (Rat.HeightOneSpectrum.primesEquiv v).1)
+      (CliffordGeneralSpinIntrinsicPoint.ofReflectionPairs_matrixGroup V
+        ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] g.1 ps hword)) ?_
+    refine (V.mem_padicSpecialOrthogonalIntegralSubgroup_iff _ _).2 ?_
     exact (V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic
       v g.1).1 g.2
 
@@ -537,7 +538,7 @@ theorem padicCliffordGeneralSpinIsIntegral_mul
   unfold PadicCliffordGeneralSpinIsIntegral at hx hy ⊢
   refine ⟨V.cliffordGeneralSpinIntegralStructureAt_mul v hv hx.1 hy.1,
     ?_, ?_, ?_⟩
-  · simpa only [mul_inv_rev] using
+  · simpa only [mul_inv_rev] using!
       V.cliffordGeneralSpinIntegralStructureAt_mul v hv hy.2.1 hx.2.1
   · exact Subgroup.mul_mem _ hx.2.2.1 hy.2.2.1
   · rw [CliffordGeneralSpinIntrinsicPoint.mul_matrixGroup]
@@ -569,8 +570,6 @@ local instance latticeIntegralGeneralSpinSimilitudePrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- A p-adic unit with integral value and inverse, regarded as a literal
 unit of `Z_p`. -/
@@ -663,8 +662,10 @@ theorem exists_integral_padicCliffordGeneralSpin_similitude_eq
       (a : Rat.SquareClass ℚ_[p]) =
           V.heightOnePadicSpecialOrthogonalIntegralSpinorNormHom v.1 g := hg.symm
       _ = V.specialOrthogonalSpinorNormHom ℚ_[p] g.1 := rfl
-      _ = V.specialOrthogonalSpinorNormHom ℚ_[p] y.matrixGroup := by
-        rw [RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.ofReflectionPairs_matrixGroup]
+      _ = V.specialOrthogonalSpinorNormHom ℚ_[p] y.matrixGroup :=
+        congrArg (V.specialOrthogonalSpinorNormHom ℚ_[p])
+          (RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.ofReflectionPairs_matrixGroup
+            V ℚ_[p] g.1 ps hpairsEval).symm
       _ = (y.similitude : Rat.SquareClass ℚ_[p]) :=
         RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.specialOrthogonalSpinorNorm_matrixGroup_eq_similitudeSquareClass
           V ℚ_[p] y

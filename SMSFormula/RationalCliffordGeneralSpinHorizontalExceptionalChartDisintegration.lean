@@ -30,8 +30,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 2000000
 
 local instance horizontalExceptionalChartPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -56,9 +54,9 @@ noncomputable local instance horizontalExceptionalChartPadicUnitBorelSpace
 
 noncomputable local instance horizontalExceptionalChartPadicUnitSecondCountable
     (p : ℕ) [Fact (Nat.Prime p)] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 noncomputable local instance horizontalExceptionalChartRealSOMeasurableSpace :
@@ -160,7 +158,7 @@ def cliffordGeneralSpinHorizontalExceptionalChartSplit
 theorem measurable_cliffordGeneralSpinHorizontalExceptionalChartSplit
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (V.cliffordGeneralSpinHorizontalExceptionalChartSplit S) := by
-  exact measurable_pi_lambda _ fun v =>
+  exact Measurable.of_eval fun v =>
     (Homeomorph.Set.prod
       (Rat.unitSquareIdentityChart
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).source
@@ -221,7 +219,6 @@ theorem cliffordGeneralSpinHorizontalExceptionalChartSquareModulus_eq
   exact (Finset.prod_subtype S (fun _ => Iff.rfl)
     rationalIdeleFinitePlaceSquareModulus).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- All local p-adic square coefficients combine into the one literal finite
 exceptional modulus. -/
 theorem cliffordGeneralSpinHorizontalExceptionalChartSplitMeasure_eq_smul
@@ -234,32 +231,26 @@ theorem cliffordGeneralSpinHorizontalExceptionalChartSplitMeasure_eq_smul
         (Rat.HeightOneSpectrum.primesEquiv v.1).1).prod
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1)
-  letI (v : {v // v ∈ S}) : SigmaFinite (base v) := by
+  let (v : {v // v ∈ S}) : SigmaFinite (base v) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let squareChart := Rat.unitSquareIdentityChart ℚ_[p]
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
+    let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
       Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℚ_[p]ˣ)
-    letI : SigmaFinite (padicUnitSquareIdentityChartAmbientSourceMeasure p) := by
+    let : SigmaFinite (padicUnitSquareIdentityChartAmbientSourceMeasure p) := by
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
       rw [padicUnitSquareIdentityChartAmbientSourceMeasure,
         map_comap_subtype_coe squareChart.open_source.measurableSet]
       infer_instance
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
-    letI : SigmaFinite
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+    let : SigmaFinite
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
       rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
       exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
     infer_instance
-  letI (v : {v // v ∈ S}) : SigmaFinite
+  let (v : {v // v ∈ S}) : SigmaFinite
       (rationalIdelePadicSquareModulus
           (Rat.HeightOneSpectrum.primesEquiv v.1).1 • base v) := by
     infer_instance
@@ -275,9 +266,9 @@ theorem cliffordGeneralSpinHorizontalExceptionalChartSplitMeasure_eq_smul
           (Rat.HeightOneSpectrum.primesEquiv v.1).1) • Measure.pi base
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.smul_apply, Measure.pi_pi _ s]
-  simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
-  rw [ENNReal.coe_finset_prod, Finset.prod_mul_distrib]
+  rw [smul_apply, Measure.pi_pi _ s]
+  simp only [smul_apply, ENNReal.smul_def, smul_eq_mul]
+  rw [ENNReal.ofNNReal_finsetProd, Finset.prod_mul_distrib]
 
 /-- Once the dyadic place occurs in the finite exceptional chart, its total
 p-adic modulus cancels the real branch modulus exactly. -/
@@ -289,7 +280,6 @@ theorem real_mul_cliffordGeneralSpinHorizontalExceptionalChartSquareModulus_eq_o
   rw [cliffordGeneralSpinHorizontalExceptionalChartSquareModulus_eq]
   exact rationalIdeleReal_mul_finiteExceptionalSquareModulus_eq_one S hS
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The finite exceptional product has the componentwise normalized
 scalar/Spin disintegration. -/
 theorem map_cliffordGeneralSpinHorizontalExceptionalChartSourceMeasure
@@ -307,30 +297,24 @@ theorem map_cliffordGeneralSpinHorizontalExceptionalChartSourceMeasure
   let μ := fun v : {v // v ∈ S} =>
     V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
+  let hmap (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let squareChart := Rat.unitSquareIdentityChart ℚ_[p]
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
+    let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
       Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℚ_[p]ˣ)
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite (padicUnitSquareIdentityChartTargetMeasure p) := by
+    let : SigmaFinite (padicUnitSquareIdentityChartTargetMeasure p) := by
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
       rw [padicUnitSquareIdentityChartTargetMeasure,
         map_comap_subtype_coe squareChart.open_target.measurableSet]
       infer_instance
-    letI : SigmaFinite (padicUnitSquareIdentityChartSourceMeasure p) := by
+    let : SigmaFinite (padicUnitSquareIdentityChartSourceMeasure p) := by
       rw [padicUnitSquareIdentityChartSourceMeasure]
       exact squareChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
-    letI : SigmaFinite
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+    let : SigmaFinite
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
       rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
       exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -343,11 +327,11 @@ theorem map_cliffordGeneralSpinHorizontalExceptionalChartSourceMeasure
   have hpi :
       (Measure.pi μ).map (fun g v => f v (g v)) =
         Measure.pi fun v => (μ v).map (f v) :=
-    Measure.pi_map_pi fun v => (f v).measurable.aemeasurable
+    Measure.pi_map_pi (hμ := hmap) fun v => (f v).measurable.aemeasurable
   simpa [cliffordGeneralSpinHorizontalExceptionalChartSplit,
     cliffordGeneralSpinHorizontalExceptionalChartSourceMeasure,
     cliffordGeneralSpinHorizontalExceptionalChartSplitMeasure, f, μ,
-    V.padicHorizontalProductSourceMeasure_split] using hpi
+    V.padicHorizontalProductSourceMeasure_split] using! hpi
 
 /-- The finite exceptional chart pushforward has one total coefficient: the
 literal finite product of its p-adic square moduli. -/

@@ -12,6 +12,8 @@ This file does not evaluate that determinant or its norm, pull back a
 determinant form, transport a measure, or glue charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology

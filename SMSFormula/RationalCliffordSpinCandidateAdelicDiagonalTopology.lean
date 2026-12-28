@@ -236,21 +236,21 @@ theorem isClosed_rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :
     IsClosed
       (V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :
         Set V.FullAdelicCliffordSpinCandidateGroup) := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       T2Space (v.adicCompletion ℚ) :=
     (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).toHomeomorph.symm.t2Space
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  letI : T2Space V.FullAdelicCliffordSpinCandidateGroup :=
+  let : T2Space V.FullAdelicCliffordSpinCandidateGroup :=
     V.cliffordSpinCandidateGroupT2Space RationalAdele
-  exact Subgroup.isClosed_of_discrete
+  exact Subgroup.isClosed_of_discreteTopology
 
 /-! ## Compatibility with the existing abstract left quotient -/
 

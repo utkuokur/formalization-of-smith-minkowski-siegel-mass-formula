@@ -14,6 +14,8 @@ or Smith decomposition for an arbitrary element of `GL_d(Q_p)`, and it does
 not construct an orthogonal-group measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -38,8 +40,7 @@ local instance padicCartanSkewBorelSpace
   ⟨rfl⟩
 
 private theorem map_continuousLinearEquiv_trans
-    {K X : Type*} [NontriviallyNormedField K]
-    [NormedAddCommGroup X] [NormedSpace K X]
+    {K X : Type*} [Semiring K] [TopologicalSpace X] [AddCommMonoid X] [Module K X]
     [MeasurableSpace X] [BorelSpace X]
     (e f : X ≃L[K] X) (μ : Measure X) :
     Measure.map (e.trans f) μ = Measure.map f (Measure.map e μ) := by
@@ -48,7 +49,7 @@ private theorem map_continuousLinearEquiv_trans
 
 private theorem norm_det_continuousLinearEquiv_trans
     {K X : Type*} [NontriviallyNormedField K]
-    [NormedAddCommGroup X] [NormedSpace K X] [FiniteDimensional K X]
+    [TopologicalSpace X] [AddCommGroup X] [Module K X]
     (e f : X ≃L[K] X) :
     ‖LinearMap.det (e.trans f).toLinearMap‖ =
       ‖LinearMap.det e.toLinearMap‖ * ‖LinearMap.det f.toLinearMap‖ := by
@@ -72,8 +73,6 @@ def skewAdjointPadicIntegralDiagonalIntegralCoordinateAutomorphism
     (skewAdjointPadicSignedDiagonalDilation F p z)).trans
       (skewAdjointPadicIntegralCoordinateAutomorphism F p V)
 
-set_option maxRecDepth 2048 in
-set_option backward.isDefEq.respectTransparency false in
 theorem map_skewAdjointPadicCoordinateMeasure_integralDiagonalIntegralCoordinateAutomorphism
     (F : Matrix ι ι ℚ) (p : ℕ) [Fact (Nat.Prime p)]
     (U V : GL
@@ -89,7 +88,8 @@ theorem map_skewAdjointPadicCoordinateMeasure_integralDiagonalIntegralCoordinate
     map_continuousLinearEquiv_trans, map_continuousLinearEquiv_trans,
     map_skewAdjointPadicCoordinateMeasure_integralCoordinateAutomorphism,
     map_skewAdjointPadicCoordinateMeasure_signedDiagonalDilation,
-    Measure.map_smul,
+    Measure.map_smul _
+      (skewAdjointPadicIntegralCoordinateAutomorphism F p V).continuous.aemeasurable,
     map_skewAdjointPadicCoordinateMeasure_integralCoordinateAutomorphism]
 
 theorem skewAdjointPadicIntegralDiagonalIntegralCoordinateAutomorphism_det_norm
@@ -125,9 +125,9 @@ theorem skewAdjointPadicIntegralDiagonalIntegralCoordinateAutomorphism_inv_nnnor
         F p U z V).toLinearMap‖₊⁻¹ =
       (p : ℝ≥0) ^ (∑ i, z i) := by
   apply NNReal.eq
-  rw [NNReal.coe_inv, coe_nnnorm,
+  rw [NNReal.coe_inv, coe_nnNorm,
     skewAdjointPadicIntegralDiagonalIntegralCoordinateAutomorphism_det_norm]
-  simp [zpow_neg]
+  simp
 
 theorem map_skewAdjointPadicCoordinateMeasure_integralDiagonalIntegralCoordinateAutomorphism_det
     (F : Matrix ι ι ℚ) (p : ℕ) [Fact (Nat.Prime p)]

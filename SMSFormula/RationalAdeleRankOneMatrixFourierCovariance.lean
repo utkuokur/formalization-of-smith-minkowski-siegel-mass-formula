@@ -93,8 +93,7 @@ theorem rationalAdeleCoordinate_fourierIntegral_rationalMatrix
   have he : MeasurePreserving e
       (rationalAdeleCoordinateAddHaarMeasure n)
       (rationalAdeleCoordinateAddHaarMeasure n) := by
-    simpa only [e, rationalMatrixFullAdelicMeasurableEquiv] using
-      measurePreserving_rationalMatrixFullAdelicMulVec M hM
+    exact measurePreserving_rationalMatrixFullAdelicMulVec M hM
   calc
     (∫ x : Fin n → RationalAdele,
         rationalAdeleCoordinateFourierChar n (-(x * w)) •
@@ -111,7 +110,7 @@ theorem rationalAdeleCoordinate_fourierIntegral_rationalMatrix
             (-((rationalMatrixFullAdelicMulVec M x) *
               rationalMatrixFullAdelicMulVec (M⁻¹)ᵀ w)) •
           Phi (rationalMatrixFullAdelicMulVec M x)
-      congr 1
+      refine congrArg (fun t : Circle => t • Phi (rationalMatrixFullAdelicMulVec M x)) ?_
       rw [show -(x * w) = (-x) * w by ext i; simp,
         RationalQuadraticSpaceMatrix.rationalAdeleCoordinateFourierChar_mul_eq_dotProduct,
         show -((rationalMatrixFullAdelicMulVec M x) *

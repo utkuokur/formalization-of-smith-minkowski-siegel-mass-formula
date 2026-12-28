@@ -18,7 +18,6 @@ open PositiveDefiniteIntegralLattice MeasureTheory
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 400000
 
 local instance rationalIdeleGenuineMeasurePrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -39,10 +38,10 @@ local instance rationalIdeleGenuineMeasureLocalSecondCountable
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] ×
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ) :=
     inferInstance

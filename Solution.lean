@@ -40,8 +40,8 @@ theorem genusMass_A4 :
   exact ⟨h.1, h.2.trans a4_latticeOfPolarForm_ordinaryGenusMass⟩
 
 theorem genusMass_E8 :
-    Finite (IsometryClasses (SameGenus CartanMatrix.E₈)) ∧
-      genusMass CartanMatrix.E₈ = 1 / 696729600 :=
+    Finite (IsometryClasses (SameGenus (CartanMatrix.E 8))) ∧
+      genusMass (CartanMatrix.E 8) = 1 / 696729600 :=
   ⟨genusMass_cartanE8.1, genusMass_cartanE8.2.trans e8Lattice_ordinaryGenusMass⟩
 
 theorem mass_typeI (n : ℕ) :

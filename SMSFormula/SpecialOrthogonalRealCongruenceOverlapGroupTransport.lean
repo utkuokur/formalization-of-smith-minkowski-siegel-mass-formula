@@ -10,6 +10,8 @@ the same exact group subtype, without constructing a homeomorphism between
 the nested coordinate-overlap subtypes.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

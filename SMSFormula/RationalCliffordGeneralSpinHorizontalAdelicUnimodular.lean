@@ -43,19 +43,19 @@ instance realFiniteCliffordGeneralSpinHorizontalGroupMeasure_isInvInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsInvInvariant
       V.realFiniteCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isLocallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isSigmaFinite
-  letI : SFinite
+  let : SFinite
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
     infer_instance
   unfold realFiniteCliffordGeneralSpinHorizontalGroupMeasure
@@ -82,7 +82,7 @@ theorem fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isMulRightInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsMulRightInvariant
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     (V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure).toIsMulLeftInvariant
   exact Measure.isMulRightInvariant_of_isInvInvariant

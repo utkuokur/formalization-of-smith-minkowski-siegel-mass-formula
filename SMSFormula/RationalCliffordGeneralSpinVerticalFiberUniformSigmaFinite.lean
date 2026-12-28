@@ -35,16 +35,16 @@ variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
 /-- The rational adelic `GSpin` left quotient is Hausdorff.  This local
 witness is installed only when taking its fixed compact covering below. -/
-noncomputable def
+theorem
     fullAdelicCliffordGeneralSpinLeftQuotientT2SpaceForVerticalUniformSigmaFinite :
     T2Space V.FullAdelicCliffordGeneralSpinLeftQuotient := by
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  letI : T2Space V.FullAdelicCliffordGeneralSpinGroup :=
+  let : T2Space V.FullAdelicCliffordGeneralSpinGroup :=
     V.cliffordGeneralSpinIntrinsicPointT2Space RationalAdele
   apply (t2Space_iff_of_isOpenQuotientMap
     V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isOpenQuotientMap).mpr
@@ -174,7 +174,7 @@ theorem exists_uniform_fiberwiseFinite_cover_of_finite_compacts
   · intro i
     exact (isCompact_compactCovering X i).measurableSet
   · intro c i
-    letI : IsFiniteMeasureOnCompacts (kappa c) := hfinite c
+    let : IsFiniteMeasureOnCompacts (kappa c) := hfinite c
     exact ne_top_of_lt (isCompact_compactCovering X i).measure_lt_top
 
 end MeasureTheory
@@ -183,8 +183,6 @@ namespace RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 /-- The precise remaining geometric uniformity input for the vertical Spin
 bind: a common measurable countable cover having finite mass in every
@@ -212,12 +210,12 @@ theorem hasUniformFiniteVerticalFiberCover_of_finite_compacts
       (D.verticalSpinFiberKernelAtIdeleClass L hn hsurj c)) :
     D.HasUniformFiniteVerticalFiberCover L hn hsurj := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       V.FullAdelicCliffordGeneralSpinLeftQuotient :=
     V.fullAdelicCliffordGeneralSpinLeftQuotientSecondCountableTopology
-  letI : T2Space V.FullAdelicCliffordGeneralSpinLeftQuotient :=
+  let : T2Space V.FullAdelicCliffordGeneralSpinLeftQuotient :=
     V.fullAdelicCliffordGeneralSpinLeftQuotientT2SpaceForVerticalUniformSigmaFinite
-  letI : SigmaCompactSpace
+  let : SigmaCompactSpace
       V.FullAdelicCliffordGeneralSpinLeftQuotient := by
     infer_instance
   exact MeasureTheory.exists_uniform_fiberwiseFinite_cover_of_finite_compacts
@@ -260,7 +258,7 @@ theorem periodizedVerticalSpinFiberHaarBoundMeasure_sigmaFinite_of_uniformFinite
     SigmaFinite
       (L.rationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinPeriodizedQuotientLift
         (D.verticalSpinFiberHaarBoundMeasure L hn hsurj)) := by
-  letI : SigmaFinite (D.verticalSpinFiberHaarBoundMeasure L hn hsurj) :=
+  let : SigmaFinite (D.verticalSpinFiberHaarBoundMeasure L hn hsurj) :=
     D.verticalSpinFiberHaarBoundMeasure_sigmaFinite_of_uniformFiniteCover
       L hn hsurj hcover
   exact

@@ -46,7 +46,7 @@ def smulLattice (L : PositiveDefiniteIntegralLattice n) (k : ℕ) (hk : 0 < k) :
 theorem rationalQuadraticForm_apply (L : PositiveDefiniteIntegralLattice n) (x : Fin n → ℚ) :
     L.rationalQuadraticSpaceMatrix.quadraticForm x =
       x ⬝ᵥ (L.pairingMatrix.map (algebraMap ℤ ℚ)) *ᵥ x := by
-  simpa [RationalQuadraticSpaceMatrix.quadraticForm, Matrix.toQuadraticMap',
+  simpa [RationalQuadraticSpaceMatrix.quadraticForm, Matrix.toQuadraticForm',
     rationalQuadraticSpaceMatrix_pairingMatrix, rationalFormMatrix] using
     Matrix.toLinearMap₂'_apply' (L.pairingMatrix.map (algebraMap ℤ ℚ)) x x
 
@@ -64,7 +64,7 @@ theorem smulLattice_quadraticForm (L : PositiveDefiniteIntegralLattice n) (k : �
     (L.smulLattice k hk).rationalQuadraticSpaceMatrix.quadraticForm =
       (k : ℚ) • L.rationalQuadraticSpaceMatrix.quadraticForm := by
   ext x
-  rw [QuadraticMap.smul_apply, rationalQuadraticForm_apply, rationalQuadraticForm_apply, smul_eq_mul]
+  rw [smul_apply, rationalQuadraticForm_apply, rationalQuadraticForm_apply, smul_eq_mul]
   have h : ((L.smulLattice k hk).pairingMatrix).map (algebraMap ℤ ℚ) =
       (k : ℚ) • L.pairingMatrix.map (algebraMap ℤ ℚ) := by
     ext i j

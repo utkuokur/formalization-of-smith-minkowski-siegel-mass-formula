@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
@@ -16,7 +16,6 @@ open Matrix
 
 noncomputable section
 
-set_option linter.unusedSimpArgs false
 
 /-- The rank-one Schur complement of a `Unit ⊕ m` block decomposition,
 written entrywise in Siegel's notation.
@@ -61,11 +60,11 @@ lemma _root_.Matrix.dotProduct_mulVec_sum_schurComplement_inr {m : Type*}
     intro i
     simpa using (hS_symm.apply (Sum.inr i) (Sum.inl ())).symm
   simp [Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Matrix.mul_apply,
-    Finset.univ_unique, hsymm, hs, Finset.mul_sum, Finset.sum_mul, mul_add, add_mul,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib,
+    Finset.univ_unique, hsymm, Finset.mul_sum, Finset.sum_mul, mul_add, add_mul,
+    Finset.sum_add_distrib, Finset.sum_neg_distrib,
     sub_eq_add_neg, pow_two]
   field_simp [hs]
-  simp [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib,
+  simp [
     mul_assoc, mul_left_comm, mul_comm]
   have htail :
       ((∑ i, ∑ j,
@@ -177,7 +176,7 @@ lemma _root_.Matrix.det_sum_schurComplement_inr {m : Type*} [Fintype m] [Decidab
   let D : Matrix m m ℝ := S.submatrix Sum.inr Sum.inr
   have hdetA : IsUnit A.det := by
     simpa [A, Matrix.det_fin_one] using (isUnit_iff_ne_zero.mpr hs)
-  letI : Invertible A := Matrix.invertibleOfIsUnitDet A hdetA
+  let : Invertible A := Matrix.invertibleOfIsUnitDet A hdetA
   have hS_blocks : S = Matrix.fromBlocks A B C D := by
     ext i j
     cases i <;> cases j <;> rfl

@@ -65,7 +65,7 @@ theorem tendsto_tsum_shiftedMatrixGaussianSummand_atTop
         hid.atTop_mul_const (mul_pos Real.pi_pos hq)
       have hneg : Tendsto (fun a : ℝ => -(a * (Real.pi * q))) atTop atBot :=
         Filter.tendsto_neg_atBot_iff.mpr hmul
-      rw [if_neg hz, tendsto_zero_iff_norm_tendsto_zero]
+      rw [ite_eq_right hz, tendsto_zero_iff_norm_tendsto_zero]
       have hexp := Real.tendsto_exp_atBot.comp hneg
       convert hexp using 1
       funext a
@@ -111,7 +111,7 @@ theorem shifted_inv_theta_eq_normalization_mul_centered
           (pureImaginaryLinear r) z) =
       shiftedMatrixThetaNormalization S⁻¹ (1 / a) *
         ∑' z : Fin n → ℤ, centeredMatrixGaussianSummand S a r z := by
-  letI : Invertible S := Matrix.invertibleOfIsUnitDet S
+  let : Invertible S := Matrix.invertibleOfIsUnitDet S
     (isUnit_iff_ne_zero.mpr hS.det_pos.ne')
   simpa using
     (tsum_shiftedMatrixGaussianSummand_pureImaginaryLinear_eq_centered_inv
@@ -201,7 +201,7 @@ theorem tendsto_fintype_sum_centeredGaussianAbel_nhdsGT_zero
           ∑' z : Fin n → ℤ,
             centeredMatrixGaussianSummand S (a * c) (center j) z))
       (𝓝[>] 0) (𝓝 (∑ j : ι, weight j)) := by
-  apply tendsto_finset_sum
+  apply tendsto_finsetSum
   intro j _hj
   simpa using
     (tendsto_sqrt_det_mul_tsum_centered_mul_nhdsGT_zero

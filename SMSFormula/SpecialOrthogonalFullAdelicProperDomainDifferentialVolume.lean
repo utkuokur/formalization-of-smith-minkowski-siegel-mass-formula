@@ -39,7 +39,7 @@ theorem
         (fun C =>
           L.concreteFullAdelicProperTransversalPieceDifferentialMeasure P C
             Set.univ) := by
-  letI : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
   calc
     L.fullAdelicSpecialOrthogonalDifferentialMeasure P
         L.concreteFullAdelicProperTransversal =
@@ -96,7 +96,7 @@ theorem
             L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P
               (L.concreteProperLocalRightStabilizerEmbeddingRealSlice
                 (Quot.out C))) := by
-  letI : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
   rw [
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_properTransversal_eq_sum_piece
       inst hP

@@ -43,7 +43,7 @@ theorem rationalQuadraticSpaceMatrix_nativeRationalQuadraticForm_pos
     simp [RationalQuadraticSpaceMatrix.nativeRationalQuadraticForm,
       RationalQuadraticSpaceMatrix.quadraticForm,
       PositiveDefiniteIntegralLattice.rationalQuadraticSpaceMatrix,
-      PositiveDefiniteIntegralLattice.rationalFormMatrix, Matrix.toQuadraticMap',
+      PositiveDefiniteIntegralLattice.rationalFormMatrix, Matrix.toQuadraticForm',
       Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
       Matrix.toLinearMap₂'_apply', Matrix.mulVec, dotProduct, xℝ]
   have hpos_cast :
@@ -84,7 +84,7 @@ theorem tsum_rationalVector_eq_zero_add_anisotropic
     _ =
         (∑' z : {x // p x}, F (e (Sum.inl z))) +
           ∑' z : {x // ¬ p x}, F (e (Sum.inr z)) := by
-      exact Summable.tsum_sum ENNReal.summable ENNReal.summable
+      exact Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable
     _ = F 0 + ∑' x : V.AnisotropicRationalVector, F x.1 := by
       congr 1
       let z₀ : {x // p x} := ⟨0, by simp [p]⟩

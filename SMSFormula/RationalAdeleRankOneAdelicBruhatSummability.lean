@@ -159,8 +159,8 @@ theorem summable_rationalAdeleRankOneAdelicBruhatCoefficient_add_diagonal_polarG
       L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticGaussIntegralAt
           (u + algebraMap ℚ RationalAdele t).2 =
         L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticGaussIntegral
-          (t + q) := by
-    simpa using hq t
+          (t + q) :=
+    hq t
   rw [hfinite]
   have hreal : rationalAdeleRealScalar
       (u + algebraMap ℚ RationalAdele t) =

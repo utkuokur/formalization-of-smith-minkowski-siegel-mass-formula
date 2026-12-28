@@ -15,6 +15,8 @@ giving the exact unscaled target-coset restriction.  No countable partition or
 global chart gluing occurs here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -22,7 +24,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 
@@ -95,7 +97,7 @@ private theorem transitionDeterminantNNNorm_ne_zero
     ‖LinearMap.det
       (skewAdjointPadicCayleyTranslatedSourceOverlapTransitionTangentEquiv
         F p hF c d X).toLinearMap‖₊ ≠ 0 := by
-  rw [ne_eq, nnnorm_eq_zero, ← LinearEquiv.coe_det]
+  rw [ne_eq, nnNorm_eq_zero, ← LinearEquiv.coe_det]
   exact Units.ne_zero _
 
 /-- Every exact overlap point has a contained coordinate ball on which the
@@ -190,7 +192,9 @@ theorem
   have hDtop : D ≠ ⊤ := ENNReal.coe_ne_top
   refine ⟨k, hkU, hJconst, hrawImage, ?_⟩
   change Measure.map T ((μ.restrict B).withDensity J) = ν
-  rw [hweighted, Measure.map_smul, hraw]
+  rw [hweighted, Measure.map_smul _
+    (measurable_skewAdjointPadicCayleyTranslatedSourceOverlapAmbientMeasurableTransition
+      p n F hF c d).aemeasurable, hraw]
   change D • ((↑(Dn⁻¹) : ENNReal) • ν) = ν
   rw [smul_smul]
   have hcoe : (↑(Dn⁻¹) : ENNReal) = D⁻¹ := by

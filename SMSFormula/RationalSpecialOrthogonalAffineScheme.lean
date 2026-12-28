@@ -207,8 +207,8 @@ theorem specialOrthogonalCoordinateAlgHomOfMatrixPoint_coordinate
     (M : V.specialOrthogonalMatrixPoint K) (i j : Fin n) :
     V.specialOrthogonalCoordinateAlgHomOfMatrixPoint M
         (V.specialOrthogonalCoordinate i j) = M.1 i j := by
-  simp [specialOrthogonalCoordinateAlgHomOfMatrixPoint,
-    specialOrthogonalCoordinate]
+  change V.specialOrthogonalMatrixEvaluation M.1 (MvPolynomial.X (i, j)) = M.1 i j
+  exact V.specialOrthogonalMatrixEvaluation_X M.1 i j
 
 def specialOrthogonalCoordinateAlgHomEquivMatrixPoint
     (K : Type*) [CommRing K] [Algebra ℚ K] :

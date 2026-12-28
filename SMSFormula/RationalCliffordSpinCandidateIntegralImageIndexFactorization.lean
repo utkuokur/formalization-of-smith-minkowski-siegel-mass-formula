@@ -34,8 +34,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 1200000
 
 local instance integralImageIndexFactorizationPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :

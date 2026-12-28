@@ -15,6 +15,8 @@ the attained dyadic density residues into it using the outer
 containment theorem.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -33,7 +35,7 @@ theorem
         2 =
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1) +
         (padicValInt 2 L.pairingDeterminant + 1) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   unfold
     localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueLevel
   have hk :=
@@ -102,7 +104,7 @@ theorem
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1)
         L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero x := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hle :
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1 ≤
         L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueLevel
@@ -125,7 +127,7 @@ theorem
     (L : PositiveDefiniteIntegralLattice n) :
     Function.Surjective
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicDeterminantLossRestriction := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hle :
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1 ≤
         L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueLevel
@@ -164,7 +166,7 @@ theorem
         ((padicValInt 2 L.pairingDeterminant + 1) *
           Module.finrank ℚ
             (skewAdjointMatricesLieSubalgebra L.rationalFormMatrix)) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let f :=
     L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicDeterminantLossRestriction
   have hcard := AddSubgroup.card_mul_index f.ker
@@ -243,7 +245,7 @@ theorem
       2) :
     L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicDeterminantLossRestriction
         a.1 = 0 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let x :=
     L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueCenter
       2 a

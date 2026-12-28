@@ -19,8 +19,6 @@ open MeasureTheory
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -135,7 +133,6 @@ def transportedPadicCentralFiberIdentityChartTargetMeasure
       |>.toHomeomorphSourceTarget)
     (P.transportedPadicCentralFiberIdentitySourceMeasure p hx)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_transportedPadicCentralFiberIdentityChartTargetMeasure_subtype
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     Measure.map Subtype.val
@@ -147,6 +144,14 @@ theorem map_transportedPadicCentralFiberIdentityChartTargetMeasure_subtype
   rw [Measure.map_map continuous_subtype_val.measurable
     (P.blockToAmbientTransportedPadicCentralFiberIdentityChart hx p
       |>.toHomeomorphSourceTarget).measurable]
+  -- the block chart measure retyped to the carrier of the transport homeomorphism
+  let μS : Measure
+      ((P.blockSpace hx).padicCliffordGeneralSpinCentralFiberIdentityChart p).source :=
+    (P.blockSpace hx).padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p
+  change Measure.map (Subtype.val ∘
+      (P.blockToAmbientTransportedPadicCentralFiberIdentityChart hx p
+        |>.toHomeomorphSourceTarget))
+      (Measure.map (P.blockPadicCentralFiberIdentitySourceHomeomorphTransported p hx) μS) = _
   rw [Measure.map_map
     (continuous_subtype_val.measurable.comp
       (P.blockToAmbientTransportedPadicCentralFiberIdentityChart hx p
@@ -175,9 +180,6 @@ theorem map_transportedPadicCentralFiberIdentityChartTargetMeasure_subtype
           (P.blockToAmbientGeneralSpinIntrinsicPoint ℚ_[p] hx g.1) = _
       rw [P.blockToAmbientTransportedPadicCentralFiberIdentityChart_apply hx p]
       exact P.blockToAmbientGeneralSpin_centralFiber_commutes ℚ_[p] hx g.1]
-  change Measure.map ((fun y => T y) ∘ cf)
-      ((P.blockSpace hx)
-        |>.padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p) = _
   rw [← Measure.map_map hT hcf]
   dsimp only [cf]
   change Measure.map (fun y => T y)
@@ -215,7 +217,6 @@ theorem map_transportedPadicCentralFiberIdentityChartTargetMeasure_subtype
   rw [T.symm_apply_apply]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem restrict_transportedBlockPadicHaar_identitySource
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     (Measure.map
@@ -244,8 +245,8 @@ theorem restrict_transportedBlockPadicHaar_identitySource
     |>.restrict_padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_identity p]
   rw [transportedPadicCentralFiberIdentitySourceMeasure]
   rw [Measure.map_map hG continuous_subtype_val.measurable]
-  rw [Measure.map_map continuous_subtype_val.measurable
-    (P.blockPadicCentralFiberIdentitySourceHomeomorphTransported p hx).measurable]
+  refine Eq.trans ?_ (Measure.map_map continuous_subtype_val.measurable
+    (P.blockPadicCentralFiberIdentitySourceHomeomorphTransported p hx).measurable).symm
   apply Measure.map_congr
   filter_upwards [] with g
   rfl
@@ -393,7 +394,7 @@ theorem map_transportedPadicCentralFiberTargetOverlapHaarMeasure_subtype
   rw [P.map_transportedPadicCentralFiberIdentityChartTargetMeasure_subtype p hx]
   rw [Measure.restrict_restrict
     (P.isOpen_transportedPadicCentralFiberTargetOverlap p hx).measurableSet]
-  rw [Set.inter_eq_left.mpr (fun _ hy => hy.1)]
+  rw [Set.inter_eq_left.mpr (fun _ hy => by exact hy.1)]
 
 /-- The transported product measure is literally the transported block Haar
 restricted to the common p-adic group source. -/

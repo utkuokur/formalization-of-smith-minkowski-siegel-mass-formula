@@ -87,7 +87,7 @@ theorem rowLimitTerm_zero_eq {α : ℝ} (p : ℕ × ℤ) :
   simp only [hN0, add_zero]
   by_cases hk : 0 < p.2
   · have hk' : (0 : ℝ) < (p.2 : ℝ) := by exact_mod_cast hk
-    rw [if_pos hk', if_pos hk]
+    rw [ite_eq_left hk', ite_eq_left hk]
     have hB := L.gaussRowCoefficient_eq_cosetGRCoeff (p.1 + 1) 0 p.2
     rw [hN0, add_zero] at hB
     rw [hB, L.cosetGRCoeff_zero_eq_gaussRamanujanCoefficient]
@@ -101,7 +101,7 @@ theorem rowLimitTerm_zero_eq {α : ℝ} (p : ℕ × ℤ) :
     push_cast
     ring
   · have hk' : ¬ (0 : ℝ) < (p.2 : ℝ) := by exact_mod_cast hk
-    rw [if_neg hk', if_neg hk]
+    rw [ite_eq_right hk', ite_eq_right hk]
 
 /-- The standard identification (8.1): `E_row(iα)_0 = E_std(α)`. -/
 theorem boundaryRowLimit_zero_eq_standardAggregate {α : ℝ} (hα : 0 < α) :
@@ -126,7 +126,7 @@ theorem boundaryRowLimit_zero_eq_standardAggregate {α : ℝ} (hα : 0 < α) :
   refine tsum_congr fun k ↦ ?_
   simp only [Equiv.prodComm_apply, Prod.swap_prod_mk, L.rowLimitTerm_zero_eq]
   by_cases hk : 0 < k
-  · simp only [if_pos hk]
+  · simp only [ite_eq_left hk]
     rw [tsum_mul_left]
     have hA : ∑' n : ℕ, L.gaussRamanujanCoefficient (n + 1) k =
         ((∏' p : Nat.Primes, L.localResidueDensity k p : ℝ) : ℂ) := by
@@ -140,7 +140,7 @@ theorem boundaryRowLimit_zero_eq_standardAggregate {α : ℝ} (hα : 0 < α) :
     rw [h2, Real.Gamma_two, show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one, Real.rpow_two]
     push_cast
     ring
-  · simp only [if_neg hk, tsum_zero, mul_zero]
+  · simp only [ite_eq_right hk, tsum_zero, mul_zero]
 
 /-- The standard–dual reciprocity (8.2): `E_std(1/α) = α² κ Σ_{ν ∈ A} E_row(iα)_ν`. -/
 theorem standardAggregate_inv_eq {α : ℝ} (hα : 0 < α) :

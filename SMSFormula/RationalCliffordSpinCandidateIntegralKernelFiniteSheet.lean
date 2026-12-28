@@ -28,8 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 3000000
 
 local instance integralKernelFiniteSheetPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -217,7 +215,7 @@ def finiteAdelicCliffordSpinCandidateAdmissibleIntegralNegOneKernelPoint
     apply Subtype.ext
     simpa only [
       V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMap_apply]
-      using V.heightOnePadicCliffordSpinCandidateNegOnePoint_mem_ker v.1⟩
+      using! V.heightOnePadicCliffordSpinCandidateNegOnePoint_mem_ker v.1⟩
 
 /-- The scalar `-1` point is nontrivial over every standard p-adic field. -/
 theorem heightOnePadicCliffordSpinCandidateNegOnePoint_ne_one
@@ -267,11 +265,8 @@ theorem eq_one_or_heightOnePadicCliffordSpinCandidateNegOnePoint_of_pointMap_eq_
       apply Subtype.ext
       apply Units.ext
       exact hz
-    have hx : x = 1 := by
-      calc
-        x = E z := (E.apply_symm_apply x).symm
-        _ = E 1 := congrArg E hz'
-        _ = 1 := map_one E
+    have hx : x = 1 :=
+      ((E.apply_symm_apply x).symm.trans (congrArg E hz')).trans (map_one E)
     exact congrArg (fun y :
       (V.cliffordSpinCandidateGroupToSpecialOrthogonal
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]).ker => y.1) hx
@@ -284,11 +279,8 @@ theorem eq_one_or_heightOnePadicCliffordSpinCandidateNegOnePoint_of_pointMap_eq_
       simpa [negOneRootOfUnity] using hz
     have hx :
         x = E (negOneRootOfUnity
-          ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) := by
-      calc
-        x = E z := (E.apply_symm_apply x).symm
-        _ = E (negOneRootOfUnity
-          ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) := congrArg E hz'
+          ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) :=
+      (E.apply_symm_apply x).symm.trans (congrArg E hz')
     exact congrArg (fun y :
       (V.cliffordSpinCandidateGroupToSpecialOrthogonal
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]).ker => y.1) hx

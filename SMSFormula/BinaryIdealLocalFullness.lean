@@ -168,8 +168,8 @@ theorem binaryIntegralIdeal_map_eq_top_of_extension_one (K : PositiveDefiniteInt
       K.binaryPadicIdealExtension p (P : K.BinaryDiscriminantFractionalIdeals)=1) :
     Ideal.map (orderScalarMap 1 (K.binaryPrimitiveDiscriminant%2)
       (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ℤ_[p]) P=⊤ := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   let Q := Ideal.map (orderScalarMap 1 (K.binaryPrimitiveDiscriminant%2)
     (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ℤ_[p]) P
   have h1 : (1 : DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant) ∈
@@ -182,7 +182,7 @@ theorem binaryIntegralIdeal_map_eq_top_of_extension_one (K : PositiveDefiniteInt
   obtain ⟨z,hz,hz1⟩ := (Submodule.mem_span_image_ideal_iff Q
     (1 : DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant)).mp h1
   have he : z=1 := (padicOrderMap_injective p _)
-    (by simpa only [map_one] using hz1)
+    (by simpa only [map_one, RingHom.algebraMap_toAlgebra] using hz1)
   apply (Ideal.eq_top_iff_one _).mpr
   exact he ▸ hz
 
@@ -195,10 +195,10 @@ theorem binaryIntegralIdeal_eq_top_of_pos_nat_mem_and_local_fullness
       ∀ (p : ℕ) [Fact (Nat.Prime p)], p ∣ d →
         letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
         K.binaryPadicIdealExtension p (P : K.BinaryDiscriminantFractionalIdeals)=1) : P=⊤ := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   apply P.eq_top_of_pos_nat_mem_and_prime_sup d hd hdP
   intro p hp hpd
-  letI : Fact (Nat.Prime p) := ⟨hp⟩
+  let : Fact (Nat.Prime p) := ⟨hp⟩
   exact ideal_sup_prime_eq_top_of_map_eq_top _ _ _ P p
     (K.binaryIntegralIdeal_map_eq_top_of_extension_one P p (hP p hpd))
 
@@ -212,11 +212,11 @@ theorem binaryFractionalIdeal_eq_one_of_pos_nat_mem_and_local_fullness
       ∀ (p : ℕ) [Fact (Nat.Prime p)],
         letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
         K.binaryPadicIdealExtension p P=1) : P=1 := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   have hle : P ≤ (1 : K.BinaryDiscriminantFractionalIdeals) := by
     apply (K.binaryFractionalIdeal_le_unit_iff_padic P 1).mpr
     intro p hp
-    letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+    let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
     rw [hP p,Units.val_one,map_one]
   obtain ⟨I,hI⟩ := FractionalIdeal.le_one_iff_exists_coeIdeal.mp hle
   have hdI : (d : DiscriminantOrder K.binaryPrimitiveDiscriminant) ∈ I := by
@@ -242,7 +242,7 @@ theorem binaryFractionalIdeal_mul_eq_one_of_local_product (K : PositiveDefiniteI
       ∀ (p : ℕ) [Fact (Nat.Prime p)],
         letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
         K.binaryPadicIdealExtension p I*K.binaryPadicIdealExtension p J=1) : I*J=1 := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact K.binaryFractionalIdeal_eq_one_of_pos_nat_mem_and_local_fullness (I*J) d hd hdIJ
     (fun p _ => by rw [map_mul]; exact hlocal p)
 

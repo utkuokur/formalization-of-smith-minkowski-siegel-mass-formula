@@ -24,8 +24,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- The positive rational diagonal inside the idèles positive at the real
 place. -/

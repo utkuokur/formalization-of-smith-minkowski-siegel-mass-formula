@@ -6,7 +6,7 @@ import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import SMSFormula.RationalCliffordSpinCandidateCoordinateHopf
 import SMSFormula.RationalSpecialOrthogonalTamagawa
-import Mathlib.Data.Matrix.DualNumber
+import Mathlib.LinearAlgebra.Matrix.DualNumber
 import SMSFormula.RationalSpecialOrthogonalDifferentialNormalization
 import SMSFormula.SpecialOrthogonalRealChartMeasure
 import SMSFormula.PadicCayleyHomeomorph
@@ -56,7 +56,7 @@ theorem isLocallyInjective_of_finite_ker
     hdisc.exists_nhds_eq_one_of_image_mulLeft_inter_nonempty f.ker
   intro x
   refine ⟨(fun y : G => y * x⁻¹) ⁻¹' U, ?_, ?_⟩
-  · exact (continuous_mul_right x⁻¹).continuousAt.preimage_mem_nhds
+  · exact (continuous_mul_const x⁻¹).continuousAt.preimage_mem_nhds
       (by simpa using hU)
   · intro y hy z hz hyz
     let a : G := y * x⁻¹
@@ -120,11 +120,11 @@ noncomputable instance padicCliffordSpinCandidateToSpecialOrthogonalKerFinite
 /-- The real Spin-candidate point map is locally injective. -/
 theorem realCliffordSpinCandidateToSpecialOrthogonal_isLocallyInjective :
     IsLocallyInjective V.realCliffordSpinCandidateToSpecialOrthogonalHom := by
-  letI hT2 : T2Space V.RealCliffordSpinCandidateGroup :=
+  let hT2 : T2Space V.RealCliffordSpinCandidateGroup :=
     V.cliffordSpinCandidateGroupT2Space ℝ
-  letI : T1Space V.RealCliffordSpinCandidateGroup :=
+  let : T1Space V.RealCliffordSpinCandidateGroup :=
     @T2Space.t1Space _ _ hT2
-  letI : Finite V.realCliffordSpinCandidateToSpecialOrthogonalHom.ker :=
+  let : Finite V.realCliffordSpinCandidateToSpecialOrthogonalHom.ker :=
     V.realCliffordSpinCandidateToSpecialOrthogonalKerFinite
   exact MonoidHom.isLocallyInjective_of_finite_ker
     V.realCliffordSpinCandidateToSpecialOrthogonalHom
@@ -134,11 +134,11 @@ theorem padicCliffordSpinCandidateToSpecialOrthogonal_isLocallyInjective
     (p : ℕ) [Fact (Nat.Prime p)] :
     IsLocallyInjective
       (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]) := by
-  letI hT2 : T2Space (V.PadicCliffordSpinCandidateGroup p) :=
+  let hT2 : T2Space (V.PadicCliffordSpinCandidateGroup p) :=
     V.cliffordSpinCandidateGroupT2Space ℚ_[p]
-  letI : T1Space (V.PadicCliffordSpinCandidateGroup p) :=
+  let : T1Space (V.PadicCliffordSpinCandidateGroup p) :=
     @T2Space.t1Space _ _ hT2
-  letI : Finite
+  let : Finite
       (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]).ker :=
     V.padicCliffordSpinCandidateToSpecialOrthogonalKerFinite p
   exact MonoidHom.isLocallyInjective_of_finite_ker
@@ -149,11 +149,11 @@ it is open. -/
 theorem realCliffordSpinCandidateToSpecialOrthogonal_isLocalHomeomorph_iff_isOpenMap :
     IsLocalHomeomorph V.realCliffordSpinCandidateToSpecialOrthogonalHom ↔
       IsOpenMap V.realCliffordSpinCandidateToSpecialOrthogonalHom := by
-  letI hT2 : T2Space V.RealCliffordSpinCandidateGroup :=
+  let hT2 : T2Space V.RealCliffordSpinCandidateGroup :=
     V.cliffordSpinCandidateGroupT2Space ℝ
-  letI : T1Space V.RealCliffordSpinCandidateGroup :=
+  let : T1Space V.RealCliffordSpinCandidateGroup :=
     @T2Space.t1Space _ _ hT2
-  letI : Finite V.realCliffordSpinCandidateToSpecialOrthogonalHom.ker :=
+  let : Finite V.realCliffordSpinCandidateToSpecialOrthogonalHom.ker :=
     V.realCliffordSpinCandidateToSpecialOrthogonalKerFinite
   exact MonoidHom.isLocalHomeomorph_iff_isOpenMap_of_finite_ker
     V.realCliffordSpinCandidateToSpecialOrthogonalHom
@@ -167,11 +167,11 @@ theorem padicCliffordSpinCandidateToSpecialOrthogonal_isLocalHomeomorph_iff_isOp
         (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]) ↔
       IsOpenMap
         (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]) := by
-  letI hT2 : T2Space (V.PadicCliffordSpinCandidateGroup p) :=
+  let hT2 : T2Space (V.PadicCliffordSpinCandidateGroup p) :=
     V.cliffordSpinCandidateGroupT2Space ℚ_[p]
-  letI : T1Space (V.PadicCliffordSpinCandidateGroup p) :=
+  let : T1Space (V.PadicCliffordSpinCandidateGroup p) :=
     @T2Space.t1Space _ _ hT2
-  letI : Finite
+  let : Finite
       (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]).ker :=
     V.padicCliffordSpinCandidateToSpecialOrthogonalKerFinite p
   exact MonoidHom.isLocalHomeomorph_iff_isOpenMap_of_finite_ker

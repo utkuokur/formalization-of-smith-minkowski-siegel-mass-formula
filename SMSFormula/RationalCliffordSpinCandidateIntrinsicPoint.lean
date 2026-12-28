@@ -42,14 +42,13 @@ faithful over every commutative rational algebra. -/
 theorem cliffordCoordinateBaseChangeVectorOfCoordinates_injective :
     Function.Injective
       (V.cliffordCoordinateBaseChangeVectorOfCoordinates A) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   intro x y hxy
   have hiota : CliffordAlgebra.ι QA x = CliffordAlgebra.ι QA y := by
     simpa only [V.commutativeTensorCliffordEquiv_vectorOfCoordinates] using
       congrArg (V.commutativeTensorCliffordEquiv A) hxy
   exact CliffordAlgebra.ι_injective_of_invertible_two QA hiota
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The tensor-model grade involution becomes the ordinary grade involution
 under the scalar-extension Clifford equivalence. -/
 theorem commutativeTensorCliffordEquiv_involute
@@ -73,8 +72,7 @@ theorem commutativeTensorCliffordEquiv_involute
     rw [CliffordAlgebra.toBaseChange_ofBaseChange,
       CliffordAlgebra.toBaseChange_involute,
       CliffordAlgebra.toBaseChange_ofBaseChange]
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul a z => simp [V.cliffordCoordinateBaseChangeInvolute_tmul]
   have hIso
@@ -99,7 +97,6 @@ theorem commutativeTensorCliffordEquiv_involute
         (CliffordAlgebra.ofBaseChange A V.quadraticForm x))
   rw [hOf, hIso]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The tensor-model reverse becomes the ordinary Clifford reverse under
 the scalar-extension equivalence. -/
 theorem commutativeTensorCliffordEquiv_reverse
@@ -123,8 +120,7 @@ theorem commutativeTensorCliffordEquiv_reverse
     rw [CliffordAlgebra.toBaseChange_ofBaseChange,
       CliffordAlgebra.toBaseChange_reverse,
       CliffordAlgebra.toBaseChange_ofBaseChange]
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul a z => simp [V.cliffordCoordinateBaseChangeReverse_tmul]
   have hIso
@@ -157,7 +153,7 @@ theorem commutativeTensorCliffordEquiv_mem_even_iff
     (x : V.cliffordCoordinateBaseChangeAlgebra A) :
     V.commutativeTensorCliffordEquiv A x ∈ CliffordAlgebra.even QA ↔
       V.cliffordCoordinateBaseChangeInvolute A x = x := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   rw [CliffordAlgebra.mem_even_iff_involute_eq_of_invertible_two,
     ← V.commutativeTensorCliffordEquiv_involute A]
   exact (V.commutativeTensorCliffordEquiv A).injective.eq_iff

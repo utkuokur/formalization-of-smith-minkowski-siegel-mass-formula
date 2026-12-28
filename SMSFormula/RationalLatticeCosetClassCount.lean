@@ -43,8 +43,8 @@ theorem zmodPiReduce_surjective (k K : ℕ) [NeZero K] : Function.Surjective (zm
 theorem card_fiber_zmodPiReduce {k K : ℕ} (hk : k ≠ 0) (hK : K ≠ 0) (y : Fin n → ZMod K) :
     Nat.card {x : Fin n → ZMod (k * K) // zmodPiReduce n k K x = y} = k ^ n := by
   classical
-  haveI : NeZero K := ⟨hK⟩
-  haveI : NeZero (k * K) := ⟨mul_ne_zero hk hK⟩
+  have : NeZero K := ⟨hK⟩
+  have : NeZero (k * K) := ⟨mul_ne_zero hk hK⟩
   have hsurj := zmodPiReduce_surjective (n := n) k K
   have hall : ∀ y', (univ.filter fun x ↦ zmodPiReduce n k K x = y').card =
       (univ.filter fun x ↦ zmodPiReduce n k K x = y).card := fun y' ↦
@@ -69,8 +69,8 @@ theorem card_subtype_zmodPiReduce {k K : ℕ} (hk : k ≠ 0) (hK : K ≠ 0)
     Nat.card {x : Fin n → ZMod (k * K) // p (zmodPiReduce n k K x)} =
       k ^ n * Nat.card {y : Fin n → ZMod K // p y} := by
   classical
-  haveI : NeZero K := ⟨hK⟩
-  haveI : NeZero (k * K) := ⟨mul_ne_zero hk hK⟩
+  have : NeZero K := ⟨hK⟩
+  have : NeZero (k * K) := ⟨mul_ne_zero hk hK⟩
   let e : {x : Fin n → ZMod (k * K) // p (zmodPiReduce n k K x)} ≃
       Σ y : {y : Fin n → ZMod K // p y},
         {x : Fin n → ZMod (k * K) // zmodPiReduce n k K x = y.1} :=
@@ -135,7 +135,7 @@ theorem adjugateClassParam_injective (L : PositiveDefiniteIntegralLattice n) (u 
 theorem exists_adjugateClassParam_eq (L : PositiveDefiniteIntegralLattice n) (u : Fin n → ℤ) (m : ℕ) [NeZero m]
     (x : Fin n → ZMod (L.polarGramMatrix.det.natAbs * m)) (hx : L.reduceToDet m x = L.adjugateResidue u) :
     ∃ t, L.adjugateClassParam u m t = x := by
-  haveI : NeZero (L.polarGramMatrix.det.natAbs * m) := ⟨mul_ne_zero L.natAbs_det_ne_zero (NeZero.ne m)⟩
+  have : NeZero (L.polarGramMatrix.det.natAbs * m) := ⟨mul_ne_zero L.natAbs_det_ne_zero (NeZero.ne m)⟩
   have hdiv : ∀ i, (L.polarGramMatrix.det.natAbs : ℤ) ∣
       ((x i).val : ℤ) - (L.polarGramMatrix.adjugate *ᵥ u) i := by
     intro i
@@ -183,7 +183,6 @@ theorem zmodQuadForm_adjugateClassParam (L : PositiveDefiniteIntegralLattice n) 
     simp only [adjugateClassParam, Pi.add_apply, Pi.smul_apply, smul_eq_mul, L.natAbs_det_eq]
   rw [h, zmodQuadForm_intCast, quadForm_det_smul_add_adjugate]
 
-set_option maxHeartbeats 800000 in
 /-- The class count is a coset count: at level `d · (d K)`, the residues `x ≡ adj(S) u (mod d)` with
 `q(x) ≡ q(adj(S) u) + d² λ` are `dⁿ` times the solutions of `q(y) + uᵀy ≡ λ (mod K)`. -/
 theorem card_adjugateClass_congruence (L : PositiveDefiniteIntegralLattice n) (u : Fin n → ℤ) (lam : ℤ) {K : ℕ}
@@ -196,8 +195,8 @@ theorem card_adjugateClass_congruence (L : PositiveDefiniteIntegralLattice n) (u
   classical
   set d : ℕ := L.polarGramMatrix.det.natAbs with hd
   have hd0 : d ≠ 0 := L.natAbs_det_ne_zero
-  haveI : NeZero K := ⟨hK⟩
-  haveI : NeZero (d * K) := ⟨mul_ne_zero hd0 hK⟩
+  have : NeZero K := ⟨hK⟩
+  have : NeZero (d * K) := ⟨mul_ne_zero hd0 hK⟩
   -- restrict to the class, then parametrize it
   let e₁ : {x : Fin n → ZMod (d * (d * K)) //
       L.zmodQuadForm _ x = ((L.cosetStandardTarget u lam : ℤ) : ZMod _) ∧
@@ -240,8 +239,8 @@ theorem card_adjugateClass_congruence_eq_zero (L : PositiveDefiniteIntegralLatti
     Nat.card {x : Fin n → ZMod (L.polarGramMatrix.det.natAbs * (L.polarGramMatrix.det.natAbs * m)) //
         L.zmodQuadForm _ x = ((M : ℤ) : ZMod _) ∧ L.reduceToDet _ x = L.adjugateResidue u} = 0 := by
   classical
-  haveI : NeZero m := ⟨hm⟩
-  haveI : NeZero (L.polarGramMatrix.det.natAbs * m) := ⟨mul_ne_zero L.natAbs_det_ne_zero hm⟩
+  have : NeZero m := ⟨hm⟩
+  have : NeZero (L.polarGramMatrix.det.natAbs * m) := ⟨mul_ne_zero L.natAbs_det_ne_zero hm⟩
   rw [Nat.card_eq_zero]
   left
   refine ⟨fun x ↦ ?_⟩

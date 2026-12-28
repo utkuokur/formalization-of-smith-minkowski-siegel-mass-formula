@@ -23,7 +23,7 @@ local instance : MulAction RationalAdeleˣ RationalAdeleˣ :=
   Monoid.toMulAction RationalAdeleˣ
 
 local instance : MulAction rationalIdeleDiagonalSubgroup RationalAdeleˣ :=
-  Subgroup.instMulAction
+  inferInstance
 
 local instance rationalIdeleDiagonalSubgroupCountable :
     Countable rationalIdeleDiagonalSubgroup :=
@@ -109,14 +109,14 @@ theorem rationalIdeleReferenceHaar_isFundamentalDomain_op :
       let gammaOp : rationalIdeleDiagonalSubgroup.op :=
         ⟨MulOpposite.op (gamma : RationalAdeleˣ), gamma.2⟩
       refine ⟨gammaOp, ?_, ?_⟩
-      · simpa [gammaOp, mul_comm] using hgamma
+      · simpa [gammaOp, mul_comm, Subgroup.smul_def] using hgamma
       · intro delta hdelta
         let deltaUnop : rationalIdeleDiagonalSubgroup :=
           ⟨MulOpposite.unop (delta : RationalAdeleˣᵐᵒᵖ), delta.2⟩
         have hdu :
             (deltaUnop : RationalAdeleˣ) * x ∈
               rationalIdeleMeasurableFundamentalDomain := by
-          simpa [deltaUnop, mul_comm] using hdelta
+          simpa [deltaUnop, mul_comm, Subgroup.smul_def] using hdelta
         have heq : deltaUnop = gamma := hunique deltaUnop hdu
         apply Subtype.ext
         exact congrArg (fun z : rationalIdeleDiagonalSubgroup ↦

@@ -27,7 +27,6 @@ open scoped ENNReal
 
 namespace Rat
 
-set_option maxHeartbeats 1000000
 
 noncomputable local instance padicIntegralSquareIndexMeasurableSpace
     (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p]ˣ := borel _
@@ -277,7 +276,7 @@ theorem two_mul_measure_square_padicIntegralUnitsSubgroup_eq_univ
         (Subgroup.square (padicIntegralUnitsSubgroup p) :
           Set (padicIntegralUnitsSubgroup p)) =
       mu Set.univ := by
-  letI : (Subgroup.square (padicIntegralUnitsSubgroup p)).FiniteIndex := by
+  let : (Subgroup.square (padicIntegralUnitsSubgroup p)).FiniteIndex := by
     exact Subgroup.finiteIndex_iff.mpr (by
       rw [index_square_padicIntegralUnitsSubgroup_eq_two_of_ne_two p hp]
       norm_num)
@@ -296,7 +295,7 @@ theorem four_mul_measure_square_padicIntegralUnitsSubgroup_two_eq_univ
         (Subgroup.square (padicIntegralUnitsSubgroup 2) :
           Set (padicIntegralUnitsSubgroup 2)) =
       mu Set.univ := by
-  letI : (Subgroup.square (padicIntegralUnitsSubgroup 2)).FiniteIndex := by
+  let : (Subgroup.square (padicIntegralUnitsSubgroup 2)).FiniteIndex := by
     exact Subgroup.finiteIndex_iff.mpr (by
       rw [index_square_padicIntegralUnitsSubgroup_two_eq_four]
       norm_num)

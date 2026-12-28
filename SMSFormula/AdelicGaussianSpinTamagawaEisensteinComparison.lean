@@ -52,7 +52,7 @@ theorem exists_nativeRationalQuadraticForm_eq_of_pos (L : PositiveDefiniteIntegr
   have hA_det : A.det ≠ 0 := L.rationalQuadraticSpaceMatrix.form_det_ne_zero
   have hreal : ∃ v : Fin n → ℝ,
       gramQuadraticValue (A.map (algebraMap ℚ ℝ)) v = (b : ℝ) := by
-    haveI : NeZero n := ⟨by omega⟩
+    have : NeZero n := ⟨by omega⟩
     have hmap : A.map (algebraMap ℚ ℝ) = L.pairingMatrix.map (Int.cast : ℤ → ℝ) := by
       ext i j
       simp [hAdef, rationalQuadraticSpaceMatrix_pairingMatrix, PositiveDefiniteIntegralLattice.rationalFormMatrix]
@@ -311,7 +311,7 @@ theorem spinTamagawaNumberENNReal_eq_one_of_forall_shellIdentities
   by_cases h1 : (L.polarRealDeterminantScale : ℝ)⁻¹ * (1 / (1 : ℝ) ^ (1 / 2 : ℝ)) ^ (r + 2) ≠ 1
   · exact L.spinTamagawaNumberENNReal_eq_one_of_shellIdentities hr hrank inst hP hconv one_pos h1
       (hΦ 1 one_pos) (hΨ 1 one_pos)
-  · push_neg at h1
+  · push Not at h1
     have h4 : (4 : ℝ) ^ (1 / 2 : ℝ) = 2 := by
       rw [show (4 : ℝ) = 2 ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
       norm_num
@@ -334,7 +334,7 @@ theorem fullAdelicCliffordGeneralSpinRepresentedNormTheta_polarGaussianLatticeCo
     L.rationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinRepresentedNormTheta b
       (fun y ↦ ENNReal.ofReal ((IntegralFiniteAdelePhase.polarGaussianLatticeCore L a).val y)) g = 0 := by
   unfold fullAdelicCliffordGeneralSpinRepresentedNormTheta
-  refine ENNReal.tsum_eq_zero.2 fun x ↦ ?_
+  refine tsum_eq_zero_iff.2 fun x ↦ ?_
   unfold fullAdelicCliffordGeneralSpinRationalVectorThetaSummand
   by_contra hne
   have htest : rationalAdeleVectorPolarGaussianLatticeTest L (a : ℂ)
@@ -402,7 +402,7 @@ theorem fullAdelicCliffordGeneralSpinRepresentedNormTheta_polarGaussianDualCore_
     L.rationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinRepresentedNormTheta b
       (fun y ↦ ENNReal.ofReal ((IntegralFiniteAdelePhase.polarGaussianDualCore L a).val y)) g = 0 := by
   unfold fullAdelicCliffordGeneralSpinRepresentedNormTheta
-  refine ENNReal.tsum_eq_zero.2 fun x ↦ ?_
+  refine tsum_eq_zero_iff.2 fun x ↦ ?_
   unfold fullAdelicCliffordGeneralSpinRationalVectorThetaSummand
   set y := L.rationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinRationalVectorAction g x.1
     with hydef

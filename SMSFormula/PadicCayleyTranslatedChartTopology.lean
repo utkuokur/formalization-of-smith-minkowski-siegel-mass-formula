@@ -17,6 +17,8 @@ developed here.  No measure transport, invariance, overlap comparison, or
 chart gluing is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator
@@ -88,7 +90,7 @@ theorem mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff
           (F.map (algebraMap ℚ ℚ_[p]))) :
             Matrix (Fin n) (Fin n) ℚ_[p]) ∈
           Matrix.padicCayleyInverseDomain p
-        simpa [e] using hg⟩
+        exact hg⟩
     exact ⟨x, x.2, e.apply_symm_apply g⟩
 
 /-- The transported exact identity target is open in the units-valued
@@ -265,10 +267,10 @@ theorem padicCayleySpecialOrthogonalGroup_locallyCompact
   let G := specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ ℚ_[p]))
   let g : G := 1
   let e := skewAdjointPadicCayleyTranslatedHomeomorph F p hF g
-  letI : ProperSpace
+  let : ProperSpace
       (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
     FiniteDimensional.proper ℚ_[p] _
-  letI : LocallyCompactSpace (Matrix.skewAdjointPadicCayleySource F p) :=
+  let : LocallyCompactSpace (Matrix.skewAdjointPadicCayleySource F p) :=
     @IsOpen.locallyCompactSpace _ _ locallyCompact_of_proper _
       (Matrix.isOpen_skewAdjointPadicCayleySource F p)
   let j : Matrix.skewAdjointPadicCayleySource F p → G := Subtype.val ∘ e

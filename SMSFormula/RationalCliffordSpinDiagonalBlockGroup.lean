@@ -99,6 +99,7 @@ abbrev diagonalBlockUniversalPair :
         T.cliffordSpinCandidateCoordinateRing) :=
   (Algebra.TensorProduct.includeLeft, Algebra.TensorProduct.includeRight)
 
+omit [TopologicalSpace A] [IsTopologicalRing A] in
 theorem diagonalBlockSpinGroupMulEquiv_eq_productMap (x y : T.CliffordSpinCandidateGroup A) :
     T.diagonalBlockSpinGroupMulEquiv hT hδ A (x, y) =
       (Algebra.TensorProduct.productMap x y).comp
@@ -113,14 +114,14 @@ theorem continuous_productMap_apply {n : ℕ} (V : RationalQuadraticSpaceMatrix 
     (w : V.cliffordSpinCandidateCoordinateRing ⊗[ℚ] V.cliffordSpinCandidateCoordinateRing) :
     Continuous fun p : V.CliffordSpinCandidateGroup A × V.CliffordSpinCandidateGroup A ↦
       Algebra.TensorProduct.productMap p.1 p.2 w := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp only [map_zero]; exact continuous_const
+  induction w using TensorProduct.inductionOn with
   | tmul a b =>
     simp only [Algebra.TensorProduct.productMap_apply_tmul]
     exact ((V.continuous_cliffordSpinCandidate_apply A a).comp continuous_fst).mul
       ((V.continuous_cliffordSpinCandidate_apply A b).comp continuous_snd)
   | add w w' hw hw' => simp only [map_add]; exact hw.add hw'
 
+omit [TopologicalSpace A] [IsTopologicalRing A] in
 /-- Every coordinate of `Φ(x, y)` is a coordinate of the universal block point. -/
 theorem diagonalBlockSpinGroupMulEquiv_apply_eq (p : T.CliffordSpinCandidateGroup A × T.CliffordSpinCandidateGroup A)
     (a : (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).cliffordSpinCandidateCoordinateRing) :
@@ -147,7 +148,6 @@ abbrev diagonalBlockUniversalTarget :
       ((T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).cliffordSpinCandidateCoordinateRing ⊗[ℚ] ℚ) :=
   Algebra.TensorProduct.includeLeft
 
-set_option backward.isDefEq.respectTransparency false in
 @[reducible]
 noncomputable local instance diagonalBlockUniversalTargetPointGroup :
     Group (T.CliffordSpinCandidateGroup
@@ -155,7 +155,6 @@ noncomputable local instance diagonalBlockUniversalTargetPointGroup :
   T.cliffordSpinCandidateCoordinateAlgHomGroup
     ((T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).cliffordSpinCandidateCoordinateRing ⊗[ℚ] ℚ)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reducible]
 noncomputable local instance diagonalBlockUniversalExtendedTargetPointGroup :
     Group ((T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).CliffordSpinCandidateGroup
@@ -163,7 +162,7 @@ noncomputable local instance diagonalBlockUniversalExtendedTargetPointGroup :
   (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).cliffordSpinCandidateCoordinateAlgHomGroup
     ((T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).cliffordSpinCandidateCoordinateRing ⊗[ℚ] ℚ)
 
-set_option backward.isDefEq.respectTransparency false in
+omit [TopologicalSpace A] [IsTopologicalRing A] in
 /-- The inverse is precomposition with the inverse of the universal point. -/
 theorem diagonalBlockSpinGroupMulEquiv_symm_apply_eq
     (z : (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).CliffordSpinCandidateGroup A) :
@@ -181,14 +180,12 @@ theorem continuous_productMap_ofId_apply {n : ℕ} (V : RationalQuadraticSpaceMa
     (w : V.cliffordSpinCandidateCoordinateRing ⊗[ℚ] ℚ) :
     Continuous fun z : V.CliffordSpinCandidateGroup A ↦
       Algebra.TensorProduct.productMap z (Algebra.ofId ℚ A) w := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp only [map_zero]; exact continuous_const
+  induction w using TensorProduct.inductionOn with
   | tmul a b =>
     simp only [Algebra.TensorProduct.productMap_apply_tmul]
     exact (V.continuous_cliffordSpinCandidate_apply A a).mul continuous_const
   | add w w' hw hw' => simp only [map_add]; exact hw.add hw'
 
-set_option backward.isDefEq.respectTransparency false in
 theorem continuous_diagonalBlockSpinGroupMulEquiv_symm :
     Continuous (T.diagonalBlockSpinGroupMulEquiv hT hδ A).symm := by
   simp_rw [funext (T.diagonalBlockSpinGroupMulEquiv_symm_apply_eq hT hδ A)]

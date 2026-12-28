@@ -20,6 +20,8 @@ No finite-reduction index is cancelled and no raw congruence-solution set is
 identified here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -286,7 +288,7 @@ theorem
         L.rationalFormMatrix p level (center B) := by
     intro B hB
     have hBset := hmem_ballSet hB
-    simpa only [center, dif_pos hBset] using
+    simpa only [center, dite_eq_left hBset] using
       (Classical.choose_spec (hball B hBset))
   have hpairwise' :
       Set.PairwiseDisjoint

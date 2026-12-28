@@ -67,7 +67,7 @@ theorem measurePreserving_rationalAdeleVectorRealFiniteSplit (d : ℕ) :
       (rationalAdeleCoordinateAddHaarMeasure d)
       ((volume : Measure (Fin d → ℝ)).prod
         (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure d)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure d) := by
     rw [RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
@@ -98,10 +98,7 @@ theorem measurePreserving_rationalAdeleVectorRealFiniteSplit (d : ℕ) :
   have hcomp := hprod.comp hsplit
   rw [rationalAdeleCoordinateAddHaarMeasure_eq_pi]
   simp_rw [rationalAdeleAddHaarMeasure_eq_prod]
-  simpa [rationalAdeleVectorRealFiniteEquiv, Function.comp_def,
-    rationalAdeleVectorRealPart, rationalAdeleVectorFinitePart,
-    RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure]
-    using hcomp
+  exact hcomp
 
 /-! ## Compatibility with the global polar frequency and character -/
 
@@ -244,7 +241,7 @@ theorem rationalAdeleVectorPolar_fourierIntegral_realFiniteTensor
     Fourier.fourierIntegral (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateFourierChar n)
       (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure n) finiteTest
       (V.finiteAdelicPolarMatrix.mulVec (rationalAdeleVectorFinitePart n y)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance

@@ -233,6 +233,7 @@ theorem
   simpa [
     q,
     Function.comp_apply,
+    Prod.map_apply',
     identitySpecialOrthogonalNorthPoleProductLiteralLowerNormalizedProductToSphere,
     identitySpecialOrthogonalNorthPoleProductLiteralLowerHemisphereInclusion,
     identitySpecialOrthogonalNorthPoleProductLiteralHemisphereFiberParametrization,

@@ -21,6 +21,8 @@ ordinary-reduction fiber excess.  No bad-prime coordinate mass or fiber
 cardinality is evaluated here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -59,7 +61,7 @@ theorem
     localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime_ne_zero
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime q ≠ 0 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime
   simpa only [Rat.padicNormENNRealAtPrime] using
     ENNReal_coe_nnnorm_skewAdjointFixedFormElementaryDetScalar_ne_zero
@@ -72,7 +74,7 @@ theorem
     localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime_ne_top
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime q ≠ ⊤ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime
   simpa only [Rat.padicNormENNRealAtPrime] using
     ENNReal_coe_nnnorm_skewAdjointFixedFormElementaryDetScalar_ne_top
@@ -86,7 +88,7 @@ theorem
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime
         q ≠ 0 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold
     localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime
   apply ENNReal.inv_ne_zero.mpr
@@ -98,7 +100,7 @@ theorem
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     L.localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime
         q ≠ ⊤ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold
     localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime
   apply ENNReal.inv_ne_top.mpr
@@ -127,7 +129,7 @@ theorem
             q *
           (L.selectedCoordinateNormalizationENNReal q.1 *
             L.localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime q) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let D :=
     L.localPadicSpecialOrthogonalDifferentialIntrinsicCoordinateNormalization
       q.1
@@ -191,7 +193,7 @@ theorem
           (associatedBilinearDualQuotientCount L q.1
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 q.1) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let D :=
     L.localPadicSpecialOrthogonalDifferentialIntrinsicCoordinateNormalization
       q.1
@@ -248,7 +250,7 @@ theorem
           (associatedBilinearDualQuotientCount L q.1
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 q.1) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_coordinateMeasure_mul_quotientCount_add_fiberExcess
       q]
@@ -269,7 +271,7 @@ theorem
           (L.localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime q)⁻¹ =
         L.localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime
           q := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   have hc0 :=
     L.localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime_ne_zero q
   have hctop :=

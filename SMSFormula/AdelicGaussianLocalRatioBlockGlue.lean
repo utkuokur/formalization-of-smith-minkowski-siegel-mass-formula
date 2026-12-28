@@ -79,22 +79,22 @@ theorem localMass_mul_latticeGlue_eq (M : ℤ) (Pr : Finset ℕ) (e : ℕ → �
     (hM : (((M : ℤ) : ℤ_[p]) : ℚ_[p]) ≠ 0)
     (point : ℕ → Fin n → ℚ_[p])
     (hpoint : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
     (tH : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin n → ℚ_[p]))
     [νv.IsAddHaarMeasure]
     (hcover : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point hpoint i) :
     gR * (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
           p point hpoint tH νs νv (((M : ℤ) : ℤ_[p]) : ℚ_[p]) {x | ‖x.1‖ ≤ 1} =
       (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
           p point hpoint tH νs νv (((M : ℤ) : ℤ_[p]) : ℚ_[p])
           (Subtype.val ⁻¹' PadicInt.restrictedIntegralVectors (e p) (R p)) * gF :=
   ENNReal.mul_eq_mul_of_eventually_count_mul_eq hloc
@@ -113,14 +113,14 @@ theorem localMass_mul_blockGlue_eq (M : ℤ) (Pr : Finset ℕ) (e : ℕ → ℕ)
     (hM : (((M : ℤ) : ℤ_[p]) : ℚ_[p]) ≠ 0)
     (point₂ : ℕ → Fin n → ℚ_[p])
     (hpoint₂ : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point₂ i) ≠ 0)
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point₂ i) ≠ 0)
     (tH₂ : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point₂ i)))
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point₂ i)))
     [∀ i, (tH₂ i).IsAddHaarMeasure]
     (hcover₂ : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point₂ hpoint₂ i)
     (point₁ : ℕ → Fin (m + 1) → ℚ_[p])
     (hpoint₁ : ∀ i, (P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p] (point₁ i) ≠ 0)
@@ -133,15 +133,15 @@ theorem localMass_mul_blockGlue_eq (M : ℤ) (Pr : Finset ℕ) (e : ℕ → ℕ)
     (μ₁ : Measure (Fin (m + 1) → ℚ_[p])) (μ₂ : Measure (Fin n → ℚ_[p]))
     [μ₁.IsAddHaarMeasure] [μ₂.IsAddHaarMeasure]
     (hG0 : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
           p point₂ hpoint₂ tH₂ νs μ₂ (((M : ℤ) : ℤ_[p]) : ℚ_[p]) {x | ‖x.1‖ ≤ 1} ≠ 0)
     (hGt : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
           p point₂ hpoint₂ tH₂ νs μ₂ (((M : ℤ) : ℤ_[p]) : ℚ_[p]) {x | ‖x.1‖ ≤ 1} ≠ ⊤)
     {Tblk : Set (Fin (m + 1) → ℚ_[p])} (hTc : IsCompact Tblk) (hTo : IsOpen Tblk)
     (hslice : (Subtype.val ⁻¹' (P.blockToAmbientPadicContinuousLinearEquiv hx p '' Tblk) :
         Set {w : Fin n → ℚ_[p] // ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w =
+          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w =
             (((M : ℤ) : ℤ_[p]) : ℚ_[p])}) =
       Subtype.val ⁻¹' PadicInt.restrictedIntegralVectors (e p) (R p)) :
     gR * ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchAtlasGlue
@@ -158,7 +158,7 @@ theorem localMass_mul_blockGlue_eq (M : ℤ) (Pr : Finset ℕ) (e : ℕ → ℕ)
   have hEZ : E '' Zb = closedBall (0 : Fin n → ℚ_[p]) 1 := Set.image_preimage_eq _ E.surjective
   have hball : (Subtype.val ⁻¹' closedBall (0 : Fin n → ℚ_[p]) 1 :
       Set {w : Fin n → ℚ_[p] // ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-    (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w =
+    (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w =
         (((M : ℤ) : ℤ_[p]) : ℚ_[p])}) = {x | ‖x.1‖ ≤ 1} := by
     ext w
     change dist (w : Fin n → ℚ_[p]) (0 : Fin n → ℚ_[p]) ≤ 1 ↔
@@ -173,10 +173,10 @@ theorem localMass_mul_blockGlue_eq (M : ℤ) (Pr : Finset ℕ) (e : ℕ → ℕ)
   rw [hEZ, hball, hslice] at hcross
   -- cancel glue_lat(ℤ_p^n)
   set GF := (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-    (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂
+    (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂
     (((M : ℤ) : ℤ_[p]) : ℚ_[p]) {x | ‖x.1‖ ≤ 1}
   set GR := (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-    (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂
+    (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂
     (((M : ℤ) : ℤ_[p]) : ℚ_[p]) (Subtype.val ⁻¹' PadicInt.restrictedIntegralVectors (e p) (R p))
   set bT := ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchAtlasGlue
     p point₁ hpoint₁ tH₁ νs μ₁ (((M : ℤ) : ℤ_[p]) : ℚ_[p]) (Subtype.val ⁻¹' Tblk)

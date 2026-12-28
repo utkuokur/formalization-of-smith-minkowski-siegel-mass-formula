@@ -94,7 +94,7 @@ lemma dirichlet_L_character_endpoint_prefix_norm_le_principal_abs_prefix
     ‖S.prod f‖ ≤ S.prod fun p => ‖f p‖ := by
       exact Finset.norm_prod_le S f
     _ ≤ S.prod g := by
-      refine Finset.prod_le_prod (fun p _hp => norm_nonneg (f p)) ?_
+      refine Finset.prod_le_prod₀ (fun p _hp => norm_nonneg (f p)) ?_
       intro p hp
       exact dirichlet_L_character_endpoint_eulerFactor_norm_le_principal χ p
         (Nat.prime_of_mem_primesBelow hp)

@@ -44,15 +44,13 @@ def baseChange (e : Q₁.IsometryEquiv Q₂) :
           (Q₁.baseChange A).associated x y by
       exact hbilin z z
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | add x y hx hy =>
         intro z
         simp only [map_add, LinearMap.add_apply, hx z, hy z]
     | tmul a x =>
         intro y
-        induction y using TensorProduct.induction_on with
-        | zero => simp
+        induction y using TensorProduct.inductionOn with
         | add y z hy hz =>
             simp only [map_add, hy, hz]
         | tmul b y =>

@@ -27,8 +27,6 @@ local instance horizontalFiniteCentralOrbitDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-- Local evaluation commutes literally with the scalar inclusion. -/
 @[simp]
@@ -286,7 +284,7 @@ theorem finiteCentralOrbit_mem_identityChart_of_mem_squareChart
         rw [← hqaComponent]
         rw [finiteAdelicUnitHeightOneComponent_squareChartToAmbient]
         simp [rationalIdeleDifferentialExceptionalTailLocalUnit, B, hv]
-      simp [cliffordGeneralSpinHorizontalFiniteCentralOrbit,
+      simp [
         cliffordGeneralSpinHorizontalFiniteCentralOrbitOrigin,
         cliffordGeneralSpinHorizontalExceptionalCentralOrbit,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient,
@@ -297,7 +295,7 @@ theorem finiteCentralOrbit_mem_identityChart_of_mem_squareChart
         rw [← hqaComponent]
         rw [finiteAdelicUnitHeightOneComponent_squareChartToAmbient]
         simp [rationalIdeleDifferentialExceptionalTailLocalUnit, B, hv]
-      simp [cliffordGeneralSpinHorizontalFiniteCentralOrbit,
+      simp [
         cliffordGeneralSpinHorizontalFiniteCentralOrbitOrigin,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient,
         y, B, hv, hscalar]

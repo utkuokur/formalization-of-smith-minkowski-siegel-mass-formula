@@ -13,6 +13,8 @@ measure and the glued identity chart.  No Haar uniqueness or rescaling is
 used.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator NNReal ENNReal ProbabilityTheory
 
 noncomputable section

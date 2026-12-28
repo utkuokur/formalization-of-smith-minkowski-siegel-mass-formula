@@ -39,7 +39,7 @@ theorem isProperGlobalIsometry_iff_binaryPrimitivePolynomial_proper_isometry
       rw [LinearMap.toMatrix'_mulVec]
       exact e.map_app x
     have hmatrix := (binaryPrimitivePolynomialOver_matrix_congruence_iff K L hg U).mpr hpoly
-    simpa only [Int.cast_id, Matrix.map_id] using hmatrix
+    exact hmatrix
 
 /-- The original proper class equality is detected by the determinant-one
 primitive polynomial isometry. These are global integer matrices. -/
@@ -75,7 +75,7 @@ noncomputable def properIsometryGroupEquivBinaryPrimitivePolynomial (K : Positiv
       rw [LinearMap.toMatrix'_mulVec]
       exact e.val.map_app x
     have hmatrix := (binaryPrimitivePolynomialOver_matrix_congruence_iff K K rfl U).mpr hpoly
-    simpa only [Int.cast_id, Matrix.map_id] using hmatrix
+    exact hmatrix
   left_inv U := by
     apply Subtype.ext
     change LinearMap.toMatrix' (Matrix.toLin' U.val) = U.val

@@ -24,7 +24,6 @@ open scoped NNReal ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 200000
 
 private theorem map_setProd_comap_prod
     {alpha beta : Type*}
@@ -48,7 +47,7 @@ private theorem map_setProd_comap_prod
       Measurable.subtype_mk
         (measurable_snd.comp
           (measurable_subtype_coe : Measurable (Subtype.val : (s ×ˢ t) → alpha × beta)))
-    simpa only [Homeomorph.Set.prod_apply] using hfst.prodMk hsnd
+    exact hfst.prodMk hsnd
   symm
   apply Measure.prod_eq
   intro a b ha hb
@@ -86,6 +85,22 @@ noncomputable local instance :
     BorelSpace (V.specialOrthogonalMatrixGroup ℝ) :=
   V.realSpecialOrthogonalGroupBorelSpace_spinorNorm
 
+/-- The real Spin chart-target measure is σ-finite (the ambient measure is retyped to
+`V.RealSpecialOrthogonalGroup`, the carrier of the chart). -/
+theorem realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite :
+    SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
+  let ν : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  let : SigmaFinite ν :=
+    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
+      V.pairingMatrix V.form_symm V.form_det_ne_zero
+  have hmap :
+      Measure.map Subtype.val V.realCliffordSpinCandidateIdentityChartTargetMeasure =
+        ν.restrict V.realCliffordSpinCandidateIdentityChart.target :=
+    V.map_realCliffordSpinCandidateIdentityChartTargetMeasure_subtype
+  refine SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable ?_
+  rw [hmap]
+  infer_instance
+
 noncomputable def realUnitSquareIdentityChartTargetMeasure :
     Measure (Rat.unitSquareIdentityChart ℝ).target :=
   Measure.comap Subtype.val (Measure.haar : Measure ℝˣ)
@@ -104,7 +119,6 @@ theorem map_realUnitSquareIdentityChartSourceMeasure :
   exact MeasurableEquiv.map_map_symm
     (Rat.unitSquareIdentityChart ℝ).toHomeomorphSourceTarget.toMeasurableEquiv
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_realCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure_split :
     Measure.map
         (Homeomorph.Set.prod
@@ -113,34 +127,30 @@ theorem map_realCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure_s
         V.realCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure =
       realUnitSquareIdentityChartTargetMeasure.prod
         V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) := by
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) := by
     exact Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℝˣ)
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let ν : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  let : SigmaFinite ν :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite
+  let : SigmaFinite
       (Measure.comap Subtype.val (Measure.haar : Measure ℝˣ) :
         Measure (Rat.unitSquareIdentityChart ℝ).target) := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [map_comap_subtype_coe
       (Rat.unitSquareIdentityChart ℝ).open_target.measurableSet]
     infer_instance
-  letI : SigmaFinite
-      (Measure.comap Subtype.val V.realInvariantDifferentialGroupMeasure :
-        Measure V.realCliffordSpinCandidateIdentityChart.target) := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [map_comap_subtype_coe
-      V.realCliffordSpinCandidateIdentityChart.open_target.measurableSet]
-    infer_instance
-  rw [realCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure,
-    realCliffordGeneralSpinHorizontalDifferentialProductMeasure,
-    realUnitSquareIdentityChartTargetMeasure,
-    realCliffordSpinCandidateIdentityChartTargetMeasure]
-  exact map_setProd_comap_prod _ _
+  let : SigmaFinite
+      (Measure.comap Subtype.val ν :
+        Measure V.realCliffordSpinCandidateIdentityChart.target) :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  have h := map_setProd_comap_prod
+    (Rat.unitSquareIdentityChart ℝ).target V.realCliffordSpinCandidateIdentityChart.target
     (Rat.unitSquareIdentityChart ℝ).open_target.measurableSet
-    V.realCliffordSpinCandidateIdentityChart.open_target.measurableSet _ _
+    V.realCliffordSpinCandidateIdentityChart.open_target.measurableSet
+    (Measure.haar : Measure ℝˣ) ν
+  exact h
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_split :
     Measure.map
         (Homeomorph.Set.prod
@@ -156,26 +166,23 @@ theorem map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_s
   let targetSplit := Homeomorph.Set.prod squareChart.target spinChart.target
   let componentChart := squareChart.toHomeomorphSourceTarget.prodCongr
     spinChart.toHomeomorphSourceTarget
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) := by
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) := by
     exact Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℝˣ)
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite realUnitSquareIdentityChartTargetMeasure := by
+  let : SigmaFinite realUnitSquareIdentityChartTargetMeasure := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [realUnitSquareIdentityChartTargetMeasure,
       map_comap_subtype_coe squareChart.open_target.measurableSet]
     infer_instance
-  letI : SigmaFinite realUnitSquareIdentityChartSourceMeasure := by
+  let : SigmaFinite realUnitSquareIdentityChartSourceMeasure := by
     rw [realUnitSquareIdentityChartSourceMeasure]
     exact squareChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite
-      V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe spinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
+      V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite
       V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
     rw [realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -196,7 +203,7 @@ theorem map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_s
           (measurable_subtype_coe : Measurable
             (Subtype.val : (squareChart.source ×ˢ spinChart.source) →
               ℝˣ × V.RealCliffordSpinCandidateGroup)))
-    simpa only [sourceSplit, Homeomorph.Set.prod_apply] using hfst.prodMk hsnd
+    exact hfst.prodMk hsnd
   have htargetMeasurable : Measurable targetSplit := by
     have hfst : Measurable
         (fun x : (squareChart.target ×ˢ spinChart.target) =>
@@ -214,7 +221,7 @@ theorem map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_s
           (measurable_subtype_coe : Measurable
             (Subtype.val : (squareChart.target ×ˢ spinChart.target) →
               ℝˣ × V.RealSpecialOrthogonalGroup)))
-    simpa only [targetSplit, Homeomorph.Set.prod_apply] using hfst.prodMk hsnd
+    exact hfst.prodMk hsnd
   have hcomponentMeasurable : Measurable componentChart :=
     componentChart.measurable
   have hcommute :
@@ -230,13 +237,15 @@ theorem map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_s
         Measure.map targetSplit
           (Measure.map productChart.toHomeomorphSourceTarget
             V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure) := by
-      rw [Measure.map_map hcomponentMeasurable hsourceMeasurable,
-        Measure.map_map htargetMeasurable
-          productChart.toHomeomorphSourceTarget.measurable,
-        hcommute]
+      exact (Measure.map_map hcomponentMeasurable hsourceMeasurable).trans
+        ((congrArg (fun f ↦ Measure.map f
+            V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure) hcommute).trans
+          (Measure.map_map htargetMeasurable
+            productChart.toHomeomorphSourceTarget.measurable).symm)
     _ = Measure.map targetSplit
-        V.realCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure := by
-      rw [V.map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure]
+        V.realCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure :=
+      congrArg (Measure.map targetSplit)
+        V.map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure
     _ = realUnitSquareIdentityChartTargetMeasure.prod
         V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
       exact
@@ -268,9 +277,9 @@ noncomputable local instance localSquareFactorPadicUnitBorelSpace
 
 noncomputable local instance localSquareFactorPadicUnitSecondCountable
     (p : ℕ) [Fact (Nat.Prime p)] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 noncomputable local instance localSquareFactorPadicSOMeasurableSpace
@@ -282,6 +291,24 @@ noncomputable local instance localSquareFactorPadicSOBorelSpace
     (p : ℕ) [Fact (Nat.Prime p)] :
     BorelSpace (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
   V.padicSpecialOrthogonalGroupBorelSpace_spinorNorm p
+
+/-- The p-adic Spin chart-target measure is σ-finite (the ambient measure is retyped to
+`V.specialOrthogonalMatrixGroup ℚ_[p]`, the carrier of the chart). -/
+theorem padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+    (p : ℕ) [Fact (Nat.Prime p)] :
+    SigmaFinite (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
+  let ν : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let : SigmaFinite ν :=
+    PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
+      p n V.pairingMatrix V.form_symm V.form_det_ne_zero
+  have hmap :
+      Measure.map Subtype.val (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) =
+        ν.restrict (V.padicCliffordSpinCandidateIdentityChart p).target :=
+    V.map_padicCliffordSpinCandidateIdentityChartTargetMeasure_subtype p
+  refine SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable ?_
+  rw [hmap]
+  infer_instance
 
 /-- Multiplicative Haar restricted to the target of the p-adic square branch. -/
 noncomputable def padicUnitSquareIdentityChartTargetMeasure
@@ -309,7 +336,6 @@ theorem map_padicUnitSquareIdentityChartSourceMeasure
   exact MeasurableEquiv.map_map_symm
     (Rat.unitSquareIdentityChart ℚ_[p]).toHomeomorphSourceTarget.toMeasurableEquiv
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The p-adic horizontal target restriction is exactly the product of its
 square coordinate and Spin-to-`SO` coordinate. -/
 theorem map_padicCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure_split
@@ -321,34 +347,31 @@ theorem map_padicCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure_
         (V.padicCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure p) =
       (padicUnitSquareIdentityChartTargetMeasure p).prod
         (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-  letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) := by
+  let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) := by
     exact Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℚ_[p]ˣ)
-  letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
+  let ν : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let : SigmaFinite ν :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite
+  let : SigmaFinite
       (Measure.comap Subtype.val (Measure.haar : Measure ℚ_[p]ˣ) :
         Measure (Rat.unitSquareIdentityChart ℚ_[p]).target) := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [map_comap_subtype_coe
       (Rat.unitSquareIdentityChart ℚ_[p]).open_target.measurableSet]
     infer_instance
-  letI : SigmaFinite
-      (Measure.comap Subtype.val (V.padicInvariantDifferentialGroupMeasure p) :
-        Measure (V.padicCliffordSpinCandidateIdentityChart p).target) := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [map_comap_subtype_coe
-      (V.padicCliffordSpinCandidateIdentityChart p).open_target.measurableSet]
-    infer_instance
-  rw [padicCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure,
-    padicCliffordGeneralSpinHorizontalDifferentialProductMeasure,
-    padicUnitSquareIdentityChartTargetMeasure,
-    padicCliffordSpinCandidateIdentityChartTargetMeasure]
-  exact map_setProd_comap_prod _ _
+  let : SigmaFinite
+      (Measure.comap Subtype.val ν :
+        Measure (V.padicCliffordSpinCandidateIdentityChart p).target) :=
+    V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+  have h := map_setProd_comap_prod
+    (Rat.unitSquareIdentityChart ℚ_[p]).target (V.padicCliffordSpinCandidateIdentityChart p).target
     (Rat.unitSquareIdentityChart ℚ_[p]).open_target.measurableSet
-    (V.padicCliffordSpinCandidateIdentityChart p).open_target.measurableSet _ _
+    (V.padicCliffordSpinCandidateIdentityChart p).open_target.measurableSet
+    (Measure.haar : Measure ℚ_[p]ˣ) ν
+  exact h
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The p-adic horizontal source inverse transport splits exactly into the
 one-dimensional square inverse transport and the existing Spin chart source
 measure. -/
@@ -368,26 +391,23 @@ theorem map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_
   let targetSplit := Homeomorph.Set.prod squareChart.target spinChart.target
   let componentChart := squareChart.toHomeomorphSourceTarget.prodCongr
     spinChart.toHomeomorphSourceTarget
-  letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) := by
+  let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) := by
     exact Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℚ_[p]ˣ)
-  letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite (padicUnitSquareIdentityChartTargetMeasure p) := by
+  let : SigmaFinite (padicUnitSquareIdentityChartTargetMeasure p) := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [padicUnitSquareIdentityChartTargetMeasure,
       map_comap_subtype_coe squareChart.open_target.measurableSet]
     infer_instance
-  letI : SigmaFinite (padicUnitSquareIdentityChartSourceMeasure p) := by
+  let : SigmaFinite (padicUnitSquareIdentityChartSourceMeasure p) := by
     rw [padicUnitSquareIdentityChartSourceMeasure]
     exact squareChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite
-      (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe spinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
+      (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+    V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+  let : SigmaFinite
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
     rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -408,7 +428,7 @@ theorem map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_
           (measurable_subtype_coe : Measurable
             (Subtype.val : (squareChart.source ×ˢ spinChart.source) →
               ℚ_[p]ˣ × V.PadicCliffordSpinCandidateGroup p)))
-    simpa only [sourceSplit, Homeomorph.Set.prod_apply] using hfst.prodMk hsnd
+    exact hfst.prodMk hsnd
   have htargetMeasurable : Measurable targetSplit := by
     have hfst : Measurable
         (fun x : (squareChart.target ×ˢ spinChart.target) =>
@@ -426,7 +446,7 @@ theorem map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_
           (measurable_subtype_coe : Measurable
             (Subtype.val : (squareChart.target ×ˢ spinChart.target) →
               ℚ_[p]ˣ × V.specialOrthogonalMatrixGroup ℚ_[p])))
-    simpa only [targetSplit, Homeomorph.Set.prod_apply] using hfst.prodMk hsnd
+    exact hfst.prodMk hsnd
   have hcomponentMeasurable : Measurable componentChart :=
     componentChart.measurable
   have hcommute :
@@ -442,13 +462,16 @@ theorem map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_
         Measure.map targetSplit
           (Measure.map productChart.toHomeomorphSourceTarget
             (V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)) := by
-      rw [Measure.map_map hcomponentMeasurable hsourceMeasurable,
-        Measure.map_map htargetMeasurable
-          productChart.toHomeomorphSourceTarget.measurable,
-        hcommute]
+      exact (Measure.map_map hcomponentMeasurable hsourceMeasurable).trans
+        ((congrArg (fun f ↦ Measure.map f
+            (V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p))
+            hcommute).trans
+          (Measure.map_map htargetMeasurable
+            productChart.toHomeomorphSourceTarget.measurable).symm)
     _ = Measure.map targetSplit
-        (V.padicCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure p) := by
-      rw [V.map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p]
+        (V.padicCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure p) :=
+      congrArg (Measure.map targetSplit)
+        (V.map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)
     _ = (padicUnitSquareIdentityChartTargetMeasure p).prod
         (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
       exact
@@ -486,7 +509,6 @@ def RealUnitSquareBranchChangeOfVariables : Prop :=
     rationalIdeleRealSquareModulus •
       realUnitSquareIdentityChartAmbientSourceMeasure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Once the one-dimensional real square identity is supplied, the complete
 horizontal product chart has exactly that coefficient and no Spin or sheet
 coefficient. -/
@@ -501,16 +523,13 @@ theorem realHorizontalProductSourceMeasure_split_of_squareChangeOfVariables
         (realUnitSquareIdentityChartAmbientSourceMeasure.prod
           V.realCliffordSpinCandidateIdentityChartSourceMeasure) := by
   let spinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite
-      V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe spinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
+      V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite
       V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
     rw [realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -536,7 +555,6 @@ def PadicUnitSquareBranchChangeOfVariables
     rationalIdelePadicSquareModulus p •
       padicUnitSquareIdentityChartAmbientSourceMeasure p
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A p-adic square-branch identity propagates to the full local horizontal
 product chart with precisely its named modulus. -/
 theorem padicHorizontalProductSourceMeasure_split_of_squareChangeOfVariables
@@ -551,16 +569,13 @@ theorem padicHorizontalProductSourceMeasure_split_of_squareChangeOfVariables
         ((padicUnitSquareIdentityChartAmbientSourceMeasure p).prod
           (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p)) := by
   let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-  letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite
-      (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe spinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
+      (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+    V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+  let : SigmaFinite
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
     rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map

@@ -22,13 +22,14 @@ theorem content_mul_eq_zero_iff (p : ℕ) [Fact p.Prime] (k g : ℕ) (hg : g≠0
     (g : ZMod (p^(k+padicValNat p g)))*z=0 ↔
       contentReduction p k (padicValNat p g) z=0 := by
   have hp : p≠0 := (Fact.out : p.Prime).ne_zero
-  letI : NeZero (p^(k+padicValNat p g)) := ⟨pow_ne_zero _ hp⟩
+  let : NeZero (p^(k+padicValNat p g)) := ⟨pow_ne_zero _ hp⟩
   rw [← ZMod.natCast_zmod_val z]
   simp only [contentReduction,map_natCast,← Nat.cast_mul,ZMod.natCast_eq_zero_iff]
   by_cases hz : z.val=0
   · simp [hz]
-  · rw [padicValNat_dvd_iff_le (mul_ne_zero hg hz),padicValNat_dvd_iff_le hz,
-      padicValNat.mul hg hz]
+  · have hv : padicValNat p g=multiplicity p g := Nat.padicValNat_def
+    rw [multiplicity_dvd_iff_le (mul_ne_zero hg hz),multiplicity_dvd_iff_le hz,
+      Nat.multiplicity_mul hg hz]
     omega
 
 /-- The corresponding exact equality criterion for scalar residues. -/
@@ -81,8 +82,8 @@ def additivePreimageEquiv {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 theorem card_contentMatrixReduction_kernel (p : ℕ) [Fact p.Prime] (k h : ℕ) :
     Nat.card (contentMatrixReduction p k h).ker=p^(4*h) := by
   have hp : p≠0 := (Fact.out : p.Prime).ne_zero
-  letI : NeZero (p^(k+h)) := ⟨pow_ne_zero _ hp⟩
-  letI : NeZero (p^k) := ⟨pow_ne_zero _ hp⟩
+  let : NeZero (p^(k+h)) := ⟨pow_ne_zero _ hp⟩
+  let : NeZero (p^k) := ⟨pow_ne_zero _ hp⟩
   let f := contentMatrixReduction p k h
   have hc := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup f.ker
   rw [Nat.card_congr (QuotientAddGroup.quotientKerEquivOfSurjective f
@@ -226,8 +227,8 @@ theorem card_rawBinaryOriginalMatrices_prime_power (K : PositiveDefiniteIntegral
         (if p ∣ K.binaryOrderIndex then 1 else 1-
           (conductorPrimeSign (NumberField.discr
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℚ)/(p : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   rw [K.card_rawBinaryOriginalMatrices_content,Nat.cast_mul,
     K.card_rawBinaryPrimitiveMatrices_prime_power p k hk hk2,Nat.cast_pow]
   rw [show k+4*padicValNat p K.binaryContent+padicValNat p K.binaryPrimitiveDiscriminant.natAbs=

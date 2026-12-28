@@ -68,10 +68,13 @@ theorem regEisSummand_apply (s : ℝ) {z : ℂ} (hz : z ∈ upperHalfSet) {c : �
           rowKernel s z.im (z.re + d / c) * L.gaussColumn (c : ℤ) d a
       else 0 := by
   unfold regEisSummand
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  split_ifs with h
-  · rw [Pi.smul_apply, smul_eq_mul, eisRegularizer_mul_inv_sq s hz hc d]
-  · rfl
+  by_cases h : IsCoprime (c : ℤ) d
+  · rw [ite_eq_left (show IsCoprime (![(c : ℤ), d] 0) (![(c : ℤ), d] 1) from h), ite_eq_left h,
+      Pi.smul_apply, smul_eq_mul]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    rw [eisRegularizer_mul_inv_sq s hz hc d]
+  · rw [ite_eq_right (show ¬IsCoprime (![(c : ℤ), d] 0) (![(c : ℤ), d] 1) from h), ite_eq_right h]
+    rfl
 
 /-! ## The column along a residue class -/
 
@@ -93,7 +96,7 @@ theorem gaussColumn_add_mul_apply (c : ℕ) [NeZero c] (q a : ℤ) (u : Fin 4 �
         L.polarDualPhase (-((a : ℤ) : ℚ) / ((c : ℤ) : ℚ)) u := by
     unfold polarDualPhase
     rw [← Complex.exp_add]
-    congr 1
+    refine congrArg Complex.exp ?_
     have hc : (c : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne c
     push_cast
     field_simp
@@ -134,7 +137,7 @@ theorem regEisRow_apply_eq_sum {s : ℝ} (hs : 0 < s) {z : ℂ} (hz : z ∈ uppe
   have hsum' : Summable fun d : ℤ ↦ L.regEisSummand s z ![(c : ℤ), d] (u : L.PolarDiscriminantGroup) :=
     Pi.summable.1 hsum _
   unfold regEisRow
-  rw [tsum_apply hsum, tsum_int_eq_sum_range_tsum c hsum', ← sum_filter_add_sum_filter_not (range c)
+  rw [Pi.tsum_apply hsum, tsum_int_eq_sum_range_tsum c hsum', ← sum_filter_add_sum_filter_not (range c)
     (fun a ↦ c.Coprime a)]
   have hnot : ∀ a ∈ (range c).filter (fun a ↦ ¬ c.Coprime a),
       ∑' q : ℤ, L.regEisSummand s z ![(c : ℤ), q * c + a] (u : L.PolarDiscriminantGroup) = 0 := by
@@ -142,7 +145,7 @@ theorem regEisRow_apply_eq_sum {s : ℝ} (hs : 0 < s) {z : ℂ} (hz : z ∈ uppe
     have hna := (mem_filter.1 ha).2
     have h0 : ∀ q : ℤ, L.regEisSummand s z ![(c : ℤ), q * c + a] (u : L.PolarDiscriminantGroup) = 0 := by
       intro q
-      rw [L.regEisSummand_apply s hz hc, if_neg]
+      rw [L.regEisSummand_apply s hz hc, ite_eq_right]
       rw [show (q * (c : ℤ) + (a : ℤ)) = (a : ℤ) + (c : ℤ) * q by ring,
         IsCoprime.add_mul_left_right_iff, Nat.isCoprime_iff_coprime]
       exact hna
@@ -156,7 +159,7 @@ theorem regEisRow_apply_eq_sum {s : ℝ} (hs : 0 < s) {z : ℂ} (hz : z ∈ uppe
           (exp (-(2 * Real.pi * I * (L.polarDualNorm u : ℝ) * q)) *
             rowKernel s z.im ((z.re + (a : ℝ) / c) + q))) := by
     intro q
-    rw [L.regEisSummand_apply s hz hc, if_pos, L.gaussColumn_add_mul_apply c q a u]
+    rw [L.regEisSummand_apply s hz hc, ite_eq_left, L.gaussColumn_add_mul_apply c q a u]
     · have harg : z.re + ((q * c + a : ℤ) : ℝ) / c = (z.re + (a : ℝ) / c) + q := by
         push_cast
         field_simp
@@ -195,7 +198,7 @@ theorem regEisRow_apply_fourier {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) {z : ℂ}
         exp (2 * Real.pi * I * ((k + r : ℝ) : ℂ) * (a : ℂ) / (c : ℂ)) := by
     intro a k
     rw [← Complex.exp_add]
-    congr 1
+    refine congrArg Complex.exp ?_
     push_cast
     field_simp
   simp_rw [hphase]

@@ -132,7 +132,7 @@ theorem div_nativeShellMeasure_eq_scalar_mul_localRatio_mul_div_of_ratio
           P.lowerSpace.fullAdelicNonisotropicLastShellMeasure
             (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx O) := by
   intro a Mn
-  haveI : NeZero (localRestrictionLevel Pr e) :=
+  have : NeZero (localRestrictionLevel Pr e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hPr p hp).1⟩
   have h := eq_scalar_mul_ratio_mul_nativeShell_blockImage_div L P hx ρ O h0 htop
   rw [hO, hρ.localRestriction Pr e R hPr gF gR hgF0 hgFt hloc hFne] at h
@@ -234,7 +234,7 @@ theorem exists_div_nativeShellMeasure_eq_localRatio_integralCarrier_of_ratio
       haveI : Fact p.Prime := ⟨(he p hp).1⟩
       ∃ u : Fin (n + 1) → ℚ_[p], ‖u‖ ≤ 1 ∧
         ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' u =
+          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' u =
             (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
     intro p hp
     obtain ⟨v, hv, rfl⟩ := Finset.mem_image.1 hp

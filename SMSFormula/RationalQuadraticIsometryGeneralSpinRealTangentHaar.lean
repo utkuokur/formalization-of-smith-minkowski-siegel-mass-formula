@@ -16,10 +16,12 @@ identify the derivative of the nonlinear `GSpin` presentation map, the glued
 real group Haar scalar, or any finite-adelic cylinder measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open PositiveDefiniteIntegralLattice MeasureTheory Matrix
-open scoped Matrix Matrix.Norms.Operator ENNReal
+open scoped Matrix Matrix.Norms.OperatorMatrixTopology ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
@@ -138,7 +140,6 @@ theorem blockToAmbientRealSkewAdjointDet_apply
     blockToAmbientSkewAdjointDetScalar]
   exact skewAdjointScalarExtensionBasis_det_basis (K := ℝ) _ _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The scalar-extended presentation transports the fixed additive real
 tangent Haar measure by the reciprocal real norm of the rational modulus. -/
 theorem map_blockToAmbientRealSkewAdjointBasisHaarMeasure
@@ -149,19 +150,19 @@ theorem map_blockToAmbientRealSkewAdjointBasisHaarMeasure
       (Real.toNNReal
         |((P.blockToAmbientSkewAdjointDetScalar hx : ℚ) : ℝ)|)⁻¹ •
         Matrix.skewAdjointRealBasisHaarMeasure V.pairingMatrix := by
-  letI : MeasurableSpace
+  let : MeasurableSpace
       (skewAdjointMatricesLieSubalgebra
         ((P.blockSpace hx).pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     borel _
-  letI : BorelSpace
+  let : BorelSpace
       (skewAdjointMatricesLieSubalgebra
         ((P.blockSpace hx).pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     ⟨rfl⟩
-  letI : MeasurableSpace
+  let : MeasurableSpace
       (skewAdjointMatricesLieSubalgebra
         (V.pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     borel _
-  letI : BorelSpace
+  let : BorelSpace
       (skewAdjointMatricesLieSubalgebra
         (V.pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     ⟨rfl⟩
@@ -172,9 +173,9 @@ theorem map_blockToAmbientRealSkewAdjointBasisHaarMeasure
         (skewAdjointScalarExtensionFinBasis (K := ℝ)
           (P.blockSpace hx).pairingMatrix).addHaar =
       Measure.map (P.blockToAmbientRealSkewAdjointContinuousLinearEquiv hx)
-        (P.blockToAmbientRealSkewAdjointSourceBasis hx).addHaar := by
-          rw [blockToAmbientRealSkewAdjointSourceBasis,
-            Module.Basis.addHaar_reindex]
+        (P.blockToAmbientRealSkewAdjointSourceBasis hx).addHaar :=
+      congrArg (Measure.map (P.blockToAmbientRealSkewAdjointContinuousLinearEquiv hx))
+        (Module.Basis.addHaar_reindex _ _).symm
     _ = _ := by
       have hmap :=
         Module.Basis.map_addHaar_eq_inv_abs_det_map_smul

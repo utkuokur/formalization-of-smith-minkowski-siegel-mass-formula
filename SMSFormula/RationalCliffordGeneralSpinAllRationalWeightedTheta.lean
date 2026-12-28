@@ -1,5 +1,6 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateRepresentedNormCoefficient
 import SMSFormula.RationalAdeleVectorPolarPoissonReduction
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # The all-rational Spin-weighted theta expansion
@@ -59,7 +60,7 @@ theorem continuous_fullAdelicCliffordGeneralSpinRationalVectorAction
   intro i
   simp only [fullAdelicCliffordGeneralSpinRationalVectorAction,
     Matrix.mulVec, dotProduct]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro j _
   exact
     (V.continuous_cliffordGeneralSpinInvMatrixCoordinate
@@ -107,7 +108,7 @@ theorem measurable_fullAdelicCliffordGeneralSpinOneShellWeightedTheta
       (V.fullAdelicCliffordGeneralSpinOneShellWeightedTheta
         DAmbient hLocal Phi) := by
   unfold fullAdelicCliffordGeneralSpinOneShellWeightedTheta
-  exact Measurable.ennreal_tsum fun x ↦
+  exact Measurable.tsum fun x ↦
     measurable_const.mul
       (V.measurable_fullAdelicCliffordGeneralSpinRationalVectorThetaSummand
         Phi hPhi x)

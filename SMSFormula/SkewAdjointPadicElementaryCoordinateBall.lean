@@ -10,6 +10,8 @@ image under scalar multiplication by `p ^ k`; membership is therefore the
 corresponding strict-upper norm bound.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

@@ -1,6 +1,6 @@
 import SMSFormula.PadicCayleyDenominatorConjugation
 import Mathlib.Data.Sym.Card
-import Mathlib.Data.Sym.Sym2.Order
+import Mathlib.Order.Sym2
 import Mathlib.LinearAlgebra.Matrix.StdBasis
 
 /-!
@@ -95,13 +95,13 @@ def skewSymmetricUpperCoordinateEquiv :
       have hdiag := congrArg (fun M : Matrix (Fin n) (Fin n) K => M i i) Y.2
       have hneg : -(Y : Matrix (Fin n) (Fin n) K) i i =
           (Y : Matrix (Fin n) (Fin n) K) i i := by
-        simpa only [transpose_apply, neg_apply] using hdiag.symm
+        simpa only [transpose_apply, Matrix.neg_apply] using hdiag.symm
       have hz : (Y : Matrix (Fin n) (Fin n) K) i i = 0 :=
         (Ring.eq_self_iff_eq_zero_of_char_ne_two hK).mp hneg
       simp [skewSymmetricMatrixOfUpperCoordinates, hz]
     · have hentry := congrArg
         (fun M : Matrix (Fin n) (Fin n) K => M j i) Y.2
-      simp only [transpose_apply, neg_apply] at hentry
+      simp only [transpose_apply, Matrix.neg_apply] at hentry
       simp [skewSymmetricMatrixOfUpperCoordinates, hij,
         not_lt_of_ge hij.le, hentry]
   right_inv c := by
@@ -136,7 +136,7 @@ theorem skewSymmetricBasis_apply_coe (q : StrictUpperPair n) :
     · rintro ⟨rfl, rfl⟩
       rfl
   simp only [skewSymmetricMatrixOfUpperCoordinates, Pi.single_apply,
-    Matrix.single_apply, sub_apply, strictPair_eq_iff]
+    strictPair_eq_iff]
   by_cases hfwd : i = q.1.1 ∧ j = q.1.2
   · obtain ⟨rfl, rfl⟩ := hfwd
     simp [q.2, ne_of_lt q.2]

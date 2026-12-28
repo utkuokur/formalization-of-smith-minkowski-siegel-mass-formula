@@ -123,7 +123,7 @@ theorem coe_polarGaussianDualCore (L : PositiveDefiniteIntegralLattice n) (b : �
   change ((realShiftedGaussian L b 0 (rationalAdeleVectorRealPart n x) *
       realFinitePolarDualLatticeIndicator L (rationalAdeleVectorFinitePart n x) : ℝ) : ℂ) = _
   rw [Complex.ofReal_mul, coe_realFinitePolarDualLatticeIndicator, rationalAdeleVectorPolarGaussianDualTest]
-  congr 1
+  refine congrArg₂ (· * ·) ?_ rfl
   simp only [realShiftedGaussian, sub_zero, polarRealGaussian_eq_quadraticShiftedGaussian,
     Complex.ofReal_re]
 

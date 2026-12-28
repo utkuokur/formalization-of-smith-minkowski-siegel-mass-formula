@@ -24,7 +24,6 @@ noncomputable section
 
 open scoped Topology
 
-set_option synthInstance.maxHeartbeats 400000
 
 namespace MonoidHom
 
@@ -40,7 +39,7 @@ theorem isOpenMap_of_sigmaCompact_of_isOpen_range
     IsOpenMap f := by
   let f' : G →* f.range := f.rangeRestrict
   have hcont' : Continuous f' := hcont.subtype_mk _
-  letI : LocallyCompactSpace f.range :=
+  let : LocallyCompactSpace f.range :=
     hrange.isOpenEmbedding_subtypeVal.locallyCompactSpace
   have hopen' : IsOpenMap f' :=
     f'.isOpenMap_of_sigmaCompact f.rangeRestrict_surjective hcont'
@@ -95,9 +94,9 @@ variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 /-- The real finite-coordinate Spin-candidate group is second countable. -/
 noncomputable instance realCliffordSpinCandidateGroupSecondCountableTopology :
     SecondCountableTopology V.RealCliffordSpinCandidateGroup := by
-  letI : SecondCountableTopology (Finset (Fin n) → ℝ) :=
+  let : SecondCountableTopology (Finset (Fin n) → ℝ) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact
     (V.cliffordSpinCandidatePointCoordinateMap_isEmbedding ℝ)
@@ -107,9 +106,9 @@ noncomputable instance realCliffordSpinCandidateGroupSecondCountableTopology :
 noncomputable instance padicCliffordSpinCandidateGroupLocallyCompactSpace
     (p : ℕ) [Fact (Nat.Prime p)] :
     LocallyCompactSpace (V.PadicCliffordSpinCandidateGroup p) := by
-  letI : LocallyCompactSpace (Finset (Fin n) → ℚ_[p]) :=
+  let : LocallyCompactSpace (Finset (Fin n) → ℚ_[p]) :=
     Pi.locallyCompactSpace_of_finite
-  letI : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     Pi.locallyCompactSpace_of_finite
   exact
     (V.cliffordSpinCandidatePointCoordinateMap_isClosedEmbedding ℚ_[p])
@@ -120,9 +119,9 @@ countable. -/
 noncomputable instance padicCliffordSpinCandidateGroupSecondCountableTopology
     (p : ℕ) [Fact (Nat.Prime p)] :
     SecondCountableTopology (V.PadicCliffordSpinCandidateGroup p) := by
-  letI : SecondCountableTopology (Finset (Fin n) → ℚ_[p]) :=
+  let : SecondCountableTopology (Finset (Fin n) → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact
     (V.cliffordSpinCandidatePointCoordinateMap_isEmbedding ℚ_[p])

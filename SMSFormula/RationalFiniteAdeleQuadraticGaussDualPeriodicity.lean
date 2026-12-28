@@ -78,9 +78,8 @@ theorem measurableSet_integralFiniteAdeleCoordinateNatDilationSet
       rw [nsmul_eq_mul]
       rw [show (m : RationalFiniteAdele) =
         algebraMap ℚ RationalFiniteAdele (m : ℚ) by norm_num]
-      rw [← mul_assoc, ← map_mul]
-      convert y.property using 1
-      simp [hm]
+      rw [← mul_assoc, ← map_mul, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr hm), map_one, one_mul]
+      exact y.property
     · intro hx i _hi
       let y : IntegralFiniteAdele := ⟨divide x i, hx i⟩
       refine ⟨y, ?_⟩
@@ -375,9 +374,14 @@ theorem rationalFiniteAdelePolarDualQuadraticPhase_add_denDilation
   have hq :
       L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue wa ∈
         integralFiniteAdeleSubring := by
-    simpa [finiteAdelicQuadraticFormValue] using
-      L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring
-        wa wa hwa hwa
+    have hmat : L.rationalQuadraticSpaceMatrix.finiteAdelicFormMatrix =
+        L.finiteAdelicFormMatrix := by
+      rw [RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
+        rationalQuadraticSpaceMatrix_pairingMatrix,
+        ← L.finiteAdelicFormMatrix_eq_map_rationalFormMatrix]
+    rw [finiteAdelicQuadraticFormValue, hmat]
+    exact L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring
+      wa wa hwa hwa
   have hphase :
       L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticPhase t
           (t.den • wa) = 1 := by

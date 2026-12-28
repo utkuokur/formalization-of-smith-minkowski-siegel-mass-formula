@@ -19,8 +19,6 @@ and does not address fppf surjectivity of the candidate-to-`SO` morphism.
 
 noncomputable section
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 1000000
 
 namespace RationalTamagawa
 
@@ -29,12 +27,19 @@ central `mu_2` kernel. -/
 abbrev SpinCentralKernelCharacterModule :=
   Additive RationalMuTwoCharacterGroup
 
+/-- The group-like characters form a commutative group.  Found directly, but not as a
+subgoal of `AddCommGroup (Additive _)` (the nested search picks a semiring instance on
+`ℚ[ZMod 2]` that does not unify with the Hopf-algebra one), so it is named here. -/
+instance rationalMuTwoCharacterGroupCommGroup :
+    CommGroup RationalMuTwoCharacterGroup :=
+  inferInstance
+
 /-- The intrinsic Hopf character module is the explicit order-two coefficient
 used in the earlier Galois-cohomology reduction. -/
 def spinCentralKernelCharacterModuleEquivMuTwo :
     SpinCentralKernelCharacterModule ≃+ MuTwoCharacterModule :=
   (MulEquiv.toAdditive muTwoMonomialGroupLikeEquiv.symm).trans
-    AddEquiv.toAdditive_toMultiplicative
+    (AddEquiv.additiveMultiplicative (ZMod 2))
 
 /-- The same identification as an integral linear equivalence. -/
 def spinCentralKernelCharacterModuleLinearEquivMuTwo :
@@ -98,7 +103,6 @@ abbrev SpinCentralKernelCharacterContinuousH1
     (Additive (Field.absoluteGaloisGroup K))
     SpinCentralKernelCharacterModule
 
-set_option synthInstance.maxHeartbeats 200000 in
 /-- The intrinsic and explicit continuous degree-one models are equivalent. -/
 def spinCentralKernelCharacterContinuousH1EquivMuTwo
     (K : Type) [Field K] :

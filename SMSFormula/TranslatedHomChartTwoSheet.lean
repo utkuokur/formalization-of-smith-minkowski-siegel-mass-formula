@@ -17,7 +17,6 @@ open scoped ENNReal
 
 namespace MeasureTheory.TranslatedHomChart
 
-set_option linter.unusedSectionVars false
 
 variable {G H : Type*}
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -25,6 +24,7 @@ variable {G H : Type*}
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [MeasurableSpace H] [BorelSpace H]
 
+omit [SecondCountableTopology G] in
 /-- On a measurable subset of a translated source, the ambient chart measure is
 `μ` of the image. -/
 theorem ambientSourceMeasure_apply_of_subset (f : G →* H) (e : OpenPartialHomeomorph G H)
@@ -55,6 +55,7 @@ theorem gluedMeasure_apply_eq_tsum (f : G →* H) (e : OpenPartialHomeomorph G H
   exact ambientSourceMeasure_apply_of_subset f e hfe _ μ (hS.inter (measurableSet_coverPiece e k))
     (Set.inter_subset_right.trans (coverPiece_subset_source e k))
 
+omit [MeasurableSpace G] [BorelSpace G] [MeasurableSpace H] [BorelSpace H] in
 theorem injOn_coverPiece (f : G →* H) (e : OpenPartialHomeomorph G H)
     (hfe : (f : G → H) = e) (k : ℕ) : Set.InjOn f (coverPiece e k) := by
   intro x hx y hy hxy
@@ -77,11 +78,15 @@ theorem measurableSet_image_coverPiece (f : G →* H) (e : OpenPartialHomeomorph
   · rintro ⟨x, hx, rfl⟩
     exact ⟨x.1, hx, rfl⟩
 
+omit [MeasurableSpace G] [BorelSpace G] [Group H] [IsTopologicalGroup H] [MeasurableSpace H]
+    [BorelSpace H] in
 theorem exists_mem_coverPiece (e : OpenPartialHomeomorph G H) (hone : (1 : G) ∈ e.source)
     (x : G) : ∃ k, x ∈ coverPiece e k := by
   have hx : x ∈ ⋃ k, coverPiece e k := by rw [iUnion_coverPiece e hone]; trivial
   exact Set.mem_iUnion.mp hx
 
+omit [MeasurableSpace G] [BorelSpace G] [Group H] [IsTopologicalGroup H] [MeasurableSpace H]
+    [BorelSpace H] in
 theorem eq_of_mem_coverPiece (e : OpenPartialHomeomorph G H) {x : G} {k k' : ℕ}
     (hk : x ∈ coverPiece e k) (hk' : x ∈ coverPiece e k') : k = k' := by
   by_contra hne
@@ -143,7 +148,7 @@ theorem gluedMeasure_preimage_eq_two_mul (f : G →* H) (e : OpenPartialHomeomor
       simp only [Pi.one_apply]
       norm_num
     · rw [Set.indicator_of_notMem hy]
-      refine ENNReal.tsum_eq_zero.mpr fun k ↦ Set.indicator_of_notMem ?_ _
+      refine tsum_eq_zero_iff.mpr fun k ↦ Set.indicator_of_notMem ?_ _
       rintro ⟨hyB, w, -, rfl⟩
       exact hy ⟨hyB, w, rfl⟩
   calc ∑' k, μ (B ∩ f '' coverPiece e k)

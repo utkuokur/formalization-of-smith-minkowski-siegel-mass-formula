@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 300000
-set_option maxHeartbeats 800000
 
 /-! ## The closed finite-coordinate realization -/
 
@@ -211,11 +209,11 @@ noncomputable instance heightOnePadicCliffordSpinCandidateGroupLocallyCompactSpa
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     LocallyCompactSpace (V.HeightOnePadicCliffordSpinCandidateGroup v) := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     cliffordSpinLocalCompactnessPrimeFact v
-  letI : LocallyCompactSpace (Finset (Fin n) → ℚ_[p]) :=
+  let : LocallyCompactSpace (Finset (Fin n) → ℚ_[p]) :=
     Pi.locallyCompactSpace_of_finite
-  letI : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     Pi.locallyCompactSpace_of_finite
   change LocallyCompactSpace (V.CliffordSpinCandidateGroup ℚ_[p])
   exact
@@ -286,7 +284,7 @@ private theorem isClosed_heightOnePadicCliffordSpinCandidateIsIntegral
     (show IsCompact
         (PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1 :
           Set ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) by
-      simpa only [isCompact_iff_compactSpace] using
+      simpa only [isCompact_iff_compactSpace] using!
         PadicInt.compactSpace (Rat.HeightOneSpectrum.primesEquiv v).1).isClosed
   rw [show
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
@@ -306,7 +304,7 @@ private theorem isClosed_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ s, g (V.cliffordSpinCandidateCliffordCoordinate s) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact isClosed_iInter fun s => hclosed.preimage
       (V.continuous_cliffordSpinCandidateCliffordCoordinate
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] s)
@@ -314,10 +312,10 @@ private theorem isClosed_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ i j, g (V.cliffordSpinCandidateMatrixCoordinate i j) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isClosed_iInter
     intro i
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact isClosed_iInter fun j => hclosed.preimage
       (V.continuous_cliffordSpinCandidateMatrixCoordinate
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] i j)
@@ -325,7 +323,7 @@ private theorem isClosed_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ s, g⁻¹ (V.cliffordSpinCandidateCliffordCoordinate s) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact isClosed_iInter fun s => hclosed.preimage
       ((V.continuous_cliffordSpinCandidateCliffordCoordinate
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] s).comp continuous_inv)
@@ -333,10 +331,10 @@ private theorem isClosed_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ i j, g⁻¹ (V.cliffordSpinCandidateMatrixCoordinate i j) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isClosed_iInter
     intro i
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact isClosed_iInter fun j => hclosed.preimage
       ((V.continuous_cliffordSpinCandidateMatrixCoordinate
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] i j).comp continuous_inv)
@@ -375,7 +373,7 @@ theorem isOpen_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ s, g (V.cliffordSpinCandidateCliffordCoordinate s) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isOpen_iInter_of_finite
     intro s
     exact hopen.preimage
@@ -385,10 +383,10 @@ theorem isOpen_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ i j, g (V.cliffordSpinCandidateMatrixCoordinate i j) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isOpen_iInter_of_finite
     intro i
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isOpen_iInter_of_finite
     intro j
     exact hopen.preimage
@@ -398,7 +396,7 @@ theorem isOpen_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ s, g⁻¹ (V.cliffordSpinCandidateCliffordCoordinate s) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isOpen_iInter_of_finite
     intro s
     exact hopen.preimage
@@ -408,10 +406,10 @@ theorem isOpen_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         ∀ i j, g⁻¹ (V.cliffordSpinCandidateMatrixCoordinate i j) ∈
           PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isOpen_iInter_of_finite
     intro i
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply isOpen_iInter_of_finite
     intro j
     exact hopen.preimage
@@ -426,13 +424,13 @@ theorem isCompact_heightOnePadicCliffordSpinCandidateIsIntegral
       {g : V.HeightOnePadicCliffordSpinCandidateGroup v |
         V.HeightOnePadicCliffordSpinCandidateIsIntegral v g} := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     cliffordSpinLocalCompactnessPrimeFact v
   let K : Set ((Finset (Fin n) → ℚ_[p]) × Matrix (Fin n) (Fin n) ℚ_[p]) :=
     {z | (∀ s, z.1 s ∈ PadicInt.subring p) ∧
       ∀ i j, z.2 i j ∈ PadicInt.subring p}
   have hp : IsCompact (PadicInt.subring p : Set ℚ_[p]) := by
-    simpa only [isCompact_iff_compactSpace] using PadicInt.compactSpace p
+    simpa only [isCompact_iff_compactSpace] using! PadicInt.compactSpace p
   have hK : IsCompact K := by
     have hclifford : IsCompact
         {c : Finset (Fin n) → ℚ_[p] | ∀ s, c s ∈ PadicInt.subring p} := by
@@ -519,7 +517,7 @@ theorem
 
 /-- A nonexceptional admissible local factor carries its compact subtype
 topology. -/
-noncomputable def
+theorem
     finiteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactorCompactSpace
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ))
     (v : IsDedekindDomain.HeightOneSpectrum ℤ)
@@ -547,7 +545,7 @@ noncomputable instance
     rw [V.finiteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactorSubgroup_eq_top
       S v hv]
     exact isOpen_univ.locallyCompactSpace
-  · letI : CompactSpace
+  · let : CompactSpace
         (V.FiniteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactor
           S v) :=
       V.finiteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactorCompactSpace

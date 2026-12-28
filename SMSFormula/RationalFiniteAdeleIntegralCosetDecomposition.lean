@@ -41,7 +41,7 @@ theorem rationalFiniteAdeleIntegralCoset_eq_preimage (r : ℚ) :
       (fun y ↦ -algebraMap ℚ RationalFiniteAdele r + y) ⁻¹'
         (integralFiniteAdeleSubring : Set RationalFiniteAdele) := by
   ext y
-  simp only [rationalFiniteAdeleIntegralCoset, Set.mem_setOf_eq, Set.mem_preimage,
+  simp only [rationalFiniteAdeleIntegralCoset, Set.mem_ofPred_eq, Set.mem_preimage,
     SetLike.mem_coe, neg_add_eq_sub]
 
 theorem measurableSet_rationalFiniteAdeleIntegralCoset (r : ℚ) :
@@ -169,7 +169,7 @@ theorem summable_norm_of_integralPeriodic {E : Type*} [NormedAddCommGroup E]
   rw [hsum] at hfin
   have hne : (∑' r : RationalFractionalRep,
       ((‖f (algebraMap ℚ RationalFiniteAdele r.1)‖₊ : NNReal) : ENNReal)) ≠ ⊤ := by
-    simpa only [enorm] using hfin.ne
+    simpa only [eNorm_eq_nnNorm] using hfin.ne
   simpa using ENNReal.tsum_coe_ne_top_iff_summable_coe.1 hne
 
 /-! ## The finite quadratic Gauss integral -/

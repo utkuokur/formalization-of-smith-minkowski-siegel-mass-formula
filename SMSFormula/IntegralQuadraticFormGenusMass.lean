@@ -31,7 +31,7 @@ theorem even_pairingMatrix_diag_of_latticeOfPolarForm_local_two
     rw [← Matrix.transpose_mul, hinv, Matrix.transpose_one]
   let C := H.quadraticCoefficientMatrix.map (Int.cast : ℤ → ℤ_[2])
   have hpolar : C + C.transpose = H.latticeOfPolarForm.pairingMatrix_padic 2 := by
-    ext i j
+    ext i j : 1
     have hij := congr_fun₂ H.quadraticCoefficientMatrix_add_transpose i j
     have hc := congrArg (Int.cast : ℤ → ℤ_[2]) hij
     simpa [C, PositiveDefiniteIntegralLattice.pairingMatrix_padic, latticeOfPolarForm] using hc

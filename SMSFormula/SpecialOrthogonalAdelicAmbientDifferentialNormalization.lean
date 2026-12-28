@@ -182,7 +182,7 @@ namespace
 
 /-- An actual cutoff convergence certificate produces the ambient-only
 differential normalization certificate. -/
-def of_massLocalInverseProductTendsTo
+theorem of_massLocalInverseProductTendsTo
     (L : PositiveDefiniteIntegralLattice n) [NeZero n] {P : ℝ}
     (hconv : massLocalInverseProductTendsTo L P) :
     RationalQuadraticSpaceMatrixFullAdelicAmbientDifferentialNormalizationCertificate
@@ -227,7 +227,7 @@ theorem smul_normalized_iff
           L.rationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationSet =
         μ L.rationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationSet
       at hmass
-    rw [Measure.smul_apply, smul_eq_mul] at hmass
+    rw [smul_apply, smul_eq_mul] at hmass
     let m :=
       μ L.rationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationSet
     have hm0 : m ≠ 0 := by

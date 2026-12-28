@@ -14,6 +14,8 @@ here unchanged, with the namespaces, sections, `variable`s, `open`s and options 
 `SMSFormula.AdelicProperFinitePresentation`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 namespace PositiveDefiniteIntegralLattice
@@ -36,7 +38,6 @@ end IdentityChartBridge
 
 section RCLikeIdentityChartBridge
 
-set_option backward.isDefEq.respectTransparency false
 
 open scoped Matrix.Norms.Operator Topology ContDiff
 
@@ -1539,7 +1540,6 @@ theorem specialFormPreservingSmoothTangentFinBasis_left_invariant
     Module.Basis.map_apply, ContinuousLinearMap.comp_apply,
     FK, hFK, hdetK, hchar] using hmodel
 
-set_option maxRecDepth 2048 in
 /-- The matrix of common smooth fixed-left tangent transport in the normalized
 pointwise tangent bases is the identity. -/
 theorem specialFormPreservingSmoothLeftMulTangentEquiv_toMatrix_eq_one

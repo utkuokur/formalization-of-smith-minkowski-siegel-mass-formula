@@ -50,7 +50,7 @@ def carrierIntegral (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele) 
     map_add' := fun f g ↦ integral_add (hi f) (hi g)
     map_smul' := fun r f ↦ integral_smul r f }
   exact I.mkContinuous (ν.real Set.univ) fun f ↦ by
-    simpa only [mul_comm] using
+    simpa only [mul_comm] using!
       (norm_integral_le_of_norm_le_const (μ := ν) (Filter.Eventually.of_forall f.norm_coe_le_norm))
 
 theorem carrierIntegral_apply (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele)
@@ -107,7 +107,7 @@ theorem integral_eq_gaussianFiberFunctional_of_core (L : PositiveDefiniteIntegra
     (f : C_c(adelicValueFiber L a, ℝ)) :
     ∫ x, f x ∂μ = gaussianFiberFunctional L hn hb a f := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   have hind : (fiberDividedCarrier L a c).indicator f = f := by
     funext x
     by_cases hx : x ∈ fiberDividedCarrier L a c

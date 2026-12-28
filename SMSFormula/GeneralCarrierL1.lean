@@ -29,7 +29,7 @@ which the block/height route does not do outside the standard test.
 
 namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
-open MeasureTheory Matrix RationalQuadraticSpaceMatrix
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix RationalQuadraticSpaceMatrix
 open scoped ENNReal
 
 variable {n : ℕ}
@@ -132,7 +132,7 @@ theorem lintegral_norm_finiteFactor_generalCarrier_lt_top (L : PositiveDefiniteI
             (t * dotQuadratic (integralModelMatrix L.pairingMatrix) x)
           ∂(rationalFiniteAdeleCoordinateAddHaarMeasure n)‖
         ∂rationalFiniteAdeleAddHaarMeasure < ⊤ := by
-  haveI : NeZero (c * d) := ⟨Nat.mul_ne_zero hc hd⟩
+  have : NeZero (c * d) := ⟨Nat.mul_ne_zero hc hd⟩
   set r : ℕ := c * d with hrdef
   set gp := standardScalePullback c g with hgp
   have hgpc : IsStandardCarried 1 gp := hcarried.scalePullback hc
@@ -149,7 +149,7 @@ theorem lintegral_norm_finiteFactor_generalCarrier_lt_top (L : PositiveDefiniteI
   have hm : m ≠ 0 := NeZero.ne m
   set s : RationalFiniteAdele := t * (algebraMap ℚ RationalFiniteAdele ((c : ℚ))⁻¹) ^ 2 with hs
   obtain ⟨M, hM0, hMclear, hMex⟩ := exists_hasExactConductor s
-  haveI : NeZero M := ⟨hM0⟩
+  have : NeZero M := ⟨hM0⟩
   have hdvd : (m : ℤ) ∣ (M : ℤ) := hasExactConductor_dvd_of_scale hm hc hex (by rw [← hs]; exact hMclear)
   have hle : m ≤ M := Nat.le_of_dvd (Nat.pos_of_ne_zero hM0) (by exact_mod_cast hdvd)
   have hmR : (0 : ℝ) < (m : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hm

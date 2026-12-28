@@ -62,8 +62,7 @@ private theorem rationalIsometryCliffordBaseChange_leftInverse :
       (rationalIsometryCliffordBaseChangeInvAlgHom U V e A)
       (rationalIsometryCliffordBaseChangeAlgHom U V e A) := by
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a z =>
       rw [rationalIsometryCliffordBaseChangeAlgHom_tmul]
@@ -79,8 +78,7 @@ private theorem rationalIsometryCliffordBaseChange_rightInverse :
       (rationalIsometryCliffordBaseChangeInvAlgHom U V e A)
       (rationalIsometryCliffordBaseChangeAlgHom U V e A) := by
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a z =>
       change rationalIsometryCliffordBaseChangeAlgHom U V e A
@@ -173,8 +171,7 @@ theorem rationalIsometryCliffordBaseChangeAlgEquiv_involute
         (U.cliffordCoordinateBaseChangeInvolute A z) =
       V.cliffordCoordinateBaseChangeInvolute A
         (rationalIsometryCliffordBaseChangeAlgEquiv U V e A z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a z =>
       rw [U.cliffordCoordinateBaseChangeInvolute_tmul,
@@ -191,8 +188,7 @@ theorem rationalIsometryCliffordBaseChangeAlgEquiv_reverse
         (U.cliffordCoordinateBaseChangeReverse A z) =
       V.cliffordCoordinateBaseChangeReverse A
         (rationalIsometryCliffordBaseChangeAlgEquiv U V e A z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a z =>
       rw [U.cliffordCoordinateBaseChangeReverse_tmul,

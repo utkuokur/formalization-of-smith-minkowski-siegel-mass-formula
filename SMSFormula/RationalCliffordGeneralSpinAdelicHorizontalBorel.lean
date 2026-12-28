@@ -21,26 +21,25 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 400000
 
 /-- A witness that the actual rational adelic general-Spin quotient topology
 is second countable.  Like the source witness, it is deliberately local to
 the Borel comparison. -/
-noncomputable def
+theorem
     fullAdelicCliffordGeneralSpinLeftQuotientSecondCountableTopology :
     SecondCountableTopology V.FullAdelicCliffordGeneralSpinLeftQuotient := by
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
-  exact V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap
-    |>.secondCountableTopology
-      V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isOpenMap
+  exact Topology.IsOpenQuotientMap.secondCountableTopology
+    ⟨V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.surjective,
+      V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.continuous,
+      V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isOpenMap⟩
 
 /-- The quotient by the discrete rational general-Spin diagonal is a
 covering map. -/
 theorem fullAdelicCliffordGeneralSpinLeftQuotientMap_isCoveringMap :
     IsCoveringMap V.fullAdelicCliffordGeneralSpinLeftQuotientMap := by
-  letI : DiscreteTopology
+  let : DiscreteTopology
       V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroupDiscreteTopology
   let hcov : IsQuotientCoveringMap
@@ -72,9 +71,9 @@ theorem fullAdelicCliffordGeneralSpinLeftQuotient_measurableSpace_eq_borel :
     (inferInstance :
       MeasurableSpace V.FullAdelicCliffordGeneralSpinLeftQuotient) =
       borel V.FullAdelicCliffordGeneralSpinLeftQuotient := by
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       V.FullAdelicCliffordGeneralSpinLeftQuotient :=
     V.fullAdelicCliffordGeneralSpinLeftQuotientSecondCountableTopology
   change MeasurableSpace.map

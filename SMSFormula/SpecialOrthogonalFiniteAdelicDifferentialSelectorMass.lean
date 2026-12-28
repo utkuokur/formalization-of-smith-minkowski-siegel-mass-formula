@@ -34,12 +34,12 @@ theorem
         L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P
           (L.concreteProperLocalRightStabilizerEmbeddingRealSlice g) =
       L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P := by
-  letI : Finite
+  let : Finite
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
         g) :=
     L.finite_concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
       g
-  letI : Fintype
+  let : Fintype
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
         g) :=
     Fintype.ofFinite _
@@ -65,12 +65,12 @@ theorem
             (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
               g) :
             ℝ)) := by
-  letI : Finite
+  let : Finite
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
         g) :=
     L.finite_concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
       g
-  letI : Fintype
+  let : Fintype
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
         g) :=
     Fintype.ofFinite _

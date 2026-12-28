@@ -26,7 +26,7 @@ abbrev adelicValueFiber (L : PositiveDefiniteIntegralLattice n) (a : RationalAde
 theorem exists_dividedCarrier_of_isCompact {K : Set (Fin n → RationalFiniteAdele)}
     (hK : IsCompact K) : ∃ c : ℕ, c ≠ 0 ∧ K ⊆ standardDividedLattice n c := by
   let I := {c : ℕ // c ≠ 0}
-  haveI : Nonempty I := ⟨⟨1, one_ne_zero⟩⟩
+  have : Nonempty I := ⟨⟨1, one_ne_zero⟩⟩
   obtain ⟨c, hc⟩ := hK.elim_directed_cover (fun c : I ↦ standardDividedLattice n c.val)
     (fun c ↦ isOpen_standardDividedLattice n c.val) (by
       intro x _
@@ -41,11 +41,14 @@ theorem exists_dividedCarrier_of_isCompact {K : Set (Fin n → RationalFiniteAde
 /-- Literal inclusion of a compact carrier piece into the whole literal fiber. -/
 def gaussianCarrierToFiber (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele) (c : ℕ) :
     C(adelicFiberCarrier L a c, adelicValueFiber L a) :=
-  subsetInclusionMap _ _ (fun _ hx ↦ hx.1)
+  subsetInclusionMap _
+    {x : Fin n → RationalAdele | L.rationalQuadraticSpaceMatrix.fullAdelicQuadraticFormValue x = a}
+    (fun _ hx ↦ hx.1)
 
 theorem gaussianCarrierToFiber_val (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele) (c : ℕ)
     (x : adelicFiberCarrier L a c) : (gaussianCarrierToFiber L a c x).val = x.val :=
-  subsetInclusionMap_val _ _ _ x
+  subsetInclusionMap_val _
+    {x : Fin n → RationalAdele | L.rationalQuadraticSpaceMatrix.fullAdelicQuadraticFormValue x = a} _ x
 
 /-- Restriction, with no chosen extension off the fiber or off the piece. -/
 def fiberCarrierRestriction (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele) (c : ℕ) :
@@ -83,8 +86,6 @@ theorem fiberCarrierRestriction_restrict (L : PositiveDefiniteIntegralLattice n)
   intro x
   apply congrArg f
   apply Subtype.ext
-  change (gaussianCarrierToFiber L a d (gaussianCarrierInclusion L a hcd x)).val =
-    (gaussianCarrierToFiber L a c x).val
   rw [gaussianCarrierToFiber_val, gaussianCarrierToFiber_val, gaussianCarrierInclusion_val]
 
 theorem fiberCarrierRestriction_mul_indicator (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele)
@@ -128,10 +129,10 @@ private theorem existsUnique_fiberValue (L : PositiveDefiniteIntegralLattice n) 
     ∃! r : ℝ, ∀ (c : ℕ) (hc : c ≠ 0), FiberCarried L a c f →
       r = @gaussianCarrierExtension n L hn b hb a c ⟨hc⟩ (fiberCarrierRestriction L a c f.toContinuousMap) := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   refine ⟨gaussianCarrierExtension L hn hb a c (fiberCarrierRestriction L a c f.toContinuousMap), ?_, ?_⟩
   · intro d hd hfd
-    letI : NeZero d := ⟨hd⟩
+    let : NeZero d := ⟨hd⟩
     exact gaussianCarrierExtension_independent L hn hb a f.toContinuousMap hf hfd
   · intro r hr
     exact hr c hc hf
@@ -153,7 +154,7 @@ theorem gaussianFiberValue_add (L : PositiveDefiniteIntegralLattice n) (hn : 4 <
     gaussianFiberValue L hn hb a (f + g) = gaussianFiberValue L hn hb a f + gaussianFiberValue L hn hb a g := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
   obtain ⟨d, hd, hg⟩ := exists_fiberCarried L a g
-  letI : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
+  let : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
   have hf' := hf.mono (dvd_mul_right c d)
   have hg' := hg.mono (dvd_mul_left d c)
   have hsum : FiberCarried L a (c*d) (f+g) := fun x hx ↦ by
@@ -169,7 +170,7 @@ theorem gaussianFiberValue_smul (L : PositiveDefiniteIntegralLattice n) (hn : 4 
     (a : RationalAdele) (r : ℝ) (f : C_c(adelicValueFiber L a, ℝ)) :
     gaussianFiberValue L hn hb a (r • f) = r * gaussianFiberValue L hn hb a f := by
   obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
-  letI : NeZero c := ⟨hc⟩
+  let : NeZero c := ⟨hc⟩
   have hsmul : FiberCarried L a c (r • f) := fun x hx ↦ by
     change r * f x = 0
     rw [hf x hx, mul_zero]
@@ -187,7 +188,7 @@ def gaussianFiberFunctional (L : PositiveDefiniteIntegralLattice n) (hn : 4 < n)
     intro f g hfg
     obtain ⟨c, hc, hf⟩ := exists_fiberCarried L a f
     obtain ⟨d, hd, hg⟩ := exists_fiberCarried L a g
-    letI : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
+    let : NeZero (c*d) := ⟨mul_ne_zero hc hd⟩
     rw [gaussianFiberValue_eq L hn hb a f (c*d) (hf.mono (dvd_mul_right c d)),
       gaussianFiberValue_eq L hn hb a g (c*d) (hg.mono (dvd_mul_left d c))]
     have h := gaussianCarrierExtension_nonneg L hn hb a (c*d)

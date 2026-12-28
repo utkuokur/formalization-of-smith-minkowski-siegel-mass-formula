@@ -15,6 +15,8 @@ the associated-bilinear quotient count.  No local-density normalization or
 bad-prime excess is evaluated here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -174,7 +176,7 @@ theorem
         (associatedBilinearDualQuotientCount L q.1
           (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
             q.1) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialStabilizerVolume_mul_two_eq_zeroDensity_mul_coordinateMeasure_mul_quotientCount_add_fiberExcess
       q.1,

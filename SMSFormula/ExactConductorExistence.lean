@@ -32,7 +32,7 @@ identification here is of index sets.
 
 namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
-open SMSFormula.QuadraticPhaseDescent Matrix
+open SMSFormula.QuadraticPhaseDescent _root_.PositiveDefiniteIntegralLattice.Matrix
 
 /-! ## Exactness is a class invariant -/
 

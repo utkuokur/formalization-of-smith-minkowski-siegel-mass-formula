@@ -14,7 +14,6 @@ theorem anisotropicOrthogonal_smul_eq (form : QuadraticForm field space)
     form.anisotropicOrthogonal (scalar • point) = form.anisotropicOrthogonal point := by
   ext vector
   rw [form.mem_anisotropicOrthogonal_iff, form.mem_anisotropicOrthogonal_iff]
-  change form.associated (scalar • point) vector = 0 ↔ form.associated point vector = 0
   simp [LinearMap.smul_apply, smul_eq_mul, hscalar]
 
 def scalarOrthogonalContinuousLinearEquiv (form : QuadraticForm field space)
@@ -22,7 +21,7 @@ def scalarOrthogonalContinuousLinearEquiv (form : QuadraticForm field space)
     form.anisotropicOrthogonal point ≃L[field] form.anisotropicOrthogonal (scalar • point) :=
   (LinearEquiv.smulOfNeZero field (form.anisotropicOrthogonal point) scalar hscalar : form.anisotropicOrthogonal point ≃ₗ[field]
     form.anisotropicOrthogonal point).toContinuousLinearEquiv |>.trans
-      (ContinuousLinearEquiv.ofEq _ _ (form.anisotropicOrthogonal_smul_eq point scalar hscalar).symm)
+      (LinearEquiv.ofEq _ _ (form.anisotropicOrthogonal_smul_eq point scalar hscalar).symm).toContinuousLinearEquiv
 
 theorem coe_scalarOrthogonalContinuousLinearEquiv (form : QuadraticForm field space)
     (point : space) (scalar : field) (hscalar : scalar ≠ 0)

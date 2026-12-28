@@ -75,8 +75,8 @@ theorem
   let ρ :=
     identitySpecialOrthogonalNorthPoleCoordinateHemisphereProbabilityMeasure
       (n + 1)
-  letI : IsFiniteMeasure ν := inferInstance
-  letI : IsFiniteMeasure ρ :=
+  let : IsFiniteMeasure ν := inferInstance
+  let : IsFiniteMeasure ρ :=
     ⟨by
       change
         identitySpecialOrthogonalNorthPoleCoordinateHemisphereProbabilityMeasure

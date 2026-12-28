@@ -13,7 +13,6 @@ adjoint action.
 
 noncomputable section
 
-set_option maxRecDepth 2000
 
 open scoped Matrix BigOperators
 
@@ -256,7 +255,7 @@ private theorem coordinateUnit_two_conj_transvection
     by_cases hab : b = a <;>
     by_cases hbi : t.i = b <;>
     simp_all [Matrix.transvection, Matrix.single, twoUnit, eq_comm]
-  all_goals ring
+  ring
 
 private theorem skewSymmetricCongruenceDetCharacter_transvection
     (t : TransvectionStruct (Fin n) K) :

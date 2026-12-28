@@ -18,8 +18,6 @@ open PositiveDefiniteIntegralLattice
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2400000
 
 local instance rationalIdeleGenuineInclusionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -50,7 +48,7 @@ theorem rationalIdeleDifferentialExceptionalTailTransition_localUnit
       rationalIdeleDifferentialExceptionalTransitionHomeomorph,
       rationalIdeleDifferentialExceptionalTransitionAssemble,
       rationalIdeleDifferentialIntegralTailTransitionHomeomorph,
-      rationalIdeleDifferentialIntegralTailTransitionSplit,
+      
       rationalIdeleDifferentialExceptionalTailLocalUnit,
       Homeomorph.prodAssoc, hvS, hvT]
   · by_cases hvT : v ∈ T
@@ -61,17 +59,18 @@ theorem rationalIdeleDifferentialExceptionalTailTransition_localUnit
         rationalIdeleDifferentialExceptionalTransitionHomeomorph,
         rationalIdeleDifferentialExceptionalTransitionAssemble,
         rationalIdeleDifferentialIntegralTailTransitionHomeomorph,
-        rationalIdeleDifferentialIntegralTailTransitionSplit,
+        
         rationalIdeleDifferentialNewIntegralExceptionalInclusion,
         rationalIdeleDifferentialExceptionalTailLocalUnit,
         Homeomorph.prodAssoc, hvS, hvT]
+      rfl
     · simp [rationalIdeleDifferentialExceptionalTailTransition,
         rationalIdeleDifferentialLargerTransitionSourceHomeomorph,
         rationalIdeleDifferentialSmallerTransitionSourceHomeomorph,
         rationalIdeleDifferentialTransitionSourceInclusion,
         rationalIdeleDifferentialExceptionalTransitionHomeomorph,
         rationalIdeleDifferentialIntegralTailTransitionHomeomorph,
-        rationalIdeleDifferentialIntegralTailTransitionSplit,
+        
         rationalIdeleDifferentialExceptionalTailLocalUnit,
         Homeomorph.prodAssoc, hvS, hvT]
       congr 1
@@ -117,7 +116,7 @@ theorem rationalIdeleDifferentialGenuinePrincipalBlockTransition_val
     (rationalIdeleDifferentialGenuinePrincipalBlockTransition S T hST a).1 =
       a.1 := by
   apply Units.ext
-  ext v
+  ext v : 1
   apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
   change
     ((finiteAdelicUnitHeightOneComponentHom v

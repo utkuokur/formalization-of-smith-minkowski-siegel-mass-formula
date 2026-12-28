@@ -19,6 +19,8 @@ No finite-residue surjectivity, additive closure, quotient descent,
 cardinality identity, or dyadic gauge value is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -123,7 +125,7 @@ theorem
       L.mem_localPadicLatticeStabilizerLocalDualDenominatorCongruenceSubgroup_iff]
     intro j
     rw [hsU]
-    simpa only [r, k, show (k - 2) + 1 = k - 1 by omega] using hforwardCols j
+    simpa only [r, k, show (k - 2) + 1 = k - 1 by omega, Matrix.sub_apply] using hforwardCols j
   let g :
       L.localPadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceSubgroup :=
     ⟨s, hsH⟩

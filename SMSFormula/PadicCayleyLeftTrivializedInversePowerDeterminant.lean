@@ -8,6 +8,8 @@ power. Applying this scalar identity to the full left-trivialized
 determinant formula exposes one inverse outside the denominator power.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology

@@ -513,13 +513,13 @@ private lemma exists_padicInt_common_scale_of_dominating_coordinate
         PadicInt.toZMod Z ≠ 0) := by
   let s : ℚ_[p] := t⁻¹
   let X : ℤ_[p] := ⟨x / t, by
-    rw [norm_div]
+    rw [PadicInt.mem_subring_iff, norm_div]
     exact (div_le_one (norm_pos_iff.mpr ht)).2 hx⟩
   let Y : ℤ_[p] := ⟨y / t, by
-    rw [norm_div]
+    rw [PadicInt.mem_subring_iff, norm_div]
     exact (div_le_one (norm_pos_iff.mpr ht)).2 hy⟩
   let Z : ℤ_[p] := ⟨z / t, by
-    rw [norm_div]
+    rw [PadicInt.mem_subring_iff, norm_div]
     exact (div_le_one (norm_pos_iff.mpr ht)).2 hz⟩
   have hs : s ≠ 0 := inv_ne_zero ht
   have hunit : IsUnit X ∨ IsUnit Y ∨ IsUnit Z := by
@@ -736,7 +736,7 @@ theorem exists_int_sq_modEq_of_prime_roots_of_squarefree
     else 0
   have hroot (p : ℕ) (hp : p ∈ n.primeFactors) :
       root p ^ 2 ≡ d [ZMOD p] := by
-    simp only [root, dif_pos hp]
+    simp only [root, dite_eq_left hp]
     exact Classical.choose_spec
       (hlocal p (Nat.prime_of_mem_primeFactors hp)
         ((Nat.mem_primeFactors.mp hp).2.1))
@@ -764,7 +764,7 @@ theorem exists_int_sq_modEq_of_prime_roots_of_squarefree
       exact ((Nat.coprime_primes (hprime p hp) (hprime q hq)).2 hpq).isCoprime
     · intro p hp
       apply Int.ModEq.dvd
-      haveI : NeZero p := ⟨hne p hp⟩
+      have : NeZero p := ⟨hne p hp⟩
       have hRres : (R : ℤ) ≡ (residue p : ℤ) [ZMOD p] :=
         Int.natCast_modEq_iff.mpr (hR p hp)
       have hresRoot : (residue p : ℤ) ≡ root p [ZMOD p] := by
@@ -791,7 +791,7 @@ theorem ternaryDiagonal_gramIsotropic_iff_exists_coordinates
   · rintro ⟨v, hv0, hv⟩
     refine ⟨v 0, v 1, v 2, ?_, ?_⟩
     · by_contra hcoords
-      push_neg at hcoords
+      push Not at hcoords
       apply hv0
       funext i
       fin_cases i <;> simp_all
@@ -821,7 +821,7 @@ theorem mixed_signs_of_real_ternaryDiagonal_gramIsotropic
     (ternaryDiagonal_gramIsotropic_iff_exists_coordinates a b c).mp hiso
   constructor
   · by_contra hpos
-    push_neg at hpos
+    push Not at hpos
     have haNeg : a < 0 := lt_of_le_of_ne hpos.1 ha
     have hbNeg : b < 0 := lt_of_le_of_ne hpos.2.1 hb
     have hcNeg : c < 0 := lt_of_le_of_ne hpos.2.2 hc
@@ -830,7 +830,7 @@ theorem mixed_signs_of_real_ternaryDiagonal_gramIsotropic
     · nlinarith [sq_nonneg x, sq_pos_of_ne_zero hy, sq_nonneg z]
     · nlinarith [sq_nonneg x, sq_nonneg y, sq_pos_of_ne_zero hz]
   · by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have haPos : 0 < a := lt_of_le_of_ne hneg.1 (Ne.symm ha)
     have hbPos : 0 < b := lt_of_le_of_ne hneg.2.1 (Ne.symm hb)
     have hcPos : 0 < c := lt_of_le_of_ne hneg.2.2 (Ne.symm hc)
@@ -1086,7 +1086,7 @@ theorem ternaryToggleSquarefree_squarefree
   have hrightDvd : m / r.gcd m ∣ m :=
     ⟨r.gcd m, (Nat.div_mul_cancel (Nat.gcd_dvd_right r m)).symm⟩
   have hcop : (r / r.gcd m).Coprime (m / r.gcd m) :=
-    (Nat.coprime_div_gcd_of_squarefree hr hm.ne_zero).of_dvd_right hrightDvd
+    (Nat.coprime_div_gcd_of_squarefree hr).of_dvd_right hrightDvd
   exact (Nat.squarefree_mul hcop).2
     ⟨hr.squarefree_of_dvd hleftDvd, hm.squarefree_of_dvd hrightDvd⟩
 
@@ -1624,7 +1624,7 @@ theorem isSquareModuloNatAbs_neg_mul_of_padic_ternary_zeros
     IsSquareModuloNatAbs (-(b * c)) a := by
   apply exists_int_sq_modEq_of_prime_roots_of_squarefree (-(b * c)) hsa
   intro p hp hpa
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   obtain ⟨x, y, z, hnonzero, hzero⟩ := hlocal p hpa
   apply exists_int_sq_modEq_neg_mul_of_padic_ternary_zero hsa hpa
   · intro hpb
@@ -1698,7 +1698,7 @@ theorem exists_bounded_nonzero_legendreLinearValue_dvd
       (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧
       x.natAbs ≤ X ∧ y.natAbs ≤ Y ∧ z.natAbs ≤ Z ∧
       (M : ℤ) ∣ legendreLinearValue A B C x y z := by
-  letI : NeZero M := ⟨hM⟩
+  let : NeZero M := ⟨hM⟩
   have hcard' : Fintype.card (ZMod M) <
       Fintype.card (legendreBox X Y Z) := by
     simpa [legendreBox, mul_assoc] using hcard

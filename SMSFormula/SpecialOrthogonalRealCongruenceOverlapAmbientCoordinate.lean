@@ -4,6 +4,8 @@ import SMSFormula.SpecialOrthogonalRealCongruenceOverlapAmbientDensity
 # Coordinates connecting the ambient and cross-form real congruence overlaps
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

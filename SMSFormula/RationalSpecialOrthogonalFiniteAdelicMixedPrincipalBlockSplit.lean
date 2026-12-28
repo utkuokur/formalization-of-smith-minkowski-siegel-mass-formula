@@ -32,8 +32,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance mixedPrincipalBlockSplitDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -437,8 +435,7 @@ def finiteAdelicSpecialOrthogonalExceptionalTailMixedContinuousMulEquiv
         V.finiteAdelicSpecialOrthogonalExceptionalTailToMixed S (g * h) =
           V.finiteAdelicSpecialOrthogonalExceptionalTailToMixed S g *
             V.finiteAdelicSpecialOrthogonalExceptionalTailToMixed S h
-      simpa only [
-        finiteAdelicSpecialOrthogonalExceptionalTailToMixedHom] using
+      exact
         (V.finiteAdelicSpecialOrthogonalExceptionalTailToMixedHom S).map_mul
           g h)
 
@@ -460,7 +457,7 @@ instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     IsProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure
         (V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1) :=
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isProbability
@@ -479,7 +476,7 @@ theorem
         T.restrict =
       Measure.pi fun v : {v // v ∈ T} ↦
         V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1.1 := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure
         (V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1) :=
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isProbability
@@ -500,12 +497,13 @@ instance
     Measure.IsMulLeftInvariant
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) := by
   let μ (v : {v // v ∉ S}) := V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1
-  letI (v : {v // v ∉ S}) : IsProbabilityMeasure (μ v) :=
+  let (v : {v // v ∉ S}) : IsProbabilityMeasure (μ v) :=
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isProbability V v.1
-  letI (v : {v // v ∉ S}) : Measure.IsMulLeftInvariant (μ v) :=
+  let (v : {v // v ∉ S}) : Measure.IsMulLeftInvariant (μ v) :=
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isMulLeftInvariant V v.1
   refine ⟨fun g ↦ ?_⟩
-  simpa only [map_mul_left_eq_self] using
-    (Measure.infinitePi_map_pi μ (fun v ↦ measurable_const_mul (g v)))
+  have h := Measure.infinitePi_map_pi μ (fun v ↦ measurable_const_mul (g v))
+  simp only [map_mul_left_eq_self] at h
+  exact h
 
 end RationalQuadraticSpaceMatrix

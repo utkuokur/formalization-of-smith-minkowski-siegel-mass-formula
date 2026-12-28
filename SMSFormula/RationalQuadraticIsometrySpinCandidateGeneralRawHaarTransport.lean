@@ -22,8 +22,6 @@ open scoped BigOperators ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 variable {m : ℕ}
 variable (W Z : RationalQuadraticSpaceMatrix (m + 1))
@@ -119,12 +117,12 @@ theorem map_rationalIsometryRealFiniteSpinCandidateCoherentGroupMeasure
               W Z e S : ℝ≥0∞))) •
         (Z.realCliffordSpinCandidateChartGluedMeasure.prod
           Z.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       W.realCliffordSpinCandidateChartGluedMeasure :=
     W.realCliffordSpinCandidateChartGluedMeasure_isLocallyFinite
-  letI : SigmaFinite W.realCliffordSpinCandidateChartGluedMeasure :=
+  let : SigmaFinite W.realCliffordSpinCandidateChartGluedMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SFinite W.realCliffordSpinCandidateChartGluedMeasure := by
+  let : SFinite W.realCliffordSpinCandidateChartGluedMeasure := by
     infer_instance
   have hreal : Measurable
       (rationalIsometrySpinCandidateContinuousMulEquiv W Z e ℝ) :=
@@ -188,7 +186,7 @@ theorem map_rationalIsometryFullAdelicSpinCandidateCoherentGroupMeasure
   have hsplit : Measurable
       Z.fullAdelicCliffordSpinCandidateGroupRealFiniteContinuousEquiv.toHomeomorph :=
     Z.fullAdelicCliffordSpinCandidateGroupRealFiniteContinuousEquiv.toHomeomorph.measurable
-  rw [Measure.map_smul,
+  rw [Measure.map_smul _ hsplit.aemeasurable,
     Z.map_fullAdelicCliffordSpinCandidateCoherentGroupMeasure_realFinite]
   rw [Measure.map_map hsplit hfull]
   have hcommutes :
@@ -296,7 +294,12 @@ theorem map_rationalIsometryFullAdelicSpinCandidateRawDifferentialGroupMeasure
       Z.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
         finiteScale := by
   unfold fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-  rw [Measure.map_smul,
+  have hfull : Measurable
+      (rationalIsometrySpinCandidateContinuousMulEquiv
+        W Z e RationalAdele) :=
+    (rationalIsometrySpinCandidateContinuousMulEquiv
+      W Z e RationalAdele).measurable
+  rw [Measure.map_smul _ hfull.aemeasurable,
     map_rationalIsometryFullAdelicSpinCandidateCoherentGroupMeasure
       W Z e hS hW hZ,
     smul_smul,

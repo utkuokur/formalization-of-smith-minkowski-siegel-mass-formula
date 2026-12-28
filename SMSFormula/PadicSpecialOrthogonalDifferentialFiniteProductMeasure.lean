@@ -69,7 +69,7 @@ theorem
     L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime q
         Set.univ =
       L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [
     localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime,
     localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime] using
@@ -95,7 +95,7 @@ instance
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     Measure.IsMulLeftInvariant
       (L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime q) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [
     localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime] using
     (inferInstance :
@@ -129,13 +129,13 @@ theorem
         Set.univ =
       ∏ q ∈ S,
         L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q := by
-  letI (q : {q // q ∈ S}) :
+  let (q : {q // q ∈ S}) :
       IsFiniteMeasure
         (L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime
           q.1) :=
     localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime_isFinite
       L q.1
-  letI (q : {q // q ∈ S}) :
+  let (q : {q // q ∈ S}) :
       SigmaFinite
         (L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime
           q.1) :=
@@ -168,7 +168,7 @@ instance
     Measure.IsMulLeftInvariant
       (L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerProductMeasure
         S) := by
-  letI (q : {q // q ∈ S}) :
+  let (q : {q // q ∈ S}) :
       SigmaFinite
         (L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime
           q.1) :=
@@ -176,11 +176,11 @@ instance
       (L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime q.1)
       (localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime_isFinite
         L q.1)
-  letI (q : {q // q ∈ S}) :
+  let (q : {q // q ∈ S}) :
       MeasurableMul
         (L.localPadicSpecialOrthogonalDifferentialStabilizerAtPrime q.1) :=
     inferInstance
-  letI (q : {q // q ∈ S}) :
+  let (q : {q // q ∈ S}) :
       Measure.IsMulLeftInvariant
         (L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime
           q.1) :=

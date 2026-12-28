@@ -54,14 +54,16 @@ theorem algebraicClosureRightTensorPointCoordinateAlgHom_comp_invariantCompariso
     (φC : V.C ⊗[ℚ] Qbar →ₐ[Qbar] Qbar)
     (hφ : φC.comp
       V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom = φA) :
-    (algebraicClosureRightTensorPointCoordinateAlgHom φC).comp
+    (algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φC).comp
         V.specialOrthogonalToNegOneInvariantRatAlgHom =
       algebraicClosureRightTensorPointCoordinateAlgHom φA := by
   ext a
   have h := DFunLike.congr_fun hφ
     (Algebra.TensorProduct.includeLeft
       (R := ℚ) (S := ℚ) (A := V.A) (B := Qbar) a)
-  simpa [algebraicClosureRightTensorPointCoordinateAlgHom,
-    V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom_tmul] using h
+  simp only [algebraicClosureRightTensorPointCoordinateAlgHom,
+    V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom_tmul, AlgHom.comp_apply,
+    Algebra.TensorProduct.includeLeft_apply, AlgHom.restrictScalars_apply] at h ⊢
+  exact h
 
 end RationalQuadraticSpaceMatrix

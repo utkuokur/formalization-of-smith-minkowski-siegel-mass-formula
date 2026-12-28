@@ -100,7 +100,7 @@ theorem quotientVolumeENNReal_smul
       (c : ℝ≥0∞) * D.quotientVolumeENNReal := by
   change (c • D.quotientMeasure) Set.univ =
     (c : ℝ≥0∞) * D.quotientMeasure Set.univ
-  rw [Measure.smul_apply, Measure.nnreal_smul_coe_apply]
+  rw [smul_apply, Measure.nnreal_smul_coe_apply]
 
 end CliffordSpinCandidateMeasurableWeilMeasureData
 
@@ -193,7 +193,9 @@ theorem fullAdelicCliffordSpinCandidateCoherentMeasurableWeilData_quotientMeasur
     fullAdelicCliffordSpinCandidateCoherentFundamentalDomainQuotientMeasure
   rw [V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_eq_smul_referenceHaar]
   simp only [leftQuotientFundamentalDomainMeasure_eq_map_restrict,
-    Measure.restrict_smul, Measure.map_smul]
+    Measure.restrict_smul]
+  exact (Measure.map_smul _
+    V.fullAdelicCliffordSpinCandidateLeftQuotientMap_measurable.aemeasurable).symm
 
 /-- The coherent quotient volume is the coherent Haar mass of the completed
 measurable fundamental domain. -/
@@ -220,7 +222,7 @@ theorem fullAdelicCliffordSpinCandidateCoherentQuotientVolume_eq_smul_reference 
     (V.fullAdelicCliffordSpinCandidateCoherentToReferenceHaarScalar •
         V.fullAdelicCliffordSpinCandidateReferenceHaarMeasurableWeilData.quotientMeasure)
         Set.univ = _
-  rw [Measure.smul_apply, Measure.nnreal_smul_coe_apply]
+  rw [smul_apply, Measure.nnreal_smul_coe_apply]
   rfl
 
 end RationalQuadraticSpaceMatrix

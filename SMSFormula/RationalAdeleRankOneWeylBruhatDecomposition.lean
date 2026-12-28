@@ -165,7 +165,7 @@ theorem rationalRankOneWeylBruhatFactor_det
   · simp [rationalRankOneWeylBruhatFactor]
   · by_cases ht : t = 0
     · simp [rationalRankOneWeylBruhatFactor, ht, Matrix.det_fin_two]
-    · rw [rationalRankOneWeylBruhatFactor, if_neg ht, Matrix.det_mul,
+    · rw [rationalRankOneWeylBruhatFactor, ite_eq_right ht, Matrix.det_mul,
         rationalRankOneUnipotentMatrix_det,
         rationalRankOneDiagonalMatrix_det
           (neg_ne_zero.mpr (inv_ne_zero ht))]

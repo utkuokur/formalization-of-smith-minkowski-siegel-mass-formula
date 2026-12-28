@@ -37,7 +37,7 @@ theorem overorderPatch_mul_inverse (T C J K : FractionalIdeal R⁰ F)
       _ = T := hJK
   have hCT : C*T=C := (mul_comm C T).trans hTC
   have hUV : spanSingleton R⁰ x*spanSingleton R⁰ y ≤ 1 := by
-    rw [spanSingleton_mul_spanSingleton]
+    rw [← map_mul]
     apply spanSingleton_le_iff_mem.mpr
     have hh := ((1 : FractionalIdeal R⁰ F) : Submodule R F).add_mem (hC hxy) (one_mem_one (S := R⁰) (P := F))
     simpa using hh
@@ -81,11 +81,13 @@ theorem overorderPatch_mul_inverse (T C J K : FractionalIdeal R⁰ F)
     have hzxy : x*(z*y) ∈ L*M := mul_mem_mul hxL (hCM (mul_mem_mul hz hy))
     have hres : z*(x*y-1) ∈ L*M := hCC (mul_mem_mul hz hxy)
     have hh := ((L*M : FractionalIdeal R⁰ F) : Submodule R F).sub_mem hzxy hres
+    rw [FractionalIdeal.mem_coeToSubmodule] at hh
     convert hh using 1
     ring
   have hone : 1 ≤ L*M := by
     apply one_le.mpr
     have hh := ((L*M : FractionalIdeal R⁰ F) : Submodule R F).sub_mem (mul_mem_mul hxL hyM) (hCLM hxy)
+    rw [FractionalIdeal.mem_coeToSubmodule] at hh
     convert hh using 1
     ring
   exact le_antisymm hle hone
@@ -116,6 +118,7 @@ theorem overorderPatch_mul_overorder (T C J K : FractionalIdeal R⁰ F)
         exact mul_le_mul_left (show C*J ≤ overorderPatch C J x from le_sup_right) T
       exact hsub hm
     have hh := ((overorderPatch C J x*T : FractionalIdeal R⁰ F) : Submodule R F).add_mem hterm hdiff
+    rw [FractionalIdeal.mem_coeToSubmodule] at hh
     convert hh using 1
     ring
 
@@ -136,17 +139,17 @@ noncomputable def restrictMaximalIdeal (hD : b^2-4*a*c<0)
     zero_mem' := J.zero_mem
     add_mem' := (J : Submodule (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) (FractionRing (CoefficientOrder a b c))).add_mem
     smul_mem' := fun r x hx => by
-      simpa only [Algebra.smul_def,orderToRingOfIntegers_coe] using
+      simpa only [Algebra.smul_def,orderToRingOfIntegers_coe,SetLike.mem_coe,FractionalIdeal.mem_coeToSubmodule] using
         (J : Submodule (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) (FractionRing (CoefficientOrder a b c))).smul_mem (orderToRingOfIntegers a b c r) hx }
   property := by
-    letI := fractionNumberField a b c hD
+    let := fractionNumberField a b c hD
     obtain ⟨d,hd,hbound⟩ := J.isFractional
     obtain ⟨r,hr⟩ := index_mul_mem_orderImage a b c hD d
     have hrF : algebraMap (CoefficientOrder a b c) (FractionRing (CoefficientOrder a b c)) r =
         (orderIndex a b c : FractionRing (CoefficientOrder a b c))*algebraMap _ _ d := by
       have hh := congrArg (algebraMap (NumberField.RingOfIntegers
         (FractionRing (CoefficientOrder a b c))) (FractionRing (CoefficientOrder a b c))) hr
-      simpa only [map_mul,map_natCast,orderToRingOfIntegers_coe] using hh
+      simpa only [map_mul,map_natCast,AlgHom.toLinearMap_apply,orderToRingOfIntegers_coe] using hh
     refine ⟨r,?_,?_⟩
     · apply mem_nonZeroDivisors_iff_ne_zero.mpr
       intro hz
@@ -165,7 +168,7 @@ noncomputable def restrictMaximalIdeal (hD : b^2-4*a*c<0)
       simp only [map_mul,map_natCast] at hh
       rw [Algebra.smul_def,hrF]
       rw [hz,Algebra.smul_def] at hh
-      simpa only [mul_assoc] using hh
+      simpa only [mul_assoc,AlgHom.toLinearMap_apply,orderToRingOfIntegers_coe] using hh
 
 /-- Restriction keeps the literal same field elements. -/
 theorem mem_restrictMaximalIdeal (hD : b^2-4*a*c<0)
@@ -188,7 +191,7 @@ theorem restrictMaximalIdeal_mul (hD : b^2-4*a*c<0)
       (FractionRing (CoefficientOrder a b c))) : Submodule
       (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
       (FractionRing (CoefficientOrder a b c))) at hx
-    rw [FractionalIdeal.coe_mul] at hx
+    rw [FractionalIdeal.coeToSubmodule_mul] at hx
     refine Submodule.mul_induction_on hx (fun u hu v hv => ?_) (fun u v hu hv => ?_)
     · exact FractionalIdeal.mul_mem_mul hu hv
     · exact ((restrictMaximalIdeal a b c hD J*restrictMaximalIdeal a b c hD K :
@@ -196,7 +199,8 @@ theorem restrictMaximalIdeal_mul (hD : b^2-4*a*c<0)
         Submodule (CoefficientOrder a b c) (FractionRing (CoefficientOrder a b c))).add_mem hu hv
   · apply FractionalIdeal.mul_le.mpr
     intro x hx y hy
-    exact FractionalIdeal.mul_mem_mul hx hy
+    exact (mem_restrictMaximalIdeal a b c hD _ _).mpr (FractionalIdeal.mul_mem_mul
+      ((mem_restrictMaximalIdeal a b c hD _ _).mp hx) ((mem_restrictMaximalIdeal a b c hD _ _).mp hy))
 
 theorem restrictMaximalIdeal_one (hD : b^2-4*a*c<0) :
     restrictMaximalIdeal a b c hD 1=maximalOrderFractionalIdeal a b c hD := by
@@ -212,7 +216,7 @@ theorem finite_maximalSpectrum_above_orderConductor (hD : b^2-4*a*c<0) :
     Finite {m : MaximalSpectrum (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) //
       orderConductor a b c ≤ m.asIdeal} := by
   classical
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   let d : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)) := orderIndex a b c
   have hd0 : d ≠ 0 := by
     dsimp [d]
@@ -220,10 +224,10 @@ theorem finite_maximalSpectrum_above_orderConductor (hD : b^2-4*a*c<0) :
   have hdC : d ∈ orderConductor a b c := by
     rw [orderConductor_eq_span_index a b c hD]
     exact Ideal.subset_span (Set.mem_singleton _)
-  letI : Ring.HasFiniteQuotients (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) :=
+  let : Ring.HasFiniteQuotients (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) :=
     Ring.HasFiniteQuotients.of_module_finite ℤ _
-  letI : Fintype {P : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) // d ∈ P} :=
-    (Ring.HasFiniteQuotients.finite_setOf_mem d hd0).fintype
+  let : Fintype {P : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) // d ∈ P} :=
+    (Ring.HasFiniteQuotients.finite_setOfPred_mem d hd0).fintype
   apply Finite.of_injective (fun m =>
     (⟨m.val.asIdeal,m.prop hdC⟩ :
       {P : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) // d ∈ P}))
@@ -239,8 +243,8 @@ theorem exists_idealUnit_extension_eq (hD : b^2-4*a*c<0)
       (FractionRing (CoefficientOrder a b c)))ˣ) :
     ∃ L : (FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c)))ˣ,
       orderIdealExtension a b c hD L=J.val := by
-  letI := fractionNumberField a b c hD
-  letI := finite_maximalSpectrum_above_orderConductor a b c hD
+  let := fractionNumberField a b c hD
+  let := finite_maximalSpectrum_above_orderConductor a b c hD
   obtain ⟨x,y,hxy⟩ := FractionalIdeal.exists_unit_pair_mod_conductor J (orderConductor a b c)
   let A := restrictMaximalIdeal a b c hD J.val
   let B := restrictMaximalIdeal a b c hD J⁻¹.val
@@ -278,7 +282,7 @@ theorem exists_idealUnit_extension_eq (hD : b^2-4*a*c<0)
 /-- General surjectivity of the actual canonical Picard extension. -/
 theorem orderPicardExtension_surjective (hD : b^2-4*a*c<0) :
     Function.Surjective (orderPicardExtension a b c hD) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   intro d
   refine ClassGroup.induction (FractionRing (CoefficientOrder a b c)) (fun J => ?_) d
   obtain ⟨L,hL⟩ := exists_idealUnit_extension_eq a b c hD J
@@ -340,7 +344,7 @@ namespace PositiveDefiniteIntegralLattice
 theorem binaryOrderPicardExtension_surjective (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Function.Surjective K.binaryOrderPicardExtension := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact BinaryNormIdeal.orderPicardExtension_surjective _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 /-- Full class-number correction using K's actual conductor quotient and U. -/
@@ -353,7 +357,7 @@ theorem card_binaryClassGroup_mul_unitIndex_eq_maximalClassGroup_mul_residueQuot
           (FractionRing (BinaryNormIdeal.DiscriminantOrder K.binaryPrimitiveDiscriminant)))) *
             Nat.card (BinaryNormIdeal.ConductorResidueUnitQuotient 1 (K.binaryPrimitiveDiscriminant%2)
               (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact BinaryNormIdeal.card_classGroup_mul_unitIndex_eq_maximalClassGroup_mul_residueQuotient _ _ _
     K.binaryDiscriminantOrder_discriminant_neg
 

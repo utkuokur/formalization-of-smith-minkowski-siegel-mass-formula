@@ -15,6 +15,8 @@ coordinate normalization, finite prime product, or Tamagawa number is
 evaluated here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -196,7 +198,7 @@ theorem
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     L.localPadicSpecialOrthogonalDifferentialDensityFiberCorrection q.1 =
       1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let Q :=
     associatedBilinearDualQuotientCount L q.1
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth q.1)

@@ -14,6 +14,8 @@ coordinate measure attached to an arbitrary rational differential, and this
 file does not compare the two measures.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -23,15 +25,14 @@ namespace Matrix
 
 variable {n : ℕ}
 
-set_option backward.isDefEq.respectTransparency false in
 private def formElementaryPadicUnitCoordinateBall
     (p d : ℕ) [Fact (Nat.Prime p)] :
     TopologicalSpace.PositiveCompacts (Fin d → ℚ_[p]) where
   carrier := Set.range (fun z : Fin d → ℤ_[p] ↦ fun i ↦ (z i : ℚ_[p]))
   isCompact' := by
-    exact isCompact_range <|
-      (Topology.IsOpenEmbedding.piMap
-        (fun _ : Fin d ↦ PadicInt.isOpenEmbedding_coe)).continuous
+    have hcoe : Continuous (fun z : ℤ_[p] ↦ (z : ℚ_[p])) :=
+      Metric.continuous_iff.mpr fun _ ε hε ↦ ⟨ε, hε, fun _ h ↦ h⟩
+    exact isCompact_range (continuous_pi fun i ↦ hcoe.comp (continuous_apply i))
   interior_nonempty' := by
     have hopen :
         IsOpen (Set.range
@@ -47,7 +48,7 @@ local instance skewAdjointFormElementaryPadicIsTopologicalAddGroup
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance skewAdjointFormElementaryPadicMeasurableSpace
     (p : ℕ) [Fact (Nat.Prime p)]
@@ -153,9 +154,9 @@ theorem skewAdjointFormElementaryPadicCoordinateMeasure_lattice
     skewAdjointFormElementaryPadicCoordinateMeasure p F hF hdet
         (skewAdjointFormElementaryPadicCoordinateLattice
           p F hF hdet) = 1 := by
-  letI := skewAdjointFormElementaryPadicIsTopologicalAddGroup p F
-  letI := skewAdjointFormElementaryPadicMeasurableSpace p F
-  letI := skewAdjointFormElementaryPadicBorelSpace p F
+  let := skewAdjointFormElementaryPadicIsTopologicalAddGroup p F
+  let := skewAdjointFormElementaryPadicMeasurableSpace p F
+  let := skewAdjointFormElementaryPadicBorelSpace p F
   exact Measure.addHaarMeasure_self
 
 /-- The form-adapted elementary coordinate comparison measure is additive
@@ -167,9 +168,9 @@ theorem skewAdjointFormElementaryPadicCoordinateMeasure_isAddHaarMeasure
     Measure.IsAddHaarMeasure
       (skewAdjointFormElementaryPadicCoordinateMeasure
         p F hF hdet) := by
-  letI := skewAdjointFormElementaryPadicIsTopologicalAddGroup p F
-  letI := skewAdjointFormElementaryPadicMeasurableSpace p F
-  letI := skewAdjointFormElementaryPadicBorelSpace p F
+  let := skewAdjointFormElementaryPadicIsTopologicalAddGroup p F
+  let := skewAdjointFormElementaryPadicMeasurableSpace p F
+  let := skewAdjointFormElementaryPadicBorelSpace p F
   unfold skewAdjointFormElementaryPadicCoordinateMeasure
   infer_instance
 

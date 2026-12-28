@@ -37,7 +37,7 @@ theorem rationalFiniteAdelePeriodCoset_eq_preimage (N : ℕ) (r : ℚ) :
     rationalFiniteAdelePeriodCoset N r =
       (fun y ↦ -algebraMap ℚ RationalFiniteAdele r + y) ⁻¹' rationalFiniteAdelePeriodCoset N 0 := by
   ext y
-  simp only [rationalFiniteAdelePeriodCoset, Set.mem_setOf_eq, Set.mem_preimage, map_zero,
+  simp only [rationalFiniteAdelePeriodCoset, Set.mem_ofPred_eq, Set.mem_preimage, map_zero,
     sub_zero, neg_add_eq_sub]
 
 theorem isOpen_rationalFiniteAdelePeriodCoset (N : ℕ) (r : ℚ) :
@@ -166,7 +166,7 @@ theorem continuous_of_periodPeriodic (hN : N ≠ 0) {E : Type*} [TopologicalSpac
       (continuous_const.mul (continuous_id.sub continuous_const))
   have hmem : y ∈ {y' : RationalFiniteAdele | algebraMap ℚ RationalFiniteAdele (N : ℚ)⁻¹ *
       (y' - y) ∈ integralFiniteAdeleSubring} := by
-    simp only [Set.mem_setOf_eq, sub_self, mul_zero]
+    simp only [Set.mem_ofPred_eq, sub_self, mul_zero]
     exact zero_mem _
   have hev : (fun _ ↦ f y) =ᶠ[𝓝 y] f := by
     filter_upwards [hopen.mem_nhds hmem] with y' hy'
@@ -283,8 +283,8 @@ theorem integrable_of_periodPeriodic (hN : N ≠ 0) (f : RationalFiniteAdele →
   refine ENNReal.mul_lt_top ?_ (ENNReal.inv_lt_top.2 (by exact_mod_cast Nat.pos_of_ne_zero hN))
   have hne : (∑' r : RationalPeriodRep N,
       ((‖f (algebraMap ℚ RationalFiniteAdele r.1)‖₊ : NNReal) : ENNReal)) ≠ ⊤ :=
-    ENNReal.tsum_coe_ne_top_iff_summable_coe.2 (by simpa only [coe_nnnorm] using hsum)
-  simpa only [enorm_eq_nnnorm] using lt_top_iff_ne_top.2 hne
+    ENNReal.tsum_coe_ne_top_iff_summable_coe.2 (by simpa only [coe_nnNorm] using hsum)
+  simpa only [eNorm_eq_nnNorm] using lt_top_iff_ne_top.2 hne
 
 /-- The period coset decomposition, Bochner form:
 `∫_{𝔸_f} f = N⁻¹ ∑_{r ∈ ℚ ∩ [0,N)} f(r)` for integrable `N Ẑ`-periodic `f`. -/

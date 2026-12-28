@@ -14,9 +14,10 @@ The signed comparison retains the determinant of the resulting permutation.
 Only its absolute value is discarded.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
-set_option maxRecDepth 2000
 
 open scoped Matrix BigOperators
 open PositiveDefiniteIntegralLattice

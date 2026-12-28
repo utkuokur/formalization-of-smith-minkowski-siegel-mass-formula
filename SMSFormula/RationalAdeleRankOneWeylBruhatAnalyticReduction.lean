@@ -102,7 +102,7 @@ theorem rationalAdeleRankOneWeyl_unipotent_weyl_polarGaussianLattice_zero_eq_rea
             (rationalAdeleVectorPolarGaussianLatticeTest L (a : ℂ)))) 0 =
       polarRealGaussianFourierBruhatIntegral L a t *
         L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegral t := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance

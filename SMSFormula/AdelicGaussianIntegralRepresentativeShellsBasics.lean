@@ -156,10 +156,13 @@ theorem shellIdentity_of_integralRepresentative
   have hw' : 0 < w * ((k : ℝ))⁻¹ ^ 2 := by
     have : (0 : ℝ) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
     positivity
+  have hval : (IntegralFiniteAdelePhase.realGaussianCoreDilate L hk ψ).val =
+      fun y ↦ ψ.val (rationalAdeleVectorRationalDilation ((k : ℚ))⁻¹ y) := rfl
   have h := hshell _ hw' (IntegralFiniteAdelePhase.realGaussianCoreDilate L hk ψ)
-    (fun y ↦ hψ _) (RepresentedNonzeroRationalNorm.dilate _ b hkq) ⟨z, by
+    (fun y ↦ by simp only [hval]; exact hψ _) (RepresentedNonzeroRationalNorm.dilate _ b hkq) ⟨z, by
       rw [hz, QuadraticMap.map_smul, hx, smul_eq_mul, RepresentedNonzeroRationalNorm.dilate_coe]
       ring⟩
+  simp only [hval] at h
   exact (L.shellIdentity_iff_dilate hr inst hP hconv ψ.val b hkq rationalIdeleClassUnitLogCutoff).1 h
 
 end PositiveDefiniteIntegralLattice

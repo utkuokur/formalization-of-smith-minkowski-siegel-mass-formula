@@ -51,7 +51,7 @@ theorem ternary_associated_denominator_two_four :
 
 theorem ternary_polarDeterminant_val_eleven :
     padicValInt 11 ternaryLattice.polarDeterminant = 1 := by
-  letI : Fact (Nat.Prime 11) := ⟨by decide⟩
+  let : Fact (Nat.Prime 11) := ⟨by decide⟩
   have hself : padicValInt 11 (11 : ℤ) = 1 := padicValInt_self
   rw [ternaryLattice_polarDeterminant,
     show (176 : ℤ) = 16 * 11 by norm_num,
@@ -61,7 +61,7 @@ theorem ternary_polarDeterminant_val_eleven :
 theorem ternary_eleven_hensel_two :
     letI : Fact (Nat.Prime 11) := ⟨by decide⟩
     IsLocalDensityHenselExponent ternaryLattice 11 2 := by
-  letI : Fact (Nat.Prime 11) := ⟨by decide⟩
+  let : Fact (Nat.Prime 11) := ⟨by decide⟩
   apply isLocalDensityHenselExponent_of_polarDeterminant_val_lt_of_ne_two
   · rw [ternary_polarDeterminant_val_eleven]
     decide
@@ -71,7 +71,7 @@ theorem ternary_associated_denominator_eleven_two :
     letI : Fact (Nat.Prime 11) := ⟨by decide⟩
     ternaryLattice.associatedBilinearDualPadicDenominatorIntegralPreimage 11 2 =
       diagonalPrimePowCoordinateSubmodule (n := 3) 11 2 ![0, 0, 1] := by
-  letI : Fact (Nat.Prime 11) := ⟨by decide⟩
+  let : Fact (Nat.Prime 11) := ⟨by decide⟩
   rw [associatedBilinearDualPadicDenominatorIntegralPreimage_eq_polarGramMatrixModLinearMap_ker]
   have hmatrix : ternaryLattice.polarGramMatrix =
       Matrix.diagonal (fun i : Fin 3 => (![2, 4, 2] i : ℤ) * (11 ^ (![0, 0, 1] i) : ℤ)) := by
@@ -95,7 +95,7 @@ theorem ternary_polarDeterminant_val_two :
     padicValInt 2 ternaryLattice.polarDeterminant = 4 := by
   have h16 : padicValInt 2 (16 : ℤ) = 4 := by
     change padicValInt 2 ((2 ^ 4 : ℕ) : ℤ) = 4
-    rw [padicValInt.of_nat, padicValNat.prime_pow]
+    rw [padicValInt.of_nat, Nat.multiplicity_prime_pow]
   rw [ternaryLattice_polarDeterminant,
     show (176 : ℤ) = 16 * 11 by norm_num,
     padicValInt.mul (by norm_num : (16 : ℤ) ≠ 0) (by norm_num : (11 : ℤ) ≠ 0),
@@ -120,7 +120,7 @@ theorem ternary_density_eleven_eq_native_count :
     letI : Fact (Nat.Prime 11) := ⟨by decide⟩
     normalizedLocalDensity ternaryLattice 11 =
       (associatedBilinearDualQuotientCount ternaryLattice 11 2 : ℝ) / 322102 := by
-  letI : Fact (Nat.Prime 11) := ⟨by decide⟩
+  let : Fact (Nat.Prime 11) := ⟨by decide⟩
   rw [normalizedLocalDensity_eq_associatedBilinearDualQuotientCount
     ternaryLattice 11 2 ternary_eleven_hensel_two]
   have hfactor : gramDetPadicNormFactor ternaryLattice 11 = 11 := by

@@ -41,7 +41,7 @@ theorem integral_comp_polarRealValue_eq_sumSq (L : PositiveDefiniteIntegralLatti
     (Matrix.toLin'
       L.polarRealSqrtMatrix).continuous_of_finiteDimensional.measurable.aemeasurable
   have hfun : Continuous fun z : Fin n → ℝ => g (∑ i, (z i) ^ 2) := by
-    refine hg.comp (continuous_finset_sum _ fun i _ => ?_)
+    refine hg.comp (continuous_finsetSum _ fun i _ => ?_)
     exact (continuous_apply i).pow 2
   have hleft : (∫ x : Fin n → ℝ, g (L.polarRealValue x)) =
       ∫ x : Fin n → ℝ, g (∑ i, (L.polarRealSqrtMatrix.mulVec x i) ^ 2) :=
@@ -78,7 +78,7 @@ theorem integral_comp_polarRealValue_radial (L : PositiveDefiniteIntegralLattice
       (L.polarRealDeterminantScale : ℝ)⁻¹ •
         ((n : ℕ) • (volume : Measure (EuclideanSpace ℝ (Fin n))).real (Metric.ball 0 1) •
           ∫ r in Ioi (0 : ℝ), r ^ (n - 1) • g (r ^ 2)) := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin n)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin n)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   rw [L.integral_comp_polarRealValue_eq_sumSq hg, integral_sumSq_eq_euclidean g n]
   congr 1

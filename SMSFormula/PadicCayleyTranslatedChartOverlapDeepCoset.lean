@@ -24,7 +24,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -110,9 +110,9 @@ theorem
         ∀ z ∈ Matrix.skewAdjointPadicTranslatedUniformCoordinateBall F p k x,
           ‖N y - N z - (y - z)‖ ≤ (q : ℝ) * ‖y - z‖ := by
     intro y hy z hz
-    simpa only [N,
+    simp only [N,
       skewAdjointPadicCayleyTranslatedSourceOverlapDerivativeNormalizedTransition_sub_sub]
-      using hknormRaw y hy z hz
+    exact hknormRaw y hy z hz
   refine ⟨q, hq, k, hkU, hkconst, hNnorm, ?_⟩
   intro l hkl y hy
   have hsubset :

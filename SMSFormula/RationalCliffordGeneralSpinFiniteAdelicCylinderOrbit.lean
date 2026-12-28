@@ -26,8 +26,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance faCylOrbitDecidableEq : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
@@ -59,7 +57,7 @@ theorem nonisotropicLastQuadraticShell_ext_of_heightOne
     y = y' := by
   apply Subtype.ext
   funext i
-  ext v
+  ext v : 1
   apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
   exact congrFun (congrArg Subtype.val (h v)) i
 
@@ -104,7 +102,7 @@ theorem mem_image_shellOrbit_cylinderSubgroup_iff (S : Finset (IsDedekindDomain.
               ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] (localLift v) =
             W.nonisotropicLastQuadraticShellMap a ha (finiteAdelicCliffordGeneralSpinHeightOneAlgHom v) y := by
       intro v h
-      simp only [localLift, dif_pos h]
+      simp only [localLift, dite_eq_left h]
       exact Classical.choose_spec ((hy v).1 h)
     have hlocalOut : ∀ v (h : v ∉ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces),
         V.PadicCliffordGeneralSpinIsIntegral (Rat.HeightOneSpectrum.primesEquiv v).1 (localLift v) ∧
@@ -112,7 +110,7 @@ theorem mem_image_shellOrbit_cylinderSubgroup_iff (S : Finset (IsDedekindDomain.
               ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] (localLift v) =
             W.nonisotropicLastQuadraticShellMap a ha (finiteAdelicCliffordGeneralSpinHeightOneAlgHom v) y := by
       intro v h
-      simp only [localLift, dif_neg h]
+      simp only [localLift, dite_eq_right h]
       exact Classical.choose_spec ((hy v).2 h)
     have horbit : ∀ v, CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap W a ha
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] (localLift v) =

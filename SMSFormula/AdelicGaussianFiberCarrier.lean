@@ -88,11 +88,11 @@ theorem localize_mem_realGaussianCore (L : PositiveDefiniteIntegralLattice n) (b
     funext x
     exact mul_assoc _ _ _
   | zero =>
-    simpa only [Pi.zero_apply, zero_mul] using (realGaussianCore L b).zero_mem
+    simpa only [Pi.zero_apply, zero_mul] using! (realGaussianCore L b).zero_mem
   | add f g _ _ hf hg =>
-    simpa only [Pi.add_apply, add_mul] using (realGaussianCore L b).add_mem hf hg
+    simpa only [Pi.add_apply, add_mul] using! (realGaussianCore L b).add_mem hf hg
   | smul r f _ hf =>
-    simpa only [Pi.smul_apply, smul_eq_mul, mul_assoc] using (realGaussianCore L b).smul_mem r hf
+    simpa only [Pi.smul_apply, smul_eq_mul, mul_assoc] using! (realGaussianCore L b).smul_mem r hf
 
 /-- Multiplication by a carrier indicator as an endomorphism of the core. -/
 def localizeGaussianCore (L : PositiveDefiniteIntegralLattice n) (b : ℝ) (c : ℕ) :

@@ -55,8 +55,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-- The rational adelic `SO` quotient of a lattice form is countably
 separated through its exact measurable proper-domain model. -/
@@ -69,37 +67,37 @@ theorem fullAdelicSpecialOrthogonalLeftQuotient_countablySeparated
     (L.rationalQuadraticSpaceMatrixFullAdelicLeftQuotientMeasurableEquiv).trans
       (L.concreteFullAdelicSpecialOrthogonalLeftQuotientProperDomainMeasurableEquiv
         inst)
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     L.concreteFullAdelicSpecialOrthogonalGroupSecondCountableTopology
-  letI : T2Space L.ConcreteRealSpecialOrthogonalGroup := by
+  let : T2Space L.ConcreteRealSpecialOrthogonalGroup := by
     infer_instance
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space (Matrix (Fin (r + 2)) (Fin (r + 2)) RationalFiniteAdele) :=
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space (Matrix (Fin (r + 2)) (Fin (r + 2)) RationalFiniteAdele) :=
     inferInstance
-  letI : T2Space
+  let : T2Space
       (Matrix (Fin (r + 2)) (Fin (r + 2)) RationalFiniteAdele)ˣ :=
     Units.isEmbedding_embedProduct.t2Space
-  letI : T2Space L.ConcreteFiniteAdelicOrthogonalGroup :=
+  let : T2Space L.ConcreteFiniteAdelicOrthogonalGroup :=
     L.isClosed_finiteAdelicOrthogonalMatrixSubgroup
       |>.isClosedEmbedding_subtypeVal.isEmbedding.t2Space
-  letI : T2Space L.ConcreteFiniteAdelicSpecialOrthogonalGroup :=
+  let : T2Space L.ConcreteFiniteAdelicSpecialOrthogonalGroup :=
     L.isClosed_finiteAdelicSpecialOrthogonalMatrixSubgroup
       |>.isClosedEmbedding_subtypeVal.isEmbedding.t2Space
-  letI : T2Space
+  let : T2Space
       (L.ConcreteRealSpecialOrthogonalGroup ×
         L.ConcreteFiniteAdelicSpecialOrthogonalGroup) := by
     infer_instance
-  letI : T2Space L.ConcreteFullAdelicSpecialOrthogonalGroup :=
+  let : T2Space L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     L.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv.symm
       |>.toHomeomorph.t2Space
-  letI : T1Space L.ConcreteFullAdelicSpecialOrthogonalGroup :=
+  let : T1Space L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     T2Space.t1Space
-  letI : CountablyGenerated L.ConcreteFullAdelicSpecialOrthogonalGroup :=
+  let : CountablyGenerated L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     BorelSpace.countablyGenerated
-  letI : CountablySeparated L.ConcreteFullAdelicSpecialOrthogonalGroup :=
+  let : CountablySeparated L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     countablySeparated_of_separatesPoints
-  letI : CountablySeparated
+  let : CountablySeparated
       {z : L.ConcreteFullAdelicSpecialOrthogonalGroup //
         z ∈ L.concreteFullAdelicProperTransversal} := by
     infer_instance
@@ -123,9 +121,9 @@ theorem measurable_horizontalFiberHaarMeasureAtSO
       V.FullAdelicSpecialOrthogonalLeftQuotient :=
     V.fullAdelicCliffordGeneralSpinLeftQuotientToSpecialOrthogonal ∘
       V.fullAdelicCliffordGeneralSpinLeftQuotientMap
-  letI : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
+  let : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupStandardBorelSpaceForMeasurableDescent
-  letI : CountablySeparated
+  let : CountablySeparated
       V.FullAdelicSpecialOrthogonalLeftQuotient :=
     L.fullAdelicSpecialOrthogonalLeftQuotient_countablySeparated inst
   have hf : Measurable f :=

@@ -128,7 +128,7 @@ theorem
           (ENNReal.ofReal (archimedeanMassFactor n) *
             L.localPadicSpecialOrthogonalDifferentialLocalCorrectionFiniteProduct) =
         L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P) := by
-  letI : NeZero n := ⟨by
+  let : NeZero n := ⟨by
     intro hn0
     subst n
     exact Fin.elim0 (Classical.choice (inferInstance : Nonempty (Fin 0)))⟩

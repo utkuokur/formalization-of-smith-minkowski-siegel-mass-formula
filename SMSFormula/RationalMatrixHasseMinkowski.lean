@@ -144,7 +144,7 @@ theorem exists_common_nonzero_gramQuadraticValue_of_isCongruent_real_and_padic
         PositiveDefiniteIntegralLattice.gramQuadraticValue A x = c) ∧
       ∃ y : Fin n → ℚ,
         PositiveDefiniteIntegralLattice.gramQuadraticValue B y = c := by
-  letI : NeZero n := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
   obtain ⟨c, hc, hA⟩ :=
     PositiveDefiniteIntegralLattice.exists_gramQuadraticValue_eq_ne_zero
       A hA_symm hA_det (by norm_num)
@@ -325,9 +325,10 @@ private theorem finOne_isCongruent_rat_of_real_and_padic
     intro hrzero
     apply hq_ne
     simpa [hrzero] using hr
-  let Tmat : Matrix (Fin 1) (Fin 1) ℚ := fun _ _ => r
+  let Tmat : Matrix (Fin 1) (Fin 1) ℚ := Matrix.of fun _ _ => r
   have hTmat_det : Tmat.det ≠ 0 := by
-    simpa [Tmat, Matrix.det_fin_one] using hr_ne
+    rw [Matrix.det_fin_one]
+    exact hr_ne
   let T : GL (Fin 1) ℚ :=
     Matrix.GeneralLinearGroup.mkOfDetNeZero Tmat hTmat_det
   have hentry : r * A 0 0 * r = B 0 0 := by
@@ -355,7 +356,7 @@ theorem isCongruent_rat_of_isCongruent_real_and_padic
         (B.map (algebraMap ℚ ℚ_[p]))) :
     A.IsCongruent B := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero =>
           have hAB : A = B := Subsingleton.elim A B

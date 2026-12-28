@@ -72,7 +72,7 @@ theorem specialOrthogonalMatrixPointIsometryEquiv_toMatrix'
     LinearMap.toMatrix'
         (U.specialOrthogonalMatrixPointIsometryEquiv A g).toLinearEquiv.toLinearMap =
       g.1 := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   simp only [specialOrthogonalMatrixPointIsometryEquiv]
   change LinearMap.toMatrix' (Matrix.toLin'
       (U.specialOrthogonalMatrixPointToGroup A g).1.1.1) = g.1
@@ -139,8 +139,7 @@ theorem rationalIsometryCliffordBaseChangeAlgEquiv_naturality
         (U.cliffordCoordinateBaseChangeMap f z) =
       V.cliffordCoordinateBaseChangeMap f
         (rationalIsometryCliffordBaseChangeAlgEquiv U V e A z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a z =>
       rw [U.cliffordCoordinateBaseChangeMap_tmul,

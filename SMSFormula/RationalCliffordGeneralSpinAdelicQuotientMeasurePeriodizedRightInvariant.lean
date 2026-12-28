@@ -34,7 +34,7 @@ theorem measurable_fullAdelicCliffordGeneralSpinLeftPeriodize
     Measurable
       (leftPeriodize
         V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup f) := by
-  letI : Countable
+  let : Countable
       V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   exact leftPeriodize_measurable_map_of_leftPreperiodize
@@ -52,7 +52,7 @@ theorem lintegral_fullAdelicCliffordGeneralSpinPeriodizedQuotientLift_eq_leftPer
       ∫⁻ y,
         leftPeriodize
           V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup f y ∂μ := by
-  letI : Countable
+  let : Countable
       V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   rw [V.lintegral_fullAdelicCliffordGeneralSpinPeriodizedQuotientLift μ f hf]

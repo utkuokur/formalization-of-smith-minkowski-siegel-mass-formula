@@ -19,7 +19,6 @@ open scoped CompactlySupported Topology
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 variable {n : ℕ}
 
@@ -202,7 +201,7 @@ theorem exists_fullAdelicNonisotropicLastShell_nonnegative_average_pos_on_compac
   obtain ⟨g, hgC, hqg⟩ := hKC hx
   rw [← hqg]
   change 0 < W.fullAdelicNonisotropicLastShellStabilizerAverage a ha β g
-  apply Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+  apply Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (μ := W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
       a ha)
     (x := (1 : W.FullAdelicNonisotropicLastComplementGeneralSpinStabilizer
@@ -213,7 +212,7 @@ theorem exists_fullAdelicNonisotropicLastShell_nonnegative_average_pos_on_compac
         a ha β g
   · intro h
     exact (hbmem (g * h.1)).1
-  · simpa [β, hbC hgC] using (one_ne_zero : (1 : ℝ) ≠ 0)
+  · simp [β, hbC hgC]
 
 /-- Every nonnegative compactly supported continuous function on the native
 homogeneous-space quotient is the stabilizer average of a nonnegative ambient

@@ -55,8 +55,7 @@ theorem rationalIdeleClassLogModule_mul
   | _ a =>
     induction b using QuotientGroup.induction_on with
     | _ b =>
-      simpa only [← map_mul, rationalIdeleClassLogModule_mk] using
-        rationalIdeleLogModule_mul a b
+      exact rationalIdeleLogModule_mul a b
 
 /-- Squaring doubles the descended logarithmic module. -/
 theorem rationalIdeleClassLogModule_sq (a : RationalIdeleClassGroup) :

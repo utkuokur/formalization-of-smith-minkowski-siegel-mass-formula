@@ -23,7 +23,6 @@ open scoped Matrix Matrix.Norms.Operator RightActions Topology
 
 namespace Matrix
 
-set_option backward.isDefEq.respectTransparency false
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -49,10 +48,10 @@ def padicCayleyInverseProductDerivative
     Matrix ι ι ℚ_[p] →L[ℚ_[p]] Matrix ι ι ℚ_[p] :=
   (g + 1)⁻¹ •
       ContinuousLinearMap.id ℚ_[p] (Matrix ι ι ℚ_[p]) +
-    ((-ContinuousLinearMap.mulLeftRight ℚ_[p]
+    (id (((-ContinuousLinearMap.mulLeftRight ℚ_[p]
       (Matrix ι ι ℚ_[p]) (g + 1)⁻¹ (g + 1)⁻¹).comp
         (ContinuousLinearMap.id ℚ_[p] (Matrix ι ι ℚ_[p]))) <•
-      (g - 1)
+      (g - 1)) : Matrix ι ι ℚ_[p] →L[ℚ_[p]] Matrix ι ι ℚ_[p])
 
 @[simp]
 theorem padicCayleyInverseProductDerivative_apply
@@ -81,8 +80,9 @@ theorem hasFDerivAt_padicCayleyInverseMatrix_product
     (fun y : Matrix ι ι ℚ_[p] ↦ (y + 1)⁻¹ * (y - 1))
     (padicCayleyInverseProductDerivative p g)
     g
-  simpa only [Function.comp_apply, padicCayleyInverseProductDerivative, I] using
-    hinv.mul' hnum
+  have h := hinv.fun_mul' hnum
+  simp only [Function.comp_apply] at h
+  exact h
 
 /-- On the inverse domain, the direct product derivative is the closed
 two-sided derivative with scalar factor `2`. -/
@@ -154,7 +154,6 @@ def padicCayleyRelativeLeftDerivative
   ContinuousLinearMap.mulLeftRight ℚ_[p]
     (Matrix (Fin n) (Fin n) ℚ_[p]) W 1
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem padicCayleyRelativeLeftDerivative_apply
     (p : ℕ) [Fact (Nat.Prime p)]

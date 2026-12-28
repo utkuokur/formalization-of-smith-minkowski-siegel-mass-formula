@@ -55,7 +55,7 @@ theorem scalarExtensionFormMatrix_det_ne_zero :
   exact (map_ne_zero (algebraMap ℚ K)).2 V.form_det_ne_zero
 
 def scalarExtensionQuadraticForm : QuadraticForm K (Fin n → K) :=
-  (V.scalarExtensionFormMatrix K).toQuadraticMap'
+  (V.scalarExtensionFormMatrix K).toQuadraticForm'
 
 @[simp]
 theorem scalarExtensionQuadraticForm_toMatrix' :
@@ -87,15 +87,13 @@ theorem scalarExtensionModuleEquiv_isometry :
         (V.quadraticForm.baseChange K).associated x y by
     exact hbilin z z
   intro x
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy =>
       intro z
       simp only [map_add, LinearMap.add_apply, hx z, hy z]
   | tmul a v =>
       intro y
-      induction y using TensorProduct.induction_on with
-      | zero => simp
+      induction y using TensorProduct.inductionOn with
       | add x y hx hy =>
           simp only [map_add, hx, hy]
       | tmul b w =>

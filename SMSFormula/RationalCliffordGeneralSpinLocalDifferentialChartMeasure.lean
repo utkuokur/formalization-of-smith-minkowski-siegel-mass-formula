@@ -28,7 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 200000
 
 noncomputable local instance localDifferentialRealUnitMeasurableSpace :
     MeasurableSpace ℝˣ := borel _
@@ -143,7 +142,6 @@ noncomputable def realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure :
     V.realCliffordGeneralSpinCentralSpinIdentityChart.toHomeomorphSourceTarget
     V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Scalar-times-Spin multiplication sends the fixed real parameter measure
 exactly to the intrinsic chart measure. -/
 theorem
@@ -154,14 +152,11 @@ theorem
           V.cliffordGeneralSpinCentralSpinMultiplication ℝ x)
         V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure =
       Measure.map Subtype.val
-        V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure := by
-  rw [realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure,
-    Measure.map_map (μ := V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure)
-      continuous_subtype_val.measurable
-      V.realCliffordGeneralSpinCentralSpinIdentityChart.toHomeomorphSourceTarget.measurable]
-  congr 1
+        V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure :=
+  (Measure.map_map (μ := V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure)
+    continuous_subtype_val.measurable
+    V.realCliffordGeneralSpinCentralSpinIdentityChart.toHomeomorphSourceTarget.measurable).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- On the intrinsic real chart, the combined map `(nu, pi)` has the exact
 fixed horizontal differential product normalization. -/
 theorem
@@ -179,10 +174,6 @@ theorem
       continuous_subtype_val.measurable).prodMk
       ((V.continuous_cliffordGeneralSpinToSpecialOrthogonalGroupHom ℝ).measurable.comp
         continuous_subtype_val.measurable)
-  rw [realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure,
-    Measure.map_map (μ := V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure)
-      hcentralFiber
-      V.realCliffordGeneralSpinCentralSpinIdentityChart.toHomeomorphSourceTarget.measurable]
   have hfun :
       (fun g : V.realCliffordGeneralSpinCentralSpinIdentityChart.target ↦
           CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ g) ∘
@@ -192,9 +183,12 @@ theorem
           V.realCliffordGeneralSpinHorizontalProductIdentityChart x) := by
     funext x
     exact V.centralFiberGroupHom_realCliffordGeneralSpinCentralSpinIdentityChart x
-  rw [hfun]
-  exact
-    V.map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_apply
+  exact (Measure.map_map
+      (μ := V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure) hcentralFiber
+      V.realCliffordGeneralSpinCentralSpinIdentityChart.toHomeomorphSourceTarget.measurable).trans
+    ((congrArg (fun f => Measure.map f
+        V.realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure) hfun).trans
+      V.map_realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_apply)
 
 /-! ## P-adic places -/
 
@@ -280,7 +274,6 @@ noncomputable def padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure
     (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).toHomeomorphSourceTarget
     (V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Scalar-times-Spin multiplication sends the fixed p-adic parameter measure
 exactly to the intrinsic chart measure. -/
 theorem
@@ -292,14 +285,11 @@ theorem
           V.cliffordGeneralSpinCentralSpinMultiplication ℚ_[p] x)
         (V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p) =
       Measure.map Subtype.val
-        (V.padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p) := by
-  rw [padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure,
-    Measure.map_map (μ := V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)
-      continuous_subtype_val.measurable
-      (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).toHomeomorphSourceTarget.measurable]
-  congr 1
+        (V.padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p) :=
+  (Measure.map_map (μ := V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)
+    continuous_subtype_val.measurable
+    (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).toHomeomorphSourceTarget.measurable).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- On the intrinsic p-adic chart, the combined map `(nu, pi)` has the exact
 fixed horizontal differential product normalization. -/
 theorem
@@ -318,10 +308,6 @@ theorem
       continuous_subtype_val.measurable).prodMk
       ((V.continuous_cliffordGeneralSpinToSpecialOrthogonalGroupHom ℚ_[p]).measurable.comp
         continuous_subtype_val.measurable)
-  rw [padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure,
-    Measure.map_map (μ := V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)
-      hcentralFiber
-      (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).toHomeomorphSourceTarget.measurable]
   have hfun :
       (fun g : (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).target ↦
           CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p] g) ∘
@@ -332,8 +318,13 @@ theorem
     funext x
     exact
       V.centralFiberGroupHom_padicCliffordGeneralSpinCentralSpinIdentityChart p x
-  rw [hfun]
-  exact
-    V.map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_apply p
+  have hchart :=
+    (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).toHomeomorphSourceTarget.measurable
+  exact (Measure.map_map
+      (μ := V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)
+      hcentralFiber hchart).trans
+    ((congrArg (fun f => Measure.map f
+        (V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure p)) hfun).trans
+      (V.map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_apply p))
 
 end RationalQuadraticSpaceMatrix

@@ -19,8 +19,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 local instance horizontalAmbientCylinderReassociationDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -131,11 +129,11 @@ private def dependentArrowProdEquivProdArrow
   __ := Equiv.arrowProdEquivProdArrow ι α β
   measurable_toFun := by
     dsimp [Equiv.arrowProdEquivProdArrow]
-    exact (measurable_pi_lambda _ fun i => (measurable_pi_apply i).fst).prodMk
-      (measurable_pi_lambda _ fun i => (measurable_pi_apply i).snd)
+    exact (Measurable.of_eval fun i => (measurable_pi_apply i).fst).prodMk
+      (Measurable.of_eval fun i => (measurable_pi_apply i).snd)
   measurable_invFun := by
     dsimp [Equiv.arrowProdEquivProdArrow]
-    exact measurable_pi_lambda _ fun i =>
+    exact Measurable.of_eval fun i =>
       ((measurable_pi_apply i).comp measurable_fst).prodMk
         ((measurable_pi_apply i).comp measurable_snd)
 
@@ -178,7 +176,7 @@ theorem parallelComp_bind_prod
   have h := ProbabilityTheory.Kernel.parallelComp_comp_prod
     (κ := kμ) (κ' := kν) (η := κ) (η' := η)
   have h' := congrArg (fun k => k ()) h
-  simpa only [ProbabilityTheory.Kernel.comp_apply,
+  simpa only [kμ, kν, ProbabilityTheory.Kernel.comp_apply,
     ProbabilityTheory.Kernel.prod_apply,
     ProbabilityTheory.Kernel.const_apply] using h'
 
@@ -275,10 +273,10 @@ theorem measurable_cliffordGeneralSpinHorizontalFullSOChartScalarToSplit
       (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S)) x.2.2
   unfold cliffordGeneralSpinHorizontalFullSOChartScalarToSplit
   exact (measurable_fst.prodMk measurable_const).prodMk
-    ((measurable_pi_lambda _ fun v ↦
+    ((Measurable.of_eval fun v ↦
       ((measurable_pi_apply v).comp (measurable_fst.comp measurable_snd)).prodMk
         measurable_const).prodMk
-      (measurable_pi_lambda _ fun v ↦
+      (Measurable.of_eval fun v ↦
         measurable_mul_const (g v) |>.comp
           ((V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom E v).measurable.comp
             ((measurable_pi_apply v).comp (measurable_snd.comp measurable_snd)))))
@@ -328,15 +326,20 @@ theorem cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic_fullSOChartScal
   unfold RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic
   simp only [Function.comp_apply]
   apply V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.injective
-  rw [V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv_fullCentralOrbit]
-  unfold RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalFullAdelicChartParameterToAmbient
-  change V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv
-      (V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.symm _) = _
-  rw [V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.apply_symm_apply]
-  unfold RationalQuadraticSpaceMatrix.rationalIdeleDifferentialFullSquareChartToAmbient
-  simp only [Function.comp_apply]
-  rw [RationalQuadraticSpaceMatrix.rationalAdeleUnitsRealFiniteContinuousEquiv.apply_symm_apply]
-  unfold RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalRealFiniteChartParameterToAmbient
+  refine Eq.trans ?_
+    (V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv_fullCentralOrbit E x.1 x.2.1 g
+      (RationalQuadraticSpaceMatrix.rationalIdeleDifferentialFullSquareChartToAmbient
+        (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces) a)).symm
+  refine (V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.apply_symm_apply _).trans ?_
+  refine Eq.trans ?_ (congrArg
+    (fun w : ℝˣ × RationalFiniteAdeleˣ =>
+      (RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V ℝ w.1 *
+          V.cliffordSpinCandidateToCliffordGeneralSpinHom ℝ x.1,
+        V.cliffordGeneralSpinHorizontalFiniteCentralOrbit E x.2.1 g w.2))
+    (RationalQuadraticSpaceMatrix.rationalAdeleUnitsRealFiniteContinuousEquiv.apply_symm_apply
+      (Prod.map Subtype.val
+        (RationalQuadraticSpaceMatrix.rationalFiniteIdeleDifferentialSquareChartToAmbient
+          (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) a))).symm
   apply Prod.ext
   · have hyR := congrArg (fun w ↦ w.1) hy
     change (Homeomorph.Set.prod
@@ -344,9 +347,9 @@ theorem cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic_fullSOChartScal
         V.realCliffordSpinCandidateIdentityChart.source y.1) =
       (a.1, x.1) at hyR
     have hyScalar : ((y.1 : ℝˣ × V.RealCliffordSpinCandidateGroup)).1 = a.1 := by
-      simpa using congrArg (fun q ↦ (q.1 : ℝˣ)) hyR
+      exact congrArg (fun q ↦ (q.1 : ℝˣ)) hyR
     have hySpin : ((y.1 : ℝˣ × V.RealCliffordSpinCandidateGroup)).2 = x.1 := by
-      simpa using congrArg (fun q ↦ (q.2 : V.RealCliffordSpinCandidateGroup)) hyR
+      exact congrArg (fun q ↦ (q.2 : V.RealCliffordSpinCandidateGroup)) hyR
     change V.cliffordGeneralSpinCentralSpinMultiplication ℝ
         (y.1 : ℝˣ × V.RealCliffordSpinCandidateGroup) =
       RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.scalarGroupHom
@@ -404,14 +407,14 @@ theorem cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic_fullSOChartScal
             ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ ×
               V.PadicCliffordSpinCandidateGroup
                 (Rat.HeightOneSpectrum.primesEquiv v).1)).1) = a.2.1 ⟨v, hv⟩ := by
-        simpa using congrArg
+        exact congrArg
           (fun q ↦ (q.1 : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ)) hvPair
       have hvSpin :
           (((y.2.1 ⟨v, hv⟩ :
             ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ ×
               V.PadicCliffordSpinCandidateGroup
                 (Rat.HeightOneSpectrum.primesEquiv v).1)).2) = x.2.1 ⟨v, hv⟩ := by
-        simpa using congrArg
+        exact congrArg
           (fun q ↦ (q.2 : V.PadicCliffordSpinCandidateGroup
             (Rat.HeightOneSpectrum.primesEquiv v).1)) hvPair
       simp [RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalExceptionalChartToBlock,
@@ -446,7 +449,7 @@ theorem map_integralScalarTailMeasure
       L.rationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalIntegralCentralFiberTailMeasure
         S := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (RationalQuadraticSpaceMatrix.rationalPadicIdeleIntegralFactorMeasure v.1) :=
     RationalQuadraticSpaceMatrix.rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
@@ -497,9 +500,9 @@ theorem integralCentralFiberTailKernelAtSO_apply_eq_map_scalarTail
           (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) := by
       rw [← L.map_integralScalarTailMeasure S, Measure.map_map]
       · congr 1
-      · exact measurable_pi_lambda _ fun v ↦
+      · exact Measurable.of_eval fun v ↦
           measurable_mul_const (g v) |>.comp (measurable_pi_apply v)
-      · exact measurable_pi_lambda _ fun v ↦
+      · exact Measurable.of_eval fun v ↦
           (V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom S v).measurable.comp
             (measurable_pi_apply v)
 
@@ -510,9 +513,9 @@ private theorem realDifferentialPairKernel_apply
       Measure.map (fun a ↦ (a, x))
         RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure := by
   let μ := RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) :=
     Measure.IsHaarMeasure.sigmaFinite _
-  letI : SigmaFinite μ := by
+  let : SigmaFinite μ := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [show μ = RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure
         by rfl,
@@ -544,20 +547,17 @@ private theorem exceptionalDifferentialPairKernel_apply
       L.rationalQuadraticSpaceMatrix.CliffordGeneralSpinHorizontalExceptionalSOChartSource B ×
         RationalQuadraticSpaceMatrix.RationalIdeleDifferentialExceptionalSquareChartSource B =>
       fun v ↦ (p.2 v, p.1 v)
-  have hpair : Measurable pair := measurable_pi_lambda _ fun v ↦
+  have hpair : Measurable pair := Measurable.of_eval fun v ↦
     ((measurable_pi_apply v).comp measurable_snd).prodMk
       ((measurable_pi_apply v).comp measurable_fst)
-  unfold cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel
-  change ((ProbabilityTheory.Kernel.id ×ₖ ProbabilityTheory.Kernel.const _ μ).map pair) x = _
-  rw [ProbabilityTheory.Kernel.map_apply _ hpair,
-    ProbabilityTheory.Kernel.prod_apply,
-    ProbabilityTheory.Kernel.id_apply,
-    ProbabilityTheory.Kernel.const_apply,
-    Measure.dirac_prod,
-    Measure.map_map]
-  · congr 1
-  · exact hpair
-  · exact measurable_prodMk_left
+  exact (ProbabilityTheory.Kernel.map_apply
+      (ProbabilityTheory.Kernel.id ×ₖ ProbabilityTheory.Kernel.const _ μ) hpair x).trans
+    ((congrArg (fun m => Measure.map pair m)
+        (((ProbabilityTheory.Kernel.prod_apply _ _ x).trans
+          (congrArg₂ Measure.prod (ProbabilityTheory.Kernel.id_apply x)
+            (ProbabilityTheory.Kernel.const_apply μ x))).trans
+          (Measure.dirac_prod x))).trans
+      (Measure.map_map hpair measurable_prodMk_left))
 
 /-- Pointwise, the measurable reassociation kernel is the pushforward of the
 bare full differential square source by the fixed-origin scalar/Spin
@@ -591,43 +591,45 @@ theorem cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_appl
       B ↦ fun v ↦ (a v, x.2.1 v)
   let fT := fun a : RationalQuadraticSpaceMatrix.RationalIdeleDifferentialIntegralTail B ↦
     fun v ↦ V.padicCliffordGeneralSpinHorizontalIntegralScalarHom E v (a v) * g v
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) :=
     Measure.IsHaarMeasure.sigmaFinite _
-  letI : SigmaFinite μR := by
+  let : SigmaFinite μR := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [show μR = RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure
         by rfl,
       RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure,
       map_comap_subtype_coe (Rat.unitSquareIdentityChart ℝ).open_source.measurableSet]
     infer_instance
-  letI : SigmaFinite μE := by infer_instance
-  letI : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
-  letI : ProbabilityTheory.IsSFiniteKernel
+  let : SigmaFinite μE := by infer_instance
+  let : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
+  let : ProbabilityTheory.IsSFiniteKernel
       L.cliffordGeneralSpinHorizontalRealDifferentialPairKernel := by
     unfold cliffordGeneralSpinHorizontalRealDifferentialPairKernel
     infer_instance
-  letI : ProbabilityTheory.IsSFiniteKernel
+  let : ProbabilityTheory.IsSFiniteKernel
       (L.cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel B) := by
     unfold cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel
     infer_instance
+  have := L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_isMarkov E hA hO
   have hfR : Measurable fR := measurable_id.prodMk measurable_const
-  have hfE : Measurable fE := measurable_pi_lambda _ fun v ↦
+  have hfE : Measurable fE := Measurable.of_eval fun v ↦
     (measurable_pi_apply v).prodMk measurable_const
-  have hfT : Measurable fT := measurable_pi_lambda _ fun v ↦
+  have hfT : Measurable fT := Measurable.of_eval fun v ↦
     measurable_mul_const (g v) |>.comp
       ((V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom E v).measurable.comp
         (measurable_pi_apply v))
-  unfold cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel
-  rw [ProbabilityTheory.Kernel.parallelComp_apply,
-    ProbabilityTheory.Kernel.parallelComp_apply,
-    L.realDifferentialPairKernel_apply,
-    L.exceptionalDifferentialPairKernel_apply,
-    L.integralCentralFiberTailKernelAtSO_apply_eq_map_scalarTail E hA hO x.2.2,
-    Measure.map_prod_map μE μT hfE hfT,
-    Measure.map_prod_map μR (μE.prod μT) hfR (hfE.prodMap hfT)]
-  unfold RationalQuadraticSpaceMatrix.rationalIdeleDifferentialFullSquareChartSourceMeasure
-    RationalQuadraticSpaceMatrix.rationalFiniteIdeleDifferentialSquareChartSourceMeasure
-  congr 1
+  exact ((ProbabilityTheory.Kernel.parallelComp_apply
+      L.cliffordGeneralSpinHorizontalRealDifferentialPairKernel
+      (L.cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel B ∥ₖ
+        L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO E hA hO) x).trans
+    (congrArg₂ Measure.prod (L.realDifferentialPairKernel_apply x.1)
+      ((ProbabilityTheory.Kernel.parallelComp_apply
+          (L.cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel B)
+          (L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO E hA hO) x.2).trans
+        ((congrArg₂ Measure.prod (L.exceptionalDifferentialPairKernel_apply B x.2.1)
+            (L.integralCentralFiberTailKernelAtSO_apply_eq_map_scalarTail E hA hO x.2.2)).trans
+          (Measure.map_prod_map μE μT hfE hfT))))).trans
+    (Measure.map_prod_map μR (μE.prod μT) hfR (hfE.prodMap hfT))
 
 /-- Mapping the reassociation kernel to intrinsic full-adelic `GSpin` is
 pointwise the pulled-back descended ambient differential fiber restricted to
@@ -648,21 +650,21 @@ theorem map_cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_
           (L.fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart E)
           (V.cliffordGeneralSpinHorizontalFullSOChartToAmbient B)
           (V.measurable_cliffordGeneralSpinHorizontalFullSOChartToAmbient B)) x := by
-  dsimp only
-  let V := L.rationalQuadraticSpaceMatrix
-  let E := L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces S
-  let B := E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces
-  rw [L.cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_apply S x,
-    Measure.map_map
-      (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E)
-      (L.measurable_cliffordGeneralSpinHorizontalFullSOChartScalarToSplit S x),
-    L.comap_fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart_apply S x]
-  congr 1
-  funext a
-  exact L.cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic_fullSOChartScalarToSplit
-    S x a
+  intro V E B
+  exact (congrArg
+      (fun m => Measure.map (V.cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E) m)
+      (L.cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_apply S x)).trans
+    ((Measure.map_map
+        (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E)
+        (L.measurable_cliffordGeneralSpinHorizontalFullSOChartScalarToSplit S x)).trans
+      ((congrArg
+          (fun φ => Measure.map φ
+            (RationalQuadraticSpaceMatrix.rationalIdeleDifferentialFullSquareChartSourceMeasure B))
+          (funext fun a =>
+            L.cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic_fullSOChartScalarToSplit
+              S x a)).trans
+        (L.comap_fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart_apply S x).symm))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real differential pair kernel binds the real Spin chart source measure
 to the product of the unit-square source measure and that Spin measure. -/
 theorem cliffordGeneralSpinHorizontalRealDifferentialPairKernel_comp_spinMeasure
@@ -674,22 +676,16 @@ theorem cliffordGeneralSpinHorizontalRealDifferentialPairKernel_comp_spinMeasure
   let V := L.rationalQuadraticSpaceMatrix
   let μS := V.realCliffordSpinCandidateIdentityChartSourceMeasure
   let μA := RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
   let realSpinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe realSpinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite μS := by
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite μS := by
     rw [show μS = V.realCliffordSpinCandidateIdentityChartSourceMeasure by rfl,
       RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact realSpinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) :=
     Measure.IsHaarMeasure.sigmaFinite _
-  letI : SigmaFinite μA := by
+  let : SigmaFinite μA := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [show μA =
       RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure by rfl,
@@ -703,7 +699,6 @@ theorem cliffordGeneralSpinHorizontalRealDifferentialPairKernel_comp_spinMeasure
   rw [← Measure.compProd_eq_comp_prod, Measure.compProd_const]
   exact Measure.prod_swap
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exceptionalDifferentialPairKernel_comp_spinMeasure
     (L : PositiveDefiniteIntegralLattice (r + 2))
     (B : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
@@ -726,25 +721,19 @@ private theorem exceptionalDifferentialPairKernel_comp_spinMeasure
       ((v : {v // v ∈ B}) → Scalar v) →
       ((v : {v // v ∈ B}) → Scalar v × Spin v) :=
     fun p v ↦ (p.2 v, p.1 v)
-  letI (v : {v // v ∈ B}) : SigmaFinite (μS v) := by
+  let (v : {v // v ∈ B}) : SigmaFinite (μS v) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p (r + 2) V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [RationalQuadraticSpaceMatrix.padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
     rw [show μS v = V.padicCliffordSpinCandidateIdentityChartSourceMeasure p by rfl,
       RationalQuadraticSpaceMatrix.padicCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI (v : {v // v ∈ B}) : SigmaFinite (μA v) := by
+  let (v : {v // v ∈ B}) : SigmaFinite (μA v) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let squareChart := Rat.unitSquareIdentityChart ℚ_[p]
-    letI : SigmaFinite
+    let : SigmaFinite
         (RationalQuadraticSpaceMatrix.rationalPadicIdeleDifferentialHaarMeasure v.1) :=
       Measure.IsHaarMeasure.sigmaFinite _
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
@@ -757,22 +746,17 @@ private theorem exceptionalDifferentialPairKernel_comp_spinMeasure
   let hpair : MeasurePreserving pair
       ((Measure.pi μS).prod (Measure.pi μA))
       (Measure.pi fun v ↦ (μA v).prod (μS v)) := by
-    let e := dependentArrowProdEquivProdArrow (α := Scalar) (β := Spin)
     have hsplit := measurePreserving_dependentArrowProdEquivProdArrow μA μS
     have h := hsplit.symm.comp
       (Measure.measurePreserving_swap (μ := Measure.pi μS) (ν := Measure.pi μA))
-    simpa only [pair, e, Function.comp_apply,
-      dependentArrowProdEquivProdArrow, MeasurableEquiv.coe_mk,
-      Equiv.arrowProdEquivProdArrow_apply] using h
-  change
-    ((ProbabilityTheory.Kernel.id ×ₖ ProbabilityTheory.Kernel.const _ (Measure.pi μA)).map pair) ∘ₘ
-        Measure.pi μS =
-      Measure.pi fun v ↦ (μA v).prod (μS v)
-  rw [← Measure.map_comp _ _ hpair.measurable]
-  rw [← Measure.compProd_eq_comp_prod, Measure.compProd_const]
-  exact hpair.map_eq
+    exact h
+  exact (Measure.map_comp (Measure.pi μS)
+      (ProbabilityTheory.Kernel.id ×ₖ ProbabilityTheory.Kernel.const _ (Measure.pi μA))
+      hpair.measurable).symm.trans
+    ((congrArg (fun m => Measure.map pair m)
+        ((Measure.compProd_eq_comp_prod _ _).symm.trans Measure.compProd_const)).trans
+      hpair.map_eq)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Binding the measurable bare-`SO` reassociation kernel over the literal
 full `SO` chart source gives exactly the completed differential
 central-extension cylinder source measure. -/
@@ -802,38 +786,32 @@ theorem cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_comp
   let νR := RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure.prod μR
   let νE := V.cliffordGeneralSpinHorizontalExceptionalChartDifferentialAmbientSplitMeasure B
   let νT := V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure E
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
   let realSpinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe realSpinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite μR := by
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite μR := by
     rw [show μR = V.realCliffordSpinCandidateIdentityChartSourceMeasure by rfl,
       RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact realSpinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite μE := by infer_instance
-  letI : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite (μE.prod μSO) := by infer_instance
+  let : SigmaFinite μE := by infer_instance
+  let : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
+  let : SigmaFinite (μE.prod μSO) := by infer_instance
   let μA := RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) :=
     Measure.IsHaarMeasure.sigmaFinite _
-  letI : SigmaFinite μA := by
+  let : SigmaFinite μA := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [show μA =
       RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure by rfl,
       RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure,
       map_comap_subtype_coe (Rat.unitSquareIdentityChart ℝ).open_source.measurableSet]
     infer_instance
-  letI : SigmaFinite νR := by infer_instance
-  letI : SigmaFinite νE := by infer_instance
-  letI : ProbabilityTheory.IsSFiniteKernel κR := by
+  let : SigmaFinite νR := by infer_instance
+  let : SigmaFinite νE := by infer_instance
+  let : ProbabilityTheory.IsSFiniteKernel κR := by
     unfold κR cliffordGeneralSpinHorizontalRealDifferentialPairKernel
     infer_instance
-  letI : ProbabilityTheory.IsSFiniteKernel κE := by
+  let : ProbabilityTheory.IsSFiniteKernel κE := by
     unfold κE cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel
     infer_instance
   have hR : κR ∘ₘ μR = νR := L.cliffordGeneralSpinHorizontalRealDifferentialPairKernel_comp_spinMeasure
@@ -844,13 +822,31 @@ theorem cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_comp
   change (κR ∥ₖ (κE ∥ₖ κT)) ∘ₘ (μR.prod (μE.prod μSO)) =
     (ProbabilityTheory.Kernel.id ∥ₖ
       (ProbabilityTheory.Kernel.id ∥ₖ κT)) ∘ₘ (νR.prod (νE.prod μSO))
+  -- the kernel instances are stated with the measurable spaces of `κT`'s own type and passed
+  -- explicitly (instance search does not match them with those of `μSO`)
+  have : ProbabilityTheory.IsMarkovKernel κT :=
+    L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_isMarkov E _ _
+  have hκT : ProbabilityTheory.IsSFiniteKernel κT := inferInstance
+  have hκET : ProbabilityTheory.IsSFiniteKernel (κE ∥ₖ κT) := inferInstance
+  have hidκT : ProbabilityTheory.IsSFiniteKernel
+      ((ProbabilityTheory.Kernel.id :
+          ProbabilityTheory.Kernel
+            (V.CliffordGeneralSpinHorizontalExceptionalChartSplitSource B) _) ∥ₖ κT) :=
+    inferInstance
+  have hSO : SFinite μSO := inferInstance
+  have hESO : SFinite (μE.prod μSO) := inferInstance
+  have hνESO : SFinite (νE.prod μSO) := inferInstance
   calc
     _ = (κR ∘ₘ μR).prod ((κE ∥ₖ κT) ∘ₘ (μE.prod μSO)) :=
-      parallelComp_bind_prod κR (κE ∥ₖ κT) μR (μE.prod μSO)
-    _ = (κR ∘ₘ μR).prod ((κE ∘ₘ μE).prod (κT ∘ₘ μSO)) := by
-      rw [parallelComp_bind_prod κE κT μE μSO]
-    _ = νR.prod (νE.prod νT) := by rw [hR, hE, hT]
-    _ = _ := by rw [← Measure.prod_comp_right, ← Measure.prod_comp_right, hT]
+      @parallelComp_bind_prod _ _ _ _ _ _ _ _ κR (κE ∥ₖ κT) _ hκET μR (μE.prod μSO) _ hESO
+    _ = (κR ∘ₘ μR).prod ((κE ∘ₘ μE).prod (κT ∘ₘ μSO)) :=
+      congrArg (fun m => (κR ∘ₘ μR).prod m)
+        (@parallelComp_bind_prod _ _ _ _ _ _ _ _ κE κT _ hκT μE μSO _ hSO)
+    _ = νR.prod (νE.prod νT) := congrArg₂ Measure.prod hR (congrArg₂ Measure.prod hE hT)
+    _ = _ := (congrArg (fun m => νR.prod m)
+        ((congrArg (fun m => νE.prod m) hT.symm).trans
+          (@Measure.prod_comp_right _ _ _ _ _ _ νE μSO hSO _ hκT))).trans
+      (@Measure.prod_comp_right _ _ _ _ _ _ νR (νE.prod μSO) hνESO _ hidκT)
 
 /-- Binding the pulled-back restricted descended ambient fiber over the bare
 full `SO` chart source is exactly the calibrated differential full-adelic
@@ -888,14 +884,15 @@ theorem
   calc
     η ∘ₘ μ = (κ.map f) ∘ₘ μ :=
       Measure.comp_congr (Filter.Eventually.of_forall hpoint)
-    _ = Measure.map f (κ ∘ₘ μ) := by
-      rw [Measure.map_comp μ κ
-        (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E)]
+    _ = Measure.map f (κ ∘ₘ μ) :=
+      (Measure.map_comp μ κ
+        (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E)).symm
     _ = Measure.map f
         (L.cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel S ∘ₘ
-          L.cliffordGeneralSpinHorizontalCentralExtensionDifferentialCylinderBaseMeasure S) := by
-      rw [L.cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_comp_sourceMeasure
-        S]
+          L.cliffordGeneralSpinHorizontalCentralExtensionDifferentialCylinderBaseMeasure S) :=
+      congrArg (fun m => Measure.map f m)
+        (L.cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_comp_sourceMeasure
+          S)
     _ = L.cliffordGeneralSpinHorizontalDifferentialCentralExtensionFullAdelicCylinderMeasure S :=
       rfl
 

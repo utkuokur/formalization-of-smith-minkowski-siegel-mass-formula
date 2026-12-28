@@ -25,8 +25,6 @@ local notation "QK" => V.commutativeScalarExtensionQuadraticForm K
 
 namespace CliffordGeneralSpinIntrinsicPoint
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- The unnormalized Clifford unit of a determinant-one reflection-pair word
 as an intrinsic general-Spin point. -/

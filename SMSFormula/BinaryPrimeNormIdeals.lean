@@ -47,8 +47,8 @@ that kernel. No field or maximality hypothesis is supplied by the caller. -/
 theorem exists_ringHomToZMod_of_card_prime (p : ℕ) [Fact p.Prime]
     (I : Ideal R) (hI : Nat.card (R ⧸ I)=p) :
     ∃ f : R →+* ZMod p, (RingHom.ker f)=I := by
-  letI : Finite (R ⧸ I) := Nat.finite_of_card_ne_zero (hI ▸ (Fact.out : p.Prime).ne_zero)
-  letI := Fintype.ofFinite (R ⧸ I)
+  let : Finite (R ⧸ I) := Nat.finite_of_card_ne_zero (hI ▸ (Fact.out : p.Prime).ne_zero)
+  let := Fintype.ofFinite (R ⧸ I)
   let e := ZMod.ringEquivOfPrime (R ⧸ I) (Fact.out : p.Prime)
     (by simpa only [Nat.card_eq_fintype_card] using hI)
   refine ⟨e.symm.toRingHom.comp (Ideal.Quotient.mk I),?_⟩
@@ -157,11 +157,10 @@ noncomputable def maximalNormPrimeIdealsEquivRoots (hD : b^2-4*a*c<0)
       {z : ZMod p // z*z+(basisSquareTrace (maximalOrderBasisOne a b c hD) : ZMod p)*z-
         basisSquareConstant (maximalOrderBasisOne a b c hD)=0} := by
   letI := fractionNumberField a b c hD
-  change {J : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) //
-    Nat.card (_ ⧸ J)=p} ≃ _
-  exact (ringHomsEquivIdealsCardPrime p).symm.trans
-    (basisRingHomsEquivRoots (maximalOrderBasisOne a b c hD)
-      (maximalOrderBasisOne_zero a b c hD) p)
+  exact (Equiv.subtypeEquivRight fun J => by rw [Ideal.absNorm_eq_natCard]).trans
+    ((ringHomsEquivIdealsCardPrime p).symm.trans
+      (basisRingHomsEquivRoots (maximalOrderBasisOne a b c hD)
+        (maximalOrderBasisOne_zero a b c hD) p))
 
 /-- The prime-norm ideals are finite on their actual carrier, before
 any splitting type or Euler recurrence is asserted. -/
@@ -170,7 +169,7 @@ theorem finite_maximalNormPrimeIdeals (hD : b^2-4*a*c<0)
     letI := fractionNumberField a b c hD
     Finite {J : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) //
       Ideal.absNorm J=p} := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   exact Finite.of_equiv _ (maximalNormPrimeIdealsEquivRoots a b c hD p).symm
 
 /-- Every actual ideal of prime absolute norm in the same maximal order
@@ -180,9 +179,9 @@ theorem maximalNormPrimeIdeal_isMaximal (hD : b^2-4*a*c<0)
     letI := fractionNumberField a b c hD
     ∀ J : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))),
       Ideal.absNorm J=p → J.IsMaximal := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   intro J hJ
-  exact idealCardPrime_isMaximal p J hJ
+  exact idealCardPrime_isMaximal p J ((Ideal.absNorm_eq_natCard J).symm.trans hJ)
 
 /-- The actual Dedekind-zeta coefficient at p is one plus the same field
 prime sign, including p=2 and ramified primes. -/
@@ -192,13 +191,13 @@ theorem card_maximalNormPrimeIdeals (hD : b^2-4*a*c<0)
     (Nat.card {J : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) //
       Ideal.absNorm J=p} : ℤ) =
         1+conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [Nat.card_congr (maximalNormPrimeIdealsEquivRoots a b c hD p),conductorPrimeSign_eq]
   by_cases hp : p=2
   · subst p
-    rw [if_pos rfl,card_quadraticRoots_two_chi_eight,
+    rw [ite_eq_left rfl,card_quadraticRoots_two_chi_eight,
       maximalOrder_parameters_discriminant a b c hD]
-  · rw [if_neg hp,card_quadraticRoots_odd p hp,
+  · rw [ite_eq_right hp,card_quadraticRoots_odd p hp,
       maximalOrder_parameters_discriminant a b c hD,add_comm]
 
 end BinaryNormIdeal

@@ -94,7 +94,6 @@ theorem rpow_dilate_mul (N : ℕ) (hN : 2 ≤ N) {k : ℕ} (hk : k ≠ 0) {m : �
   rw [hk2]
   field_simp
 
-set_option maxHeartbeats 1600000 in
 /-- `D⁴` of the dilated lattice test: at an integral point `z` of norm `k² b`,
 `D⁴_z(Φ_a(·/k)) = ρ_Φ(b)`. -/
 theorem rankFourDensityAt_dilatedLatticeTest (L : PositiveDefiniteIntegralLattice (n + 1)) (hn : 3 ≤ n) {a : ℝ}
@@ -145,7 +144,7 @@ theorem rankFourDensityAt_dilatedLatticeTest (L : PositiveDefiniteIntegralLattic
   rw [hcInf, hscalar]
   unfold latticeShellDensity
   by_cases hden : b.den = 1
-  · rw [if_pos hden]
+  · rw [ite_eq_left hden]
     have hbnum : (b.num : ℚ) = b := by
       have := Rat.num_div_den b
       rw [hden, Nat.cast_one, div_one] at this
@@ -170,7 +169,7 @@ theorem rankFourDensityAt_dilatedLatticeTest (L : PositiveDefiniteIntegralLattic
     linear_combination ((L.polarRealDeterminantScale : ℝ)⁻¹ *
       ((2 * Real.pi) ^ (((n + 1 : ℕ) : ℝ) / 2) / Real.Gamma (((n + 1 : ℕ) : ℝ) / 2)) *
       Real.exp (-(2 * Real.pi * a) * (b : ℝ)) * ∏' p : Nat.Primes, L.localResidueDensity b.num p) * hr
-  · rw [if_neg hden]
+  · rw [ite_eq_right hden]
     have hbint : b ∉ (algebraMap ℤ ℚ).range := by
       rintro ⟨m, rfl⟩
       exact hden (by simp)
@@ -209,11 +208,13 @@ theorem exists_complement_representedNormTheta_latticeTest_mul_spinTamagawa_eq_r
       (RepresentedNonzeroRationalNorm.dilate _ b hkq).1 := by
     rw [hz, QuadraticMap.map_smul, hx, smul_eq_mul, RepresentedNonzeroRationalNorm.dilate_coe]
     ring
+  have hval : (realGaussianCoreDilate L hk (polarGaussianLatticeCore L a)).val = fun y ↦
+      (polarGaussianLatticeCore L a).val (rationalAdeleVectorRationalDilation ((k : ℚ))⁻¹ y) := rfl
   obtain ⟨hz0, LW, eW, instL, PL, hPL0, hL, h⟩ :=
     exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_rankFour L hs instA hPA0 hA
       hw' (RepresentedNonzeroRationalNorm.dilate _ b hkq) z hzb
       (realGaussianCoreDilate L hk (polarGaussianLatticeCore L a))
-      (fun y ↦ polarGaussianLatticeCore_nonneg L a _)
+      (fun y ↦ by simp only [hval]; exact polarGaussianLatticeCore_nonneg L a _)
   refine ⟨fun i ↦ (z i : ℚ), by rw [hzb]; exact (RepresentedNonzeroRationalNorm.dilate _ b hkq).2.1,
     LW, eW, instL, PL, hPL0, hL, ?_⟩
   have htheta : L.probabilityNormalizedFullAdelicCliffordGeneralSpinRepresentedNormTheta

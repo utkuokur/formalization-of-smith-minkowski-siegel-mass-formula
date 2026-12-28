@@ -81,8 +81,8 @@ theorem normalizedMatrix_zero_zero (P : PadicPivot p A) :
       (p : ℚ_[p]) ^ (A P.row P.col).valuation := by
   simp [normalizedMatrix, leftNormalization, pivotUnitScale, rowSwap,
     rightNormalization, colSwap, GeneralLinearGroup.coordinateUnit]
-  rw [Matrix.mul_assoc, Matrix.diagonal_mul,
-    Matrix.swap_mul_apply_left]
+  rw [Matrix.diagonal_map (map_zero _), Matrix.mul_assoc, Matrix.diagonal_mul,
+    Matrix.swap_mul_apply_left, ite_eq_left rfl]
   let x : ℚ_[p] := A P.row P.col
   let u : ℤ_[p]ˣ := Padic.integralUnitPart p x P.ne_zero
   have hfactor :

@@ -24,7 +24,7 @@ theorem fraction_dedekindZeta_residue_eq (hD : b^2-4*a*c<0) :
       (2*Real.pi*(Nat.card (ClassGroup (NumberField.RingOfIntegers E)) : ℝ)) /
         ((Nat.card (NumberField.RingOfIntegers E)ˣ : ℝ)*
           Real.sqrt |(NumberField.discr E : ℝ)|) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   dsimp only
   rw [NumberField.dedekindZeta_residue_def,
     fraction_nrRealPlaces_zero a b c hD,fraction_nrComplexPlaces_one a b c hD,
@@ -39,7 +39,7 @@ theorem classNumber_div_integerUnits_eq_dedekindZeta_residue (hD : b^2-4*a*c<0) 
     (Nat.card (ClassGroup (NumberField.RingOfIntegers E)) : ℝ) /
         (Nat.card (NumberField.RingOfIntegers E)ˣ : ℝ) =
       Real.sqrt |(NumberField.discr E : ℝ)|/(2*Real.pi)*NumberField.dedekindZeta_residue E := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   have hd : Real.sqrt |(NumberField.discr (FractionRing (CoefficientOrder a b c)) : ℝ)| ≠ 0 :=
     ne_of_gt (Real.sqrt_pos_of_pos (abs_pos.mpr
       (Int.cast_ne_zero.mpr (NumberField.discr_ne_zero _))))
@@ -54,10 +54,9 @@ theorem sqrt_orderDiscriminant_eq_index_mul_sqrt_fieldDiscr (hD : b^2-4*a*c<0) :
     Real.sqrt |((b^2-4*a*c : ℤ) : ℝ)| =
       (orderIndex a b c : ℝ)*
         Real.sqrt |(NumberField.discr (FractionRing (CoefficientOrder a b c)) : ℝ)| := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   have h := congrArg (fun z : ℤ => (z : ℝ))
     (order_discriminant_eq_index_sq_mul_fieldDiscr a b c hD)
-  dsimp only at h
   rw [h]
   push_cast
   rw [abs_mul,abs_sq,Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq_eq_abs,
@@ -72,7 +71,7 @@ theorem classNumber_div_orderUnits_eq_dedekindZeta_residue (hD : b^2-4*a*c<0) :
       Real.sqrt |((b^2-4*a*c : ℤ) : ℝ)|/(2*Real.pi)*NumberField.dedekindZeta_residue E *
         ∏ p ∈ (orderIndex a b c).primeFactors,
           (1-(conductorPrimeSign (NumberField.discr E) p : ℝ)/(p : ℝ)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   have h := congrArg (fun q : ℚ => (q : ℝ))
     (classNumber_div_orderUnits_eq_maximal_mul_conductor_euler_product a b c hD)
   push_cast at h
@@ -99,8 +98,8 @@ theorem ordinaryGenusMass_eq_dedekindZeta_residue (K : PositiveDefiniteIntegralL
           NumberField.dedekindZeta_residue E *
             ∏ p ∈ K.binaryOrderIndex.primeFactors,
               (1-(conductorPrimeSign (NumberField.discr E) p : ℝ)/(p : ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   dsimp only
   have h := classNumber_div_orderUnits_eq_dedekindZeta_residue _ _ _
     K.binaryDiscriminantOrder_discriminant_neg
@@ -138,13 +137,13 @@ theorem tendsto_dedekindZeta_scaled_ordinaryGenusMass (K : PositiveDefiniteInteg
           ∏ p ∈ K.binaryOrderIndex.primeFactors,
             (1-(conductorPrimeSign (NumberField.discr E) p : ℝ)/(p : ℝ)))
       (𝓝[>] 1) (𝓝 ((ordinaryGenusMass K : ℚ) : ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   dsimp only
   have hz := Complex.continuous_re.continuousAt.tendsto.comp
     (NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT
       (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)))
-  simp only [Complex.ofReal_re] at hz
+  simp only [Complex.ofReal_re,Function.comp_def] at hz
   have h := (hz.mul_const (Real.sqrt |(K.binaryPrimitiveDiscriminant : ℝ)| /
     (4*Real.pi*(Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
       ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker : ℝ)))).mul_const

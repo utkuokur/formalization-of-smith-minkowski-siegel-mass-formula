@@ -56,7 +56,7 @@ local instance pgtPadicBorelSpace (p : ℕ) [Fact p.Prime] : BorelSpace ℚ_[p] 
 /-- The presentation carries the block form to the lattice `p`-adic Gram form. -/
 theorem latticeGram_blockToAmbient (p : ℕ) [Fact p.Prime] (z : Fin (m + 1) → ℚ_[p]) :
     ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap'
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm'
         (P.blockToAmbientPadicContinuousLinearEquiv hx p z) =
       (P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p] z := by
   rw [← commutativeScalarExtensionQuadraticForm_padic_eq,
@@ -76,14 +76,14 @@ theorem blockGlue_mul_latticeGlue_eq (p : ℕ) [Fact p.Prime]
         p point₁ hpoint₁ i)
     (point₂ : ℕ → Fin n → ℚ_[p])
     (hpoint₂ : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point₂ i) ≠ 0)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point₂ i) ≠ 0)
     (tH₂ : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point₂ i)))
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point₂ i)))
     [∀ i, (tH₂ i).IsAddHaarMeasure]
     (hcover₂ : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point₂ hpoint₂ i)
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure]
     (μ₁ : Measure (Fin (m + 1) → ℚ_[p])) (μ₂ : Measure (Fin n → ℚ_[p]))
@@ -94,13 +94,13 @@ theorem blockGlue_mul_latticeGlue_eq (p : ℕ) [Fact p.Prime]
     ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchAtlasGlue
         p point₁ hpoint₁ tH₁ νs μ₁ value (Subtype.val ⁻¹' T) *
       (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
         p point₂ hpoint₂ tH₂ νs μ₂ value
           (Subtype.val ⁻¹' (P.blockToAmbientPadicContinuousLinearEquiv hx p '' T')) =
     ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchAtlasGlue
         p point₁ hpoint₁ tH₁ νs μ₁ value (Subtype.val ⁻¹' T') *
       (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
         p point₂ hpoint₂ tH₂ νs μ₂ value
           (Subtype.val ⁻¹' (P.blockToAmbientPadicContinuousLinearEquiv hx p '' T)) :=
   QuadraticMap.padicSquareBranchAtlasGlue_linearIsometry_cross p _ _

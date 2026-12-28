@@ -98,7 +98,7 @@ theorem
       simpa only [rationalCliffordGeneralSpinFullAdelicDiagonalHom,
         CliffordGeneralSpinIntrinsicPoint.mapGroupHom_apply,
         CliffordGeneralSpinIntrinsicPoint.map_cliffordUnit_coe,
-        V.cliffordCoordinateBaseChangeBasis_repr_map] using h.symm
+        V.cliffordCoordinateBaseChangeBasis_repr_map, Algebra.ofId_apply] using h.symm
     rw [hone] at hu
     have hu' : algebraMap ℚ RationalAdele
         ((V.cliffordCoordinateBaseChangeBasis ℚ).repr
@@ -111,7 +111,7 @@ theorem
         CliffordGeneralSpinIntrinsicPoint.mapGroupHom_apply,
         CliffordGeneralSpinIntrinsicPoint.map_cliffordUnit_coe,
         V.cliffordCoordinateBaseChangeBasis_repr_map, map_sub,
-        map_one] using hu
+        map_one, Algebra.ofId_apply] using hu
     exact sub_eq_zero.mp
       ((algebraMap_mem_rationalAdeleDiagonalZeroNeighborhood_iff _).mp hu')
   · rintro rfl
@@ -166,17 +166,17 @@ theorem isClosed_rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :
     IsClosed
       (V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :
         Set V.FullAdelicCliffordGeneralSpinGroup) := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  letI : T2Space V.FullAdelicCliffordGeneralSpinGroup :=
+  let : T2Space V.FullAdelicCliffordGeneralSpinGroup :=
     V.cliffordGeneralSpinIntrinsicPointT2Space RationalAdele
-  exact Subgroup.isClosed_of_discrete
+  exact Subgroup.isClosed_of_discreteTopology
 
 end RationalQuadraticSpaceMatrix

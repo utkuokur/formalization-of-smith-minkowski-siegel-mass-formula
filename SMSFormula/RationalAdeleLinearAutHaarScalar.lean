@@ -80,7 +80,7 @@ theorem nnreal_smul_coordinateHaar_injective {a b : ℝ≥0}
       b • rationalAdeleCoordinateAddHaarMeasure n) : a = b := by
   have hval := congrArg
     (fun mu : Measure (Fin n → RationalAdele) ↦ mu (rationalAdeleCoordinateStandardBlock n)) h
-  simp only [Measure.smul_apply,
+  simp only [smul_apply,
     rationalAdeleCoordinateAddHaarMeasure_standardBlock] at hval
   simpa [ENNReal.smul_def] using hval
 
@@ -110,7 +110,8 @@ theorem fullAdelicMatrixUnitHaarScalar_mul
     rw [Matrix.mulVec_mulVec]
   rw [hcomp, ← Measure.map_map (continuous_fullAdelicMatrixMulVec _).measurable
     (continuous_fullAdelicMatrixMulVec _).measurable,
-    map_fullAdelicMatrixUnit_eq_smul h, Measure.map_smul,
+    map_fullAdelicMatrixUnit_eq_smul h,
+    Measure.map_smul _ (continuous_fullAdelicMatrixMulVec _).measurable.aemeasurable,
     map_fullAdelicMatrixUnit_eq_smul g, smul_smul, mul_comm]
 
 /-- The Haar scalar is never zero. -/

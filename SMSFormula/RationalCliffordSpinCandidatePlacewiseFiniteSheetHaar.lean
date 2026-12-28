@@ -23,11 +23,10 @@ noncomputable section
 
 namespace MeasureTheory.TranslatedHomChart
 
-set_option linter.unusedSectionVars false
 
 variable {G H : Type*}
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-  [T2Space G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]
+  [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [T2Space H] [LocallyCompactSpace H] [SecondCountableTopology H]
   [MeasurableSpace H] [BorelSpace H]
@@ -51,9 +50,9 @@ theorem map_rangeRestrict_eq_two_smul_comap_of_two_sheet_local_chart
   let j : e.target → R := identityTargetToRange f e hfe
   have hj : IsOpenEmbedding j :=
     identityTargetToRange_isOpenEmbedding f e hfe hrange
-  letI : LocallyCompactSpace e.target := e.open_target.locallyCompactSpace
+  let : LocallyCompactSpace e.target := e.open_target.locallyCompactSpace
   let y0 : e.target := ⟨e 1, e.map_source hone⟩
-  letI : Nonempty e.target := ⟨y0⟩
+  let : Nonempty e.target := ⟨y0⟩
   let K0 : PositiveCompacts e.target := Classical.arbitrary _
   let K : PositiveCompacts R := K0.map j hj.continuous hj.isOpenMap
   have hKcoe : (K : Set R) = j '' (K0 : Set e.target) :=
@@ -81,7 +80,7 @@ theorem map_rangeRestrict_eq_two_smul_comap_of_two_sheet_local_chart
         exact congrArg Subtype.val
           (e.toHomeomorphSourceTarget.apply_symm_apply y)
       have hfx : f x = y.1 := by
-        simpa [j, identityTargetToRange, fR] using
+        simpa [j, identityTargetToRange, fR] using!
           (congrArg Subtype.val hfy).symm
       have hfxu : f (x * u⁻¹) = 1 := by
         rw [map_mul, map_inv, hfx, hfu]
@@ -172,10 +171,10 @@ theorem map_rangeRestrict_eq_two_smul_comap_of_two_sheet_local_chart
     · rintro ⟨w, hw, rfl⟩
       exact ⟨j w, ⟨w, hw, rfl⟩, rfl⟩
   let νR : Measure R := Measure.comap R.subtype ν
-  letI : LocallyCompactSpace R := hrange.locallyCompactSpace
-  letI : SecondCountableTopology R :=
+  let : LocallyCompactSpace R := hrange.locallyCompactSpace
+  let : SecondCountableTopology R :=
     TopologicalSpace.Subtype.secondCountableTopology _
-  letI : Measure.IsHaarMeasure νR := by
+  let : Measure.IsHaarMeasure νR := by
     dsimp [νR]
     exact Measure.IsHaarMeasure.comap
       (μ := ν) (f := R.subtype) (mH := ContinuousMul.measurableMul)
@@ -190,7 +189,7 @@ theorem map_rangeRestrict_eq_two_smul_comap_of_two_sheet_local_chart
   have hmapHaar : Measure.IsHaarMeasure (Measure.map fR μ) :=
     isHaarMeasure_map_rangeRestrict_of_two_point_local_chart
       f e hf hfe hone hrange k hk hker μ
-  letI : Measure.IsHaarMeasure (Measure.map fR μ) := hmapHaar
+  let : Measure.IsHaarMeasure (Measure.map fR μ) := hmapHaar
   have hfR : Continuous fR := continuous_induced_rng.mpr hf
   let c : NNReal := Measure.haarScalarFactor (Measure.map fR μ) νR
   have hglobal : Measure.map fR μ = c • νR :=
@@ -213,8 +212,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 3000000
 
 noncomputable local instance placewiseFiniteSheetRealSOMeasurableSpace :
     MeasurableSpace (V.specialOrthogonalMatrixGroup ℝ) := borel _
@@ -357,7 +354,6 @@ local instance placewiseFiniteSheetPadicCarrierBorelSpace
     (p : ℕ) [Fact (Nat.Prime p)] :
     BorelSpace (V.specialOrthogonalMatrixGroup ℚ_[p]) := ⟨rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- At the real place, the glued Spin measure pushes to twice the fixed
 differential measure on the actual image. -/
 theorem map_realCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure :
@@ -365,10 +361,10 @@ theorem map_realCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure 
         V.realCliffordSpinCandidateToSpecialOrthogonalHom.rangeRestrict
         V.realCliffordSpinCandidateChartGluedMeasure =
       (2 : NNReal) • V.realCliffordSpinCandidateImageDifferentialMeasure := by
-  letI : Measure.IsHaarMeasure V.realCliffordSpinCandidateChartGluedMeasure :=
+  let : Measure.IsHaarMeasure V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
-    V.realInvariantDifferentialGroupMeasure_isHaarMeasure
+  let ν : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  let : Measure.IsHaarMeasure ν := V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   exact
     MeasureTheory.TranslatedHomChart.map_rangeRestrict_eq_two_smul_comap_of_two_sheet_local_chart
       (G := V.RealCliffordSpinCandidateGroup) (H := V.RealSpecialOrthogonalGroup)
@@ -382,11 +378,9 @@ theorem map_realCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure 
       (V.cliffordSpinCandidateNegOnePoint_mem_ker ℝ)
       (V.cliffordSpinCandidateNegOnePoint_ne_one ℝ)
       (V.eq_one_or_cliffordSpinCandidateNegOnePoint_of_pointMap_eq_one ℝ)
-      V.realCliffordSpinCandidateChartGluedMeasure
-      V.realInvariantDifferentialGroupMeasure
+      V.realCliffordSpinCandidateChartGluedMeasure ν
       V.map_realCliffordSpinCandidateChartGluedMeasure_restrict_identitySource
 
-set_option backward.isDefEq.respectTransparency false in
 /-- At every p-adic place, the glued Spin measure pushes to twice the fixed
 differential measure on the actual image. -/
 theorem map_padicCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure
@@ -395,11 +389,12 @@ theorem map_padicCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure
         (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]).rangeRestrict
         (V.padicCliffordSpinCandidateChartGluedMeasure p) =
       (2 : NNReal) • V.padicCliffordSpinCandidateImageDifferentialMeasure p := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordSpinCandidateChartGluedMeasure p) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
-    V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
+  let ν : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let : Measure.IsHaarMeasure ν := V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   exact
     MeasureTheory.TranslatedHomChart.map_rangeRestrict_eq_two_smul_comap_of_two_sheet_local_chart
       (G := V.PadicCliffordSpinCandidateGroup p)
@@ -414,8 +409,7 @@ theorem map_padicCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure
       (V.cliffordSpinCandidateNegOnePoint_mem_ker ℚ_[p])
       (V.cliffordSpinCandidateNegOnePoint_ne_one ℚ_[p])
       (V.eq_one_or_cliffordSpinCandidateNegOnePoint_of_pointMap_eq_one ℚ_[p])
-      (V.padicCliffordSpinCandidateChartGluedMeasure p)
-      (V.padicInvariantDifferentialGroupMeasure p)
+      (V.padicCliffordSpinCandidateChartGluedMeasure p) ν
       (V.map_padicCliffordSpinCandidateChartGluedMeasure_restrict_identitySource_atPrime p)
 
 end RationalQuadraticSpaceMatrix

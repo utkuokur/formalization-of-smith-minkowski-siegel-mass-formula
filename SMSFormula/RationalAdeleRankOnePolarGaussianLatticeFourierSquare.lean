@@ -85,7 +85,7 @@ theorem realCoordinate_fourierIntegral_iterate_two_eq_reflection
   rw [hbridge]
   have hw := congrFun hinversion (WithLp.toLp 2 (-w))
   rw [Real.fourierInv_eq_fourier_neg] at hw
-  simpa using hw
+  simpa [fE] using hw
 
 theorem realCoordinateGaussianFourierProduct_eq_const_mul
     (d : ℕ) (b : ℂ) :
@@ -145,7 +145,7 @@ private theorem integrable_comp_invertible_realMatrix
     (Matrix.toLin' M).continuous_of_finiteDimensional.measurable.aemeasurable
   have hcomp :=
     (integrable_map_measure hgmap.aestronglyMeasurable hmeas).mp hgmap
-  simpa only [Matrix.toLin'_apply] using hcomp
+  simpa only [Function.comp_def, Matrix.toLin'_apply] using hcomp
 
 private theorem integrable_polarReal_fourierIntegral_gaussian_of_pos
     {a : ℝ} (ha : 0 < a) (L : PositiveDefiniteIntegralLattice n) :
@@ -194,7 +194,7 @@ private theorem rationalAdeleCoordinate_fourierIntegral_realFiniteProduct
           (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateFourierChar n)
           (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure n)
           gf (rationalAdeleVectorFinitePart n w) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [RationalQuadraticSpaceMatrix.rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance

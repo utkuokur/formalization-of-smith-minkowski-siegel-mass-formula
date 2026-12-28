@@ -15,6 +15,8 @@ The kernel is one residue layer, of cardinal `2 ^ d`; the range has cardinal
 `v₂(pairingDeterminant) = 0`, where the range is the zero subgroup.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -199,7 +201,7 @@ theorem
         L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicDeterminantLossTwo.range ↔
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDeterminantLossRestriction
         2 y.1 = 0 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let m :=
     L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueLevel
       2

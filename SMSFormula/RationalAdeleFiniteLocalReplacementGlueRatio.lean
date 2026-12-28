@@ -37,11 +37,11 @@ local instance grPadicBorelSpace (p : ℕ) [Fact p.Prime] : BorelSpace ℚ_[p] :
 
 /-- A matrix quadratic map over `ℚ_p` is continuous. -/
 theorem continuous_toQuadraticMap'_padic {p : ℕ} [Fact p.Prime] (G : Matrix (Fin n) (Fin n) ℚ_[p]) :
-    Continuous (G.toQuadraticMap') := by
-  have h : ∀ v, G.toQuadraticMap' v = v ⬝ᵥ (G *ᵥ v) := fun v ↦ by
-    simp [Matrix.toQuadraticMap', Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
+    Continuous (G.toQuadraticForm') := by
+  have h : ∀ v, G.toQuadraticForm' v = v ⬝ᵥ (G *ᵥ v) := fun v ↦ by
+    simp [Matrix.toQuadraticForm', Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
       Matrix.toLinearMap₂'_apply']
-  rw [show ⇑(G.toQuadraticMap') = fun v ↦ v ⬝ᵥ (G *ᵥ v) from funext h]
+  rw [show ⇑(G.toQuadraticForm') = fun v ↦ v ⬝ᵥ (G *ᵥ v) from funext h]
   unfold dotProduct Matrix.mulVec dotProduct
   fun_prop
 
@@ -51,21 +51,21 @@ theorem exists_localGlueRatio (L : PositiveDefiniteIntegralLattice n) (M : ℤ) 
     {p : ℕ} [Fact p.Prime] (hpP : p ∈ P)
     (hrep : ∃ u : Fin n → ℚ_[p], ‖u‖ ≤ 1 ∧
       ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' u = (((M : ℤ) : ℤ_[p]) : ℚ_[p])) :
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' u = (((M : ℤ) : ℤ_[p]) : ℚ_[p])) :
     ∃ gF gR : ℝ≥0∞, gF ≠ 0 ∧ gF ≠ ⊤ ∧
       (∀ᶠ v : ℕ in atTop, (L.restrictedResidueCount M P e R (p ^ v) : ℝ≥0∞) * gF =
         (L.fullResidueCount M (p ^ v) : ℝ≥0∞) * gR) ∧
       ∀ᶠ v : ℕ in atTop, L.fullResidueCount M (p ^ v) ≠ 0 := by
   set G := (L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
     (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p]) with hG
-  set Q := G.toQuadraticMap' with hQ
+  set Q := G.toQuadraticForm' with hQ
   set value : ℚ_[p] := (((M : ℤ) : ℤ_[p]) : ℚ_[p]) with hvalue
   have hv0 : value ≠ 0 := by rw [hvalue, PadicInt.coe_intCast]; exact_mod_cast hM
   obtain ⟨u, hu1, hu⟩ := hrep
   obtain ⟨point, hpoint, hcover⟩ := Q.exists_padicSquareBranchAtlas_cover p
     ⟨u, by rw [hu]; exact hv0⟩
   let tH : ∀ i, Measure (Q.anisotropicOrthogonal (point i)) := fun _ ↦ Measure.addHaar
-  haveI : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
+  have : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
   let νs : Measure ℚ_[p] := Measure.addHaar
   let νv : Measure (Fin n → ℚ_[p]) := Measure.addHaar
   obtain ⟨B₀, hB₀o, hMB₀, hB₀⟩ := Q.exists_isOpen_padicSquareBranchAtlasGlue_integralPoints_mul p
@@ -116,7 +116,7 @@ theorem exists_localGlueRatio_family (L : PositiveDefiniteIntegralLattice n) (M 
     (hrep : ∀ p (hp : p ∈ P), haveI : Fact p.Prime := ⟨(hP p hp).1⟩;
       ∃ u : Fin n → ℚ_[p], ‖u‖ ≤ 1 ∧
         ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' u =
+          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' u =
             (((M : ℤ) : ℤ_[p]) : ℚ_[p])) :
     ∃ gF gR : ℕ → ℝ≥0∞, (∀ p ∈ P, gF p ≠ 0) ∧ (∀ p ∈ P, gF p ≠ ⊤) ∧
       (∀ p ∈ P, ∀ᶠ v : ℕ in atTop, (L.restrictedResidueCount M P e R (p ^ v) : ℝ≥0∞) * gF p =
@@ -128,7 +128,7 @@ theorem exists_localGlueRatio_family (L : PositiveDefiniteIntegralLattice n) (M 
       ∀ᶠ v : ℕ in atTop, L.fullResidueCount M (p ^ v) ≠ 0 := by
     intro p
     by_cases hp : p ∈ P
-    · haveI : Fact p.Prime := ⟨(hP p hp).1⟩
+    · have : Fact p.Prime := ⟨(hP p hp).1⟩
       obtain ⟨gF, gR, h1, h2, h3, h4⟩ := L.exists_localGlueRatio M hM P e R hP hp (hrep p hp)
       exact ⟨gF, gR, fun _ ↦ ⟨h1, h2, h3, h4⟩⟩
     · exact ⟨1, 1, fun h ↦ (hp h).elim⟩
@@ -145,7 +145,7 @@ theorem exists_finiteLocalValueDensity_localRestriction_eq_mul (L : PositiveDefi
     (hrep : ∀ p (hp : p ∈ P), haveI : Fact p.Prime := ⟨(hP p hp).1⟩;
       ∃ u : Fin n → ℚ_[p], ‖u‖ ≤ 1 ∧
         ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' u =
+          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' u =
             (((M : ℤ) : ℤ_[p]) : ℚ_[p])) :
     ∃ gF gR : ℕ → ℝ≥0∞, (∀ p ∈ P, gF p ≠ 0) ∧ (∀ p ∈ P, gF p ≠ ⊤) ∧
       (∀ p ∈ P, ∀ᶠ v : ℕ in atTop, (L.restrictedResidueCount M P e R (p ^ v) : ℝ≥0∞) * gF p =

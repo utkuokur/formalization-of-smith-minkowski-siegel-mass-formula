@@ -22,6 +22,8 @@ No claim is made here that the forward image is orthogonal or determinant
 one, and no p-adic group chart or group measure is constructed.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix

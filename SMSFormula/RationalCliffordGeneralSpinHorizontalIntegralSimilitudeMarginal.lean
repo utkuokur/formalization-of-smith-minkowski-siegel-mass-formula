@@ -34,8 +34,6 @@ local instance horizontalIntegralSimilitudeMarginalDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-- Similitude on the displayed integral horizontal `GSpin` subgroup, with
 codomain the literal p-adic integral-unit subgroup. -/
@@ -99,12 +97,12 @@ private noncomputable instance
     Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v) := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure p
-  letI : MeasurableMul (V.HeightOnePadicCliffordGeneralSpinGroup v.1) :=
+  let : MeasurableMul (V.HeightOnePadicCliffordGeneralSpinGroup v.1) :=
     ContinuousMul.measurableMul
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalIntegralFactorMeasure S v) := by
     unfold padicCliffordGeneralSpinHorizontalIntegralFactorMeasure
     exact Measure.IsHaarMeasure.comap
@@ -125,10 +123,10 @@ private noncomputable instance
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Measure.IsHaarMeasure (rationalPadicIdeleIntegralFactorMeasure v) := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (rationalPadicIdeleDifferentialHaarMeasure v) :=
     rationalPadicIdeleDifferentialHaarMeasure_isHaarMeasure v
-  letI : MeasurableMul ℚ_[p]ˣ := ContinuousMul.measurableMul
+  let : MeasurableMul ℚ_[p]ˣ := ContinuousMul.measurableMul
   unfold rationalPadicIdeleIntegralFactorMeasure
   exact Measure.IsHaarMeasure.comap
     (μ := rationalPadicIdeleDifferentialHaarMeasure v)
@@ -220,7 +218,7 @@ theorem measurable_cliffordGeneralSpinHorizontalIntegralTailSimilitude
     (L : PositiveDefiniteIntegralLattice (r + 2))
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (L.cliffordGeneralSpinHorizontalIntegralTailSimilitude S) := by
-  exact measurable_pi_lambda _ fun v ↦
+  exact Measurable.of_eval fun v ↦
     (L.rationalQuadraticSpaceMatrix.continuous_padicCliffordGeneralSpinHorizontalIntegralSimilitude
       S v).measurable.comp (measurable_pi_apply v)
 
@@ -245,7 +243,7 @@ theorem map_cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_similitud
         (S ∪
           L.rationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalIntegralBadPlaces) := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v) :=
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability S v

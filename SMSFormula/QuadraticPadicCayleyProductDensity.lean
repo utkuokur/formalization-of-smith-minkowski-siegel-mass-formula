@@ -3,6 +3,8 @@ import SMSFormula.QuadraticPadicCayleyProductTangent
 /-! Full density comparison on the derivative of the actual supplied product.
 All densities, the rational form ratio and transverse Jacobian remain explicit.
 No injectivity or integrated measure comparison is asserted. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 open scoped ENNReal NNReal Matrix.Norms.Operator Topology
@@ -41,8 +43,21 @@ theorem lastCayleyProduct_density (v : Fin n → E) :
           (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha)
           (fun j ↦ D (0,v j))‖₊ : ℝ≥0∞) := by
   dsimp only
-  simp_rw [W.lastCayleyProductIntrinsicDerivative_vertical]
-  exact W.lastCayley_density_lower_chart_arbitrary a ha p X hX Y hY _
+  have hfun : (fun i ↦ W.lastCayleyProductIntrinsicDerivative a ha p S dS z hS hSO Y hY X hX hproduct
+      (skewAdjointScalarExtensionFinBasis (K := ℚ_[p]) W.pairingMatrix i, 0)) =
+      fun i ↦ skewAdjointPadicCayleyLeftTrivializedInverse
+        (W.nonisotropicLastExtension a ha).pairingMatrix p X
+        (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]
+          (skewAdjointPadicCayleyLeftTrivializedEndomorphism W.pairingMatrix p Y hY
+            (skewAdjointScalarExtensionFinBasis (K := ℚ_[p]) W.pairingMatrix i))) :=
+    funext fun i ↦ W.lastCayleyProductIntrinsicDerivative_vertical a ha p S dS z hS hSO Y hY X hX
+      hproduct _
+  exact (congrArg (fun f ↦ skewAdjointPadicCayleySourceDifferentialDensityENNReal p (n+1)
+      (W.nonisotropicLastExtension a ha).pairingMatrix ⟨X,hX⟩ *
+      (‖W.lastOrbitGroupForm a ha ℚ_[p] (Sum.elim f (fun j ↦
+        W.lastCayleyProductIntrinsicDerivative a ha p S dS z hS hSO Y hY X hX hproduct (0,v j)))‖₊ :
+          ℝ≥0∞)) hfun).trans
+    (W.lastCayley_density_lower_chart_arbitrary a ha p X hX Y hY _)
 
 /-- On the graph overlap, the transverse factor is the determinant of
 lower coordinates of dS applied to the fixed vector, with the full relative
@@ -84,20 +99,20 @@ theorem lastCayleyProduct_frame_ne_zero (v : Fin n → E)
       (mul_ne_zero (mul_ne_zero (by norm_num) ((map_ne_zero _).mpr ha)) hs)) hv
   have hl : skewAdjointPadicCayleySourceDifferentialDensityENNReal p n W.pairingMatrix ⟨Y,hY⟩ ≠ 0 := by
     rw [W.cayleySourceDensity_eq_det p Y hY]
-    exact_mod_cast nnnorm_ne_zero_iff.mpr
+    exact_mod_cast nnNorm_ne_zero_iff.mpr
       (det_skewAdjointPadicCayleyLeftTrivializedEndomorphism_ne_zero W.pairingMatrix p W.form_det_ne_zero Y hY)
   have hg : (‖W.lastOrbitGaugeRatio a ha ℚ_[p]‖₊ : ℝ≥0∞) ≠ 0 := by
-    exact_mod_cast nnnorm_ne_zero_iff.mpr (W.lastOrbitGaugeRatio_ne_zero a ha ℚ_[p])
+    exact_mod_cast nnNorm_ne_zero_iff.mpr (W.lastOrbitGaugeRatio_ne_zero a ha ℚ_[p])
   have hf : (‖(W.nonisotropicLastExtension a ha).cayleyOrbitRelativeTopForm p X hX
       lastCoordinateVector
       (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha)
       (fun j ↦ D (0,v j))‖₊ : ℝ≥0∞) ≠ 0 := by
-    exact_mod_cast nnnorm_ne_zero_iff.mpr hr
+    exact_mod_cast nnNorm_ne_zero_iff.mpr hr
   have hd := W.lastCayleyProduct_density a ha p S dS z hS hSO Y hY X hX hproduct v
   intro hz
   change _ * (‖W.lastOrbitGroupForm a ha ℚ_[p] _‖₊ : ℝ≥0∞) = _ at hd
   rw [hz] at hd
-  simp only [nnnorm_zero, ENNReal.coe_zero, mul_zero] at hd
+  simp only [nnNorm_zero, ENNReal.coe_zero, mul_zero] at hd
   exact (mul_ne_zero (mul_ne_zero hg hl) hf) hd.symm
 
 /-- The product determinant law on a supplied square-branch overlap.

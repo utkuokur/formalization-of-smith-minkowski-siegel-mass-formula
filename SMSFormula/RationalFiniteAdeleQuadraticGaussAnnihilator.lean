@@ -57,7 +57,7 @@ local instance rationalFiniteAdeleCoordinateAddHaarMeasure_isAddLeftInvariant
     (d : ℕ) :
     Measure.IsAddLeftInvariant
       (rationalFiniteAdeleCoordinateAddHaarMeasure d) := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   refine ⟨fun z => ?_⟩
   change Measure.map (fun x => z + x)
@@ -301,7 +301,6 @@ private theorem integrable_quadraticPhase_autocorrelation
   simpa [mul_assoc, mul_comm, mul_left_comm] using
     hbase.bdd_mul hphase hbound
 
-set_option synthInstance.maxHeartbeats 100000
 
 /-- The average of the exact autocorrelation kernel is the squared norm of
 the original finite quadratic Gauss integral. -/
@@ -319,9 +318,9 @@ theorem integral_integral_quadraticPhase_translate_mul_inv
         V.rationalFiniteAdeleQuadraticGaussIntegral t := by
   let μ := rationalFiniteAdeleCoordinateAddHaarMeasure n
   let G := V.rationalFiniteAdeleQuadraticGaussIntegral t
-  letI : ∀ _ : Fin n, SigmaFinite rationalFiniteAdeleAddHaarMeasure :=
+  let : ∀ _ : Fin n, SigmaFinite rationalFiniteAdeleAddHaarMeasure :=
     fun _ => rationalFiniteAdeleAddHaarMeasure_sigmaFinite
-  letI : SFinite μ := by
+  let : SFinite μ := by
     dsimp [μ]
     unfold rationalFiniteAdeleCoordinateAddHaarMeasure
     infer_instance
@@ -332,7 +331,7 @@ theorem integral_integral_quadraticPhase_translate_mul_inv
           (V.rationalFiniteAdeleQuadraticPhase t x)⁻¹ : Circle) : ℂ) *
         rationalFiniteAdeleVectorIntegralIndicator x
   have hint : Integrable (Function.uncurry h) (μ.prod μ) := by
-    simpa [h, μ] using V.integrable_quadraticPhase_autocorrelation t
+    exact V.integrable_quadraticPhase_autocorrelation t
   have hinner : ∀ x : Fin n → RationalFiniteAdele,
       (∫ z : Fin n → RationalFiniteAdele, h z x ∂μ) =
         G * (((V.rationalFiniteAdeleQuadraticPhase t x)⁻¹ : Circle) : ℂ) *

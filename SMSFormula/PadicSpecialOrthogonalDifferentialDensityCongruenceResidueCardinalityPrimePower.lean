@@ -17,6 +17,8 @@ This module proves only equivalences with that identity.  It does not assert
 the identity or construct a map between the finite carriers.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -88,7 +90,7 @@ theorem
           associatedBilinearDualQuotientCount L q.1
             (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
               q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   have hq0 : (q.1 : ℝ≥0∞) ≠ 0 := by exact_mod_cast q.2.ne_zero
   have hqtop (m : ℕ) : (q.1 : ℝ≥0∞) ^ m ≠ ⊤ := ENNReal.pow_ne_top (ENNReal.natCast_ne_top q.1)
   rw [Matrix.nnnorm_two_padic_eq_one_of_ne_two q.1 hq2, ENNReal.coe_one,
@@ -122,7 +124,7 @@ theorem
           associatedBilinearDualQuotientCount L q.1
             (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
               q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_densityResidueCardinality
       q hq2,
@@ -154,7 +156,7 @@ theorem
           associatedBilinearDualQuotientCount L q.1
             (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
               q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_densityResidueCardinalityPrimePower
       q hq2,

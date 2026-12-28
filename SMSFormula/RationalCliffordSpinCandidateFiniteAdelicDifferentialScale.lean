@@ -37,8 +37,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 local instance finiteAdelicSpinDifferentialScaleDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -244,29 +242,29 @@ theorem
             (V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure
               v.1).restrict
                 {g | V.HeightOnePadicCliffordSpinCandidateIsIntegral v.1 g}) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite
       S
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability
       S
-  letI : IsZeroOrProbabilityMeasure
+  let : IsZeroOrProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by
     infer_instance
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     IsZeroOrProbabilityMeasure.toIsFiniteMeasure _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     IsFiniteMeasure.toSigmaFinite _
@@ -301,7 +299,9 @@ theorem
           (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
             S)) := by
   rw [finiteAdelicCliffordSpinCandidateAdmissibleCoherentMixedPrincipalBlockCylinderMeasure,
-    Measure.map_smul,
+    Measure.map_smul _
+      (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailMixedHomeomorph
+        S).symm.measurable.aemeasurable,
     V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure_map_symm]
   rfl
 
@@ -364,7 +364,11 @@ theorem
                   {g | V.HeightOnePadicCliffordSpinCandidateIsIntegral
                     v.1 g})) := by
   rw [V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_block_source S,
-    Measure.map_smul]
+    Measure.map_smul
+      (f := V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailAmbientInclusion S) _
+      (measurable_id.prodMap
+        (V.continuous_finiteAdelicCliffordSpinCandidateAdmissibleIntegralTailInclusion
+          S).measurable).aemeasurable]
   rw [show
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
           S).prod

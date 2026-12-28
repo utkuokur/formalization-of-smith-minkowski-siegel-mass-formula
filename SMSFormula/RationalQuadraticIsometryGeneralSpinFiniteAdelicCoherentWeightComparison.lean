@@ -18,8 +18,6 @@ open scoped ENNReal NNReal
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -71,7 +69,9 @@ theorem coherentRestrictedBlockWeight_mul_modulus_eq_finiteHaarScalar_mul
     calc
       (wB * q) • μA = wB • (q • μA) := by rw [smul_smul]
       _ = wB • Measure.map F μB := by rw [hunweighted]
-      _ = Measure.map F (wB • μB) := by rw [Measure.map_smul]
+      _ = Measure.map F (wB • μB) := by
+        rw [Measure.map_smul]
+        exact (map_continuous F).measurable.aemeasurable
       _ = Measure.map F (HB.restrict B) := by rw [hB]
       _ = c • HA.restrict A := hglobal
       _ = c • (wA • μA) := by rw [hA]

@@ -39,7 +39,6 @@ variable (L : Type) [Field L] [CharZero L] [Algebra ℚ L]
 abbrev RationalRelativeAlgebraicClosure :=
   algebraicClosure ℚ (AlgebraicClosure L)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A chosen comparison of the two algebraic closures of `Q`. -/
 noncomputable def rationalClosureEquivRelativeClosure :
     AlgebraicClosure ℚ ≃ₐ[ℚ] RationalRelativeAlgebraicClosure L :=
@@ -108,7 +107,6 @@ noncomputable def localToRationalAbsoluteGaloisHom :
     apply Subtype.ext
     rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The relative-closure restriction homomorphism is continuous for the two
 Krull topologies. -/
 theorem localToRationalAbsoluteGaloisHom_continuous :
@@ -131,7 +129,7 @@ theorem localToRationalAbsoluteGaloisHom_continuous :
   have hSIntegral : ∀ x ∈ S, IsIntegral L x := by
     intro x hx
     exact Algebra.IsIntegral.isIntegral x
-  letI : FiniteDimensional L ELocal :=
+  let : FiniteDimensional L ELocal :=
     IntermediateField.finiteDimensional_adjoin hSIntegral
   apply mem_nhds_iff.mpr
   let U : Set (Field.absoluteGaloisGroup L) :=
@@ -244,13 +242,13 @@ theorem rationalQuadraticRoot_action_eq_if (a : ℚˣ)
       if quadraticCharacter ℚ a (Additive.ofMul σ) = 0 then
         quadraticRoot ℚ a else -quadraticRoot ℚ a := by
   by_cases hσ : quadraticCharacter ℚ a (Additive.ofMul σ) = 0
-  · rw [if_pos hσ]
+  · rw [ite_eq_left hσ]
     by_cases hfix : absoluteGaloisAlgEquiv ℚ σ (quadraticRoot ℚ a) =
         quadraticRoot ℚ a
     · exact hfix
     · change quadraticCharacterValue ℚ a σ = 0 at hσ
       simp [quadraticCharacterValue, hfix] at hσ
-  · rw [if_neg hσ]
+  · rw [ite_eq_right hσ]
     rcases absoluteGalois_quadraticRoot_eq_or_eq_neg ℚ a σ with h | h
     · exfalso
       apply hσ
@@ -382,8 +380,6 @@ theorem rationalMuTwoContinuousH1_eq_zero_of_local_eq_zero
   have hcreal : Rat.rationalSquareClassToReal c = 1 := by
     change Rat.squareClassMap (algebraMap ℚ ℝ) c = 1
     apply quadraticKummerHom_injective ℝ
-    change quadraticKummerHom ℝ (Rat.squareClassMap (algebraMap ℚ ℝ) c) =
-      quadraticKummerHom ℝ 1
     rw [map_one, ← quadraticKummerHom_squareClassMap ℝ c, hc]
     change Multiplicative.ofAdd (rationalMuTwoContinuousH1ToReal χ) =
       Multiplicative.ofAdd 0
@@ -393,9 +389,6 @@ theorem rationalMuTwoContinuousH1_eq_zero_of_local_eq_zero
     intro p hp
     change Rat.squareClassMap (algebraMap ℚ ℚ_[p]) c = 1
     apply quadraticKummerHom_injective ℚ_[p]
-    change quadraticKummerHom ℚ_[p]
-        (Rat.squareClassMap (algebraMap ℚ ℚ_[p]) c) =
-      quadraticKummerHom ℚ_[p] 1
     rw [map_one, ← quadraticKummerHom_squareClassMap ℚ_[p] c, hc]
     change Multiplicative.ofAdd (rationalMuTwoContinuousH1ToPadic p χ) =
       Multiplicative.ofAdd 0

@@ -31,7 +31,7 @@ theorem isLocallyFiniteMeasure_of_comap_indexed_open_cover
   refine ⟨fun x => ?_⟩
   obtain ⟨i, hxi⟩ := hcover x
   let x' : s i := ⟨x, hxi⟩
-  letI := hfinite i
+  let := hfinite i
   obtain ⟨U, hxU, hU, hμU⟩ :=
     (Measure.comap (Subtype.val : s i → X) μ).exists_isOpen_measure_lt_top x'
   refine ⟨Subtype.val '' U, ((hs i).isOpenEmbedding_subtypeVal.isOpenMap U hU).mem_nhds
@@ -48,7 +48,7 @@ theorem isOpenPosMeasure_of_comap_indexed_open_cover
   refine ⟨fun U hU hUne => ?_⟩
   obtain ⟨x, hxU⟩ := hUne
   obtain ⟨i, hxi⟩ := hcover x
-  letI := hpos i
+  let := hpos i
   let V : Set (s i) := Subtype.val ⁻¹' U
   have hV : IsOpen V := hU.preimage continuous_subtype_val
   have hVne : V.Nonempty := ⟨⟨x, hxi⟩, hxU⟩

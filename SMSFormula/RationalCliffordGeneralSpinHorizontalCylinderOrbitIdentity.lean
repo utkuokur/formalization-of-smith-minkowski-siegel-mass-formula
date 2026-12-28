@@ -28,8 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance cylOrbitARestrictedDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=

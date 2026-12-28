@@ -4,6 +4,8 @@ import SMSFormula.SpecialOrthogonalRealCongruenceOverlapAmbientCoordinate
 # Target-coordinate facts for the ambient real congruence overlap
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

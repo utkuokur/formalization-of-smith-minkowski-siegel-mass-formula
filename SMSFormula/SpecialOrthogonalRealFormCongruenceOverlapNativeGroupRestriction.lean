@@ -8,6 +8,8 @@ the exact common group overlap.  Global differential-Haar recovery is left to
 a subsequent layer.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

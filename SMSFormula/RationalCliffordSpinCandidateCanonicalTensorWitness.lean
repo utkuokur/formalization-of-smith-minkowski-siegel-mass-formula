@@ -16,14 +16,10 @@ the only remaining input in the specialized rank-two route to flatness.
 -/
 noncomputable section
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 open RationalTamagawa
 
 namespace RationalQuadraticSpaceMatrix
-
-set_option backward.isDefEq.respectTransparency false
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
@@ -70,7 +66,7 @@ def ctAction : V.cliffordSpinCandidateCoordinateRing →ₐ[
   map_zero' := V.ctActionQ.map_zero'
   map_add' := V.ctActionQ.map_add'
   commutes' a := by
-    letI : Group (V.specialOrthogonalCoordinateRing →ₐ[ℚ] V.CT) :=
+    let : Group (V.specialOrthogonalCoordinateRing →ₐ[ℚ] V.CT) :=
       V.specialOrthogonalCoordinateAlgHomGroup V.CT
     let x : V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT :=
       Algebra.TensorProduct.includeLeft (R := ℚ) (S := ℚ)
@@ -221,7 +217,7 @@ def canInv : V.CT →ₐ[ℚ] V.CS :=
     (muTwoPointOfRoot V.csTorsorInverse.2)
 
 theorem csTorsorInverse_fst : V.csTorsorInverse.1 = V.csLeftQ := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.CS
   have h := congrArg (fun p => p.1.1)
     ((V.cliffordSpinCandidateCoordinateTorsorMulEquiv V.CS).apply_symm_apply
@@ -231,7 +227,7 @@ theorem csTorsorInverse_fst : V.csTorsorInverse.1 = V.csLeftQ := by
 theorem csTorsorInverse_snd :
     (V.cliffordSpinCandidateCoordinateTorsorMulEquiv V.CS
       V.csTorsorInverse).1.2 = V.csRightQ := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.CS
   exact congrArg (fun point => point.1.2)
     ((V.cliffordSpinCandidateCoordinateTorsorMulEquiv V.CS).apply_symm_apply
@@ -263,9 +259,9 @@ theorem canQ_csTorsorInverse_pair :
       (A := V.cliffordSpinCandidateCoordinateRing)
       (B := RationalMuTwoCoordinateRing) :
         V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT), V.ctRoot) := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.CS
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT) :=
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.CT
   apply (V.cliffordSpinCandidateCoordinateTorsorMulEquiv V.CT).injective
   change V.cliffordSpinCandidateCoordinateTorsorMulEquiv V.CT
@@ -302,7 +298,7 @@ theorem canQ_comp_canInv : V.canQ.comp V.canInv = AlgHom.id ℚ V.CT := by
         (Algebra.TensorProduct.includeRight (R := ℚ)
           (A := V.cliffordSpinCandidateCoordinateRing)
           (B := RationalMuTwoCoordinateRing))
-    apply AddMonoidAlgebra.algHom_ext'
+    refine AddMonoidAlgebra.algHom_ext' ?_ (Subsingleton.elim _ _)
     apply MonoidHom.ext
     intro g
     simp only [MonoidHom.comp_apply, AddMonoidAlgebra.of_apply]
@@ -318,7 +314,7 @@ theorem canQ_comp_canInv : V.canQ.comp V.canInv = AlgHom.id ℚ V.CT := by
           (B := RationalMuTwoCoordinateRing))
             (AddMonoidAlgebra.single g 1)
       have hg : g = 0 ∨ g = 1 := by
-        fin_cases g <;> simp
+        revert g; decide
       rcases hg with rfl | rfl
       · simp [canInv, muTwoPointOfRoot, muTwoCyclicHom]
         rw [← AddMonoidAlgebra.one_def, ← Algebra.TensorProduct.one_def]
@@ -360,9 +356,9 @@ theorem ctEval_comp_ctActionQ
       (V.cliffordSpinCandidateCoordinateTorsorMulEquiv
         V.cliffordSpinCandidateCoordinateRing
         (AlgHom.id ℚ V.cliffordSpinCandidateCoordinateRing, z)).1.2 := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT) :=
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.CT
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
       V.cliffordSpinCandidateCoordinateRing) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup
       V.cliffordSpinCandidateCoordinateRing
@@ -395,18 +391,13 @@ theorem ctEval_one_comp_ctActionQ :
     (V.ctEval (1 : rootsOfUnity 2 V.cliffordSpinCandidateCoordinateRing)
       ).comp V.ctActionQ =
       AlgHom.id ℚ V.cliffordSpinCandidateCoordinateRing := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
       V.cliffordSpinCandidateCoordinateRing) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup
       V.cliffordSpinCandidateCoordinateRing
   rw [V.ctEval_comp_ctActionQ]
   simp [cliffordSpinCandidateCoordinateTorsorMulEquiv,
     MonoidHom.centralKernelTorsorMulEquiv]
-  exact @mul_one
-    (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.cliffordSpinCandidateCoordinateRing)
-    (V.cliffordSpinCandidateCoordinateAlgHomGroup
-      V.cliffordSpinCandidateCoordinateRing).toMulOneClass
-    (AlgHom.id ℚ V.cliffordSpinCandidateCoordinateRing)
 
 theorem ctEval_negOne_comp_ctActionQ :
     (V.ctEval (negOneRootOfUnity V.cliffordSpinCandidateCoordinateRing)

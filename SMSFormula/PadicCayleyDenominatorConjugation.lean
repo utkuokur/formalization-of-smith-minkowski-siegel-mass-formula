@@ -13,6 +13,8 @@ This file does not compute a determinant or determinant norm, pull back a
 determinant form, transport a measure, or glue charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology
@@ -198,7 +200,7 @@ noncomputable def skewAdjointPadicSkewSymmetricContinuousLinearEquiv
   let e : (skewAdjointMatricesLieSubalgebra
           (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule ≃ₗ[ℚ_[p]]
         skewSymmetricMatricesSubmodule (R := ℚ_[p]) (ι := ι) := by
-    refine LinearEquiv.ofLinear
+    refine LinearEquiv.ofLinearMap
       (skewAdjointPadicToSkewSymmetricLinearMap p F hF)
       (skewSymmetricPadicToSkewAdjointLinearMap p F hF hdet) ?_ ?_
     · apply LinearMap.ext

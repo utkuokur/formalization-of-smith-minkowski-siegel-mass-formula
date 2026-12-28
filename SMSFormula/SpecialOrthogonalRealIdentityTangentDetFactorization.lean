@@ -14,6 +14,8 @@ Consequently, the absolute fixed-basis split determinant is the ratio of the
 consecutive fixed-to-elementary rational comparison determinants.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator
 
 noncomputable section
@@ -97,7 +99,9 @@ theorem identitySpecialOrthogonalFixedTangentBasis_det_elementaryDirect
   rw [identitySpecialOrthogonalElementaryLiteralRealFinBasis,
     identitySpecialOrthogonalFixedTangentBasis,
     Module.Basis.det_map]
-  convert identitySpecialOrthogonalFixedRealBasis_det_elementary n using 1
+  convert identitySpecialOrthogonalFixedRealBasis_det_elementary n using 2
+  funext i
+  simp
 
 private theorem basis_det_prod
     {ι κ M N : Type*} [Fintype ι] [DecidableEq ι]

@@ -54,7 +54,7 @@ private theorem measurable_rationalMatrixFullAdelicMulVec
   apply continuous_pi
   intro i
   simp only [Matrix.mulVec, dotProduct]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro j _hj
   exact continuous_const.mul (continuous_apply j)
 
@@ -167,10 +167,8 @@ theorem measurePreserving_fullAdelicPolarMatrix_mulVec
       (fun x : Fin n → RationalAdele ↦ V.fullAdelicPolarMatrix.mulVec x)
       (rationalAdeleCoordinateAddHaarMeasure n)
       (rationalAdeleCoordinateAddHaarMeasure n) := by
-  simpa [RationalQuadraticSpaceMatrix.fullAdelicPolarMatrix,
-    rationalMatrixFullAdelicMulVec] using
-    measurePreserving_rationalMatrixFullAdelicMulVec V.polarMatrix
-      V.polarMatrix_det_ne_zero
+  exact measurePreserving_rationalMatrixFullAdelicMulVec V.polarMatrix
+    V.polarMatrix_det_ne_zero
 
 end PositiveDefiniteIntegralLattice
 

@@ -168,7 +168,7 @@ theorem exists_identitySpecialOrthogonalOrthonormalBasis_last
     fun _ => y.1
   have hy_norm : ‖y.1‖ = 1 := by
     simpa only [Metric.mem_sphere, dist_zero_right] using y.2
-  have hv : Orthonormal ℝ (({Fin.last n} : Set (Fin (n + 1))).restrict v) := by
+  have hv : Orthonormal ℝ (({Fin.last n} : Set (Fin (n + 1))).domRestrict v) := by
     rw [orthonormal_iff_ite]
     rintro ⟨i, hi⟩ ⟨j, hj⟩
     have hi' : i = Fin.last n := by simpa using hi

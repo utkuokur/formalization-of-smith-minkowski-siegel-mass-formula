@@ -19,13 +19,15 @@ No ball-image identity, scaled-isometry statement, Haar scaling, measure
 pushforward, or change-of-variables theorem is proved here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -249,7 +251,7 @@ theorem
   rw [Asymptotics.isLittleO_iff]
   intro ε hε
   filter_upwards [hinclusion.isLittleO.bound hε] with YZ hYZ
-  simpa [T, A, inclusion, ContinuousLinearMap.comp_apply] using hYZ
+  exact hYZ
 
 /-- Around every exact overlap point, one uniform coordinate ball lies in the
 overlap, has constant reciprocal determinant density, and satisfies the

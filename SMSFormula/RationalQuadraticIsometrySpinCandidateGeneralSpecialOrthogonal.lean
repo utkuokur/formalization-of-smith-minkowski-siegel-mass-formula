@@ -19,8 +19,6 @@ open scoped Matrix
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 800000
 
 variable {r s : ℕ}
 variable (U : RationalQuadraticSpaceMatrix r)
@@ -206,7 +204,7 @@ theorem rationalIsometrySpecialOrthogonalGroupEquiv_map_mul
       _ = Matrix.mulVec (G.1 * H.1) b := by
         rw [Matrix.mulVec_mulVec]
   simpa [rationalIsometrySpecialOrthogonalGroupEquiv, G, H, GH,
-    Matrix.mulVec, dotProduct, b, Pi.single_apply] using congrFun hvec i
+    Matrix.mulVec, dotProduct, b, Pi.single_apply] using! congrFun hvec i
 
 /-- The arbitrary-isometry special-orthogonal group equivalence as a
 multiplicative equivalence. -/
@@ -243,7 +241,7 @@ private theorem continuous_rationalIsometrySpecialOrthogonalMatrixPoint
     intro k
     change Continuous (fun g : U.specialOrthogonalMatrixPoint A ↦
       ∑ l, g.1 k l * v l)
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro l _
     exact (hmatrix k l).mul continuous_const
   change Continuous (fun g : U.specialOrthogonalMatrixPoint A ↦

@@ -17,7 +17,7 @@ def formPreservingMatrixSubgroup {R : Type*} [CommRing R]
   one_mem' := by simp
   mul_mem' := by
     intro g h hg hh
-    simp only [Set.mem_setOf_eq, Units.val_mul, Matrix.transpose_mul]
+    simp only [Set.mem_ofPred_eq, Units.val_mul, Matrix.transpose_mul]
     calc
       (h.1ᵀ * g.1ᵀ) * F * (g.1 * h.1) =
           h.1ᵀ * (g.1ᵀ * F * g.1) * h.1 := by
@@ -25,7 +25,7 @@ def formPreservingMatrixSubgroup {R : Type*} [CommRing R]
       _ = F := by rw [hg, hh]
   inv_mem' := by
     intro g hg
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     calc
       (g⁻¹).1ᵀ * F * (g⁻¹).1 =
           (g⁻¹).1ᵀ * (g.1ᵀ * F * g.1) * (g⁻¹).1 := by

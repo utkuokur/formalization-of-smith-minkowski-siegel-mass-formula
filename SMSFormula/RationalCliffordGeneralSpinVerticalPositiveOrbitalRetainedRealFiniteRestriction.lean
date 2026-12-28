@@ -22,8 +22,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance retainedRealFiniteRestrictionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -165,7 +163,7 @@ theorem preimage_retainedRealFiniteOrbitPreimageSources
   have hF := Set.ext_iff.mp
     (L.preimage_retainedSpinBlockSourceToOrbitPreimage S x)
   ext u
-  simpa only [Set.mem_preimage, Set.mem_prod, Prod.map_apply, Set.mem_univ,
+  simpa only [Set.mem_preimage, Set.mem_prod, Prod.map_apply, Prod.map_apply', Set.mem_univ,
     true_and] using and_congr (hR u.1) (hF u.2)
 
 /-- The exact source-level restriction of raw real--finite Spin Haar.  The

@@ -30,14 +30,12 @@ noncomputable def nonnormalRightQuotientProdEquiv (S : Subgroup G) :
   · rintro ⟨c, s⟩ ⟨d, t⟩ h
     have hc : QuotientGroup.mk (f (c, s)) = c := by
       change QuotientGroup.mk (Quot.out c * s.1) = c
-      rw [← Quot.out_eq c]
-      apply QuotientGroup.eq.mpr
-      simp [s.2]
+      rw [QuotientGroup.mk_mul_of_mem _ s.2]
+      exact Quot.out_eq c
     have hd : QuotientGroup.mk (f (d, t)) = d := by
       change QuotientGroup.mk (Quot.out d * t.1) = d
-      rw [← Quot.out_eq d]
-      apply QuotientGroup.eq.mpr
-      simp [t.2]
+      rw [QuotientGroup.mk_mul_of_mem _ t.2]
+      exact Quot.out_eq d
     have hcd : c = d := hc.symm.trans ((congrArg QuotientGroup.mk h).trans hd)
     subst d
     have hst : s = t := by
@@ -153,7 +151,7 @@ theorem tsum_rationalCliffordGeneralSpinDiagonal_eq_shellCoset_complement
     (∑' gamma, F gamma) = ∑' p, F (e p) :=
       (e.tsum_eq F).symm
     _ = ∑' xi, ∑' h : S, F (e (xi, h)) := by
-      rw [ENNReal.tsum_prod']
+      rw [tsum_prod']
     _ = ∑' xi,
         ∑' delta : W.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup,
           F (e (xi, W.nonisotropicLastComplementGeneralSpinDiagonalEquivImage a ha delta)) := by
@@ -212,16 +210,6 @@ theorem leftPeriodize_block_complementQuotient_eq_shellCoset_tsum
       intro xi
       apply tsum_congr
       intro delta
-      change
-        f ((((W.nonisotropicLastComplementGeneralSpinDiagonalImage a ha
-                |>.nonnormalRightQuotientProdEquiv)
-              (xi, W.nonisotropicLastComplementGeneralSpinDiagonalEquivImage a ha delta) :
-            (W.nonisotropicLastExtension a ha
-              |>.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup)) :
-            (W.nonisotropicLastExtension a ha
-              |>.FullAdelicCliffordGeneralSpinGroup)) *
-          W.nonisotropicLastComplementGeneralSpinPoint
-            a ha RationalAdele y) = _
       rw [show
         (((W.nonisotropicLastComplementGeneralSpinDiagonalImage a ha
               |>.nonnormalRightQuotientProdEquiv)
@@ -322,9 +310,13 @@ theorem fullAdelicNonisotropicLastShellCosetComplementPeriodizedMeasure_eq_smul_
     fullAdelicNonisotropicLastShellCosetComplementTranslateSumMeasure, hμ]
   apply Measure.ext
   intro s hs
-  rw [Measure.sum_apply _ hs, Measure.smul_apply, Measure.sum_apply _ hs]
-  simp_rw [Measure.map_smul, Measure.smul_apply, smul_eq_mul]
-  exact ENNReal.tsum_mul_left
+  rw [Measure.sum_apply _ hs, smul_apply, Measure.sum_apply _ hs, smul_eq_mul,
+    ← ENNReal.tsum_mul_left]
+  refine tsum_congr fun xi => ?_
+  exact congrArg (fun m : Measure _ => m s)
+    (Measure.map_smul c ((measurable_const_mul _).comp
+      (W.continuous_nonisotropicLastComplementGeneralSpinPoint
+        a ha RationalAdele).measurable).aemeasurable)
 
 /-- The raw orbit fiber descended to the rational shell right-coset type.
 No representative occurs in the resulting measure-valued function. -/
@@ -472,9 +464,9 @@ theorem periodized_complementQuotientMeasure_eq_shellCoset_sum
       W.fullAdelicNonisotropicLastShellCosetComplementPeriodizedMeasure a ha μ := by
   let E := W.nonisotropicLastExtension a ha
   let B := W.fullAdelicNonisotropicLastComplementGeneralSpinLeftQuotientMap a ha
-  letI : Countable E.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
+  let : Countable E.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     E.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
-  letI : Countable
+  let : Countable
       (E.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup ⧸
         W.nonisotropicLastComplementGeneralSpinDiagonalImage a ha) :=
     Function.Surjective.countable

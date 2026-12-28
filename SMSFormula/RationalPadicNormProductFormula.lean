@@ -71,7 +71,7 @@ theorem padicValRat_eq_zero_of_not_mem_padicNormPrimeSupport
     (hq : q ∉ padicNormPrimeSupport c) :
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     padicValRat q.1 c = 0 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   have hsupp : ¬(q.1 ∣ c.num.natAbs ∨ q.1 ∣ c.den) := by
     intro h
     exact hq ((mem_padicNormPrimeSupport_iff hc q).mpr h)
@@ -91,7 +91,7 @@ theorem nnnorm_ratCast_eq_one_of_not_mem_padicNormPrimeSupport
     (hq : q ∉ padicNormPrimeSupport c) :
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     ‖algebraMap ℚ ℚ_[q.1] c‖₊ = 1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   have hcp : (c : ℚ_[q.1]) ≠ 0 := by
     exact_mod_cast hc
   have hval : padicValRat q.1 c = 0 :=
@@ -109,8 +109,8 @@ theorem padicNorm_eq_factorization_div {c : ℚ} (hc : c ≠ 0)
     padicNorm q.1 c =
       (q.1 : ℚ) ^ (c.den.factorization q.1) /
         (q.1 : ℚ) ^ (c.num.natAbs.factorization q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
-  rw [padicNorm.eq_zpow_of_nonzero hc, padicValRat_def, padicValInt,
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  rw [padicNorm.eq_zpow_of_ne_zero hc, padicValRat_def, padicValInt,
     ← Nat.factorization_def _ (Fact.out : Nat.Prime q.1),
     ← Nat.factorization_def _ (Fact.out : Nat.Prime q.1)]
   rw [neg_sub, zpow_sub₀]
@@ -131,7 +131,7 @@ theorem prod_pow_factorization_eq_nat_of_primeDivisorFinset_subset
       have hnat : ∏ p ∈ m.primeFactors,
           p ^ m.factorization p = m := by
         simpa [Nat.prod_factorization_eq_prod_primeFactors] using
-          Nat.factorization_prod_pow_eq_self hm
+          Nat.prod_factorization_pow_eq_self hm
       simp only [primeDivisorFinset, Finset.prod_map]
       change ∏ p ∈ m.primeFactors.attach,
         p.1 ^ m.factorization p.1 = m
@@ -201,7 +201,7 @@ theorem ofReal_abs_mul_prod_padicNormENNRealAtPrime_eq_one
     congr 1
     apply Finset.prod_congr rfl
     intro q hq
-    letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+    let : Fact (Nat.Prime q.1) := ⟨q.2⟩
     simp only [padicNormENNRealAtPrime]
     rw [ENNReal.coe_nnreal_eq]
     congr 1

@@ -33,19 +33,19 @@ theorem latticeShellDensity_intCast (L : PositiveDefiniteIntegralLattice (n + 1)
       (𝓕 (L.polarArchimedeanBruhatFactor a) (k : ℝ)).re *
         ∏' p : Nat.Primes, L.localResidueDensity k p := by
   unfold latticeShellDensity
-  rw [if_pos (Rat.den_intCast k), Rat.num_intCast]
+  rw [ite_eq_left (Rat.den_intCast k), Rat.num_intCast]
 
 theorem latticeShellDensity_eq_zero_of_den_ne_one (L : PositiveDefiniteIntegralLattice (n + 1)) (a : ℝ) {q : ℚ}
     (hq : q.den ≠ 1) : latticeShellDensity L a q = 0 := by
   unfold latticeShellDensity
-  rw [if_neg hq]
+  rw [ite_eq_right hq]
 
 theorem tprod_localResidueDensity_nonneg (L : PositiveDefiniteIntegralLattice (n + 1)) {M : ℤ} (hM : M ≠ 0) :
     0 ≤ ∏' p : Nat.Primes, L.localResidueDensity M p := by
   by_cases hmult : Multipliable fun p : Nat.Primes ↦ L.localResidueDensity M p
   · exact ge_of_tendsto hmult.hasProd
       (Eventually.of_forall fun s ↦ Finset.prod_nonneg fun q _ ↦ by
-        haveI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+        have : Fact (Nat.Prime q.1) := ⟨q.2⟩
         obtain ⟨k, hk⟩ := (L.eventually_normalizedResidueCount_eq_localResidueDensity q.1 hM).exists
         rw [← hk, normalizedResidueCount]
         exact mul_nonneg (inv_nonneg.mpr (pow_nonneg (Nat.cast_nonneg _) _)) (Nat.cast_nonneg _))
@@ -171,9 +171,9 @@ theorem standardAggregate_term_eq_latticeShellDensity (L : PositiveDefiniteInteg
         (if 0 < k then ((∏' p : Nat.Primes, L.localResidueDensity k p : ℝ) : ℂ) else 0) =
       ((latticeShellDensity L a (k : ℚ) : ℝ) : ℂ) := by
   rcases le_or_gt k 0 with hk | hk
-  · rw [if_neg (not_lt.2 hk), mul_zero, latticeShellDensity_intCast_of_nonpos L (by norm_num) ha hk,
+  · rw [ite_eq_right (not_lt.2 hk), mul_zero, latticeShellDensity_intCast_of_nonpos L (by norm_num) ha hk,
       Complex.ofReal_zero]
-  · rw [if_pos hk, latticeShellDensity_intCast,
+  · rw [ite_eq_left hk, latticeShellDensity_intCast,
       L.fourier_polarArchimedeanBruhatFactor_of_pos ha (by norm_num) (by exact_mod_cast hk),
       Complex.ofReal_re]
     push_cast

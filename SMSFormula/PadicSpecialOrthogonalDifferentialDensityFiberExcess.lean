@@ -66,7 +66,7 @@ theorem
       L.localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRange p :=
     L.localPadicSpecialOrthogonalDifferentialDensityQuotientFamilyToOrdinaryReductionRange
       p Y
-  letI : Nonempty
+  let : Nonempty
       {v :
           L.localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRange
             p //
@@ -157,7 +157,7 @@ theorem
     (hq : q ∉ massBadPrimeSet L) :
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     L.localPadicSpecialOrthogonalDifferentialDensityFiberExcess q.1 = 0 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold localPadicSpecialOrthogonalDifferentialDensityFiberExcess
   rw [
     L.natCard_localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRange_eq_associatedBilinearDualQuotientCount_of_not_mem_massBadPrimeSet

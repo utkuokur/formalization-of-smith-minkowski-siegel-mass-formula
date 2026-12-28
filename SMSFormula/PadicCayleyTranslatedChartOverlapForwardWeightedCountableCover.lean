@@ -14,6 +14,8 @@ local weighted pushforward.  No disjoint refinement, target-image partition,
 or measure gluing occurs here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -21,7 +23,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 
@@ -44,9 +46,9 @@ local instance padicCayleyOverlapForwardWeightedCoverSecondCountableTopology
     SecondCountableTopology
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule := by
-  letI : SecondCountableTopology (Fin n → ℚ_[p]) :=
+  let : SecondCountableTopology (Fin n → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact TopologicalSpace.secondCountableTopology_induced
     (skewAdjointMatricesLieSubalgebra

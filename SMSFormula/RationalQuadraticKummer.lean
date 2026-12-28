@@ -98,7 +98,7 @@ theorem absoluteGalois_quadraticRoot_eq_or_eq_neg
       absoluteGaloisAlgEquiv K σ (quadraticRoot K a) = -quadraticRoot K a := by
   apply eq_or_eq_neg_of_sq_eq_sq
   rw [← map_pow, quadraticRoot_sq K a]
-  simp [absoluteGaloisAlgEquiv]
+  exact (absoluteGaloisAlgEquiv K σ).commutes _
 
 /-- The sign by which an absolute Galois automorphism acts on the chosen
 square root. -/
@@ -125,7 +125,7 @@ noncomputable def quadraticCharacterHom (a : Kˣ) :
   map_zero' := by
     change (if (1 : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K)
       (quadraticRoot K a) = quadraticRoot K a then (0 : ZMod 2) else 1) = 0
-    simp only [AlgEquiv.one_apply, if_pos]
+    simp only [AlgEquiv.one_apply, ite_eq_left]
   map_add' σ τ := quadraticCharacterValue_mul K a σ.toMul τ.toMul
 
 /-- The kernel is open because it is the stabilizer of an integral element in

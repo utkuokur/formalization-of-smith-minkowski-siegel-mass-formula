@@ -109,7 +109,7 @@ theorem heightOnePadicCliffordSpinCandidateChartGluedIntegralVolume_lt_top
   let μ :=
     V.padicCliffordSpinCandidateChartGluedMeasure
       (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : IsFiniteMeasureOnCompacts μ :=
+  let : IsFiniteMeasureOnCompacts μ :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isFiniteOnCompacts
       (Rat.HeightOneSpectrum.primesEquiv v).1
   exact
@@ -124,7 +124,7 @@ theorem heightOnePadicCliffordSpinCandidateChartGluedIntegralVolume_pos
   let μ :=
     V.padicCliffordSpinCandidateChartGluedMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI : Measure.IsOpenPosMeasure μ :=
+  let : Measure.IsOpenPosMeasure μ :=
     (V.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1).toIsOpenPosMeasure
   have hone :
@@ -230,7 +230,7 @@ instance
     Measure.IsMulLeftInvariant
       (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactorMeasure
         S v) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.padicCliffordSpinCandidateChartGluedMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isMulLeftInvariant
@@ -263,7 +263,7 @@ theorem
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
         S v Set.univ = 1 := by
   rw [finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure,
-    Measure.smul_apply,
+    smul_apply,
     V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactorMeasure_univ
       S v]
   exact ENNReal.inv_mul_cancel
@@ -361,7 +361,9 @@ theorem
           (Rat.HeightOneSpectrum.primesEquiv v.1).1).restrict
             {g | V.HeightOnePadicCliffordSpinCandidateIsIntegral v.1 g} := by
   rw [finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure,
-    Measure.map_smul,
+    Measure.map_smul _
+      (V.continuous_finiteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactorInclusion
+        S v).measurable.aemeasurable,
     V.map_finiteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactorMeasure
       S v]
 

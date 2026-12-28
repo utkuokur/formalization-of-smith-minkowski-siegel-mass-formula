@@ -69,9 +69,9 @@ theorem summable_norm_fourierIntegral_polarRealGaussian_rationalScaledIntegerVec
   intro m
   rw [fourierIntegral_polarGaussian_eq_inverseMatrix_exp L hb, norm_mul]
   rw [norm_mul, norm_mul]
-  congr 1
+  refine congrArg (fun t : ℝ => (_ : ℝ) * t) ?_
   rw [complexCenteredMatrixGaussianSummand]
-  congr 1
+  refine congrArg (fun z : ℂ => ‖z‖) ?_
   have hx : (fun i => ((m i : ℝ)) - (0 : Fin n → ℝ) i) = integerVectorReal m := by
     funext i
     simp [integerVectorReal]

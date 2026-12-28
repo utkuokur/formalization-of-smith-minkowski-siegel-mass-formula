@@ -65,7 +65,7 @@ private lemma proper_polynomial_relations (a b c d e f k : ℤ)
   have h00 := congrArg (fun M => M 0 0) hlin
   have h10 := congrArg (fun M => M 1 0) hlin
   simp [H,H', Matrix.mul_apply, Matrix.adjugate_fin_two,
-    Matrix.transpose_apply, Fin.sum_univ_two] at h00 h10
+    Fin.sum_univ_two] at h00 h10
   rw [hk] at h00 h10
   constructor <;> nlinarith
 
@@ -178,7 +178,7 @@ private lemma trace_difference_even (a b c d e f : ℤ)
   have hh : (b : ZMod 2)^2 = (e : ZMod 2)^2 := by
     have hn : (4 : ZMod 2) = 0 := by decide
     simpa [hn] using h
-  have hs (x : ZMod 2) : x^2 = x := by fin_cases x <;> decide
+  have hs (x : ZMod 2) : x^2 = x := by revert x; decide
   rw [hs, hs] at hh
   exact (ZMod.intCast_eq_intCast_iff_dvd_sub e b 2).mp hh.symm
 
@@ -231,7 +231,8 @@ theorem principal_scaling_in_discriminantOrder (a b c d e f D : ℤ)
     intro z
     exact congrArg (fun E : CoefficientOrder a b c ≃ₐ[ℤ] DiscriminantOrder D => E z) hc
   rw [Ideal.map_map, hm] at h
-  simpa only [map_intCast] using h
+  simp only [map_intCast] at h
+  exact h
 
 end BinaryNormIdeal
 

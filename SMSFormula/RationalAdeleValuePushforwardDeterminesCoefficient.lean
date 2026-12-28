@@ -87,7 +87,7 @@ theorem rationalAdeleRankOneAdelicBruhatCoefficient_eq_of_valuePushforward_eq
 
 /-- The total mass of the pushforward is the `lintegral` of the test. -/
 theorem valuePushforward_univ (V : RationalQuadraticSpaceMatrix n)
-    {Phi : (Fin n → RationalAdele) → ℝ≥0∞} (hmeas : Measurable Phi) :
+    {Phi : (Fin n → RationalAdele) → ℝ≥0∞} (_hmeas : Measurable Phi) :
     V.valuePushforward Phi Set.univ =
       ∫⁻ x, Phi x ∂(rationalAdeleCoordinateAddHaarMeasure n) := by
   rw [valuePushforward,
@@ -114,7 +114,7 @@ theorem valuePushforward_ne_top_of_integrable_toReal (V : RationalQuadraticSpace
     intro x
     have hstep : ‖(((Phi x).toReal : ℝ) : ℂ)‖ = (Phi x).toReal := by
       rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg]
-    rw [← ofReal_norm_eq_enorm, hstep, ENNReal.ofReal_toReal (hfin x)]
+    rw [← _root_.ofReal_norm, hstep, ENNReal.ofReal_toReal (hfin x)]
   have := hint.hasFiniteIntegral
   rw [HasFiniteIntegral] at this
   simp only [hnorm] at this

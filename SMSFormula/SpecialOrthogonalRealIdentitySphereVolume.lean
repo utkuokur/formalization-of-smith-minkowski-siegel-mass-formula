@@ -32,7 +32,7 @@ theorem euclideanVolumeToSphere_univ
       ENNReal.ofReal
         (2 * Real.pi ^ ((n : ℝ) / 2) /
           Real.Gamma ((n : ℝ) / 2)) := by
-  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hn
+  let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hn
   rw [Measure.toSphere_apply_univ, EuclideanSpace.volume_ball]
   simp only [finrank_euclideanSpace, Fintype.card_fin,
     ENNReal.ofReal_one, one_pow, one_mul]

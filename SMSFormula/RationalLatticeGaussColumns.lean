@@ -33,8 +33,9 @@ variable (L : PositiveDefiniteIntegralLattice 4)
 /-- `κ = √det(S⁻¹)`. -/
 def polarKappa : ℝ := Real.sqrt (L.rationalQuadraticSpaceMatrix.realPolarMatrix⁻¹).det
 
-theorem polarKappa_pos : 0 < L.polarKappa :=
-  Real.sqrt_pos.2 L.rationalQuadraticSpaceMatrix_realPolarMatrix_posDef.inv.det_pos
+theorem polarKappa_pos : 0 < L.polarKappa := by
+  rw [polarKappa, Real.sqrt_pos, Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
+  exact inv_pos.2 L.rationalQuadraticSpaceMatrix_realPolarMatrix_posDef.det_pos
 
 /-- The S-operator `(U v)_{a₀} = -κ Σ_a e(-B(a₀,a)) v_a`. -/
 def gaussU (v : L.PolarDiscriminantGroup → ℂ) (a₀ : L.PolarDiscriminantGroup) : ℂ :=
@@ -73,14 +74,14 @@ theorem tendsto_sq_mul_polarClassTheta_boundary {c : ℤ} (hc : c ≠ 0) (d : �
     Tendsto (fun x ↦ ((σ x : ℂ) ^ 2) *
         L.polarClassTheta (((-(d : ℚ) / c : ℚ) : ℂ) - ε x + σ x * I) a) l
       (𝓝 (-L.gaussColumn c d a / (c : ℂ) ^ 2)) := by
-  haveI : NeZero (L.gaussColumnLevel c) := ⟨L.gaussColumnLevel_ne_zero hc⟩
+  have : NeZero (L.gaussColumnLevel c) := ⟨L.gaussColumnLevel_ne_zero hc⟩
   have h := (L.tendsto_polarClassTheta_boundary hc d a σ ε hσ hε).div_const (L.polarKappa : ℂ)
   have hk : (L.polarKappa : ℂ) ≠ 0 := by exact_mod_cast L.polarKappa_pos.ne'
   have hc' : (c : ℂ) ≠ 0 := by exact_mod_cast hc
   have hc2 : ((c : ℂ) ^ 2) ≠ 0 := pow_ne_zero 2 hc'
   have hval : ((((L.gaussColumnLevel c : ℝ) ^ 4 : ℂ)⁻¹) * ∑ r, L.gaussColumnWeight c d a r) /
       (L.polarKappa : ℂ) = -L.gaussColumn c d a / (c : ℂ) ^ 2 := by
-    rw [gaussColumn, dif_neg hc]
+    rw [gaussColumn, dite_eq_right hc]
     field_simp
   rw [hval] at h
   refine h.congr' ?_
@@ -130,7 +131,7 @@ theorem gaussColumn_sub_self (c d : ℤ) : L.gaussColumn c (d - c) = L.gaussT (L
   have := tendsto_nhds_unique h1 h2
   have hc2 : ((c : ℂ) ^ 2) ≠ 0 := pow_ne_zero 2 hc'
   rw [gaussT]
-  rw [neg_div, neg_div, mul_neg, neg_inj, ← mul_div_assoc, div_left_inj' hc2] at this
+  rw [neg_div, neg_div, mul_neg, neg_inj, ← mul_div_assoc, div_left_inj₀ hc2] at this
   exact this
 
 /-- `F(-c, -d) = F(c, d)`. -/
@@ -149,7 +150,7 @@ theorem gaussColumn_neg_neg (c d : ℤ) : L.gaussColumn (-c) (-d) = L.gaussColum
   have := tendsto_nhds_unique h1 h2
   have hc2 : ((c : ℂ) ^ 2) ≠ 0 := pow_ne_zero 2 (by exact_mod_cast hc)
   push_cast at this
-  rw [neg_sq, neg_div, neg_div, neg_inj, div_left_inj' hc2] at this
+  rw [neg_sq, neg_div, neg_div, neg_inj, div_left_inj₀ hc2] at this
   exact this
 
 /-! ## S transport -/
@@ -180,7 +181,7 @@ theorem tendsto_boundary_scale {r : ℝ} (hr : r ≠ 0) :
   refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
   · simpa using hc.tendsto.mono_left nhdsWithin_le_nhds
   · filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
-    exact div_pos ht (by positivity)
+    exact div_pos ht (by positivity : (0 : ℝ) < r ^ 2 + t ^ 2)
 
 theorem tendsto_boundary_error_div_scale {r : ℝ} (hr : r ≠ 0) :
     Tendsto (fun t : ℝ ↦ (t ^ 2 / (r * (r ^ 2 + t ^ 2))) / (t / (r ^ 2 + t ^ 2))) (𝓝[>] 0) (𝓝 0) := by
@@ -238,7 +239,7 @@ theorem gaussColumn_neg_inv {c d : ℤ} (hc : c ≠ 0) (hd : d ≠ 0) :
           (((t : ℂ) ^ 2) * L.polarClassTheta (-(r : ℂ) + t * I) a)))
       (𝓝[>] 0) (𝓝 (-(L.polarKappa : ℂ) * ∑ a, L.polarDiscPairingChar a₀ a *
         (((c : ℂ) ^ 2 / (d : ℂ) ^ 2) * (-L.gaussColumn c d a / (c : ℂ) ^ 2)))) :=
-    (tendsto_finset_sum _ fun a _ ↦ ((hg.mul (hR0 a)).const_mul _)).const_mul _
+    (tendsto_finsetSum _ fun a _ ↦ ((hg.mul (hR0 a)).const_mul _)).const_mul _
   have heq : ∀ᶠ t in 𝓝[>] (0 : ℝ), ((σ t : ℂ) ^ 2) *
       L.polarClassTheta ((((-((c : ℤ) : ℚ) / ((-d : ℤ) : ℚ) : ℚ) : ℂ)) - ε t + σ t * I) a₀ =
       -(L.polarKappa : ℂ) * ∑ a, L.polarDiscPairingChar a₀ a *
@@ -272,7 +273,7 @@ theorem gaussColumn_neg_inv {c d : ℤ} (hc : c ≠ 0) (hd : d ≠ 0) :
   push_cast at hlim
   rw [neg_sq, show -(L.polarKappa : ℂ) * (-S / (d : ℂ) ^ 2) = ((L.polarKappa : ℂ) * S) / (d : ℂ) ^ 2 by
     ring, neg_div, ← neg_div] at hlim
-  rw [div_left_inj' hd2] at hlim
+  rw [div_left_inj₀ hd2] at hlim
   rw [gaussU, ← hSdef]
   linear_combination -hlim
 
@@ -326,7 +327,7 @@ theorem gaussColumn_one_zero : L.gaussColumn 1 0 = L.gaussU L.gaussE0 := by
     have hinv : Tendsto (fun t : ℝ ↦ t⁻¹) (𝓝[>] 0) atTop := tendsto_inv_nhdsGT_zero
     have hθ : ∀ b, Tendsto (fun t : ℝ ↦ L.polarClassTheta ((t⁻¹ : ℝ) * I) b) (𝓝[>] 0)
         (𝓝 (L.gaussE0 b)) := fun b ↦ (L.tendsto_polarClassTheta_atTop b).comp hinv
-    have hlim := (tendsto_finset_sum (Finset.univ : Finset L.PolarDiscriminantGroup)
+    have hlim := (tendsto_finsetSum (Finset.univ : Finset L.PolarDiscriminantGroup)
       fun b _ ↦ (hθ b).const_mul (L.polarDiscPairingChar a b)).const_mul (L.polarKappa : ℂ)
     refine hlim.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
@@ -391,7 +392,7 @@ theorem gaussU_gaussU_gaussE0 : L.gaussU (L.gaussU L.gaussE0) = L.gaussE0 := by
   have hlim : Tendsto (fun y : ℝ ↦ L.gaussU (L.gaussU fun b ↦ L.polarClassTheta ((y : ℂ) * I) b) a)
       atTop (𝓝 (L.gaussU (L.gaussU L.gaussE0) a)) := by
     simp only [hU]
-    exact (tendsto_finset_sum _ fun b _ ↦ ((tendsto_finset_sum _ fun c _ ↦
+    exact (tendsto_finsetSum _ fun b _ ↦ ((tendsto_finsetSum _ fun c _ ↦
       (hθ c).const_mul _)).const_mul _).const_mul _
   have heq : ∀ᶠ y : ℝ in atTop, L.gaussU (L.gaussU fun b ↦ L.polarClassTheta ((y : ℂ) * I) b) a =
       L.polarClassTheta ((y : ℂ) * I) a := by
@@ -433,7 +434,7 @@ theorem gaussColumn_neg_class (c d : ℤ) (a : L.PolarDiscriminantGroup) :
   simp_rw [L.polarClassTheta_neg] at h1
   have := tendsto_nhds_unique h1 h2
   have hc2 : ((c : ℂ) ^ 2) ≠ 0 := pow_ne_zero 2 (by exact_mod_cast hc)
-  rw [neg_div, neg_div, neg_inj, div_left_inj' hc2] at this
+  rw [neg_div, neg_div, neg_inj, div_left_inj₀ hc2] at this
   exact this
 
 /-! ## S transport for every coprime pair -/

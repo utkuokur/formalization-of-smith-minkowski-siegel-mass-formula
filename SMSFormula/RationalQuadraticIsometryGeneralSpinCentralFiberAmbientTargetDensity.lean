@@ -64,7 +64,6 @@ theorem preimage_ambientRealCentralFiberSourceOverlapWithinIdentitySource
   simp [ambientRealCentralFiberSourceOverlapWithinIdentitySource,
     transportedAmbientRealCentralFiberSourceOverlap]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The fixed Haar measure on the common group overlap, mapped into the
 ambient identity-chart source, is the intrinsic identity-source measure
 restricted to the corresponding open subset. -/
@@ -85,8 +84,8 @@ theorem map_ambientRealCentralFiberOverlapHaarMeasure_to_identitySource
       (P.ambientRealCentralFiberOverlapHaarMeasure hx) = _
   rw [P.map_ambientRealCentralFiberOverlapHaarMeasure_subtype hx]
   rw [← P.preimage_ambientRealCentralFiberSourceOverlapWithinIdentitySource hx]
-  rw [← Measure.restrict_map continuous_subtype_val.measurable
-    (P.isOpen_transportedAmbientRealCentralFiberSourceOverlap hx).measurableSet]
+  refine Eq.trans ?_ (Measure.restrict_map continuous_subtype_val.measurable
+    (P.isOpen_transportedAmbientRealCentralFiberSourceOverlap hx).measurableSet)
   calc
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure.restrict
         (P.transportedAmbientRealCentralFiberSourceOverlap hx) =
@@ -144,7 +143,6 @@ def ambientRealCentralFiberTargetOverlapProductMeasure
   Measure.comap Subtype.val
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The ambient target-coordinate Haar measure pushes to the literal
 restriction of the fixed ambient product differential measure. -/
 theorem map_ambientRealCentralFiberTargetOverlapHaarMeasure_subtype
@@ -172,21 +170,19 @@ theorem map_ambientRealCentralFiberTargetOverlapHaarMeasure_subtype
         cf ∘ P.ambientRealCentralFiberSourceOverlapToIdentitySource hx by
       funext g
       rfl]
-  rw [← Measure.map_map hcf hj]
-  rw [P.map_ambientRealCentralFiberOverlapHaarMeasure_to_identitySource hx]
-  rw [← P.preimage_ambientRealCentralFiberTargetOverlap hx]
-  rw [← Measure.restrict_map hcf
-    (P.isOpen_ambientRealCentralFiberTargetOverlap hx).measurableSet]
-  change
-    (Measure.map
-      (fun g : V.realCliffordGeneralSpinCentralSpinIdentityChart.target =>
-        CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ g)
-      V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure).restrict
-        (P.ambientRealCentralFiberTargetOverlap hx) = _
-  rw [V.map_realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure_centralFiber]
-  rw [Measure.restrict_restrict
-    (P.isOpen_ambientRealCentralFiberTargetOverlap hx).measurableSet]
-  rw [Set.inter_eq_left.mpr (fun _ hy => hy.1)]
+  have hT := (P.isOpen_ambientRealCentralFiberTargetOverlap hx).measurableSet
+  refine (Measure.map_map hcf hj).symm.trans ?_
+  refine (congrArg (Measure.map cf)
+    (P.map_ambientRealCentralFiberOverlapHaarMeasure_to_identitySource hx)).trans ?_
+  refine (congrArg (fun s => Measure.map cf
+      (V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure.restrict s))
+    (P.preimage_ambientRealCentralFiberTargetOverlap hx).symm).trans ?_
+  refine (Measure.restrict_map hcf hT).symm.trans ?_
+  refine (congrArg (fun μ => μ.restrict (P.ambientRealCentralFiberTargetOverlap hx))
+    V.map_realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure_centralFiber).trans ?_
+  refine (Measure.restrict_restrict hT).trans ?_
+  exact congrArg V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure.restrict
+    (Set.inter_eq_left.mpr fun _ hy => by exact hy.1)
 
 /-- Intrinsically on the target-overlap subtype, the ambient target-coordinate
 Haar measure is the fixed ambient product differential measure. -/

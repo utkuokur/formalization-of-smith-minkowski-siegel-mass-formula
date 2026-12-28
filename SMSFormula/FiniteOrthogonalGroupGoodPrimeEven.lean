@@ -32,7 +32,7 @@ lemma exists_sq_eq_goodPrime_even_characterTarget_of_character_eq_one
     (hchi : goodPrimeQuadraticCharacter L p = 1) :
     ∃ t : ZMod p.1,
       t ^ 2 = ((-1 : ZMod p.1) ^ s) * (goodPrimeGramMatrix L p).det := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have hj : jacobiSym (((-1 : ℤ) ^ s) * L.polarDeterminant) p.1 = 1 := by
     simpa [goodPrimeQuadraticCharacter,
       show 2 * s / 2 = s by omega] using hchi
@@ -49,7 +49,7 @@ lemma forall_sq_ne_goodPrime_even_characterTarget_of_character_eq_neg_one
     (hchi : goodPrimeQuadraticCharacter L p = -1) :
     ∀ t : ZMod p.1,
       t ^ 2 ≠ ((-1 : ZMod p.1) ^ s) * (goodPrimeGramMatrix L p).det := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have hj : jacobiSym (((-1 : ℤ) ^ s) * L.polarDeterminant) p.1 = -1 := by
     simpa [goodPrimeQuadraticCharacter,
       show 2 * s / 2 = s by omega] using hchi
@@ -128,7 +128,7 @@ theorem natCard_goodPrimeFiniteGramOrthogonalGroup_even_of_character_eq_one
     (hchi : goodPrimeQuadraticCharacter L p = 1) :
     Nat.card (goodPrimeFiniteGramOrthogonalGroup L p) =
       splitEvenIdentityOrthogonalOrderExpression p.1 s := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have hchar : ringChar (ZMod p.1) ≠ 2 := by
     rw [ZMod.ringChar_zmod_n]
     exact not_mem_massBadPrimeSet_ne_two L hp
@@ -185,7 +185,7 @@ theorem natCard_goodPrimeFiniteGramOrthogonalGroup_even_of_character_eq_neg_one
     (hchi : goodPrimeQuadraticCharacter L p = -1) :
     Nat.card (goodPrimeFiniteGramOrthogonalGroup L p) =
       nonsplitEvenIdentityOrthogonalOrderExpression p.1 s := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have hchar : ringChar (ZMod p.1) ≠ 2 := by
     rw [ZMod.ringChar_zmod_n]
     exact not_mem_massBadPrimeSet_ne_two L hp

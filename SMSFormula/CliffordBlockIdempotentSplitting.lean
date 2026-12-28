@@ -15,7 +15,6 @@ Nothing is chosen.
 
 noncomputable section
 
-set_option linter.unusedSimpArgs false
 
 namespace CliffordAlgebra.BlockSplitting
 
@@ -31,10 +30,14 @@ include hv in
 theorem tv_ortho : ∀ i j, i ≠ j → Q.IsOrtho (tv v i) (tv v j) := fun _i _j h ↦
   hv _ _ (fun h' ↦ h (Fin.castSucc_injective _ h'))
 
+omit [AddCommGroup M] in
 theorem tv_apply (i : Fin 3) : tv v i = v (Fin.castSucc i) := rfl
 
+omit [AddCommGroup M] in
 theorem tv_zero : tv v 0 = v 0 := rfl
+omit [AddCommGroup M] in
 theorem tv_one : tv v 1 = v 1 := rfl
+omit [AddCommGroup M] in
 theorem tv_two : tv v 2 = v 2 := rfl
 
 /-- The coordinates of `θ(c) = f₃c₃ − (c₀e₀ + c₁e₁ + c₂e₂)ν`. -/
@@ -96,7 +99,6 @@ theorem idemPlus_sub_idemMinus : idemPlus Q v dinv - idemMinus Q v dinv = normVo
   unfold idemPlus idemMinus
   rw [← smul_sub, add_sub_sub_cancel, ← two_smul R, smul_smul, invOf_mul_self, one_smul]
 
-set_option maxHeartbeats 1600000 in
 include hv in
 /-- The vector splitting (3.13): `(Σ cᵢeᵢ) e₃ = θ(c) p₊ + θ̄(c) p₋`. -/
 theorem vector_mul_last (hD : Q (v 3) = Q (v 0) * Q (v 1) * Q (v 2)) (hdinv : dinv * Q (v 3) = 1)
@@ -115,7 +117,7 @@ theorem vector_mul_last (hD : Q (v 3) = Q (v 0) * Q (v 1) * Q (v 2)) (hdinv : di
     rw [hvec]
     unfold OrthogonalTriple.evenElem theta
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-      Matrix.head_cons, Matrix.tail_cons, map_zero, zero_add, neg_add, neg_smul, smul_neg, neg_neg]
+      Matrix.head_cons, Matrix.tail_cons, map_zero, zero_add, neg_add, neg_smul, neg_neg]
   rw [hθ]
   -- `ν z = dinv · ν² e₃ = −dinv f₀f₁f₂ e₃ = −e₃`
   have hν := OrthogonalTriple.volume_mul_volume Q (tv v) hT
@@ -124,11 +126,11 @@ theorem vector_mul_last (hD : Q (v 3) = Q (v 0) * Q (v 1) * Q (v 2)) (hdinv : di
     unfold normVolume
     rw [volume_eq_triple_mul_last, mul_smul_comm, ← mul_assoc, hν, neg_mul, ← Algebra.smul_def, smul_neg,
       smul_smul, ← hD, hdinv, one_smul]
-  simp only [smul_neg, neg_mul, smul_mul_assoc, mul_assoc, hνz, mul_neg, neg_neg, smul_smul,
-    invOf_mul_self, one_smul, add_mul, smul_add]
+  simp only [smul_neg, neg_mul, smul_mul_assoc, mul_assoc, hνz, mul_neg, smul_smul,
+    add_mul, smul_add]
   simp only [neg_add, neg_neg, ← mul_assoc, invOf_mul_self, one_mul]
   rw [OrthogonalQuadruple.gen_sq, theta]
-  simp only [Matrix.cons_val_zero, Algebra.algebraMap_eq_smul_one, smul_smul, smul_mul_assoc, ← mul_assoc,
+  simp only [Matrix.cons_val_zero, Algebra.algebraMap_eq_smul_one, smul_smul, ← mul_assoc,
     invOf_mul_self, one_mul]
   module
 
@@ -263,7 +265,6 @@ theorem evenConj_evenMul_evenMul (h θ k : Fin 4 → R) :
   fin_cases i <;> simp [OrthogonalTriple.evenConj, OrthogonalTriple.evenMul] <;> ring
 
 omit [Invertible (2 : R)] in
-include hv in
 /-- Right cancellation of the last generator. -/
 theorem eq_of_mul_gen_last_eq (hdinv : dinv * Q (v 3) = 1) {X Y : CliffordAlgebra Q}
     (h : X * 𝔢 3 = Y * 𝔢 3) : X = Y := by
@@ -289,7 +290,7 @@ theorem blockElem_conj_vector (hD : Q (v 3) = Q (v 0) * Q (v 1) * Q (v 2)) (hdin
         reverse (blockElem Q v dinv h k) =
       conjCoords Q v dinv u0 u1 u2 h k c 0 • 𝔢 0 + conjCoords Q v dinv u0 u1 u2 h k c 1 • 𝔢 1 +
         conjCoords Q v dinv u0 u1 u2 h k c 2 • 𝔢 2 + conjCoords Q v dinv u0 u1 u2 h k c 3 • 𝔢 3 := by
-  apply eq_of_mul_gen_last_eq Q v hv hdinv
+  apply eq_of_mul_gen_last_eq Q v hdinv
   rw [blockElem_conj_vector_mul_last Q v hv hspan hD hdinv, vector_mul_last Q v hv hD hdinv, conjCoords,
     theta_thetaInv Q v hu0 hu1 hu2 hdinv, evenConj_evenMul_evenMul]
   rfl

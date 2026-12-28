@@ -46,22 +46,22 @@ theorem realFiniteDifferentialStabilizerProductMeasure_properPieceSource
         L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P
           (L.concreteProperLocalRightStabilizerEmbeddingRealSlice
             (Quot.out C)) := by
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isFinite
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) :=
     L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure_isFinite hP
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SFinite
+  let : SFinite
       L.concreteRealSpecialOrthogonalDifferentialMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) := by
     infer_instance
   rw [

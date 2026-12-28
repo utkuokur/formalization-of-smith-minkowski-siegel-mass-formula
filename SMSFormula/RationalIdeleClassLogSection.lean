@@ -28,7 +28,7 @@ theorem continuous_realExpUnit : Continuous realExpUnit := by
   constructor
   · exact Real.continuous_exp
   · change Continuous (fun t : ℝ => (Real.exp t)⁻¹)
-    simpa only [← Real.exp_neg] using
+    simpa only [← Real.exp_neg, Function.comp_def] using
       Real.continuous_exp.comp continuous_neg
 
 /-- The full idele having real component `exp t` and trivial finite

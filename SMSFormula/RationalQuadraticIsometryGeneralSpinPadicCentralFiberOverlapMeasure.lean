@@ -97,7 +97,7 @@ theorem map_transportedPadicCentralFiberTargetOverlapProductMeasure
           p hx y]
   rw [transportedPadicCentralFiberTargetOverlapProductMeasure,
     ambientPadicCentralFiberTargetOverlapProductMeasure]
-  rw [map_comap_subtype_coe hS, Measure.map_smul,
+  rw [map_comap_subtype_coe hS, Measure.map_smul _ measurable_subtype_coe.aemeasurable,
     map_comap_subtype_coe hT]
   change μ.restrict S = q • ν.restrict T
   rw [show S = T by

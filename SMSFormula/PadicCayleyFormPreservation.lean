@@ -12,6 +12,8 @@ This file does not prove determinant one, package an `SO`-valued map, add
 topology, or transport a measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix

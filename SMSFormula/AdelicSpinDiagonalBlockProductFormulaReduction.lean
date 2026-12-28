@@ -20,7 +20,6 @@ open scoped ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The Spin Tamagawa number of certified data is the canonical raw quotient volume at its scale. -/
 theorem CliffordSpinCandidateRawOnoTamagawaData.spinTamagawaNumberENNReal_eq_rawQuotientVolume {n : ℕ}
     {V : RationalQuadraticSpaceMatrix n} (D : V.CliffordSpinCandidateRawOnoTamagawaData) :
@@ -29,12 +28,14 @@ theorem CliffordSpinCandidateRawOnoTamagawaData.spinTamagawaNumberENNReal_eq_raw
   rw [fullAdelicCliffordSpinCandidateRawDifferentialQuotientVolume_eq_domainMass]
   unfold CliffordSpinCandidateRawOnoTamagawaData.spinTamagawaNumberENNReal
   rw [CliffordSpinCandidateMeasurableWeilMeasureData.quotientVolumeENNReal_eq,
-    D.spinData.quotientMeasure_eq_fundamentalDomain,
-    leftQuotientFundamentalDomainMeasure_univ_map_mspace
+    D.spinData.quotientMeasure_eq_fundamentalDomain]
+  -- the lemma takes the quotient measurable space from `rfl`, the goal has the named one:
+  -- the lemma as a term instead of `rw`
+  refine (leftQuotientFundamentalDomainMeasure_univ_map_mspace
       (Gamma := V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup)
       (μG := D.spinData.adelicMeasure)
-      (F := V.fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain) rfl,
-    D.spinRaw.adelicMeasure_eq]
+      (F := V.fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain) rfl).trans ?_
+  rw [D.spinRaw.adelicMeasure_eq]
 
 section Local
 

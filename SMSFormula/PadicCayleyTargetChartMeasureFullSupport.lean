@@ -10,6 +10,8 @@ gives a measure positive on every nonempty open set. Pushing it through the
 inclusion recovers the ambient measure restricted to the source.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -72,7 +74,7 @@ theorem
     Measure.IsOpenPosMeasure
       (skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F) := by
   let μ := skewAdjointPadicCoordinateMeasure F p
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
   rw [skewAdjointPadicCayleySourceCoordinateSubtypeMeasure]
   exact Measure.IsOpenPosMeasure.comap μ

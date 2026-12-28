@@ -28,13 +28,13 @@ theorem AlgHom.ker_isMaximal_of_isIntegral
     {A K : Type u} [CommRing A] [Field K]
     [Algebra R A] [Algebra R K] [Algebra.IsIntegral R K]
     (φ : A →ₐ[R] K) : (RingHom.ker φ.toRingHom).IsMaximal := by
-  letI : Algebra A K := φ.toRingHom.toAlgebra
-  letI : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq' (by
+  let : Algebra A K := φ.toRingHom.toAlgebra
+  let : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq' (by
     ext r
     exact (φ.commutes r).symm)
-  haveI : Algebra.IsIntegral A K := Algebra.IsIntegral.tower_top R
+  have : Algebra.IsIntegral A K := Algebra.IsIntegral.tower_top R
   change ((⊥ : Ideal K).comap φ.toRingHom).IsMaximal
-  exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+  exact Ideal.isMaximal_under_of_isIntegral_of_isMaximal
     (R := A) (S := K) (⊥ : Ideal K)
 
 variable {A B K : Type u} [CommRing A] [CommRing B] [Field K] [IsAlgClosed K]
@@ -59,20 +59,20 @@ theorem exists_ringHom_comp_algebraMap_eq_of_comap_surjective
         change a ∈ (PrimeSpectrum.comap (algebraMap A B) q).asIdeal
         simpa only [hq]
       exact hqM ha'
-  letI : M.IsMaximal := hM
-  letI : (M.under A).IsMaximal := hunder ▸ hφ
+  let : M.IsMaximal := hM
+  let : (M.under A).IsMaximal := hunder ▸ hφ
   let L := A ⧸ M.under A
   let E := B ⧸ M
-  letI : Field L := Ideal.Quotient.field (M.under A)
-  letI : Field E := Ideal.Quotient.field M
+  let : Field L := Ideal.Quotient.field (M.under A)
+  let : Field E := Ideal.Quotient.field M
   let φL : L →+* K := Ideal.Quotient.lift (M.under A) φ (by
     intro a ha
     rw [hunder] at ha
     exact ha)
-  letI : Algebra L K := φL.toAlgebra
-  letI : Algebra.FiniteType L E := inferInstance
-  letI : Module.Finite L E := finite_of_finite_type_of_isJacobsonRing L E
-  letI : Algebra.IsAlgebraic L E := Algebra.IsAlgebraic.of_finite L E
+  let : Algebra L K := φL.toAlgebra
+  let : Algebra.FiniteType L E := inferInstance
+  let : Module.Finite L E := finite_of_finite_type_of_isJacobsonRing L E
+  let : Algebra.IsAlgebraic L E := Algebra.IsAlgebraic.of_finite L E
   let ψE : E →ₐ[L] K := IsAlgClosed.lift
   let ψ : B →+* K := ψE.toRingHom.comp (Ideal.Quotient.mk M)
   refine ⟨ψ, ?_⟩
@@ -151,8 +151,7 @@ theorem rightTensorPoint_restrict_eq_self (φ : D ⊗[R] K →ₐ[K] K) :
           (Algebra.TensorProduct.includeLeft : D →ₐ[R] D ⊗[R] K)) = φ := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul d k =>
       rw [rightTensorPoint_tmul]

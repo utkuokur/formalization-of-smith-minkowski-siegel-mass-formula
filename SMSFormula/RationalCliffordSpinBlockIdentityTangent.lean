@@ -17,6 +17,8 @@ the two tangent presentations.  No Haar measure, quotient integral, or local
 normalization is introduced here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

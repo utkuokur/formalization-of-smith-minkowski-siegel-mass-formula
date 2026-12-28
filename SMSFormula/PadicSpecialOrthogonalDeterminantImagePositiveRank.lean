@@ -12,6 +12,8 @@ special-stabilizer volume carries the literal orientation factor `2`.
 No finite local-density comparison is made here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

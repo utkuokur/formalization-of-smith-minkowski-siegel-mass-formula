@@ -31,7 +31,7 @@ local instance : MulAction V.FullAdelicCliffordSpinCandidateGroup
 local instance : MulAction
     V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup
     V.FullAdelicCliffordSpinCandidateGroup :=
-  Subgroup.instMulAction
+  inferInstance
 
 /-- The existing rational left-coset map is a quotient covering map for left
 multiplication by the rational diagonal. -/
@@ -57,8 +57,7 @@ theorem
         (((fun y : V.FullAdelicCliffordSpinCandidateGroup =>
             (gamma : V.FullAdelicCliffordSpinCandidateGroup) * y) '' U) ∩ U).Nonempty →
           gamma = 1 := by
-  simpa only [smul_eq_mul] using
-    V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isQuotientCoveringMap.disjoint x
+  exact V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isQuotientCoveringMap.disjoint x
 
 /-- The rational left-coset map is a covering map. -/
 theorem fullAdelicCliffordSpinCandidateLeftQuotientMap_isCoveringMap :
@@ -79,7 +78,7 @@ theorem
     ∃ U : Set V.FullAdelicCliffordSpinCandidateGroup,
       IsOpen U ∧ x ∈ U ∧
         IsOpenEmbedding
-          (U.restrict V.fullAdelicCliffordSpinCandidateLeftQuotientMap) := by
+          (U.domRestrict V.fullAdelicCliffordSpinCandidateLeftQuotientMap) := by
   obtain ⟨e, hxe, he⟩ :=
     V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isLocalHomeomorph x
   refine ⟨e.source, e.open_source, hxe, ?_⟩
@@ -102,10 +101,9 @@ theorem
     V.exists_openSlice_fullAdelicCliffordSpinCandidateLeftQuotientMap x
   have hrange :
       Set.range
-          (U.restrict V.fullAdelicCliffordSpinCandidateLeftQuotientMap) =
+          (U.domRestrict V.fullAdelicCliffordSpinCandidateLeftQuotientMap) =
         V.fullAdelicCliffordSpinCandidateLeftQuotientMap '' U := by
-    ext y
-    simp [Set.range]
+    exact Set.range_domRestrict _ _
   refine ⟨U, hU, hxU, ?_, ⟨?_⟩⟩
   · rw [← hrange]
     exact hUemb.isOpen_range

@@ -68,11 +68,23 @@ def rationalIdeleFinitePlaceSquareModulus
   exact rationalIdelePadicSquareModulus
     (Rat.HeightOneSpectrum.primesEquiv v).1
 
+private theorem primesEquiv_rationalIdeleDyadicPlace_val :
+    ((Rat.HeightOneSpectrum.primesEquiv rationalIdeleDyadicPlace : Nat.Primes) : ℕ) = 2 :=
+  congrArg Subtype.val
+    (Rat.HeightOneSpectrum.primesEquiv.apply_symm_apply ⟨2, Nat.prime_two⟩)
+
 @[simp]
 theorem rationalIdeleFinitePlaceSquareModulus_dyadic :
     rationalIdeleFinitePlaceSquareModulus rationalIdeleDyadicPlace =
       (2 : ℝ≥0)⁻¹ := by
-  simp [rationalIdeleFinitePlaceSquareModulus, rationalIdeleDyadicPlace]
+  have key : ∀ (r : ℕ) [Fact r.Prime], r = 2 →
+      rationalIdelePadicSquareModulus r = (2 : ℝ≥0)⁻¹ := by
+    rintro r _ rfl
+    exact rationalIdelePadicSquareModulus_two
+  let : Fact (Nat.Prime
+      (Rat.HeightOneSpectrum.primesEquiv rationalIdeleDyadicPlace).1) :=
+    ⟨(Rat.HeightOneSpectrum.primesEquiv rationalIdeleDyadicPlace).2⟩
+  exact key _ primesEquiv_rationalIdeleDyadicPlace_val
 
 theorem rationalIdeleFinitePlaceSquareModulus_eq_one_of_ne_dyadic
     (v : IsDedekindDomain.HeightOneSpectrum ℤ)
@@ -83,10 +95,8 @@ theorem rationalIdeleFinitePlaceSquareModulus_eq_one_of_ne_dyadic
     intro hp2
     apply hv
     apply Rat.HeightOneSpectrum.primesEquiv.injective
-    rw [rationalIdeleDyadicPlace, Equiv.apply_symm_apply]
-    apply Subtype.ext
-    exact hp2
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+    exact Subtype.ext (hp2.trans primesEquiv_rationalIdeleDyadicPlace_val.symm)
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   exact rationalIdelePadicSquareModulus_eq_one_of_ne_two p.1 hp
 
 /-- The literal finite product of square moduli exposed by an exceptional

@@ -10,6 +10,8 @@ change-of-variables identity.  No homeomorphism between nested dependent
 overlap subtypes is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

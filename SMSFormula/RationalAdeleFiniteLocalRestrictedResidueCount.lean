@@ -24,8 +24,6 @@ through the residue model).
 
 noncomputable section
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 open MeasureTheory RationalQuadraticSpaceMatrix Matrix Filter Topology
 open scoped ENNReal
@@ -78,7 +76,7 @@ theorem isStandardCarried_residueRestrictedIndicator (N₀ : ℕ) [NeZero N₀]
     IsStandardCarried 1 (residueRestrictedIndicator n N₀ R) := by
   intro x hx
   have hx' : x ∉ integralFiniteAdeleVectors n := by simpa [standardDividedLattice] using hx
-  rw [residueRestrictedIndicator, dif_neg hx']
+  rw [residueRestrictedIndicator, dite_eq_right hx']
 
 theorem isStandardPeriodic_residueRestrictedIndicator (N₀ : ℕ) [NeZero N₀]
     (R : Set (Fin n → ZMod N₀)) :
@@ -88,7 +86,7 @@ theorem isStandardPeriodic_residueRestrictedIndicator (N₀ : ℕ) [NeZero N₀]
   by_cases hx : x ∈ integralFiniteAdeleVectors n
   · have hxu : x + N₀ • u ∈ integralFiniteAdeleVectors n := fun i ↦
       integralFiniteAdeleSubring.add_mem (hx i) (hNu i)
-    rw [residueRestrictedIndicator, residueRestrictedIndicator, dif_pos hx, dif_pos hxu]
+    rw [residueRestrictedIndicator, residueRestrictedIndicator, dite_eq_left hx, dite_eq_left hxu]
     have hsplit : (fun i ↦ (⟨(x + N₀ • u) i, hxu i⟩ : IntegralFiniteAdele)) =
         (fun i ↦ (⟨x i, hx i⟩ : IntegralFiniteAdele)) +
           integralFiniteAdeleCoordinateNatDilation n N₀ (fun i ↦ ⟨u i, hu i⟩) := by
@@ -101,7 +99,7 @@ theorem isStandardPeriodic_residueRestrictedIndicator (N₀ : ℕ) [NeZero N₀]
       apply hx
       have := fun i ↦ integralFiniteAdeleSubring.sub_mem (h i) (hNu i)
       simpa using this
-    rw [residueRestrictedIndicator, residueRestrictedIndicator, dif_neg hx, dif_neg hxu]
+    rw [residueRestrictedIndicator, residueRestrictedIndicator, dite_eq_right hx, dite_eq_right hxu]
 
 /-- The restricted congruence indicator on integral vectors. -/
 def restrictedCongruenceIndicator (L : PositiveDefiniteIntegralLattice n) (N₀ : ℕ) [NeZero N₀]
@@ -160,17 +158,17 @@ theorem integral_restrictedCongruence_eq_subtype (L : PositiveDefiniteIntegralLa
     intro x
     by_cases hx : x ∈ integralFiniteAdeleVectors n
     · rw [Set.indicator_of_mem hx]
-    · rw [Set.indicator_of_notMem hx, residueRestrictedIndicator, dif_neg hx, zero_mul]
+    · rw [Set.indicator_of_notMem hx, residueRestrictedIndicator, dite_eq_right hx, zero_mul]
   rw [integral_congr_ae (Filter.Eventually.of_forall hpoint),
     integral_indicator (measurableSet_integralFiniteAdeleVectors n),
     ← (measurePreserving_integralFiniteAdeleCoordinateCoe n).map_eq,
     integral_map (measurePreserving_integralFiniteAdeleCoordinateCoe n).aemeasurable
-      (hmeasR.mul hmeasf).aestronglyMeasurable]
+      (hmeasR.fun_mul hmeasf).aestronglyMeasurable]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y ↦ ?_)
   have hy : integralFiniteAdeleCoordinateCoe n y ∈ integralFiniteAdeleVectors n := fun i ↦ (y i).2
   show residueRestrictedIndicator n N₀ R (integralFiniteAdeleCoordinateCoe n y) *
       f (integralFiniteAdeleCoordinateCoe n y) = _
-  rw [residueRestrictedIndicator, dif_pos hy, restrictedCongruenceIndicator]
+  rw [residueRestrictedIndicator, dite_eq_left hy, restrictedCongruenceIndicator]
   rfl
 
 /-- The restricted congruence indicator on the residue cube. -/
@@ -183,7 +181,6 @@ theorem restrictedCongruenceIndicator_integerVector (L : PositiveDefiniteIntegra
   rw [restrictedCongruenceIndicator, integralVectorResidue_intCast,
     L.congruenceIndicator_integerVector hm M w]
 
-set_option maxHeartbeats 4000000 in
 /-- The level-`m` tube mass of a residue-restricted test is a restricted residue count, for every
 level `m` divisible by `N₀`. -/
 theorem measure_restrictedCongruenceSet_eq_residueCount (L : PositiveDefiniteIntegralLattice n) {N₀ m : ℕ}
@@ -198,7 +195,7 @@ theorem measure_restrictedCongruenceSet_eq_residueCount (L : PositiveDefiniteInt
       (((m : ℝ) ^ n : ℂ))⁻¹ *
         (Nat.card {z : Fin n → ZMod m // L.zmodQuadForm m z = ((M : ℤ) : ZMod m) ∧
           (fun i ↦ ZMod.castHom hdvd (ZMod N₀) (z i)) ∈ R} : ℂ) := by
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
   classical
   rw [integral_restrictedCongruence_eq_subtype L N₀ R m M,
     integralFiniteAdeleCoordinate_integral_periodic_eq_inv_pow_sum n m
@@ -242,9 +239,9 @@ theorem measure_restrictedCongruenceSet_eq_residueCount (L : PositiveDefiniteInt
         ← zmodQuadForm_intCast, hrep]
     by_cases h1 : (fun i ↦ ZMod.castHom hdvd (ZMod N₀) (z i)) ∈ R
     · by_cases h2 : L.zmodQuadForm m z = ((M : ℤ) : ZMod m)
-      · rw [if_pos h1, if_pos (hQ.2 h2), if_pos ⟨h2, h1⟩, one_mul]
-      · rw [if_pos h1, if_neg (fun h ↦ h2 (hQ.1 h)), if_neg (fun h ↦ h2 h.1), mul_zero]
-    · rw [if_neg h1, zero_mul, if_neg (fun h ↦ h1 h.2)]
+      · rw [ite_eq_left h1, ite_eq_left (hQ.2 h2), ite_eq_left ⟨h2, h1⟩, one_mul]
+      · rw [ite_eq_left h1, ite_eq_right (fun h ↦ h2 (hQ.1 h)), ite_eq_right (fun h ↦ h2 h.1), mul_zero]
+    · rw [ite_eq_right h1, zero_mul, ite_eq_right (fun h ↦ h1 h.2)]
   rw [Finset.sum_congr rfl fun z _ => hterm z, Finset.sum_boole]
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
 
@@ -253,9 +250,9 @@ theorem residueRestrictedIndicator_univ (N₀ : ℕ) [NeZero N₀] :
     residueRestrictedIndicator n N₀ Set.univ = rationalFiniteAdeleVectorIntegralIndicator := by
   funext x
   by_cases hx : x ∈ integralFiniteAdeleVectors n
-  · rw [residueRestrictedIndicator, dif_pos hx, if_pos (Set.mem_univ _),
+  · rw [residueRestrictedIndicator, dite_eq_left hx, ite_eq_left (Set.mem_univ _),
       rationalFiniteAdeleVectorIntegralIndicator_of_mem hx]
-  · rw [residueRestrictedIndicator, dif_neg hx,
+  · rw [residueRestrictedIndicator, dite_eq_right hx,
       rationalFiniteAdeleVectorIntegralIndicator_of_not_mem hx]
 
 /-- The replacement lemma in counting form: above rank four, if the restricted residue counts at

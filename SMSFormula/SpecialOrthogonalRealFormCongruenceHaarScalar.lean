@@ -44,15 +44,15 @@ theorem map_specialFormPreservingSmoothRealDifferentialMeasure_formCongruence_is
       (Measure.map c.groupEquiv.toHomeomorph
         (specialFormPreservingSmoothRealDifferentialMeasure
           F hF hdet)) := by
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_locallyCompact F' hF' hdet'
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_secondCountable F'
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet) :=
     specialFormPreservingSmoothRealDifferentialMeasure_isHaarMeasure
       F hF hdet
@@ -105,18 +105,18 @@ theorem map_specialFormPreservingSmoothRealDifferentialMeasure_formCongruence_eq
     Measure.map c.groupEquiv.toHomeomorph
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet)
   let ν := specialFormPreservingSmoothRealDifferentialMeasure F' hF' hdet'
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_locallyCompact F' hF' hdet'
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_secondCountable F'
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     map_specialFormPreservingSmoothRealDifferentialMeasure_formCongruence_isHaarMeasure
       F F' hF hdet hF' hdet' c
-  letI : Measure.IsHaarMeasure ν :=
+  let : Measure.IsHaarMeasure ν :=
     specialFormPreservingSmoothRealDifferentialMeasure_isHaarMeasure
       F' hF' hdet'
   simpa [specialFormPreservingRealFormCongruenceHaarScalar, μ, ν] using
@@ -153,7 +153,7 @@ theorem specialFormPreservingSmoothRealDifferentialMeasure_formCongruence_univ
       specialFormPreservingSmoothRealDifferentialMeasure
         F' hF' hdet') Set.univ at h
   rw [hmap] at h
-  simpa [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] using h
+  simpa [smul_apply, ENNReal.smul_def, smul_eq_mul] using h
 
 /-- The positive-diagonal-to-identity Haar-uniqueness scalar. -/
 abbrev positiveDiagonalRealFormCongruenceHaarScalar

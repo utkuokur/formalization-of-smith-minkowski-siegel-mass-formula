@@ -256,8 +256,8 @@ theorem measurable_fullAdelicCliffordSpinCandidateLeftQuotientRationalGeneralSpi
     V.fullAdelicCliffordSpinCandidateLeftQuotientMap_measurable.comp
       (V.continuous_cliffordSpinCandidateGeneralSpinConjugation RationalAdele
         (V.rationalCliffordGeneralSpinFullAdelicDiagonalHom gamma)).measurable
-  simpa [fullAdelicCliffordSpinCandidateLeftQuotientRationalGeneralSpinConjugation,
-    Function.comp_def] using measurable_iff_comap_le.mp hrep
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hrep
 
 /-- After inclusion in the rational adelic `GSpin` quotient, rational
 conjugation of the neutral Spin quotient is exactly right translation by the
@@ -286,7 +286,7 @@ theorem fullAdelicCliffordSpinCandidateLeftQuotientToGeneralSpin_conjugation
           (V.cliffordSpinCandidateGeneralSpinConjugation RationalAdele
             (V.rationalCliffordGeneralSpinFullAdelicDiagonalHom gamma) x)) = _
     rw [V.cliffordSpinCandidateToCliffordGeneralSpinHom_conjugation]
-    simpa only [fullAdelicCliffordSpinCandidateToGeneralSpinHom, mul_assoc] using
+    simpa only [fullAdelicCliffordSpinCandidateToGeneralSpinHom, mul_assoc] using!
       leftCosetMap_gamma_mul
         V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup
         ⟨(V.rationalCliffordGeneralSpinFullAdelicDiagonalHom gamma)⁻¹,

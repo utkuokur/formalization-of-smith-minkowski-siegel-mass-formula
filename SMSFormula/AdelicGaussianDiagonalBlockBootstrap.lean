@@ -56,7 +56,6 @@ theorem blockSimilitude_mulVec_last (x : Fin 4 → ℚ) : blockSimilitude a b c 
   funext i
   fin_cases i <;> simp [blockSimilitude, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
-set_option maxHeartbeats 1600000 in
 /-- The similitude identity: `q_U(R_x v) = λ_x q_U(v)`. -/
 theorem blockForm_blockSimilitude (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (x v : Fin 4 → ℚ) :
     blockForm a b c (blockSimilitude a b c x *ᵥ v) = blockMultiplier a b c x * blockForm a b c v := by
@@ -70,7 +69,7 @@ theorem blockForm_pos (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) {v : Fin 4 → ℚ}
     0 < blockForm a b c v := by
   rw [blockForm_apply]
   by_contra hle
-  push_neg at hle
+  push Not at hle
   apply hv
   have h0 : 0 ≤ a * v 0 ^ 2 := by positivity
   have h1 : 0 ≤ b * v 1 ^ 2 := by positivity
@@ -122,8 +121,9 @@ theorem blockSimilitudeIsometry_apply_last (ha : 0 < a) (hb : 0 < b) (hc : 0 < c
 
 theorem smul_blockForm_associated_last (μ : ℚ) (v : Fin 4 → ℚ) :
     (μ • blockForm a b c).associated (Pi.single 3 1) v = μ * (a * b * c) * v 3 := by
-  rw [QuadraticMap.associated_apply, QuadraticMap.smul_apply, QuadraticMap.smul_apply,
-    QuadraticMap.smul_apply, blockForm_apply, blockForm_apply, blockForm_apply]
+  rw [QuadraticMap.associated_apply, smul_apply, smul_apply,
+    smul_apply, blockForm_apply, blockForm_apply, blockForm_apply,
+    Module.End.smul_def, QuadraticMap.half_moduleEnd_apply_eq_half_smul]
   simp [smul_eq_mul]
   ring
 
@@ -300,7 +300,6 @@ theorem exists_blockComplement_isometry_smulLattice {a b c : ℤ} (ha : 0 < a) (
     rw [hkq]
     exact ⟨e4.trans eS⟩
 
-set_option maxHeartbeats 1600000 in
 /-- Similarity for the occurring factors: if `k · q_U ≅ q_U`, the product formula gives `τ(Spin_{kT}) = τ(Spin_T)`. -/
 theorem spinTamagawaNumberENNReal_smulLattice_eq_of_productFormula (hprod : DiagonalSpinProductFormula)
     {a b c : ℤ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) {k : ℕ} (hk : 0 < k)
@@ -353,7 +352,6 @@ theorem spinTamagawaNumberENNReal_smulLattice_eq_of_productFormula (hprod : Diag
   rw [h1]
   exact (ENNReal.rpow_left_injective (by norm_num : ((2 : ℕ) : ℝ) ≠ 0)) h2
 
-set_option maxHeartbeats 1600000 in
 /-- The closure: the diagonal product formula gives `τ(Spin_{⟨a,b,c⟩}) = 1`. -/
 theorem spinTamagawaNumberENNReal_diagLattice3_eq_one (hprod : DiagonalSpinProductFormula) {a b c : ℤ}
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)

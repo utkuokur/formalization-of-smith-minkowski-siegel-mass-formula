@@ -28,7 +28,7 @@ theorem
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2) =
       localDualPadicDenominator L 2
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hk :=
     L.two_le_localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2
   have hdepth :
@@ -64,7 +64,7 @@ theorem
             L.localPadicLatticeStabilizerIntegralGL 2 h i j) ∈
           localDualPadicDenominator L 2
             (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact
     L.mul_inv_mem_localPadicLatticeStabilizerLocalDualDenominatorCongruenceSubgroup_iff
       2 (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1) g h
@@ -86,7 +86,7 @@ theorem
           2
           (L.localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionOfStabilizer
             2 h) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [
     localPadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceSubgroup,
     L.mul_inv_mem_localPadicLatticeStabilizerLocalDualDenominatorCongruenceSubgroup_iff,

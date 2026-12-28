@@ -28,7 +28,6 @@ open Topology
 
 namespace MeasureTheory.TranslatedHomChart
 
-set_option linter.unusedSectionVars false
 
 variable {G H : Type*}
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -55,6 +54,8 @@ def sourceLeftHomeomorphBetween (e : OpenPartialHomeomorph G H)
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
+omit [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] [Group H] [IsTopologicalGroup H]
+    [MeasurableSpace H] [BorelSpace H] in
 /-- The literal left multiplication map sends a translated source exactly to
 the correspondingly translated source. -/
 theorem image_source_mulLeft (e : OpenPartialHomeomorph G H)
@@ -72,6 +73,8 @@ theorem image_source_mulLeft (e : OpenPartialHomeomorph G H)
     have hx' : (a * g)⁻¹ * x ∈ e.source := hx
     simpa [mul_assoc] using hx'
 
+omit [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] [Group H] [IsTopologicalGroup H]
+    [MeasurableSpace H] [BorelSpace H] in
 /-- The preimage form of translated-source covariance. -/
 theorem preimage_source_mulLeft (e : OpenPartialHomeomorph G H)
     (a g : G) :
@@ -80,6 +83,7 @@ theorem preimage_source_mulLeft (e : OpenPartialHomeomorph G H)
   change (a * g)⁻¹ * (a * x) ∈ e.source ↔ g⁻¹ * x ∈ e.source
   simp [mul_assoc]
 
+omit [SecondCountableTopology G] in
 /-- Left multiplication transports the local source measure at `g` to the
 local source measure at `a * g`. -/
 theorem map_sourceMeasure_sourceLeftHomeomorphBetween
@@ -107,6 +111,7 @@ theorem map_sourceMeasure_sourceLeftHomeomorphBetween
     _ = sourceMeasure f e (a * g) μ :=
       map_identitySourceMeasure_sourceLeftHomeomorph f e (a * g) μ
 
+omit [SecondCountableTopology G] in
 /-- The ambient version of the preceding local translation theorem. -/
 theorem map_ambientSourceMeasure_mulLeft
     (f : G →* H) (e : OpenPartialHomeomorph G H)
@@ -137,6 +142,7 @@ theorem map_ambientSourceMeasure_mulLeft
 
 /-! ## Global invariance of the glued measure -/
 
+omit [Group H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H] in
 /-- Measures agreeing after restriction to every translated source are equal
 globally. -/
 theorem measure_eq_of_restrict_source_eq
@@ -221,8 +227,8 @@ theorem gluedMeasure_isHaarMeasure
     (hloc : IsLocallyFiniteMeasure (gluedMeasure f e μ))
     (hpos : Measure.IsOpenPosMeasure (gluedMeasure f e μ)) :
     Measure.IsHaarMeasure (gluedMeasure f e μ) := by
-  letI : IsLocallyFiniteMeasure (gluedMeasure f e μ) := hloc
-  letI : IsFiniteMeasureOnCompacts (gluedMeasure f e μ) :=
+  let : IsLocallyFiniteMeasure (gluedMeasure f e μ) := hloc
+  let : IsFiniteMeasureOnCompacts (gluedMeasure f e μ) :=
     ⟨fun _K hK ↦ hK.measure_lt_top_of_nhdsWithin fun _ _ ↦
       (gluedMeasure f e μ).finiteAt_nhdsWithin _ _⟩
   exact
@@ -269,88 +275,82 @@ local instance placewiseHaarPadicCarrierBorelSpace
 
 /-! ## Real Haar measure -/
 
-set_option backward.isDefEq.respectTransparency false in
 theorem realCliffordSpinCandidateChartGluedMeasure_isMulLeftInvariant :
     Measure.IsMulLeftInvariant
       V.realCliffordSpinCandidateChartGluedMeasure := by
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
-    V.realInvariantDifferentialGroupMeasure_isHaarMeasure
+  let μ : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  let : Measure.IsHaarMeasure μ := V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   exact gluedMeasure_isMulLeftInvariant
     (G := V.RealCliffordSpinCandidateGroup) (H := V.RealSpecialOrthogonalGroup)
     V.realCliffordSpinCandidateToSpecialOrthogonalHom
     V.realCliffordSpinCandidateIdentityChart
     V.realCliffordSpinCandidateIdentityChart_coe
-    V.one_mem_realCliffordSpinCandidateIdentityChart_source
-    V.realInvariantDifferentialGroupMeasure
+    V.one_mem_realCliffordSpinCandidateIdentityChart_source μ
 
 theorem realCliffordSpinCandidateChartGluedMeasure_isFiniteOnCompacts :
     IsFiniteMeasureOnCompacts
       V.realCliffordSpinCandidateChartGluedMeasure := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isLocallyFinite
   exact ⟨fun _K hK ↦ hK.measure_lt_top_of_nhdsWithin fun _ _ ↦
     V.realCliffordSpinCandidateChartGluedMeasure.finiteAt_nhdsWithin _ _⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure :
     Measure.IsHaarMeasure
       V.realCliffordSpinCandidateChartGluedMeasure := by
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
-    V.realInvariantDifferentialGroupMeasure_isHaarMeasure
+  let μ : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  let : Measure.IsHaarMeasure μ := V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   exact gluedMeasure_isHaarMeasure
     (G := V.RealCliffordSpinCandidateGroup) (H := V.RealSpecialOrthogonalGroup)
     V.realCliffordSpinCandidateToSpecialOrthogonalHom
     V.realCliffordSpinCandidateIdentityChart
     V.realCliffordSpinCandidateIdentityChart_coe
-    V.one_mem_realCliffordSpinCandidateIdentityChart_source
-    V.realInvariantDifferentialGroupMeasure
+    V.one_mem_realCliffordSpinCandidateIdentityChart_source μ
     V.realCliffordSpinCandidateChartGluedMeasure_isLocallyFinite
     V.realCliffordSpinCandidateChartGluedMeasure_isOpenPosMeasure
 
 /-! ## P-adic Haar measures -/
 
-set_option backward.isDefEq.respectTransparency false in
 theorem padicCliffordSpinCandidateChartGluedMeasure_isMulLeftInvariant
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsMulLeftInvariant
       (V.padicCliffordSpinCandidateChartGluedMeasure p) := by
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
-    V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
+  let μ : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let : Measure.IsHaarMeasure μ := V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   exact gluedMeasure_isMulLeftInvariant
     (G := V.PadicCliffordSpinCandidateGroup p)
     (H := V.specialOrthogonalMatrixGroup ℚ_[p])
     (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p])
     (V.padicCliffordSpinCandidateIdentityChart p)
     (V.padicCliffordSpinCandidateIdentityChart_coe p)
-    (V.one_mem_padicCliffordSpinCandidateIdentityChart_source p)
-    (V.padicInvariantDifferentialGroupMeasure p)
+    (V.one_mem_padicCliffordSpinCandidateIdentityChart_source p) μ
 
 theorem padicCliffordSpinCandidateChartGluedMeasure_isFiniteOnCompacts
     (p : ℕ) [Fact (Nat.Prime p)] :
     IsFiniteMeasureOnCompacts
       (V.padicCliffordSpinCandidateChartGluedMeasure p) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (V.padicCliffordSpinCandidateChartGluedMeasure p) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isLocallyFinite p
   exact ⟨fun _K hK ↦ hK.measure_lt_top_of_nhdsWithin fun _ _ ↦
     (V.padicCliffordSpinCandidateChartGluedMeasure p).finiteAt_nhdsWithin _ _⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsHaarMeasure
       (V.padicCliffordSpinCandidateChartGluedMeasure p) := by
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
-    V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
+  let μ : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let : Measure.IsHaarMeasure μ := V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   exact gluedMeasure_isHaarMeasure
     (G := V.PadicCliffordSpinCandidateGroup p)
     (H := V.specialOrthogonalMatrixGroup ℚ_[p])
     (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p])
     (V.padicCliffordSpinCandidateIdentityChart p)
     (V.padicCliffordSpinCandidateIdentityChart_coe p)
-    (V.one_mem_padicCliffordSpinCandidateIdentityChart_source p)
-    (V.padicInvariantDifferentialGroupMeasure p)
+    (V.one_mem_padicCliffordSpinCandidateIdentityChart_source p) μ
     (V.padicCliffordSpinCandidateChartGluedMeasure_isLocallyFinite p)
     (V.padicCliffordSpinCandidateChartGluedMeasure_isOpenPosMeasure p)
 

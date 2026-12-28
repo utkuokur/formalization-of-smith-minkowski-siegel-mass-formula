@@ -52,7 +52,7 @@ noncomputable def conductorPrimeSign (d : ℤ) (p : ℕ) : ℤ :=
 
 theorem conductorPrimeSign_eq (d : ℤ) (p : ℕ) [Fact p.Prime] :
     conductorPrimeSign d p=if p=2 then ZMod.χ₈ (d : ZMod 8) else legendreSym p d := by
-  simp only [conductorPrimeSign,dif_pos (Fact.out : p.Prime)]
+  simp only [conductorPrimeSign,dite_eq_left (Fact.out : p.Prime)]
 
 variable (a b c : ℤ) [IsDomain (CoefficientOrder a b c)]
 
@@ -64,14 +64,14 @@ theorem card_conductorResidueUnits_eq_prime_product (hD : b^2-4*a*c<0) :
       ∏ p ∈ (orderIndex a b c).primeFactors,
         ((p : ℤ)-1)*((p : ℤ)-conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p) *
             (p : ℤ)^(2*((orderIndex a b c).factorization p-1)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   change (Nat.card (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)) ⧸
     orderConductor a b c)ˣ : ℤ)=_
   rw [orderConductor_eq_span_index a b c hD,
     card_scalarQuotient_units_factorization _ (ne_of_gt (orderIndex_pos a b c hD)),Nat.cast_prod]
   apply Finset.prod_congr rfl
   intro p hp
-  letI : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
+  let : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
   have hk : (orderIndex a b c).factorization p ≠ 0 := Finsupp.mem_support_iff.mp hp
   have hpow : ((p^((orderIndex a b c).factorization p) : ℕ) :
       NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) =
@@ -89,7 +89,7 @@ theorem card_conductorResidueQuotient_eq_euler_factors (hD : b^2-4*a*c<0) :
       ∏ p ∈ (orderIndex a b c).primeFactors,
         (p : ℚ)^((orderIndex a b c).factorization p-1) *
           ((p : ℚ)-(conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p : ℚ)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   let I := orderIndex a b c
   have hn : I ≠ 0 := ne_of_gt (orderIndex_pos a b c hD)
   rw [card_conductorResidueQuotient_rat_eq_div_totient a b c hD]
@@ -117,7 +117,7 @@ theorem card_conductorResidueQuotient_int_eq_euler_factors (hD : b^2-4*a*c<0) :
       ∏ p ∈ (orderIndex a b c).primeFactors,
         (p : ℤ)^((orderIndex a b c).factorization p-1) *
           ((p : ℤ)-conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   exact_mod_cast card_conductorResidueQuotient_eq_euler_factors a b c hD
 
 /-- Rational Euler display for the same actual conductor quotient. -/
@@ -126,7 +126,7 @@ theorem card_conductorResidueQuotient_eq_index_mul_euler_product (hD : b^2-4*a*c
     (Nat.card (ConductorResidueUnitQuotient a b c) : ℚ) =
       (orderIndex a b c : ℚ) * ∏ p ∈ (orderIndex a b c).primeFactors,
         (1-(conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p : ℚ)/(p : ℚ)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   let I := orderIndex a b c
   have hn : I ≠ 0 := ne_of_gt (orderIndex_pos a b c hD)
   have hI : (I : ℚ)=∏ p ∈ I.primeFactors, (p : ℚ)^(I.factorization p) := by
@@ -153,7 +153,7 @@ theorem classNumber_div_orderUnits_eq_maximal_mul_conductor_euler_product (hD : 
         Nat.card (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))ˣ) *
           ((orderIndex a b c : ℚ)*∏ p ∈ (orderIndex a b c).primeFactors,
             (1-(conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p : ℚ)/(p : ℚ))) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [classNumber_div_orderUnits_eq_maximalClassNumber_div_units_mul_residueQuotient a b c hD,
     card_conductorResidueQuotient_eq_index_mul_euler_product a b c hD]
 

@@ -155,7 +155,7 @@ theorem tsum_one_div_rpow_one_add_le {s : ℝ} (hs : 0 < s) :
     rw [Nat.cast_zero, Real.zero_rpow (by linarith), div_zero]
   rw [h0, zero_add]
   have h := ZetaAsymptotics.zeta_limit_aux1 hσ
-  have hterm : 0 ≤ ZetaAsymptotics.term_tsum (1 + 2 * s) :=
+  have hterm : 0 ≤ ZetaAsymptotics.termTSum (1 + 2 * s) :=
     tsum_nonneg fun n ↦ ZetaAsymptotics.term_nonneg (n + 1) _
   have heq : ∑' n : ℕ, 1 / (((n + 1 : ℕ) : ℝ)) ^ (1 + 2 * s) =
       ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ (1 + 2 * s) := by
@@ -170,7 +170,7 @@ theorem gaussBoundaryAnomaly_mem_gaussBoundaryK {s : ℝ} (hs : 0 < s) :
     L.gaussBoundaryAnomaly s ∈ L.gaussBoundaryK := by
   refine Submodule.smul_mem _ _ ?_
   have hK : IsClosed (L.gaussBoundaryK : Set (L.PolarDiscriminantGroup → ℂ)) :=
-    Submodule.closed_of_finiteDimensional _
+    Submodule.isClosed_of_finiteDimensional _
   refine hK.mem_of_tendsto (L.summable_anomalyTerm hs).hasSum.tendsto_sum_nat
     (Eventually.of_forall fun N ↦ ?_)
   exact Submodule.sum_mem _ fun c _ ↦

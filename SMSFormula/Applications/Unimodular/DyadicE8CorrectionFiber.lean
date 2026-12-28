@@ -64,7 +64,7 @@ theorem fill_readLower {r : Fin n → K} {s : Upper n → K}
   by_cases hij : i < j
   · have h := M.2.2 (⟨(i, j), hij⟩ : Upper n)
     change M.1 i j + M.1 j i = s ⟨(i, j), hij⟩ at h
-    simp only [fill, dif_pos hij, readLower]
+    simp only [fill, dite_eq_left hij, readLower]
     exact (eq_sub_iff_add_eq.mpr h).symm
   · by_cases hji : j < i
     · simp [fill, hij, hji, readLower]

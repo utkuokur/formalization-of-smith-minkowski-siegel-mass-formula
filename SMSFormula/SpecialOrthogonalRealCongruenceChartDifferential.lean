@@ -16,6 +16,8 @@ imported modules, but restating their composition over this dependent
 cross-form carrier runs into kernel reduction limits.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -69,14 +71,8 @@ theorem specialFormPreservingRealCongruenceMatrixContinuousLinearMap_one
   rw [show rationalMatrixUnitReal W⁻¹ =
     (rationalMatrixUnitReal W)⁻¹ by
       simp [rationalMatrixUnitReal]]
-  have hunit :
-      (rationalMatrixUnitReal W)⁻¹ * rationalMatrixUnitReal W =
-        (1 : GL (Fin n) ℝ) := by
-    group
-  have h := congrArg
-    (fun U : GL (Fin n) ℝ => (U : Matrix (Fin n) (Fin n) ℝ))
-    hunit
-  simpa only [Matrix.mul_one] using h
+  rw [Matrix.mul_one]
+  exact Units.inv_mul _
 
 /-- The matrix underlying the inverse real identity chart is the
 ambient inverse-coordinate formula. -/
@@ -114,7 +110,7 @@ theorem coe_specialFormPreservingSmoothRealIdentityChart_symm_eq_inverseCoordina
       (congruenceDifferential_det_map_algebraMap_ne_zero F hdet)
       congruenceDifferential_ringChar_ne_two 1 yc
   convert h using 1
-  all_goals simp [yc, specialFormPreservingSmoothRealInverseCoordinateMatrix]
+  simp [yc, specialFormPreservingSmoothRealInverseCoordinateMatrix]
 
 /-- The first two ambient stages: inverse tangent congruence followed by the
 source inverse chart. -/
@@ -233,10 +229,7 @@ theorem contDiffOn_specialFormPreservingSmoothRealCongruenceChartSourceTransitio
   have houter :=
     (Matrix.skewAdjointRealCongruenceContinuousLinearEquiv
       F W).symm.contDiff.comp_contDiffOn hforward
-  simpa only [
-    specialFormPreservingSmoothRealCongruenceChartSourceTransition,
-    specialFormPreservingSmoothRealCongruenceChartSourceTransitionSmoothSet,
-    specialFormPreservingSmoothRealIdentityChart] using houter
+  exact houter
 
 /-- Conjugating the ambient target transition by tangent congruence gives the
 fixed-carrier source transition, pointwise. -/
@@ -311,9 +304,7 @@ theorem specialFormPreservingSmoothRealCongruenceChartSourceTransitionDerivative
           e.toContinuousLinearMap := by
     apply ContinuousLinearMap.ext
     intro X
-    simpa only [ContinuousLinearMap.comp_apply, Submodule.coe_subtypeL',
-      specialFormPreservingRealCongruenceMatrixContinuousLinearMap_apply,
-      e] using
+    exact
         (coe_skewAdjointRealCongruenceContinuousLinearEquiv_apply
           F W X).symm
   have hfwd :=
@@ -405,7 +396,11 @@ theorem hasFDerivAt_specialFormPreservingSmoothRealCongruenceChartSourceTransiti
           (fderiv ℝ
             (specialFormPreservingSmoothRealInverseCoordinateMatrix F hF hdet)
             x))) x := by
-    simpa only [Function.comp_apply] using hfwd.comp x hmatrix
+    exact HasFDerivAt.comp
+      (f := fun z =>
+        specialFormPreservingRealCongruenceMatrixContinuousLinearMap W
+          (specialFormPreservingSmoothRealInverseCoordinateMatrix F hF hdet z))
+      x hfwd hmatrix
   have houter :=
     Matrix.hasFDerivAt_skewAdjointRealCongruenceContinuousLinearEquiv_symm
       F W
@@ -416,9 +411,7 @@ theorem hasFDerivAt_specialFormPreservingSmoothRealCongruenceChartSourceTransiti
           (specialFormPreservingRealCongruenceMatrixContinuousLinearMap W
             (specialFormPreservingSmoothRealInverseCoordinateMatrix
               F hF hdet x)))
-  simpa only [specialFormPreservingSmoothRealCongruenceChartSourceTransition,
-    specialFormPreservingSmoothRealCongruenceChartSourceTransitionDerivative,
-    Function.comp_apply] using houter.comp x hinner
+  exact houter.comp x hinner
 
 /-- On the exact source smoothness set, the ambient Frechet derivative is the
 fixed-carrier chain-rule endomorphism. -/

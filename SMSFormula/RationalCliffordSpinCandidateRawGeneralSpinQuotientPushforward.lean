@@ -45,8 +45,8 @@ theorem fullAdelicCliffordSpinCandidateLeftQuotientToGeneralSpin_measurable :
     V.fullAdelicCliffordGeneralSpinLeftQuotientMap_measurable.comp
       (V.continuous_cliffordSpinCandidateToCliffordGeneralSpinHom
         RationalAdele).measurable
-  simpa [fullAdelicCliffordSpinCandidateLeftQuotientToGeneralSpin,
-    Function.comp_def] using measurable_iff_comap_le.mp hrep
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hrep
 
 /-- Push any measure on the represented Spin quotient into the rational
 adelic intrinsic general-Spin quotient. -/

@@ -90,9 +90,9 @@ theorem map_rationalFiniteAdeleAddHaarMeasure_scale_inv {m : ℕ} (hm : m ≠ 0)
     Measure.map (rationalFiniteAdeleScaleAddEquiv hq)
         rationalFiniteAdeleAddHaarMeasure =
       ((m : ℝ≥0))⁻¹ • rationalFiniteAdeleAddHaarMeasure := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
-  letI : Measure.IsAddHaarMeasure
+  let : Measure.IsAddHaarMeasure
       (Measure.map (rationalFiniteAdeleScaleAddEquiv hq)
         rationalFiniteAdeleAddHaarMeasure) :=
     AddEquiv.isAddHaarMeasure_map rationalFiniteAdeleAddHaarMeasure
@@ -117,7 +117,7 @@ theorem map_rationalFiniteAdeleAddHaarMeasure_scale_inv {m : ℕ} (hm : m ≠ 0)
   rw [huniq, hval]
   have hmne : ((m : ℝ≥0)) ≠ 0 := Nat.cast_ne_zero.mpr hm
   ext s hs
-  simp [Measure.smul_apply, ENNReal.smul_def, ENNReal.coe_inv hmne]
+  simp [ENNReal.smul_def, ENNReal.coe_inv hmne]
   rfl
 
 /-! ## The coordinate law -/
@@ -130,7 +130,7 @@ theorem map_rationalFiniteAdeleCoordinateAddHaarMeasure_scale_inv (n : ℕ) {m :
         (rationalFiniteAdeleCoordinateAddHaarMeasure n) =
       (((m : ℝ≥0))⁻¹ ^ n) •
         rationalFiniteAdeleCoordinateAddHaarMeasure n := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   let mu := fun _ : Fin n => rationalFiniteAdeleAddHaarMeasure
   let f := fun _ : Fin n =>
@@ -157,10 +157,10 @@ theorem map_rationalFiniteAdeleCoordinateAddHaarMeasure_scale_inv (n : ℕ) {m :
   rw [hpi]
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.smul_apply,
+  rw [smul_apply,
     rationalFiniteAdeleCoordinateAddHaarMeasure,
     Measure.pi_pi]
-  simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+  simp only [smul_apply, ENNReal.smul_def, smul_eq_mul]
   rw [Finset.prod_mul_distrib]
   simp
   congr 1

@@ -28,7 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 attribute [local instance] rationalAlgebraInvertibleTwo
 
-set_option synthInstance.maxHeartbeats 400000
 
 /-! ## Quaternion coordinates of intrinsic points -/
 
@@ -153,7 +152,6 @@ theorem heightOnePadicSpecialOrthogonal_inv_coe {n : ℕ} (V : RationalQuadratic
   rw [map_inv]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Integrality of the special-orthogonal image of `g` is entrywise integrality of the images of
 `g` and `g⁻¹`. -/
 theorem pointMap_mem_heightOneIntegralSubgroup_iff {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
@@ -163,8 +161,14 @@ theorem pointMap_mem_heightOneIntegralSubgroup_iff {n : ℕ} (V : RationalQuadra
       (∀ i j, (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] g).1.1.1
           i j ∈ PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1) ∧
         (∀ i j, (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] g⁻¹).1.1.1
-          i j ∈ PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1) := by
-  rw [V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic, heightOnePadicSpecialOrthogonal_inv_coe]
+          i j ∈ PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1) :=
+  -- the point map lands in `V.specialOrthogonalMatrixGroup`, the subgroup lives on the scheme
+  -- spelling `V.HeightOnePadicSpecialOrthogonalGroup v`: lemmas as terms instead of `rw`
+  (V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic v _).trans
+    (and_congr Iff.rfl (Iff.of_eq (congrArg
+      (fun M : Matrix (Fin n) (Fin n) ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] =>
+        ∀ i j, M i j ∈ PadicInt.subring (Rat.HeightOneSpectrum.primesEquiv v).1)
+      (heightOnePadicSpecialOrthogonal_inv_coe V v g))))
 
 /-- The integral loci match at every place off the lifting bad places of `T` and `U` where
 `2, f₀, f₁, f₂` are units. -/

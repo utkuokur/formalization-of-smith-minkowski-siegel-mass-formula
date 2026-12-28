@@ -35,10 +35,7 @@ variable {n : ℕ}
 
 theorem continuous_polarRealValue (L : PositiveDefiniteIntegralLattice n) : Continuous L.polarRealValue := by
   unfold polarRealValue
-  simp only [dotProduct, Matrix.mulVec]
-  exact continuous_finset_sum _ fun i _ =>
-    (continuous_apply i).mul
-      (continuous_finset_sum _ fun j _ => continuous_const.mul (continuous_apply j))
+  exact continuous_id.dotProduct (continuous_const.matrix_mulVec continuous_id)
 
 /-- The existing mathlib Gaussian Fourier formula, in the shape the regulator needs. -/
 theorem integral_gaussianRegulator {ε : ℝ} (hε : 0 < ε) (t p : ℝ) :
@@ -63,19 +60,17 @@ theorem integral_gaussianRegulator {ε : ℝ} (hε : 0 < ε) (t p : ℝ) :
           Complex.exp (Real.pi * Complex.I * (v : ℂ) * (p : ℂ))) *
           Complex.exp (-Real.pi * (ε : ℂ) * (v : ℂ) ^ 2) from by ring,
       ← Complex.exp_add]
-    congr 1
-    · congr 1
-      push_cast
+    refine congrArg₂ (· * ·) (congrArg Complex.exp ?_) (congrArg Complex.exp ?_)
+    · push_cast
       ring
-    · congr 1
-      push_cast
+    · push_cast
       ring
   simp_rw [hcomb]
   rw [fourierIntegral_gaussian hB (((2 * Real.pi * (t + p / 2) : ℝ)) : ℂ)]
   have hpi : (Real.pi : ℂ) ≠ 0 := by
     exact_mod_cast Real.pi_ne_zero
   have hεc : (ε : ℂ) ≠ 0 := by exact_mod_cast hε.ne'
-  congr 1
+  refine congrArg₂ (· * ·) ?_ (congrArg Complex.exp ?_)
   · rw [show ((Real.pi : ℂ) / (((Real.pi * ε : ℝ)) : ℂ)) = (((ε⁻¹ : ℝ)) : ℂ) by
       push_cast
       field_simp,
@@ -83,8 +78,7 @@ theorem integral_gaussianRegulator {ε : ℝ} (hε : 0 < ε) (t p : ℝ) :
       ← Complex.ofReal_cpow (by positivity)]
     norm_cast
     rw [← Real.sqrt_eq_rpow, Real.sqrt_inv]
-  · congr 1
-    push_cast
+  · push_cast
     field_simp
     ring
 
@@ -158,7 +152,6 @@ theorem integrable_uncurry_regularizedArchimedean (L : PositiveDefiniteIntegralL
     obtain ⟨v, x⟩ := z
     rw [Function.uncurry_apply_pair, norm_regularizedArchimedeanIntegrand]
 
-set_option maxHeartbeats 1000000 in
 /-- The exact regularized archimedean integral: a single absolutely convergent interchange
 turns it into a Gaussian integral over `R^n` with a nonnegative shift. -/
 theorem integral_regularizedArchimedean_eq (L : PositiveDefiniteIntegralLattice n) {c ε : ℝ}
@@ -200,7 +193,6 @@ theorem integral_regularizedArchimedean_eq (L : PositiveDefiniteIntegralLattice 
   simp_rw [hinner]
   rw [integral_const_mul, integral_gaussianRegulator hε t (L.polarRealValue x)]
 
-set_option maxHeartbeats 1000000 in
 /-- For a positive frequency parameter the regularized archimedean integral is bounded by
 `eps^{-1/2} exp(-pi t^2 / eps)` times the fixed Gaussian mass.  This is where the
 nonnegativity of the polar value is used. -/

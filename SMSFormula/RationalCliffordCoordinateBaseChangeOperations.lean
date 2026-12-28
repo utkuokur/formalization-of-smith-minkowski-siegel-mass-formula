@@ -83,13 +83,11 @@ theorem cliffordCoordinateBaseChangeReverse_mul
     V.cliffordCoordinateBaseChangeReverse A (x * y) =
       V.cliffordCoordinateBaseChangeReverse A y *
         V.cliffordCoordinateBaseChangeReverse A x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy =>
       simp only [add_mul, map_add, hx, hy, mul_add]
   | tmul a x =>
-      induction y using TensorProduct.induction_on with
-      | zero => simp
+      induction y using TensorProduct.inductionOn with
       | add y z hy hz =>
           simp only [mul_add, map_add, hy, hz, add_mul]
       | tmul b y =>
@@ -106,8 +104,7 @@ theorem cliffordCoordinateBaseChangeReverse_reverse
     (x : V.cliffordCoordinateBaseChangeAlgebra A) :
     V.cliffordCoordinateBaseChangeReverse A
         (V.cliffordCoordinateBaseChangeReverse A x) = x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a x =>
       rw [V.cliffordCoordinateBaseChangeReverse_tmul,
@@ -120,8 +117,7 @@ theorem cliffordCoordinateBaseChangeReverse_involute
         (V.cliffordCoordinateBaseChangeInvolute A x) =
       V.cliffordCoordinateBaseChangeInvolute A
         (V.cliffordCoordinateBaseChangeReverse A x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a x =>
       rw [V.cliffordCoordinateBaseChangeInvolute_tmul,

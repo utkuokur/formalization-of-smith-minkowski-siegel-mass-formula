@@ -55,7 +55,7 @@ theorem primeSet_prod_jacobi (b : ℤ) (m : ℕ) (hm : m≠0)
       ∏ p∈S, jacobiSym b p.val^m.factorization p.val :=
     Finset.prod_image Subtype.val_injective.injOn
   rw [hp] at hh
-  simpa only [Nat.factorization_def _ (Subtype.property _)] using hh
+  simpa only [Nat.factorization_def _ (Subtype.property _), Nat.padicValNat_def] using hh
 
 /-- Quadratic reciprocity with the native SIGNED odd part of negative D.
 No fundamental-discriminant, coprimality or field certificate is required. -/
@@ -98,22 +98,22 @@ theorem jacobiSym_eq_signed_oddPart (D : ℤ) (hD : D<0)
     simp [hm,hl4] at hrec
   · have hb : (if -(m : ZMod 4)=1 then (1 : ℤ) else ZMod.χ₄ (l : ZMod 4))=ZMod.χ₄ (l : ZMod 4) := by
       rw [hmcast]
-      exact if_neg (by decide)
+      exact ite_eq_right (by decide)
     rw [hb,hchi1 l hl4,← hrec]
     ring
   · have hb : (if -(m : ZMod 4)=1 then (1 : ℤ) else ZMod.χ₄ (l : ZMod 4))=ZMod.χ₄ (l : ZMod 4) := by
       rw [hmcast]
-      exact if_neg (by decide)
+      exact ite_eq_right (by decide)
     rw [hb,hchi3 l hl4,← hrec]
     ring
   · have hb : (if -(m : ZMod 4)=1 then (1 : ℤ) else ZMod.χ₄ (l : ZMod 4))=1 := by
       rw [hmcast]
-      exact if_pos (by decide)
+      exact ite_eq_left (by decide)
     rw [hb,hchi1 l hl4,← hrec]
     ring
   · have hb : (if -(m : ZMod 4)=1 then (1 : ℤ) else ZMod.χ₄ (l : ZMod 4))=1 := by
       rw [hmcast]
-      exact if_pos (by decide)
+      exact ite_eq_left (by decide)
     rw [hb,hchi3 l hl4,← hrec]
     ring
 
@@ -145,7 +145,8 @@ theorem binaryBad_odd_prime_product_eq_jacobi (K : PositiveDefiniteIntegralLatti
     rw [he]
     exact hp.trans (dvd_mul_left _ _)
   have hv2 : padicValNat 2 m=0 := by
-    apply padicValNat.eq_zero_of_not_dvd
+    rw [Nat.padicValNat_def]
+    apply multiplicity_eq_zero_of_not_dvd
     intro hd
     obtain ⟨t,ht⟩ := (dyadicOddPart_odd D hzero).natAbs
     obtain ⟨s,hs⟩ := hd
@@ -157,8 +158,8 @@ theorem binaryBad_odd_prime_product_eq_jacobi (K : PositiveDefiniteIntegralLatti
       intro p _
       by_cases hp : p.val.val=2
       · simp [hp,hv2]
-      · letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
-        simp only [if_neg hp]
+      · let : Fact p.val.val.Prime := ⟨p.val.prop⟩
+        simp only [ite_eq_right hp]
         rw [padicValInt_dyadicOddPart p.val.val hp D hzero,
           jacobiSym.legendreSym.to_jacobiSym]
     _=∏ p ∈ massBadPrimeSet K, jacobiSym b p.val^padicValNat p.val m :=
@@ -178,12 +179,12 @@ theorem binaryNormProductCharacter_scalar_eq_fieldSign (K : PositiveDefiniteInte
     (K.binaryNormProductCharacter x : ℤ)=
       conductorPrimeSign (NumberField.discr
         (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) l.val := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : Fact l.val.Prime := ⟨l.prop⟩
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : Fact l.val.Prime := ⟨l.prop⟩
   have htwo : l.val≠2 := not_mem_massBadPrimeSet_ne_two K hl
   rw [← K.binaryPrimitivePrimeSign_eq_fieldSign_of_good l hl,
-    conductorPrimeSign_eq,if_neg htwo,K.binaryNormProductCharacter_scalar x l.val hx,
+    conductorPrimeSign_eq,ite_eq_right htwo,K.binaryNormProductCharacter_scalar x l.val hx,
     K.binaryBad_odd_prime_product_eq_jacobi,
     jacobiSym.legendreSym.to_jacobiSym l.val,
     ← jacobiSym_eq_signed_oddPart K.binaryPrimitiveDiscriminant
@@ -201,8 +202,8 @@ theorem exists_progression_binaryFieldSign_eq_normCharacter
         conductorPrimeSign (NumberField.discr
           (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) l.val=
           (K.binaryNormProductCharacter x : ℤ) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   obtain ⟨a,ha,hcop,hclasses⟩ := K.exists_progression_binaryBadNormProduct x
   refine ⟨a,ha,hcop,?_⟩
   intro l hlarge hmod
@@ -218,8 +219,8 @@ theorem binaryNormCharacter_ker_le_badLocalNormImage (K : PositiveDefiniteIntegr
     letI := K.binaryDiscriminantOrder_isDomain
     MonoidHom.ker (G := K.BinaryBadNormProduct) K.binaryNormProductCharacter ≤
       K.binaryBadLocalNormImage := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   intro x hx
   have hx1 : K.binaryNormProductCharacter x=1 := hx
   obtain ⟨l,hl,_,hgood,hclasses⟩ := K.exists_prime_scalar_binaryBadNormProduct x 0
@@ -235,7 +236,7 @@ index one; the opposite subgroup inclusion is not assumed or concluded. -/
 theorem binaryBadLocalNormImage_index_dvd_two (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryBadLocalNormImage.index∣2 := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   have h := Subgroup.index_dvd_of_le K.binaryNormCharacter_ker_le_badLocalNormImage
   rwa [K.binaryNormProductCharacter_ker_index] at h
 
@@ -243,7 +244,7 @@ theorem binaryBadLocalNormImage_index_dvd_two (K : PositiveDefiniteIntegralLatti
 theorem binaryBadLocalNormImage_index_one_or_two (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryBadLocalNormImage.index=1 ∨ K.binaryBadLocalNormImage.index=2 := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact (Nat.dvd_prime Nat.prime_two).mp K.binaryBadLocalNormImage_index_dvd_two
 
 end PositiveDefiniteIntegralLattice

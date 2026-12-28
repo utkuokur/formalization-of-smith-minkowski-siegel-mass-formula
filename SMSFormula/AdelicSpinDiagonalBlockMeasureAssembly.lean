@@ -23,7 +23,6 @@ open scoped ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 local instance blockAssemblyFiniteGroupMeasurableSpace {n : ℕ} (V : RationalQuadraticSpaceMatrix n) :
     MeasurableSpace V.FiniteAdelicCliffordSpinCandidateGroup := borel _
@@ -140,7 +139,6 @@ theorem finiteScale_mul_blockWeight_eq_sq {n m : ℕ} (V : RationalQuadraticSpac
   have h3 := ENNReal.mul_inv (a := wV⁻¹ * (sV : ℝ≥0∞)⁻¹) (b := wV⁻¹ * (sV : ℝ≥0∞)⁻¹)
     (Or.inr hlimV) (Or.inl hlimV)
   have key := congrArg (fun x : ℝ≥0∞ ↦ x⁻¹) heq
-  simp only at key
   rw [h1, h3, h2] at key
   rw [mul_comm (sW : ℝ≥0∞), mul_comm (sV : ℝ≥0∞)]
   exact key
@@ -188,14 +186,13 @@ theorem fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_realFinite_pr
         V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure s C := by
   have h := congrArg (fun μ : Measure _ ↦ μ (A ×ˢ C))
     (V.map_fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_realFinite s)
-  simp only at h
   rw [Measure.map_apply (V.fullAdelicCliffordSpinCandidateGroupRealFiniteContinuousEquiv.toHomeomorph.measurable)
     (hA.prod hC)] at h
   rw [show (V.fullAdelicCliffordSpinCandidateGroupRealFiniteContinuousEquiv ⁻¹' (A ×ˢ C)) =
       V.fullAdelicCliffordSpinCandidateGroupRealFiniteContinuousEquiv.toHomeomorph ⁻¹' (A ×ˢ C) from rfl, h]
-  haveI : SFinite (V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure s) := by
+  have : SFinite (V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure s) := by
     unfold finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-    haveI := V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
+    have := V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
     infer_instance
   exact Measure.prod_prod _ _
 
@@ -275,7 +272,7 @@ theorem diagonalBlock_local_mass (v : IsDedekindDomain.HeightOneSpectrum ℤ) (c
   have hmeas : MeasurableSet ((T.diagonalBlockLocalEquiv hT hδ v).symm ⁻¹' (K ×ˢ K)) :=
     (map_continuous (T.diagonalBlockLocalEquiv hT hδ v).symm).measurable (hK.prod hK)
   have h := congrArg (fun μ : Measure _ ↦ μ ((T.diagonalBlockLocalEquiv hT hδ v).symm ⁻¹' (K ×ˢ K))) hL
-  simp only [Measure.smul_apply, smul_eq_mul] at h
+  simp only [smul_apply, smul_eq_mul] at h
   rw [← h, Measure.map_apply (map_continuous (T.diagonalBlockLocalEquiv hT hδ v)).measurable hmeas,
     ← Set.preimage_comp]
   have : ((T.diagonalBlockLocalEquiv hT hδ v).symm ∘ (T.diagonalBlockLocalEquiv hT hδ v)) = id := by
@@ -357,13 +354,13 @@ theorem map_diagonalBlock_rawDifferentialGroupMeasure_of_local {sT sU : ℝ≥0}
   choose K hKc hKn using fun v : IsDedekindDomain.HeightOneSpectrum ℤ ↦
     exists_compact_mem_nhds (1 : T.HeightOnePadicCliffordSpinCandidateGroup v)
   have hKmeas : ∀ v, MeasurableSet (K v) := fun v ↦ by
-    letI : T2Space (T.HeightOnePadicCliffordSpinCandidateGroup v) := T.cliffordSpinCandidateGroupT2Space _
+    let : T2Space (T.HeightOnePadicCliffordSpinCandidateGroup v) := T.cliffordSpinCandidateGroupT2Space _
     exact (hKc v).measurableSet
   have hμK0 : ∀ v, T.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v (K v) ≠ 0 := fun v ↦ by
-    haveI := T.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isHaarMeasure v
+    have := T.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isHaarMeasure v
     exact (Measure.measure_pos_of_mem_nhds _ (hKn v)).ne'
   have hμKt : ∀ v, T.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v (K v) ≠ ⊤ := fun v ↦ by
-    haveI := T.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isHaarMeasure v
+    have := T.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isHaarMeasure v
     exact (hKc v).measure_lt_top.ne
   -- the common finite set of places
   let S := S₀ ∪ T.cliffordSpinCandidateAdmissibleBadPlaces ∪
@@ -396,10 +393,10 @@ theorem map_diagonalBlock_rawDifferentialGroupMeasure_of_local {sT sU : ℝ≥0}
     rw [T.diagonalBlock_realFinite_snd hT hδ]
     exact T.diagonalBlock_mem_finiteBlockCylinder_iff hT hδ hTS hUS hS₀ HK K _ _
   -- Haar structure
-  haveI := T.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure sT CT
-  haveI := (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
+  have := T.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure sT CT
+  have := (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
     sU CU
-  haveI := T.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_sFinite sT
+  have := T.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_sFinite sT
   -- local inputs
   have hloc : ∀ v, (c v : ℝ≥0∞) *
       (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v

@@ -1,4 +1,11 @@
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.Basic
+import Mathlib.MeasureTheory.Measure.CompleteLattice
+import Mathlib.MeasureTheory.Measure.Continuity
+import Mathlib.MeasureTheory.Measure.Filter
+import Mathlib.MeasureTheory.Measure.Interval
+import Mathlib.MeasureTheory.Measure.Module
+import Mathlib.MeasureTheory.Measure.OuterMeasure
+import Mathlib.MeasureTheory.Measure.Sum
 import Mathlib.MeasureTheory.Measure.Comap
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.MeasureTheory.Group.Defs
@@ -29,8 +36,8 @@ theorem iSup_tsum_of_monotone
     (⨆ i, ∑' n, f i n) = ∑' n, ⨆ i, f i n := by
   apply le_antisymm
   · exact iSup_le fun i =>
-      ENNReal.tsum_le_tsum fun n => le_iSup (fun j => f j n) i
-  · rw [ENNReal.tsum_eq_iSup_sum]
+      tsum_le_tsum fun n => le_iSup (fun j => f j n) i
+  · rw [tsum_eq_iSup_sum]
     apply iSup_le
     intro s
     have hfinite :
@@ -45,7 +52,7 @@ theorem iSup_tsum_of_monotone
             exact Finset.sum_le_sum fun m _ => hf m hij
     rw [hfinite]
     exact iSup_le fun i =>
-      le_iSup_of_le i (ENNReal.sum_le_tsum s)
+      le_iSup_of_le i (sum_le_tsum s)
 
 end ENNReal
 

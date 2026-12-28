@@ -125,7 +125,7 @@ theorem nonisotropicLastExtension_quadraticForm_complement
   rw [W.nonisotropicLastExtension_mappedFormMatrix a ha A]
   simp only [dotProduct, Matrix.mulVec]
   simp_rw [Fin.sum_univ_castSucc]
-  simp [nonisotropicLastBlockMatrix]
+  simp [nonisotropicLastBlockMatrix, Matrix.fromBlocks, Matrix.of_apply]
 
 theorem nonisotropicLastExtension_quadraticForm_line
     (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0)
@@ -143,7 +143,7 @@ theorem nonisotropicLastExtension_quadraticForm_line
   rw [W.nonisotropicLastExtension_mappedFormMatrix a ha A]
   simp only [dotProduct, Matrix.mulVec]
   simp_rw [Fin.sum_univ_castSucc]
-  simp [nonisotropicLastBlockMatrix,
+  simp [nonisotropicLastBlockMatrix, Matrix.fromBlocks, Matrix.of_apply,
     nonisotropicLastLineQuadraticForm, QuadraticMap.sq_apply,
     Algebra.smul_def]
   ring
@@ -170,7 +170,7 @@ theorem nonisotropicLastExtension_quadraticForm_complement_add_line
   rw [W.nonisotropicLastExtension_mappedFormMatrix a ha A]
   simp only [dotProduct, Matrix.mulVec]
   simp_rw [Fin.sum_univ_castSucc]
-  simp [nonisotropicLastBlockMatrix,
+  simp [nonisotropicLastBlockMatrix, Matrix.fromBlocks, Matrix.of_apply,
     nonisotropicLastLineQuadraticForm, QuadraticMap.sq_apply,
     Algebra.smul_def]
   ring
@@ -241,7 +241,6 @@ theorem nonisotropicLastComplementCliffordMap_reverse
   | mul x y hx hy => simp [CliffordAlgebra.reverse.map_mul, hx, hy]
   | add x y hx hy => simp [hx, hy]
 
-@[simp]
 theorem nonisotropicLastComplementInclude_map
     {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (v : Fin n → A) :
@@ -284,7 +283,7 @@ theorem nonisotropicLastComplementCliffordMap_mem_even
     W.nonisotropicLastComplementCliffordMap a ha A x ∈
       CliffordAlgebra.even
         ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm A) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   rw [CliffordAlgebra.mem_even_iff_involute_eq_of_invertible_two]
   rw [← W.nonisotropicLastComplementCliffordMap_involute a ha A]
   exact congrArg (W.nonisotropicLastComplementCliffordMap a ha A)

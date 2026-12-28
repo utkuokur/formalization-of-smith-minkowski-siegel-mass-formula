@@ -31,7 +31,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option maxHeartbeats 2000000 in
 /-- The replacement lemma as a tube limit, counting form, rank at least four. -/
 theorem tendsto_factorial_mul_restrictedCongruenceIntegral_of_eventually_card_eq
     (L : PositiveDefiniteIntegralLattice (n + 1)) (hn : 3 ≤ n) (N₀ : ℕ) [NeZero N₀]
@@ -64,7 +63,6 @@ theorem tendsto_factorial_mul_restrictedCongruenceIntegral_of_eventually_card_eq
     hk hdvd]
   ring
 
-set_option maxHeartbeats 2000000 in
 /-- The finite-place replacement lemma in rank at least four, as a tube limit: for the CRT
 product `R` of supplied local residue sets and supplied local count ratios, the `k!`-tube masses of
 `1_{U_R}` converge to `(∏_P gR_p / ∏_P gF_p) · ∏'_p δ_p(M)`. -/
@@ -90,7 +88,7 @@ theorem tendsto_factorial_mul_localRestrictionCongruenceIntegral (L : PositiveDe
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure (n + 1))
       atTop (𝓝 ((((∏ p ∈ P, gR p) / ∏ p ∈ P, gF p).toReal : ℂ) *
         ((∏' p : Nat.Primes, L.localResidueDensity M p : ℝ) : ℂ))) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hPF0 : (∏ p ∈ P, gF p) ≠ 0 := Finset.prod_ne_zero_iff.2 hgF0
   have hPFt : (∏ p ∈ P, gF p) ≠ ⊤ := ENNReal.prod_ne_top hgFt
@@ -130,7 +128,7 @@ theorem exists_tendsto_factorial_mul_localRestrictionCongruenceIntegral
     (hrep : ∀ p (hp : p ∈ P), haveI : Fact p.Prime := ⟨(hP p hp).1⟩;
       ∃ u : Fin (n + 1) → ℚ_[p], ‖u‖ ≤ 1 ∧
         ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' u =
+          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' u =
             (((M : ℤ) : ℤ_[p]) : ℚ_[p])) :
     ∃ gF gR : ℕ → ℝ≥0∞, (∀ p ∈ P, gF p ≠ 0) ∧ (∀ p ∈ P, gF p ≠ ⊤) ∧
       (∀ p ∈ P, ∀ᶠ v : ℕ in atTop, (L.restrictedResidueCount M P e R (p ^ v) : ℝ≥0∞) * gF p =

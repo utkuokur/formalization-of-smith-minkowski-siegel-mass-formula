@@ -51,7 +51,6 @@ variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialO
 include hn hc ho
 
 include hb x₀ in
-set_option maxHeartbeats 8000000 in
 /-- The shell weight of one represented shell: `Θ_a · τ(Spin_V) = τ(Spin_{W_a}) · d_Φ(a)`. -/
 theorem representedNormTheta_mul_spinTamagawa_eq_core
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -154,7 +153,7 @@ theorem representedNormTheta_mul_spinTamagawa_eq_core
     (cliffordSpinCandidateRawOnoTamagawaDataOfLattice LW (by omega) instL hPL0 hL).spinTamagawaNumberENNReal *
       ENNReal.ofReal (L.rationalQuadraticSpaceMatrix.realValueDensity ψ.val
         (algebraMap ℚ RationalAdele (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x))) := by
-  haveI : NeZero (s + 2) := ⟨by omega⟩
+  have : NeZero (s + 2) := ⟨by omega⟩
   obtain ⟨e, R, gF, gR, D, h1, h2, h3, h4⟩ :=
     exists_representedNormTheta_mul_prod_localDenominator_eq_core L P hx hn hb x₀ K hc ho M hM S hodd haunit hden hT hneg hT0 hTtop hSB Uv hU hUc Kv hK hKc hlift c hloc hW ha0 hc0 hct hKlat hxint hgp LW hs instA instL an hxa eIso hP hLocal f hf hcutoffMass_ne_zero hcutoffMass_ne_top SA SL hPA0 hPL0 hA hL T hE Sp hSp hST h2T hOddA hOddW hBT hqT ψ hψ hψm
   simp only at h4
@@ -185,7 +184,7 @@ theorem representedNormTheta_mul_spinTamagawa_eq_core
     have hpos := norm_pos_iff.mpr hne
     refine le_antisymm hle ?_
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have : 1 < (‖algebraMap ℚ ℚ_[(primesEquiv v).1]
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)‖)⁻¹ := one_lt_inv₀ hpos |>.mpr hlt
     linarith

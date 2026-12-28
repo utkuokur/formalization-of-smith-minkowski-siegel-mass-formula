@@ -83,7 +83,7 @@ theorem integrable_valuePushforwardFourierPairing (V : RationalQuadraticSpaceMat
     Integrable (fun pair : RationalAdele × RationalAdele ↦
       test pair.1 * (rationalAdeleFourierChar (pair.1 * pair.2) : ℂ))
       (rationalAdeleAddHaarMeasure.prod (V.valuePushforward Phi)) := by
-  letI := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
+  let := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
   have hbase := htest.mul_prod
     (integrable_const (1 : ℂ) : Integrable (fun _ : RationalAdele ↦ (1 : ℂ))
       (V.valuePushforward Phi))
@@ -102,7 +102,7 @@ theorem integral_valuePushforwardFourierPairing (V : RationalQuadraticSpaceMatri
       ∫ value, (∫ parameter, test parameter *
         (rationalAdeleFourierChar (parameter * value) : ℂ) ∂rationalAdeleAddHaarMeasure)
         ∂(V.valuePushforward Phi) := by
-  letI := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
+  let := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
   simp_rw [← V.integral_fourierChar_valuePushforward hmeas hfin, ← integral_const_mul]
   exact integral_integral_swap
     (V.integrable_valuePushforwardFourierPairing hmeas hfin hclass test htest)
@@ -172,8 +172,8 @@ theorem valuePushforward_weighted_density_comparison (V : RationalQuadraticSpace
         rationalAdeleScalarGaussianWeight shift value).re) =
       (V.valuePushforward Phi).withDensity
         (fun value ↦ ENNReal.ofReal (rationalAdeleScalarGaussianWeight shift value)) := by
-  letI := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
-  letI : IsFiniteMeasure ((V.valuePushforward Phi).withDensity
+  let := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
+  let : IsFiniteMeasure ((V.valuePushforward Phi).withDensity
       (fun value ↦ ENNReal.ofReal (rationalAdeleScalarGaussianWeight shift value))) :=
     isFiniteMeasure_withDensity_ofReal
       (integrable_rationalAdeleScalarGaussianWeight_finiteMeasure
@@ -181,7 +181,7 @@ theorem valuePushforward_weighted_density_comparison (V : RationalQuadraticSpace
   have hweight := measurable_rationalAdeleScalarGaussianWeight shift
   have hdensity := V.continuous_valueFourierDensity hclass
   apply rationalAdele_complex_density_of_character_pairings
-    (hdensity.measurable.mul hweight.complex_ofReal)
+    (hdensity.measurable.fun_mul hweight.complex_ofReal)
     (V.integrable_valueFourierDensity_mul hclass _
       (integrable_rationalAdeleScalarGaussianWeight shift).ofReal)
   intro frequency
@@ -261,7 +261,7 @@ theorem integrable_valueFourierDensity (V : RationalQuadraticSpaceMatrix n)
     {Phi : (Fin n → RationalAdele) → ℝ≥0∞} (hmeas : Measurable Phi) (hfin : ∀ x, Phi x ≠ ⊤)
     (hclass : V.IsAdelicBruhatL1 (toComplexTest Phi)) :
     Integrable (V.valueFourierDensity Phi) rationalAdeleAddHaarMeasure := by
-  letI := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
+  let := V.isFiniteMeasure_valuePushforward hmeas hfin hclass
   have hfinite := measure_ne_top (V.valuePushforward Phi) Set.univ
   rw [V.valuePushforward_eq_withDensity hmeas hfin hclass,
     withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] at hfinite

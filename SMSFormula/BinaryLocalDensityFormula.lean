@@ -53,15 +53,15 @@ theorem binary_det_val_add_two_eq_content (K : PositiveDefiniteIntegralLattice 2
   by_cases hp : p=2
   · subst p
     have htwo : padicValInt 2 ((2 : ℤ)^2)=2 := by
-      change padicValNat 2 (2^2)=2
-      exact padicValNat.prime_pow 2
+      change multiplicity 2 (2^2)=2
+      exact Nat.multiplicity_prime_pow 2
     have hh : 2+padicValInt 2 K.pairingDeterminant=
         2*padicValNat 2 K.binaryContent+padicValNat 2 K.binaryPrimitiveDiscriminant.natAbs := by
       simpa only [htwo] using hv
     change padicValInt 2 K.pairingDeterminant+2=_
     omega
   · rw [padicValInt_two_pow_eq_zero_of_ne_two p 2 hp,zero_add] at hv
-    simpa only [if_neg hp,mul_zero,add_zero] using hv
+    simpa only [ite_eq_right hp,mul_zero,add_zero] using hv
 
 /-- Exact real determinant-norm factor of the same original lattice.
 The half-power is retained when the primitive valuation is odd. -/
@@ -90,8 +90,8 @@ theorem binaryMassLocalFactor_eq_orderNormIndex (K : PositiveDefiniteIntegralLat
         (if p ∣ K.binaryOrderIndex then 1 else 1-
           (conductorPrimeSign (NumberField.discr
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℝ)/(p : ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have hp : (0 : ℝ)<p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hc : (p : ℝ)^(2*padicValInt p K.pairingDeterminant)*
       (localDualQuotientCount K p (localDensityHenselExponent K p) : ℝ)=
@@ -104,9 +104,9 @@ theorem binaryMassLocalFactor_eq_orderNormIndex (K : PositiveDefiniteIntegralLat
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℝ)/(p : ℝ)) := by
     have hq := K.binary_dualCount_preferred_evaluated p
     by_cases hi : p ∣ K.binaryOrderIndex
-    · simp only [if_pos hi] at hq ⊢
+    · simp only [ite_eq_left hi] at hq ⊢
       exact_mod_cast hq
-    · simp only [if_neg hi] at hq ⊢
+    · simp only [ite_eq_right hi] at hq ⊢
       exact_mod_cast hq
   rw [K.binaryMassLocalFactor_eq_dualCount,K.binary_polarNorm_half_inverse,
     localDensityHenselExponent,K.binary_polarDeterminant_val_eq_content]
@@ -133,8 +133,8 @@ theorem binaryFieldFactor_mul_inverseDensity (K : PositiveDefiniteIntegralLattic
         (Nat.card (OrderUnitNormQuotient ℤ_[p] K.binaryPrimitiveDiscriminant) : ℝ)⁻¹*
         (p : ℝ)^((padicValNat p K.binaryPrimitiveDiscriminant.natAbs : ℝ)/2)*
         (if p ∣ K.binaryOrderIndex then K.binaryFieldEulerFactor ⟨p,Fact.out⟩ else 1) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have hp : (0 : ℝ)<p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hf := (K.binaryFieldEulerFactor_pos ⟨p,Fact.out⟩).ne'
   have hcoef : ((if p=2 then (4 : ℝ) else 1))⁻¹=(if p=2 then 1/4 else 1) := by
@@ -146,9 +146,9 @@ theorem binaryFieldFactor_mul_inverseDensity (K : PositiveDefiniteIntegralLattic
     Real.rpow_neg hp.le]
   simp only [mul_inv_rev,inv_inv,hcoef]
   by_cases hi : p ∣ K.binaryOrderIndex
-  · simp only [if_pos hi,inv_one,one_mul]
+  · simp only [ite_eq_left hi,inv_one,one_mul]
     ring
-  · simp only [if_neg hi,mul_one]
+  · simp only [ite_eq_right hi,mul_one]
     change K.binaryFieldEulerFactor ⟨p,Fact.out⟩*
       ((K.binaryFieldEulerFactor ⟨p,Fact.out⟩)⁻¹*
         ((p : ℝ)^((padicValNat p K.binaryPrimitiveDiscriminant.natAbs : ℝ)/2)*
@@ -168,12 +168,12 @@ theorem binaryBadDensityCorrection_eq_normIndex_product (K : PositiveDefiniteInt
         (Nat.card (OrderUnitNormQuotient ℤ_[p.val] K.binaryPrimitiveDiscriminant) : ℝ)⁻¹*
         (p.val : ℝ)^((padicValNat p.val K.binaryPrimitiveDiscriminant.natAbs : ℝ)/2)*
         (if p.val ∣ K.binaryOrderIndex then K.binaryFieldEulerFactor p else 1)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   unfold binaryBadDensityCorrection
   apply Finset.prod_congr rfl
   intro p _
-  letI : Fact p.val.Prime := ⟨p.prop⟩
+  let : Fact p.val.Prime := ⟨p.prop⟩
   exact K.binaryFieldFactor_mul_inverseDensity p.val
 
 end PositiveDefiniteIntegralLattice

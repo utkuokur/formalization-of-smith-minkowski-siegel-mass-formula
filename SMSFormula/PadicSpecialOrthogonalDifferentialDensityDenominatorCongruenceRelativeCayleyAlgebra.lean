@@ -20,7 +20,6 @@ open scoped Matrix
 
 namespace Matrix
 
-set_option maxHeartbeats 3000000
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
@@ -139,7 +138,7 @@ end Matrix
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -179,8 +178,10 @@ theorem
   obtain ⟨hYsource, hHforward⟩ :=
     L.denominatorCongruenceInverseCayleyIntegral_source_and_forward p hp2 h
   have hRmatrix : R.1 = G.1 * (H⁻¹).1 := by
-    simpa only [R, G, H, div_eq_mul_inv, Units.val_mul] using
+    have h' :=
       congrArg Units.val ((L.localPadicLatticeStabilizerIntegralGLHom p).map_div g.1 h.1)
+    simp only [div_eq_mul_inv, Units.val_mul] at h'
+    exact h'
   have hRdomain : Matrix.cayleyRingForwardMatrix X * (H⁻¹).1 ∈
       Matrix.cayleyRingInverseDomain := by
     rw [hGforward, ← hRmatrix]

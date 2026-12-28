@@ -19,7 +19,6 @@ open scoped CompactlySupported Topology
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 variable {n : ℕ}
 
@@ -167,7 +166,7 @@ theorem integral_mul_fullAdelicNonisotropicLastShellStabilizerAverageMap_comm
     |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure
   let μH := W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
     a ha
-  letI : Measure.IsMulRightInvariant μG :=
+  let : Measure.IsMulRightInvariant μG :=
     (W.nonisotropicLastExtension a ha)
       |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isMulRightInvariant
   calc
@@ -203,7 +202,7 @@ theorem integral_mul_fullAdelicNonisotropicLastShellStabilizerAverageMap_comm
           W.hasCompactSupport_fullAdelicNonisotropicLastShell_fiberSwapJoint
             a ha g f
         simpa only [Function.comp_apply, Homeomorph.coe_prodComm,
-          mul_comm] using
+          mul_comm] using!
           hsupport.comp_homeomorph (Homeomorph.prodComm H G)
     _ = ∫ x, g x *
         W.fullAdelicNonisotropicLastShellStabilizerAverageMap a ha f

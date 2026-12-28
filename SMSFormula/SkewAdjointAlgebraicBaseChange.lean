@@ -34,10 +34,8 @@ theorem tensorProductMatrixEquiv_tmul [Field Q] [Field K] [Algebra Q K]
     tensorProductMatrixEquiv (Q := Q) (K := K) (a ⊗ₜ[Q] X) =
       a • X.map (algebraMap Q K) := by
   ext i j
-  change (TensorProduct.piScalarRight Q K K ι
-    ((TensorProduct.piRight Q K K (fun _ : ι ↦ ι → Q) (a ⊗ₜ[Q] X)) i)) j = _
-  rw [TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul,
-    TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul]
+  change TensorProduct.piScalarRight Q K K ι (a ⊗ₜ[Q] X i) j = _
+  rw [TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul]
   simp [Algebra.smul_def, mul_comm]
 
 @[simp]
@@ -57,8 +55,7 @@ theorem tensorProductMatrixEquiv_skewAdjointOperator
         ((skewAdjointOperator F).baseChange K z) =
       skewAdjointOperator (F.map (algebraMap Q K))
         (tensorProductMatrixEquiv (Q := Q) (K := K) z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a X =>
       rw [LinearMap.baseChange_tmul, tensorProductMatrixEquiv_tmul,
@@ -121,8 +118,7 @@ theorem coe_skewAdjointScalarExtensionEquiv_tmul
     (X : skewAdjointMatricesLieSubalgebra F) :
     (skewAdjointScalarExtensionEquiv (K := K) F (a ⊗ₜ[Q] X) : Matrix ι ι K) =
       a • (X : Matrix ι ι Q).map (algebraMap Q K) := by
-  simp only [skewAdjointScalarExtensionEquiv, LinearEquiv.trans_apply,
-    LinearEquiv.baseChange_tmul, LinearMap.tensorKerEquiv_apply]
+  simp only [skewAdjointScalarExtensionEquiv, LinearEquiv.trans_apply]
   rw [coe_skewAdjointOperatorKerEquiv_apply]
   change tensorProductMatrixEquiv (Q := Q) (K := K)
     ((LinearMap.tensorKer K K (skewAdjointOperator F)

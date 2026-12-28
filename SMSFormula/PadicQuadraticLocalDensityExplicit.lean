@@ -41,7 +41,7 @@ form `Q` equal to that of `F` and any value `t` equal to `a`. -/
 theorem localDensity_toReal_eq_card_div (hp : p ≠ 2) {n : ℕ}
     (F : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ_[p])
     (Q : QuadraticForm ℚ_[p] (Fin (n + 1) → ℚ_[p]))
-    (hQ : Q = (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap')
+    (hQ : Q = (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm')
     (a : ℤ_[p]) (ha : ‖(a : ℚ_[p])‖ = 1) (t : ℚ_[p]) (ht : t = a)
     (point : ℕ → Fin (n + 1) → ℚ_[p]) (hpoint : ∀ i, Q (point i) ≠ 0)
     (tH : ∀ i, Measure (Q.anisotropicOrthogonal (point i))) [∀ i, (tH i).IsAddHaarMeasure]
@@ -67,7 +67,7 @@ theorem localDensity_toReal_odd (hp : p ≠ 2) (m : ℕ)
     (F : Matrix (Fin (2 * m + 1)) (Fin (2 * m + 1)) ℤ_[p]) (hF : F.IsSymm)
     (hdet : ‖((F.det : ℤ_[p]) : ℚ_[p])‖ = 1)
     (Q : QuadraticForm ℚ_[p] (Fin (2 * m + 1) → ℚ_[p]))
-    (hQ : Q = (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap')
+    (hQ : Q = (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm')
     (a : ℤ_[p]) (ha : ‖(a : ℚ_[p])‖ = 1) (t : ℚ_[p]) (ht : t = a)
     (point : ℕ → Fin (2 * m + 1) → ℚ_[p]) (hpoint : ∀ i, Q (point i) ≠ 0)
     (tH : ∀ i, Measure (Q.anisotropicOrthogonal (point i))) [∀ i, (tH i).IsAddHaarMeasure]
@@ -94,7 +94,7 @@ theorem localDensity_toReal_even (hp : p ≠ 2) (m : ℕ)
     (F : Matrix (Fin (2 * m + 1 + 1)) (Fin (2 * m + 1 + 1)) ℤ_[p]) (hF : F.IsSymm)
     (hdet : ‖((F.det : ℤ_[p]) : ℚ_[p])‖ = 1)
     (Q : QuadraticForm ℚ_[p] (Fin (2 * m + 1 + 1) → ℚ_[p]))
-    (hQ : Q = (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap')
+    (hQ : Q = (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm')
     (a : ℤ_[p]) (ha : ‖(a : ℚ_[p])‖ = 1) (t : ℚ_[p]) (ht : t = a)
     (point : ℕ → Fin (2 * m + 1 + 1) → ℚ_[p]) (hpoint : ∀ i, Q (point i) ≠ 0)
     (tH : ∀ i, Measure (Q.anisotropicOrthogonal (point i))) [∀ i, (tH i).IsAddHaarMeasure]
@@ -166,7 +166,7 @@ theorem norm_goodPlaceIntegralValue :
 theorem commutativeScalarExtensionQuadraticForm_eq_goodPlaceIntegralGram :
     (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] =
       ((W.goodPlaceIntegralGram a ha p hp).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' := by
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' := by
   rw [map_goodPlaceIntegralGram]
   rfl
 
@@ -270,7 +270,7 @@ theorem lastExtensionValueMultiplier_toReal_odd {m : ℕ} (W : RationalQuadratic
           ((Rat.HeightOneSpectrum.primesEquiv v).1 : ℝ) ^ m) := by
   rw [W.lastExtensionValueMultiplier_eq_ledger_of_notMem a ha hn v hvExt hvW hvOddExt hvOddW hp ν
     point hpoint tH hcover, ← W.goodPlace_localDensity_toReal_odd a ha _ hp ν point hpoint tH hcover]
-  simp only [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnnorm]
+  simp only [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnNorm]
   ring
 
 /-- The explicit value multiplier, even rank:
@@ -302,7 +302,7 @@ theorem lastExtensionValueMultiplier_toReal_even {m : ℕ}
           ((Rat.HeightOneSpectrum.primesEquiv v).1 : ℝ) ^ (m + 1)) := by
   rw [W.lastExtensionValueMultiplier_eq_ledger_of_notMem a ha hn v hvExt hvW hvOddExt hvOddW hp ν
     point hpoint tH hcover, ← W.goodPlace_localDensity_toReal_even a ha _ hp ν point hpoint tH hcover]
-  simp only [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnnorm]
+  simp only [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnNorm]
   ring
 
 end RationalQuadraticSpaceMatrix

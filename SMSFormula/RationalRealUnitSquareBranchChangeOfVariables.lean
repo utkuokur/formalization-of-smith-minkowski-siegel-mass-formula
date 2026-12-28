@@ -23,7 +23,6 @@ open scoped ENNReal NNReal
 
 namespace Rat
 
-set_option maxHeartbeats 1600000
 
 noncomputable local instance : MeasurableSpace ℝˣ := borel _
 noncomputable local instance : BorelSpace ℝˣ := ⟨rfl⟩
@@ -79,7 +78,7 @@ def realExpSquareRangeContinuousMulEquiv :
         constructor
         · exact Real.continuous_exp
         · change Continuous (fun t : Multiplicative ℝ => (Real.exp t.toAdd)⁻¹)
-          simpa only [← Real.exp_neg] using
+          simpa only [← Real.exp_neg] using!
             Real.continuous_exp.comp continuous_neg
       continuous_invFun := by
         change Continuous (fun u : (unitSquareMonoidHom ℝ).range =>
@@ -89,8 +88,7 @@ def realExpSquareRangeContinuousMulEquiv :
           intro u
           exact (Real.continuousAt_log u.ne_zero).comp
             (Units.continuous_val.continuousAt)
-        simpa only [Function.comp_apply] using
-          continuous_ofAdd.comp (hlog.comp continuous_subtype_val) }
+        exact continuous_ofAdd.comp (hlog.comp continuous_subtype_val) }
     realExpSquareRangeMulEquiv.map_mul
 
 def realExpSquareRangeContinuousAddEquiv :
@@ -135,7 +133,7 @@ noncomputable def realSquareRangeHaarMeasure :
     (Measure.haar : Measure ℝˣ)
 
 noncomputable instance : Measure.IsHaarMeasure realSquareRangeHaarMeasure := by
-  letI : MeasurableMul ℝˣ :=
+  let : MeasurableMul ℝˣ :=
     ⟨fun _ => (continuous_const.mul continuous_id).measurable,
       fun _ => (continuous_id.mul continuous_const).measurable⟩
   apply Measure.IsHaarMeasure.comap (mH := ‹MeasurableMul ℝˣ›)
@@ -249,7 +247,7 @@ theorem map_realSquareRangeAddHaarMeasure :
         ((2 : NNReal)⁻¹ • realSquareRangeLogHaarMeasure) := by
       rw [map_double_realSquareRangeLogHaarMeasure]
     _ = (2 : NNReal)⁻¹ • realSquareRangeAddHaarMeasure := by
-      rw [Measure.map_smul, hrecover]
+      rw [Measure.map_smul _ he.aemeasurable, hrecover]
 
 def realSquareRangeMap (u : (unitSquareMonoidHom ℝ).range) :
     (unitSquareMonoidHom ℝ).range :=
@@ -288,7 +286,7 @@ theorem map_realSquareRangeHaarMeasure :
         Measure.map e realSquareRangeHaarMeasure := by
       exact map_realSquareRangeAddHaarMeasure
     _ = Measure.map e ((2 : NNReal)⁻¹ • realSquareRangeHaarMeasure) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ e.measurable.aemeasurable]
 
 theorem mem_unitSquareMonoidHom_range_real_iff_pos (u : ℝˣ) :
     u ∈ (unitSquareMonoidHom ℝ).range ↔ 0 < (u : ℝ) := by
@@ -328,7 +326,7 @@ theorem preimage_mulLeft_neg_one_realNegativeUnits :
     Homeomorph.mulLeft (-1 : ℝˣ) ⁻¹' realNegativeUnits =
       ((unitSquareMonoidHom ℝ).range : Set ℝˣ) := by
   ext u
-  simp only [Set.mem_preimage, realNegativeUnits, Set.mem_setOf_eq,
+  simp only [Set.mem_preimage, realNegativeUnits, Set.mem_ofPred_eq,
     Homeomorph.coe_mulLeft, Units.val_mul, Units.val_neg, Units.val_one]
   rw [neg_one_mul]
   exact neg_lt_zero.trans (mem_unitSquareMonoidHom_range_real_iff_pos u).symm
@@ -420,7 +418,7 @@ theorem map_unitSquareMonoidHom_restrict_range :
     _ = (2 : NNReal)⁻¹ •
         (Measure.haar : Measure ℝˣ).restrict
           ((unitSquareMonoidHom ℝ).range : Set ℝˣ) := by
-      rw [Measure.map_smul, hi]
+      rw [Measure.map_smul _ (f := i) continuous_subtype_val.measurable.aemeasurable, hi]
 
 theorem map_unitSquareMonoidHom_realHaar :
     Measure.map (unitSquareMonoidHom ℝ) (Measure.haar : Measure ℝˣ) =
@@ -546,7 +544,7 @@ theorem two_smul_map_realUnitSquareIdentityChartAmbientSourceMeasure :
       1
       (by simpa [Rat.realSquareRangeHaarMeasure] using
         Rat.map_unitSquareMonoidHom_rangeRestrict_realHaar)
-  simpa using h
+  simpa using! h
 
 theorem realUnitSquareBranchChangeOfVariables :
     RealUnitSquareBranchChangeOfVariables := by
@@ -565,6 +563,6 @@ theorem realUnitSquareBranchChangeOfVariables :
       two_smul_map_realUnitSquareIdentityChartAmbientSourceMeasure.symm
     _ = Measure.map chart.toHomeomorphSourceTarget
         ((2 : NNReal) • realUnitSquareIdentityChartAmbientSourceMeasure) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ chart.toHomeomorphSourceTarget.measurable.aemeasurable]
 
 end RationalQuadraticSpaceMatrix

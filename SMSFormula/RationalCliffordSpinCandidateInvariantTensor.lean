@@ -21,8 +21,6 @@ the next packaging step; no quotient-effectivity or flatness theorem is used.
 
 noncomputable section
 
-set_option maxHeartbeats 3000000
-set_option synthInstance.maxHeartbeats 800000
 
 open RationalTamagawa
 
@@ -39,6 +37,13 @@ local instance invariantTensorRatTower :
     IsScalarTower ℚ V.specialOrthogonalCoordinateRing V.C :=
   IsScalarTower.of_algebraMap_eq' (R := ℚ)
     (S := V.specialOrthogonalCoordinateRing) (A := V.C) rfl
+
+/- Named once: `map_add` for maps `V.CC →ₐ[ℚ] V.BB` otherwise runs a slow `AddHomClass` search
+that times out. -/
+local instance invariantTensorAlgHomAddHomClass :
+    AddHomClass (V.CC →ₐ[ℚ] V.BB) V.CC V.BB :=
+  (AlgHom.algHomClass (R := ℚ) (A := V.CC) (B := V.BB)).toRingHomClass.toAddMonoidHomClass
+    |>.toAddHomClass
 
 /-- Coercion of rational scalar multiplication on the fixed subalgebra. -/
 @[simp] theorem coe_smul_negOneInvariantSubalgebra (q : ℚ) (c : V.C) :
@@ -115,8 +120,7 @@ def negOneReynoldsTensorLinearMap : V.BB →ₗ[ℚ] V.CC :=
 /-- The tensor Reynolds map retracts the tensor inclusion. -/
 theorem negOneReynoldsTensor_inclusion (z : V.CC) :
     V.negOneReynoldsTensorLinearMap (V.negOneInvariantTensorInclusion z) = z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp [negOneReynoldsTensorLinearMap, negOneInvariantTensorInclusion,
@@ -153,8 +157,7 @@ theorem negOneInvariantTensorInclusion_reynolds (z : V.BB) :
         (V.negOneReynoldsTensorLinearMap z) =
       V.negOneLeftReynoldsTensorLinearMap
         (V.negOneRightReynoldsTensorLinearMap z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp [negOneInvariantTensorInclusion, negOneReynoldsTensorLinearMap,
@@ -181,8 +184,7 @@ theorem negOneInvariantTensorInclusion_biInvariant (z : V.CC) :
         V.negOneInvariantTensorInclusion z ∧
       V.negOneTensorRight (V.negOneInvariantTensorInclusion z) =
         V.negOneInvariantTensorInclusion z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       exact ⟨by simp only [map_add, hx.1, hy.1],
         by simp only [map_add, hx.2, hy.2]⟩
@@ -202,7 +204,7 @@ def negOneInvariantTensorAlgHom :
     change V.negOneInvariantTensorInclusion (1 : V.CC) = (1 : V.BB)
     exact V.negOneInvariantTensorInclusion.map_one
   map_mul' x y := by ext; exact map_mul _ x y
-  map_zero' := by ext; exact map_zero _
+  map_zero' := by ext; exact V.negOneInvariantTensorInclusion.map_zero
   map_add' x y := by ext; exact map_add _ x y
   commutes' q := by ext; exact V.negOneInvariantTensorInclusion.commutes q
 

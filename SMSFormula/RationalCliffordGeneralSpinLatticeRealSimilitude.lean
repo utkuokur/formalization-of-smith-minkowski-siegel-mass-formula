@@ -26,10 +26,10 @@ def positiveRealUnitsSubgroup : Subgroup ℝˣ where
   one_mem' := by norm_num
   mul_mem' := by
     intro a b ha hb
-    simpa only [Set.mem_setOf_eq, Units.val_mul] using mul_pos ha hb
+    simpa only [Set.mem_ofPred_eq, Units.val_mul] using mul_pos ha hb
   inv_mem' := by
     intro a ha
-    simpa only [Set.mem_setOf_eq, Units.val_inv_eq_inv_val] using inv_pos.mpr ha
+    simpa only [Set.mem_ofPred_eq, Units.val_inv_eq_inv_val] using inv_pos.mpr ha
 
 /-- Positive rational units, the only possible rational similitudes of a
 positive-definite intrinsic general-Spin group. -/
@@ -38,10 +38,10 @@ def positiveRationalUnitsSubgroup : Subgroup ℚˣ where
   one_mem' := by norm_num
   mul_mem' := by
     intro a b ha hb
-    simpa only [Set.mem_setOf_eq, Units.val_mul] using mul_pos ha hb
+    simpa only [Set.mem_ofPred_eq, Units.val_mul] using mul_pos ha hb
   inv_mem' := by
     intro a ha
-    simpa only [Set.mem_setOf_eq, Units.val_inv_eq_inv_val] using inv_pos.mpr ha
+    simpa only [Set.mem_ofPred_eq, Units.val_inv_eq_inv_val] using inv_pos.mpr ha
 
 variable {n : ℕ} (L : PositiveDefiniteIntegralLattice n)
 

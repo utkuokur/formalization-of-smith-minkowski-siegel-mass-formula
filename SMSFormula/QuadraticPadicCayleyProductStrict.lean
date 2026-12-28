@@ -5,6 +5,8 @@ import SMSFormula.QuadraticPadicCayleyProductTransverse
 Cayley maps are analytic, so their already computed derivatives are strict; a
 supplied strictly differentiable left factor then makes the full product
 strictly differentiable with the same derivative. No chart or section is built. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 open scoped Matrix.Norms.Operator Topology
@@ -34,9 +36,8 @@ local instance lastStrictProductSkewLiteralIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The own lower group chart, embedded as fixed-last matrices, has the
 embedded derivative in the strict sense on the same exact source. -/
 theorem hasStrictFDerivAt_lastCayleyLowerMatrix

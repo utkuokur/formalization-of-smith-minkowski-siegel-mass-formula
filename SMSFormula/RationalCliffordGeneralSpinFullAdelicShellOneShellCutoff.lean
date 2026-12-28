@@ -275,12 +275,12 @@ theorem
       rfl
     _ = q * ∫⁻ x, phi x * (∫⁻ g, F g ∂rho x) ∂muX := by
       rw [lintegral_withDensity_eq_lintegral_mul muX hphi
-        (measurable_const.mul hinner)]
+        (hinner.const_mul q)]
       simp only [Pi.mul_apply]
       rw [show (fun x => phi x * (q * ∫⁻ g, F g ∂rho x)) =
           fun x => q * (phi x * ∫⁻ g, F g ∂rho x) by
         funext x
         ac_rfl]
-      rw [lintegral_const_mul q (hphi.mul hinner)]
+      rw [lintegral_const_mul q (hphi.fun_mul hinner)]
 
 end RationalQuadraticSpaceMatrix

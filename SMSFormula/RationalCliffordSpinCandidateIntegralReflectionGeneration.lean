@@ -26,11 +26,11 @@ theorem LocalPadicIntegralUnimodularForm.exists_unitReflectionWord_eval_eq
   · refine ⟨[], ?_, by simp [hzero]⟩
     apply DFunLike.coe_injective
     funext z
-    haveI : Subsingleton (Fin U.rank → ℤ_[p]) := by
+    have : Subsingleton (Fin U.rank → ℤ_[p]) := by
       rw [hzero]
       infer_instance
     exact Subsingleton.elim _ _
-  · letI : NeZero U.rank := ⟨hzero⟩
+  · let : NeZero U.rank := ⟨hzero⟩
     obtain ⟨x⟩ := U.unitVector_nonempty hpodd
     let a := U.reflectionAlignmentAt hpodd g x
     let corrected := U.reflectionCorrectionAt hpodd g x

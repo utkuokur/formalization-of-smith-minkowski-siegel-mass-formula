@@ -20,28 +20,25 @@ variable {n m : Type*} [DecidableEq n] [Fintype n]
   [DecidableEq m] [Fintype m]
   {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Reindex general-linear matrices along an equivalence of finite index
-types. -/
-def reindex (e : n ≃ m) : GL n R ≃* GL m R :=
-  Units.mapEquiv (Matrix.reindexAlgEquiv R R e).toMulEquiv
+/-! Reindexing general-linear matrices along an equivalence of finite index
+types is Mathlib's `Matrix.GeneralLinearGroup.reindex R e` (ring explicit). -/
 
 @[simp]
 theorem coe_reindex (e : n ≃ m) (U : GL n R) :
-    (reindex e U : Matrix m m R) =
+    (reindex R e U : Matrix m m R) =
       Matrix.reindex e e (U : Matrix n n R) :=
   rfl
 
 /-- Coefficient transport commutes with reindexing a general-linear
 matrix. -/
 theorem map_reindex (f : R →+* S) (e : n ≃ m) (U : GL n R) :
-    map f (reindex e U) = reindex e (map f U) := by
-  ext i j
-  rfl
+    map f (reindex R e U) = reindex S e (map f U) :=
+  (reindex_map R e f U).symm
 
 /-- The scalar extension of a reindexed integral factor is the reindexing of
 its scalar extension. -/
 theorem coe_map_reindex (f : R →+* S) (e : n ≃ m) (U : GL n R) :
-    (map f (reindex e U) : Matrix m m S) =
+    (map f (reindex R e U) : Matrix m m S) =
       Matrix.reindex e e (map f U : Matrix n n S) := by
   rw [map_reindex, coe_reindex]
 
@@ -57,7 +54,7 @@ reindexing. -/
 theorem coe_map_reindex_finZeroSucc
     (W : GL (Unit ⊕ Fin d) ℤ_[p]) :
     (GeneralLinearGroup.map PadicInt.Coe.ringHom
-          (GeneralLinearGroup.reindex (finZeroSuccEquiv d).symm W) :
+          (GeneralLinearGroup.reindex ℤ_[p] (finZeroSuccEquiv d).symm W) :
         Matrix (Fin (d + 1)) (Fin (d + 1)) ℚ_[p]) =
       Matrix.reindex (finZeroSuccEquiv d).symm
         (finZeroSuccEquiv d).symm

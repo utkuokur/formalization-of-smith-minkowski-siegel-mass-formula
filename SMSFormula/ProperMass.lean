@@ -75,20 +75,20 @@ def isometryGroupEquivProperSumOrientationReversing
       have hunit : IsUnit U.1 := U.2.1
       rwa [Matrix.isUnit_iff_isUnit_det] at hunit
     by_cases hdet : U.1.det = 1
-    · simp [hdet]
+    · simp [hdet]; rfl
     · have hneg : U.1.det = -1 := by
         rcases Int.isUnit_iff.mp hU_det_unit with hpos | hneg
         · exact (hdet hpos).elim
         · exact hneg
-      simp [hneg]
+      simp [hneg]; rfl
   right_inv s := by
     cases s with
     | inl U =>
         dsimp
-        simp [U.2.2]
+        simp [U.2.2]; rfl
     | inr U =>
         dsimp
-        simp [U.2.2]
+        simp [U.2.2]; rfl
 
 /-- The ordinary automorphism group is the disjoint union of its determinant
 `1` and determinant `-1` parts. -/

@@ -13,6 +13,8 @@ No top-form or measure transport, chart gluing, or stabilizer-volume
 calculation is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology
@@ -60,7 +62,7 @@ theorem hasFDerivAt_padicMatrixInv
       (fun B : Matrix ι ι ℚ_[p] ↦ B⁻¹)
       (-ContinuousLinearMap.mulLeftRight ℚ_[p] (Matrix ι ι ℚ_[p]) A⁻¹ A⁻¹)
       A := by
-  letI : CompleteSpace (Matrix ι ι ℚ_[p]) := FiniteDimensional.complete ℚ_[p] _
+  let : CompleteSpace (Matrix ι ι ℚ_[p]) := FiniteDimensional.completeSpace ℚ_[p] _
   rw [show (fun B : Matrix ι ι ℚ_[p] ↦ B⁻¹) = Ring.inverse from
     funext fun B ↦ Matrix.nonsing_inv_eq_ringInverse B]
   have hInv : (↑hA.unit⁻¹ : Matrix ι ι ℚ_[p]) = A⁻¹ := by
@@ -68,7 +70,6 @@ theorem hasFDerivAt_padicMatrixInv
   simpa only [hA.unit_spec, hInv] using
     (hasFDerivAt_ringInverse (𝕜 := ℚ_[p]) hA.unit)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The ambient p-adic Cayley map has the explicit two-sided inverse
 denominator derivative at every point of its source. -/
 theorem hasFDerivAt_padicCayleyForwardMatrix
@@ -82,16 +83,16 @@ theorem hasFDerivAt_padicCayleyForwardMatrix
     (1 : Matrix ι ι ℚ_[p])
   have hinv := (hasFDerivAt_padicMatrixInv p (1 - X) hX).comp X hden
   have hscaled := (hinv.const_smul (2 : ℚ_[p])).sub_const (1 : Matrix ι ι ℚ_[p])
-  refine (hscaled.congr_fderiv ?_).congr_of_eventuallyEq ?_
-  · ext H i j
-    simp [padicCayleyForwardDerivative, ContinuousLinearMap.mulLeftRight_apply]
+  refine (hscaled.congr_fderiv (ContinuousLinearMap.ext fun H => ?_)).congr_of_eventuallyEq ?_
+  · change (2 : ℚ_[p]) • -((1 - X)⁻¹ * -H * (1 - X)⁻¹) =
+      (2 : ℚ_[p]) • ((1 - X)⁻¹ * H * (1 - X)⁻¹)
+    simp
   · filter_upwards [(isOpen_padicCayleySource p).mem_nhds hX] with Y hY
     apply eq_sub_of_add_eq
     rw [padicCayleyForwardMatrix_add_one p Y hY, padicCayleyTwoMatrix,
       Matrix.scalar_apply, ← Matrix.smul_eq_diagonal_mul]
     rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The derivative of the ambient p-adic Cayley forward map at zero is
 scalar multiplication by `2`. -/
 theorem hasFDerivAt_padicCayleyForwardMatrix_zero
@@ -101,9 +102,9 @@ theorem hasFDerivAt_padicCayleyForwardMatrix_zero
       ((2 : ℚ_[p]) •
         ContinuousLinearMap.id ℚ_[p] (Matrix ι ι ℚ_[p]))
       0 := by
-  convert hasFDerivAt_padicCayleyForwardMatrix p (0 : Matrix ι ι ℚ_[p])
-    (zero_mem_padicCayleySource p) using 1
-  ext H i j
-  simp [padicCayleyForwardDerivative, ContinuousLinearMap.mulLeftRight_apply]
+  refine (hasFDerivAt_padicCayleyForwardMatrix p (0 : Matrix ι ι ℚ_[p])
+    (zero_mem_padicCayleySource p)).congr_fderiv (ContinuousLinearMap.ext fun H => ?_)
+  change (2 : ℚ_[p]) • ((1 - 0)⁻¹ * H * (1 - 0)⁻¹) = (2 : ℚ_[p]) • H
+  simp
 
 end Matrix

@@ -69,7 +69,7 @@ theorem cosetLocalDensity_eq_localResidueDensity (u : Fin 4 → ℤ) (lam : ℤ)
   unfold cosetLocalDensity localResidueDensity
   congr 1
   funext k
-  haveI : NeZero (p ^ k) := ⟨pow_ne_zero k hp.ne_zero⟩
+  have : NeZero (p ^ k) := ⟨pow_ne_zero k hp.ne_zero⟩
   exact L.cosetResidueCount_eq_normalizedResidueCount u lam
     (Nat.Coprime.pow_right k ((Nat.coprime_comm).1 ((Nat.Prime.coprime_iff_not_dvd hp).2 hpD)))
 

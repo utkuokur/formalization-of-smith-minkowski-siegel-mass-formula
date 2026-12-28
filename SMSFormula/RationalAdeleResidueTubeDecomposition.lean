@@ -28,7 +28,7 @@ theorem eq_of_forall_castHom_eq (P : Finset ℕ) (e : ℕ → ℕ) (hP : ∀ p �
     (a b : ZMod (localRestrictionLevel P e))
     (h : ∀ p (hp : p ∈ P), ZMod.castHom (primePow_dvd_localRestrictionLevel hp) (ZMod (p ^ e p)) a =
       ZMod.castHom (primePow_dvd_localRestrictionLevel hp) (ZMod (p ^ e p)) b) : a = b := by
-  haveI : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
+  have : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
   rw [← sub_eq_zero]
   have hdvd : ∀ p ∈ P, ((p ^ e p : ℕ) : ℤ) ∣ ((a - b).val : ℤ) := by
     intro p hp
@@ -58,7 +58,7 @@ theorem localRestrictionSet_localSingletonSets (P : Finset ℕ) (e : ℕ → ℕ
     (ρ : Fin n → ZMod (localRestrictionLevel P e)) :
     localRestrictionSet P e (localSingletonSets P e ρ) = {ρ} := by
   ext w
-  simp only [localRestrictionSet, localSingletonSets, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [localRestrictionSet, localSingletonSets, Set.mem_ofPred_eq, Set.mem_singleton_iff]
   constructor
   · intro hw
     funext i
@@ -67,7 +67,6 @@ theorem localRestrictionSet_localSingletonSets (P : Finset ℕ) (e : ℕ → ℕ
   · rintro rfl p hp _
     rfl
 
-set_option maxHeartbeats 1600000 in
 /-- The tube mass of a residue set is the sum over its classes, at every level divisible by `N₀`. -/
 theorem restrictedTube_eq_sum_singleton (L : PositiveDefiniteIntegralLattice n) {N₀ m : ℕ} [NeZero N₀]
     (hm : m ≠ 0) (hdvd : N₀ ∣ m) (R : Finset (Fin n → ZMod N₀)) (M : ℤ) :
@@ -87,7 +86,7 @@ theorem restrictedTube_eq_sum_singleton (L : PositiveDefiniteIntegralLattice n) 
                   algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ)))
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure n := by
   classical
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
   rw [L.measure_restrictedCongruenceSet_eq_residueCount hm hdvd _ M]
   simp_rw [L.measure_restrictedCongruenceSet_eq_residueCount hm hdvd _ M]
   rw [← Finset.mul_sum]
@@ -114,7 +113,6 @@ theorem restrictedTube_eq_sum_singleton (L : PositiveDefiniteIntegralLattice n) 
   exact (Finset.sum_coe_sort R fun ρ ↦
     (Nat.card {z // Q z ∧ red z ∈ ({ρ} : Set (Fin n → ZMod N₀))} : ℂ))
 
-set_option maxHeartbeats 2000000 in
 /-- Every residue set at a CRT level has one tube limit along all divisibility-cofinal widths
 (rank at least four, `M ≠ 0`). -/
 theorem exists_forall_tendsto_mul_residueTube_of_eventually_dvd (L : PositiveDefiniteIntegralLattice (n + 1))
@@ -131,7 +129,7 @@ theorem exists_forall_tendsto_mul_residueTube_of_eventually_dvd (L : PositiveDef
                 (L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue x -
                   algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ)))
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure (n + 1)) atTop (𝓝 D) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   classical
   have hsing : ∀ ρ : Fin (n + 1) → ZMod (localRestrictionLevel P e), ∃ D : ℂ,
@@ -150,7 +148,7 @@ theorem exists_forall_tendsto_mul_residueTube_of_eventually_dvd (L : PositiveDef
     rwa [localRestrictionSet_localSingletonSets P e (fun p hp ↦ (hP p hp).1) ρ] at h
   choose D hD using hsing
   refine ⟨∑ ρ ∈ R.toFinset, D ρ, fun m hm0 hdvd ↦ ?_⟩
-  have hsum := tendsto_finset_sum R.toFinset fun ρ _ ↦ hD ρ m hm0 hdvd
+  have hsum := tendsto_finsetSum R.toFinset fun ρ _ ↦ hD ρ m hm0 hdvd
   refine hsum.congr' ?_
   filter_upwards [hdvd (localRestrictionLevel P e) (NeZero.ne _)] with k hk
   have hR : R = ((R.toFinset : Finset _) : Set (Fin (n + 1) → ZMod (localRestrictionLevel P e))) :=

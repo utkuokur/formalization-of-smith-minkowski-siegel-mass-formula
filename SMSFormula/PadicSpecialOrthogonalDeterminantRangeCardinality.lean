@@ -13,6 +13,8 @@ The determinant-image cardinal remains literal.  In particular, no
 index-two assertion is made.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

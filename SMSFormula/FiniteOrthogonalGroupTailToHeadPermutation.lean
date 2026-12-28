@@ -55,13 +55,13 @@ def equivPermutationMatrix
     if i = e j then 1 else 0
   by_cases h : i = e j
   · have h' : j = e.symm i := by rw [h]; simp
-    rw [if_pos h, if_pos h']
+    rw [ite_eq_left h, ite_eq_left h']
   · have h' : j ≠ e.symm i := by
       intro hij
       apply h
       rw [hij]
       simp
-    rw [if_neg h, if_neg h']
+    rw [ite_eq_right h, ite_eq_right h']
 
 @[simp] lemma equivPermutationMatrix_mul_symm
     {ι : Type*} [Fintype ι] [DecidableEq ι]

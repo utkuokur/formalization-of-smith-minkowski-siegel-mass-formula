@@ -38,7 +38,7 @@ theorem primeSet_prod_valuation (m : ℕ) (hm : m≠0)
       ∏ p ∈ S, (p.val : ℝ)^(m.factorization p.val) := by
     apply Finset.prod_congr rfl
     intro p _
-    rw [Nat.factorization_def m p.prop]
+    rw [Nat.factorization_def m p.prop, Nat.padicValNat_def]
   rw [hv,← hmap]
   exact_mod_cast he
 
@@ -84,8 +84,8 @@ theorem binary_mem_bad_of_dvd_primitive (K : PositiveDefiniteIntegralLattice 2)
 theorem binary_mem_bad_of_dvd_orderIndex (K : PositiveDefiniteIntegralLattice 2)
     (p : {p : ℕ // p.Prime}) (hp : p.val∣K.binaryOrderIndex) :
     p∈massBadPrimeSet K := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   apply K.binary_mem_bad_of_dvd_primitive
   have he := congrArg Int.natAbs K.binaryPrimitiveDiscriminant_eq_orderIndex_sq_mul_fieldDiscr
   simp only [Int.natAbs_mul,Int.natAbs_pow,Int.natAbs_natCast] at he
@@ -102,7 +102,7 @@ theorem binaryLocalNormIndexProduct_pos (K : PositiveDefiniteIntegralLattice 2) 
     0<K.binaryLocalNormIndexProduct := by
   apply Finset.prod_pos
   intro p _
-  letI : Fact p.val.Prime := ⟨p.prop⟩
+  let : Fact p.val.Prime := ⟨p.prop⟩
   exact card_orderUnitNormQuotient_pos p.val K.binaryPrimitiveDiscriminant
 
 /-- Half-valuations over the original Bad set recover sqrt(abs(D)). -/
@@ -125,7 +125,7 @@ theorem binary_bad_dyadic_coefficient_product (K : PositiveDefiniteIntegralLatti
   rw [Finset.prod_eq_single_of_mem ⟨2,Nat.prime_two⟩ htwo (by
     intro p _ hp
     have hv : p.val≠2 := fun h=>hp (Subtype.ext h)
-    simp only [if_neg hv])]
+    simp only [ite_eq_right hv])]
   norm_num
 
 /-- The conductor terms over the bad prime set are exactly the conductor
@@ -137,8 +137,8 @@ theorem binary_bad_conductor_product (K : PositiveDefiniteIntegralLattice 2) :
       ∏ p ∈ K.binaryOrderIndex.primeFactors,
         (1-(conductorPrimeSign (NumberField.discr
           (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℝ)/(p : ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   let N := (massBadPrimeSet K).image Subtype.val
   let f : ℕ → ℝ := fun p=>1-(conductorPrimeSign (NumberField.discr
     (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℝ)/(p : ℝ)
@@ -169,8 +169,8 @@ theorem binaryBadDensityCorrection_eq_sqrt_div_normIndexProduct (K : PositiveDef
           (1-(conductorPrimeSign (NumberField.discr
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℝ)/(p : ℝ)))/
         (4*(K.binaryLocalNormIndexProduct : ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   rw [K.binaryBadDensityCorrection_eq_normIndex_product]
   simp only [Finset.prod_mul_distrib]
   rw [K.binary_bad_dyadic_coefficient_product,K.binary_bad_half_valuation_product,
@@ -195,8 +195,8 @@ theorem binaryMassFormula_iff_normIndexProduct_eq_twoTorsion (K : PositiveDefini
       K.binaryLocalNormIndexProduct=2*Nat.card
         (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
           ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have he := K.binaryMassFormula_iff_finite_badDensity_identity
   dsimp only at he
   rw [he]

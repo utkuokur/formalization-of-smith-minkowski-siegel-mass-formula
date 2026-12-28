@@ -63,7 +63,7 @@ theorem rationalAdeleRankOneAdelicBruhatCoefficient_productTest
         (∫ x : Fin n → RationalFiniteAdele,
           ((V.rationalFiniteAdeleQuadraticPhaseAt a.2 x : Circle) : ℂ) * PhiFin x
           ∂(rationalFiniteAdeleCoordinateAddHaarMeasure n)) := by
-  letI : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
+  let : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
   set gr : (Fin n → ℝ) → ℂ := fun x ↦
@@ -124,8 +124,8 @@ theorem integrable_adelicBruhatCoefficient_of_localFactors
     simp only [hpt]
     rw [rationalAdeleAddHaarMeasure_eq_prod]
     exact lintegral_prod_mul hRmeas hFmeas
-  rw [hasFiniteIntegral_iff_enorm]
-  simp only [← ofReal_norm_eq_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
+  simp only [← _root_.ofReal_norm]
   rw [hsplit]
   exact ENNReal.mul_lt_top hR hF
 
@@ -191,9 +191,9 @@ theorem lintegral_norm_archimedeanFactor_lt_top (L : PositiveDefiniteIntegralLat
       (Real.sqrt ‖(c : ℂ) - (v : ℂ) * Complex.I‖)⁻¹ ^ n) (volume : Measure ℝ) :=
     (integrable_archimedeanBound hc hn).const_mul _
   have hfin := hint.hasFiniteIntegral
-  rw [hasFiniteIntegral_iff_enorm] at hfin
+  rw [hasFiniteIntegral_iff_eNorm] at hfin
   refine lt_of_le_of_lt (lintegral_mono fun v ↦ ?_) hfin
-  rw [← ofReal_norm_eq_enorm]
+  rw [← _root_.ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (le_abs_self _)
 
 /-! ## The finite half's measurability in the frequency -/
@@ -206,7 +206,7 @@ finite adeles is invoked. -/
 theorem stronglyMeasurable_gaussIntegralAt (L : PositiveDefiniteIntegralLattice n) :
     StronglyMeasurable (fun s : RationalFiniteAdele ↦
       L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticGaussIntegralAt s) := by
-  letI : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
+  let : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
   have hjoint : StronglyMeasurable

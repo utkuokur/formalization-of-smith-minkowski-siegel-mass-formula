@@ -215,7 +215,6 @@ theorem sum_comp_rectangularResidueToPolarMatrixQuotient
                           f (rectangularResidueToPolarMatrixQuotient L m x))
                         (b := f q) (by
                           intro x hx
-                          change f (rectangularResidueToPolarMatrixQuotient L m x) = f q
                           rw [(Finset.mem_filter.mp hx).2])
                       simpa [nsmul_eq_mul] using hsum
             _ = ((L.polarDeterminant.natAbs ^ (n - 1) : ℕ) : ℂ) * f q := by rw [hfiber q]

@@ -23,8 +23,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicLocalEvaluationPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -247,7 +245,7 @@ theorem finiteAdelicSpecialOrthogonalHeightOneComponentsHom_injective
   apply Subtype.ext
   apply Subtype.ext
   apply Units.ext
-  ext i j v
+  ext i j v : 2
   let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
   apply e.injective
   have hv := congrFun hab v

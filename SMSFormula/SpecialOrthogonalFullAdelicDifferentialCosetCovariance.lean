@@ -157,7 +157,7 @@ theorem map_mul_left_fullAdelicRealFiniteAmbientCosetDifferentialMeasure
     L.fullAdelicRealFiniteDifferentialStabilizerMeasure P
   let a :=
     L.fullAdelicRealFiniteLatticeStabilizerRepresentativeAdjustment g C
-  letI : Measure.IsMulLeftInvariant μ :=
+  let : Measure.IsMulLeftInvariant μ :=
     L.fullAdelicRealFiniteDifferentialStabilizerMeasure_isMulLeftInvariant hP
   have hg :
       Measurable
@@ -233,8 +233,7 @@ theorem map_mul_left_fullAdelicRealFiniteAmbientCosetDifferentialMeasure
           (Measure.map
             (fun h : L.fullAdelicRealFiniteLatticeStabilizerSubgroup => a * h)
             μ) := by
-          simpa only [Function.comp_apply] using
-            (Measure.map_map htarget ha).symm
+          exact (Measure.map_map htarget ha).symm
     _ =
         Measure.map
           (fun h : L.fullAdelicRealFiniteLatticeStabilizerSubgroup =>

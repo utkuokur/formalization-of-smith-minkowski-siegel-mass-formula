@@ -197,7 +197,7 @@ theorem
           (identitySpecialOrthogonalNorthPoleProductMeasurableLiteralSphereFiberParametrization
             n) ν) =
       Measure.map f (a • ((2 : ℝ≥0∞) • Measure.map g ν)) := by
-        rw [Measure.map_smul, Measure.map_smul,
+        rw [Measure.map_smul _ hf.aemeasurable, Measure.map_smul _ hf.aemeasurable,
           Measure.map_map hf hg,
           identitySpecialOrthogonalMappedIdentityGroupToLiteral_comp_measurableMappedSphereFiber]
     _ = Measure.map f (c • μ) := hmapped
@@ -206,7 +206,7 @@ theorem
         (identitySpecialOrthogonalDifferentialMeasure (n + 1)).restrict
           (identitySpecialOrthogonalNorthPoleProductLiteralHigherChartTargetSet
             n) := by
-      rw [Measure.map_smul,
+      rw [Measure.map_smul _ hf.aemeasurable,
         map_restrict_identitySpecialOrthogonalNorthPoleProductHigherDifferentialMeasure_toLiteral]
 
 /-- Substituting the separate target-restricted hemisphere fiber bind gives

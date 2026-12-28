@@ -70,8 +70,8 @@ theorem mem_cliffordSpinCandidateOddUnimodularBadPlaces_iff
     v ∈ V.cliffordSpinCandidateOddUnimodularBadPlaces ↔
       (Rat.HeightOneSpectrum.primesEquiv v).1 ∈
         Rat.matrixPairBadPrimeSet V.pairingMatrix V.pairingMatrix := by
-  simp only [cliffordSpinCandidateOddUnimodularBadPlaces,
-    Finset.mem_map, Equiv.toEmbedding_apply]
+  refine (Finset.mem_map
+    (f := Rat.HeightOneSpectrum.primesEquiv.symm.toEmbedding)).trans ?_
   constructor
   · rintro ⟨p, hp, hpv⟩
     have hpv' : p = Rat.HeightOneSpectrum.primesEquiv v := by

@@ -15,6 +15,8 @@ coordinate-transported; no measure on the adelic special orthogonal group or
 Tamagawa-number theorem is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Set
@@ -39,8 +41,7 @@ theorem rationalAdeleTensorProductMatrixEquiv_skewAdjointOperator
       skewAdjointOperator
         (F.map (algebraMap ℚ PositiveDefiniteIntegralLattice.RationalAdele))
         (rationalAdeleTensorProductMatrixEquiv z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a X =>
       rw [LinearMap.baseChange_tmul,
@@ -124,8 +125,7 @@ theorem coe_rationalAdeleSkewAdjointScalarExtensionEquiv_tmul
       a • (X : Matrix ι ι ℚ).map
         (algebraMap ℚ PositiveDefiniteIntegralLattice.RationalAdele) := by
   simp only [rationalAdeleSkewAdjointScalarExtensionEquiv,
-    LinearEquiv.trans_apply, LinearEquiv.baseChange_tmul,
-    LinearMap.tensorKerEquiv_apply]
+    LinearEquiv.trans_apply]
   rw [coe_skewAdjointOperatorKerEquiv_apply]
   change rationalAdeleTensorProductMatrixEquiv
     ((LinearMap.tensorKer PositiveDefiniteIntegralLattice.RationalAdele
@@ -209,7 +209,8 @@ theorem coe_fullAdelicSkewAdjointTangentCoordinateEquiv_apply
     induction s using Finset.induction_on with
     | empty =>
         have hzero := congrArg Subtype.val e.map_zero
-        simpa only [Finset.sum_empty] using hzero
+        simp only [Finset.sum_empty]
+        exact hzero
     | insert i s hi ih =>
         rw [Finset.sum_insert hi, Finset.sum_insert hi, e.map_add]
         change
@@ -329,7 +330,7 @@ theorem measurable_fullAdelicSkewAdjointCoordinateRangeEquiv_symm
     (V.fullAdelicSkewAdjointCoordinateRangeEquiv ⁻¹'
       (V.fullAdelicSkewAdjointCoordinateRangeEquiv.symm ⁻¹' s))
   simpa only [Set.preimage_preimage, Function.comp_def,
-    LinearEquiv.symm_apply_apply] using hs
+    LinearEquiv.symm_apply_apply, Set.preimage_id'] using hs
 
 /-- The exact range and full skew-adjoint carrier as a measurable
 equivalence for the transported coordinate structures. -/

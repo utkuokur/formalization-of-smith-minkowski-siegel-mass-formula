@@ -51,10 +51,10 @@ theorem jacobi_discriminant_represented_ne_neg_one (a b c : ℤ) (N : ℕ)
     (hN : 0<N) (hodd : Odd N) (x y : ℤ)
     (hQ : a*x^2+b*x*y+c*y^2=(N : ℤ)) : jacobiSym (b^2-4*a*c) N≠-1 := by
   induction N using Nat.strong_induction_on generalizing x y with
-  | h N ih =>
+  | ind N ih =>
     intro hneg
     obtain ⟨p,hp,hpN,hpneg⟩ := jacobiSym.eq_neg_one_at_prime_divisor_of_eq_neg_one hneg
-    letI : Fact p.Prime := ⟨hp⟩
+    let : Fact p.Prime := ⟨hp⟩
     have hp2 : p≠2 := by
       intro he
       subst p
@@ -121,7 +121,7 @@ theorem exists_pos_binaryPrimitivePolynomial_avoiding (L : PositiveDefiniteInteg
     letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
     Classical.choose (L.exists_prime_not_dvd_binaryPrimitivePolynomial p.val.val)
   have hw (p : ↥S) : ¬(p.val.val : ℤ)∣L.binaryPrimitivePolynomial (w p) := by
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     exact Classical.choose_spec (L.exists_prime_not_dvd_binaryPrimitivePolynomial p.val.val)
   let m (p : ↥S) := p.val.val
   let r (i : Fin 2) (p : ↥S) : ℕ :=
@@ -141,7 +141,7 @@ theorem exists_pos_binaryPrimitivePolynomial_avoiding (L : PositiveDefiniteInteg
   have hvres (i : Fin 2) (p : ↥S) :
       letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
       (v i : ZMod p.val.val)=(w p i : ZMod p.val.val) := by
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     have hd : p.val.val∣M := Finset.dvd_prod_of_mem _ p.prop
     have hz : ((z i).val : ZMod p.val.val)=(r i p : ZMod p.val.val) :=
       (ZMod.natCast_eq_natCast_iff _ _ _).mpr ((z i).prop p (Finset.mem_univ p))
@@ -157,7 +157,7 @@ theorem exists_pos_binaryPrimitivePolynomial_avoiding (L : PositiveDefiniteInteg
     omega
   refine ⟨v,L.binaryPrimitivePolynomial_posDef v hv,?_⟩
   intro p hp hd
-  letI : Fact p.val.Prime := ⟨p.prop⟩
+  let : Fact p.val.Prime := ⟨p.prop⟩
   have he : (L.binaryPrimitivePolynomial v : ZMod p.val)=
       (L.binaryPrimitivePolynomial (w ⟨p,hp⟩) : ZMod p.val) := by
     rw [← L.binaryPrimitivePolynomialOver_intCast,← L.binaryPrimitivePolynomialOver_intCast]

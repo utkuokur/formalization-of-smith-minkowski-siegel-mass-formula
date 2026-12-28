@@ -15,6 +15,8 @@ install an ultrametric instance for the selected ambient matrix/operator norm,
 and it contains no Haar scaling or nonlinear pushforward statement.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology

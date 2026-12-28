@@ -64,8 +64,8 @@ theorem nonisotropicLastBlockMatrix_det
     {R : Type*} [CommRing R]
     (F : Matrix (Fin n) (Fin n) R) (a : R) :
     (nonisotropicLastBlockMatrix F a).det = F.det * a := by
-  rw [nonisotropicLastBlockMatrix, Matrix.det_reindex_self,
-    Matrix.det_fromBlocks_zero₂₁]
+  rw [nonisotropicLastBlockMatrix, Matrix.det_reindex_self]
+  refine (Matrix.det_fromBlocks_zero₂₁ F 0 (Matrix.of fun _ _ : Fin 1 => a)).trans ?_
   simp
 
 theorem nonisotropicLastBlockMatrix_isSymm

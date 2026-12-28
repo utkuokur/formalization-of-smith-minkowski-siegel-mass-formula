@@ -84,7 +84,7 @@ lemma mem_localDualQuotientSolutionFamilies_iff
           (L.quadForm y : ZMod (primePowModulus p k : ℕ)) =
             (L.quadForm x : ZMod (primePowModulus p k : ℕ)) := by
   classical
-  simp [localDualQuotientSolutionFamilies]
+  simp only [localDualQuotientSolutionFamilies, Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- The finite type of canonical local-dual quotient solution families at one
 depth. -/
@@ -431,14 +431,17 @@ def upperMatrixToSym2LinearMap :
 /-- Put unordered-pair coordinates into the upper triangle of a matrix. -/
 def sym2ToUpperMatrixLinearMap :
     (Sym2 (Fin n) → K) →ₗ[K] Matrix (Fin n) (Fin n) K where
-  toFun c i j := if i ≤ j then c s(i, j) else 0
+  toFun c := Matrix.of fun i j => if i ≤ j then c s(i, j) else 0
   map_add' c d := by
     ext i j
     by_cases hij : i ≤ j <;> simp [hij]
   map_smul' a c := by
     ext i j
-    simp only [Pi.smul_apply, RingHom.id_apply, smul_eq_mul]
-    split <;> simp_all
+    by_cases hij : i ≤ j <;> simp [hij]
+
+lemma sym2ToUpperMatrixLinearMap_apply (c : Sym2 (Fin n) → K) (i j : Fin n) :
+    sym2ToUpperMatrixLinearMap (K := K) c i j = if i ≤ j then c s(i, j) else 0 :=
+  rfl
 
 lemma sym2ToUpperMatrix_upperMatrixToSym2_of_upper
     (A : Matrix (Fin n) (Fin n) K)
@@ -447,9 +450,9 @@ lemma sym2ToUpperMatrix_upperMatrixToSym2_of_upper
         (upperMatrixToSym2LinearMap (K := K) A) = A := by
   ext i j
   by_cases hij : i ≤ j
-  · simp [sym2ToUpperMatrixLinearMap, upperMatrixToSym2LinearMap, hij,
+  · simp [sym2ToUpperMatrixLinearMap_apply, upperMatrixToSym2LinearMap, hij,
       Sym2.lift_mk]
-  · simp [sym2ToUpperMatrixLinearMap, hij, hA i j (lt_of_not_ge hij)]
+  · simp [sym2ToUpperMatrixLinearMap_apply, hij, hA i j (lt_of_not_ge hij)]
 
 lemma upperMatrixToSym2_sym2ToUpperMatrix
     (c : Sym2 (Fin n) → K) :
@@ -459,13 +462,13 @@ lemma upperMatrixToSym2_sym2ToUpperMatrix
   induction z using Sym2.ind with
   | _ i j =>
       rcases le_total i j with hij | hji
-      · simp [upperMatrixToSym2LinearMap, sym2ToUpperMatrixLinearMap,
+      · simp [upperMatrixToSym2LinearMap, sym2ToUpperMatrixLinearMap_apply,
           Sym2.lift_mk, hij]
       · by_cases hij : i ≤ j
-        · simp [upperMatrixToSym2LinearMap, sym2ToUpperMatrixLinearMap,
+        · simp [upperMatrixToSym2LinearMap, sym2ToUpperMatrixLinearMap_apply,
             Sym2.lift_mk, hij]
         · have hs : s(j, i) = s(i, j) := Sym2.eq_swap
-          simp [upperMatrixToSym2LinearMap, sym2ToUpperMatrixLinearMap,
+          simp [upperMatrixToSym2LinearMap, sym2ToUpperMatrixLinearMap_apply,
             Sym2.lift_mk, hij, hji, hs]
 
 /-- Record a quadratic form by the upper-triangular bilinear representative
@@ -513,13 +516,13 @@ lemma quadraticFormToSym2LinearMap_mk
     LinearMap.BilinForm.toMatrix'_apply,
     ← Pi.basisFun_apply, ← Pi.basisFun_apply]
   rcases lt_trichotomy i j with hij | rfl | hji
-  · rw [if_pos hij.le, if_neg hij.ne]
-    rw [QuadraticMap.toBilin_apply, if_neg hij.ne, if_pos hij]
+  · rw [ite_eq_left hij.le, ite_eq_right hij.ne]
+    rw [QuadraticMap.toBilin_apply, ite_eq_right hij.ne, ite_eq_left hij]
     rfl
   · rw [QuadraticMap.toBilin_apply]
     simp
-  · rw [if_neg (not_le_of_gt hji), if_neg hji.ne']
-    rw [QuadraticMap.toBilin_apply, if_neg hji.ne, if_pos hji]
+  · rw [ite_eq_right (not_le_of_gt hji), ite_eq_right hji.ne']
+    rw [QuadraticMap.toBilin_apply, ite_eq_right hji.ne, ite_eq_left hji]
     simp [QuadraticMap.polar]
     ring_nf
 
@@ -534,10 +537,10 @@ lemma toBilin_toQuadraticMap_of_upper
   intro j
   rw [QuadraticMap.toBilin_apply]
   rcases lt_trichotomy i j with hij | rfl | hji
-  · rw [if_neg hij.ne, if_pos hij,
+  · rw [ite_eq_right hij.ne, ite_eq_left hij,
       LinearMap.BilinMap.polar_toQuadraticMap, hB j i hij, add_zero]
   · simp [LinearMap.BilinMap.toQuadraticMap_apply]
-  · rw [if_neg hji.ne', if_neg hji.not_gt, hB i j hji]
+  · rw [ite_eq_right hji.ne', ite_eq_right hji.not_gt, hB i j hji]
 
 lemma quadraticFormToSym2LinearMap_comp_sym2ToQuadraticFormLinearMap :
     (quadraticFormToSym2LinearMap (n := n) (K := K)).comp
@@ -559,7 +562,7 @@ lemma quadraticFormToSym2LinearMap_comp_sym2ToQuadraticFormLinearMap :
         rw [Pi.basisFun_apply, Pi.basisFun_apply]
         rw [← LinearMap.BilinForm.toMatrix'_apply]
         rw [LinearEquiv.apply_symm_apply]
-        simp [sym2ToUpperMatrixLinearMap, not_le_of_gt hba]
+        simp [sym2ToUpperMatrixLinearMap_apply, not_le_of_gt hba]
 
 lemma sym2ToQuadraticFormLinearMap_comp_quadraticFormToSym2LinearMap :
     (sym2ToQuadraticFormLinearMap (n := n) (K := K)).comp
@@ -585,7 +588,7 @@ lemma sym2ToQuadraticFormLinearMap_comp_quadraticFormToSym2LinearMap :
 including the diagonal. This avoids any division by two. -/
 noncomputable def quadraticFormEquivSym2 :
     QuadraticForm K (Fin n → K) ≃ₗ[K] (Sym2 (Fin n) → K) :=
-  LinearEquiv.ofLinear
+  LinearEquiv.ofLinearMap
     (quadraticFormToSym2LinearMap (n := n) (K := K))
     (sym2ToQuadraticFormLinearMap (n := n) (K := K))
     quadraticFormToSym2LinearMap_comp_sym2ToQuadraticFormLinearMap
@@ -666,8 +669,8 @@ lemma natCard_ker_henselMatrixCorrectionQuadraticMap_zmod
     (A : Matrix (Fin n) (Fin n) (ZMod p)) [Invertible A] :
     Nat.card (LinearMap.ker (henselMatrixCorrectionQuadraticMap A)) =
       p ^ (n * (n - 1) / 2) := by
-  letI : Fintype (ZMod p) := Fintype.ofFinite (ZMod p)
-  letI : Fintype (LinearMap.ker
+  let : Fintype (ZMod p) := Fintype.ofFinite (ZMod p)
+  let : Fintype (LinearMap.ker
       (henselMatrixCorrectionQuadraticMap A)) :=
     Fintype.ofFinite (LinearMap.ker
       (henselMatrixCorrectionQuadraticMap A))
@@ -816,7 +819,7 @@ lemma
   · have hji : j ≠ i := Ne.symm hij
     simp only
       [associatedBilinearDualQuotientSolutionFamilyRawDefectPairNumerator,
-        if_neg hij, if_neg hji]
+        ite_eq_right hij, ite_eq_right hji]
     rw [add_comm]
     ring
 
@@ -831,13 +834,13 @@ lemma
   by_cases hij : i = j
   · simp only
       [associatedBilinearDualQuotientSolutionFamilyRawDefectPairNumerator,
-        if_pos hij]
+        ite_eq_left hij]
     exact
       primePow_dvd_associatedBilinearDualQuotientSolutionFamilyRawDefect
         L p k Y _
   · simp only
       [associatedBilinearDualQuotientSolutionFamilyRawDefectPairNumerator,
-        if_neg hij]
+        ite_eq_right hij]
     exact
       ((primePow_dvd_associatedBilinearDualQuotientSolutionFamilyRawDefect
           L p k Y _).sub
@@ -1228,20 +1231,15 @@ lemma
         (associatedBilinearDualPadicDenominator L p k).subtype).mkQ
         (associatedBilinearDualQuotientSolutionFamilySuccCorrectionRepresentativeColumnPadic
           L p k H j) := by
-  unfold
-    associatedBilinearDualPadicDenominatorIntegralPreimageSuccKernelEquivPadicSubquotient
-  simp only [LinearEquiv.trans_apply]
   let d :=
     associatedBilinearDualQuotientSolutionFamilySuccCorrectionRepresentativeColumnPadic
       L p k H j
+  let e := padicSubmoduleQuotientMapOfLEKerEquivSubquotient (n := n)
+    (associatedBilinearDualPadicDenominator_succ_le L p k)
   have hfirst :
-      associatedBilinearDualPadicDenominatorIntegralPreimageSuccKernelEquivPadic
-          L p k (H j) =
-        ⟨(associatedBilinearDualPadicDenominator L p (k + 1)).mkQ d.1,
-          by
-            rw [LinearMap.mem_ker]
-            exact (Submodule.Quotient.mk_eq_zero _).mpr d.2⟩ := by
-    apply Subtype.ext
+      (associatedBilinearDualPadicDenominatorIntegralPreimageSuccKernelEquivPadic
+          L p k (H j)).1 =
+        (associatedBilinearDualPadicDenominator L p (k + 1)).mkQ d.1 := by
     change
       associatedBilinearDualPadicDenominatorIntegralPreimageQuotientEquiv
           L p (k + 1) (H j).1 =
@@ -1260,11 +1258,19 @@ lemma
                   (associatedBilinearDualPadicDenominator L p (k + 1)))
                 (Submodule.Quotient.mk_out (H j).1).symm
       _ = (associatedBilinearDualPadicDenominator L p (k + 1)).mkQ d.1 := rfl
-  rw [hfirst]
-  exact
-    padicSubmoduleQuotientMapOfLEKerEquivSubquotient_mkQ
-      (n := n)
-      (associatedBilinearDualPadicDenominator_succ_le L p k) d
+  calc
+    _ = e ⟨(associatedBilinearDualPadicDenominatorIntegralPreimageSuccKernelEquivPadic
+          L p k (H j)).1,
+        by exact (associatedBilinearDualPadicDenominatorIntegralPreimageSuccKernelEquivPadic
+          L p k (H j)).2⟩ := rfl
+    _ = e ⟨(associatedBilinearDualPadicDenominator L p (k + 1)).mkQ d.1, by
+          rw [LinearMap.mem_ker]
+          exact (Submodule.Quotient.mk_eq_zero _).mpr d.2⟩ :=
+      congrArg e (Subtype.ext hfirst)
+    _ = _ :=
+      padicSubmoduleQuotientMapOfLEKerEquivSubquotient_mkQ
+        (n := n)
+        (associatedBilinearDualPadicDenominator_succ_le L p k) d
 
 /-- Source correction families are residue matrices under exact source
 lattice depth. -/
@@ -2412,7 +2418,7 @@ lemma localDualQuotientCount_eq_of_local_isometry_matrix
         (fun i => padicSubmoduleIntegralPreimageQuotientMap (n := n) p D₀ (Y i))
   refine Finset.card_bij (fun Y _ => T Y) ?map_mem ?map_inj ?map_surj
   · intro Y hY
-    simpa [D₀, D₁, S₀, S₁, e, hDE, T] using
+    exact
       localDualPadicTransportedIntegralPreimageBasisFamily_mem_localDualQuotientSolutionFamilies
         (L₀ := L₀) (L₁ := L₁) p k (hU_unit := hU_unit) (hU := hU)
         (Y := Y) hY
@@ -2430,7 +2436,7 @@ lemma localDualQuotientCount_eq_of_local_isometry_matrix
       localDualPadicTransportedIntegralPreimageBasisFamily
         (n := n) L₀ p k D₁ e.symm hED Yp
     refine ⟨X, ?_, ?_⟩
-    · simpa [D₀, D₁, S₀, S₁, e, hDE, hED, Yp, X] using
+    · exact
         localDualPadicTransportedIntegralPreimageBasisFamily_inverse_mem_localDualQuotientSolutionFamilies
           (L₀ := L₀) (L₁ := L₁) p k
           (hU_unit := hU_unit) (hU := hU) (Y := Y) hY
@@ -2631,14 +2637,14 @@ lemma quotientBasisFamilyLinearMap_surjective_associatedBilinear
       (n := n) L p k
   have hD_rank' : Module.finrank ℤ D = Module.finrank ℤ (Fin n → ℤ) := by
     simpa [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hD_rank
-  letI : Finite (localDualQuotientTarget D) :=
+  let : Finite (localDualQuotientTarget D) :=
     Submodule.finiteQuotientOfFreeOfRankEq (M := Fin n → ℤ) D hD_rank'
   have hker : LinearMap.ker f ≤ D := by
     exact
       quotientBasisFamilyLinearMap_ker_le_associatedBilinearDualPadicDenominatorIntegralPreimage
         L p k Y
-  letI : Finite (LinearMap.range f) := Subtype.finite
-  letI : Finite ((Fin n → ℤ) ⧸ LinearMap.ker f) :=
+  let : Finite (LinearMap.range f) := Subtype.finite
+  let : Finite ((Fin n → ℤ) ⧸ LinearMap.ker f) :=
     Finite.of_equiv (LinearMap.range f) f.quotKerEquivRange.symm.toEquiv
   have hproduct :
       Nat.card ((Fin n → ℤ) ⧸ LinearMap.ker f) =
@@ -2668,7 +2674,7 @@ lemma quotientBasisFamilyLinearMap_surjective_associatedBilinear
       _ = Nat.card (LinearMap.range f) := hquot_range
   rw [← LinearMap.range_eq_top]
   by_contra hne
-  obtain ⟨y, -, hy⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr hne)
+  obtain ⟨y, -, hy⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hne)
   have hlt : Nat.card (LinearMap.range f) <
       Nat.card (localDualQuotientTarget D) :=
     Finite.card_subtype_lt hy
@@ -2803,7 +2809,7 @@ lemma
     associatedBilinearDualQuotientSolutionFamilySuccCorrectionEquivMatrix
       L p k (hk.latticeDepth L p k) H
   let xp : Fin n → ZMod p := fun i => (x i : ZMod p)
-  letI : Invertible Xpᵀ :=
+  let : Invertible Xpᵀ :=
     associatedBilinearDualQuotientSolutionFamilyResiduePairingInvertible
       L p k hk Y
   have hX :
@@ -2986,7 +2992,7 @@ lemma
   let Xp :=
     associatedBilinearDualQuotientSolutionFamilyRepresentativeMatrixZModPrime
       L p k Y
-  letI : Invertible Xpᵀ :=
+  let : Invertible Xpᵀ :=
     associatedBilinearDualQuotientSolutionFamilyResiduePairingInvertible
       L p k hk Y
   change Nat.card {M : Matrix (Fin n) (Fin n) (ZMod p) //
@@ -3149,10 +3155,10 @@ lemma
       associatedBilinearDualPadicDenominatorIntegralPreimage L p k := by
   induction r with
   | zero =>
-      simpa only [Nat.add_zero,
+      simp only [Nat.add_zero,
         associatedBilinearDualQuotientSolutionFamilyTowerValue_zero,
-        sub_self] using
-          (associatedBilinearDualPadicDenominatorIntegralPreimage L p k).zero_mem
+        sub_self]
+      exact (associatedBilinearDualPadicDenominatorIntegralPreimage L p k).zero_mem
   | succ r ih =>
       have hstep :=
         associatedBilinearDualQuotientSolutionFamilyTowerValue_representative_sub_mem
@@ -3504,7 +3510,6 @@ lemma
           exact (matrix_entry_eq_dotProduct_mulVec_basis
             (matrixMod L.polarGramMatrix m) i j).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The compatible source-solution tower converges to an exact Gram isometry
 over the p-adic integers. -/
 lemma
@@ -3521,7 +3526,7 @@ lemma
   let X :=
     associatedBilinearDualQuotientSolutionFamilyTowerPadicLimit
       L p k hk Y
-  ext i j
+  ext i j : 1
   apply PadicInt.ext_of_toZModPow.mp
   intro r
   let Z :=
@@ -3533,16 +3538,16 @@ lemma
   have hfull :=
     associatedBilinearDualQuotientSolutionFamilyRepresentativeMatrixZMod_gram_congruence
       L p (k + r) Z
-  have hpow : p ^ r ∣ p ^ (k + r) :=
+  have hpow : p ^ r ∣ (primePowModulus p (k + r) : ℕ) :=
     pow_dvd_pow p (by omega : r ≤ k + r)
-  let f : ZMod (p ^ (k + r)) →+* ZMod (p ^ r) :=
+  let f : ZMod (primePowModulus p (k + r) : ℕ) →+* ZMod (p ^ r) :=
     ZMod.castHom hpow _
   have hf (z : ℤ) :
-      f (z : ZMod (p ^ (k + r))) = (z : ZMod (p ^ r)) := by
+      f (z : ZMod (primePowModulus p (k + r) : ℕ)) = (z : ZMod (p ^ r)) := by
     rw [ZMod.castHom_apply]
     exact ZMod.cast_intCast hpow z
   have hfun :
-      (⇑f ∘ (Int.cast : ℤ → ZMod (p ^ (k + r)))) =
+      (⇑f ∘ (Int.cast : ℤ → ZMod (primePowModulus p (k + r) : ℕ))) =
         (Int.cast : ℤ → ZMod (p ^ r)) := by
     funext z
     exact hf z
@@ -3829,8 +3834,10 @@ lemma two_isUnit_zmod_primePow
   have h2coprimep : (2 : ℕ).Coprime p := hpcoprime.symm
   have h2coprimepow : (2 : ℕ).Coprime (p ^ k) :=
     Nat.Coprime.pow_right k h2coprimep
-  simpa [primePowModulus] using
+  have h2 : IsUnit ((2 : ℕ) : ZMod (p ^ k)) :=
     (ZMod.isUnit_iff_coprime 2 (p ^ k)).mpr h2coprimepow
+  rw [Nat.cast_ofNat] at h2
+  exact h2
 
 lemma pairingMatrix_congruence_of_mem_gramCongruenceSolutionMatrices_odd
     {L : PositiveDefiniteIntegralLattice n} {p k : ℕ} [Fact (Nat.Prime p)] (hp_two : p ≠ 2)
@@ -4024,9 +4031,9 @@ lemma gramCongruenceSolutionCount_eq_localDualQuotientCount_mul_of_fiber_card
     pairingMatrixLocalDualCoordinateSubmodule_rank (n := n) L p k
   have hD_rank' : Module.finrank ℤ D = Module.finrank ℤ (Fin n → ℤ) := by
     simpa [D, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hD_rank
-  letI : Finite (localDualQuotientTarget D) :=
+  let : Finite (localDualQuotientTarget D) :=
     Submodule.finiteQuotientOfFreeOfRankEq (M := Fin n → ℤ) D hD_rank'
-  letI : Fintype (localDualQuotientTarget D) :=
+  let : Fintype (localDualQuotientTarget D) :=
     Fintype.ofFinite (localDualQuotientTarget D)
   let α :=
     {X : Matrix (Fin n) (Fin n) (ZMod (primePowModulus p k : ℕ)) //

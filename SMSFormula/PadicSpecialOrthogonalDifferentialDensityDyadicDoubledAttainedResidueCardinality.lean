@@ -13,6 +13,8 @@ No additive closure, quotient descent, dyadic gauge identity, or global prime
 product is asserted here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -148,12 +150,12 @@ theorem
       Nat.card
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueIndex
           2) := by
-  letI : Fintype
+  let : Fintype
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueIndex
         2) :=
     (L.finite_localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueImage
       2).fintype
-  letI : Fintype
+  let : Fintype
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicDoubledAttainedResidueIndex :=
     Set.toFinite
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicDoubledAttainedResidueSet |>.fintype

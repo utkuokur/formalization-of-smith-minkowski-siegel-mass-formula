@@ -15,6 +15,8 @@ does not compute the basis-change determinant or identify a scalar multiple
 between the two measures on the same carrier.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -45,9 +47,9 @@ local instance skewAdjointPadicElementaryTransportSecondCountableTopology
     SecondCountableTopology
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule := by
-  letI : SecondCountableTopology (Fin n → ℚ_[p]) :=
+  let : SecondCountableTopology (Fin n → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact TopologicalSpace.secondCountableTopology_induced
     (skewAdjointMatricesLieSubalgebra

@@ -14,6 +14,8 @@ coordinates. It does not extend these measures to the full special orthogonal
 group or glue them across chart overlaps.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix.Norms.Operator ContDiff
@@ -42,9 +44,9 @@ theorem contDiff_det_real : ContDiff ℝ ∞
             map_add' := by intro A B; rfl
             map_smul' := by intro c A; rfl
           }, LinearMap.continuous_of_finiteDimensional _⟩
-        simpa [Finset.prod_insert hi] using
-          ((e.contDiff : ContDiff ℝ ∞
-            (fun A : Matrix (Fin n) (Fin n) ℝ => A (σ i) i)).mul ih)
+        have he : ContDiff ℝ ∞ (fun A : Matrix (Fin n) (Fin n) ℝ => A (σ i) i) := e.contDiff
+        simp only [Finset.prod_insert hi]
+        exact he.mul ih
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h] <;> simp
   · exact hprod
   · exact hprod.neg
@@ -59,11 +61,11 @@ theorem contDiff_updateRow_real (j : Fin n) (v : Fin n → ℝ) : ContDiff ℝ �
       map_add' := by
         intro A B
         ext i k
-        by_cases h : i = j <;> simp [Matrix.updateRow, h]
+        by_cases h : i = j <;> simp [Matrix.updateRow_apply, h]
       map_smul' := by
         intro c A
         ext i k
-        by_cases h : i = j <;> simp [Matrix.updateRow, h]
+        by_cases h : i = j <;> simp [Matrix.updateRow_apply, h]
     }
   let Lc : Matrix (Fin n) (Fin n) ℝ →L[ℝ] Matrix (Fin n) (Fin n) ℝ :=
     ⟨L, L.continuous_of_finiteDimensional⟩
@@ -71,7 +73,7 @@ theorem contDiff_updateRow_real (j : Fin n) (v : Fin n → ℝ) : ContDiff ℝ �
       fun A => Lc A + (0 : Matrix (Fin n) (Fin n) ℝ).updateRow j v := by
     funext A
     ext i k
-    by_cases h : i = j <;> simp [Lc, L, Matrix.updateRow, h]
+    by_cases h : i = j <;> simp [Lc, L, Matrix.updateRow_apply, h]
   rw [heq]
   exact Lc.contDiff.add contDiff_const
 
@@ -93,7 +95,7 @@ theorem contDiff_adjugate_real : ContDiff ℝ ∞
       funext A
       exact Matrix.adjugate_apply A i j]
     exact contDiff_det_real.comp (contDiff_updateRow_real j (Pi.single i 1))
-  simpa [R] using R.contDiff.comp hentries
+  exact R.contDiff.comp hentries
 
 end Matrix
 
@@ -141,6 +143,40 @@ local instance specialFormPreservingSmoothRealChartModelBorelSpace
     BorelSpace
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℝ))).toSubmodule :=
+  ⟨rfl⟩
+
+/-- The norm topology of the real chart model. Instance search finds the subtype topology,
+while Mathlib's finite-dimensional normed-space results are stated for this one; the two
+agree by definition. -/
+private abbrev realChartModelNormTopology (F : Matrix (Fin n) (Fin n) ℚ) :
+    TopologicalSpace
+      (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℝ))).toSubmodule :=
+  @UniformSpace.toTopologicalSpace _ (@PseudoMetricSpace.toUniformSpace _
+    (@SeminormedAddCommGroup.toPseudoMetricSpace _
+      (@NormedAddCommGroup.toSeminormedAddCommGroup _ inferInstance)))
+
+/- Local compactness and second countability for the subtype topology, the Borel structure
+for the norm topology. -/
+local instance specialFormPreservingSmoothRealChartModelLocallyCompactSpace
+    (F : Matrix (Fin n) (Fin n) ℚ) :
+    LocallyCompactSpace
+      (skewAdjointMatricesLieSubalgebra
+        (F.map (algebraMap ℚ ℝ))).toSubmodule :=
+  @locallyCompact_of_proper _ _ (FiniteDimensional.proper_real _)
+
+local instance specialFormPreservingSmoothRealChartModelSecondCountableTopology
+    (F : Matrix (Fin n) (Fin n) ℚ) :
+    SecondCountableTopology
+      (skewAdjointMatricesLieSubalgebra
+        (F.map (algebraMap ℚ ℝ))).toSubmodule :=
+  @secondCountable_of_proper _ _ (FiniteDimensional.proper_real _)
+
+local instance specialFormPreservingSmoothRealChartModelNormBorelSpace
+    (F : Matrix (Fin n) (Fin n) ℚ) :
+    @BorelSpace
+      (skewAdjointMatricesLieSubalgebra
+        (F.map (algebraMap ℚ ℝ))).toSubmodule
+      (realChartModelNormTopology F) _ :=
   ⟨rfl⟩
 
 /-- The common smooth real chart centered at a supplied group point. -/
@@ -339,9 +375,7 @@ theorem isOpenEmbedding_specialFormPreservingSmoothRealChartSourceOverlapToLeft
           (specialFormPreservingSmoothRealChart F hF hdet g).source) :=
     (isOpen_specialFormPreservingSmoothRealChartSourceOverlapWithinLeft
       F hF hdet g h).isOpenEmbedding_subtypeVal
-  simpa [e, Function.comp_def,
-    specialFormPreservingSmoothRealChartSourceOverlapLeftHomeomorph] using
-      hi.comp e.isOpenEmbedding
+  exact hi.comp e.isOpenEmbedding
 
 /-- The same-point inclusion into the right chart source is an open
 topological embedding. -/
@@ -359,9 +393,7 @@ theorem isOpenEmbedding_specialFormPreservingSmoothRealChartSourceOverlapToRight
           (specialFormPreservingSmoothRealChart F hF hdet h).source) :=
     (isOpen_specialFormPreservingSmoothRealChartSourceOverlapWithinRight
       F hF hdet g h).isOpenEmbedding_subtypeVal
-  simpa [e, Function.comp_def,
-    specialFormPreservingSmoothRealChartSourceOverlapRightHomeomorph] using
-      hi.comp e.isOpenEmbedding
+  exact hi.comp e.isOpenEmbedding
 
 /-- The same-point inclusion into the right chart source is a measurable
 embedding onto the exact source-internal overlap set. -/
@@ -426,10 +458,10 @@ theorem coe_specialFormPreservingSmoothRealChartTargetHomeomorph_apply
       (F.map (algebraMap ℚ ℝ)) (realChart_isSymm_map_algebraMap F hF)
       (realChart_det_map_algebraMap_ne_zero F hdet)
       realChart_ringChar_ne_two 1).symm
-  change ((Equiv.setCongr heq y).1 :
+  change ((Set.equivOfEq heq y).1 :
     (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℝ))).toSubmodule) = y.1
-  rw [Equiv.setCongr_apply]
+  rw [Set.equivOfEq_apply]
 
 /-- A centered real chart as a homeomorphism from its exact source subtype to
 the fixed identity-chart target subtype. -/
@@ -991,7 +1023,7 @@ theorem contDiffOn_specialFormPreservingSmoothRealInverseCoordinateMatrix
     (F.map (algebraMap ℚ ℝ)) (realChart_isSymm_map_algebraMap F hF)
     (realChart_det_map_algebraMap_ne_zero F hdet)
     realChart_ringChar_ne_two g] at h
-  simpa only [specialFormPreservingSmoothRealInverseCoordinateMatrix] using h
+  exact h
 
 /-- The inverse-coordinate matrix has its ambient Frechet derivative
 at every point of an exact real chart target. -/
@@ -1126,7 +1158,7 @@ theorem contDiffOn_specialFormPreservingSmoothRealChartCenterCoefficient
   have hq' : ContDiffOn ℝ ∞
       (specialFormPreservingSmoothRealInverseCoordinateMatrix F hF hdet)
       (specialFormPreservingSmoothRealChart F hF hdet g).target := by
-    simpa only [specialFormPreservingSmoothRealInverseCoordinateMatrix] using hq
+    exact hq
   exact Matrix.contDiff_adjugate_real.comp_contDiffOn hq'
 
 /-- The ambient forward coordinate from a real determinant-one matrix to the
@@ -1240,7 +1272,7 @@ theorem contDiffOn_specialFormPreservingSmoothRealJointTransitionCoordinate
       (F.map (algebraMap ℚ ℝ)) (realChart_isSymm_map_algebraMap F hF)
       (realChart_det_map_algebraMap_ne_zero F hdet)
       realChart_ringChar_ne_two g] at hq
-    simpa only [t, specialFormPreservingSmoothRealInverseCoordinateMatrix] using hq
+    exact hq
   have hleft : ContDiffOn ℝ ∞ (fun p =>
       (specialFormPreservingSmoothRealInverseCoordinateMatrix
         F hF hdet p.1).adjugate) (t ×ˢ t) :=
@@ -1563,6 +1595,13 @@ theorem continuousOn_specialFormPreservingSmoothRealDiagonalPartialJacobian
     (continuous_id.prodMk continuous_id).continuousOn
   have hdiagderiv : ContinuousOn (fun y => fderiv ℝ J (y, y)) A.target :=
     hderiv.comp hdiag (fun _ hy => ⟨hy, hy⟩)
+  have : IsNormableSpace ℝ
+      (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℝ))).toSubmodule :=
+    ⟨⟨normSeminorm ℝ _, norm_withSeminorms ℝ _⟩⟩
+  have : IsNormableSpace ℝ
+      ((skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℝ))).toSubmodule ×
+        (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℝ))).toSubmodule) :=
+    ⟨⟨normSeminorm ℝ _, norm_withSeminorms ℝ _⟩⟩
   have hpartial : ContinuousOn (fun y => (fderiv ℝ J (y, y)).comp ι₂) A.target :=
     continuous_id.clm_comp_const ι₂ |>.comp_continuousOn hdiagderiv
   exact continuous_abs.comp_continuousOn
@@ -1684,7 +1723,7 @@ theorem continuous_specialFormPreservingSmoothRealChartCoordinateDensity
       (specialFormPreservingSmoothRealChart F hF hdet g).target =>
         specialFormPreservingSmoothRealDiagonalPartialJacobian
           F hF hdet y.1) :=
-    continuousOn_iff_continuous_restrict.mp
+    continuousOn_iff_continuous_domRestrict.mp
       (continuousOn_specialFormPreservingSmoothRealDiagonalPartialJacobian
         F hF hdet g)
   apply Continuous.congr hpartial
@@ -1746,7 +1785,6 @@ theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_absolutelyConti
   rw [specialFormPreservingSmoothRealChartTargetDensityMeasure]
   exact withDensity_absolutelyContinuous _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Each chart-local density measure is locally finite, stated without
 installing a measure instance. -/
 theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_isLocallyFinite
@@ -1755,9 +1793,9 @@ theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_isLocallyFinite
     IsLocallyFiniteMeasure
       (specialFormPreservingSmoothRealChartTargetDensityMeasure F hF hdet g) := by
   let μ := Matrix.skewAdjointRealCoordinateDetMeasure F 0
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     Matrix.skewAdjointRealCoordinateDetMeasure_isAddHaarMeasure F 0
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (Measure.comap
         ((↑) : (specialFormPreservingSmoothRealChart F hF hdet g).target →
           (skewAdjointMatricesLieSubalgebra
@@ -1772,11 +1810,9 @@ theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_isLocallyFinite
     rintro _ ⟨y, hy, rfl⟩
     exact hy
   rw [specialFormPreservingSmoothRealChartTargetDensityMeasure]
-  simpa only [specialFormPreservingSmoothRealChartCoordinateDensityENNReal] using
-    IsLocallyFiniteMeasure.withDensity_ofReal
-      (continuous_specialFormPreservingSmoothRealChartCoordinateDensity F hF hdet g)
+  exact IsLocallyFiniteMeasure.withDensity_ofReal
+    (continuous_specialFormPreservingSmoothRealChartCoordinateDensity F hF hdet g)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Each chart-local density measure is sigma-finite, stated without
 installing a measure instance. -/
 theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_sigmaFinite
@@ -1784,13 +1820,12 @@ theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_sigmaFinite
     (g : specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ))) :
     SigmaFinite
       (specialFormPreservingSmoothRealChartTargetDensityMeasure F hF hdet g) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (specialFormPreservingSmoothRealChartTargetDensityMeasure F hF hdet g) :=
     specialFormPreservingSmoothRealChartTargetDensityMeasure_isLocallyFinite
       F hF hdet g
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Each chart-local density measure is regular, stated without installing a
 measure instance. -/
 theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_regular
@@ -1798,10 +1833,10 @@ theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_regular
     (g : specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ))) :
     Measure.Regular
       (specialFormPreservingSmoothRealChartTargetDensityMeasure F hF hdet g) := by
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingSmoothRealChart F hF hdet g).target :=
     (specialFormPreservingSmoothRealChart F hF hdet g).open_target.locallyCompactSpace
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (specialFormPreservingSmoothRealChartTargetDensityMeasure F hF hdet g) :=
     specialFormPreservingSmoothRealChartTargetDensityMeasure_isLocallyFinite
       F hF hdet g
@@ -2705,9 +2740,20 @@ theorem measurable_specialFormPreservingSmoothRealChartSourceOverlapCoordinateTr
       (specialFormPreservingSmoothRealChartSourceOverlapCoordinateTransitionSourceJacobian
         F hF hdet g h) :=
     (ENNReal.continuous_ofReal.comp
-      (continuousOn_iff_continuous_restrict.mp
+      (continuousOn_iff_continuous_domRestrict.mp
         (continuousOn_abs_det_fderiv_specialFormPreservingSmoothRealSkewAdjointTransition
           F hF hdet g h))).measurable
+  have hfun :
+      specialFormPreservingSmoothRealChartSourceOverlapCoordinateTransitionJacobian
+          F hF hdet g h =
+        specialFormPreservingSmoothRealChartSourceOverlapCoordinateTransitionSourceJacobian
+          F hF hdet g h ∘ eL := by
+    funext y
+    unfold specialFormPreservingSmoothRealChartSourceOverlapCoordinateTransitionJacobian
+      specialFormPreservingSmoothRealChartSourceOverlapCoordinateTransitionSourceJacobian
+    rw [Function.comp_apply,
+      coe_specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageFromLeftHomeomorphSource_apply]
+  rw [hfun]
   exact hsource.comp eL.continuous.measurable
 
 /-- Pulling the left-image Jacobian through the source bridge recovers the
@@ -2756,7 +2802,7 @@ theorem map_specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageMeas
   let e :=
     (specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageFromLeftHomeomorphSource
       F hF hdet g h).toMeasurableEquiv
-  simpa only [Measure.comap_id] using
+  simpa only [Measure.comap_id, e, Homeomorph.toMeasurableEquiv_coe] using
     map_comap_comap_measurableEquiv e
       Subtype.val Subtype.val Subtype.val (fun x => x)
       (MeasurableEmbedding.subtype_coe
@@ -2793,7 +2839,7 @@ theorem map_specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageMeas
   let e :=
     (specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageFromRightHomeomorphTarget
       F hF hdet g h).toMeasurableEquiv
-  simpa only [Measure.comap_id] using
+  simpa only [Measure.comap_id, e, Homeomorph.toMeasurableEquiv_coe] using
     map_comap_comap_measurableEquiv e
       Subtype.val Subtype.val Subtype.val (fun x => x)
       (MeasurableEmbedding.subtype_coe
@@ -2812,7 +2858,6 @@ theorem map_specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageMeas
           F hF hdet g h y)
       (Matrix.skewAdjointRealCoordinateDetMeasure F 0)
 
-set_option maxHeartbeats 10000 in
 /-- The source bridge carries the left coordinate measure weighted by the
 transition Jacobian to the corresponding weighted ambient source-subtype
 measure. -/
@@ -3044,9 +3089,9 @@ theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_isOpenPosMeasur
     Measure.IsOpenPosMeasure
       (specialFormPreservingSmoothRealChartTargetDensityMeasure F hF hdet g) := by
   let μ := Matrix.skewAdjointRealCoordinateDetMeasure F 0
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     Matrix.skewAdjointRealCoordinateDetMeasure_isAddHaarMeasure F 0
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (Measure.comap
         ((↑) : (specialFormPreservingSmoothRealChart F hF hdet g).target →
           (skewAdjointMatricesLieSubalgebra
@@ -3057,8 +3102,6 @@ theorem specialFormPreservingSmoothRealChartTargetDensityMeasure_isOpenPosMeasur
     (specialFormPreservingSmoothRealChartCoordinateMeasure_absolutelyContinuous
       F hF hdet g).isOpenPosMeasure
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 50000 in
 /-- On the exact source and target subtypes, the ambient transition transports
 the coordinate measure weighted by its absolute derivative determinant to the
 unweighted target coordinate measure. -/
@@ -3087,7 +3130,7 @@ theorem map_withDensity_abs_det_fderiv_specialFormPreservingSmoothRealSkewAdjoin
   change Measure.map t.toHomeomorphSourceTarget
       ((Measure.comap Subtype.val μ).withDensity (J ∘ Subtype.val)) =
     Measure.comap Subtype.val μ
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : @Measure.IsAddHaarMeasure _ _ (realChartModelNormTopology F) _ μ :=
     Matrix.skewAdjointRealCoordinateDetMeasure_isAddHaarMeasure F 0
   have hderiv : ∀ y ∈ t.source,
       HasFDerivWithinAt t (fderiv ℝ t y) t.source y := by
@@ -3110,7 +3153,7 @@ theorem map_withDensity_abs_det_fderiv_specialFormPreservingSmoothRealSkewAdjoin
           (Measure.map t.toHomeomorphSourceTarget
             (Measure.comap Subtype.val (μ.withDensity J))) := by
       rw [comap_subtype_withDensity t.open_source.measurableSet]
-    _ = Measure.map (t.source.restrict t)
+    _ = Measure.map (t.source.domRestrict t)
           (Measure.comap Subtype.val (μ.withDensity J)) := by
       rw [Measure.map_map measurable_subtype_coe
         t.toHomeomorphSourceTarget.continuous.measurable]

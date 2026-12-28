@@ -51,15 +51,23 @@ full rational-adelic vector carrier. -/
 theorem measurable_rationalAdeleVectorPolarGaussianLatticeTest
     (L : PositiveDefiniteIntegralLattice n) (b : ℂ) :
     Measurable (rationalAdeleVectorPolarGaussianLatticeTest L b) := by
-  let split := rationalAdeleVectorRealFiniteEquiv n
-  let f : (Fin n → ℝ) × (Fin n → RationalFiniteAdele) → ℂ := fun z =>
-    polarRealGaussian L b z.1 *
-      RationalQuadraticSpaceMatrix.rationalFiniteAdeleVectorIntegralIndicator z.2
-  have hf : Measurable f :=
+  have hf : Measurable (fun z : (Fin n → ℝ) × (Fin n → RationalFiniteAdele) =>
+      polarRealGaussian L b z.1 *
+        RationalQuadraticSpaceMatrix.rationalFiniteAdeleVectorIntegralIndicator z.2) :=
     ((L.measurable_polarRealGaussian b).comp measurable_fst).mul
       ((measurable_rationalFiniteAdeleVectorIntegralIndicator n).comp measurable_snd)
-  simpa [f, split, rationalAdeleVectorPolarGaussianLatticeTest] using
-    hf.comp split.measurable
+  have hfun : rationalAdeleVectorPolarGaussianLatticeTest L b =
+      (fun z : (Fin n → ℝ) × (Fin n → RationalFiniteAdele) =>
+        polarRealGaussian L b z.1 *
+          RationalQuadraticSpaceMatrix.rationalFiniteAdeleVectorIntegralIndicator z.2) ∘
+        rationalAdeleVectorRealFiniteEquiv n :=
+    funext fun x => (congrArg
+      (fun z : (Fin n → ℝ) × (Fin n → RationalFiniteAdele) =>
+        polarRealGaussian L b z.1 *
+          RationalQuadraticSpaceMatrix.rationalFiniteAdeleVectorIntegralIndicator z.2)
+      (rationalAdeleVectorRealFiniteEquiv_apply n x)).symm
+  rw [hfun]
+  exact hf.comp (rationalAdeleVectorRealFiniteEquiv n).measurable
 
 /-- At a real scale, the complex polar Gaussian is literally the coercion of
 its positive real exponential. -/
@@ -208,7 +216,7 @@ theorem fullAdelicCliffordGeneralSpinPolarGaussianLatticeRepresentedNormTheta_to
   have hFiber : Summable (fun x : b.rationalVectorFiber V ↦
       rationalAdeleVectorPolarGaussianLatticeTest L (a : ℂ)
         (V.fullAdelicCliffordGeneralSpinRationalVectorAction g x.1)) := by
-    simpa [Function.comp_def] using hAll.comp_injective Subtype.val_injective
+    exact hAll.comp_injective Subtype.val_injective
   simpa [RationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinRepresentedNormTheta,
     RationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinRationalVectorThetaSummand,
     RationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinComplexRepresentedNormTheta,

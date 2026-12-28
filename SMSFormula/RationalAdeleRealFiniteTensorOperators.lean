@@ -26,8 +26,9 @@ theorem integrable_rationalAdeleRankOneWeylIntegrand
       (rationalAdeleCoordinateAddHaarMeasure n) := by
   have hc : Continuous (fun x : Fin n → RationalAdele ↦
       rationalAdeleCoordinateFourierChar n (-(x * V.fullAdelicPolarMatrix.mulVec frequency))) :=
-    (continuous_rationalAdeleCoordinateFourierChar n).comp (by fun_prop)
-  rw [← integrable_norm_iff (hc.aestronglyMeasurable.smul htest.aestronglyMeasurable)]
+    (continuous_rationalAdeleCoordinateFourierChar n).comp
+      (continuous_neg.comp (continuous_id.mul continuous_const))
+  rw [← integrable_norm_iff (hc.aestronglyMeasurable.fun_smul htest.aestronglyMeasurable)]
   simpa only [Circle.norm_smul] using htest.norm
 
 /-- The finite Fourier integrand is genuinely L1 under the existing finite Haar. -/
@@ -41,12 +42,12 @@ theorem integrable_rationalFiniteAdelePolarFourierIntegrand
   have hc : Continuous (fun x : Fin n → RationalFiniteAdele ↦
       rationalFiniteAdeleCoordinateFourierChar n (-(x * V.finiteAdelicPolarMatrix.mulVec frequency))) := by
     simp only [rationalFiniteAdeleCoordinateFourierChar_apply]
-    apply continuous_finset_prod
+    apply continuous_finsetProd
     intro i hi
     apply continuous_rationalFiniteAdeleFourierChar.comp
     exact (continuous_apply i).comp
       (continuous_neg.comp (continuous_id.mul continuous_const))
-  rw [← integrable_norm_iff (hc.aestronglyMeasurable.smul htest.aestronglyMeasurable)]
+  rw [← integrable_norm_iff (hc.aestronglyMeasurable.fun_smul htest.aestronglyMeasurable)]
   simpa only [Circle.norm_smul] using htest.norm
 
 /-- A literal finite-adelic phase parameter preserves L1 for an arbitrary finite test. -/
@@ -97,7 +98,7 @@ theorem integrable_realPolarFourierPhaseIntegrand (a : ℝ)
   have hc : Continuous (fun x : Fin n → ℝ ↦
       realCoordinateFourierChar n (-(x * V.realPolarMatrix.mulVec frequency))) :=
     (continuous_realCoordinateFourierChar n).comp (by fun_prop)
-  rw [← integrable_norm_iff (hc.aestronglyMeasurable.smul hp.aestronglyMeasurable)]
+  rw [← integrable_norm_iff (hc.aestronglyMeasurable.fun_smul hp.aestronglyMeasurable)]
   simpa only [Circle.norm_smul] using hp.norm
 
 /-- The existing global Weyl operator acts on a tensor by the literal real and

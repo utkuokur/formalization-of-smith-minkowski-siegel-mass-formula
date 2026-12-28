@@ -16,10 +16,10 @@ theorem rationalAdele_unitGaussian_eq_ite (value : RationalAdele) :
   classical
   unfold rationalAdeleGaussianIntegralTest
   by_cases hmem : value.2 ∈ integralFiniteAdeleSubring
-  · rw [rationalFiniteAdeleIntegralIndicator_of_mem hmem, mul_one, if_pos hmem]
+  · rw [rationalFiniteAdeleIntegralIndicator_of_mem hmem, mul_one, ite_eq_left hmem]
     simp only [rationalInfiniteAdeleGaussian, mul_one, Complex.ofReal_exp,
       Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_pow]
-  · rw [rationalFiniteAdeleIntegralIndicator_of_not_mem hmem, mul_zero, if_neg hmem]
+  · rw [rationalFiniteAdeleIntegralIndicator_of_not_mem hmem, mul_zero, ite_eq_right hmem]
 
 theorem measurable_rationalAdele_unitGaussian : Measurable (rationalAdeleGaussianIntegralTest 1) := by
   change Measurable (fun value => rationalAdeleGaussianIntegralTest 1 value)
@@ -81,7 +81,7 @@ theorem rationalAdeleScalarGaussianWeight_pos_of_mem (shift value : RationalAdel
     (hmem : (value + shift).2 ∈ integralFiniteAdeleSubring) :
     0 < rationalAdeleScalarGaussianWeight shift value := by
   unfold rationalAdeleScalarGaussianWeight
-  rw [rationalAdele_unitGaussian_eq_ite, if_pos hmem, Complex.norm_real,
+  rw [rationalAdele_unitGaussian_eq_ite, ite_eq_left hmem, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _)]
   exact Real.exp_pos _
 

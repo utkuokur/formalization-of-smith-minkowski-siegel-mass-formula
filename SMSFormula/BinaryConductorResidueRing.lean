@@ -39,8 +39,8 @@ classes. Its submodule basis is constructed from actual multiplication by n. -/
 theorem card_quotient_span_nat {B : Type*} [CommRing B]
     (e : Module.Basis (Fin 2) ℤ B) (n : ℕ) (hn : n ≠ 0) :
     Nat.card (B ⧸ Ideal.span {(n : B)})=n^2 := by
-  letI := Module.Free.of_basis e
-  letI := Module.Finite.of_basis e
+  let := Module.Free.of_basis e
+  let := Module.Finite.of_basis e
   let N : Submodule ℤ B := (Ideal.span {(n : B)}).restrictScalars ℤ
   let f : B →ₗ[ℤ] N := {
     toFun := fun x => ⟨(n : ℤ) • x,by
@@ -148,7 +148,7 @@ theorem originalConductorResidueUnitsHom_injective :
 
 theorem finite_originalConductorResidue (hD : b^2-4*a*c<0) :
     Finite (CoefficientOrder a b c ⧸ originalConductorIdeal a b c) := by
-  letI : NeZero (orderIndex a b c) := ⟨ne_of_gt (orderIndex_pos a b c hD)⟩
+  let : NeZero (orderIndex a b c) := ⟨ne_of_gt (orderIndex_pos a b c hD)⟩
   exact Finite.of_equiv _ (originalConductorResidueEquivZMod a b c hD).symm.toEquiv
 
 theorem card_originalConductorResidue (hD : b^2-4*a*c<0) :
@@ -173,7 +173,7 @@ including the unit count one when I=1 and the residue ring is zero. -/
 theorem card_originalConductorResidueUnits (hD : b^2-4*a*c<0) :
     Nat.card (CoefficientOrder a b c ⧸ originalConductorIdeal a b c)ˣ =
       Nat.totient (orderIndex a b c) := by
-  letI : NeZero (orderIndex a b c) := ⟨ne_of_gt (orderIndex_pos a b c hD)⟩
+  let : NeZero (orderIndex a b c) := ⟨ne_of_gt (orderIndex_pos a b c hD)⟩
   rw [Nat.card_congr (Units.mapEquiv (originalConductorResidueEquivZMod a b c hD).toMulEquiv).toEquiv,
     Nat.card_eq_fintype_card,ZMod.card_units_eq_totient]
 
@@ -194,7 +194,7 @@ theorem card_conductorResidueQuotient_mul_totient (hD : b^2-4*a*c<0) :
 any splitting type, quadratic character or Euler factor is evaluated. -/
 theorem finite_conductorResidueUnits (hD : b^2-4*a*c<0) :
     Finite (ConductorResidueUnits a b c) := by
-  letI := finite_maximalConductorResidue a b c hD
+  let := finite_maximalConductorResidue a b c hD
   infer_instance
 
 /-- The literal quotient unit count has the exact positive totient
@@ -246,7 +246,7 @@ theorem card_binaryMaximalConductorResidue (K : PositiveDefiniteIntegralLattice 
     letI := K.binaryDiscriminantOrder_isDomain
     Nat.card (NumberField.RingOfIntegers (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)) ⧸
       K.binaryOrderConductor)=K.binaryOrderIndex^2 := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact card_maximalConductorResidue _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 /-- Exact actual residue-unit quotient count with the evaluated original
@@ -258,7 +258,7 @@ theorem card_binaryConductorResidueQuotient_mul_totient (K : PositiveDefiniteInt
         Nat.totient K.binaryOrderIndex =
           Nat.card (ConductorResidueUnits 1 (K.binaryPrimitiveDiscriminant%2)
             (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact card_conductorResidueQuotient_mul_totient _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 end PositiveDefiniteIntegralLattice

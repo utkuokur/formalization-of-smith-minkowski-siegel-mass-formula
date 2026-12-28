@@ -59,7 +59,8 @@ theorem eq_one_or_centralFiberNegOnePoint_of_centralFiberGroupHom_eq_one
   obtain ⟨z, hz⟩ := exists_scalar_eq_of_matrixGroup_eq_one V K x hmatrix
   subst x
   have hzsqUnits : z ^ 2 = 1 := by
-    simpa [centralFiberGroupHom] using congrArg Prod.fst hx
+    simpa [centralFiberGroupHom, similitudeGroupHom, similitudeMonoidHom,
+      CliffordGeneralSpinIntrinsicPoint.ofScalar_similitude] using congrArg Prod.fst hx
   have hzsq : ((z : K)) ^ 2 = 1 := by
     exact congrArg Units.val hzsqUnits
   rcases sq_eq_one_iff.mp hzsq with hzOne | hzNeg
@@ -102,7 +103,7 @@ theorem centralFiberNegOnePoint_ne_one :
   have hscalar : (-1 : K) = 1 := by
     apply V.cliffordCoordinateBaseChange_algebraMap_injective K
     simpa [centralFiberNegOnePoint, scalarGroupHom, scalarMonoidHom,
-      ofScalar] using hclifford
+      ofScalar, ← Algebra.TensorProduct.one_def] using hclifford
   have hscalarQ : (-1 : ℚ) = 1 := by
     apply (algebraMap ℚ K).injective
     simpa using hscalar

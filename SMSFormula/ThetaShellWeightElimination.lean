@@ -1,4 +1,4 @@
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 
 /-!
 # Eliminating the orbit Riesz ratio between the two one-shell identities

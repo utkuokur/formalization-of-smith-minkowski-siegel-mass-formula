@@ -70,7 +70,6 @@ theorem eventually_restrictedResidueCount_mul_prod_eq_of_tendsto (L : PositiveDe
     _ = (L.fullResidueCount M (m k) : ℝ≥0∞) * (A * ∏ p ∈ P, gR p) := by rw [hstep]
     _ = ((L.fullResidueCount M (m k) : ℝ≥0∞) * ∏ p ∈ P, gR p) * A := by ring
 
-set_option maxHeartbeats 2000000 in
 /-- The replacement lemma as a tube limit along any divisibility-cofinal widths, rank at least
 four: `m_k · ∫ 1_{U_R} 1_{Q ≡ M (m_k)} → (∏_P gR_p / ∏_P gF_p) · ∏'_p δ_p(M)`. -/
 theorem tendsto_mul_localRestrictionCongruenceIntegral_of_eventually_dvd
@@ -96,7 +95,7 @@ theorem tendsto_mul_localRestrictionCongruenceIntegral_of_eventually_dvd
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure (n + 1))
       atTop (𝓝 ((((∏ p ∈ P, gR p) / ∏ p ∈ P, gF p).toReal : ℂ) *
         ((∏' p : Nat.Primes, L.localResidueDensity M p : ℝ) : ℂ))) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hPF0 : (∏ p ∈ P, gF p) ≠ 0 := Finset.prod_ne_zero_iff.2 hgF0
   have hPFt : (∏ p ∈ P, gF p) ≠ ⊤ := ENNReal.prod_ne_top hgFt
@@ -169,7 +168,7 @@ theorem eventually_restrictedTube_eq_zero_of_not_represented_of_dvd (L : Positiv
   have hres : Nat.card {z : Fin n → ZMod (m k) //
       L.zmodQuadForm (m k) z = ((M : ℤ) : ZMod (m k)) ∧
       (fun i ↦ ZMod.castHom hdvdk (ZMod N₀) (z i)) ∈ R} = 0 := by
-    haveI : NeZero (m k) := ⟨hk0⟩
+    have : NeZero (m k) := ⟨hk0⟩
     rw [Nat.card_eq_zero] at hfull ⊢
     rcases hfull with hfull | hfull
     · left
@@ -179,7 +178,6 @@ theorem eventually_restrictedTube_eq_zero_of_not_represented_of_dvd (L : Positiv
   rw [hres]
   simp
 
-set_option maxHeartbeats 2000000 in
 /-- The restricted tube limit is width-independent: for every CRT residue restriction and every
 `M ≠ 0` (rank at least four) there is one value `D` such that the tube masses converge to `D` along
 every divisibility-cofinal width sequence. -/
@@ -198,7 +196,7 @@ theorem exists_forall_tendsto_mul_restrictedTube_of_eventually_dvd (L : Positive
                 (L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue x -
                   algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ)))
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure (n + 1)) atTop (𝓝 D) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   classical
   by_cases hrep : ∀ p (hp : p ∈ P), haveI : Fact p.Prime := ⟨(hP p hp).1⟩;
@@ -206,13 +204,13 @@ theorem exists_forall_tendsto_mul_restrictedTube_of_eventually_dvd (L : Positive
         x ⬝ᵥ (L.pairingMatrix.map (Int.castRingHom ℤ_[p])) *ᵥ x = ((M : ℤ) : ℤ_[p])
   · obtain ⟨gF, gR, h0, ht, hloc, hFne⟩ := L.exists_localGlueRatio_family M hM P e R hP
       fun p hp ↦ by
-        haveI : Fact p.Prime := ⟨(hP p hp).1⟩
+        have : Fact p.Prime := ⟨(hP p hp).1⟩
         exact L.exists_rep_of_padicInt p M (hrep p hp)
     exact ⟨_, fun m hm0 hdvd ↦ L.tendsto_mul_localRestrictionCongruenceIntegral_of_eventually_dvd
       hn hM P e R hP gF gR h0 ht hloc hFne hm0 hdvd⟩
-  · push_neg at hrep
+  · push Not at hrep
     obtain ⟨p, hp, hno⟩ := hrep
-    haveI : Fact p.Prime := ⟨(hP p hp).1⟩
+    have : Fact p.Prime := ⟨(hP p hp).1⟩
     refine ⟨0, fun m hm0 hdvd ↦ tendsto_const_nhds.congr' ?_⟩
     filter_upwards [L.eventually_restrictedTube_eq_zero_of_not_represented_of_dvd
       (localRestrictionSet P e R) M p (fun ⟨x, hx⟩ ↦ hno x hx) hm0 hdvd] with k hk

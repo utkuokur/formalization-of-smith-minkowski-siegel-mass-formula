@@ -82,7 +82,8 @@ theorem a4Dyadic_double_eq_iff (a b : ℤ) :
     ((2*a : ℤ) : ZMod 4) = (2*b : ℤ) ↔ (a : ZMod 2) = b := by
   have h := zmod_pow_mul_eq_zero_iff_of_le 2 2 1 (by decide) (a-b)
   norm_num only [primePowModulus, Nat.reducePow, Nat.cast_ofNat, Nat.reduceSub] at h
-  simpa only [mul_sub, Int.cast_sub, sub_eq_zero] using h
+  simp only [mul_sub, Int.cast_sub, sub_eq_zero] at h
+  exact h
 
 theorem a4Dyadic_preserves_iff (t : A4DyadicFamily) :
     (∀ x : Fin 4 → ℤ,

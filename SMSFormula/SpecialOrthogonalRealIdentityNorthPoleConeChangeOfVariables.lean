@@ -155,7 +155,7 @@ theorem map_withDensity_identitySpecialOrthogonalNorthPoleConeSquareMap
   let U := identitySpecialOrthogonalNorthPoleConeDomainSet n
   let f := identitySpecialOrthogonalNorthPoleConeSquareMap n
   let f' := identitySpecialOrthogonalNorthPoleConeSquareDerivative n
-  letI : μ.IsAddHaarMeasure := by
+  let : μ.IsAddHaarMeasure := by
     dsimp [μ, identitySpecialOrthogonalNorthPoleConePulledBackVolume]
     infer_instance
   have hmap := MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar

@@ -17,6 +17,8 @@ its level, target tangent coset, and exact local weighted pushforward.  Target
 disjointness, target coverage, and measure gluing are not asserted here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -24,7 +26,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 

@@ -19,8 +19,6 @@ open scoped ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 variable {m : ℕ}
 variable (W Z : RationalQuadraticSpaceMatrix (m + 1))

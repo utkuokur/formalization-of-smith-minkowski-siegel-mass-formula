@@ -74,7 +74,7 @@ theorem spin_fundamentalDomain_mass_ne_zero
     (D : V.CliffordSpinCandidateRawOnoTamagawaData) :
     D.spinData.adelicMeasure
         V.fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain ≠ 0 := by
-  letI : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
+  let : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
     rw [D.spinRaw.adelicMeasure_eq]
     exact
       V.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
@@ -85,7 +85,6 @@ theorem spin_fundamentalDomain_mass_ne_zero
       D.spinData.adelicMeasure
       V.existsUnique_rationalDiagonal_smul_mem_measurableFundamentalDomain
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The actual raw Spin quotient volume is nonzero. -/
 theorem spinTamagawaNumberENNReal_ne_zero
     (D : V.CliffordSpinCandidateRawOnoTamagawaData) :
@@ -93,11 +92,11 @@ theorem spinTamagawaNumberENNReal_ne_zero
   rw [spinTamagawaNumberENNReal,
     CliffordSpinCandidateMeasurableWeilMeasureData.quotientVolumeENNReal_eq,
     D.spinData.quotientMeasure_eq_fundamentalDomain]
-  rw [PositiveDefiniteIntegralLattice.leftQuotientFundamentalDomainMeasure_univ_map_mspace
+  exact (PositiveDefiniteIntegralLattice.leftQuotientFundamentalDomainMeasure_univ_map_mspace
     (Gamma := V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup)
     (μG := D.spinData.adelicMeasure)
-    (F := V.fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain) rfl]
-  exact D.spin_fundamentalDomain_mass_ne_zero
+    (F := V.fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain) rfl).trans_ne
+    D.spin_fundamentalDomain_mass_ne_zero
 
 /-- Ono's actual-data relative equation itself rules out infinite Spin
 quotient volume: division by `⊤` in `ENNReal` is zero, whereas the completed

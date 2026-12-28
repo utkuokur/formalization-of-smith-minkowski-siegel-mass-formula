@@ -17,8 +17,6 @@ noncomputable section
 
 open TensorProduct
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 namespace RationalQuadraticSpaceMatrix
 
@@ -49,7 +47,6 @@ local instance fppfSourceTensorCommSemiring : CommSemiring (V.A ⊗[ℚ] Qbar) :
 local instance fppfInvariantTensorCommSemiring : CommSemiring (V.C ⊗[ℚ] Qbar) :=
   (fppfInvariantTensorCommRing V).toCommSemiring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Faithful scalar descent identifies the implemented special orthogonal
 coordinate ring with the full fixed subalgebra. -/
 theorem specialOrthogonalToNegOneInvariantAlgHom_bijective :

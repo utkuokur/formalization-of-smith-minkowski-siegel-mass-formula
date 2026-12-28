@@ -11,6 +11,8 @@ No forward/inverse equivalence, topology, local equivalence, measure
 transport, chart gluing, or stabilizer-volume calculation is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix

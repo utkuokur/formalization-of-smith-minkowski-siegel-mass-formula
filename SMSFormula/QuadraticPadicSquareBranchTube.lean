@@ -1,4 +1,5 @@
 import SMSFormula.QuadraticPadicSquareBranchAtlasGlue
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-! The tube (coarea) formula for the normalized branch measures and their
 atlas glue. For a measurable set `T` of vectors inside the square-branch
@@ -69,10 +70,10 @@ theorem padicSquareBranch_measure_inter_preimage_eq_lintegral
     exact congrArg (fun S ↦ S.indicator (1 : space → ℝ≥0∞)) (Set.inter_eq_right.mpr hsub)
   rw [hweight] at hmeasure
   have happ := congrArg (fun m : Measure ℚ_[prime] ↦ m B) hmeasure
-  simp only [Measure.smul_apply, smul_eq_mul] at happ
+  simp only [smul_apply, smul_eq_mul] at happ
   rw [Measure.map_apply hform.measurable hB, withDensity_apply _ (hform.measurable hB),
     lintegral_indicator_one hT, Measure.restrict_apply hT, withDensity_apply _ hB] at happ
-  simp only [Measure.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   rw [lintegral_const_mul' _ _ (ENNReal.inv_ne_top.mpr hc0)]
   simp_rw [form.padicSquareBranchFiberMeasure_preimage_eq_valueDensity prime point hpoint
     transverseHaar _ hT]
@@ -90,7 +91,7 @@ theorem measurable_padicSquareBranchFiberMeasure_normalized_preimage
         transverseHaar scalarHaar vectorHaar : ℝ≥0∞)⁻¹ •
       form.padicSquareBranchFiberMeasure prime point hpoint transverseHaar value)
         (Subtype.val ⁻¹' T)) := by
-  simp only [Measure.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   simp_rw [form.padicSquareBranchFiberMeasure_preimage_eq_valueDensity prime point hpoint
     transverseHaar _ hT]
   exact measurable_const.mul (form.measurable_padicSquareBranchValueDensity prime point
@@ -176,7 +177,7 @@ theorem measurable_padicSquareBranchAtlasGlue_preimage
       scalarHaar vectorHaar value (Subtype.val ⁻¹' T)) := by
   simp_rw [form.padicSquareBranchAtlasGlue_preimage_eq_tsum prime point hpoint transverseHaar
     scalarHaar vectorHaar hT hsub]
-  exact Measurable.ennreal_tsum fun i ↦
+  exact Measurable.tsum fun i ↦
     form.measurable_padicSquareBranchFiberMeasure_normalized_preimage prime (point i) (hpoint i)
       (transverseHaar i) scalarHaar vectorHaar (hT.inter (MeasurableSet.disjointed
         (fun j ↦ (form.isOpen_padicSquareBranchAtlasRegion prime point hpoint j).measurableSet) i))
@@ -251,7 +252,7 @@ theorem padicSquareBranchAtlasGlue_preimage_ae_eq_of_map_restrict
     (hmap : Measure.map form (vectorHaar.restrict T) = scalarHaar.withDensity density) :
     (fun value ↦ form.padicSquareBranchAtlasGlue prime point hpoint transverseHaar
       scalarHaar vectorHaar value (Subtype.val ⁻¹' T)) =ᵐ[scalarHaar] density := by
-  haveI : ProperSpace ℚ_[prime] := inferInstance
+  have : ProperSpace ℚ_[prime] := inferInstance
   refine (withDensity_eq_iff_of_sigmaFinite
     (form.measurable_padicSquareBranchAtlasGlue_preimage prime point hpoint transverseHaar
       scalarHaar vectorHaar hT hsub).aemeasurable hdensity).mp ?_

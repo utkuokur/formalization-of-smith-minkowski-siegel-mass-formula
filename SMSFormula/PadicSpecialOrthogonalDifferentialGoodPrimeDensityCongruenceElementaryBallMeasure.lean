@@ -12,6 +12,8 @@ then rewrites this exponent as the selected Schulze--Pillot denominator
 exponent.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

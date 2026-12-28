@@ -46,7 +46,8 @@ theorem fourierIntegral_polarGaussian_dividedInteger
         shiftedMatrixGaussianSummand L.rationalQuadraticSpaceMatrix.realPolarMatrix⁻¹
           (b * (N : ℂ) ^ 2)⁻¹ 0 k := by
   rw [fourierIntegral_polarGaussian_eq_inverseMatrix_exp L hb]
-  congr 1
+  refine congrArg (fun t =>
+    ((L.polarRealDeterminantScale : ℂ)⁻¹ * realGaussianFourierCoefficient n b) * t) ?_
   have harg : rationalRealVector n (rationalScaledIntegerVector N k) =
       (N : ℝ)⁻¹ • integerVectorReal k := by
     ext i
@@ -55,7 +56,7 @@ theorem fourierIntegral_polarGaussian_dividedInteger
   rw [harg, Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul]
   simp only [smul_eq_mul, shiftedMatrixGaussianSummand, Pi.zero_apply, zero_mul,
     Finset.sum_const_zero, mul_zero, add_zero]
-  congr 1
+  refine congrArg Complex.exp ?_
   push_cast
   simp only [_root_.mul_inv_rev]
   ring
@@ -75,8 +76,7 @@ theorem fourierIntegral_polarGaussian_dividedInteger_mul_char
     shiftedMatrixGaussianSummand, shiftedMatrixGaussianSummand]
   simp only [Pi.zero_apply, zero_mul, Finset.sum_const_zero, mul_zero, add_zero,
     Real.fourierChar_apply, mul_assoc, ← Complex.exp_add]
-  congr 2
-  congr 1
+  refine congrArg (_ * ·) (congrArg (_ * ·) (congrArg Complex.exp ?_))
   simp only [dotProduct, integerVectorReal, pureImaginaryLinear]
   push_cast
   simp only [mul_assoc, ← Finset.mul_sum]

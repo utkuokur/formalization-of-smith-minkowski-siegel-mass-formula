@@ -7,6 +7,8 @@ Inverting the nonnegative modulus formula gives the scalar inverse
 tangent modulus times the denominator-determinant norm power.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator NNReal Topology

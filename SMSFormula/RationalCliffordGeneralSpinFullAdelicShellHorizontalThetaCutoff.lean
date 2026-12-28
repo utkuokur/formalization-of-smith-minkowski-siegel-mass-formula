@@ -1,5 +1,6 @@
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellOneShellCalibration
 import SMSFormula.RationalCliffordGeneralSpinHorizontalFundamentalDomainComparison
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # The horizontal theta cutoff on the rational block GSpin quotient
@@ -30,7 +31,7 @@ noncomputable local instance horizontalThetaCutoffRationalShellCosetCountable
         |>.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup) ⧸
           W.nonisotropicLastComplementGeneralSpinDiagonalImage a ha) := by
   let V := W.nonisotropicLastExtension a ha
-  letI : Countable V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
+  let : Countable V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   exact Function.Surjective.countable
     (f := QuotientGroup.mk) Quotient.mk_surjective
@@ -85,8 +86,8 @@ noncomputable def fullAdelicNonisotropicLastRationalShellCosetInvOrbit
       convert
         coe_mem_nonisotropicLastComplementGeneralSpinStabilizer_of_mem_diagonalImage
           W a ha (gamma⁻¹ * delta) himage using 1
-      all_goals simp only [Subgroup.coe_mul, Subgroup.coe_inv]
-      all_goals group)
+      simp only [Subgroup.coe_mul, Subgroup.coe_inv]
+      group)
 
 @[simp]
 theorem fullAdelicNonisotropicLastRationalShellCosetInvOrbit_mk
@@ -136,7 +137,7 @@ theorem measurable_fullAdelicNonisotropicLastShellThetaOrbitSum
     (hphi : Measurable phi) :
     Measurable (W.fullAdelicNonisotropicLastShellThetaOrbitSum a ha phi) := by
   unfold fullAdelicNonisotropicLastShellThetaOrbitSum
-  exact Measurable.ennreal_tsum fun xi =>
+  exact Measurable.tsum fun xi =>
     hphi.comp
       (W.measurable_fullAdelicNonisotropicLastRationalShellCosetInvOrbit
         a ha xi)
@@ -302,8 +303,6 @@ theorem
       apply lintegral_congr
       intro y
       congr 1
-      change thetaQ y = theta
-        (V.fullAdelicCliffordGeneralSpinRationalTranslateFundamentalSection gamma y)
       rw [show thetaQ y = theta
           (V.fullAdelicCliffordGeneralSpinFundamentalDomainSection y) by
         have hmk :=

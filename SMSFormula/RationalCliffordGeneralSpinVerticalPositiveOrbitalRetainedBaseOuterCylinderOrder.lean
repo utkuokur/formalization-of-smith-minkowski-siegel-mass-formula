@@ -20,8 +20,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1400000
-set_option maxHeartbeats 4400000
 
 local instance retainedBaseOuterCylinderOrderDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -214,7 +212,6 @@ theorem cliffordGeneralSpinVerticalRetainedBaseLiteralOrbit_eq_toFull
     cliffordGeneralSpinVerticalRetainedCylinderToSplit,
     cliffordGeneralSpinVerticalRetainedExceptionalDifferentialPairMap] using hrec
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The normalized retained-base integral is exactly the calibrated
 full-adelic differential cylinder.  This is the final integration-order
 comparison before restoring the raw finite block coefficient. -/
@@ -268,45 +265,39 @@ theorem lintegral_cliffordGeneralSpinVerticalRetainedBaseNormalizedOrder_fullAde
     (L.cliffordGeneralSpinHorizontalCentralFiberExceptionalPlaces_good_odd
       (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S))
   let toFull := V.cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
   let realSpinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe realSpinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite μSpinR := by
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite μSpinR := by
     rw [show μSpinR = V.realCliffordSpinCandidateIdentityChartSourceMeasure by rfl,
       RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact realSpinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite μSpinEAmb :=
+  let : SigmaFinite μSpinEAmb :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite B
-  letI : SigmaFinite μSpinE := by infer_instance
-  letI : IsProbabilityMeasure μSpin :=
+  let : SigmaFinite μSpinE := by infer_instance
+  let : IsProbabilityMeasure μSpin :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability B
-  letI : IsFiniteMeasure μSpin := by infer_instance
-  letI : SigmaFinite μSpin := IsFiniteMeasure.toSigmaFinite _
-  letI : IsFiniteMeasure μSO := by infer_instance
-  letI : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
-  letI : IsFiniteMeasure μScalar := by infer_instance
-  letI : SigmaFinite μScalar := IsFiniteMeasure.toSigmaFinite _
-  letI : IsProbabilityMeasure μG :=
+  let : IsFiniteMeasure μSpin := by infer_instance
+  let : SigmaFinite μSpin := IsFiniteMeasure.toSigmaFinite _
+  let : IsFiniteMeasure μSO := by infer_instance
+  let : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
+  let : IsFiniteMeasure μScalar := by infer_instance
+  let : SigmaFinite μScalar := IsFiniteMeasure.toSigmaFinite _
+  let : IsProbabilityMeasure μG :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isProbability E
-  letI : IsFiniteMeasure μG := by infer_instance
-  letI : SigmaFinite μG := IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
+  let : IsFiniteMeasure μG := by infer_instance
+  let : SigmaFinite μG := IsFiniteMeasure.toSigmaFinite _
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) :=
     Measure.IsHaarMeasure.sigmaFinite _
-  letI : SigmaFinite μAR := by
+  let : SigmaFinite μAR := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [show μAR =
       RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure by rfl,
       RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure,
       map_comap_subtype_coe (Rat.unitSquareIdentityChart ℝ).open_source.measurableSet]
     infer_instance
-  letI : SigmaFinite μAE := by infer_instance
-  letI : SFinite ρ := by infer_instance
+  let : SigmaFinite μAE := by infer_instance
+  let : SFinite ρ := by infer_instance
   have hpairE : Measurable pairE :=
     L.measurable_cliffordGeneralSpinVerticalRetainedExceptionalDifferentialPairMap S
   have htoFull : Measurable toFull :=
@@ -345,7 +336,7 @@ theorem lintegral_cliffordGeneralSpinVerticalRetainedBaseNormalizedOrder_fullAde
               L.retainedIntegralSpinTailAction S y.2 v * g q v)) := by
       apply hF.comp
       exact measurable_fst.prodMk
-        (measurable_pi_lambda _ fun v =>
+        (Measurable.of_eval fun v =>
           Measurable.subtype_mk
             (((continuous_subtype_val.measurable.comp
               ((V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom E v).measurable
@@ -367,8 +358,8 @@ theorem lintegral_cliffordGeneralSpinVerticalRetainedBaseNormalizedOrder_fullAde
       have hleft : Measurable (fun w : V.FullAdelicCliffordGeneralSpinGroup => c * w) :=
         (continuous_const.mul continuous_id).measurable
       apply hf.comp
-      simpa only [root, c, Prod.fst, Prod.snd,
-        cliffordGeneralSpinVerticalRetainedCylinderLiteralOrbit] using
+      unfold cliffordGeneralSpinVerticalRetainedCylinderLiteralOrbit
+      exact
         hleft.comp
           (V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.symm.continuous.measurable.comp
             (L.measurable_retainedRealFiniteSpinSourceOrbit S (x q)))

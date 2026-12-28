@@ -23,7 +23,24 @@ abbrev localPadicSpecialOrthogonalRawGramSolution
   {X : Matrix (Fin n) (Fin n) (ZMod (primePowModulus p k : ℕ)) //
     X ∈ gramCongruenceSolutionMatrices L p k}
 
-set_option backward.isDefEq.respectTransparency false in
+/-- Reducing a solution of `Xᵀ G X = G` over `ZMod a` modulo a divisor `b` of `a` gives a
+solution over `ZMod b`. -/
+private theorem map_castHom_transpose_mul_mul_eq {a b : ℕ} (hab : b ∣ a)
+    (G : Matrix (Fin n) (Fin n) ℤ) (X : Matrix (Fin n) (Fin n) (ZMod a))
+    (hX : Xᵀ * G.map (Int.cast : ℤ → ZMod a) * X = G.map (Int.cast : ℤ → ZMod a)) :
+    (X.map (ZMod.castHom hab (ZMod b)))ᵀ * G.map (Int.cast : ℤ → ZMod b) *
+        X.map (ZMod.castHom hab (ZMod b)) =
+      G.map (Int.cast : ℤ → ZMod b) := by
+  have h := congrArg (RingHom.mapMatrix (ZMod.castHom hab (ZMod b))) hX
+  have hfun : (⇑(ZMod.castHom hab (ZMod b)) ∘ (Int.cast : ℤ → ZMod a)) =
+      (Int.cast : ℤ → ZMod b) := by
+    funext z
+    rw [Function.comp_apply, ZMod.castHom_apply]
+    exact ZMod.cast_intCast hab z
+  simp only [map_mul, RingHom.mapMatrix_apply, Matrix.transpose_map, Matrix.map_map,
+    hfun] at h
+  exact h
+
 /-- Coordinatewise reduction from the adjacent raw Gram solution set at
 depth `k + 1` to depth `k`. -/
 def localPadicSpecialOrthogonalRawGramSolutionSuccReduction
@@ -34,41 +51,16 @@ def localPadicSpecialOrthogonalRawGramSolutionSuccReduction
   let f : ZMod (p ^ (k + 1)) →+* ZMod (p ^ k) := ZMod.castHom hpow _
   intro X
   refine ⟨X.1.map f, (mem_gramCongruenceSolutionMatrices_iff).2 ?_⟩
-  have hX := (mem_gramCongruenceSolutionMatrices_iff).1 X.2
-  have h := congrArg (RingHom.mapMatrix f) hX
-  rw [(RingHom.mapMatrix f).map_mul
-    (X.1ᵀ * matrixMod L.polarGramMatrix (primePowModulus p (k + 1))) X.1,
-    (RingHom.mapMatrix f).map_mul X.1ᵀ
-      (matrixMod L.polarGramMatrix (primePowModulus p (k + 1)))] at h
-  change
-    (X.1ᵀ).map f *
-        (matrixMod L.polarGramMatrix (primePowModulus p (k + 1))).map f *
-        X.1.map f =
-      (matrixMod L.polarGramMatrix (primePowModulus p (k + 1))).map f at h
-  rw [Matrix.transpose_map] at h
-  have hf (z : ℤ) :
-      f (z : ZMod (p ^ (k + 1))) = (z : ZMod (p ^ k)) := by
-    rw [ZMod.castHom_apply]
-    exact ZMod.cast_intCast hpow z
-  have hfun :
-      (⇑f ∘ (Int.cast : ℤ → ZMod (p ^ (k + 1)))) =
-        (Int.cast : ℤ → ZMod (p ^ k)) := by
-    funext z
-    exact hf z
-  simp only [matrixMod, Matrix.map_map] at h
-  rw [hfun] at h
-  simpa [matrixMod, f, hpow, primePowModulus] using h
+  exact map_castHom_transpose_mul_mul_eq hpow L.polarGramMatrix X.1
+    ((mem_gramCongruenceSolutionMatrices_iff).1 X.2)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp] theorem localPadicSpecialOrthogonalRawGramSolutionSuccReduction_val
     (L : PositiveDefiniteIntegralLattice n) (p k : ℕ) [Fact (Nat.Prime p)]
     (X : L.localPadicSpecialOrthogonalRawGramSolution p (k + 1)) :
     (L.localPadicSpecialOrthogonalRawGramSolutionSuccReduction p k X).1 =
       X.1.map
         (ZMod.castHom (pow_dvd_pow p (Nat.le_succ k)) (ZMod (p ^ k))) :=
-  by
-    unfold localPadicSpecialOrthogonalRawGramSolutionSuccReduction
-    with_reducible_and_instances rfl
+  rfl
 
 /-- The canonical entrywise lift of a raw depth-`k` matrix to depth `k+1`,
 using the standard natural representative of every residue entry. -/
@@ -91,11 +83,8 @@ theorem localPadicSpecialOrthogonalRawGramSolutionSuccRawLiftMatrix_reduces
     (ZMod.castHom (pow_dvd_pow p (Nat.le_succ k)) (ZMod (p ^ k)))
         ((X.1 i j).val : ZMod (p ^ (k + 1))) = X.1 i j
   rw [ZMod.castHom_apply]
-  calc
-    ZMod.cast ((X.1 i j).val : ZMod (p ^ (k + 1))) =
-        ((X.1 i j).val : ZMod (p ^ k)) := by
-      exact ZMod.cast_natCast (pow_dvd_pow p (Nat.le_succ k)) _
-    _ = X.1 i j := ZMod.natCast_zmod_val _
+  exact (ZMod.cast_natCast (pow_dvd_pow p (Nat.le_succ k)) _).trans
+    (ZMod.natCast_zmod_val (X.1 i j))
 
 /-- A depth-`k+1` raw matrix retaining `X` and corrected by the literal
 multiple `p^k H`. -/
@@ -132,7 +121,8 @@ theorem localPadicSpecialOrthogonalRawGramSolutionSuccCorrectedMatrix_reduces
   change
     f ((L.localPadicSpecialOrthogonalRawGramSolutionSuccRawLiftMatrix p k X) i j +
       ((p ^ k : ℕ) : ZMod (p ^ (k + 1))) * H i j) = X.1 i j
-  rw [map_add, map_mul, hrawij', hscalar, zero_mul, add_zero]
+  rw [map_add, map_mul, hrawij', hscalar, zero_mul]
+  exact add_zero _
 
 /-- A literal adjacent correction is valid when its corrected matrix is a raw
 Gram solution at depth `k+1`. -/
@@ -238,7 +228,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- At positive depth, validity of a raw correction is exactly the
 adjacent singular linear correction equation.  The defect of the initial matrix is kept
 over `ZMod (p^(k+1))`; cancelling its known factor `p^k` to obtain a residue-
@@ -256,8 +245,8 @@ theorem isLocalPadicSpecialOrthogonalRawGramSolutionSuccCorrection_iff_linearize
           ((p ^ k : ℕ) : ZMod (p ^ (k + 1))) •
             Matrix.rawGramAdjacentCorrectionLinearMap G Xlift H = 0 := by
   rw [IsLocalPadicSpecialOrthogonalRawGramSolutionSuccCorrection]
-  rw [mem_gramCongruenceSolutionMatrices_iff (L := L) (p := p) (k := k + 1)
-    (X := L.localPadicSpecialOrthogonalRawGramSolutionSuccCorrectedMatrix p k X H)]
+  refine (mem_gramCongruenceSolutionMatrices_iff (L := L) (p := p) (k := k + 1)
+    (X := L.localPadicSpecialOrthogonalRawGramSolutionSuccCorrectedMatrix p k X H)).trans ?_
   change
     (L.localPadicSpecialOrthogonalRawGramSolutionSuccCorrectedMatrix p k X H)ᵀ *
           L.polarGramMatrix.map (Int.castRingHom (ZMod (p ^ (k + 1)))) *

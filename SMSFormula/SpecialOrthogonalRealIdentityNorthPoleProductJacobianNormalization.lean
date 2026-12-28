@@ -137,7 +137,7 @@ theorem
     Continuous
       (identitySpecialOrthogonalNorthPoleProductTransitionOnSource n) := by
   apply Continuous.subtype_mk
-  exact continuousOn_iff_continuous_restrict.mp
+  exact continuousOn_iff_continuous_domRestrict.mp
     (contDiffOn_identitySpecialOrthogonalNorthPoleProductTransition_higherChartSource
       n).continuousOn
 
@@ -283,10 +283,7 @@ theorem
         LinearMap.det
           (identitySpecialOrthogonalNorthPoleProductTransitionSquareDerivative
             n p).toLinearMap := by
-  simpa only [
-    identitySpecialOrthogonalNorthPoleProductTransitionPointwiseDetScalar,
-    identitySpecialOrthogonalNorthPoleProductTransitionDetScalar,
-    identitySpecialOrthogonalNorthPoleProductTransitionSquareDerivative] using
+  exact
     basis_det_comp_continuousLinearEquiv
       (identitySpecialOrthogonalNorthPoleProductTransitionSourceBasis n)
       (identitySpecialOrthogonalNorthPoleProductTransitionTargetBasis n)

@@ -221,7 +221,8 @@ theorem anisotropicRationalAmbientShellMeasure_bind_orbitFiberKernel_eq_horizont
     (P.anisotropicRationalAmbientShellMeasure hx).bind
         (P.anisotropicRationalAmbientShellOrbitFiberKernel hx) =
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
-  rw [anisotropicRationalAmbientShellMeasure, Measure.bind_smul]
+  rw [anisotropicRationalAmbientShellMeasure, Measure.bind_smul _ _
+    (P.anisotropicRationalAmbientShellOrbitFiberKernel hx).measurable.aemeasurable]
   rw [P.map_fullAdelicNonisotropicLastShellMeasure_bind_ambientKernel_eq_smul_horizontal
     hx]
   rw [smul_smul]

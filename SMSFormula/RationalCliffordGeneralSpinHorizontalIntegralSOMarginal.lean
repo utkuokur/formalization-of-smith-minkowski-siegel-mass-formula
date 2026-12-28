@@ -62,8 +62,6 @@ noncomputable local instance horizontalIntegralSOMarginalLiteralPadicSOBorelSpac
       (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
   V.padicSpecialOrthogonalGroupBorelSpace_spinorNorm p
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-- Projection from the displayed integral horizontal `GSpin` subgroup to the
 literal integral `SO` subgroup at the same height-one place. -/
@@ -76,8 +74,8 @@ def padicCliffordGeneralSpinHorizontalIntegralToSO
     V.padicCliffordGeneralSpinToSpecialOrthogonalHom
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 g.1,
     by
-      rw [V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic]
-      exact g.2.2.2.2⟩
+      exact (V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic v.1 _).2
+        g.2.2.2.2⟩
   map_one' := by
     apply Subtype.ext
     exact map_one _
@@ -110,12 +108,12 @@ private noncomputable instance
     Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v) := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure p
-  letI : MeasurableMul (V.HeightOnePadicCliffordGeneralSpinGroup v.1) :=
+  let : MeasurableMul (V.HeightOnePadicCliffordGeneralSpinGroup v.1) :=
     ContinuousMul.measurableMul
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalIntegralFactorMeasure S v) := by
     unfold padicCliffordGeneralSpinHorizontalIntegralFactorMeasure
     exact Measure.IsHaarMeasure.comap
@@ -133,35 +131,25 @@ private noncomputable instance
     (ENNReal.inv_ne_top.mpr
       (V.padicCliffordGeneralSpinHorizontalIntegralVolume_ne_zero S v))
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable instance
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isHaar
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Measure.IsHaarMeasure
       (V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v) := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : BorelSpace (specialFormPreservingMatrixSubgroup
-      (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
-    V.padicSpecialOrthogonalGroupBorelSpace_spinorNorm p
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
+  let μ : Measure (V.HeightOnePadicSpecialOrthogonalGroup v) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let : Measure.IsHaarMeasure μ :=
     V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  letI : MeasurableMul (V.HeightOnePadicSpecialOrthogonalGroup v) :=
-    ContinuousMul.measurableMul
-  letI : Measure.IsHaarMeasure
-      (V.heightOnePadicSpecialOrthogonalIntegralMeasure v) := by
-    unfold heightOnePadicSpecialOrthogonalIntegralMeasure
-    exact Measure.IsHaarMeasure.comap
-      (μ := V.padicInvariantDifferentialGroupMeasure p)
-      (f := (V.heightOnePadicSpecialOrthogonalIntegralSubgroup v).subtype)
-      (mH := ContinuousMul.measurableMul)
+  let μI : Measure (V.HeightOnePadicSpecialOrthogonalIntegralGroup v) :=
+    μ.comap (V.heightOnePadicSpecialOrthogonalIntegralSubgroup v).subtype
+  let : Measure.IsHaarMeasure μI :=
+    Measure.IsHaarMeasure.comap μ (mH := ContinuousMul.measurableMul)
       (V.isOpen_heightOnePadicSpecialOrthogonalIntegralSubgroup v
         ).isOpenEmbedding_subtypeVal
-  unfold heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure
-  apply Measure.IsHaarMeasure.smul
-  · exact
+  exact Measure.IsHaarMeasure.smul μI
     (ENNReal.inv_ne_zero.mpr
       (V.heightOnePadicSpecialOrthogonalIntegralVolume_ne_top v))
-  · exact
     (ENNReal.inv_ne_top.mpr
       (V.heightOnePadicSpecialOrthogonalIntegralVolume_ne_zero v))
 
@@ -223,7 +211,6 @@ theorem padicCliffordGeneralSpinHorizontalIntegralToSO_surjective
   apply Subtype.ext
   exact hx
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The normalized horizontal good `GSpin` factor has exactly the fixed
 normalized integral differential `SO` measure as its `SO` marginal. -/
 theorem map_padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_toSO
@@ -242,14 +229,15 @@ theorem map_padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_to
         v.1 := by
   let V := L.rationalQuadraticSpaceMatrix
   let μ := V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v
-  let ν := V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1
-  letI : CompactSpace (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
+  let ν : Measure (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
+    V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1
+  let : CompactSpace (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     V.heightOnePadicSpecialOrthogonalIntegralGroupCompactSpace v.1
-  letI : BorelSpace (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
+  let : BorelSpace (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     Subtype.borelSpace _
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isHaar S v
-  letI : Measure.IsHaarMeasure ν :=
+  let : Measure.IsHaarMeasure ν :=
     V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isHaar v.1
   exact ((V.padicCliffordGeneralSpinHorizontalIntegralToSO S v).measurePreserving
     (μ := μ) (ν := ν)
@@ -275,7 +263,7 @@ theorem measurable_cliffordGeneralSpinHorizontalIntegralTailToSO
     (L : PositiveDefiniteIntegralLattice (r + 2))
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (L.cliffordGeneralSpinHorizontalIntegralTailToSO S) := by
-  exact measurable_pi_lambda _ fun v ↦
+  exact Measurable.of_eval fun v ↦
     (L.rationalQuadraticSpaceMatrix.continuous_padicCliffordGeneralSpinHorizontalIntegralToSO
       S v).measurable.comp (measurable_pi_apply v)
 
@@ -302,7 +290,7 @@ theorem map_cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_toSO
         (S ∪
           L.rationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalIntegralBadPlaces) := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v) :=
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability S v

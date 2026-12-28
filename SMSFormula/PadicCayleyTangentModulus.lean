@@ -11,6 +11,8 @@ No top-form or measure transport, chart gluing, or stabilizer-volume
 calculation is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator NNReal Topology
@@ -28,7 +30,7 @@ theorem nnnorm_det_skewAdjointPadicCayleyTangentFactor
       ‖(2 : ℚ_[p])‖₊ ^
         Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F) := by
   apply NNReal.eq
-  simpa only [coe_nnnorm, NNReal.coe_pow] using
+  simpa only [coe_nnNorm, NNReal.coe_pow] using
     norm_det_skewAdjointPadicCayleyTangentFactor F p
 
 /-- The nonnegative p-adic norm of `2` is one away from the dyadic place. -/
@@ -36,7 +38,7 @@ theorem nnnorm_two_padic_eq_one_of_ne_two
     (p : ℕ) [Fact (Nat.Prime p)] (hp_two : p ≠ 2) :
     ‖(2 : ℚ_[p])‖₊ = 1 := by
   apply NNReal.eq
-  simpa only [coe_nnnorm, NNReal.coe_one] using
+  simpa only [coe_nnNorm, NNReal.coe_one] using
     norm_two_padic_eq_one_of_ne_two p hp_two
 
 /-- At every odd prime, the intrinsic Cayley tangent determinant has
@@ -61,7 +63,7 @@ theorem inv_nnnorm_det_skewAdjointPadicCayleyTangentFactor_of_ne_two
 theorem nnnorm_two_dyadic :
     ‖(2 : ℚ_[2])‖₊ = (2 : ℝ≥0)⁻¹ := by
   apply NNReal.eq
-  simpa only [coe_nnnorm, NNReal.coe_inv, NNReal.coe_ofNat] using
+  simpa only [coe_nnNorm, NNReal.coe_inv, NNReal.coe_ofNat] using
     norm_two_dyadic
 
 /-- At the dyadic place, the intrinsic Cayley tangent determinant has

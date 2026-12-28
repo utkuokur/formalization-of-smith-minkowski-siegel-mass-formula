@@ -10,6 +10,8 @@ by a globally smooth four-stage matrix formula and then compared with the
 partial-chart transition on its exact open source.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator ContDiff
@@ -109,9 +111,7 @@ theorem contDiffOn_specialFormPreservingSmoothRealFormCongruenceTransitionFormul
       F' hF' hdet').comp_contDiffOn hmatrix
   have houter :=
     c.tangentEquiv.symm.contDiff.comp_contDiffOn hforward
-  simpa only [
-    specialFormPreservingSmoothRealFormCongruenceTransitionFormula,
-    Function.comp_apply] using houter
+  exact houter
 
 /-- The transition is maximally smooth on its exact open overlap. -/
 theorem contDiffOn_specialFormPreservingSmoothRealFormCongruenceAmbientTransition
@@ -126,7 +126,7 @@ theorem contDiffOn_specialFormPreservingSmoothRealFormCongruenceAmbientTransitio
         F F' hF hdet hF' hdet' c) := by
   apply
     (contDiffOn_specialFormPreservingSmoothRealFormCongruenceTransitionFormula
-      F F' hF hdet hF' hdet' c).mono (fun _ hx => hx.1) |>.congr
+      F F' hF hdet hF' hdet' c).mono (fun _ hx => by exact hx.1) |>.congr
   intro x hx
   exact
     specialFormPreservingSmoothRealFormCongruenceAmbientTransition_eq_formula
@@ -192,12 +192,11 @@ theorem hasFDerivAt_specialFormPreservingSmoothRealFormCongruenceTransitionFormu
     exact
       ((contDiff_specialFormPreservingSmoothRealForwardCoordinate
         F' hF' hdet').differentiable (by simp)).differentiableAt
-  have hinner := hfwd.comp x hmatrix
+  have hinner := HasFDerivAt.comp (f := fun z =>
+      specialFormPreservingRealFormCongruenceMatrixContinuousLinearMap c
+        (specialFormPreservingSmoothRealInverseCoordinateMatrix F hF hdet z)) x hfwd hmatrix
   have houter := c.tangentEquiv.symm.hasFDerivAt.comp x hinner
-  simpa only [
-    specialFormPreservingSmoothRealFormCongruenceTransitionFormula,
-    specialFormPreservingSmoothRealFormCongruenceTransitionDerivative,
-    Function.comp_apply] using houter
+  exact houter
 
 /-- On the exact overlap, the partial-chart transition has the
 explicit complete derivative. -/

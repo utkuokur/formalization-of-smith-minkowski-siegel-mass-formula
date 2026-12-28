@@ -18,8 +18,6 @@ here.
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 open RationalTamagawa
 
@@ -133,21 +131,21 @@ theorem negOneInvariant_dual_basis (b : V.SpinCoord) :
 
 /-- The Spin coordinate ring is finite over its nontrivial-involution fixed
 subalgebra. -/
-noncomputable def cliffordSpinCandidateModuleFiniteOverNegOneInvariant :
+theorem cliffordSpinCandidateModuleFiniteOverNegOneInvariant :
     Module.Finite V.Inv V.SpinCoord := by
   exact Module.finite_of_finite_dual_basis (R := V.Inv) (M := V.SpinCoord)
     V.canonicalRankTwoWitness.left
     V.negOneInvariantDualBasisFunctional (fun b => by
-      simpa only [Algebra.smul_def] using V.negOneInvariant_dual_basis b)
+      simpa only [Algebra.smul_def] using! V.negOneInvariant_dual_basis b)
 
 /-- The Spin coordinate ring is projective over its nontrivial-involution
 fixed subalgebra. -/
-noncomputable def cliffordSpinCandidateModuleProjectiveOverNegOneInvariant :
+theorem cliffordSpinCandidateModuleProjectiveOverNegOneInvariant :
     Module.Projective V.Inv V.SpinCoord := by
   exact Module.projective_of_finite_dual_basis (R := V.Inv) (M := V.SpinCoord)
     V.canonicalRankTwoWitness.left
     V.negOneInvariantDualBasisFunctional (fun b => by
-      simpa only [Algebra.smul_def] using V.negOneInvariant_dual_basis b)
+      simpa only [Algebra.smul_def] using! V.negOneInvariant_dual_basis b)
 
 theorem negOneInvariantToCliffordSpinCandidateCoordinateRingHom_injective :
     Function.Injective (algebraMap V.Inv V.SpinCoord) :=

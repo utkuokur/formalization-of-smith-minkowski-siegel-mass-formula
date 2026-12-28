@@ -29,8 +29,8 @@ theorem rightTensorPoint_comp_rightTensorLeftTranslationAlgHom
     (Algebra.TensorProduct.rightTensorPoint q).comp
           (G.rightTensorLeftTranslationAlgHom p) =
         Algebra.TensorProduct.rightTensorPoint (p * q) := by
-  letI := G.pointGroup K
-  letI := G.pointGroup (A ⊗[R] K)
+  let := G.pointGroup K
+  let := G.pointGroup (A ⊗[R] K)
   let e : A ⊗[R] K →ₐ[R] K :=
     (Algebra.TensorProduct.rightTensorPoint q).restrictScalars R
   have hconst : e.comp (G.rightTensorConstantPoint p) = p := by
@@ -50,8 +50,7 @@ theorem rightTensorPoint_comp_rightTensorLeftTranslationAlgHom
   rw [hconst, huniv] at hmap
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a k =>
       rw [AlgHom.comp_apply, G.rightTensorLeftTranslationAlgHom_tmul,
@@ -72,8 +71,8 @@ theorem rightTensorPoint_leftTranslationAlgEquiv_symm_apply
     Algebra.TensorProduct.rightTensorPoint q
         ((G.rightTensorLeftTranslationAlgEquiv (q * p⁻¹)).symm d) =
       Algebra.TensorProduct.rightTensorPoint p d := by
-  letI := G.pointGroup K
-  letI := G.pointGroup (A ⊗[R] K)
+  let := G.pointGroup K
+  let := G.pointGroup (A ⊗[R] K)
   let g : A →ₐ[R] K := q * p⁻¹
   have h := DFunLike.congr_fun
     (G.rightTensorPoint_comp_rightTensorLeftTranslationAlgHom

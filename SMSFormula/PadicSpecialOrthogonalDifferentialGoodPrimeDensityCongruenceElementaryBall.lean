@@ -17,6 +17,8 @@ equality.  It does not evaluate the ball measure or substitute it into the
 local-density comparison.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -273,8 +275,7 @@ theorem
       (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper
         q.1 k L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero X).1 hX r
-    simpa only [
-      coe_skewAdjointFormPadicSkewSymmetricLinearEquiv_apply] using hr
+    exact hr
   have hYall : ∀ i j,
       ‖(Y : Matrix (Fin n) (Fin n) ℚ_[q.1]) i j‖ ≤
         ‖(q.1 : ℚ_[q.1]) ^ k‖ :=

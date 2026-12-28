@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- The faithful inclusion of the literal rational Spin diagonal into the
 literal rational `GSpin` diagonal. -/
@@ -206,7 +204,7 @@ theorem tsum_rationalCliffordGeneralSpinDiagonal_eq_coset_spin
     (∑' gamma, F gamma) = ∑' p, F (e.symm p) :=
       (e.symm.tsum_eq F).symm
     _ = ∑' xi, ∑' h : H, F (e.symm (xi, h)) := by
-      rw [ENNReal.tsum_prod']
+      rw [tsum_prod']
     _ = ∑' xi,
         ∑' sigma : V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup,
           F (e.symm

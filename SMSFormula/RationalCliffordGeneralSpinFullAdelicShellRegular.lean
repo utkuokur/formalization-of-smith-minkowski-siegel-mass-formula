@@ -39,6 +39,7 @@ local instance : LocallyCompactSpace (W.nonisotropicLastQuadraticShell a ha Rati
     continuous_const).locallyCompactSpace
 
 /-- This action is the translate, now bundled with its group laws. -/
+@[instance_reducible]
 def fullAdelicNonisotropicLastShellMulAction :
     MulAction (W.nonisotropicLastExtension a ha).FullAdelicCliffordGeneralSpinGroup
       (W.nonisotropicLastQuadraticShell a ha RationalAdele) :=
@@ -62,7 +63,7 @@ local instance : ContinuousSMul (W.nonisotropicLastExtension a ha).FullAdelicCli
       W.nonisotropicLastQuadraticShell a ha RationalAdele ↦ (p.1 • p.2).val i)
     simp only [fullAdelicNonisotropicLastShell_smul_eq,
       coe_fullAdelicNonisotropicLastShellTranslate, Matrix.mulVec, dotProduct]
-    exact continuous_finset_sum _ (fun j _ ↦
+    exact continuous_finsetSum _ (fun j _ ↦
       (((W.nonisotropicLastExtension a ha).continuous_cliffordGeneralSpinMatrixCoordinate
         RationalAdele i j).comp continuous_fst).mul
         ((continuous_apply j).comp (continuous_subtype_val.comp continuous_snd)))
@@ -103,11 +104,11 @@ def fullAdelicNonisotropicLastShellQuotientHomeomorph :
 /-- Regularity of the existing native shell measure, without a new measure. -/
 theorem fullAdelicNonisotropicLastShellMeasure_regular :
     (W.fullAdelicNonisotropicLastShellMeasure a ha).Regular := by
-  letI : LocallyCompactSpace (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
+  let : LocallyCompactSpace (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellMeasurableWeilQuotientLocallyCompact a ha
-  letI : T2Space (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
+  let : T2Space (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellMeasurableWeilQuotientT2Space a ha
-  letI : (W.fullAdelicNonisotropicLastShellQuotientMeasure a ha).Regular :=
+  let : (W.fullAdelicNonisotropicLastShellQuotientMeasure a ha).Regular :=
     RealRMK.regular_rieszMeasure (W.fullAdelicNonisotropicLastShellPositiveLinearMap a ha)
   exact Measure.Regular.map (μ := W.fullAdelicNonisotropicLastShellQuotientMeasure a ha)
     (W.fullAdelicNonisotropicLastShellQuotientHomeomorph a ha)
@@ -115,7 +116,7 @@ theorem fullAdelicNonisotropicLastShellMeasure_regular :
 /-- The old kernel bind precludes zero shell measure, since horizontal Haar is nonzero. -/
 theorem fullAdelicNonisotropicLastShellMeasure_ne_zero :
     W.fullAdelicNonisotropicLastShellMeasure a ha ≠ 0 := by
-  letI := (W.nonisotropicLastExtension a ha).fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
+  let := (W.nonisotropicLastExtension a ha).fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   intro hz
   have he := W.fullAdelicNonisotropicLastShellMeasure_bind_orbitFiberKernel_eq_horizontal a ha
   rw [hz, Measure.bind_zero_left] at he

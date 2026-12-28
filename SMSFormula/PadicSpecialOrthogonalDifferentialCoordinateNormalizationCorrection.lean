@@ -18,6 +18,8 @@ exactly the p-adic norm of the rational basis-comparison determinant.  No
 bad-prime value or prime product is evaluated.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -276,7 +278,7 @@ theorem
             L.rationalFormMatrix
             (L.form_symm.map (algebraMap ℤ ℚ))
             L.rationalFormMatrix_det_ne_zero)‖₊ : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let s :=
     L.localPadicSpecialOrthogonalDifferentialCoordinateNormalizationCorrection
       q.1

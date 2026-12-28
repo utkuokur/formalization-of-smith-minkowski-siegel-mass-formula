@@ -147,7 +147,7 @@ theorem sum_polarDiscPairingChar (b : L.PolarDiscriminantGroup) :
     simp [polarDiscPairingChar_zero_left]
   · obtain ⟨a₁, ha₁⟩ : ∃ a₁, L.polarDiscPairingChar b a₁ ≠ 1 := by
       by_contra hne
-      push_neg at hne
+      push Not at hne
       exact hb (L.eq_zero_of_forall_polarDiscPairingChar_eq_one hne)
     have hshift : ∑ a, L.polarDiscPairingChar b a =
         L.polarDiscPairingChar b a₁ * ∑ a, L.polarDiscPairingChar b a := by
@@ -172,8 +172,8 @@ theorem sum_conj_mul_polarDiscPairingChar (a b : L.PolarDiscriminantGroup) :
   simp_rw [h]
   rw [sum_polarDiscPairingChar]
   by_cases hab : a = b
-  · rw [if_pos (by rw [hab, neg_add_cancel]), if_pos hab]
-  · rw [if_neg (fun h' ↦ hab (neg_add_eq_zero.1 h')), if_neg hab]
+  · rw [ite_eq_left (by rw [hab, neg_add_cancel]), ite_eq_left hab]
+  · rw [ite_eq_right (fun h' ↦ hab (neg_add_eq_zero.1 h')), ite_eq_right hab]
 
 theorem norm_polarDiscNormChar (a : L.PolarDiscriminantGroup) : ‖L.polarDiscNormChar a‖ = 1 := by
   induction a using QuotientAddGroup.induction_on with
@@ -302,8 +302,8 @@ theorem gaussHerm_gaussU_gaussU_eq (v w : L.PolarDiscriminantGroup → ℂ) :
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   rw [Finset.sum_comm]
   simp_rw [← Finset.mul_sum, sum_conj_mul_polarDiscPairingChar]
-  rw [Finset.sum_eq_single a (fun b _ hb ↦ by rw [if_neg (Ne.symm hb), mul_zero]) (by simp),
-    if_pos rfl]
+  rw [Finset.sum_eq_single a (fun b _ hb ↦ by rw [ite_eq_right (Ne.symm hb), mul_zero]) (by simp),
+    ite_eq_left rfl]
   push_cast
   ring
 

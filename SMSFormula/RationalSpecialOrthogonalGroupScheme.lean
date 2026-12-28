@@ -1,5 +1,5 @@
 import SMSFormula.RationalSpecialOrthogonalAffineScheme
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp_
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 /-!
 # The rational special-orthogonal group scheme

@@ -44,7 +44,7 @@ theorem fullAdelicQuadraticFormValue_eq_dotProduct
   simp [fullAdelicQuadraticFormValue,
     commutativeScalarExtensionQuadraticForm,
     commutativeScalarExtensionFormMatrix, fullAdelicFormMatrix,
-    Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+    Matrix.toQuadraticForm', Matrix.toQuadraticForm',
     LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply']
 
 /-- The adelic quadratic value is continuous on the native finite-coordinate
@@ -69,7 +69,7 @@ theorem fullAdelicQuadraticFormValue_rationalDiagonal
       algebraMap ℚ RationalAdele (V.nativeRationalQuadraticForm x) := by
   simp [fullAdelicQuadraticFormValue, nativeRationalQuadraticForm, quadraticForm,
     commutativeScalarExtensionQuadraticForm,
-    commutativeScalarExtensionFormMatrix, Matrix.toQuadraticMap',
+    commutativeScalarExtensionFormMatrix, Matrix.toQuadraticForm',
     Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
     Matrix.toLinearMap₂'_apply', Matrix.mulVec, dotProduct, map_sum]
 
@@ -168,8 +168,8 @@ theorem integral_rationalAdeleModRationalNormExtractionPhase
       ∂rationalAdeleModRationalProbabilityHaarMeasure) = _
   rw [integral_rationalAdeleModRationalFourierChar]
   by_cases h : V.nativeRationalQuadraticForm x = b
-  · rw [if_pos h, if_pos (sub_eq_zero.mpr h)]
-  · rw [if_neg h, if_neg (sub_ne_zero.mpr h)]
+  · rw [ite_eq_left h, ite_eq_left (sub_eq_zero.mpr h)]
+  · rw [ite_eq_right h, ite_eq_right (sub_ne_zero.mpr h)]
 
 end RationalQuadraticSpaceMatrix
 

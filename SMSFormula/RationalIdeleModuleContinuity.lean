@@ -24,10 +24,11 @@ def integralFiniteIdeleUnits : Set RationalFiniteAdeleˣ :=
       integralFiniteAdeleSubring}
 
 theorem isOpen_integralFiniteIdeleUnits : IsOpen integralFiniteIdeleUnits := by
-  apply IsOpen.inter
-  · exact isOpen_integralFiniteAdeleSubring.preimage Units.continuous_val
-  · exact isOpen_integralFiniteAdeleSubring.preimage
-      (Units.continuous_val.comp continuous_inv)
+  have h := IsOpen.inter
+    (isOpen_integralFiniteAdeleSubring.preimage Units.continuous_val)
+    (isOpen_integralFiniteAdeleSubring.preimage
+      (Units.continuous_val.comp continuous_inv))
+  exact h
 
 theorem one_mem_integralFiniteIdeleUnits :
     (1 : RationalFiniteAdeleˣ) ∈ integralFiniteIdeleUnits := by
@@ -75,7 +76,7 @@ theorem continuous_rationalIdeleModuleNNReal :
     Continuous rationalIdeleModuleNNReal := by
   unfold rationalIdeleModuleNNReal
   apply Continuous.mul
-  · exact (continuous_nnnorm.comp
+  · exact (continuous_nnNorm.comp
       (Units.continuous_val.comp
         (continuous_fst.comp
           rationalAdeleUnitsRealFiniteContinuousEquiv.continuous)))

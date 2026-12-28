@@ -22,8 +22,9 @@ open scoped ENNReal
 theorem Nat.Primes.multipliable_one_add_and_tprod_pos (ε : Nat.Primes → ℝ) {k : ℕ} (hk : 2 ≤ k)
     (hε : ∀ p, |ε p| ≤ 1 / ((p : ℕ) : ℝ) ^ k) :
     Multipliable (fun p ↦ 1 + ε p) ∧ 0 < ∏' p, (1 + ε p) := by
-  have hsumk : Summable (fun p : Nat.Primes ↦ 1 / ((p : ℕ) : ℝ) ^ k) :=
-    (Real.summable_one_div_nat_pow.mpr (by omega)).subtype {p | p.Prime}
+  have hsumk : Summable (fun p : Nat.Primes ↦ 1 / ((p : ℕ) : ℝ) ^ k) := by
+    have h := (Real.summable_one_div_nat_pow (p := k)).mpr (by omega)
+    exact h.subtype Nat.Prime
   have hsum : Summable ε := hsumk.of_norm_bounded (fun p ↦ by rw [Real.norm_eq_abs]; exact hε p)
   have hpos : ∀ p : Nat.Primes, 0 < 1 + ε p := by
     intro p
@@ -99,7 +100,7 @@ theorem one_add_goodPlaceDensityDeviationOdd_eq (p : Nat.Primes) (hpS : (p : ℕ
           {y | ‖y.1‖ ≤ 1}).toReal * (ν (closedBall 0 1)).toReal := by
   rw [W.goodPlace_localDensity_toReal_odd a ha _ hp ν point hpoint tH hcover]
   unfold goodPlaceDensityDeviationOdd
-  rw [dif_pos ⟨hpS, hp⟩]
+  rw [dite_eq_left ⟨hpS, hp⟩]
 
 /-- Convergent positive tail, rank `2m + 1 ≥ 5`. -/
 theorem multipliable_goodPlaceDensityOdd_and_tprod_pos (hm : 2 ≤ m) :
@@ -152,7 +153,7 @@ theorem one_add_goodPlaceDensityDeviationEven_eq (p : Nat.Primes) (hpS : (p : �
           {y | ‖y.1‖ ≤ 1}).toReal * (ν (closedBall 0 1)).toReal := by
   rw [W.goodPlace_localDensity_toReal_even a ha _ hp ν point hpoint tH hcover]
   unfold goodPlaceDensityDeviationEven
-  rw [dif_pos ⟨hpS, hp⟩, ← sub_eq_add_neg]
+  rw [dite_eq_left ⟨hpS, hp⟩, ← sub_eq_add_neg]
 
 /-- Convergent positive tail, rank `2m + 2 ≥ 4`. -/
 theorem multipliable_goodPlaceDensityEven_and_tprod_pos (hm : 1 ≤ m) :

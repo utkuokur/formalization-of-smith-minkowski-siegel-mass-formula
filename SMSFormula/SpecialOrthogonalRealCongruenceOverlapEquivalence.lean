@@ -7,6 +7,8 @@ The fixed-carrier cross-form transition and its explicit inverse give a
 setwise bijection between the exact ambient source and target overlaps.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

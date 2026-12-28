@@ -9,6 +9,8 @@ tangent equivalence, so the inverse and forward chart derivatives
 cancel without any rational scalar-extension argument.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator ContDiff
@@ -31,7 +33,7 @@ theorem specialFormPreservingRealFormCongruenceMatrixContinuousLinearMap_one
     group
   have h := congrArg
     (fun U : GL (Fin n) ℝ => (U : Matrix (Fin n) (Fin n) ℝ)) hunit
-  simpa only [Matrix.mul_one] using h
+  simpa only [Matrix.mul_one, Units.val_mul, Units.val_one] using h
 
 /-- On the source tangent carrier, explicit real matrix conjugation is the
 tangent congruence. -/
@@ -128,7 +130,8 @@ theorem zero_mem_specialFormPreservingSmoothRealFormCongruenceAmbientSourceOverl
   · exact zero_mem_specialFormPreservingSmoothRealIdentityChart_target
       F hF hdet
   · simp only [specialFormPreservingSmoothRealIdentityChart_symm_zero, map_one]
-    simpa only [specialFormPreservingSmoothRealIdentityChart_symm_zero] using
+    simpa only [specialFormPreservingSmoothRealIdentityChart_symm_zero,
+      OpenPartialHomeomorph.symm_target] using
       (specialFormPreservingSmoothRealIdentityChart F' hF' hdet').symm.map_source
         (zero_mem_specialFormPreservingSmoothRealIdentityChart_target
           F' hF' hdet')

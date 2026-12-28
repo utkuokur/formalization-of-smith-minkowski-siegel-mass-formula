@@ -19,6 +19,8 @@ with the same names and bodies, and `SpecialOrthogonalRealCongruenceOverlapAmbie
 activates its own moved instances with `attribute [local instance]`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

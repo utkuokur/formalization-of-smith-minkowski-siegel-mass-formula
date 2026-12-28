@@ -20,8 +20,6 @@ open Metric Set
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 /-- The Euclidean sphere measure restricted to the positive-hemisphere
 subtype. -/
@@ -95,7 +93,10 @@ theorem
   rw [identitySpecialOrthogonalNorthPoleCoordinateNormalizedSphereMeasure,
     identitySpecialOrthogonalNorthPoleHemisphereNormalizedSphereMeasure,
     identitySpecialOrthogonalNormalizedSphereMeasure,
-    Measure.comap_smul, Measure.map_smul,
+    Measure.comap_smul,
+    Measure.map_smul _
+      (identitySpecialOrthogonalNorthPoleCoordinateHomeomorph
+        n).continuous.aemeasurable,
     identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure,
     identitySpecialOrthogonalNorthPoleHemisphereSphereMeasure]
 

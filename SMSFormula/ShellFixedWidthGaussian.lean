@@ -4,7 +4,7 @@ import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.Algebra.Indicator
-import Mathlib.Topology.Separation.Profinite
+import Mathlib.Topology.Separation.Regular
 
 /-!
 # Unit 3: on the shell the fixed width survives

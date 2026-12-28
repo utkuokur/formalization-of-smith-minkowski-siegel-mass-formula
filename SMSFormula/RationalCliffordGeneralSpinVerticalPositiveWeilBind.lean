@@ -28,8 +28,6 @@ namespace RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 /-- The descended vertical Spin kernel pulled back to the positive-idele
 differential fundamental domain. -/
@@ -102,7 +100,7 @@ theorem verticalSpinFiberHaarBoundMeasure_eq_smul_positiveDifferential
     (D.verticalSpinFiberKernelAtIdeleClass L hn hsurj).measurable_coe hs
   rw [lintegral_map' hF.aemeasurable
     measurable_positiveRationalIdeleToIdeleClassHom.aemeasurable]
-  rw [Measure.smul_apply,
+  rw [smul_apply,
     D.positiveDifferentialVerticalSpinFiberBoundMeasure_apply L hn hsurj hs]
   rfl
 

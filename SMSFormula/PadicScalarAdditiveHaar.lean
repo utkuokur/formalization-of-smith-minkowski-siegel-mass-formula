@@ -28,9 +28,8 @@ theorem mem_scalarIntegralSet (value : ℚ_[prime]) :
   · intro hvalue
     exact ⟨⟨value, hvalue⟩, rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem isCompact_scalarIntegralSet : IsCompact (scalarIntegralSet prime) :=
-  isCompact_range PadicInt.isOpenEmbedding_coe.continuous
+  @isCompact_range _ _ _ _ (PadicInt.compactSpace prime) _ PadicInt.isOpenEmbedding_coe.continuous
 
 theorem isOpen_scalarIntegralSet : IsOpen (scalarIntegralSet prime) :=
   PadicInt.isOpenEmbedding_coe.isOpen_range
@@ -63,13 +62,16 @@ private def integerInclusion : ℤ_[prime] →+ ℚ_[prime] where
   map_zero' := rfl
   map_add' _ _ := rfl
 
+private theorem integerInclusion_apply (value : ℤ_[prime]) :
+    integerInclusion prime value = value := rfl
+
 private theorem integerReduction_kernel_measure (level : ℕ) :
     (Measure.comap (integerInclusion prime) haar)
         ((PadicInt.toZModPow (p := prime) level).toAddMonoidHom.ker : Set ℤ_[prime]) =
       (prime ^ level : ℝ≥0∞)⁻¹ * haar (scalarIntegralSet prime) := by
   let integerHaar := Measure.comap (integerInclusion prime) haar
   let reduction := (PadicInt.toZModPow (p := prime) level).toAddMonoidHom
-  letI : integerHaar.IsAddLeftInvariant :=
+  let : integerHaar.IsAddLeftInvariant :=
     Measure.IsAddLeftInvariant.comap haar
       (show IsOpenEmbedding (integerInclusion prime) from
         PadicInt.isOpenEmbedding_coe).measurableEmbedding
@@ -90,7 +92,7 @@ private theorem integerReduction_kernel_measure (level : ℕ) :
   have hindex : reduction.ker.index = prime ^ level := by
     rw [AddSubgroup.index_ker, hrange]
     simp
-  letI : reduction.ker.FiniteIndex := inferInstance
+  let : reduction.ker.FiniteIndex := inferInstance
   have hmeasure := AddSubgroup.index_mul_measure reduction.ker hopen.measurableSet integerHaar
   have htotal : integerHaar Set.univ = haar (scalarIntegralSet prime) := by
     rw [(show IsOpenEmbedding (integerInclusion prime) from
@@ -122,13 +124,13 @@ theorem scalarIntegralSet_prime_pow_measure (level : ℕ) :
       · change PadicInt.toZModPow level _ = 0
         rw [← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
         exact dvd_mul_right _ _
-      · simp [integerInclusion]
+      · simp [integerInclusion_apply]
     · rintro ⟨integer, hinteger, rfl⟩
       change PadicInt.toZModPow level integer = 0 at hinteger
       rw [← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton] at hinteger
       obtain ⟨quotient, hquotient⟩ := hinteger
       refine ⟨quotient, ⟨quotient, rfl⟩, ?_⟩
-      simp [integerInclusion, hquotient]
+      simp [integerInclusion_apply, hquotient]
   rw [hset, ← (show IsOpenEmbedding (integerInclusion prime) from
     PadicInt.isOpenEmbedding_coe).measurableEmbedding.comap_apply]
   exact integerReduction_kernel_measure prime haar level
@@ -174,7 +176,7 @@ theorem distribHaarChar_eq_nnnorm (unit : ℚ_[prime]ˣ) :
     _ = ‖(unit : ℚ_[prime])‖₊ := by
       apply NNReal.eq
       simp only [NNReal.coe_zpow, NNReal.coe_natCast,
-        coe_nnnorm, inv_zpow, ← zpow_neg]
+        coe_nnNorm, inv_zpow, ← zpow_neg]
       exact (norm_eq_zpow_neg_valuation unit.ne_zero).symm
 
 theorem map_additiveHaar_mul_unit (unit : ℚ_[prime]ˣ) :
@@ -200,12 +202,13 @@ theorem map_additiveHaar_affine_restrict (offset coefficient : ℚ_[prime])
       (continuous_const.add continuous_id).measurable (continuous_const.mul continuous_id).measurable]
     rw [show Measure.map (fun value : ℚ_[prime] ↦ coefficient * value) haar =
       ‖coefficient‖₊⁻¹ • haar from map_additiveHaar_mul_unit prime haar (Units.mk0 coefficient hcoefficient),
-      Measure.map_smul, Measure.IsAddLeftInvariant.map_add_left_eq_self]
+      Measure.map_smul _ (measurable_const_add offset).aemeasurable,
+      Measure.IsAddLeftInvariant.map_add_left_eq_self]
   have hrestrict := affine.measurableEmbedding.restrict_map haar (affine '' source)
   rw [Set.preimage_image_eq _ affine.injective, hglobal, Measure.restrict_smul] at hrestrict
   change Measure.map affine (‖coefficient‖₊ • haar.restrict source) = _
-  rw [Measure.map_smul, ← hrestrict, smul_smul,
-    mul_inv_cancel₀ (nnnorm_ne_zero_iff.mpr hcoefficient), one_smul]
+  rw [Measure.map_smul _ affine.measurable.aemeasurable, ← hrestrict, smul_smul,
+    mul_inv_cancel₀ (nnNorm_ne_zero_iff.mpr hcoefficient), one_smul]
   rfl
 
 end Padic

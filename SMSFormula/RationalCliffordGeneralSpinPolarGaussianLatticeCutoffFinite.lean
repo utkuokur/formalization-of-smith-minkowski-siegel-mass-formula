@@ -11,8 +11,8 @@ import Mathlib.GroupTheory.GroupAction.CardCommute
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.ENNReal.Real
+import Mathlib.Basic.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.FieldSimp
 import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteAdelicStabilizerCarrier
 import SMSFormula.SpecialOrthogonalFiniteAdelicDifferentialSelectorMass
@@ -120,7 +120,6 @@ def fullAdelicSpecialOrthogonalRationalVectorAction
     Fin n → RationalAdele :=
   (g⁻¹).1.1.1.mulVec (rationalAdeleVectorDiagonal n x)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Rational left multiplication reindexes the inverse orthogonal action by
 the corresponding rational inverse isometry. -/
 theorem fullAdelicSpecialOrthogonalRationalVectorAction_rationalDiagonal_mul
@@ -137,16 +136,17 @@ theorem fullAdelicSpecialOrthogonalRationalVectorAction_rationalDiagonal_mul
     ((g⁻¹).1.1.1 *
         ((V.rationalSpecialOrthogonalFullAdelicDiagonalHom d)⁻¹).1.1.1).mulVec
           (rationalAdeleVectorDiagonal n x) = _
-  rw [← Matrix.mulVec_mulVec,
-    specialOrthogonalMatrixGroupIsometryEquiv_apply,
-    ← rationalAdeleVectorDiagonal_mulVec]
   have hd :
       ((V.rationalSpecialOrthogonalFullAdelicDiagonalHom d)⁻¹).1.1.1 =
         (d⁻¹).1.1.1.map (algebraMap ℚ RationalAdele) := by
     rw [← map_inv]
     exact V.specialOrthogonalMatrixGroupMap_apply_matrix
       (Algebra.ofId ℚ RationalAdele) (d⁻¹)
-  rw [hd]
+  rw [← Matrix.mulVec_mulVec, hd, rationalAdeleVectorDiagonal_mulVec]
+  -- the statement inverts `d` in `V.specialOrthogonalMatrixGroup ℚ`, the helper in
+  -- `V.RationalSpecialOrthogonalGroup`: the helper as a term instead of `rw`
+  exact congrArg (fun y => (g⁻¹).1.1.1.mulVec (rationalAdeleVectorDiagonal n y))
+    (specialOrthogonalMatrixGroupIsometryEquiv_apply V (d⁻¹) x).symm
 
 /-- Ordinary nonnegative theta attached directly to a full-adelic `SO`
 point. -/
@@ -214,8 +214,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 200000
 
 /-! ## Invariance of the concrete test under the real/integral stabilizer -/
 

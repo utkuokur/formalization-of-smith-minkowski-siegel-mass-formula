@@ -25,7 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 400000
 
 private abbrev IdeleDiagonal := rationalIdeleDiagonalSubgroup
 private abbrev GSpinDiagonal :=
@@ -189,7 +188,6 @@ open RationalQuadraticSpaceMatrix
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 400000
 
 /-- The measurable ambient `SO` function obtained by integrating a fixed
 test function over the descended differential central fiber. -/
@@ -256,7 +254,7 @@ private theorem lintegral_horizontalDifferentialWeil_periodization_mk
           (L.rationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinToSpecialOrthogonalHom
             x)) := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI : Countable V.GSpinDiagonal :=
+  let : Countable V.GSpinDiagonal :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   have hpre : Measurable (leftPreperiodize V.GSpinDiagonal f) :=
     leftPreperiodize_measurable_of_countable V.GSpinDiagonal hf
@@ -268,7 +266,7 @@ private theorem lintegral_horizontalDifferentialWeil_periodization_mk
         V.fullAdelicCliffordGeneralSpinLeftQuotientToSpecialOrthogonal
           (V.fullAdelicCliffordGeneralSpinLeftQuotientMap x) := by
     exact (V.fullAdelicCliffordGeneralSpinLeftQuotientToSpecialOrthogonal_mk x).symm
-  letI : Countable rationalIdeleDiagonalSubgroup :=
+  let : Countable rationalIdeleDiagonalSubgroup :=
     rationalIdeleDiagonalSubgroup_countable
   have hscalar : Continuous fun a : RationalAdeleˣ =>
       (CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V RationalAdele a :
@@ -290,7 +288,7 @@ private theorem lintegral_horizontalDifferentialWeil_periodization_mk
   have hphi : ∀ c : V.FullAdelicCliffordGeneralSpinGroup, Measurable fun m : RationalAdeleˣ =>
       f (c * (CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V RationalAdele m * x)) :=
     fun c => hf.comp (continuous_const.mul (hscalar.mul continuous_const)).measurable
-  letI : Countable (V.GSpinDiagonal ⧸ V.rationalGSpinDiagonalToSO.ker) :=
+  let : Countable (V.GSpinDiagonal ⧸ V.rationalGSpinDiagonalToSO.ker) :=
     Quotient.countable
   refine (lintegral_tsum fun xi => ?_).trans (tsum_congr fun xi => ?_)
   · exact (leftPreperiodize_measurable_of_countable _ (hphi _)).aemeasurable
@@ -303,7 +301,6 @@ private theorem lintegral_horizontalDifferentialWeil_periodization_mk
     rationalIdeleDifferentialHaar_isFundamentalDomain).trans ?_
   rw [L.differentialCentralFiberLIntegral_projection f hf]
   refine lintegral_congr fun a => ?_
-  dsimp only
   rw [← mul_assoc, ← mul_assoc,
     V.cliffordGeneralSpin_scalar_commutes RationalAdele a]
 
@@ -354,7 +351,7 @@ theorem horizontalDifferentialWeilSOFiberBoundMeasure_isMeasurableWeil
     have hk : Measurable k :=
       L.measurable_differentialCentralFiberLIntegral f hf
     have hpre : Measurable (leftPreperiodize V.GSpinDiagonal f) := by
-      letI : Countable V.GSpinDiagonal :=
+      let : Countable V.GSpinDiagonal :=
         V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
       exact leftPreperiodize_measurable_of_countable V.GSpinDiagonal hf
     have hperiod : Measurable (leftPeriodize V.GSpinDiagonal f) :=

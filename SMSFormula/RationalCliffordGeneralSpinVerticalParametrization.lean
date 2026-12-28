@@ -18,8 +18,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- Successive right translations on the rational general-Spin quotient
 multiply their translating adelic points in the same order. -/

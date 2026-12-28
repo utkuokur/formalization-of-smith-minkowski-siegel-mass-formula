@@ -32,8 +32,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance horizontalRestrictedPrincipalDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -249,7 +247,7 @@ def cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockEquiv
           S
           (V.cliffordGeneralSpinHorizontalRestrictedPrincipalBlockToExceptionalTail
             S g) v hv
-    · simpa using
+    · exact
         V.cliffordGeneralSpinHorizontalExceptionalTailToRestrictedPrincipalBlock_apply_notMem
           S
           (V.cliffordGeneralSpinHorizontalRestrictedPrincipalBlockToExceptionalTail
@@ -415,7 +413,7 @@ instance cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure_isMulLeftI
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsMulLeftInvariant
       (V.cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure S) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure S) :=
     V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_isMulLeftInvariant
       S

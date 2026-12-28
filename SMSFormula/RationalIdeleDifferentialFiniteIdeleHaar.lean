@@ -15,8 +15,6 @@ open PositiveDefiniteIntegralLattice MeasureTheory
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 2400000
 
 local instance rationalIdeleFiniteHaarDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -54,10 +52,10 @@ local instance rationalIdeleFiniteHaarLocalSecondCountable
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] ×
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ) :=
     inferInstance
@@ -176,10 +174,10 @@ theorem rationalIdeleDifferentialGenuinePrincipalBlock_mul_val
   let e :=
     rationalIdeleDifferentialExceptionalTailGenuinePrincipalBlockContinuousMulEquiv S
   have hxy : x * y = e (e.symm x * e.symm y) := by
-    simpa using (e.map_mul (e.symm x) (e.symm y)).symm
+    simp
   rw [hxy]
   apply Units.ext
-  ext v
+  ext v : 1
   apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
   change
     ((finiteAdelicUnitHeightOneComponentHom v

@@ -1,6 +1,6 @@
 import SMSFormula.QuadraticOrbitDeterminantElementary
 import SMSFormula.AdelicGaussianRationalShellFactorProductFormula
-import Mathlib.Data.Rat.Star
+import Mathlib.Algebra.Order.Star.Rat
 
 /-!
 # The rational shell identity `r · q_a = ± det E`
@@ -62,8 +62,9 @@ theorem abs_lastOrbitGaugeRatio_mul_rationalShellFactor (hx : V.nativeRationalQu
   have heWa : 0 < |Matrix.skewAdjointFixedFormElementaryDetScalar P.lowerSpace.pairingMatrix
     P.lowerSpace.form_symm P.lowerSpace.form_det_ne_zero| := abs_pos.mpr heW
   field_simp
-  linear_combination (norm := ring_nf) (-1 : ℚ) * habs <;>
-    (trace_state; simp only [eq_ratCast, Rat.cast_id] <;> ring)
+  linear_combination (norm := ring_nf) (-1 : ℚ) * habs
+  simp only [eq_ratCast, Rat.cast_id]
+  ring
 
 /-- `r · q_a = det E` or `r · q_a = − det E`. -/
 theorem lastOrbitGaugeRatio_mul_rationalShellFactor_eq_or (hx : V.nativeRationalQuadraticForm x ≠ 0) :

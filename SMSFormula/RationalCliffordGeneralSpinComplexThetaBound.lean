@@ -154,14 +154,21 @@ theorem measurable_finitePolarDualLatticeIndicator (L : PositiveDefiniteIntegral
 theorem measurable_rationalAdeleVectorPolarGaussianDualTest
     (L : PositiveDefiniteIntegralLattice n) (b : ℂ) :
     Measurable (rationalAdeleVectorPolarGaussianDualTest L b) := by
-  let split := rationalAdeleVectorRealFiniteEquiv n
-  let f : (Fin n → ℝ) × (Fin n → RationalFiniteAdele) → ℂ := fun z ↦
-    polarRealGaussian L b z.1 *
-      L.rationalQuadraticSpaceMatrix.finitePolarDualLatticeIndicator z.2
-  have hf : Measurable f :=
-    ((L.measurable_polarRealGaussian b).comp measurable_fst).mul
+  have hf : Measurable fun z : (Fin n → ℝ) × (Fin n → RationalFiniteAdele) ↦
+      polarRealGaussian L b z.1 *
+        L.rationalQuadraticSpaceMatrix.finitePolarDualLatticeIndicator z.2 :=
+    ((L.measurable_polarRealGaussian b).comp measurable_fst).fun_mul
       ((L.measurable_finitePolarDualLatticeIndicator).comp measurable_snd)
-  simpa [f, split, rationalAdeleVectorPolarGaussianDualTest] using hf.comp split.measurable
+  have hfun : rationalAdeleVectorPolarGaussianDualTest L b =
+      (fun z : (Fin n → ℝ) × (Fin n → RationalFiniteAdele) ↦
+        polarRealGaussian L b z.1 *
+          L.rationalQuadraticSpaceMatrix.finitePolarDualLatticeIndicator z.2) ∘
+        rationalAdeleVectorRealFiniteEquiv n := by
+    funext x
+    rw [Function.comp_apply, rationalAdeleVectorRealFiniteEquiv_apply]
+    rfl
+  rw [hfun]
+  exact hf.comp (rationalAdeleVectorRealFiniteEquiv n).measurable
 
 /-- The Weyl transform of the standard test is measurable, being a constant multiple of the
 dual-carrier test at the reciprocal width. -/

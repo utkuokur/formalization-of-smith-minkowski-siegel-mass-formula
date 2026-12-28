@@ -34,7 +34,6 @@ local instance : MeasurableSpace (P.lowerSpace.nonisotropicLastQuadraticShell
 local instance : BorelSpace (P.lowerSpace.nonisotropicLastQuadraticShell
     (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx RationalAdele) := ⟨rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The block pushforward of the image of a block-shell set is its block mass. -/
 theorem blockShellMeasureOnValueFiber_image
     (O : Set (P.lowerSpace.nonisotropicLastQuadraticShell
@@ -42,13 +41,17 @@ theorem blockShellMeasureOnValueFiber_image
     blockShellMeasureOnValueFiber L P hx (P.blockToAmbientShellHomeomorph hx RationalAdele '' O) =
       P.lowerSpace.fullAdelicNonisotropicLastShellMeasure
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx O := by
-  letI : MeasurableSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x
+  let : MeasurableSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x
     RationalAdele) := borel _
-  haveI : BorelSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x
+  have : BorelSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x
     RationalAdele) := ⟨rfl⟩
   unfold blockShellMeasureOnValueFiber
-  rw [(P.blockToAmbientShellHomeomorph hx RationalAdele).measurableEmbedding.map_apply,
-    Set.preimage_image_eq _ (P.blockToAmbientShellHomeomorph hx RationalAdele).injective]
+  -- the definition's `borel` measurable spaces differ in spelling from the shell measure's own:
+  -- the lemmas as terms instead of `rw`
+  exact ((P.blockToAmbientShellHomeomorph hx RationalAdele).measurableEmbedding.map_apply _ _).trans
+    (congrArg (fun s => P.lowerSpace.fullAdelicNonisotropicLastShellMeasure
+        (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx s)
+      (Set.preimage_image_eq _ (P.blockToAmbientShellHomeomorph hx RationalAdele).injective))
 
 section Ratio
 variable (hn : 4 < n) {b : ℝ} (hb : 0 < b)
@@ -75,7 +78,7 @@ theorem div_nativeShellMeasure_eq_of_ne (U' : Set (adelicValueFiber L (algebraMa
   have hσ : σ = (σ U / M U) • M :=
     gaussianFiberMeasure_eq_smul_nativeShellMeasure L P hx hn hb x₀ K hc ho
   conv_lhs => rw [hσ]
-  rw [Measure.smul_apply, smul_eq_mul, ENNReal.mul_div_cancel_right h0 htop]
+  rw [smul_apply, smul_eq_mul, ENNReal.mul_div_cancel_right h0 htop]
 
 /-- The Riesz ratio at a block-shell set: for `O` in the block shell with `0 < N(O) < ∞`,
 `σ(U)/M_native(U) = c_G · σ(e_X(O)) / N(O)`. -/

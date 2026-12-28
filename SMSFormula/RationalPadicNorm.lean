@@ -118,7 +118,6 @@ theorem exists_binary_gramQuadraticValue_eq_finiteField
     field_simp [ha] at hxy
     linear_combination hxy
 
-set_option maxHeartbeats 800000 in
 /-- At an odd prime, a symmetric binary p-adic integral form with unit
 determinant represents every integral unit. -/
 theorem exists_padicInt_binary_quadraticValue_eq_of_units
@@ -284,7 +283,6 @@ theorem ternary_gramIsotropic_finiteField
       Fin.sum_univ_three] at hu ⊢
     linear_combination hu
 
-set_option maxHeartbeats 1200000 in
 private def gramQuadraticValueRing
     {R : Type*} [CommRing R] {n : ℕ}
     (A : Matrix (Fin n) (Fin n) R) (x : Fin n → R) : R :=
@@ -816,7 +814,7 @@ lemma valuation_neg
   · have h := (addValuation (p := p)).map_neg a
     change addValuationDef (-a) = addValuationDef a at h
     have hna : -a ≠ 0 := neg_ne_zero.mpr ha
-    simp only [addValuationDef, if_neg hna, if_neg ha] at h
+    simp only [addValuationDef, ite_eq_right hna, ite_eq_right ha] at h
     exact WithTop.coe_eq_coe.mp h
 
 end Padic
@@ -867,7 +865,8 @@ theorem quadraticNormRepresents_padic_ramified_unit_iff_square_residue
         refine ⟨PadicInt.toZMod X, ?_⟩
         have hX : X * X = c := by
           apply Subtype.ext
-          simpa [X] using hxy
+          have hxx : x * x = (c : ℚ_[p]) := by simpa using hxy
+          exact hxx
         simpa using congrArg PadicInt.toZMod hX.symm
       · have hvalx : (x * x).valuation = 2 * x.valuation := by
           rw [Padic.valuation_mul hx hx]
@@ -1208,7 +1207,7 @@ lemma valuation_neg
     have hq : (-(u : ℚ_[p])).valuation = (u : ℚ_[p]).valuation := by
       change Padic.addValuationDef (-(u : ℚ_[p])) =
         Padic.addValuationDef (u : ℚ_[p]) at h
-      simp only [Padic.addValuationDef, if_neg hncu, if_neg hcu] at h
+      simp only [Padic.addValuationDef, ite_eq_right hncu, ite_eq_right hcu] at h
       exact WithTop.coe_eq_coe.mp h
     norm_cast at hq
 

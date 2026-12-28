@@ -122,7 +122,6 @@ theorem mem_integralFiniteAdeleVectors_iff_heightOne (w : Fin n → RationalFini
   · intro h i v
     exact (mem_adicCompletionIntegers_iff_padic v _).mpr (h v i)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The presentation image of a central-cutoff orbit is the carried fiber set, pointwise. -/
 theorem blockToAmbientShellHomeomorph_mem_fiberResidueRestrictedSet_iff
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ))
@@ -163,10 +162,19 @@ theorem blockToAmbientShellHomeomorph_mem_fiberResidueRestrictedSet_iff
           (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx RationalAdele) ''
         ((P.blockSpace hx).centralCutoffSubgroup ⊤
           ((P.blockSpace hx).cliffordGeneralSpinHorizontalCylinderSubgroup S s) : Set _) := by
-  haveI : NeZero (localRestrictionLevel Pr e) := ⟨localRestrictionLevel_ne_zero hPr⟩
+  have : NeZero (localRestrictionLevel Pr e) := ⟨localRestrictionLevel_ne_zero hPr⟩
   set a := L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x with ha_def
-  rw [mem_fiberResidueRestrictedSet_localRestriction_iff L _ Pr e R hPr,
-    P.lowerSpace.mem_image_shellOrbit_centralCutoffSubgroup_top_iff a hx,
+  -- the statement puts an ambient-shell point into a set of `adelicValueFiber` (two spellings of
+  -- one type, so `rw` rejects the goal): the membership lemma as a term, then the point in the
+  -- ambient spelling by `change`
+  refine (mem_fiberResidueRestrictedSet_localRestriction_iff L _ Pr e R hPr _).trans ?_
+  change rationalAdeleVectorFinitePart n (P.blockToAmbientShellHomeomorph hx RationalAdele y).1
+      ∈ integralFiniteAdeleVectors n ∧
+    (∀ v : IsDedekindDomain.HeightOneSpectrum ℤ, (primesEquiv v : ℕ) ∈ Pr →
+      (fun i ↦ adicCompletion.padicEquiv v (rationalAdeleVectorFinitePart n
+        (P.blockToAmbientShellHomeomorph hx RationalAdele y).1 i v)) ∈
+        PadicInt.restrictedIntegralVectors (e (primesEquiv v)) (R (primesEquiv v))) ↔ _
+  rw [P.lowerSpace.mem_image_shellOrbit_centralCutoffSubgroup_top_iff a hx,
     P.lowerSpace.mem_image_shellOrbit_cylinderSubgroup_iff_integral a hx S s hodd haunit]
   -- the local block components and the local ambient components
   let z : ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ,
@@ -206,7 +214,6 @@ theorem blockToAmbientShellHomeomorph_mem_fiberResidueRestrictedSet_iff
     · rw [hamb v]
       exact (hcarry v ((hPrS v).mp hv) (z v)).mpr ((hO v).1 ((hPrS v).mp hv))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The presentation image of a central-cutoff orbit is the carried fiber set:
 `e_X(K · x_old) = {x ∈ X_a : x_f ∈ U_R}`. -/
 theorem image_blockToAmbientShellHomeomorph_centralCutoffOrbit_eq
@@ -247,12 +254,13 @@ theorem image_blockToAmbientShellHomeomorph_centralCutoffOrbit_eq
         Set (adelicValueFiber L (algebraMap ℚ RationalAdele
           (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)))) =
       fiberResidueRestrictedSet L _ (localRestrictionLevel Pr e) (localRestrictionSet Pr e R) := by
-  haveI : NeZero (localRestrictionLevel Pr e) := ⟨localRestrictionLevel_ne_zero hPr⟩
+  have : NeZero (localRestrictionLevel Pr e) := ⟨localRestrictionLevel_ne_zero hPr⟩
   ext w
   obtain ⟨y, rfl⟩ := (P.blockToAmbientShellHomeomorph hx RationalAdele).surjective w
-  rw [(P.blockToAmbientShellHomeomorph hx RationalAdele).injective.mem_set_image]
-  exact (blockToAmbientShellHomeomorph_mem_fiberResidueRestrictedSet_iff L P hx S s hodd haunit
-    Pr e R hPr hPrS hcarry hunimod y).symm
+  -- the image is a set of `adelicValueFiber`, the point an ambient-shell point: a term, not `rw`
+  exact ((P.blockToAmbientShellHomeomorph hx RationalAdele).injective.mem_set_image).trans
+    (blockToAmbientShellHomeomorph_mem_fiberResidueRestrictedSet_iff L P hx S s hodd haunit
+      Pr e R hPr hPrS hcarry hunimod y).symm
 
 section Ratio
 
@@ -334,7 +342,7 @@ theorem div_nativeShellMeasure_eq_scalar_mul_localRatio_mul_div
           P.lowerSpace.fullAdelicNonisotropicLastShellMeasure
             (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx O) := by
   intro a σ Mn U
-  haveI : NeZero (localRestrictionLevel Pr e) :=
+  have : NeZero (localRestrictionLevel Pr e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hPr p hp).1⟩
   have h := div_nativeShellMeasure_eq_scalar_mul_div_blockImage L P hx hn hb x₀ K hc ho O h0 htop
   simp only at h

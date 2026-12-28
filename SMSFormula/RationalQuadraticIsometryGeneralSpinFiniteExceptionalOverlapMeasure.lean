@@ -22,8 +22,6 @@ open scoped BigOperators NNReal ENNReal
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -67,7 +65,6 @@ def ambientFiniteExceptionalPadicCentralFiberSourceOverlapMeasure
     P.ambientPadicCentralFiberSourceOverlapProductMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
 
-set_option backward.isDefEq.respectTransparency false in
 instance transportedPadicCentralFiberSourceOverlapProductMeasure_sigmaFinite
     (p : ℕ) [Fact (Nat.Prime p)]
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
@@ -77,24 +74,24 @@ instance transportedPadicCentralFiberSourceOverlapProductMeasure_sigmaFinite
   let targetMeasure :=
     P.transportedPadicCentralFiberTargetOverlapProductMeasure p hx
   let productMeasure := P.transportedBlockPadicCentralFiberProductMeasure p hx
-  letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
     Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℚ_[p]ˣ)
-  letI : SigmaFinite
+  let : SigmaFinite
       ((P.blockSpace hx).padicInvariantDifferentialGroupMeasure p) :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p (m + 1) (P.blockSpace hx).pairingMatrix (P.blockSpace hx).form_symm
       (P.blockSpace hx).form_det_ne_zero
-  letI : SigmaFinite
+  let : SigmaFinite
       ((P.blockSpace hx)
-        |>.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) := by
-    unfold padicCliffordGeneralSpinHorizontalDifferentialProductMeasure
-    infer_instance
-  letI : SigmaFinite productMeasure := by
+        |>.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
+    Measure.prod.instSigmaFinite (μ := (Measure.haar : Measure ℚ_[p]ˣ))
+      (ν := (P.blockSpace hx).padicInvariantDifferentialGroupMeasure p)
+  let : SigmaFinite productMeasure := by
     unfold productMeasure transportedBlockPadicCentralFiberProductMeasure
     exact
       (P.blockToAmbientCentralFiberTargetContinuousMulEquiv hx ℚ_[p])
         |>.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite targetMeasure := by
+  let : SigmaFinite targetMeasure := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [show Measure.map Subtype.val targetMeasure =
         productMeasure.restrict target by
@@ -109,7 +106,6 @@ instance transportedPadicCentralFiberSourceOverlapProductMeasure_sigmaFinite
     (P.transportedPadicCentralFiberSourceOverlapHomeomorphTarget p hx).symm
       |>.toMeasurableEquiv.sigmaFinite_map
 
-set_option backward.isDefEq.respectTransparency false in
 instance ambientPadicCentralFiberSourceOverlapProductMeasure_sigmaFinite
     (p : ℕ) [Fact (Nat.Prime p)]
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
@@ -119,15 +115,15 @@ instance ambientPadicCentralFiberSourceOverlapProductMeasure_sigmaFinite
   let targetMeasure := P.ambientPadicCentralFiberTargetOverlapProductMeasure p hx
   let productMeasure :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p
-  letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
     Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℚ_[p]ˣ)
-  letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite productMeasure := by
-    unfold productMeasure padicCliffordGeneralSpinHorizontalDifferentialProductMeasure
-    infer_instance
-  letI : SigmaFinite targetMeasure := by
+  let : SigmaFinite productMeasure :=
+    Measure.prod.instSigmaFinite (μ := (Measure.haar : Measure ℚ_[p]ˣ))
+      (ν := V.padicInvariantDifferentialGroupMeasure p)
+  let : SigmaFinite targetMeasure := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [show Measure.map Subtype.val targetMeasure =
         productMeasure.restrict target by
@@ -179,15 +175,15 @@ theorem transportedFiniteExceptionalPadicCentralFiberSourceOverlapMeasure_eq_smu
   change Measure.pi transported = (∏ v, modulus v) • Measure.pi ambient
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.smul_apply, Measure.pi_pi]
+  rw [smul_apply, Measure.pi_pi]
   simp only [ENNReal.smul_def, smul_eq_mul]
   have hlocal_apply (v : {v // v ∈ S}) :
       transported v (s v) =
         (modulus v : ℝ≥0∞) * ambient v (s v) := by
-    rw [hlocal, Measure.smul_apply]
+    rw [hlocal, smul_apply]
     rfl
   simp_rw [hlocal_apply]
-  rw [ENNReal.coe_finset_prod, Finset.prod_mul_distrib]
+  rw [ENNReal.ofNNReal_finsetProd, Finset.prod_mul_distrib]
 
 end AnisotropicComplementPresentation
 end RationalQuadraticSpaceMatrix

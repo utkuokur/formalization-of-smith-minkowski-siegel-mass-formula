@@ -17,6 +17,8 @@ theorem.  No full-group measure, invariance theorem, or chart gluing is
 introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -151,10 +153,7 @@ theorem
     MeasurableEmbedding.subtype_coe
       (isOpen_padicCayleySpecialOrthogonalTranslatedTargetOverlapWithinLeft
         p n F c d).measurableSet
-  simpa [e, Function.comp_def,
-    padicCayleySpecialOrthogonalTranslatedTargetOverlapLeftHomeomorph,
-    padicCayleySpecialOrthogonalTranslatedTargetOverlapToLeft] using
-      hi.comp he
+  exact hi.comp he
 
 theorem
     measurableEmbedding_padicCayleySpecialOrthogonalTranslatedTargetOverlapToRight

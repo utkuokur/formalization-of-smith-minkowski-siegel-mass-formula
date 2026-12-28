@@ -107,7 +107,7 @@ def blockProductIsometryEquiv
             (V.nativeRationalQuadraticForm x) ℚ a
     simpa [quadraticForm, commutativeScalarExtensionQuadraticForm,
       commutativeScalarExtensionFormMatrix,
-      specialOrthogonalMappedFormMatrix] using
+      specialOrthogonalMappedFormMatrix, Matrix.toQuadraticForm'] using
       P.lowerSpace.nonisotropicLastExtension_quadraticForm_complement_add_line
         (V.nativeRationalQuadraticForm x) hx ℚ z a
 
@@ -186,7 +186,7 @@ theorem blockToAmbientBaseChangeIsometryEquiv_rational
     P.blockToAmbientBaseChangeIsometryEquiv hx A
         (fun i ↦ algebraMap ℚ A (y i)) =
       fun i ↦ algebraMap ℚ A (P.blockToAmbientIsometryEquiv hx y i) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   let eBlock :=
     (P.blockSpace hx).commutativeScalarExtensionQuadraticIsometryEquiv A
   let eAmbient := V.commutativeScalarExtensionQuadraticIsometryEquiv A

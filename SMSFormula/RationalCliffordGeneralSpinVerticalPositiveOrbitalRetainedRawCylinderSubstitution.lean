@@ -22,8 +22,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedRawCylinderSubstitutionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=

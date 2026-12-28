@@ -62,7 +62,7 @@ theorem fullAdelicRealFiniteCosetDifferentialMeasure_isFinite
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P)
     (C : L.FullAdelicRealFiniteLatticeStabilizerCosetIndex) :
     IsFiniteMeasure (L.fullAdelicRealFiniteCosetDifferentialMeasure P C) := by
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (L.fullAdelicRealFiniteDifferentialStabilizerMeasure P) :=
     L.fullAdelicRealFiniteDifferentialStabilizerMeasure_isFinite hP
   refine ⟨?_⟩
@@ -137,7 +137,7 @@ theorem fullAdelicRealFiniteAmbientCosetDifferentialMeasure_isFinite
     (C : L.FullAdelicRealFiniteLatticeStabilizerCosetIndex) :
     IsFiniteMeasure
       (L.fullAdelicRealFiniteAmbientCosetDifferentialMeasure P C) := by
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (L.fullAdelicRealFiniteCosetDifferentialMeasure P C) :=
     L.fullAdelicRealFiniteCosetDifferentialMeasure_isFinite hP C
   refine ⟨?_⟩

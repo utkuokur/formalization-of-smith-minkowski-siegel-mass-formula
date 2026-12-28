@@ -113,7 +113,7 @@ theorem horizontalFiberHaarMeasure_scalarAction
   have hleft : Measurable leftMul := by
     simpa [leftMul] using
       ((continuous_const : Continuous
-          (fun _ : RationalIdeleClassGroup => c)).mul
+          (fun _ : RationalIdeleClassGroup => c)).fun_mul
         (continuous_id : Continuous
           (fun d : RationalIdeleClassGroup => d))).measurable
   have horbit : Measurable orbit := V.measurable_rationalIdeleClassOrbitMap z

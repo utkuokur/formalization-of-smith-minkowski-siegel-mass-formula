@@ -56,9 +56,8 @@ theorem fullAdelicCliffordGeneralSpinLeftQuotientLogModule_measurable :
     (continuous_rationalIdeleClassLogModule.comp
       (continuous_quot_mk.comp
         V.continuous_fullAdelicCliffordGeneralSpinSimilitudeHom)).measurable
-  simpa [fullAdelicCliffordGeneralSpinLeftQuotientLogModule,
-    fullAdelicCliffordGeneralSpinLeftQuotientToIdeleClass,
-    Function.comp_def] using measurable_iff_comap_le.mp hrep
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hrep
 
 /-- The represented Spin quotient lies in the zero logarithmic fiber. -/
 theorem fullAdelicCliffordSpinCandidateLeftQuotientToGeneralSpin_logModule_eq_zero

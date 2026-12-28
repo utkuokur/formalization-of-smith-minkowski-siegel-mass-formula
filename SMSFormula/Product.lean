@@ -129,7 +129,7 @@ lemma massLocalFactor_eq_of_isSameGenus
 lemma massLocalFactorAtPrime_pos
     (L : PositiveDefiniteIntegralLattice n) (p : {p : ℕ // Nat.Prime p}) :
     0 < massLocalFactorAtPrime L p := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   simpa [massLocalFactorAtPrime] using
     massLocalFactor_pos (n := n) L p.1
 
@@ -143,7 +143,7 @@ lemma massLocalFactorAtPrime_eq_of_isSameGenus
     (p : {p : ℕ // Nat.Prime p}) :
     massLocalFactorAtPrime L₀ p =
       massLocalFactorAtPrime L₁ p := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   simpa [massLocalFactorAtPrime] using
     massLocalFactor_eq_of_isSameGenus h p.1
 
@@ -416,12 +416,12 @@ lemma natCard_fixedNorm_orbit_mul_stabilizer_eq_finiteGramOrthogonalGroup
     Nat.card (MulAction.orbit (finiteGramOrthogonalGroup A) v) *
         Nat.card (MulAction.stabilizer (finiteGramOrthogonalGroup A) v) =
       Nat.card (finiteGramOrthogonalGroup A) := by
-  letI : Fintype K := Fintype.ofFinite K
-  letI : Fintype (finiteGramOrthogonalGroup A) := Fintype.ofFinite _
-  letI : Fintype (finiteGramNormVectors A c) := Fintype.ofFinite _
-  letI : Fintype (MulAction.orbit (finiteGramOrthogonalGroup A) v) :=
+  let : Fintype K := Fintype.ofFinite K
+  let : Fintype (finiteGramOrthogonalGroup A) := Fintype.ofFinite _
+  let : Fintype (finiteGramNormVectors A c) := Fintype.ofFinite _
+  let : Fintype (MulAction.orbit (finiteGramOrthogonalGroup A) v) :=
     Fintype.ofFinite _
-  letI : Fintype (MulAction.stabilizer (finiteGramOrthogonalGroup A) v) :=
+  let : Fintype (MulAction.stabilizer (finiteGramOrthogonalGroup A) v) :=
     Fintype.ofFinite _
   simpa only [Nat.card_eq_fintype_card] using
     MulAction.card_orbit_mul_card_stabilizer_eq_card_group
@@ -990,7 +990,7 @@ lemma goodPrimeGramCongruenceSolutionCount_one_eq_natCard_orthogonalGroup
     (hp : p ∉ massBadPrimeSet L) : letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
     gramCongruenceSolutionCount L p.1 1 =
       Nat.card (goodPrimeFiniteGramOrthogonalGroup L p) := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have hm : primePowModulus p.1 1 = ⟨p.1, p.2.pos⟩ := by
     apply Subtype.ext
     exact pow_one p.1
@@ -1006,7 +1006,7 @@ lemma classicalSolutionCountLocalDensityAtPrime_eq_classicalGramLocalDensity_one
     classicalSolutionCountLocalDensityAtPrime L p =
       letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
       classicalGramLocalDensity L p.1 1 := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have hp_two : p.1 ≠ 2 :=
     not_mem_massBadPrimeSet_ne_two L hp
   have hval : padicValInt p.1 L.polarDeterminant = 0 :=
@@ -1030,7 +1030,7 @@ lemma classicalSolutionCountLocalDensityAtPrime_eq_orthogonalGroup_normalizedCar
     classicalSolutionCountLocalDensityAtPrime L p =
       ((p.1 : ℚ) ^ (n * (n - 1) / 2))⁻¹ *
         (Nat.card (goodPrimeFiniteGramOrthogonalGroup L p) : ℚ) := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   rw [classicalSolutionCountLocalDensityAtPrime_eq_classicalGramLocalDensity_one_of_goodPrime
     L p hp]
   unfold classicalGramLocalDensity
@@ -1052,12 +1052,12 @@ def rankOneMatrixPreserverEquivUnitRoots
       A 0 0 * (X.1 0 0 * X.1 0 0) = X.1 0 0 * A 0 0 * X.1 0 0 := by ring
       _ = A 0 0 := h
       _ = A 0 0 * 1 := by simp⟩
-  invFun x := ⟨fun _ _ => x.1, by
+  invFun x := ⟨Matrix.of fun _ _ => x.1, by
     ext i j
     fin_cases i
     fin_cases j
     simp only [Matrix.mul_apply, Finset.univ_unique, Fin.default_eq_zero,
-      Finset.sum_singleton, transpose_apply]
+      Finset.sum_singleton, transpose_apply, Matrix.of_apply]
     calc
       x.1 * A 0 0 * x.1 = A 0 0 * (x.1 * x.1) := by ring
       _ = A 0 0 := by rw [x.2, mul_one]⟩
@@ -1116,7 +1116,7 @@ lemma natCard_goodPrimeFiniteGramOrthogonalGroup_rank_one
     (L : PositiveDefiniteIntegralLattice 1) (p : {p : ℕ // Nat.Prime p})
     (hp : p ∉ massBadPrimeSet L) :
     Nat.card (goodPrimeFiniteGramOrthogonalGroup L p) = 2 := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   apply natCard_rankOneFiniteGramOrthogonalGroup
   · exact goodPrimeGramMatrix_det_ne_zero L p hp
   · rw [ZMod.ringChar_zmod_n]
@@ -1317,7 +1317,7 @@ theorem exists_binaryGram_congr_splitHyperbolicPlane_of_neg_det_eq_sq
     all_goals simp [P0, splitHyperbolicPlaneGramMatrix, Matrix.mul_apply,
       Fin.sum_univ_two, a, b, c, ha, hsymm]
     all_goals field_simp [hb', htwo]
-    all_goals ring
+    ring
   · have ha' : A 0 0 ≠ 0 := by simpa [a] using ha
     have hdet_formula : A.det = a * c - b * b := by
       simp [Matrix.det_fin_two, a, b, c, hsymm]
@@ -1410,8 +1410,8 @@ theorem natCard_quadraticNormOne
     {K : Type*} [Field K] [Finite K]
     (d : K) (hd : ∀ r : K, r ^ 2 ≠ d) :
     Nat.card (quadraticNormOne K d) = Nat.card K + 1 := by
-  letI : Fact (∀ r : K, r ^ 2 ≠ d + 0 * r) := ⟨by simpa using hd⟩
-  letI : Finite (QuadraticAlgebra K d 0) :=
+  let : Fact (∀ r : K, r ^ 2 ≠ d + 0 * r) := ⟨by simpa using hd⟩
+  let : Finite (QuadraticAlgebra K d 0) :=
     Finite.of_injective (QuadraticAlgebra.equivProd d 0)
       (QuadraticAlgebra.equivProd d 0).injective
   let f := quadraticAlgebraUnitsNorm d
@@ -1490,7 +1490,7 @@ lemma quadraticNorm_eq_zero_iff_of_nonsquare
     {K : Type*} [Field K] (d : K) (hd : ∀ r : K, r ^ 2 ≠ d)
     (z : QuadraticAlgebra K d 0) :
     QuadraticAlgebra.norm z = 0 ↔ z = 0 := by
-  letI : Fact (∀ r : K, r ^ 2 ≠ d + 0 * r) := ⟨by simpa using hd⟩
+  let : Fact (∀ r : K, r ^ 2 ≠ d + 0 * r) := ⟨by simpa using hd⟩
   constructor
   · intro hz
     by_contra hz0
@@ -2185,7 +2185,7 @@ lemma exists_sq_eq_neg_mul_of_neg_one_nonsquare_of_nonsquare
     (hneg : ∀ r : K, r ^ 2 ≠ -1) :
     ∃ t : K, t ^ 2 = -d := by
   classical
-  letI : Fintype K := Fintype.ofFinite K
+  let : Fintype K := Fintype.ofFinite K
   have hnsq_neg_one : ¬ IsSquare (-1 : K) := by
     rintro ⟨r, hr⟩
     exact hneg r (by simpa [pow_two] using hr.symm)
@@ -2270,7 +2270,6 @@ def binaryTripleMatrixBlock
     0, 0, 0, 0, Y 0 0, Y 0 1;
     0, 0, 0, 0, Y 1 0, Y 1 1]
 
-set_option maxHeartbeats 800000 in
 lemma binaryTripleMatrixBlock_mul
     {K : Type*} [Field K]
     (Y Z : Matrix (Fin 2) (Fin 2) K) :
@@ -2330,7 +2329,6 @@ def quaternaryPairMatrixBlock
     0, 0, 0, 0, Y 2 0, Y 2 1, Y 2 2, Y 2 3;
     0, 0, 0, 0, Y 3 0, Y 3 1, Y 3 2, Y 3 3]
 
-set_option maxHeartbeats 4000000 in
 lemma quaternaryPairMatrixBlock_mul
     {K : Type*} [Field K]
     (Y Z : Matrix (Fin 4) (Fin 4) K) :
@@ -2341,7 +2339,6 @@ lemma quaternaryPairMatrixBlock_mul
   all_goals simp [quaternaryPairMatrixBlock, Matrix.mul_apply,
     Fin.sum_univ_eight, Fin.sum_univ_four]
 
-set_option maxHeartbeats 800000 in
 lemma quaternaryPairMatrixBlock_one
     {K : Type*} [Field K] :
     quaternaryPairMatrixBlock (1 : Matrix (Fin 4) (Fin 4) K) =
@@ -2459,7 +2456,7 @@ lemma massLocalFactorAtPrime_eq_classicalSolutionCountLocalDensity_of_not_mem_ba
     (hp : p ∉ massBadPrimeSet L) :
     massLocalFactorAtPrime L p =
       (((1 / 2 : ℚ) * classicalSolutionCountLocalDensityAtPrime L p : ℚ) : ℝ) := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have hp_two : p.1 ≠ 2 :=
     not_mem_massBadPrimeSet_ne_two L hp
   have hval : padicValInt p.1 L.polarDeterminant = 0 :=
@@ -2482,7 +2479,7 @@ lemma massLocalInverseFactorAtPrime_eq_classicalSolutionCountLocalDensity_inv_of
     (hp : p ∉ massBadPrimeSet L) :
     massLocalInverseFactorAtPrime L p =
       ((((1 / 2 : ℚ) * classicalSolutionCountLocalDensityAtPrime L p : ℚ) : ℝ))⁻¹ := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   rw [massLocalInverseFactorAtPrime,
     massLocalFactorAtPrime_eq_classicalSolutionCountLocalDensity_of_not_mem_bad
       (n := n) L p hp]
@@ -2666,8 +2663,8 @@ lemma massFinitePrimeInverseProduct_eq_badPrime_mul_goodPrimeClassical
           rw [Finset.sdiff_union_inter]
     _ = massFinitePrimeInverseProduct L (S \ B) *
           massFinitePrimeInverseProduct L (S ∩ B) := by
-          simp [massFinitePrimeInverseProduct,
-            Finset.prod_union hdisj]
+          unfold massFinitePrimeInverseProduct
+          exact Finset.prod_union hdisj
     _ = massFinitePrimeInverseProduct L (S ∩ B) *
           massGoodPrimeClassicalInverseProduct L (S \ B) := by
           rw [hgood]
@@ -2733,17 +2730,19 @@ def rationalPrimeValEmbedding : {p : ℕ // Nat.Prime p} ↪ ℕ :=
     intro p q hpq
     exact Subtype.ext hpq⟩
 
+lemma rationalPrimeValEmbedding_apply (p : {p : ℕ // Nat.Prime p}) :
+    rationalPrimeValEmbedding p = p.1 := rfl
+
 lemma rationalPrimesUpTo_map_val_eq_primesBelow (N : ℕ) :
     (rationalPrimesUpTo N).map rationalPrimeValEmbedding =
       (N + 1).primesBelow := by
   ext q
   constructor
   · rw [Finset.mem_map]
-    rintro ⟨p, hp, hpq⟩
+    rintro ⟨p, hp, rfl⟩
     have hp_le : p.1 ≤ N := (mem_rationalPrimesUpTo_iff N p).mp hp
-    rw [Nat.mem_primesBelow]
-    exact ⟨by simpa [Nat.lt_succ_iff, hpq.symm] using hp_le,
-      by simpa [hpq.symm] using p.2⟩
+    rw [Nat.mem_primesBelow, rationalPrimeValEmbedding_apply]
+    exact ⟨Nat.lt_succ_of_le hp_le, p.2⟩
   · intro hq
     rw [Nat.mem_primesBelow] at hq
     rw [Finset.mem_map]
@@ -2765,7 +2764,7 @@ lemma goodPrimeEulerCoreInverseProduct_eq_primesBelow
         (1 - (p : ℝ) ^ (-((2 : ℝ) * (j : ℝ))))⁻¹) := by
   rw [← rationalPrimesUpTo_map_val_eq_primesBelow N]
   simp [goodPrimeEulerCoreInverseProduct, Finset.prod_map,
-    rationalPrimeValEmbedding]
+    rationalPrimeValEmbedding_apply]
 
 lemma goodPrimeEulerCoreInverseProduct_tail_eq_primesBelow_sdiff
     (N M j : ℕ) :
@@ -2775,7 +2774,7 @@ lemma goodPrimeEulerCoreInverseProduct_tail_eq_primesBelow_sdiff
         (1 - (p : ℝ) ^ (-((2 : ℝ) * (j : ℝ))))⁻¹) := by
   rw [← rationalPrimesUpTo_sdiff_map_val_eq_primesBelow_sdiff N M]
   simp [goodPrimeEulerCoreInverseProduct, Finset.prod_map,
-    rationalPrimeValEmbedding]
+    rationalPrimeValEmbedding_apply]
 
 /-- A source-facing convergence predicate for one fixed core Euler tail
 `∏_{N < p ≤ M} (1 - p^{-2j})⁻¹`.  The later zeta Euler-product theorem should
@@ -2826,8 +2825,7 @@ lemma goodPrimeEulerCoreInverseProduct_tail_eq_complex_re_primesBelow_sdiff
         (1 - (p : ℝ) ^ (-((2 : ℝ) * (j : ℝ)))))⁻¹ : ℝ) : ℂ) =
         (S.prod fun p => (1 - (p : ℂ) ^ (-((2 * j : ℕ) : ℂ))))⁻¹ := by
     rw [Complex.ofReal_inv, Complex.ofReal_prod]
-    congr 1
-    refine Finset.prod_congr rfl ?_
+    refine congrArg (·⁻¹) (Finset.prod_congr rfl ?_)
     intro p _hp
     rw [Complex.ofReal_sub, Complex.ofReal_one]
     congr 1
@@ -3131,8 +3129,8 @@ lemma goodPrimeEvenCharacterJacobi_mul_mod
     simpa [D, m, goodPrimeEvenDirichletModulus]
       using (jacobiSym.mod_right D hab_odd)
   have hmul : jacobiSym D (a * b) = jacobiSym D a * jacobiSym D b := by
-    haveI : NeZero a := ⟨ha_ne⟩
-    haveI : NeZero b := ⟨hb_ne⟩
+    have : NeZero a := ⟨ha_ne⟩
+    have : NeZero b := ⟨hb_ne⟩
     exact jacobiSym.mul_right D a b
   exact hmod.symm.trans hmul
 
@@ -3193,7 +3191,7 @@ noncomputable def goodPrimeEvenCharacterJacobiUnitHom
         (ZMod.val_coe_unit_coprime u))
   map_one' := by
     let m := goodPrimeEvenDirichletModulus L s
-    haveI : Fact (1 < m) :=
+    have : Fact (1 < m) :=
       ⟨by
         dsimp [m]
         exact one_lt_goodPrimeEvenDirichletModulus L s⟩
@@ -3568,7 +3566,7 @@ theorem goodPrimeQuadraticCharacter_eq_dirichletCharacter
     (((goodPrimeQuadraticCharacter L p : ℝ) : ℂ)) =
       goodPrimeEvenDirichletCharacter L s p.1 :=
 by
-  rw [goodPrimeEvenDirichletCharacter, dif_pos hn]
+  rw [goodPrimeEvenDirichletCharacter, dite_eq_left hn]
   exact goodPrimeQuadraticCharacter_eq_jacobiDirichletCharacter
     L s p hp hn
 
@@ -3577,14 +3575,14 @@ nontriviality of the concrete Jacobi Dirichlet character. -/
 theorem goodPrimeEvenDirichletCharacter_ne_one
     (L : PositiveDefiniteIntegralLattice n) (hn : n = 2 * 1) :
     goodPrimeEvenDirichletCharacter L 1 ≠ 1 := by
-  rw [goodPrimeEvenDirichletCharacter, dif_pos hn]
+  rw [goodPrimeEvenDirichletCharacter, dite_eq_left hn]
   exact goodPrimeEvenJacobiDirichletCharacter_ne_one L hn
 
 /-- The chosen fixed-modulus character is quadratic in the even-rank branch. -/
 theorem goodPrimeEvenDirichletCharacter_sq
     (L : PositiveDefiniteIntegralLattice n) (s : ℕ) (hn : n = 2 * s) :
     goodPrimeEvenDirichletCharacter L s ^ 2 = 1 := by
-  rw [goodPrimeEvenDirichletCharacter, dif_pos hn]
+  rw [goodPrimeEvenDirichletCharacter, dite_eq_left hn]
   exact goodPrimeEvenJacobiDirichletCharacter_sq L s
 
 /-- The cutoff-removed complex Dirichlet `L`-tail attached to the narrowed
@@ -3649,7 +3647,6 @@ lemma goodPrimeEvenCharacterInverseFactor_ofReal_of_not_mem_bad
   congr 2
   rw [Complex.ofReal_cpow]
   · congr 1
-    norm_num
   · positivity
 
 /-- Finite products of the real Jacobi-symbol character factors embed as the
@@ -3787,7 +3784,7 @@ theorem dirichlet_L_goodPrimeEvenCharacterInverseProductTendsTo_of_one_lt
             (1 - goodPrimeEvenDirichletCharacter L s p *
               (p : ℂ) ^ (-((s : ℕ) : ℂ)))⁻¹) := by
       rw [← rationalPrimesUpTo_sdiff_map_val_eq_primesBelow_sdiff N M]
-      simp [Finset.prod_map, rationalPrimeValEmbedding]
+      simp [Finset.prod_map, rationalPrimeValEmbedding_apply]
     have hre := congrArg Complex.re hcast
     rw [Complex.ofReal_re] at hre
     exact (hre.trans (congrArg Complex.re hmap)).symm
@@ -3863,7 +3860,7 @@ lemma dirichlet_L_character_finiteEulerProduct_tendsto_endpoint
       (nhdsWithin (1 : ℝ) (Set.Ioi 1))
       (nhds ((M + 1).primesBelow.prod fun p =>
         (1 - χ p * (p : ℂ) ^ (-((1 : ℕ) : ℂ)))⁻¹)) := by
-  refine tendsto_finset_prod ((M + 1).primesBelow) ?_
+  refine tendsto_finsetProd ((M + 1).primesBelow) ?_
   intro p hp
   have hpPrime : p.Prime := Nat.prime_of_mem_primesBelow hp
   have hp_ne : (p : ℂ) ≠ 0 := by
@@ -3876,8 +3873,9 @@ lemma dirichlet_L_character_finiteEulerProduct_tendsto_endpoint
         Filter.Tendsto (fun x : ℝ => -(x : ℂ))
           (nhdsWithin (1 : ℝ) (Set.Ioi 1))
           (nhds (-((1 : ℕ) : ℂ))) := by
-      simpa using
-        (Complex.continuous_ofReal.continuousAt.tendsto.mono_left inf_le_left).neg
+      have h := ((Complex.continuous_ofReal.tendsto (1 : ℝ)).mono_left
+        (nhdsWithin_le_nhds (s := Set.Ioi (1 : ℝ)))).neg
+      simpa using h
     exact hneg.const_cpow (Or.inl hp_ne)
   have hden :
       Filter.Tendsto (fun x : ℝ => 1 - χ p * (p : ℂ) ^ (-(x : ℂ)))
@@ -3994,7 +3992,6 @@ lemma dirichlet_L_nontrivial_character_sum_modulus_eq_zero
         (∑ i : Fin (m + 1), χ (i : ℕ)) = ∑ i : Fin (m + 1), χ i := by
           refine Finset.sum_congr rfl ?_
           intro i hi
-          change χ ((i.val : ℕ) : ZMod (m + 1)) = χ (i : ZMod (m + 1))
           apply congrArg χ
           apply ZMod.val_injective (m + 1)
           rw [ZMod.val_natCast_of_lt i.isLt]
@@ -4851,7 +4848,7 @@ lemma dirichlet_L_character_finite_LSeries_prefix_tendsto_endpoint
       (nhdsWithin (1 : ℝ) (Set.Ioi 1))
       (nhds ((Finset.range (M + 1)).sum
         (LSeries.term (fun n : ℕ => chi n) (1 : ℂ)))) := by
-  refine tendsto_finset_sum (Finset.range (M + 1)) ?_
+  refine tendsto_finsetSum (Finset.range (M + 1)) ?_
   intro i hi
   by_cases hi0 : i = 0
   · subst i
@@ -5493,7 +5490,6 @@ private lemma higherPrimePower_vonMangoldt_variation_le {i : ℕ} (hi : 1 ≤ i)
     _ = 8 * (i : ℝ) ^ (-(5 / 4 : ℝ)) := by
       have hinv : 1 / ((i : ℝ) ^ 2) = (i : ℝ) ^ (-2 : ℝ) := by
         norm_num [Real.rpow_neg_ofNat, zpow_neg]
-        rfl
       calc
         (1 / ((i : ℝ) ^ 2)) * (8 * (i : ℝ) ^ (3 / 4 : ℝ)) =
             8 * ((i : ℝ) ^ (3 / 4 : ℝ) * (i : ℝ) ^ (-2 : ℝ)) := by
@@ -5756,7 +5752,7 @@ lemma dirichlet_L_character_endpoint_firstOrder_tail_norm_le_of_primeLog_prefix_
             rw [← Complex.ofReal_mul, inv_mul_cancel₀ hiLog]
             simp
           simp only [weight, a, logTerm, hiPrime, hiPrime.pos, and_self,
-            if_true, smul_eq_mul]
+            ite_true, smul_eq_mul]
           rw [← mul_assoc, hinv, one_mul]
         · simp [a, hiPrime]
       _ = ((Finset.Ioc M K).filter Nat.Prime).sum endpoint := by
@@ -6093,7 +6089,7 @@ theorem dirichlet_L_nontrivial_character_endpoint_eulerPrefix_norm_bounded
     have hden :
         1 - χ p * (p : ℂ) ^ (-((1 : ℕ) : ℂ)) ≠ 0 :=
       by
-        simpa only [Nat.cast_one] using
+        simpa only [Nat.cast_one, Complex.ofReal_one] using
           dirichlet_L_character_endpointRegion_eulerDenominator_ne_zero
             χ le_rfl p hpPrime
     change (1 - χ p * (p : ℂ) ^ (-((1 : ℕ) : ℂ)))⁻¹ =
@@ -7321,7 +7317,7 @@ theorem dirichlet_L_goodPrimeEvenCharacterEndpointComplexTail_tendsto
           (p : ℂ) ^ (-((1 : ℕ) : ℂ)))⁻¹)
       Filter.atTop
       (nhds (goodPrimeEvenCharacterDirichletEndpointComplexTailFactor L N)) := by
-  letI : NeZero (goodPrimeEvenDirichletModulus L 1) :=
+  let : NeZero (goodPrimeEvenDirichletModulus L 1) :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos L 1)⟩
   simpa [goodPrimeEvenCharacterDirichletEndpointComplexTailFactor] using
     dirichlet_L_nontrivial_character_endpoint_complexTail_tendsto
@@ -7383,7 +7379,7 @@ theorem dirichlet_L_goodPrimeEvenCharacterEndpointInverseProductTendsTo
             (1 - goodPrimeEvenDirichletCharacter L 1 p *
               (p : ℂ) ^ (-((1 : ℕ) : ℂ)))⁻¹) := by
       rw [← rationalPrimesUpTo_sdiff_map_val_eq_primesBelow_sdiff N M]
-      simp [Finset.prod_map, rationalPrimeValEmbedding]
+      simp [Finset.prod_map, rationalPrimeValEmbedding_apply]
     have hre := congrArg Complex.re hcast
     rw [Complex.ofReal_re] at hre
     exact (hre.trans (congrArg Complex.re hmap)).symm
@@ -7442,7 +7438,7 @@ lemma goodPrimeOddEulerCoreInverseProductTendsTo_of_core
       ((Finset.Icc 1 (s - 1)).prod P) := by
   unfold goodPrimeOddEulerCoreInverseProductTendsTo
   unfold goodPrimeEulerCoreInverseProductTendsTo at hP
-  exact tendsto_finset_prod (Finset.Icc 1 (s - 1)) hP
+  exact tendsto_finsetProd (Finset.Icc 1 (s - 1)) hP
 
 lemma massPartialPrimeInverseProduct_pos
     (L : PositiveDefiniteIntegralLattice n) (N : ℕ) :

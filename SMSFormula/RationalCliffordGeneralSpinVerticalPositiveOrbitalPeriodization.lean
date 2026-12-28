@@ -22,8 +22,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-- Integrating a measurable ambient function against the descended raw Spin
 orbital kernel gives a measurable function of the positive idèle. -/

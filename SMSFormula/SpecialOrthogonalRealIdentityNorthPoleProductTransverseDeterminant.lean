@@ -11,6 +11,8 @@ block diagonal after left trivialization, while its full determinant is
 already known from the radial-cone calculation.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator
 
 noncomputable section
@@ -226,7 +228,7 @@ theorem
   have hentry := congrArg
     (fun M : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ =>
       M (Fin.last n) (Fin.last n)) hskew
-  simp only [Matrix.transpose_apply, neg_apply] at hentry
+  simp only [Matrix.transpose_apply, Matrix.neg_apply] at hentry
   linarith
 
 /-- On nonfinal inputs, the final output of the half-cone derivative

@@ -80,7 +80,7 @@ theorem
     Measurable
       (identitySpecialOrthogonalNorthPoleProductMeasurableSquareTransition
         n) := by
-  letI : OpensMeasurableSpace
+  let : OpensMeasurableSpace
       (identitySpecialOrthogonalNorthPoleProductHigherChartSourceSet n) :=
     Subtype.opensMeasurableSpace _
   apply
@@ -93,7 +93,7 @@ theorem
         identitySpecialOrthogonalNorthPoleProductHigherChartSourceSet n =>
         identitySpecialOrthogonalNorthPoleProductTransitionSquareMap n z.1) :=
     (contDiffOn_identitySpecialOrthogonalNorthPoleProductTransitionSquareMap
-      n).continuousOn.restrict
+      n).continuousOn.domRestrict
   exact hcontinuous.measurable
 
 /-- On the exact source, the ambient `fderiv` of the square transition is the
@@ -225,12 +225,8 @@ theorem
           Measure.map f (μ.withDensity J) :=
         Measure.map_congr
           ((withDensity_absolutelyContinuous μ J).ae_eq hfmeq)
-      _ = ν := by
-        simpa [μ, ν, f, J,
-          identitySpecialOrthogonalNorthPoleProductTransitionSquareJacobian]
-          using
-            map_withDensity_identitySpecialOrthogonalNorthPoleProductTransitionSquareMap
-              n
+      _ = ν :=
+        map_withDensity_identitySpecialOrthogonalNorthPoleProductTransitionSquareMap n
   have hcocycle : source =ᵐ[μ] (target ∘ fm) * J := by
     filter_upwards [
       identitySpecialOrthogonalNorthPoleProductAmbientDensityCocycle_ae n,

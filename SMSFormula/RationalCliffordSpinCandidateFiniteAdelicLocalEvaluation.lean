@@ -142,7 +142,7 @@ theorem finiteAdelicCliffordSpinCandidateHeightOneComponentsHom_injective :
     Function.Injective
       V.finiteAdelicCliffordSpinCandidateHeightOneComponentsHom := by
   intro x y hxy
-  ext a v
+  ext a v : 2
   let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
   apply e.injective
   have hv := congrFun hxy v

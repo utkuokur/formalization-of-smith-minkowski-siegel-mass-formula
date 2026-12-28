@@ -19,8 +19,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 abbrev CliffordGeneralSpinClosedCoordinateSpace
     (A : Type*) [CommRing A] [Algebra ℚ A] :=
@@ -130,9 +128,8 @@ theorem range_cliffordGeneralSpinClosedCoordinateMap
         mul_reverse_eq := hz.2.2.2.1
         vectorGraph := by
           intro i
-          simpa [u, x, y] using hz.2.2.2.2 i }
+          exact hz.2.2.2.2 i }
     refine ⟨g, ?_⟩
-    change V.cliffordGeneralSpinClosedCoordinateMap A g = z
     apply Prod.ext
     · apply Prod.ext
       · apply Prod.ext
@@ -174,9 +171,9 @@ theorem CliffordCoordinatewiseContinuous.mul
     V.CliffordCoordinatewiseContinuous A (fun x => f x * g x) := by
   intro u
   simp_rw [V.cliffordCoordinateBaseChangeBasis_repr_mul]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro s _
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro t _
   exact ((hf s).mul (hg t)).mul continuous_const
 
@@ -190,7 +187,7 @@ theorem CliffordCoordinatewiseContinuous.involute
       (fun x => V.cliffordCoordinateBaseChangeInvolute A (f x)) := by
   intro u
   simp_rw [V.cliffordCoordinateBaseChangeBasis_repr_involute]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro s _
   exact (hf s).mul continuous_const
 
@@ -204,7 +201,7 @@ theorem CliffordCoordinatewiseContinuous.reverse
       (fun x => V.cliffordCoordinateBaseChangeReverse A (f x)) := by
   intro u
   simp_rw [V.cliffordCoordinateBaseChangeBasis_repr_reverse]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro s _
   exact (hf s).mul continuous_const
 
@@ -220,7 +217,7 @@ theorem isClosed_eq_of_cliffordCoordinatewiseContinuous
       ⋂ u, {x | (V.cliffordCoordinateBaseChangeBasis A).repr (f x) u =
         (V.cliffordCoordinateBaseChangeBasis A).repr (g x) u} by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     constructor
     · intro h u
       rw [h]
@@ -273,8 +270,8 @@ theorem cliffordCoordinatewiseContinuous_closedCoordinateVectorGraph
       (fun z : V.CliffordGeneralSpinClosedCoordinateSpace A =>
         ∑ j, z.2.1.1.1 j i • V.cliffordCoordinateBaseChangeVector A j) := by
   intro u
-  simp_rw [map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
-  apply continuous_finset_sum
+  simp_rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+  apply continuous_finsetSum
   intro j _
   simp only [map_smul, Finsupp.smul_apply, smul_eq_mul]
   have hm : Continuous (fun z : V.CliffordGeneralSpinClosedCoordinateSpace A =>
@@ -400,7 +397,7 @@ theorem cliffordGeneralSpinClosedCoordinateMap_isClosedEmbedding
 
 noncomputable instance realCliffordGeneralSpinGroupLocallyCompactSpace :
     LocallyCompactSpace V.RealCliffordGeneralSpinGroup := by
-  letI : LocallyCompactSpace (V.specialOrthogonalMatrixGroup ℝ) := by
+  let : LocallyCompactSpace (V.specialOrthogonalMatrixGroup ℝ) := by
     change LocallyCompactSpace
       (PositiveDefiniteIntegralLattice.specialFormPreservingMatrixSubgroup V.realFormMatrix)
     exact V.realSpecialOrthogonalGroupLocallyCompactSpace
@@ -410,7 +407,7 @@ noncomputable instance realCliffordGeneralSpinGroupLocallyCompactSpace :
 noncomputable instance padicCliffordGeneralSpinGroupLocallyCompactSpace
     (p : ℕ) [Fact p.Prime] :
     LocallyCompactSpace (V.PadicCliffordGeneralSpinGroup p) := by
-  letI : LocallyCompactSpace (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+  let : LocallyCompactSpace (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalGroup_locallyCompact
       p n V.pairingMatrix V.form_det_ne_zero
   exact (V.cliffordGeneralSpinClosedCoordinateMap_isClosedEmbedding ℚ_[p])

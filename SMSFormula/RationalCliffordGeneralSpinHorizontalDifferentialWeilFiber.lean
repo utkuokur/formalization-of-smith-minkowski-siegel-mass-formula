@@ -97,7 +97,7 @@ theorem horizontalFiberHaarMeasure_eq_smul_differentialWeilFiberMeasure
         V.horizontalDifferentialWeilFiberMeasure z := by
   rw [horizontalFiberHaarMeasure, horizontalDifferentialWeilFiberMeasure,
     rationalIdeleClassHaarMeasure_eq_smul_differentialWeilQuotient,
-    Measure.map_smul]
+    Measure.map_smul _ (V.measurable_rationalIdeleClassOrbitMap z).aemeasurable]
 
 end RationalQuadraticSpaceMatrix
 
@@ -123,7 +123,7 @@ noncomputable def horizontalDifferentialWeilFiberKernelAtSO
   let κ := L.horizontalFiberHaarKernelAtSO inst
   ⟨fun q => a⁻¹ • κ q, by
     refine Measure.measurable_of_measurable_coe _ fun A hA => ?_
-    simp_rw [Measure.smul_apply, Measure.nnreal_smul_coe_apply]
+    simp_rw [smul_apply, Measure.nnreal_smul_coe_apply]
     exact measurable_const.mul (κ.measurable_coe hA)⟩
 
 @[simp]
@@ -220,7 +220,7 @@ theorem horizontalSOFiberHaarBoundMeasure_eq_smul_differentialWeil
     horizontalDifferentialWeilSOFiberBoundMeasure,
     Measure.bind_apply hA
       (L.horizontalFiberHaarKernelAtSO inst).measurable.aemeasurable,
-    Measure.smul_apply,
+    smul_apply,
     Measure.bind_apply hA
       (L.horizontalDifferentialWeilFiberKernelAtSO inst).measurable.aemeasurable]
   change
@@ -228,7 +228,7 @@ theorem horizontalSOFiberHaarBoundMeasure_eq_smul_differentialWeil
       (rationalIdeleClassHaarToDifferentialWeilScalar : ℝ≥0∞) *
         ∫⁻ q, L.horizontalDifferentialWeilFiberKernelAtSO inst q A ∂μSO
   simp_rw [L.horizontalFiberHaarKernelAtSO_eq_smul_differentialWeil inst,
-    Measure.smul_apply]
+    smul_apply]
   change
     (∫⁻ q,
       (rationalIdeleClassHaarToDifferentialWeilScalar : ℝ≥0∞) *

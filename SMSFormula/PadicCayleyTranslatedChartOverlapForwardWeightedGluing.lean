@@ -15,6 +15,8 @@ change-of-variables statement without transporting back to overlap subtypes or
 gluing the finite differential Haar measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -22,7 +24,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 
@@ -121,7 +123,7 @@ theorem
       (Matrix.skewAdjointPadicCoordinateMeasure F p).restrict
         (skewAdjointPadicCayleyTranslatedSourceOverlapAmbientSet
           p n F hF d c) := by
-  letI :
+  let :
       Countable
         (skewAdjointPadicCayleyTranslatedSourceOverlapCertifiedDisjointSourceBallSet
           p n F hF c d) :=

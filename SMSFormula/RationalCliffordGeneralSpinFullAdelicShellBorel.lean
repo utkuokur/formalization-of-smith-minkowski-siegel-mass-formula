@@ -101,10 +101,10 @@ theorem map_borel_fullAdelicNonisotropicLastShellQuotientMap_eq
         (W.fullAdelicNonisotropicLastShellQuotientMap a ha)
         (borel (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha)) =
       borel (W.nonisotropicLastQuadraticShell a ha RationalAdele) := by
-  letI : T2Space
+  let : T2Space
       (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellBorelQuotientT2Space a ha
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellBorelQuotientSecondCountable a ha
   let G := (W.nonisotropicLastExtension a ha)
@@ -189,6 +189,6 @@ theorem fullAdelicNonisotropicLastShellQuotientMeasurableEquiv_mk
         (QuotientGroup.mk g) =
       CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap
         W a ha RationalAdele g := by
-  simp [fullAdelicNonisotropicLastShellQuotientMeasurableEquiv]
+  rfl
 
 end RationalQuadraticSpaceMatrix

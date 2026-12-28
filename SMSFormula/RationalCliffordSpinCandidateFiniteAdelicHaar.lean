@@ -29,8 +29,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 2000000
 
 local instance finiteAdelicSpinHaarPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -148,7 +146,7 @@ theorem
     Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateCoherentGenuineAdmissiblePrincipalBlockMeasure
         S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure_isHaarMeasure
@@ -165,7 +163,7 @@ theorem
         (V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockCylinderMeasure
           S))
     infer_instance
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockMeasure
         S) := hraw
   rw [
@@ -182,9 +180,9 @@ noncomputable instance
     finiteAdelicCliffordSpinCandidateGroupSecondCountableTopology
     (V : RationalQuadraticSpaceMatrix n) :
     SecondCountableTopology V.FiniteAdelicCliffordSpinCandidateGroup := by
-  letI : SecondCountableTopology (Finset (Fin n) → RationalFiniteAdele) :=
+  let : SecondCountableTopology (Finset (Fin n) → RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact
@@ -211,9 +209,9 @@ instance finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isLocallyFinite
     (V.isOpen_finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlock)
     (V.exists_mem_finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlock) ?_
   intro S
-  letI : LocallyCompactSpace (V.FiniteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlock S) :=
+  let : LocallyCompactSpace (V.FiniteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlock S) :=
     V.finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockLocallyCompactSpace S
-  letI := haar_comap_genuineBlock V S
+  let := haar_comap_genuineBlock V S
   exact inferInstanceAs (IsLocallyFiniteMeasure (V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure.comap
     (Subtype.val : V.FiniteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlock S → _)))
 
@@ -233,7 +231,7 @@ theorem finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isLocallyFinite
   refine
@@ -257,9 +255,9 @@ instance finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
 theorem finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_regular
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.Regular V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : RegularSpace V.FiniteAdelicCliffordSpinCandidateGroup :=
+  let : RegularSpace V.FiniteAdelicCliffordSpinCandidateGroup :=
     IsTopologicalGroup.regularSpace V.FiniteAdelicCliffordSpinCandidateGroup
-  letI : TopologicalSpace.PseudoMetrizableSpace
+  let : TopologicalSpace.PseudoMetrizableSpace
       V.FiniteAdelicCliffordSpinCandidateGroup :=
     TopologicalSpace.PseudoMetrizableSpace.of_regularSpace_secondCountableTopology
       V.FiniteAdelicCliffordSpinCandidateGroup

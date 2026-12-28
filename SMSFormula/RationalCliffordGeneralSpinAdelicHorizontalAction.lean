@@ -21,7 +21,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 200000
 
 /-- Central scalar points commute with every intrinsic general-Spin point. -/
 theorem cliffordGeneralSpin_scalar_commutes

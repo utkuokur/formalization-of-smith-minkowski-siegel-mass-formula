@@ -90,7 +90,8 @@ theorem tendsto_rationalGaussBoundaryRootFactor
     have hc : Tendsto (fun _ : ℝ ↦ (t⁻¹ : ℂ) * Complex.I)
         (𝓝[>] 0) (𝓝 ((t⁻¹ : ℂ) * Complex.I)) := tendsto_const_nhds
     have h := hrho.ofReal.sub hc
-    simpa [rationalGaussBoundaryParameter] using h
+    rw [Complex.ofReal_zero, zero_sub, ← neg_mul] at h
+    exact h
   have hbmem : (-(t⁻¹ : ℂ) * Complex.I) ∈ Complex.slitPlane := by
     right
     simp [ht]
@@ -99,7 +100,7 @@ theorem tendsto_rationalGaussBoundaryRootFactor
   have hroot := hb.cpow hhalf hbmem
   have hmul := hsqrt.ofReal.mul hroot
   rw [principalHalfPower_rationalBoundary ht] at hmul
-  simpa only [rationalGaussBoundaryRootFactor] using hmul
+  exact hmul
 
 /-- After determinant normalization, the complex matrix-theta identity says
 pointwise that the reciprocal boundary family is the direct boundary family
@@ -148,7 +149,6 @@ theorem polarDeterminant_mul_normalized_boundaryInvTheta_eq_rootFactor_mul_bound
     rw [htheta, complexShiftedMatrixThetaNormalization]
     simp only [Fintype.card_fin]
     field_simp [hbroot]
-    rw [mul_div_cancel_right₀ _ (pow_ne_zero n hbroot)]
   have hδ : 0 < δ :=
     rationalGaussDualRealScale_pos (by exact_mod_cast ht) hρ
   have hdetinv : C⁻¹.det = C.det⁻¹ := by

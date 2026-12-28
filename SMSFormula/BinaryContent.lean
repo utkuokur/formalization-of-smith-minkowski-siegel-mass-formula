@@ -61,7 +61,7 @@ private lemma binary_norm_matrix_congr
     (G U : Matrix (Fin 2) (Fin 2) R) (x : Fin 2 → R) :
     dotProduct (U.mulVec x) (G.mulVec (U.mulVec x)) =
       dotProduct x ((U.transpose * G * U).mulVec x) := by
-  simp only [dotProduct, mulVec, mul_apply, transpose_apply, Fin.sum_univ_two]
+  simp only [dotProduct, mulVec, Matrix.mul_apply, transpose_apply, Fin.sum_univ_two]
   ring
 
 /-- An actual invertible matrix congruence preserves divisibility of all norm values. -/

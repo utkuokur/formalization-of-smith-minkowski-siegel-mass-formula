@@ -11,6 +11,8 @@ image has Haar measure (Haar modulus of that derivative) times the ball's.
 Haar measures and Borel structures are supplied; no chart, section, baseline or
 normalization is chosen, and the modulus is not identified with |det|_p or
 with the closed density law. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice Metric
 open scoped Matrix.Norms.Operator Topology
@@ -22,13 +24,21 @@ variable {n : ℕ} (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0)
 local instance lastBallLowerSkewIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra (W.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance lastBallHigherSkewIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
+
+/- The same instance for the `specialOrthogonalMappedFormMatrix` spelling of the higher Lie
+algebra: instance search no longer unfolds that definition. -/
+local instance lastBallHigherSkewLiteralIsTopologicalAddGroup :
+    IsTopologicalAddGroup
+      (skewAdjointMatricesLieSubalgebra
+        ((W.nonisotropicLastExtension a ha).specialOrthogonalMappedFormMatrix ℚ_[p])) :=
+  Submodule.isTopologicalAddGroup _
 
 local instance lastBallPiIsUltrametricDist (ι : Type*) [Fintype ι] :
     IsUltrametricDist (ι → ℚ_[p]) := by
@@ -38,7 +48,6 @@ local instance lastBallPiIsUltrametricDist (ι : Type*) [Fintype ι] :
   exact (IsUltrametricDist.dist_triangle_max (f i) (g i) (h i)).trans
     (max_le_max (dist_le_pi_dist f g i) (dist_le_pi_dist g h i))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Source coordinates: the scalar-extended lower basis and the standard
 coordinate directions. -/
 def lastCayleyProductSourceCoordinates :
@@ -48,7 +57,6 @@ def lastCayleyProductSourceCoordinates :
   ((skewAdjointScalarExtensionFinBasis (K := ℚ_[p]) W.pairingMatrix).prod
     (Pi.basisFun ℚ_[p] (Fin n))).equivFun.toContinuousLinearEquiv
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Target coordinates: the scalar-extended higher basis. -/
 def lastCayleyProductTargetCoordinates :
     skewAdjointMatricesLieSubalgebra
@@ -129,7 +137,7 @@ theorem lastCayleyProduct_exists_measure_image_closedBall
     [μ.IsAddHaarMeasure]
     (ν : MeasureTheory.Measure (Fin (Module.finrank ℚ (skewAdjointMatricesLieSubalgebra
       (W.nonisotropicLastExtension a ha).pairingMatrix)) → ℚ_[p]))
-    [ν.IsAddHaarMeasure] [ν.IsAddLeftInvariant] :
+    [ν.IsAddHaarMeasure] :
     ∃ δ > 0, ∀ (x : Fin (Module.finrank ℚ (skewAdjointMatricesLieSubalgebra W.pairingMatrix)) ⊕ Fin n →
         ℚ_[p]) (ρ : ℝ), closedBall x ρ ⊆ ball (W.lastCayleyProductSourceCoordinates p (Y,0)) δ →
       W.lastCayleyProductCoordinateValue a ha p S z v '' closedBall x ρ =

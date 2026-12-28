@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 local instance horizontalDifferentialSOChartPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -175,25 +173,18 @@ def cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure
     V.padicCliffordSpinCandidateIdentityChartSourceMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
 
-set_option backward.isDefEq.respectTransparency false in
 instance cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure_sigmaFinite
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure S) := by
-  letI (v : {v // v ∈ S}) : SigmaFinite
+  let (v : {v // v ∈ S}) : SigmaFinite
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
     rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
   unfold cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure
@@ -211,14 +202,14 @@ def cliffordGeneralSpinHorizontalExceptionalSOChartToProduct
 theorem measurable_cliffordGeneralSpinHorizontalExceptionalSOChartToProduct
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (V.cliffordGeneralSpinHorizontalExceptionalSOChartToProduct S) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   have hchart : Measurable
       (fun x : (V.padicCliffordSpinCandidateIdentityChart
           (Rat.HeightOneSpectrum.primesEquiv v.1).1).source ↦
         V.cliffordSpinCandidateGroupToSpecialOrthogonal
           ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1] x) := by
-    simpa only [V.padicCliffordSpinCandidateIdentityChart_coe] using
+    simpa only [V.padicCliffordSpinCandidateIdentityChart_coe] using!
       (continuous_subtype_val.measurable.comp
         (V.padicCliffordSpinCandidateIdentityChart
           (Rat.HeightOneSpectrum.primesEquiv v.1).1
@@ -240,7 +231,7 @@ theorem measurableEmbedding_cliffordGeneralSpinHorizontalExceptionalSOChartToPro
         (V.padicCliffordSpinCandidateIdentityChart
           (Rat.HeightOneSpectrum.primesEquiv v.1).1
           |>.toHomeomorphSourceTarget.isOpenEmbedding)
-    simpa only [V.padicCliffordSpinCandidateIdentityChart_coe] using h
+    simpa only [V.padicCliffordSpinCandidateIdentityChart_coe] using! h
   exact (Topology.IsOpenEmbedding.piMap hlocal).measurableEmbedding
 
 /-- The literal product target occupied by the chosen Spin identity charts. -/
@@ -259,7 +250,6 @@ theorem measurableSet_cliffordGeneralSpinHorizontalExceptionalSOChartCarrier
   exact (V.padicCliffordSpinCandidateIdentityChart
     (Rat.HeightOneSpectrum.primesEquiv v.1).1).open_target.measurableSet
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The exceptional Spin chart product maps exactly to the restriction of the
 unrestricted differential `SO` product. -/
 theorem map_cliffordGeneralSpinHorizontalExceptionalSOChartToProduct
@@ -277,32 +267,42 @@ theorem map_cliffordGeneralSpinHorizontalExceptionalSOChartToProduct
   let μ := fun v : {v // v ∈ S} ↦
     V.padicCliffordSpinCandidateIdentityChartSourceMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
-    rw [V.map_padicCliffordSpinCandidateIdentityChartSourceMeasure_pointMap]
-    letI : SigmaFinite
-        (V.padicInvariantDifferentialGroupMeasure
-          (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
+  let (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
+    -- the `SO` measure retyped to the carrier of the chart target
+    let ν : Measure
+        (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]) :=
+      V.padicInvariantDifferentialGroupMeasure (Rat.HeightOneSpectrum.primesEquiv v.1).1
+    let : SigmaFinite ν :=
       PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
         (Rat.HeightOneSpectrum.primesEquiv v.1).1 n V.pairingMatrix
         V.form_symm V.form_det_ne_zero
+    have hmap : (μ v).map (f v) = ν.restrict
+        (V.padicCliffordSpinCandidateIdentityChart
+          (Rat.HeightOneSpectrum.primesEquiv v.1).1).target :=
+      V.map_padicCliffordSpinCandidateIdentityChartSourceMeasure_pointMap _
+    rw [hmap]
     infer_instance
   have hpi :
       (Measure.pi μ).map (fun x v ↦ f v (x v)) =
         Measure.pi fun v ↦ (μ v).map (f v) :=
     Measure.pi_map_pi fun v ↦ by
       have hchart : Measurable (f v) := by
-        simpa only [f, V.padicCliffordSpinCandidateIdentityChart_coe] using
+        simpa only [f, V.padicCliffordSpinCandidateIdentityChart_coe] using!
           (continuous_subtype_val.measurable.comp
             (V.padicCliffordSpinCandidateIdentityChart
               (Rat.HeightOneSpectrum.primesEquiv v.1).1
               |>.toHomeomorphSourceTarget.measurable))
       exact hchart.aemeasurable
-  simpa only [cliffordGeneralSpinHorizontalExceptionalSOChartToProduct,
-    cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure,
-    finiteAdelicSpecialOrthogonalExceptionalProductMeasure,
-    cliffordGeneralSpinHorizontalExceptionalSOChartCarrier,
-    V.map_padicCliffordSpinCandidateIdentityChartSourceMeasure_pointMap,
-    Measure.restrict_pi_pi, f, μ] using hpi
+  have hfactor : (fun v ↦ (μ v).map (f v)) = fun v : {v // v ∈ S} ↦
+      (V.heightOnePadicInvariantDifferentialGroupMeasure v.1).restrict
+        (V.padicCliffordSpinCandidateIdentityChart
+          (Rat.HeightOneSpectrum.primesEquiv v.1).1).target :=
+    funext fun v ↦ V.map_padicCliffordSpinCandidateIdentityChartSourceMeasure_pointMap _
+  exact hpi.trans ((congrArg Measure.pi hfactor).trans
+    (@Measure.restrict_pi_pi _ _ _ _
+      (fun v : {v // v ∈ S} ↦ V.heightOnePadicInvariantDifferentialGroupMeasure v.1)
+      (fun v ↦ V.heightOnePadicInvariantDifferentialGroupMeasure_isSigmaFinite v.1)
+      _).symm)
 
 /-! ## Finite-adelic assembly and its exact block weight -/
 
@@ -321,15 +321,15 @@ def cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure
   (V.cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure S).prod
     (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S)
 
-set_option backward.isDefEq.respectTransparency false in
 instance cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure_sigmaFinite
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite (V.cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure S) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
-  unfold cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure
-  infer_instance
+  exact Measure.prod.instSigmaFinite
+    (μ := V.cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure S)
+    (ν := V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S)
 
 /-- Assemble the finite `SO` chart source into the intrinsic finite-adelic
 carrier through the existing mixed and genuine principal blocks. -/
@@ -359,7 +359,31 @@ def cliffordGeneralSpinHorizontalFiniteSOChartCarrier
     Set V.FiniteAdelicSpecialOrthogonalGroup :=
   Set.range (V.cliffordGeneralSpinHorizontalFiniteSOChartToAmbient S)
 
-set_option backward.isDefEq.respectTransparency false in
+/-- The measure bookkeeping of the finite chart restriction, for abstract spaces: in the
+concrete goal every rewrite would walk the large measurable-space instances. -/
+private theorem map_restrict_smul_map_map_prod_chart
+    {X Y T M G A : Type*} {_ : MeasurableSpace X} {_ : MeasurableSpace Y}
+    {_ : MeasurableSpace T} {_ : MeasurableSpace M} {_ : MeasurableSpace G}
+    {_ : MeasurableSpace A} {c : ℝ≥0∞} {μchart : Measure X} {μE : Measure Y}
+    {μT : Measure T} {chart : X → Y} {mixed : Y × T → M} {g : M → G} {val : G → A}
+    {C : Set Y} (hE : SFinite μE) (hT : SFinite μT)
+    (hchart : Measurable chart) (hmixed : MeasurableEmbedding mixed)
+    (hg : MeasurableEmbedding g) (hval : Measurable val)
+    (hmap : Measure.map chart μchart = μE.restrict C) :
+    Measure.map val ((c • Measure.map g (Measure.map mixed (μE.prod μT))).restrict
+        (g '' (mixed '' (C ×ˢ Set.univ)))) =
+      c • Measure.map (val ∘ g ∘ mixed ∘ Prod.map chart id) (μchart.prod μT) := by
+  have hprod : (Measure.map chart μchart).prod μT =
+      Measure.map (Prod.map chart id) (μchart.prod μT) := by
+    rw [← Measure.map_prod_map _ _ hchart measurable_id, Measure.map_id]
+  rw [Measure.restrict_smul, Measure.map_smul _ hval.aemeasurable, hg.restrict_map,
+    hmixed.restrict_map, Set.preimage_image_eq _ hg.injective,
+    Set.preimage_image_eq _ hmixed.injective, ← Measure.restrict_prod_eq_prod_univ, ← hmap,
+    hprod, Measure.map_map hmixed.measurable (hchart.prodMap measurable_id),
+    Measure.map_map hg.measurable (hmixed.measurable.comp (hchart.prodMap measurable_id)),
+    Measure.map_map hval
+      (hg.measurable.comp (hmixed.measurable.comp (hchart.prodMap measurable_id)))]
+
 /-- The global finite-adelic differential `SO` Haar restriction contains the
 literal absolute `SO` block weight.  This coefficient is not part of the bare
 chart source measure and is not asserted to be one. -/
@@ -393,7 +417,7 @@ theorem
       intro v _
       simpa only [chart,
         cliffordGeneralSpinHorizontalExceptionalSOChartToProduct,
-        V.padicCliffordSpinCandidateIdentityChart_coe] using
+        V.padicCliffordSpinCandidateIdentityChart_coe] using!
         (V.padicCliffordSpinCandidateIdentityChart
           (Rat.HeightOneSpectrum.primesEquiv v.1).1).map_source (y v).2
     · intro hx
@@ -409,7 +433,7 @@ theorem
           ⟨x v, hx v (Set.mem_univ v)⟩
       simpa only [chart,
         cliffordGeneralSpinHorizontalExceptionalSOChartToProduct,
-        V.padicCliffordSpinCandidateIdentityChart_coe] using congrArg Subtype.val h
+        V.padicCliffordSpinCandidateIdentityChart_coe] using! congrArg Subtype.val h
   have hD : MeasurableSet D :=
     (V.measurableSet_cliffordGeneralSpinHorizontalExceptionalSOChartCarrier S).prod
       MeasurableSet.univ
@@ -418,30 +442,20 @@ theorem
   have hsource :
       V.finiteAdelicInvariantDifferentialGroupMeasure.comap val =
         V.finiteAdelicSpecialOrthogonalBlockWeight S •
-          Measure.map genuine.symm (Measure.map mixed (μE.prod μT)) := by
-    rw [V.finiteAdelicInvariantDifferentialGroupMeasure_comap_genuineBlock S]
-    unfold finiteAdelicSpecialOrthogonalCoherentGenuinePrincipalBlockMeasure
-      finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure
-      finiteAdelicSpecialOrthogonalMixedPrincipalBlockCylinderMeasure
-      finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-    simp_rw [Measure.map_smul]
-    rfl
+          Measure.map genuine.symm (Measure.map mixed (μE.prod μT)) :=
+    (V.finiteAdelicInvariantDifferentialGroupMeasure_comap_genuineBlock S).trans
+      (Measure.map_smul _ genuine.symm.measurable.aemeasurable)
   have hpreimage :
       val ⁻¹' (Set.range f) = genuine.symm '' (mixed '' D) := by
     ext x
     constructor
     · rintro ⟨z, hz⟩
-      have hx : x = genuine.symm (mixed (chart z.1, z.2)) :=
-        hval.injective hz.symm
-      rw [hx]
       exact ⟨mixed (chart z.1, z.2),
-        ⟨(chart z.1, z.2), ⟨hchart_range ▸ Set.mem_range_self z.1, trivial⟩, rfl⟩, rfl⟩
+        ⟨(chart z.1, z.2), ⟨(Set.ext_iff.mp hchart_range _).mp (Set.mem_range_self z.1),
+          trivial⟩, rfl⟩, hval.injective hz⟩
     · rintro ⟨y, ⟨d, hd, rfl⟩, rfl⟩
-      rcases (hchart_range.symm ▸ hd.1) with ⟨z, hz⟩
-      refine ⟨(z, d.2), ?_⟩
-      change val (genuine.symm (mixed (chart z, d.2))) =
-        val (genuine.symm (mixed d))
-      rw [hz]
+      obtain ⟨z, hz⟩ := (Set.ext_iff.mp hchart_range d.1).mpr hd.1
+      exact ⟨(z, d.2), congrArg (fun p => val (genuine.symm (mixed p))) (Prod.ext hz rfl)⟩
   have hchart : MeasurableEmbedding chart :=
     V.measurableEmbedding_cliffordGeneralSpinHorizontalExceptionalSOChartToProduct S
   have hf : MeasurableEmbedding f :=
@@ -451,81 +465,37 @@ theorem
   have hf_sub : Set.range f ⊆ B := by
     rintro _ ⟨x, rfl⟩
     exact ⟨_, rfl⟩
-  letI (v : {v // v ∈ S}) : SigmaFinite
-      (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
-        (Rat.HeightOneSpectrum.primesEquiv v.1).1) := by
-    let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
-    let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
-    rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
-    exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite μchart := by
-    unfold μchart cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure
-    infer_instance
   -- The instance search for `SFinite μT` tries topological instances on the
   -- infinite product first; give the finite-measure route directly.
-  haveI : SFinite μT :=
+  have : SFinite μT :=
     @MeasureTheory.instSFiniteOfSigmaFinite _ _ μT (IsFiniteMeasure.toSigmaFinite _)
-  have hprod :
-      (Measure.map chart μchart).prod μT =
-        Measure.map (Prod.map chart id) (μchart.prod μT) := by
-    have hid : Measure.map id μT = μT := Measure.map_id
-    calc
-      (Measure.map chart μchart).prod μT =
-          (Measure.map chart μchart).prod (Measure.map id μT) := by rw [hid]
-      _ = Measure.map (Prod.map chart id) (μchart.prod μT) :=
-        Measure.map_prod_map μchart μT hchart.measurable measurable_id
   change V.finiteAdelicInvariantDifferentialGroupMeasure.restrict (Set.range f) = _
   calc
     V.finiteAdelicInvariantDifferentialGroupMeasure.restrict (Set.range f) =
         (V.finiteAdelicInvariantDifferentialGroupMeasure.restrict B).restrict
-          (Set.range f) := by
-      rw [Measure.restrict_restrict hf_range]
-      congr 1
-      exact (Set.inter_eq_left.mpr hf_sub).symm
+          (Set.range f) :=
+      ((Measure.restrict_restrict hf_range).trans
+        (congrArg V.finiteAdelicInvariantDifferentialGroupMeasure.restrict
+          (Set.inter_eq_left.mpr hf_sub))).symm
     _ = (Measure.map val
           (V.finiteAdelicInvariantDifferentialGroupMeasure.comap val)).restrict
-            (Set.range f) := by
-      rw [hval.map_comap]
+            (Set.range f) :=
+      congrArg (fun ν => ν.restrict (Set.range f)) (hval.map_comap _).symm
     _ = Measure.map val
           ((V.finiteAdelicInvariantDifferentialGroupMeasure.comap val).restrict
-            (val ⁻¹' Set.range f)) := by
-      rw [hval.restrict_map]
+            (val ⁻¹' Set.range f)) :=
+      hval.restrict_map _ _
     _ = Measure.map val
         ((V.finiteAdelicSpecialOrthogonalBlockWeight S •
           Measure.map genuine.symm (Measure.map mixed (μE.prod μT))).restrict
             (genuine.symm '' (mixed '' D))) :=
       congrArg₂ (fun ν s => Measure.map val (ν.restrict s)) hsource hpreimage
     _ = V.finiteAdelicSpecialOrthogonalBlockWeight S •
-        Measure.map f (μchart.prod μT) := by
-      rw [Measure.restrict_smul, Measure.map_smul]
-      rw [genuine.symm.measurableEmbedding.restrict_map]
-      rw [mixed.measurableEmbedding.restrict_map]
-      rw [Set.preimage_image_eq _ genuine.symm.injective,
-        Set.preimage_image_eq _ mixed.injective]
-      rw [← Measure.restrict_prod_eq_prod_univ]
-      rw [← hmap_chart]
-      rw [hprod]
-      rw [Measure.map_map mixed.measurable
-        ((V.measurable_cliffordGeneralSpinHorizontalExceptionalSOChartToProduct S).prodMap
-          measurable_id)]
-      rw [Measure.map_map genuine.symm.measurable
-        (mixed.measurable.comp
-          ((V.measurable_cliffordGeneralSpinHorizontalExceptionalSOChartToProduct S).prodMap
-            measurable_id))]
-      rw [Measure.map_map continuous_subtype_val.measurable
-        (genuine.symm.measurable.comp
-          (mixed.measurable.comp
-            ((V.measurable_cliffordGeneralSpinHorizontalExceptionalSOChartToProduct S).prodMap
-              measurable_id)))]
+        Measure.map f (μchart.prod μT) :=
+      map_restrict_smul_map_map_prod_chart
+        (@MeasureTheory.instSFiniteOfSigmaFinite _ _ μE inferInstance) this
+        hchart.measurable mixed.measurableEmbedding genuine.symm.measurableEmbedding
+        hval.measurable hmap_chart
 
 /-! ## Real--finite and full-adelic SO chart -/
 
@@ -562,7 +532,7 @@ theorem measurable_cliffordGeneralSpinHorizontalFullSOChartToAmbient
   have hreal : Measurable
       (fun x : realChart.source ↦
         V.realCliffordSpinCandidateToSpecialOrthogonalHom x) := by
-    simpa only [realChart, V.realCliffordSpinCandidateIdentityChart_coe] using
+    simpa only [realChart, V.realCliffordSpinCandidateIdentityChart_coe] using!
       (continuous_subtype_val.measurable.comp
         realChart.toHomeomorphSourceTarget.measurable)
   exact
@@ -577,7 +547,25 @@ def cliffordGeneralSpinHorizontalFullSOChartCarrier
     Set V.FullAdelicSpecialOrthogonalGroup :=
   Set.range (V.cliffordGeneralSpinHorizontalFullSOChartToAmbient S)
 
-set_option backward.isDefEq.respectTransparency false in
+/-- The measure bookkeeping of the full chart restriction, for abstract spaces (see
+`map_restrict_smul_map_map_prod_chart`). -/
+private theorem restrict_map_prod_chart
+    {R F Rs Fs P : Type*} {_ : MeasurableSpace R} {_ : MeasurableSpace F}
+    {_ : MeasurableSpace Rs} {_ : MeasurableSpace Fs} {_ : MeasurableSpace P}
+    {c : ℝ≥0∞} {μR : Measure R} {μF : Measure F} {νR : Measure Rs} {νF : Measure Fs}
+    {realMap : Rs → R} {finiteMap : Fs → F} {e : R × F → P} {sR : Set R} {sF : Set F}
+    {t : Set P} (hμR : SFinite μR) (hμF : SFinite μF) (hνF : SFinite νF)
+    (he : MeasurableEmbedding e) (hreal : Measurable realMap)
+    (hfinite : Measurable finiteMap) (ht : t = e '' (sR ×ˢ sF))
+    (hrealMeasure : Measure.map realMap νR = μR.restrict sR)
+    (hfiniteMeasure : μF.restrict sF = c • Measure.map finiteMap νF) :
+    (Measure.map e (μR.prod μF)).restrict t =
+      c • Measure.map (e ∘ Prod.map realMap finiteMap) (νR.prod νF) := by
+  rw [ht, he.restrict_map, Set.preimage_image_eq _ he.injective, ← Measure.prod_restrict,
+    ← hrealMeasure, hfiniteMeasure, Measure.prod_smul_right,
+    Measure.map_smul _ he.measurable.aemeasurable, Measure.map_prod_map _ _ hreal hfinite,
+    Measure.map_map he.measurable (hreal.prodMap hfinite)]
+
 /-- Full-adelically, the chosen `SO` chart still carries exactly the absolute
 finite special-orthogonal block weight.  The real chart introduces no extra
 coefficient because its source measure was defined by inverse transport from
@@ -604,7 +592,7 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_restrict_horizontalSOChart
     have h := V.realCliffordSpinCandidateIdentityChart.open_target
       |>.isOpenEmbedding_subtypeVal.comp
         V.realCliffordSpinCandidateIdentityChart.toHomeomorphSourceTarget.isOpenEmbedding
-    simpa only [realMap, V.realCliffordSpinCandidateIdentityChart_coe] using
+    simpa only [realMap, V.realCliffordSpinCandidateIdentityChart_coe] using!
       h.measurableEmbedding
   have hfinite : MeasurableEmbedding finiteMap := by
     let chart := V.cliffordGeneralSpinHorizontalExceptionalSOChartToProduct S
@@ -633,7 +621,7 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_restrict_horizontalSOChart
         refine ⟨y, ?_⟩
         have hy := V.realCliffordSpinCandidateIdentityChart.toHomeomorphSourceTarget.apply_symm_apply
           ⟨x, hx⟩
-        simpa only [realMap, V.realCliffordSpinCandidateIdentityChart_coe] using
+        simpa only [realMap, V.realCliffordSpinCandidateIdentityChart_coe] using!
           congrArg Subtype.val hy
     rw [hrealRange]
     rfl
@@ -652,46 +640,24 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_restrict_horizontalSOChart
           Measure.map finiteMap
             (V.cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure S) := by
     exact V.finiteAdelicInvariantDifferentialGroupMeasure_restrict_horizontalSOChart S
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : MeasurableSpace
+  let : MeasurableSpace
       (PositiveDefiniteIntegralLattice.specialFormPreservingMatrixSubgroup
         (V.pairingMatrix.map (algebraMap ℚ ℝ))) :=
     V.realSpecialOrthogonalGroupMeasurableSpace_spinorNorm
-  letI : SFinite
-      (Measure.map finiteMap
-        (V.cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure S)) :=
-    inferInstance
-  let realSpinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe realSpinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
-    rw [realCliffordSpinCandidateIdentityChartSourceMeasure]
-    exact realSpinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  have hmapProd :
-      (Measure.map realMap V.realCliffordSpinCandidateIdentityChartSourceMeasure).prod
-          (Measure.map finiteMap
-            (V.cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure S)) =
-        Measure.map (Prod.map realMap finiteMap)
-          (V.realCliffordSpinCandidateIdentityChartSourceMeasure.prod
-            (V.cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure S)) :=
-    Measure.map_prod_map _ _ hreal.measurable hfinite.measurable
   change
     (Measure.map e.symm V.realFiniteInvariantDifferentialGroupMeasure).restrict
         (Set.range (V.cliffordGeneralSpinHorizontalFullSOChartToAmbient S)) = _
-  rw [hrange_full, e.symm.measurableEmbedding.restrict_map,
-    Set.preimage_image_eq _ e.symm.injective]
-  unfold realFiniteInvariantDifferentialGroupMeasure
-  rw [← Measure.prod_restrict]
-  rw [← hrealMeasure, hfiniteMeasure]
-  rw [Measure.prod_smul_right]
-  rw [Measure.map_smul]
-  rw [hmapProd]
-  rw [Measure.map_map e.symm.measurable hprod.measurable]
-  rfl
+  exact restrict_map_prod_chart
+    (@MeasureTheory.instSFiniteOfSigmaFinite _ _ _
+      ‹SigmaFinite V.realInvariantDifferentialGroupMeasure›)
+    (@MeasureTheory.instSFiniteOfSigmaFinite _ _ _
+      V.finiteAdelicInvariantDifferentialGroupMeasure_isSigmaFinite)
+    (@MeasureTheory.instSFiniteOfSigmaFinite _ _ _
+      (V.cliffordGeneralSpinHorizontalFiniteSOChartSourceMeasure_sigmaFinite S))
+    e.symm.measurableEmbedding hreal.measurable hfinite.measurable hrange_full hrealMeasure
+    hfiniteMeasure
 
 end RationalQuadraticSpaceMatrix

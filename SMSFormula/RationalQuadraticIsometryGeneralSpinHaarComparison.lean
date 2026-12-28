@@ -36,7 +36,7 @@ theorem map_blockToAmbientFullAdelicGeneralSpinHorizontalGroupMeasure_isHaarMeas
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure)) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       ((P.blockSpace hx)
         |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure) :=
     (P.blockSpace hx)
@@ -74,13 +74,13 @@ noncomputable def blockToAmbientFullAdelicGeneralSpinHorizontalHaarScalar
 theorem blockToAmbientFullAdelicGeneralSpinHorizontalHaarScalar_pos
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     0 < P.blockToAmbientFullAdelicGeneralSpinHorizontalHaarScalar hx := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure)) :=
     P.map_blockToAmbientFullAdelicGeneralSpinHorizontalGroupMeasure_isHaarMeasure hx
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   unfold blockToAmbientFullAdelicGeneralSpinHorizontalHaarScalar
@@ -96,24 +96,24 @@ theorem map_blockToAmbientFullAdelicGeneralSpinHorizontalGroupMeasure_eq_smul
           |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure) =
       P.blockToAmbientFullAdelicGeneralSpinHorizontalHaarScalar hx •
         V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure)) :=
     P.map_blockToAmbientFullAdelicGeneralSpinHorizontalGroupMeasure_isHaarMeasure hx
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
-  letI : IsFiniteMeasureOnCompacts
+  let : IsFiniteMeasureOnCompacts
       (Measure.map
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure)) := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (Measure.map
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)

@@ -21,8 +21,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 local instance positivePeriodizationAmbientAction :
     MulAction positiveRationalAdeleUnitsSubgroup
@@ -32,7 +30,7 @@ local instance positivePeriodizationAmbientAction :
 local instance positivePeriodizationDiagonalAction :
     MulAction positiveRationalIdeleDiagonalSubgroup
       positiveRationalAdeleUnitsSubgroup :=
-  Subgroup.instMulAction
+  inferInstance
 
 /-- The positive-idèle class map is injective on the folded positive
 fundamental domain. -/
@@ -59,7 +57,7 @@ theorem positiveRationalIdeleToIdeleClassHom_injOn_fundamentalDomain :
           congrArg rationalIdeleClassQuotientMap hby.symm
         _ = rationalIdeleClassQuotientMap b := by
           have hnormalize : rationalIdelePositiveNormalize b =
-              rationalIdeleNegativeOne * b := if_neg hb.2
+              rationalIdeleNegativeOne * b := ite_eq_right hb.2
           rw [← hnormalize]
           exact rationalIdeleClassQuotientMap_positiveNormalize b
     have hxb : (x : RationalAdeleˣ) = b :=
@@ -75,7 +73,7 @@ theorem positiveRationalIdeleToIdeleClassHom_injOn_fundamentalDomain :
           congrArg rationalIdeleClassQuotientMap hax.symm
         _ = rationalIdeleClassQuotientMap a := by
           have hnormalize : rationalIdelePositiveNormalize a =
-              rationalIdeleNegativeOne * a := if_neg ha.2
+              rationalIdeleNegativeOne * a := ite_eq_right ha.2
           rw [← hnormalize]
           exact rationalIdeleClassQuotientMap_positiveNormalize a
     have hay : a = (y : RationalAdeleˣ) :=
@@ -94,7 +92,7 @@ theorem positiveRationalIdeleToIdeleClassHom_injOn_fundamentalDomain :
           congrArg rationalIdeleClassQuotientMap hax.symm
         _ = rationalIdeleClassQuotientMap a := by
           have hnormalize : rationalIdelePositiveNormalize a =
-              rationalIdeleNegativeOne * a := if_neg ha.2
+              rationalIdeleNegativeOne * a := ite_eq_right ha.2
           rw [← hnormalize]
           exact rationalIdeleClassQuotientMap_positiveNormalize a
     have hyb : rationalIdeleClassQuotientMap (y : RationalAdeleˣ) =
@@ -105,7 +103,7 @@ theorem positiveRationalIdeleToIdeleClassHom_injOn_fundamentalDomain :
           congrArg rationalIdeleClassQuotientMap hby.symm
         _ = rationalIdeleClassQuotientMap b := by
           have hnormalize : rationalIdelePositiveNormalize b =
-              rationalIdeleNegativeOne * b := if_neg hb.2
+              rationalIdeleNegativeOne * b := ite_eq_right hb.2
           rw [← hnormalize]
           exact rationalIdeleClassQuotientMap_positiveNormalize b
     have hab : a = b :=
@@ -196,7 +194,7 @@ theorem existsUnique_positiveRationalIdeleDiagonal_mul_mem_fundamentalDomain
 noncomputable instance
     positiveRationalIdeleDifferentialHaarMeasure_isMulLeftInvariant :
     Measure.IsMulLeftInvariant positiveRationalIdeleDifferentialHaarMeasure := by
-  letI : Measure.IsMulLeftInvariant rationalIdeleDifferentialHaarMeasure :=
+  let : Measure.IsMulLeftInvariant rationalIdeleDifferentialHaarMeasure :=
     rationalIdeleDifferentialHaarMeasure_isHaarMeasure.toIsMulLeftInvariant
   exact subgroup_comap_measure_isMulLeftInvariant_of_subtype_mspace
     positiveRationalAdeleUnitsSubgroup rfl
@@ -204,7 +202,7 @@ noncomputable instance
 
 local instance positiveRationalIdeleDiagonalCountable :
     Countable positiveRationalIdeleDiagonalSubgroup := by
-  letI : Countable positiveRationalUnitsSubgroup :=
+  let : Countable positiveRationalUnitsSubgroup :=
     Function.Injective.countable
       (f := fun q : positiveRationalUnitsSubgroup => ((q : ℚˣ) : ℚ)) (by
         intro q r hqr
@@ -242,7 +240,7 @@ theorem lintegral_positiveRationalIdele_tsum_diagonal_eq
         positiveRationalIdeleMeasurableFundamentalDomainSubtype) =
       ∫⁻ a : positiveRationalAdeleUnitsSubgroup, f a
         ∂positiveRationalIdeleDifferentialHaarMeasure := by
-  simpa only [leftPeriodize, leftPreperiodize] using
+  exact
     (lintegral_restrict_leftPeriodize_eq_lintegral_of_isFundamentalDomain
       positiveRationalIdeleDiagonalSubgroup hf
       positiveRationalIdeleDifferentialHaar_isFundamentalDomain)

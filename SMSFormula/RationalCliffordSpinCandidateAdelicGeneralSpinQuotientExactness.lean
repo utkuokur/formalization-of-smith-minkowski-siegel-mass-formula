@@ -97,8 +97,6 @@ end RationalQuadraticSpaceMatrix
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 300000
 
 /-- For a positive-definite lattice form in rank at least three, the image
 of the represented Spin quotient inside the intrinsic general-Spin quotient

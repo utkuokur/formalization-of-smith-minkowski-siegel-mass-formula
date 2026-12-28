@@ -1,6 +1,7 @@
 import SMSFormula.RationalQuadraticIsometryGeneralSpinHorizontalQuotientMeasureTransport
 import SMSFormula.RationalCliffordGeneralSpinFullAdelicShellRationalThetaOrbitEquiv
 import SMSFormula.MeasureMapTransport
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # Transport of a rational shell theta density to the ambient quotient
@@ -74,7 +75,7 @@ theorem measurable_fullAdelicCliffordGeneralSpinRationalShellTheta
     (hPhi : Measurable Phi) :
     Measurable (V.fullAdelicCliffordGeneralSpinRationalShellTheta x Phi) := by
   unfold fullAdelicCliffordGeneralSpinRationalShellTheta
-  exact Measurable.ennreal_tsum fun y ↦
+  exact Measurable.tsum fun y ↦
     V.measurable_fullAdelicCliffordGeneralSpinRationalVectorThetaSummand
       Phi hPhi y.1
 

@@ -216,7 +216,9 @@ theorem finiteQuadraticGaussAnnihilatorLocus_subset_denominatorDilation
   intro i _hi
   refine ⟨⟨algebraMap ℚ RationalFiniteAdele
       ((L.finiteQuadraticGaussDenominatorDilation t : ℚ)⁻¹) * z i, ?_⟩, ?_⟩
-  · simpa [hqden] using hzinv i
+  · have h := hzinv i
+    rw [hqden] at h
+    exact h
   · change L.finiteQuadraticGaussDenominatorDilation t •
         (algebraMap ℚ RationalFiniteAdele
           ((L.finiteQuadraticGaussDenominatorDilation t : ℚ)⁻¹) * z i) = z i

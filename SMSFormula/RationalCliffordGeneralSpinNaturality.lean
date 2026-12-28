@@ -23,8 +23,6 @@ variable [CommRing C] [Algebra ℚ C]
 
 namespace CliffordGeneralSpinIntrinsicPoint
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- Scalar extension carries scalar Clifford elements to scalar Clifford
 elements. -/

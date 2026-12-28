@@ -84,12 +84,11 @@ theorem specialOrthogonalMatrixGroupIsometryEquiv_toMatrix'
     LinearMap.toMatrix'
         (V.specialOrthogonalMatrixGroupIsometryEquiv K g).toLinearEquiv.toLinearMap =
       g.1.1.1 := by
-  letI : Invertible (2 : K) := rationalAlgebraInvertibleTwo K
+  let : Invertible (2 : K) := rationalAlgebraInvertibleTwo K
   simp only [specialOrthogonalMatrixGroupIsometryEquiv]
   change LinearMap.toMatrix' (Matrix.toLin' g.1.1.1) = g.1.1.1
   exact LinearMap.toMatrix'_toLin' _
 
-set_option maxHeartbeats 800000 in
 /-- Every special-orthogonal coordinate point over a characteristic-zero
 field lifts after a finite faithfully-flat quadratic-root tower.  The final
 equality is an equality of complete coordinate algebra maps, not only of
@@ -135,7 +134,6 @@ theorem exists_fppfLift_of_specialOrthogonalCoordinatePoint
   change lift.base (M.1 i j) = lift.base (F (V.specialOrthogonalCoordinate i j))
   rfl
 
-set_option maxHeartbeats 800000 in
 /-- The map on prime spectra induced by the affine candidate coordinate map
 is surjective. -/
 theorem specialOrthogonalToCliffordSpinCandidateCoordinateRingHom_comap_surjective :
@@ -144,12 +142,12 @@ theorem specialOrthogonalToCliffordSpinCandidateCoordinateRingHom_comap_surjecti
   intro p
   let P : Ideal V.specialOrthogonalCoordinateRing := p.asIdeal
   let K := P.ResidueField
-  letI : Field K := inferInstance
+  let : Field K := inferInstance
   have hchar : CharZero K := by
-    letI : Algebra ℚ K := inferInstance
+    let : Algebra ℚ K := inferInstance
     exact algebraRat.charZero K
-  letI : CharZero K := hchar
-  letI : Algebra ℚ K := DivisionRing.toRatAlgebra
+  let : CharZero K := hchar
+  let : Algebra ℚ K := DivisionRing.toRatAlgebra
   let F : V.specialOrthogonalCoordinateRing →ₐ[ℚ] K :=
     { toRingHom := algebraMap V.specialOrthogonalCoordinateRing K
       commutes' := by

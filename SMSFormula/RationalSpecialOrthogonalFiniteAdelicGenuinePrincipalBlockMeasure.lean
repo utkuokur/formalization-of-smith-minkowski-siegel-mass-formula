@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 local instance genuinePrincipalBlockMeasurePrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -174,7 +172,8 @@ theorem
   rw [Measure.map_apply
     (V.finiteAdelicSpecialOrthogonalGenuinePrincipalBlockHomeomorph
       ∅).symm.measurable MeasurableSet.univ]
-  simp
+  exact
+    V.finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure_empty_univ
 
 /-- Scalar multiplication preserves the left invariance of the unscaled
 direct mixed-block cylinder. -/
@@ -185,7 +184,7 @@ instance
     Measure.IsMulLeftInvariant
       (V.finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure
         S) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockCylinderMeasure S) :=
     finiteAdelicSpecialOrthogonalMixedPrincipalBlockCylinderMeasure_isMulLeftInvariant
       V S
@@ -193,7 +192,7 @@ instance
     finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure
   constructor
   intro g
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ (measurable_const_mul g).aemeasurable]
   rw [Measure.IsMulLeftInvariant.map_mul_left_eq_self g]
 
 /-- The transported measure is left invariant on the genuine principal
@@ -205,7 +204,7 @@ instance
     Measure.IsMulLeftInvariant
       (V.finiteAdelicSpecialOrthogonalCoherentGenuinePrincipalBlockMeasure
         S) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure
         S) :=
     finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure_isMulLeftInvariant

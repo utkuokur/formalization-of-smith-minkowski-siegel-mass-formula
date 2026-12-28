@@ -20,7 +20,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 variable {n : ℕ}
 
@@ -126,7 +125,7 @@ noncomputable instance
     Measure.IsHaarMeasure
       (W.finiteAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
         a ha) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   let e :=

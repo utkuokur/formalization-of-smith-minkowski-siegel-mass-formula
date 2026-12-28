@@ -94,7 +94,7 @@ theorem integral_realPart_mul_finitePart (G : (Fin n → ℝ) → ℂ) (H : (Fin
     ∫ x, G (rationalAdeleVectorRealPart n x) * H (rationalAdeleVectorFinitePart n x)
         ∂rationalAdeleCoordinateAddHaarMeasure n =
       (∫ y, G y) * ∫ w, H w ∂rationalFiniteAdeleCoordinateAddHaarMeasure n := by
-  letI : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
+  let : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
   have hp := measurePreserving_rationalAdeleVectorRealFiniteSplit n

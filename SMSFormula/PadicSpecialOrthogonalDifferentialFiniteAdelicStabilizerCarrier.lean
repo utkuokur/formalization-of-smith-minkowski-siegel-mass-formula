@@ -294,7 +294,7 @@ noncomputable def
   let go : L.ConcreteFiniteAdelicOrthogonalGroup :=
     ⟨Uf, hform⟩
   have hdet : Uf.1.det = 1 := by
-    ext v
+    ext v : 1
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
         (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦
@@ -687,7 +687,7 @@ noncomputable def
   let go : L.ConcreteFiniteAdelicOrthogonalGroup :=
     ⟨Uf, hform⟩
   have hdet : Uf.1.det = 1 := by
-    ext v
+    ext v : 1
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
         (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦
@@ -795,7 +795,7 @@ theorem
   apply Subtype.ext
   apply Subtype.ext
   apply Units.ext
-  ext i j v
+  ext i j v : 2
   let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
     RestrictedProduct.evalRingHom
       (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦

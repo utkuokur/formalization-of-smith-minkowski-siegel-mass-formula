@@ -31,7 +31,7 @@ theorem card_zmodPowOne : (Fintype.card (ZMod (p ^ 1)) : ℤ) = p := by
 theorem toZModPow_one_ne_zero {z : ℤ_[p]} (hz : ‖(z : ℚ_[p])‖ = 1) : toZModPow 1 z ≠ 0 := by
   intro h
   have := (toZModPow_eq_zero_iff z 1).mp h
-  rw [PadicInt.padic_norm_e_of_padicInt] at hz
+  rw [PadicInt.norm_coe] at hz
   rw [hz] at this
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have : (p : ℝ) ^ (-((1 : ℕ) : ℤ)) < 1 := zpow_lt_one_of_neg₀ hp1 (by simp)
@@ -68,7 +68,7 @@ theorem card_levelOne_diagonal_even (hp : p ≠ 2) (m : ℕ) (d : Fin (2 * m + 2
         quadraticChar (ZMod (p ^ 1)) ((-1) ^ (m + 1) * ∏ i, toZModPow 1 (d i)) := by
   rw [card_levelOne_diagonal, FiniteField.diagonalQuadraticCount_even
     (ringChar_zmodPowOne_ne_two hp) m _ (fun i ↦ toZModPow_one_ne_zero (hd i)), card_zmodPowOne,
-    if_neg (toZModPow_one_ne_zero ha)]
+    ite_eq_right (toZModPow_one_ne_zero ha)]
   ring
 
 theorem det_map_toZModPow (k : ℕ) (F : Matrix (Fin N) (Fin N) ℤ_[p]) :
@@ -109,7 +109,7 @@ theorem card_levelOne_even (hp : p ≠ 2) (m : ℕ) (F : Matrix (Fin (2 * m + 2)
         quadraticChar (ZMod (p ^ 1)) ((-1) ^ (m + 1) * toZModPow 1 F.det) := by
   rw [card_levelOne_eq_matrixQuadraticCount, FiniteField.matrixQuadraticCount_even
     (ringChar_zmodPowOne_ne_two hp) m _ (hF.map _) (isUnit_toZModPow_one_det hdet),
-    card_zmodPowOne, det_map_toZModPow, if_neg (toZModPow_one_ne_zero ha)]
+    card_zmodPowOne, det_map_toZModPow, ite_eq_right (toZModPow_one_ne_zero ha)]
   ring
 
 end PadicInt

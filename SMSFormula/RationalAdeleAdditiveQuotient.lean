@@ -132,16 +132,16 @@ noncomputable instance rationalAdeleRationalDiagonalDiscreteTopology :
 /-- The additive rational diagonal is closed in the full adeles. -/
 theorem isClosed_rationalAdeleRationalDiagonalAddSubgroup :
     IsClosed (rationalAdeleRationalDiagonalAddSubgroup : Set RationalAdele) := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  exact AddSubgroup.isClosed_of_discrete
+  exact AddSubgroup.isClosed_of_discreteTopology
 
 noncomputable instance rationalAdeleRationalDiagonalIsClosed :
     IsClosed (rationalAdeleRationalDiagonalAddSubgroup : Set RationalAdele) :=
@@ -149,7 +149,6 @@ noncomputable instance rationalAdeleRationalDiagonalIsClosed :
 
 /-! ## A compact block covers the quotient -/
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Every full rational adele has a rational translate in the standard
 compact block.  The rational is produced locally in this existence proof and
 is not retained as a quotient section. -/

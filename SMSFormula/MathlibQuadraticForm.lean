@@ -19,7 +19,7 @@ half-integral matrix `T = A / 2`), and `PositiveDefiniteIntegralLattice n` store
 * integral isometries `Uᵀ F U = F` are `QuadraticMap.IsometryEquiv`s, and global integral isometry
   of two lattices is `QuadraticMap.Equivalent`.
 
-The bridge to matrices goes through `Matrix.toQuadraticMap'` and the polar matrix
+The bridge to matrices goes through `Matrix.toQuadraticForm'` and the polar matrix
 `polarMatrix Q i j = polar Q eᵢ eⱼ`; Mathlib's `QuadraticForm.toMatrix'` needs `2` to be
 invertible and is not available over `ℤ`.
 -/

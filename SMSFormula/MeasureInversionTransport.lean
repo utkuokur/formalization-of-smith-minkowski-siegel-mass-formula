@@ -68,7 +68,7 @@ theorem isInvInvariant_smul
     (c : ℝ≥0∞) (mu : Measure G) [IsInvInvariant mu] :
     IsInvInvariant (c • mu) := by
   constructor
-  rw [Measure.inv_def, Measure.map_smul, Measure.map_inv_eq_self]
+  rw [Measure.inv_def, Measure.map_smul c measurable_inv.aemeasurable, Measure.map_inv_eq_self]
 
 /-- The product of two inversion-invariant s-finite measures is inversion
 invariant for the componentwise product-group inversion. -/
@@ -115,7 +115,7 @@ theorem subgroup_comap_measure_isInvInvariant_of_subtype_mspace
     · rintro ⟨h, hh, hvalh⟩
       refine ⟨h⁻¹, ?_, ?_⟩
       · simpa using hh
-      · simpa using congrArg Inv.inv hvalh
+      · simpa [val] using congrArg Inv.inv hvalh
   rw [himage, ← Measure.map_apply measurable_inv
     (hval.measurableSet_image.mpr hs), Measure.map_inv_eq_self]
 
@@ -135,7 +135,7 @@ theorem directedSup_isInvInvariant
     Measure.directedSup_apply mu hmu hs]
   congr 1
   funext i
-  letI : IsInvInvariant (mu i) := hinv i
+  let : IsInvInvariant (mu i) := hinv i
   rw [← Measure.map_apply measurable_inv hs, Measure.map_inv_eq_self]
 
 end MeasureTheory.Measure

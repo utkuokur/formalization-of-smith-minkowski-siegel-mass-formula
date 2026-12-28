@@ -166,16 +166,15 @@ theorem exists_specialOrthogonal_mulVec_last_eq_of_mem_shell
     (V.specialOrthogonalMappedFormMatrix_det_isUnit K).ne_zero
   have hgram {rank : ℕ} (matrix : Matrix (Fin rank) (Fin rank) K)
       (vector : Fin rank → K) :
-      matrix.toQuadraticMap' vector = PositiveDefiniteIntegralLattice.gramQuadraticValue matrix vector := by
-    change Matrix.toQuadraticForm' matrix vector = _
+      matrix.toQuadraticForm' vector = PositiveDefiniteIntegralLattice.gramQuadraticValue matrix vector := by
     simp only [Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
       Matrix.toLinearMap₂'_apply', PositiveDefiniteIntegralLattice.gramQuadraticValue]
   have heq : PositiveDefiniteIntegralLattice.gramQuadraticValue B e = algebraMap ℚ K a := by
     have he := W.lastCoordinateVector_mem_nonisotropicLastQuadraticShell a ha K
-    change B.toQuadraticMap' e = algebraMap ℚ K a at he
+    change B.toQuadraticForm' e = algebraMap ℚ K a at he
     exact (hgram B e).symm.trans he
   have hvq : PositiveDefiniteIntegralLattice.gramQuadraticValue B v = algebraMap ℚ K a := by
-    change B.toQuadraticMap' v = algebraMap ℚ K a at hv
+    change B.toQuadraticForm' v = algebraMap ℚ K a at hv
     exact (hgram B v).symm.trans hv
   have he_ne : PositiveDefiniteIntegralLattice.gramQuadraticValue B e ≠ 0 := by
     rw [heq]
@@ -217,9 +216,9 @@ theorem exists_specialOrthogonal_mulVec_last_eq_of_mem_shell
       have hcomp :=
         W.nonisotropicLastExtension_quadraticForm_complement a ha K u
       have huq : W.commutativeScalarExtensionQuadraticForm K u = c := by
-        change C.toQuadraticMap' u = c
+        change C.toQuadraticForm' u = c
         exact (hgram C u).trans hu
-      have hvalue : B.toQuadraticMap' w = c := hcomp.trans huq
+      have hvalue : B.toQuadraticForm' w = c := hcomp.trans huq
       exact (hgram B w).symm.trans hvalue
     have hw : PositiveDefiniteIntegralLattice.gramQuadraticValue B w ≠ 0 := by
       rw [hwq]
@@ -239,7 +238,7 @@ theorem exists_specialOrthogonal_mulVec_last_eq_of_mem_shell
       rw [Finset.sum_eq_single (Fin.last n)]
       · rw [Fin.sum_univ_castSucc]
         simp [nonisotropicLastBlockMatrix, lastCoordinateVector,
-          nonisotropicLastComplementInclude]
+          nonisotropicLastComplementInclude, Matrix.fromBlocks, Matrix.of_apply]
       · intro j _ hj
         simp [lastCoordinateVector, hj]
       · simp

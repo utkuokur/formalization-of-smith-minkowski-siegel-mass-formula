@@ -85,7 +85,7 @@ theorem standardOverlapTest_le_one (d : ℕ) (x : Fin d → RationalAdele) :
   rw [standardOverlapTest, ← ENNReal.ofReal_one]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [rationalAdeleCoordinateGaussianIntegralTest, norm_prod]
-  exact Finset.prod_le_one (fun i _ ↦ norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun i _ ↦ norm_nonneg _)
     (fun i _ ↦ norm_rationalAdeleGaussianIntegralTest_one_le (x i))
 
 /-- The integrability: the standard overlap test has finite integral. -/
@@ -96,7 +96,7 @@ theorem lintegral_standardOverlapTest_ne_top (d : ℕ) :
   refine ne_of_lt ?_
   refine lt_of_le_of_lt (le_of_eq ?_) hint
   refine lintegral_congr fun x ↦ ?_
-  rw [standardOverlapTest, ofReal_norm_eq_enorm]
+  rw [standardOverlapTest, ofReal_norm]
 
 /-! ## Positivity near the origin -/
 
@@ -146,7 +146,7 @@ def unitBoxCoordinate (d : ℕ) : Set (Fin d → RationalAdele) :=
   {x | ∀ i, x i ∈ unitBoxAdele}
 
 theorem isOpen_unitBoxCoordinate (d : ℕ) : IsOpen (unitBoxCoordinate d) := by
-  rw [unitBoxCoordinate, Set.setOf_forall]
+  rw [unitBoxCoordinate, Set.ofPred_forall]
   exact isOpen_iInter_of_finite fun i ↦ isOpen_unitBoxAdele.preimage (continuous_apply i)
 
 theorem zero_mem_unitBoxCoordinate (d : ℕ) :
@@ -163,7 +163,7 @@ theorem le_standardOverlapTest_of_mem_unitBoxCoordinate (d : ℕ)
       = ∏ _i : Fin d, Real.exp (-Real.pi) := by
         rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     _ ≤ ∏ i : Fin d, ‖rationalAdeleGaussianIntegralTest 1 (x i)‖ := by
-        refine Finset.prod_le_prod (fun i _ ↦ (Real.exp_pos _).le) ?_
+        refine Finset.prod_le_prod₀ (fun i _ ↦ (Real.exp_pos _).le) ?_
         exact fun i _ ↦ exp_neg_pi_le_norm_rationalAdeleGaussianIntegralTest_one (hx i)
 
 /-! ## The two overlap hypotheses, discharged -/

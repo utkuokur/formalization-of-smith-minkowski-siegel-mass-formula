@@ -94,7 +94,7 @@ theorem isLocallyIsometricAt_odd_prime_of_unimodular {rank : ℕ}
     (hlattice : lattice.IsUnimodular) (hreference : reference.IsUnimodular)
     (prime : ℕ) [Fact prime.Prime] (hodd : prime ≠ 2) :
     lattice.IsLocallyIsometricAt reference prime := by
-  letI : Fact (prime ^ 1).Prime := ⟨by simpa using (Fact.out : prime.Prime)⟩
+  let : Fact (prime ^ 1).Prime := ⟨by simpa using (Fact.out : prime.Prime)⟩
   have hchar : ringChar (ZMod (prime ^ 1)) ≠ 2 := by
     simpa only [ZMod.ringChar_zmod_n, pow_one] using hodd
   have det_one (model : PositiveDefiniteIntegralLattice rank) (hmodel : model.IsUnimodular) :

@@ -14,6 +14,8 @@ injection from the attained density residues into the determinant-loss
 carrier.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -233,8 +235,10 @@ theorem
             padicValInt p L.pairingDeterminant)
           L.rationalFormMatrix (L.form_symm.map _)
             L.rationalFormMatrix_det_ne_zero x) = 0
-  rw [skewAdjointFormElementaryPadicCoordinateResidueRestriction_reduction,
-    hxzero]
+  exact (skewAdjointFormElementaryPadicCoordinateResidueRestriction_reduction
+    p (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth p)
+    (padicValInt p L.pairingDeterminant) L.rationalFormMatrix (L.form_symm.map _)
+      L.rationalFormMatrix_det_ne_zero x).trans hxzero
 
 /-- The attained odd-prime density residues inject canonically into the
 determinant-loss zero fiber. -/

@@ -119,7 +119,7 @@ def anisotropicOrthogonalDecompositionIsometryEquiv
     rw [anisotropicOrthogonalDecompositionEquiv_apply,
       orthogonalRestriction_apply, anisotropicScalarLine_apply]
     rw [QuadraticMap.map_add Q]
-    have hz : Q.associated.IsOrtho (a • x) z :=
+    have hz : Q.associated (a • x) z = 0 :=
       z.property (a • x)
         (Submodule.smul_mem _ a (Submodule.mem_span_singleton_self x))
     have hOrtho : Q.IsOrtho (a • x) z :=

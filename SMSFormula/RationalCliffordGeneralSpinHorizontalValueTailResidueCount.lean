@@ -70,7 +70,6 @@ theorem card_goodPlaceIntegralGram_eq_residueCount (L : PositiveDefiniteIntegral
         L.zmodQuadForm (p ^ 1) z = ((M : ℤ) : ZMod (p ^ 1))} := by
   have hGram : W.goodPlaceIntegralGram a ha p hp = L.pairingMatrix.map (Int.castRingHom ℤ_[p]) := by
     ext i j
-    apply Subtype.ext
     change algebraMap ℚ ℚ_[p] ((W.nonisotropicLastExtension a ha).pairingMatrix i j) =
       (((L.pairingMatrix i j : ℤ) : ℤ_[p]) : ℚ_[p])
     rw [← hL, PadicInt.coe_intCast, map_intCast]

@@ -113,8 +113,9 @@ theorem tendsto_rationalGaussDualRealScale_nhdsGT_zero
     simpa using (hnum.pow 2).add tendsto_const_nhds
   have hzero : Tendsto (rationalGaussDualRealScale t)
       (𝓝[>] 0) (𝓝 0) := by
-    simpa only [rationalGaussDualRealScale, zero_div] using
-      hnum.div hden (pow_ne_zero 2 (inv_ne_zero ht))
+    have h := hnum.div hden (pow_ne_zero 2 (inv_ne_zero ht))
+    rw [zero_div] at h
+    exact h
   have hpos : ∀ᶠ ρ : ℝ in 𝓝[>] 0,
       rationalGaussDualRealScale t ρ ∈ Set.Ioi 0 := by
     filter_upwards [self_mem_nhdsWithin] with ρ hρ
@@ -146,7 +147,7 @@ private theorem finiteAdelicQuadraticFormValue_integerDiagonal
     RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
     RationalQuadraticSpaceMatrix.nativeRationalQuadraticForm,
     RationalQuadraticSpaceMatrix.quadraticForm,
-    Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+    Matrix.toQuadraticForm', 
       LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply', Matrix.mulVec,
     dotProduct, map_sum]
 
@@ -161,7 +162,7 @@ private theorem nativeRationalQuadraticForm_intCast_eq_half_polar
       RationalQuadraticSpaceMatrix.quadraticForm,
       RationalQuadraticSpaceMatrix.realQuadraticFormValue,
       RationalQuadraticSpaceMatrix.realFormMatrix,
-      Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+      Matrix.toQuadraticForm', Matrix.toQuadraticForm',
       LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply', Matrix.mulVec,
       dotProduct, integerVectorReal]
   rw [hcast]
@@ -234,7 +235,6 @@ private theorem finitePolarDualEquivIntegralCoordinates_symm_intCast
     funext i
     exact congrArg Subtype.val (congrFun hy i)]
   funext i
-  change algebraMap ℚ RationalFiniteAdele (z i : ℚ) = _
   rw [show V.finiteAdelicPolarMatrix.mulVec
       (fun i ↦ algebraMap ℚ RationalFiniteAdele (q i)) i =
       algebraMap ℚ RationalFiniteAdele (V.polarMatrix.mulVec q i) by
@@ -278,7 +278,7 @@ private theorem nativeRationalQuadraticForm_polar_inv_intCast_eq_half
       RationalQuadraticSpaceMatrix.quadraticForm,
       RationalQuadraticSpaceMatrix.realQuadraticFormValue,
       RationalQuadraticSpaceMatrix.realFormMatrix,
-      Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+      Matrix.toQuadraticForm', 
       LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply', Matrix.mulVec,
       dotProduct, rationalRealVector]
   rw [hcast]
@@ -325,7 +325,7 @@ theorem rationalFiniteAdelePolarDualQuadraticPhaseOnRectangularResidues_intCast_
       RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
       RationalQuadraticSpaceMatrix.nativeRationalQuadraticForm,
       RationalQuadraticSpaceMatrix.quadraticForm,
-      Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+      Matrix.toQuadraticForm', Matrix.toQuadraticForm',
       LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply', Matrix.mulVec,
       dotProduct, map_sum]
   unfold RationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticPhase
@@ -361,7 +361,7 @@ theorem tendsto_normalized_rationalGaussBoundaryTheta_eq_standardGauss
         (L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticGaussIntegral
           (-t⁻¹))) := by
   let s : ℚ := -t⁻¹
-  letI : NeZero s.den := ⟨s.den_nz⟩
+  let : NeZero s.den := ⟨s.den_nz⟩
   let C := L.rationalQuadraticSpaceMatrix.realPolarMatrix
   let weight : (Fin n → ZMod s.den) → ℂ :=
     rationalFiniteAdeleIntegralQuadraticPhaseOnResidues L s
@@ -465,7 +465,7 @@ theorem tendsto_polarDeterminant_mul_normalized_rationalGaussBoundaryInvTheta_eq
         (L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegral
           t)) := by
   let m : ℕ := t.den * L.polarDeterminant.natAbs
-  letI : NeZero m :=
+  let : NeZero m :=
     ⟨mul_ne_zero t.den_nz
       (Int.natAbs_ne_zero.mpr (ne_of_gt L.polarDeterminant_pos))⟩
   let S := L.rationalQuadraticSpaceMatrix.realPolarMatrix⁻¹

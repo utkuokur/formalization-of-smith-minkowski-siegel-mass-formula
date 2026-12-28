@@ -102,10 +102,10 @@ theorem isCompact_localPadicIntegralMatrixUnitsSubgroup
     (p n : ℕ) [Fact (Nat.Prime p)] :
     IsCompact (localPadicIntegralMatrixUnitsSubgroup p n :
       Set (Matrix (Fin n) (Fin n) ℚ_[p])ˣ) := by
-  letI : T1Space (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : T1Space (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     inferInstanceAs (T1Space (Fin n → Fin n → ℚ_[p]))
   have hp : IsCompact (PadicInt.subring p : Set ℚ_[p]) := by
-    simpa only [isCompact_iff_compactSpace] using PadicInt.compactSpace p
+    exact isCompact_iff_compactSpace.mpr (PadicInt.compactSpace p)
   have hsubmonoid : IsCompact
       ((Subring.matrix (n := Fin n) (PadicInt.subring p)).toSubmonoid :
         Set (Matrix (Fin n) (Fin n) ℚ_[p])) :=
@@ -150,18 +150,18 @@ theorem isCompact_localPadicLatticeStabilizerSubgroup
 noncomputable instance concreteLocalPadicOrthogonalGroupSecondCountableTopology
     (L : PositiveDefiniteIntegralLattice n) (p : ℕ) [Fact (Nat.Prime p)] :
     SecondCountableTopology (L.ConcreteLocalPadicOrthogonalGroup p) := by
-  letI : SecondCountableTopology (Fin n → ℚ_[p]) :=
+  let : SecondCountableTopology (Fin n → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) ℚ_[p])ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) ℚ_[p] ×
         (Matrix (Fin n) (Fin n) ℚ_[p])ᵐᵒᵖ) :=
     inferInstance
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) ℚ_[p])ˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
   exact TopologicalSpace.secondCountableTopology_induced
@@ -276,7 +276,7 @@ theorem localPadicLatticeStabilizerHaarMeasure_ker_eq_inv_natCard_range
     L.localPadicLatticeStabilizerHaarMeasure p
         (f.ker : Set (L.localPadicLatticeStabilizerSubgroup p)) =
       (Nat.card f.range : ℝ≥0∞)⁻¹ := by
-  letI : f.ker.FiniteIndex := inferInstance
+  let : f.ker.FiniteIndex := inferInstance
   have hindex := Subgroup.index_mul_measure f.ker hker
     (L.localPadicLatticeStabilizerHaarMeasure p)
   rw [L.localPadicLatticeStabilizerHaarMeasure_univ p,
@@ -303,14 +303,14 @@ theorem isOpen_ker_padicInt_toZModPow
     apply zpow_ne_zero
     exact_mod_cast (Fact.out : Nat.Prime p).ne_zero
   simpa only [Metric.closedBall, dist_zero_right,
-    PadicInt.norm_le_pow_iff_mem_span_pow] using
+    PadicInt.norm_le_pow_iff_mem_span_pow, SetLike.setOfPred_mem_eq] using
       (IsUltrametricDist.isOpen_closedBall (x := (0 : ℤ_[p]))
         (r := (p : ℝ) ^ (-k : ℤ)) hr)
 
 theorem continuous_padicInt_toZModPow
     (p k : ℕ) [Fact (Nat.Prime p)] :
     Continuous (PadicInt.toZModPow k : ℤ_[p] → ZMod (p ^ k)) := by
-  letI : UniformSpace (ZMod (p ^ k)) := ⊥
+  let : UniformSpace (ZMod (p ^ k)) := ⊥
   have hkernel : IsOpen
       (((PadicInt.toZModPow k : ℤ_[p] →+* ZMod (p ^ k)).toAddMonoidHom).ker :
         Set ℤ_[p]) :=
@@ -343,7 +343,7 @@ def localPadicLatticeStabilizerIntegralGL
     apply Matrix.ext
     intro i j
     apply PadicInt.ext
-    rw [coe_padicInt_matrix_mul_apply]
+    refine (coe_padicInt_matrix_mul_apply p _ _ i j).trans ?_
     calc
       _ = (g.1.1.1 * (g.1.1⁻¹).1) i j := rfl
       _ = (1 : Matrix (Fin n) (Fin n) ℚ_[p]) i j :=
@@ -354,7 +354,7 @@ def localPadicLatticeStabilizerIntegralGL
     apply Matrix.ext
     intro i j
     apply PadicInt.ext
-    rw [coe_padicInt_matrix_mul_apply]
+    refine (coe_padicInt_matrix_mul_apply p _ _ i j).trans ?_
     calc
       _ = ((g.1.1⁻¹).1 * g.1.1.1) i j := rfl
       _ = (1 : Matrix (Fin n) (Fin n) ℚ_[p]) i j :=
@@ -388,11 +388,7 @@ theorem continuous_localPadicLatticeStabilizerIntegralGL_apply
         (fun g : L.localPadicLatticeStabilizerSubgroup p => g.1.1.1) :=
       Units.continuous_val.comp horthogonal
     exact (continuous_apply j).comp ((continuous_apply i).comp hmatrix)
-  simpa [localPadicLatticeStabilizerIntegralGL] using
-    (show Continuous
-      (fun g : L.localPadicLatticeStabilizerSubgroup p =>
-        (⟨g.1.1.1 i j, g.2.1 i j⟩ : ℤ_[p])) by
-      exact hcoe.subtype_mk _)
+  exact hcoe.subtype_mk _
 
 /-- The integral-matrix realization of the local stabilizer is multiplicative. -/
 def localPadicLatticeStabilizerIntegralGLHom
@@ -637,7 +633,7 @@ private theorem localPadicLatticeStabilizerReduction_det_sq
       (PadicInt.toZModPow k)
         (L.localPadicLatticeStabilizerIntegralGL p g).1.det at hmapdet
   rw [hmapdet]
-  simpa using h
+  simpa using! h
 
 /-- Reduction maps the integral special-orthogonal stabilizer into the
 determinant-one part of the finite reduction image. No converse or index-two
@@ -836,7 +832,7 @@ noncomputable def
       (2 : ℚ_[p]) * (d.vector i : ℚ_[p]) *
           ((Matrix.mulVec (L.pairingMatrix_padic p) d.vector j : ℤ_[p]) : ℚ_[p]) =
         (qZ : ℚ_[p]) * (c : ℚ_[p])
-    simpa [qZ] using hc'
+    simpa [qZ] using! hc'
   have hcoef :
       (2 / (qZ : ℚ_[p])) *
           ((d.vector i : ℚ_[p]) *
@@ -1007,7 +1003,7 @@ theorem localPadicIntegralReflectionNormGeneratorData_nonempty
     Nonempty (LocalPadicIntegralReflectionNormGeneratorData L p) := by
   classical
   let i0 : Fin n := ⟨0, Nat.pos_of_ne_zero (NeZero.ne n)⟩
-  letI : Nonempty (Fin n) := ⟨i0⟩
+  let : Nonempty (Fin n) := ⟨i0⟩
   let C := Fin n ⊕ (Fin n × Fin n)
   let q : C → ℤ_[p] := fun c =>
     localPadicReflectionNormCandidate p c ⬝ᵥ
@@ -1046,7 +1042,7 @@ theorem localPadicIntegralReflectionNormGeneratorData_nonempty
   have hq_ne : q c ≠ 0 := by
     intro hq
     have hzero : L.pairingMatrix_padic p = 0 := by
-      ext i j
+      ext i j : 1
       have hij := htwice_entry i j
       rw [hq, zero_dvd_iff] at hij
       exact (mul_eq_zero.mp hij).resolve_left (by norm_num)
@@ -1055,7 +1051,7 @@ theorem localPadicIntegralReflectionNormGeneratorData_nonempty
       exact_mod_cast (ne_of_gt L.pairingDeterminant_pos)
     apply hdet
     rw [pairingMatrix_padicField, hzero]
-    exact Matrix.det_zero (R := ℚ_[p]) (n := Fin n) inferInstance
+    exact Matrix.det_zero (R := ℚ_[p]) (n := Fin n)
   exact ⟨{
     vector := w
     norm_ne_zero := by simpa [w, q] using hq_ne
@@ -1319,7 +1315,6 @@ noncomputable def
       associatedBilinearDualQuotientSolutionFamilyTowerPadicLimit
         L p k hk Y := by
   ext i j
-  apply PadicInt.ext
   change
     ((GeneralLinearGroup.map PadicInt.Coe.ringHom
       (associatedBilinearDualQuotientSolutionFamilyTowerPadicLimitIntegralGL
@@ -1417,7 +1412,7 @@ theorem
     rw [mem_primePowCoordinateSubmodule_iff_coordinate_zmod_eq_zero]
     intro i
     have hij := congrArg (fun M => M i j) hmatrix
-    simpa [RY, RZ] using sub_eq_zero.mpr hij
+    simpa [RY, RZ] using! sub_eq_zero.mpr hij
   have hdeep :
       (fun i => RY i j - RZ i j) ∈
         associatedBilinearDualPadicDenominatorIntegralPreimage L p k :=
@@ -1481,7 +1476,7 @@ noncomputable def
   rcases u.2 with ⟨g, hg⟩
   have hform := L.localPadicLatticeStabilizerReduction_preserves_form p k g
   rw [hg] at hform
-  simpa [matrixMod, primePowModulus] using hform
+  exact hform
 
 private lemma
     localPadicAssociatedBilinearFamilyOfLE_liftFamily_intCast_eq_mkQ
@@ -1557,7 +1552,7 @@ theorem
         fun j =>
           (associatedBilinearDualPadicDenominatorIntegralPreimage L p k).mkQ
             (fun i => M i j) := by
-      simpa [M] using
+      exact
         localPadicAssociatedBilinearFamilyOfLE_liftFamily_intCast_eq_mkQ
           L p k M
     _ = Y.1 := by
@@ -1640,7 +1635,7 @@ theorem
       Module.finrank ℤ P = Module.finrank ℤ (Fin n → ℤ) := by
     simpa [P, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using
       (primePowCoordinateSubmodule_rank (n := n) p k)
-  letI : Finite (localDualQuotientTarget P) :=
+  let : Finite (localDualQuotientTarget P) :=
     Submodule.finiteQuotientOfFreeOfRankEq (M := Fin n → ℤ) P hP_rank
   calc
     Nat.card
@@ -1697,9 +1692,9 @@ theorem localPadicLatticeStabilizerReduction_range_natCard_sandwich_of_polarDete
       L.localPadicLatticeStabilizerReductionRangeToAssociatedBilinearDualQuotientSolutionFamily
         p k hk
     let c := p ^ (n * padicValInt p L.polarDeterminant)
-    letI : Fintype (L.localPadicLatticeStabilizerReduction p k).range :=
+    let : Fintype (L.localPadicLatticeStabilizerReduction p k).range :=
       Fintype.ofFinite _
-    letI :
+    let :
         Fintype (associatedBilinearDualQuotientSolutionFamily L p k) :=
       Fintype.ofFinite _
     exact nat_card_le_mul_of_fiber_card_le f c fun Y =>
@@ -1870,9 +1865,8 @@ theorem localPadicLatticeStabilizerReduction_mem_gramCongruenceSolutionMatrices
       L.polarGramMatrix.map (Int.castRingHom (ZMod (p ^ k))) =
         (2 : ZMod (p ^ k)) •
           L.pairingMatrix.map (Int.castRingHom (ZMod (p ^ k))) := by
-    simpa [matrixMod, primePowModulus] using
-      matrixMod_polarGramMatrix_eq_two_smul_pairingMatrix L
-        (primePowModulus p k)
+    exact matrixMod_polarGramMatrix_eq_two_smul_pairingMatrix L
+      (primePowModulus p k)
   rw [hgram]
   calc
     (L.localPadicLatticeStabilizerReduction p k g).1ᵀ *
@@ -1924,7 +1918,7 @@ theorem continuous_localPadicLatticeStabilizerReduction
     exact (continuous_padicInt_toZModPow p k).comp
       (L.continuous_localPadicLatticeStabilizerIntegralGL_apply p i j)
   refine ⟨hval, ?_⟩
-  simpa only [map_inv] using hval.comp continuous_inv
+  exact hval.comp continuous_inv
 
 theorem isOpen_localPadicLatticeStabilizerReduction_ker
     (L : PositiveDefiniteIntegralLattice n) (p k : ℕ) [Fact (Nat.Prime p)] :
@@ -1990,9 +1984,8 @@ theorem localPadicHaarMeasure_eq_stabilizer_smul
     μ = μ (L.localPadicLatticeStabilizerSubgroup p :
         Set (L.ConcreteLocalPadicOrthogonalGroup p)) •
       L.localPadicOrthogonalHaarMeasure p := by
-  simpa [localPadicOrthogonalHaarMeasure] using
-    (Measure.haarMeasure_unique μ
-      (L.localPadicLatticeStabilizerPositiveCompacts p))
+  exact Measure.haarMeasure_unique μ
+    (L.localPadicLatticeStabilizerPositiveCompacts p)
 
 /-- The explicit Haar normalization whose integral stabilizer has volume
 `2 * normalizedLocalDensity L p`.  The source gauge theorem must identify the
@@ -2014,7 +2007,7 @@ theorem normalizedLocalDensityNormalizedLocalHaarMeasure_isHaarMeasure
     (L : PositiveDefiniteIntegralLattice n) (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsHaarMeasure
       (L.normalizedLocalDensityNormalizedLocalHaarMeasure p) := by
-  letI : Measure.IsHaarMeasure (L.localPadicOrthogonalHaarMeasure p) := by
+  let : Measure.IsHaarMeasure (L.localPadicOrthogonalHaarMeasure p) := by
     unfold localPadicOrthogonalHaarMeasure
     infer_instance
   unfold normalizedLocalDensityNormalizedLocalHaarMeasure
@@ -2029,7 +2022,7 @@ theorem normalizedLocalDensityNormalizedLocalHaarMeasure_stabilizer
         (L.localPadicLatticeStabilizerSubgroup p :
           Set (L.ConcreteLocalPadicOrthogonalGroup p)) =
       ENNReal.ofReal (2 * normalizedLocalDensity L p) := by
-  rw [normalizedLocalDensityNormalizedLocalHaarMeasure, Measure.smul_apply,
+  rw [normalizedLocalDensityNormalizedLocalHaarMeasure, smul_apply,
     L.localPadicOrthogonalHaarMeasure_stabilizer p, smul_eq_mul, mul_one]
 
 /-- A sigma-finite invariant measure is the alpha-normalized local Haar

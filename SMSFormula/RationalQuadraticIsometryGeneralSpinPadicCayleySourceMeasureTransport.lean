@@ -12,6 +12,8 @@ actual Cayley differential source measure.  No selected Spin chart, group
 Haar, or finite-adelic cylinder is transported here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix

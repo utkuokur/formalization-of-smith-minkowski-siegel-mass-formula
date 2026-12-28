@@ -12,6 +12,8 @@ good-place tube identity holds at every prime outside the explicit finite
 exceptional set of `W ⊕ ⟨a⟩`. The generators are the canonical rank-two
 skew-adjoint maps of the basis vectors; no chart, section or normalization is
 chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -117,7 +119,7 @@ theorem hasStrictFDerivAt_lastHorizontalFamily :
       (zero_mem_padicCayleySource p)).hasFDerivAt.unique (hasFDerivAt_padicCayleyForwardMatrix_zero p)
   have h2 := h1.comp (0 : Fin n → ℚ_[p]) (W.lastHorizontalGenerator p a ha).hasStrictFDerivAt
   rw [heq] at h2
-  convert h2 using 1
+  exact h2.congr_fderiv (ContinuousLinearMap.ext fun c => rfl)
 
 theorem lastHorizontalFamily_eventually_mem :
     ∀ᶠ c in 𝓝 (0 : Fin n → ℚ_[p]), W.lastHorizontalFamily p a ha c ∈ specialOrthogonalMatrixSet
@@ -153,7 +155,7 @@ theorem lastHorizontal_transverse_det_ne_zero :
   have hfam : (fun i j ↦ (((2 : ℚ_[p]) • W.lastHorizontalGenerator p a ha) (Pi.single i 1) *ᵥ
       lastCoordinateVector) (Fin.castSucc j)) = fun i ↦ c • (Pi.basisFun ℚ_[p] (Fin n)) i := by
     funext i j
-    rw [ContinuousLinearMap.smul_apply, Matrix.smul_mulVec, lastHorizontalGenerator_apply,
+    rw [smul_apply, Matrix.smul_mulVec, lastHorizontalGenerator_apply,
       lastHorizontalGenerator_mulVec_last]
     simp [lastLowerEmbedLinear, hc, mul_assoc]
   rw [hfam]
@@ -169,7 +171,8 @@ theorem lastCayley_zero_orbitVector_last_ne_zero :
       (0 : skewAdjointMatricesLieSubalgebra
         ((W.nonisotropicLastExtension a ha).specialOrthogonalMappedFormMatrix ℚ_[p]))
       (zero_mem_skewAdjointPadicCayleySource _ p) lastCoordinateVector) (Fin.last n) ≠ 0 := by
-  rw [cayleyOrbitVectorEquiv_apply]
+  refine (congrArg (fun y : Fin (n + 1) → ℚ_[p] => y (Fin.last n))
+    (cayleyOrbitVectorEquiv_apply _ p _ _ lastCoordinateVector)).trans_ne ?_
   simp [skewAdjointPadicCayleyForwardMatrix, padicCayleyForwardMatrix, lastCoordinateVector]
 
 theorem lastCayley_zero_base :

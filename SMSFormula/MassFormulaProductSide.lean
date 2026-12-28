@@ -1,6 +1,6 @@
 import SMSFormula.Lattice
 import SMSFormula.ArchimedeanMassFactor
-import Mathlib.Data.ENNReal.Real
+import Mathlib.Basic.ENNReal.Real
 
 /-!
 # The product side of the mass formula

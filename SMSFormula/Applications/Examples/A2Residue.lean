@@ -24,9 +24,9 @@ theorem a2_integerRing_isPrincipal :
     letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
     letI := a2.latticeOfPolarForm.binaryFractionNumberField
     IsPrincipalIdealRing (NumberField.RingOfIntegers E) := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
-  apply _root_.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
+  apply _root_.NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt
   rw [a2_fieldDiscriminant, a2.latticeOfPolarForm.binaryFraction_nrComplexPlaces_one,
     a2.latticeOfPolarForm.binaryFractionField_finrank_two]
   norm_num
@@ -78,9 +78,9 @@ theorem a2_orderUnits_card : Nat.card Oˣ = 6 := by
 theorem a2_orderToIntegers_surjective :
     letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
     Function.Surjective (orderToRingOfIntegers 1 bD cD) := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
   have hc : Nat.card (NumberField.RingOfIntegers E ⧸ orderImage 1 bD cD) = 1 := a2_orderIndex
-  letI : Subsingleton (NumberField.RingOfIntegers E ⧸ orderImage 1 bD cD) :=
+  let : Subsingleton (NumberField.RingOfIntegers E ⧸ orderImage 1 bD cD) :=
     (Nat.card_eq_one_iff_unique.mp hc).1
   intro x
   have hx : (Submodule.Quotient.mk x : NumberField.RingOfIntegers E ⧸ orderImage 1 bD cD) = 0 :=
@@ -90,7 +90,7 @@ theorem a2_orderToIntegers_surjective :
 theorem a2_integerUnits_card :
     letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
     Nat.card (NumberField.RingOfIntegers E)ˣ = 6 := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
   let e := RingEquiv.ofBijective (orderToRingOfIntegers 1 bD cD).toRingHom
     ⟨orderToRingOfIntegers_injective 1 bD cD, a2_orderToIntegers_surjective⟩
   rw [← Nat.card_congr (Units.mapEquiv e.toMulEquiv).toEquiv]
@@ -100,8 +100,8 @@ theorem a2_maximalClassGroup_card :
     letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
     letI := a2.latticeOfPolarForm.binaryFractionNumberField
     Nat.card (ClassGroup (NumberField.RingOfIntegers E)) = 1 := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   have h := (NumberField.classNumber_eq_one_iff).mpr a2_integerRing_isPrincipal
   simpa only [NumberField.classNumber, Nat.card_eq_fintype_card] using h
 
@@ -109,8 +109,8 @@ theorem a2_dedekindResidue :
     letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
     letI := a2.latticeOfPolarForm.binaryFractionNumberField
     NumberField.dedekindZeta_residue E = Real.pi / (3 * Real.sqrt 3) := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   have h := fraction_dedekindZeta_residue_eq 1 bD cD
     a2.latticeOfPolarForm.binaryDiscriminantOrder_discriminant_neg
   dsimp only at h
@@ -121,8 +121,8 @@ theorem a2_dedekindResidue :
 
 theorem a2_orderedProduct_value :
     a2.latticeOfPolarForm.massLocalInverseProductTendsTo (Real.pi / 24) := by
-  letI := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
-  letI := a2.latticeOfPolarForm.binaryFractionNumberField
+  let := a2.latticeOfPolarForm.binaryDiscriminantOrder_isDomain
+  let := a2.latticeOfPolarForm.binaryFractionNumberField
   have h := a2.latticeOfPolarForm.massLocalInverseProductTendsTo_binaryResidue_mul_badDensity
   rw [a2_dedekindResidue, a2_badDensityCorrection] at h
   have hs : Real.pi / (3 * Real.sqrt 3) * (Real.sqrt 3 / 8) = Real.pi / 24 := by

@@ -23,7 +23,7 @@ orthogonal group is compact. -/
 theorem concreteRealSpecialOrthogonalDifferentialMeasure_isFinite
     (L : PositiveDefiniteIntegralLattice n) :
     IsFiniteMeasure L.concreteRealSpecialOrthogonalDifferentialMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isHaarMeasure
   infer_instance
@@ -33,7 +33,7 @@ mass. -/
 theorem concreteRealSpecialOrthogonalDifferentialMeasure_univ_ne_zero
     (L : PositiveDefiniteIntegralLattice n) :
     L.concreteRealSpecialOrthogonalDifferentialMeasure Set.univ ≠ 0 := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isHaarMeasure
   exact ne_of_gt <| isOpen_univ.measure_pos
@@ -57,22 +57,22 @@ theorem realFiniteDifferentialStabilizerProductMeasure_univ
     L.realFiniteDifferentialStabilizerProductMeasure P Set.univ =
       L.concreteRealSpecialOrthogonalDifferentialMeasure Set.univ *
         L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P := by
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isFinite
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) :=
     L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure_isFinite hP
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SFinite
+  let : SFinite
       L.concreteRealSpecialOrthogonalDifferentialMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) := by
     infer_instance
   rw [
@@ -87,28 +87,28 @@ theorem realFiniteDifferentialStabilizerProductMeasure_isMulLeftInvariant
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P) :
     Measure.IsMulLeftInvariant
       (L.realFiniteDifferentialStabilizerProductMeasure P) := by
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isFinite
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) :=
     L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure_isFinite hP
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SFinite
+  let : SFinite
       L.concreteRealSpecialOrthogonalDifferentialMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isHaarMeasure.toIsMulLeftInvariant
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (L.finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure P) :=
     finiteAdelicSpecialOrthogonalDifferentialStabilizerMeasure_isMulLeftInvariant
       L P

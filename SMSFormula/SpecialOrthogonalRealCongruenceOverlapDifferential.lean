@@ -4,6 +4,8 @@ import SMSFormula.SpecialOrthogonalRealCongruenceOverlapBijection
 # Differential on the ambient real congruence chart overlap
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

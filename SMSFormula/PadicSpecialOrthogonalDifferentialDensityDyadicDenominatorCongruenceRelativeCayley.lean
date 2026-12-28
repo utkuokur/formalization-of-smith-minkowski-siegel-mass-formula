@@ -19,6 +19,8 @@ The final theorem descends the exact relative Cayley identity from `ℚ₂` to
 `ℤ₂`, keeping every noncommuting factor.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -200,7 +202,7 @@ theorem
   have htwoUnit : IsUnit (2 : ℚ_[2]) :=
     isUnit_iff_ne_zero.mpr (by norm_num)
   have hGdomain : Gq ∈ Matrix.cayleyRingInverseDomain := by
-    simpa only [Gq, G] using
+    exact
       L.isUnit_map_localPadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceIntegralGL_add_one
         g
   have hHdomain : Hq.1 ∈ Matrix.cayleyRingInverseDomain := by
@@ -209,7 +211,7 @@ theorem
       L.isUnit_map_localPadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceIntegralGL_add_one
         h
   have hRdomain : Rq ∈ Matrix.cayleyRingInverseDomain := by
-    simpa only [Rq, R] using
+    exact
       L.isUnit_map_localPadicSpecialOrthogonalDifferentialDensityDyadicDenominatorCongruenceIntegralGL_add_one
         (g * h⁻¹)
   have hXeq : Xq = Matrix.cayleyRingInverseMatrix Gq := by
@@ -239,7 +241,7 @@ theorem
     rw [hYeq]
     exact (Matrix.cayleyRingForwardMatrix_inverse htwoUnit Hq.1 hHdomain).symm
   have hRqmatrix : Rq = Gq * (Hq⁻¹).1 := by
-    simpa only [Rq, R, Gq, G, Hq, H, MonoidHom.comp_apply, div_eq_mul_inv, Units.val_mul] using
+    exact
       congrArg Units.val
         (((Matrix.GeneralLinearGroup.map PadicInt.Coe.ringHom).comp
           (L.localPadicLatticeStabilizerIntegralGLHom 2)).map_div g.1 h.1)

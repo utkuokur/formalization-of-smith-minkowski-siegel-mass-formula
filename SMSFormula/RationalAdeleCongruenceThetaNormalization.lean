@@ -52,7 +52,6 @@ theorem complexShiftedMatrixThetaNormalization_mul_inv
     Complex.ofReal_inv, Complex.inv_cpow b _ harg]
   simp only [one_div, inv_pow, _root_.mul_inv_rev]
   field_simp [hroot, hdet]
-  exact div_self (pow_ne_zero n hroot)
 
 /-- The existing twisted theta theorem, solved for its centered side. -/
 theorem tsum_complexCenteredMatrixGaussianSummand_eq_twisted_inv

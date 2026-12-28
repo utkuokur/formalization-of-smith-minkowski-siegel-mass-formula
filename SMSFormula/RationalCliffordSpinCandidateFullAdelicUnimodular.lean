@@ -20,7 +20,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 300000
 
 local instance fullAdelicSpinUnimodularFiniteMeasurableSpace
     (V : RationalQuadraticSpaceMatrix n) :
@@ -37,17 +36,17 @@ instance realFiniteCliffordSpinCandidateCoherentGroupMeasure_isInvInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsInvInvariant
       V.realFiniteCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isLocallyFinite
-  letI : SigmaFinite V.realCliffordSpinCandidateChartGluedMeasure :=
+  let : SigmaFinite V.realCliffordSpinCandidateChartGluedMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
-  letI : SFinite V.realCliffordSpinCandidateChartGluedMeasure := by
+  let : SFinite V.realCliffordSpinCandidateChartGluedMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
     infer_instance
   unfold realFiniteCliffordSpinCandidateCoherentGroupMeasure
@@ -74,7 +73,7 @@ theorem fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulRightInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsMulRightInvariant
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulLeftInvariant
   exact Measure.isMulRightInvariant_of_isInvInvariant

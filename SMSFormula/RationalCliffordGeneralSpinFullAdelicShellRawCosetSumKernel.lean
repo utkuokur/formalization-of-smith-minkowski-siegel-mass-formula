@@ -108,7 +108,7 @@ noncomputable local instance fullAdelicShellRawCosetSumCountable
         |>.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup) ⧸
           W.nonisotropicLastComplementGeneralSpinDiagonalImage a ha) := by
   let V := W.nonisotropicLastExtension a ha
-  letI : Countable V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
+  let : Countable V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   exact Function.Surjective.countable
     (f := QuotientGroup.mk) Quotient.mk_surjective
@@ -150,7 +150,7 @@ theorem map_fullAdelicNonisotropicLastRationalShellCosetRawOrbitFiberMeasure_rig
       rw [W.fullAdelicNonisotropicLastShellAmbientOrbitFiberKernel_apply a ha]
       let muH :=
         W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure a ha
-      letI : Measure.IsMulRightInvariant muH :=
+      let : Measure.IsMulRightInvariant muH :=
         W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure_isMulRightInvariant
           a ha
       calc
@@ -326,9 +326,9 @@ theorem measurable_fullAdelicNonisotropicLastShellQuotientRawCosetSumMeasure
     (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0) :
     Measurable
       (fullAdelicNonisotropicLastShellQuotientRawCosetSumMeasure W a ha) := by
-  letI : T2Space (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
+  let : T2Space (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     fullAdelicShellRawCosetSumQuotientT2Space W a ha
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     fullAdelicShellRawCosetSumQuotientSecondCountable W a ha
   let G := (W.nonisotropicLastExtension a ha)

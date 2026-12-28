@@ -36,7 +36,8 @@ theorem map_addHaar_eq_inv_abs_det_map_smul
     (b : Basis ι ℝ E) (b' : Basis ι ℝ E') (e : E ≃L[ℝ] E') :
     Measure.map e b.addHaar =
       (Real.toNNReal |b'.det (b.map e.toLinearEquiv)|)⁻¹ • b'.addHaar := by
-  simpa only [Module.Basis.coe_map] using
+  simpa only [Module.Basis.coe_map, Function.comp_def,
+    ContinuousLinearEquiv.coe_toLinearEquiv] using
     map_addHaar_eq_inv_abs_det_smul b b' e
 
 end Module.Basis
@@ -88,11 +89,11 @@ theorem identitySpecialOrthogonalTangentProductCoordinateMeasure_eq_prod
     identitySpecialOrthogonalTangentProductCoordinateMeasure n =
       (identitySpecialOrthogonalTangentCoordinateMeasure n).prod
         (Pi.basisFun ℝ (Fin n)).addHaar := by
-  letI : MeasurableSpace (identitySpecialOrthogonalTangent n) :=
+  let : MeasurableSpace (identitySpecialOrthogonalTangent n) :=
     identitySpecialOrthogonalTangentMeasurableSpace n
-  letI : BorelSpace (identitySpecialOrthogonalTangent n) :=
+  let : BorelSpace (identitySpecialOrthogonalTangent n) :=
     identitySpecialOrthogonalTangentBorelSpace n
-  letI : BorelSpace (identitySpecialOrthogonalTangent n × (Fin n → ℝ)) :=
+  let : BorelSpace (identitySpecialOrthogonalTangent n × (Fin n → ℝ)) :=
     Prod.borelSpace
   have reindexMeasure := @Module.Basis.addHaar_reindex _ _
     (identitySpecialOrthogonalTangent n × (Fin n → ℝ)) _ _ _ _ _
@@ -116,21 +117,17 @@ theorem map_identitySpecialOrthogonalTangentCoordinateMeasure_split
       (Real.toNNReal
         |identitySpecialOrthogonalTangentSplitDetScalar n|)⁻¹ •
         identitySpecialOrthogonalTangentProductCoordinateMeasure n := by
-  letI : MeasurableSpace (identitySpecialOrthogonalTangent (n + 1)) :=
+  let : MeasurableSpace (identitySpecialOrthogonalTangent (n + 1)) :=
     identitySpecialOrthogonalTangentMeasurableSpace (n + 1)
-  letI : MeasurableSpace (identitySpecialOrthogonalTangent n) :=
+  let : MeasurableSpace (identitySpecialOrthogonalTangent n) :=
     identitySpecialOrthogonalTangentMeasurableSpace n
-  letI : BorelSpace (identitySpecialOrthogonalTangent (n + 1)) :=
+  let : BorelSpace (identitySpecialOrthogonalTangent (n + 1)) :=
     identitySpecialOrthogonalTangentBorelSpace (n + 1)
-  letI : BorelSpace (identitySpecialOrthogonalTangent n) :=
+  let : BorelSpace (identitySpecialOrthogonalTangent n) :=
     identitySpecialOrthogonalTangentBorelSpace n
-  letI : BorelSpace (identitySpecialOrthogonalTangent n × (Fin n → ℝ)) :=
+  let : BorelSpace (identitySpecialOrthogonalTangent n × (Fin n → ℝ)) :=
     Prod.borelSpace
-  simpa only [identitySpecialOrthogonalTangentCoordinateMeasure,
-    identitySpecialOrthogonalTangentProductCoordinateMeasure,
-    identitySpecialOrthogonalTangentSplitDetScalar,
-    identitySpecialOrthogonalTangentSplitTransportedBasis] using
-      @Module.Basis.map_addHaar_eq_inv_abs_det_map_smul _
+  exact @Module.Basis.map_addHaar_eq_inv_abs_det_map_smul _
         (identitySpecialOrthogonalTangent (n + 1))
         (identitySpecialOrthogonalTangent n × (Fin n → ℝ)) _ _ _ _ _ _
         (identitySpecialOrthogonalTangentMeasurableSpace (n + 1))

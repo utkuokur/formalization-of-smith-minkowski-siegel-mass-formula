@@ -37,7 +37,7 @@ theorem exists_map_continuousLinearEquiv_eq_smul (f : (Fin r₁ → ℚ_[prime])
     (Fin r₂ → ℚ_[prime])) (μ₁ : Measure (Fin r₁ → ℚ_[prime])) (μ₂ : Measure (Fin r₂ → ℚ_[prime]))
     [μ₁.IsAddHaarMeasure] [μ₂.IsAddHaarMeasure] :
     ∃ c : ℝ≥0∞, c ≠ 0 ∧ c ≠ ⊤ ∧ Measure.map f μ₁ = c • μ₂ := by
-  haveI : (Measure.map f μ₁).IsAddHaarMeasure := f.isAddHaarMeasure_map μ₁
+  have : (Measure.map f μ₁).IsAddHaarMeasure := f.isAddHaarMeasure_map μ₁
   refine ⟨(Measure.addHaarScalarFactor (Measure.map f μ₁) μ₂ : ℝ≥0∞),
     ENNReal.coe_ne_zero.mpr (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _).ne',
     ENNReal.coe_ne_top, ?_⟩
@@ -90,7 +90,7 @@ theorem padicSquareBranchAtlasGlue_linearIsometry
   have hmeas : MeasurableSet (f '' T ∩ form₂ ⁻¹' B) :=
     hfTo.measurableSet.inter (hBm.preimage hform₂.measurable)
   have hμ : μ₁ (T ∩ form₁ ⁻¹' B) = c * μ₂ (f '' T ∩ form₂ ⁻¹' B) := by
-    rw [hset, ← Measure.map_apply f.continuous.measurable hmeas, hmap, Measure.smul_apply,
+    rw [hset, ← Measure.map_apply f.continuous.measurable hmeas, hmap, smul_apply,
       smul_eq_mul]
   rw [h1, h2, ← mul_assoc] at hμ
   exact (ENNReal.mul_left_inj hνB0 hνBt).mp hμ

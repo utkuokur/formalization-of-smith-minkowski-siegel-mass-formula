@@ -94,7 +94,7 @@ theorem binaryBadNormResidueModulus_pos (K : PositiveDefiniteIntegralLattice 2) 
     0<K.binaryBadNormResidueModulus := by
   apply Finset.prod_pos
   intro p _
-  letI : Fact p.val.Prime := ⟨p.prop⟩
+  let : Fact p.val.Prime := ⟨p.prop⟩
   exact Nat.pos_of_ne_zero (NeZero.ne _)
 
 theorem normResidueModulus_dvd_binaryBadNormResidueModulus
@@ -105,7 +105,7 @@ theorem normResidueModulus_dvd_binaryBadNormResidueModulus
 theorem prime_dvd_binaryBadNormResidueModulus
     (K : PositiveDefiniteIntegralLattice 2) (p : ↥(massBadPrimeSet K)) :
     p.val.val∣K.binaryBadNormResidueModulus := by
-  letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+  let : Fact p.val.val.Prime := ⟨p.val.prop⟩
   exact (prime_dvd_normResidueModulus p.val.val).trans
     (K.normResidueModulus_dvd_binaryBadNormResidueModulus p)
 
@@ -128,7 +128,7 @@ theorem exists_progression_binaryBadNormProduct (K : PositiveDefiniteIntegralLat
   have hu (p : ↥(massBadPrimeSet K)) :
       letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
       orderUnitNormQuotientMap ℤ_[p.val.val] K.binaryPrimitiveDiscriminant (u p)=x p := by
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     exact Classical.choose_spec (QuotientGroup.mk'_surjective
       (orderUnitNormSubgroup ℤ_[p.val.val] K.binaryPrimitiveDiscriminant) (x p))
   let m (p : ↥(massBadPrimeSet K)) := normResidueModulus p.val.val
@@ -136,13 +136,13 @@ theorem exists_progression_binaryBadNormProduct (K : PositiveDefiniteIntegralLat
     letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
     (normResidueUnits p.val.val (u p)).val.val
   have hnz (p : ↥(massBadPrimeSet K)) (_ : p∈Finset.univ) : m p≠0 := by
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     exact NeZero.ne _
   have hcop : Set.Pairwise (↑(Finset.univ : Finset ↥(massBadPrimeSet K)))
       (Function.onFun Nat.Coprime m) := by
     intro p _ q _ hpq
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
-    letI : Fact q.val.val.Prime := ⟨q.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact q.val.val.Prime := ⟨q.val.prop⟩
     apply normResidueModulus_coprime
     intro he
     apply hpq
@@ -152,7 +152,7 @@ theorem exists_progression_binaryBadNormProduct (K : PositiveDefiniteIntegralLat
   have hres (p : ↥(massBadPrimeSet K)) :
       letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
       (a : ZMod (m p))=(normResidueUnits p.val.val (u p)).val := by
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     have hd : m p∣K.binaryBadNormResidueModulus :=
       K.normResidueModulus_dvd_binaryBadNormResidueModulus p
     have he : a ≡ r p [MOD m p] := by
@@ -166,12 +166,12 @@ theorem exists_progression_binaryBadNormProduct (K : PositiveDefiniteIntegralLat
   refine ⟨a,Nat.add_pos_right _ K.binaryBadNormResidueModulus_pos,?_,?_⟩
   · apply Nat.coprime_prod_right_iff.mpr
     intro p hp
-    letI : Fact p.val.Prime := ⟨p.prop⟩
+    let : Fact p.val.Prime := ⟨p.prop⟩
     apply (ZMod.isUnit_iff_coprime a _).mp
     rw [hres ⟨p,hp⟩]
     exact (normResidueUnits p.val (u ⟨p,hp⟩)).isUnit
   · intro b hb p
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     obtain ⟨v,hv,hq⟩ := exists_natCast_unit_normClass_of_modEq p.val.val
       K.binaryPrimitiveDiscriminant a b (u p) (hres p)
       (hb.of_dvd (K.normResidueModulus_dvd_binaryBadNormResidueModulus p))

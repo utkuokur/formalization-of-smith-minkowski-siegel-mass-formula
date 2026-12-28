@@ -92,7 +92,6 @@ theorem stableNineInverse_characteristic :
 def e8Norm {R : Type*} [CommRing R] (x : Fin 8 → R) : R :=
   ∑ i, x i * (PositiveDefiniteIntegralLattice.e8CartanMatrix.map (Int.cast : ℤ → R)).mulVec x i
 
-set_option maxHeartbeats 800000
 
 /-- The quadratic congruence itself, not merely preservation of its polar form.
 Expansion is a nine-variable polynomial identity over Z/8; the proof does not

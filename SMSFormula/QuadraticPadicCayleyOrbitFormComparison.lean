@@ -9,7 +9,7 @@ import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import SMSFormula.RationalCliffordSpinCandidateCoordinateHopf
 import SMSFormula.RationalSpecialOrthogonalTamagawa
-import Mathlib.Data.Matrix.DualNumber
+import Mathlib.LinearAlgebra.Matrix.DualNumber
 import SMSFormula.RationalSpecialOrthogonalDifferentialNormalization
 import SMSFormula.SpecialOrthogonalRealChartMeasure
 import SMSFormula.PadicCayleyHomeomorph
@@ -33,6 +33,8 @@ not a nonlinear product chart or a section. The full old source density times
 the coordinate-frame determinant equals the rational ratio times the
 stabilizer form and the moving relative-form pullback.
 -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice QuadraticMap
 open scoped ENNReal NNReal Matrix.Norms.Operator

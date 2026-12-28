@@ -74,7 +74,7 @@ theorem quadraticCoefficientMatrix_add_transpose :
   · subst j
     have heven := H.polarGram_even_diag i
     simp only [quadraticCoefficientMatrix, Matrix.add_apply,
-      Matrix.transpose_apply, if_pos]
+      Matrix.transpose_apply, ite_eq_left]
     simpa [two_mul] using Int.two_mul_ediv_two_of_even heven
   · have hji : j < i := hij
     have hsymm : H.polarGramMatrix j i = H.polarGramMatrix i j :=
@@ -113,7 +113,7 @@ theorem quadraticMatrix_isHalfIntegral :
 /-- The integral quadratic form represented by the upper-triangular
 coefficient matrix. -/
 def quadraticForm : QuadraticForm ℤ (Fin n → ℤ) :=
-  H.quadraticCoefficientMatrix.toQuadraticMap'
+  H.quadraticCoefficientMatrix.toQuadraticForm'
 
 /-- Evaluation of the integral quadratic form. -/
 def quadForm (x : Fin n → ℤ) : ℤ :=
@@ -127,7 +127,7 @@ def polarBilin : LinearMap.BilinForm ℤ (Fin n → ℤ) :=
 theorem quadForm_eq_dotProduct (x : Fin n → ℤ) :
     H.quadForm x =
       dotProduct x (H.quadraticCoefficientMatrix.mulVec x) := by
-  simpa [quadForm, quadraticForm, Matrix.toQuadraticMap']
+  simpa [quadForm, quadraticForm, Matrix.toQuadraticForm']
     using Matrix.toLinearMap₂'_apply' H.quadraticCoefficientMatrix x x
 
 /-- Expanded integral matrix polynomial.  The conditional coefficient is
@@ -276,7 +276,7 @@ theorem polarDeterminant_pos : 0 < H.polarDeterminant := by
       0 < (H.polarGramMatrix.map (Int.cast : ℤ → ℝ)).det :=
     H.polarGram_posDef.det_pos
   rw [← Int.cast_det] at hdet
-  exact Int.cast_pos.mp (by simpa [polarDeterminant] using hdet)
+  exact Int.cast_pos.mp hdet
 
 /-- Determinant scaling for `A = 2T`, in rational orientation. -/
 theorem polarDeterminant_cast_eq_two_pow_mul_quadraticDeterminant :

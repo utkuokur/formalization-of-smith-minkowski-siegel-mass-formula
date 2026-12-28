@@ -112,7 +112,8 @@ theorem a4_latticeOfPolarForm_associated_denominator_two_two :
   rw [hm]
   change (((2 : ℤ) • a4Polar).map (Int.cast : ℤ → ZMod 4)).mulVec
       (fun i => (x i : ZMod 4)) = 0 ↔ _
-  simpa only [a4DyadicReduction_intCast] using h
+  simp only [a4DyadicReduction_intCast] at h
+  exact h
 
 abbrev a4DyadicDenominator :=
   a4.latticeOfPolarForm.associatedBilinearDualPadicDenominatorIntegralPreimage 2 2
@@ -134,7 +135,7 @@ theorem a4_latticeOfPolarForm_polarDeterminant_val_two :
     padicValInt 2 a4.latticeOfPolarForm.polarDeterminant = 4 := by
   have h16 : padicValInt 2 (16 : ℤ) = 4 := by
     change padicValInt 2 ((2 ^ 4 : ℕ) : ℤ) = 4
-    rw [padicValInt.of_nat, padicValNat.prime_pow]
+    rw [padicValInt.of_nat, Nat.multiplicity_prime_pow]
   rw [a4_local_polarDeterminant, show (80 : ℤ) = 16 * 5 by norm_num,
     padicValInt.mul (by norm_num : (16 : ℤ) ≠ 0) (by norm_num : (5 : ℤ) ≠ 0),
     h16, padicValInt.eq_zero_of_not_dvd (by norm_num : ¬ (2 : ℤ) ∣ 5)]

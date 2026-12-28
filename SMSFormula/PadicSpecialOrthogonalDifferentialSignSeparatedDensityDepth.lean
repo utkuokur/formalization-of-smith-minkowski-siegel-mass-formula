@@ -13,6 +13,8 @@ the full determinant-one subgroup of the ordinary stabilizer reduction image.
 No index comparison with the ordinary reduction range is made.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

@@ -9,6 +9,8 @@ coordinate ball around the base point the rho_G-weighted image lintegral equals
 the rational form ratio times the actual horizontal orbit-relative factor times
 the rho_H-weighted source lintegral. Nothing is normalized; no chart, section
 or baseline is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Filter
 open scoped Matrix.Norms.Operator Topology ENNReal NNReal
@@ -59,7 +61,7 @@ local instance groupDensityPadicBorelSpace : BorelSpace ℚ_[p] := ⟨rfl⟩
 local instance groupDensityLowerLieIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 local instance groupDensityLowerLieMeasurableSpace :
     MeasurableSpace (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
   borel _
@@ -167,7 +169,7 @@ theorem lastCayleyProduct_exists_forall_lintegral_image_groupDensity :
     have hqball : eE q ∈ ball (eE (Y,0)) ε :=
       closedBall_subset_ball (hrδ.trans_le (min_le_right _ _)) hq
     have := hεsub hqball
-    simpa only [Set.mem_setOf_eq, ContinuousLinearEquiv.symm_apply_apply] using this
+    simpa only [Set.mem_ofPred_eq, ContinuousLinearEquiv.symm_apply_apply] using this
   have hGX : ρG X ≠ ∞ := Matrix.skewAdjointPadicCayleyAmbientDensity_ne_top p (n+1) _ ⟨X, hX⟩
   have hHY : ρH Y ≠ ∞ := Matrix.skewAdjointPadicCayleyAmbientDensity_ne_top p n _ ⟨Y, hY⟩
   have hdens := W.lastCayleyProduct_density a ha p S dS z hSs.hasFDerivAt hSO Y hY X hX hproduct v

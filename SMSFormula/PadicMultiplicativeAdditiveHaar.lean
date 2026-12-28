@@ -40,7 +40,7 @@ theorem map_additiveUnitMeasure_mul (unit : ℚ_[prime]ˣ) :
       ‖(unit : ℚ_[prime])‖₊⁻¹ • additiveUnitMeasure prime haar := by
   have hval := (unitVal_openEmbedding prime).measurableEmbedding
   apply hval.map_injective
-  rw [Measure.map_smul, additiveUnitMeasure, hval.map_comap,
+  rw [Measure.map_smul _ hval.measurable.aemeasurable, additiveUnitMeasure, hval.map_comap,
     Measure.map_map (f := fun value ↦ unit * value) hval.measurable
       (Homeomorph.mulLeft unit).measurable]
   have hcomp : (fun value : ℚ_[prime]ˣ ↦ ((unit * value : ℚ_[prime]ˣ) : ℚ_[prime])) =
@@ -70,7 +70,7 @@ def inverseNormUnitWeight (value : ℚ_[prime]ˣ) : ℝ≥0∞ :=
   (‖(value : ℚ_[prime])‖₊ : ℝ≥0∞)⁻¹
 
 theorem measurable_inverseNormUnitWeight : Measurable (inverseNormUnitWeight prime) :=
-  (Units.continuous_val.nnnorm.measurable.coe_nnreal_ennreal).inv
+  (Units.continuous_val.nnNorm.measurable.coe_nnreal_ennreal).inv
 
 def multiplicativeMeasureFromAdditive (haar : Measure ℚ_[prime]) : Measure ℚ_[prime]ˣ :=
   (additiveUnitMeasure prime haar).withDensity (inverseNormUnitWeight prime)
@@ -85,11 +85,11 @@ theorem map_multiplicativeMeasureFromAdditive_mul (unit : ℚ_[prime]ˣ) :
     simp [shiftedWeight]
   have hshiftMeas : Measurable shiftedWeight :=
     (measurable_inverseNormUnitWeight prime).comp (Homeomorph.mulLeft unit⁻¹).measurable
-  have hnorm : ‖(unit : ℚ_[prime])‖₊ ≠ 0 := nnnorm_ne_zero_iff.mpr unit.ne_zero
+  have hnorm : ‖(unit : ℚ_[prime])‖₊ ≠ 0 := nnNorm_ne_zero_iff.mpr unit.ne_zero
   have hscaled : shiftedWeight = fun value ↦
       (‖(unit : ℚ_[prime])‖₊ : ℝ≥0∞) * weight value := by
     funext value
-    simp [shiftedWeight, weight, inverseNormUnitWeight, nnnorm_mul,
+    simp [shiftedWeight, weight, inverseNormUnitWeight, nnNorm_mul,
       ENNReal.coe_inv hnorm, ENNReal.mul_inv]
   unfold multiplicativeMeasureFromAdditive
   change Measure.map _ ((additiveUnitMeasure prime haar).withDensity weight) = _
@@ -152,9 +152,9 @@ instance multiplicativeMeasureFromAdditive_isHaarMeasure :
     exact (hcompact.image Units.continuous_val).measure_ne_top
 
 local instance : SecondCountableTopology ℚ_[prime]ˣ := by
-  letI : SecondCountableTopology ℚ_[prime]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[prime]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[prime] × ℚ_[prime]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[prime] × ℚ_[prime]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 variable (unitHaar : Measure ℚ_[prime]ˣ) [unitHaar.IsHaarMeasure]

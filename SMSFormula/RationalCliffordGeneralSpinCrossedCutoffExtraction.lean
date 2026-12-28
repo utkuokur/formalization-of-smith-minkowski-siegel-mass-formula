@@ -38,9 +38,9 @@ local instance crossedCutoffMultiplicativeBorelSpace :
 
 local instance crossedCutoffMultiplicativeVolumeIsHaarMeasure :
     Measure.IsHaarMeasure (volume : Measure (Multiplicative ℝ)) := by
-  letI : IsFiniteMeasureOnCompacts (volume : Measure (Multiplicative ℝ)) :=
+  let : IsFiniteMeasureOnCompacts (volume : Measure (Multiplicative ℝ)) :=
     inferInstanceAs (IsFiniteMeasureOnCompacts (volume : Measure ℝ))
-  letI : Measure.IsOpenPosMeasure (volume : Measure (Multiplicative ℝ)) :=
+  let : Measure.IsOpenPosMeasure (volume : Measure (Multiplicative ℝ)) :=
     inferInstanceAs (Measure.IsOpenPosMeasure (volume : Measure ℝ))
   refine
     { toIsMulLeftInvariant := ?_
@@ -68,7 +68,7 @@ theorem lintegral_rationalIdeleClassUnitLogCutoff :
 
 theorem rationalIdeleClassLogHaarScalar_pos :
     0 < rationalIdeleClassLogHaarScalar := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map rationalIdeleClassLogModuleHom rationalIdeleClassHaarMeasure) :=
     rationalIdeleClassLogModulePushforwardIsHaarMeasure
   unfold rationalIdeleClassLogHaarScalar

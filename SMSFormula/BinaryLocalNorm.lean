@@ -143,7 +143,7 @@ theorem span_eq_principal_of_unit_value (a b c : R) (v : Fin 2 → R) (u : Rˣ)
     rcases Set.mem_insert_iff.mp hz with rfl | hz
     · simpa [normVector] using h ![1,0]
     · obtain rfl := Set.mem_singleton_iff.mp hz
-      simpa [normVector] using h ![0,1]
+      simpa [normVector, QuadraticAlgebra.omega] using h ![0,1]
   · apply Ideal.span_le.mpr
     intro z hz
     obtain rfl := Set.mem_singleton_iff.mp hz
@@ -194,8 +194,8 @@ private lemma int_discriminant_shift (a b c a' b' c' : ℤ)
   have h := congrArg (Int.castRingHom (ZMod 2)) hD
   have hh : (b : ZMod 2)^2=(b' : ZMod 2)^2 := by
     have hn : (4 : ZMod 2)=0 := by decide
-    simpa only [map_sub,map_pow,map_mul,map_ofNat,map_intCast,hn,zero_mul,sub_zero] using h
-  have hs (x : ZMod 2) : x^2=x := by fin_cases x <;> decide
+    simpa only [map_sub,map_pow,map_mul,map_ofNat,eq_intCast,hn,zero_mul,sub_zero] using h
+  have hs (x : ZMod 2) : x^2=x := by revert x; decide
   rw [hs,hs] at hh
   have hdiv := (ZMod.intCast_eq_intCast_iff_dvd_sub b' b 2).mp hh.symm
   have hm := Int.mul_ediv_cancel' hdiv
@@ -211,9 +211,9 @@ def coefficientAlgebraEquivOfDiscriminant (a b c a' b' c' : ℤ)
     CoefficientAlgebra (a : R) (b : R) (c : R) ≃ₐ[R]
       CoefficientAlgebra (a' : R) (b' : R) (c' : R) :=
   coefficientAlgebraEquivOfShift _ _ _ _ _ _ (((b-b')/2 : ℤ) : R)
-    (by simpa only [map_add,map_mul,map_ofNat,map_intCast] using
+    (by simpa only [map_add,map_mul,map_ofNat,eq_intCast] using
       congrArg (Int.castRingHom R) (int_discriminant_shift a b c a' b' c' hD).1)
-    (by simpa only [map_add,map_mul,map_pow,map_intCast] using
+    (by simpa only [map_add,map_mul,map_pow,eq_intCast] using
       congrArg (Int.castRingHom R) (int_discriminant_shift a b c a' b' c' hD).2)
 
 lemma norm_coefficientAlgebraEquivOfDiscriminant (a b c a' b' c' : ℤ)

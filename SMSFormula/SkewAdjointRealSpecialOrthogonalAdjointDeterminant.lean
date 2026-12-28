@@ -13,10 +13,10 @@ The final statements identify the associated explicit self-congruence scalar
 and show that it preserves the already constructed real differential measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
-set_option maxRecDepth 2000
-set_option maxHeartbeats 800000
 
 open MeasureTheory
 open scoped Matrix Matrix.Norms.Operator NNReal ENNReal Topology
@@ -137,7 +137,7 @@ def skewAdjointRealSkewSymmetricLinearEquiv
   let Fr := F.map (algebraMap ℚ ℝ)
   let hFrdet : IsUnit Fr.det :=
     isUnit_iff_ne_zero.mpr (realForm_det_map_algebraMap_ne_zero F hdet)
-  refine LinearEquiv.ofLinear
+  refine LinearEquiv.ofLinearMap
     (skewAdjointRealToSkewSymmetricLinearMap F hF)
     (skewSymmetricRealToSkewAdjointLinearMap F hF hdet) ?_ ?_
   · apply LinearMap.ext

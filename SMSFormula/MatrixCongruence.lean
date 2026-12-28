@@ -428,7 +428,7 @@ theorem exists_ternaryDiagonal_gramQuadraticValue_eq_of_gramIsotropic
   obtain ⟨x, hx, hvalue⟩ := hiso
   have hcoords : x 0 ≠ 0 ∨ x 1 ≠ 0 ∨ x 2 ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     apply hx
     funext i
     fin_cases i <;> simp_all
@@ -1470,7 +1470,6 @@ theorem gramIsotropic_quaternaryQuinaryDifferenceGramBlock_iff_exists_common_val
   gramIsotropic_differenceGramBlock_iff_exists_common_value A B hA_symm hA_det hB_symm hB_det
     hchar
 
-set_option maxHeartbeats 800000 in
 /-- Every nonsingular symmetric rank-nine Gram matrix in characteristic not
 two is congruent to a difference block of nonsingular symmetric quaternary and
 quinary forms, with Gram isotropy preserved. -/
@@ -1515,7 +1514,6 @@ theorem gramIsotropic_quinaryPairDifferenceGramBlock_iff_exists_common_value
   gramIsotropic_differenceGramBlock_iff_exists_common_value A B hA_symm hA_det hB_symm hB_det
     hchar
 
-set_option maxHeartbeats 800000 in
 /-- Every nonsingular symmetric rank-ten Gram matrix in characteristic not
 two is congruent to a difference block of nonsingular symmetric quinary
 forms, with Gram isotropy preserved. -/

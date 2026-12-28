@@ -78,7 +78,7 @@ theorem eq_zero_of_differentiableOn_inv_im_smul {f : ℂ → V}
     simp only [add_im, I_im, mul_im, I_re, ofReal_re, ofReal_im, zero_mul, one_mul, zero_add]
   have h3 : HasDerivAt (fun t : ℝ ↦ (((1 + t)⁻¹ : ℝ) : ℂ) • v) ((((-1 : ℝ)) : ℂ) • v) 0 := by
     have hr : HasDerivAt (fun t : ℝ ↦ (1 + t)⁻¹) (-1 : ℝ) 0 := by
-      have := ((hasDerivAt_id (0 : ℝ)).const_add 1).inv (by norm_num)
+      have := ((hasDerivAt_id (0 : ℝ)).const_add 1).fun_inv (by norm_num)
       simpa using this
     exact hr.ofReal_comp.smul_const v
   have h4 := (h3.congr_of_eventuallyEq hev).unique h2
@@ -144,12 +144,12 @@ theorem tendsto_zero_and_sLaw_of_boundedCluster (U : V →L[ℂ] V) (K : Submodu
       H s (-z⁻¹) + ((((-z⁻¹).im ^ (-1 - s) : ℝ)) : ℂ) • W s =
         z ^ 2 • U (H s z + ((((z.im) ^ (-1 - s) : ℝ)) : ℂ) • W s)) :
     Tendsto W (𝓝[>] 0) (𝓝 0) ∧ ∀ z ∈ upperHalfSet, E₀ (-z⁻¹) = z ^ 2 • U (E₀ z) := by
-  have hKc : IsClosed (K : Set V) := Submodule.closed_of_finiteDimensional K
+  have hKc : IsClosed (K : Set V) := Submodule.isClosed_of_finiteDimensional K
   have hpos : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 < s := self_mem_nhdsWithin
   -- every cluster point vanishes
   have hcl : ∀ w, MapClusterPt w (𝓝[>] 0) W → w = 0 := by
     intro w hw
-    haveI : NeBot (comap W (𝓝 w) ⊓ 𝓝[>] 0) :=
+    have : NeBot (comap W (𝓝 w) ⊓ 𝓝[>] 0) :=
       neBot_inf_comap_iff_map'.2 (mapClusterPt_def.1 hw).neBot
     have hWℱ : Tendsto W (comap W (𝓝 w) ⊓ 𝓝[>] 0) (𝓝 w) := tendsto_comap.mono_left inf_le_left
     have hℱl : comap W (𝓝 w) ⊓ 𝓝[>] (0 : ℝ) ≤ 𝓝[>] 0 := inf_le_right
@@ -203,7 +203,7 @@ theorem tendsto_zero_and_sLaw_of_boundedCluster (U : V →L[ℂ] V) (K : Submodu
     have hv := eq_zero_of_differentiableOn_inv_im_smul hfd hfv
     exact hK w hwK (sub_eq_zero.1 hv)
   -- boundedness and the unique cluster point
-  haveI : ProperSpace V := FiniteDimensional.proper ℂ V
+  have : ProperSpace V := FiniteDimensional.proper ℂ V
   have hW0 : Tendsto W (𝓝[>] 0) (𝓝 0) := by
     refine (isCompact_closedBall (0 : V) C).tendsto_nhds_of_unique_mapClusterPt ?_
       fun w _ hw ↦ hcl w hw

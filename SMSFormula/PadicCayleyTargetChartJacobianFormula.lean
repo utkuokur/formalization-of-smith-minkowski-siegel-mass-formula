@@ -19,6 +19,8 @@ This file stays on the exact Cayley chart subtypes. It does not extend a
 measure to the full group, prove invariance, or glue charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -99,7 +101,7 @@ theorem nnnorm_det_one_sub_skewAdjointPadicCayleyHomeomorphSpecialOrthogonal_sym
           Matrix (Fin n) (Fin n) ℚ_[p]) + 1)‖₊⁻¹ *
         ‖(2 : ℚ_[p])‖₊ ^ n := by
   rw [det_one_sub_skewAdjointPadicCayleyHomeomorphSpecialOrthogonal_symm,
-    nnnorm_mul, nnnorm_inv, nnnorm_pow]
+    nnNorm_mul, nnNorm_inv, nnNorm_pow]
 
 /-- For a symmetric nonsingular form, the rational skew-adjoint rank is
 `n.choose 2`. -/
@@ -182,7 +184,7 @@ theorem
       (((g.1 : specialOrthogonalMatrixSet
           (F.map (algebraMap ℚ ℚ_[p]))) :
         Matrix (Fin n) (Fin n) ℚ_[p]) + 1)‖₊⁻¹
-    (ne_of_gt (nnnorm_pos.mpr (by norm_num)))
+    (ne_of_gt (nnNorm_pos.mpr (by norm_num)))
 
 /-- At an odd prime, the target Jacobian density has only the inverse
 `g + 1` determinant factor. -/

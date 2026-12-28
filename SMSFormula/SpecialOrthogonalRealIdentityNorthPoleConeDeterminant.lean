@@ -103,22 +103,22 @@ theorem identitySpecialOrthogonalNorthPoleConeBlockMatrix_det
         identitySpecialOrthogonalNorthPoleFinalCoordinate v := by
   let t := identitySpecialOrthogonalNorthPoleFinalCoordinate v
   let A : Matrix (Fin n) (Fin n) ℝ := r • 1
-  let B : Matrix (Fin n) (Fin 1) ℝ := fun i _ => v i
-  let C : Matrix (Fin 1) (Fin n) ℝ := fun _ j => -r * v j / t
-  let D : Matrix (Fin 1) (Fin 1) ℝ := fun _ _ => t
+  let B : Matrix (Fin n) (Fin 1) ℝ := Matrix.of fun i _ => v i
+  let C : Matrix (Fin 1) (Fin n) ℝ := Matrix.of fun _ j => -r * v j / t
+  let D : Matrix (Fin 1) (Fin 1) ℝ := Matrix.of fun _ _ => t
   have ht : 0 < t :=
     identitySpecialOrthogonalNorthPoleFinalCoordinate_pos hv
-  letI : Invertible r := invertibleOfNonzero hr.ne'
+  let : Invertible r := invertibleOfNonzero hr.ne'
   have hinvr : ⅟r = r⁻¹ := invOf_eq_right_inv (mul_inv_cancel₀ hr.ne')
   have hdetA : IsUnit A.det := by
     have hpow : r ^ n ≠ 0 := pow_ne_zero n hr.ne'
     simpa [A, Matrix.det_smul] using (isUnit_iff_ne_zero.mpr hpow)
-  letI : Invertible A := Matrix.invertibleOfIsUnitDet A hdetA
+  let : Invertible A := Matrix.invertibleOfIsUnitDet A hdetA
   have hone_inv :
       (1 : Matrix (Fin n) (Fin n) ℝ)⁻¹ = 1 :=
     Matrix.inv_eq_right_inv (by simp)
   have hschur :
-      D - C * ⅟A * B = fun _ _ => t⁻¹ := by
+      D - C * ⅟A * B = Matrix.of fun _ _ => t⁻¹ := by
     rw [Matrix.invOf_eq_nonsing_inv]
     rw [show A⁻¹ = r⁻¹ • (1 : Matrix (Fin n) (Fin n) ℝ) by
       change (r • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ = r⁻¹ • 1
@@ -133,8 +133,8 @@ theorem identitySpecialOrthogonalNorthPoleConeBlockMatrix_det
       intro x hx
       rw [Real.norm_eq_abs, sq_abs, pow_two]
     have hsum :
-        (∑ j : Fin n, -(r * v j) / t * v j) =
-          (-(r / t)) * ∑ j : Fin n, v j * v j := by
+        (∑ j : Fin n, r⁻¹ * (-(r * v j) / t) * v j) =
+          (-(r / t)) * r⁻¹ * ∑ j : Fin n, v j * v j := by
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j hj
@@ -177,10 +177,12 @@ theorem identitySpecialOrthogonalNorthPoleConeCoordinateMatrix
       | last =>
           rw [LinearMap.toMatrix_apply, Pi.basisFun_repr]
           simp [identitySpecialOrthogonalNorthPoleConeBlockMatrix,
+            Matrix.fromBlocks, Matrix.of_apply,
             identitySpecialOrthogonalNorthPoleConeCoordinateDerivative_apply_last n hp]
       | cast j =>
           rw [LinearMap.toMatrix_apply, Pi.basisFun_repr]
           simp [identitySpecialOrthogonalNorthPoleConeBlockMatrix,
+            Matrix.fromBlocks, Matrix.of_apply,
             identitySpecialOrthogonalNorthPoleConeCoordinateDerivative_apply_last n hp,
             Pi.single_apply]
           ring
@@ -189,10 +191,12 @@ theorem identitySpecialOrthogonalNorthPoleConeCoordinateMatrix
       | last =>
           rw [LinearMap.toMatrix_apply, Pi.basisFun_repr]
           simp [identitySpecialOrthogonalNorthPoleConeBlockMatrix,
+            Matrix.fromBlocks, Matrix.of_apply,
             identitySpecialOrthogonalNorthPoleConeCoordinateDerivative_apply_castSucc n hp]
       | cast j =>
           rw [LinearMap.toMatrix_apply, Pi.basisFun_repr]
           simp [identitySpecialOrthogonalNorthPoleConeBlockMatrix,
+            Matrix.fromBlocks, Matrix.of_apply,
             identitySpecialOrthogonalNorthPoleConeCoordinateDerivative_apply_castSucc n hp,
             Matrix.one_apply, Pi.single_apply]
 

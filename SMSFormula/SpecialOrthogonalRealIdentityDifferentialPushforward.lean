@@ -12,8 +12,6 @@ open MeasureTheory
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 local instance identitySpecialOrthogonalGroupMeasurableSpace_differentialPushforward
     (n : ℕ) :
@@ -50,7 +48,7 @@ theorem identitySpecialOrthogonalDifferentialMeasure_eq_univ_smul_probabilityHaa
       hhaar
     change identitySpecialOrthogonalDifferentialMeasure n Set.univ =
       (c • identitySpecialOrthogonalProbabilityHaarMeasure n) Set.univ at hmass
-    simpa [Measure.smul_apply, ENNReal.smul_def,
+    simpa [smul_apply, ENNReal.smul_def,
       identitySpecialOrthogonalProbabilityHaarMeasure_univ] using hmass.symm
   simpa [hc] using hhaar
 

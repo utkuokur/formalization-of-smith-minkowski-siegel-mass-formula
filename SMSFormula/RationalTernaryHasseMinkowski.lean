@@ -673,7 +673,6 @@ lemma rationalMatrixPadicInt_isSymm
     (hden : ∀ i j, ¬p ∣ (A i j).den) :
     (rationalMatrixPadicInt A hden).IsSymm := by
   ext i j
-  apply Subtype.ext
   exact congrArg (fun q : ℚ => (q : ℚ_[p])) (hA_symm.apply i j)
 
 lemma rationalMatrixPadicInt_det_isUnit
@@ -1111,6 +1110,13 @@ theorem exists_binary_gramQuadraticValue_eq_iff_quadraticNormRepresents_of_diago
   have hmap := hcongr.map (algebraMap ℚ K)
   have hrep := exists_gramQuadraticValue_eq_iff_of_isCongruent hmap (q : K)
   apply hrep.trans
+  have hdiag : (Matrix.diagonal ![a, b]).map (algebraMap ℚ K) =
+      Matrix.diagonal ![(a : K), (b : K)] := by
+    rw [Matrix.diagonal_map (map_zero _)]
+    congr 1
+    ext m
+    fin_cases m <;> simp
+  rw [hdiag]
   simpa using
     (exists_binaryDiagonal_gramQuadraticValue_eq_iff_quadraticNormRepresents
       (K := K) a b q ha)

@@ -30,9 +30,9 @@ theorem restrict_eq_of_compact_tests_on_open (first second : Measure ambient)
       (∫⁻ vector, ENNReal.ofReal (weight vector) ∂first) =
         ∫⁻ vector, ENNReal.ofReal (weight vector) ∂second) :
     first.restrict region = second.restrict region := by
-  letI : LocallyCompactSpace region := hopen.locallyCompactSpace
-  letI := first.comap_region_finiteOnCompacts region hfirst
-  letI := second.comap_region_finiteOnCompacts region hsecond
+  let : LocallyCompactSpace region := hopen.locallyCompactSpace
+  let := first.comap_region_finiteOnCompacts region hfirst
+  let := second.comap_region_finiteOnCompacts region hsecond
   have hequal : first.comap (Subtype.val : region → ambient) = second.comap Subtype.val := by
     apply Measure.ext_of_integral_eq_on_compactlySupported_nnreal
     intro test

@@ -51,7 +51,7 @@ private lemma two_dvd_trace_sub (a b c a' b' c' : ℤ)
   have hh : (b : ZMod 2) ^ 2 = (b' : ZMod 2) ^ 2 := by
     have hn : (4 : ZMod 2) = 0 := by decide
     simpa [hn] using h
-  have hs (x : ZMod 2) : x ^ 2 = x := by fin_cases x <;> decide
+  have hs (x : ZMod 2) : x ^ 2 = x := by revert x; decide
   rw [hs, hs] at hh
   exact (ZMod.intCast_eq_intCast_iff_dvd_sub b' b 2).mp hh.symm
 

@@ -13,8 +13,6 @@ open MeasureTheory
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 local instance identitySpecialOrthogonalGroupMeasurableSpace_probabilityDisintegration
     (n : ℕ) :
@@ -60,7 +58,7 @@ theorem map_identitySpecialOrthogonalFiberJointParametrization_prod_probabilityH
       (Measure.map (fun g : identitySpecialOrthogonalGroup (n + 1) => g * k)
         (identitySpecialOrthogonalProbabilityHaarMeasure (n + 1))) A =
         identitySpecialOrthogonalProbabilityHaarMeasure (n + 1) A at hr
-    rw [Measure.map_apply (continuous_mul_right k).measurable hA] at hr
+    rw [Measure.map_apply (continuous_mul_const k).measurable hA] at hr
     simpa only [
       identitySpecialOrthogonalLastColumnFiberJointParametrization,
       Set.preimage_preimage, Function.comp_apply, k] using hr

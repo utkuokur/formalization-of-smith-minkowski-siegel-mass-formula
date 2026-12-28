@@ -67,7 +67,6 @@ variable (hx : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x ≠ 
 local instance lsPadicMeasurableSpace' (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p] := borel _
 local instance lsPadicBorelSpace' (p : ℕ) [Fact p.Prime] : BorelSpace ℚ_[p] := ⟨rfl⟩
 
-set_option maxHeartbeats 1000000 in
 /-- The intrinsic local scale at a bad place: there is `D` with `gR · D = gF · c`, `D ∈ (0,∞)`, and
 `D = r · (ν(ℤ_p) · glue_block(E_v⁻¹ ℤ_p^n))` in every covering block atlas. -/
 theorem exists_localScale_of_carry (M : ℤ) (Pr : Finset ℕ) (e : ℕ → ℕ)
@@ -98,18 +97,17 @@ theorem exists_localScale_of_carry (M : ℤ) (Pr : Finset ℕ) (e : ℕ → ℕ)
   obtain ⟨z₀, hz₀O, hz₀⟩ := hrep
   set u := P.blockToAmbientBaseChangeIsometryEquiv hx ℚ_[p] z₀.1 with hudef
   have hu1 : ‖u‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i ↦ hz₀ i
-  have hu : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
+  have hu : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
     rw [← hMx, hudef, ← P.blockToAmbientPadicContinuousLinearEquiv_apply,
       latticeGram_blockToAmbient L P hx p]
     exact z₀.2
-  obtain ⟨point₂, hpoint₂, hcover₂⟩ := (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').exists_padicSquareBranchAtlas_cover p
+  obtain ⟨point₂, hpoint₂, hcover₂⟩ := (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').exists_padicSquareBranchAtlas_cover p
     ⟨u, by rw [hu]; exact hM⟩
   have hG := padicSquareBranchAtlasGlue_integral_ne_zero_ne_top _ point₂ hpoint₂
     (fun _ ↦ Measure.addHaar) Measure.addHaar Measure.addHaar hcover₂ hM hu1 hu
   have hFne := L.eventually_fullResidueCount_primePow_ne_zero_of_eq M _ rfl _ rfl hM point₂
     hpoint₂ (fun _ ↦ Measure.addHaar) Measure.addHaar Measure.addHaar hcover₂ hG.1
   have hQz : ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]) z₀.1 ≠ 0 := by
-    change (P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p] z₀.1 ≠ 0
     rw [show (P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p] z₀.1 =
       algebraMap ℚ ℚ_[p] (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) from z₀.2]
     exact (map_ne_zero _).mpr hx

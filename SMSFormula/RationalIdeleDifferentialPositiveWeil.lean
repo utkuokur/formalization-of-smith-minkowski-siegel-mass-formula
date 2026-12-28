@@ -18,8 +18,6 @@ open scoped ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance rationalIdelePositiveWeilPropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
@@ -35,7 +33,6 @@ theorem rationalIdeleNegativeOne_ne_one : rationalIdeleNegativeOne ≠ 1 := by
     (fun a : RationalAdeleˣ ↦
       (((rationalAdeleUnitsRealFiniteContinuousEquiv a).1 : ℝ))) h
   unfold rationalIdeleNegativeOne at hreal
-  dsimp only at hreal
   rw [rationalAdeleUnitsRealFiniteContinuousEquiv_rationalUnitDiagonal] at hreal
   norm_num at hreal
 
@@ -96,7 +93,7 @@ theorem rationalIdelePositiveNormalize_mem (a : RationalAdeleˣ) :
     rationalIdelePositiveNormalize a ∈ positiveRationalAdeleUnitsSubgroup := by
   by_cases ha : a ∈ positiveRationalAdeleUnitsSubgroup
   · simp [rationalIdelePositiveNormalize, ha]
-  · simp only [rationalIdelePositiveNormalize, if_neg ha]
+  · simp only [rationalIdelePositiveNormalize, ite_eq_right ha]
     exact (rationalIdeleNegativeOne_mul_mem_positive_iff a).2 ha
 
 theorem rationalIdeleClassQuotientMap_positiveNormalize
@@ -105,7 +102,7 @@ theorem rationalIdeleClassQuotientMap_positiveNormalize
       rationalIdeleClassQuotientMap a := by
   by_cases ha : a ∈ positiveRationalAdeleUnitsSubgroup
   · simp [rationalIdelePositiveNormalize, ha]
-  · rw [rationalIdelePositiveNormalize, if_neg ha]
+  · rw [rationalIdelePositiveNormalize, ite_eq_right ha]
     change QuotientGroup.mk' rationalIdeleDiagonalSubgroup
         (rationalIdeleNegativeOne * a) =
       QuotientGroup.mk' rationalIdeleDiagonalSubgroup a

@@ -21,7 +21,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option maxHeartbeats 800000
 
 /-- The inverse of the exact lattice Spin scale is the exceptional correction
 times the inverse of the special-orthogonal finite scale. -/
@@ -33,7 +32,7 @@ theorem cliffordSpinCandidateRawFiniteScaleOfLattice_inv_eq_correction_mul_so_in
         L hn hP hconv : ℝ≥0∞))⁻¹ =
       L.rationalQuadraticSpaceMatrix.specialOrthogonalToCliffordSpinCandidateInverseVolumeCorrection *
         (L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P)⁻¹ := by
-  letI : NeZero n := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
   let V := L.rationalQuadraticSpaceMatrix
   let spinScale := cliffordSpinCandidateRawFiniteScaleOfLattice L hn hP hconv
   let soInverse :=

@@ -304,15 +304,15 @@ theorem map_specialFormPreservingSmoothRealDifferentialMeasure_congruence_isHaar
   let F' := Matrix.skewAdjointCongruenceForm F W
   let hF' := skewAdjointCongruenceForm_isSymm F hF W
   let hdet' := skewAdjointCongruenceForm_det_ne_zero F hdet W
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_locallyCompact F' hF' hdet'
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_secondCountable F'
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet) :=
     specialFormPreservingSmoothRealDifferentialMeasure_isHaarMeasure
       F hF hdet
@@ -373,18 +373,18 @@ theorem map_specialFormPreservingSmoothRealDifferentialMeasure_congruence_eq_smu
     Measure.map e.toHomeomorph
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet)
   let ν := specialFormPreservingSmoothRealDifferentialMeasure F' hF' hdet'
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_locallyCompact F' hF' hdet'
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (specialFormPreservingMatrixSubgroup
         (F'.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_secondCountable F'
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     map_specialFormPreservingSmoothRealDifferentialMeasure_congruence_isHaarMeasure
       F hF hdet W
-  letI : Measure.IsHaarMeasure ν :=
+  let : Measure.IsHaarMeasure ν :=
     specialFormPreservingSmoothRealDifferentialMeasure_isHaarMeasure
       F' hF' hdet'
   simpa [specialFormPreservingRealCongruenceHaarScalar, μ, ν, e, F',
@@ -420,6 +420,6 @@ theorem specialFormPreservingSmoothRealDifferentialMeasure_congruence_univ
         (skewAdjointCongruenceForm_isSymm F hF W)
         (skewAdjointCongruenceForm_det_ne_zero F hdet W)) Set.univ at h
   rw [hmap] at h
-  simpa [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] using h
+  simpa [smul_apply, ENNReal.smul_def, smul_eq_mul] using h
 
 end PositiveDefiniteIntegralLattice

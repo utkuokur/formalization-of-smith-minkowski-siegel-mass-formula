@@ -147,7 +147,7 @@ theorem specialFormPreservingRealFormCongruenceFiniteTransportedOverlapMass_eq_s
         (specialFormPreservingRealFormCongruenceFiniteCommonOverlapSet
           F F' hF hdet hF' hdet' c)
     at h
-  simpa only [Measure.smul_apply, ENNReal.smul_def,
+  simpa only [smul_apply, ENNReal.smul_def, smul_eq_mul,
     specialFormPreservingRealFormCongruenceFiniteStandardOverlapMass] using h
 
 /-- The selected transported global mass is scaled by the explicit-real Haar
@@ -180,7 +180,7 @@ theorem specialFormPreservingRealFormCongruenceFiniteTransportedGlobalMass_eq_sm
         (specialFormPreservingRealFormCongruenceFiniteCommonSet
           F F' hF hdet hF' hdet' c)
     at h
-  simpa [Measure.smul_apply, ENNReal.smul_def,
+  simpa [smul_apply, ENNReal.smul_def,
     specialFormPreservingRealFormCongruenceFiniteCommonMass] using h
 
 end PositiveDefiniteIntegralLattice

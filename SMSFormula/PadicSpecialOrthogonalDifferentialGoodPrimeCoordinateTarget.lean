@@ -32,7 +32,7 @@ theorem
     (hq : q ∉ massBadPrimeSet L) :
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     gramDetPadicNormFactor L q.1 = 1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold gramDetPadicNormFactor
   rw [polarDeterminant_padic_norm_eq_padicValInt,
     padicValInt_polarDeterminant_eq_zero_of_not_mem_massBadPrimeSet L hq]
@@ -58,7 +58,7 @@ theorem
         localDensityDenominatorExponent n
           (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
             q.1))⁻¹ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let e :=
     localDensityDenominatorExponent n
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth q.1)
@@ -98,7 +98,7 @@ theorem
           localDensityDenominatorExponent n
             (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
               q.1))⁻¹ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   have hq_two : q.1 ≠ 2 :=
     not_mem_massBadPrimeSet_ne_two L hq
   rw [

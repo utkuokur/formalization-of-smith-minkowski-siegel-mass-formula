@@ -24,8 +24,6 @@ open scoped NNReal ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 local instance differentialMathlibHaarComparisonPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -47,9 +45,9 @@ local instance differentialMathlibHaarComparisonUnitSecondCountable
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 /-! ## One finite place -/
@@ -64,7 +62,7 @@ private theorem rationalPadicMathlibHaar_integralUnits_ne_top
       Set ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ) ≠ ⊤ := by
   let μ := (Measure.haar :
     Measure ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ)
-  letI : Measure.IsHaarMeasure μ := by infer_instance
+  let : Measure.IsHaarMeasure μ := by infer_instance
   exact
     (isCompact_padicIntegralUnitsSubgroup
       (Rat.HeightOneSpectrum.primesEquiv v).1).measure_lt_top.ne
@@ -101,8 +99,8 @@ theorem rationalPadicMathlibHaar_eq_smul_differentialHaar
         rationalPadicIdeleDifferentialHaarMeasure v := by
   let μ := (Measure.haar :
     Measure ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ)
-  letI : SigmaFinite μ := Measure.IsHaarMeasure.sigmaFinite μ
-  letI : Measure.IsMulLeftInvariant μ := by infer_instance
+  let : SigmaFinite μ := Measure.IsHaarMeasure.sigmaFinite μ
+  let : Measure.IsMulLeftInvariant μ := by infer_instance
   change μ = _
   rw [Measure.haarMeasure_unique μ
     (rationalPadicIdeleIntegralPositiveCompacts v)]
@@ -123,7 +121,7 @@ theorem rationalPadicMathlibHaarToDifferentialScalar_ne_zero
     rationalPadicMathlibHaarToDifferentialScalar v ≠ 0 := by
   let μ := (Measure.haar :
     Measure ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ)
-  letI : Measure.IsHaarMeasure μ := by infer_instance
+  let : Measure.IsHaarMeasure μ := by infer_instance
   rw [rationalPadicMathlibHaarToDifferentialScalar,
     ENNReal.toNNReal_ne_zero]
   exact ⟨
@@ -196,7 +194,7 @@ theorem finiteExceptionalSquareChartAmbientMeasure_eq_smul_differential
         rationalIdeleFiniteExceptionalSquareChartDifferentialMeasure S := by
   let base := fun v : {v // v ∈ S} ↦
     padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure v.1
-  letI (v : {v // v ∈ S}) : SigmaFinite (base v) := by
+  let (v : {v // v ∈ S}) : SigmaFinite (base v) := by
     unfold base padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [map_comap_subtype_coe
@@ -212,8 +210,8 @@ theorem finiteExceptionalSquareChartAmbientMeasure_eq_smul_differential
       Measure.pi base
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.smul_apply, Measure.pi_pi _ s]
-  simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
-  rw [ENNReal.coe_finset_prod, Finset.prod_mul_distrib]
+  rw [smul_apply, Measure.pi_pi _ s]
+  simp only [smul_apply, ENNReal.smul_def, smul_eq_mul]
+  rw [ENNReal.ofNNReal_finsetProd, Finset.prod_mul_distrib]
 
 end RationalQuadraticSpaceMatrix

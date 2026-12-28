@@ -20,8 +20,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance finiteBlockCylinderDecidableEq : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
@@ -184,14 +182,14 @@ theorem measurableSet_finiteBlockCylinder (B : Finset (IsDedekindDomain.HeightOn
 theorem finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_finiteBlockCylinder
     (B : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) (finiteScale : ℝ≥0)
     {E : ∀ v : {v // v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces B},
-      Set (V.HeightOnePadicCliffordSpinCandidateGroup v.1)} (hE : ∀ v, MeasurableSet (E v)) :
+      Set (V.HeightOnePadicCliffordSpinCandidateGroup v.1)} (_hE : ∀ v, MeasurableSet (E v)) :
     V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure finiteScale (V.finiteBlockCylinder B E) =
       (finiteScale : ℝ≥0∞) * V.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight B *
         ∏ v : {v // v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces B},
           V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1 (E v) := by
   rw [finiteBlockCylinder, ← (V.measurableEmbedding_finiteBlockSourceToAmbient B).comap_apply,
     V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_comap_finiteBlockSource B finiteScale,
-    Measure.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
   congr 1
   unfold finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
   rw [Measure.prod_prod, measure_univ, mul_one]

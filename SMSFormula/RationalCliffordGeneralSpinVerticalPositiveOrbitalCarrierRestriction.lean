@@ -23,8 +23,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-- Restriction of the descended orbital kernel at an actual similitude is the
 pushforward of raw Spin Haar restricted to the literal orbital preimage. -/

@@ -19,6 +19,8 @@ This module does not identify the source with that ball, evaluate its measure,
 or compare the resulting mass with `normalizedLocalDensity`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -482,8 +484,8 @@ theorem
     exact L.localPadicLatticeStabilizerIntegralGL_apply p h.1 i j
   rw [hGmap] at hbound
   rw [hformula]
-  simpa only [
-    L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField p] using hbound
+  simp only [L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField p]
+  exact hbound
 
 /-! ## Form-adapted inner ball -/
 

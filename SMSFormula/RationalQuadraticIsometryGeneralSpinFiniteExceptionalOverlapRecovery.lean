@@ -22,8 +22,6 @@ open MeasureTheory
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -77,7 +75,6 @@ theorem measurableSet_ambientFiniteExceptionalPadicCentralFiberSourceOverlapCarr
     (P.isOpen_transportedAmbientPadicCentralFiberSourceOverlap
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx).measurableSet
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The dependent product of recovered local overlap measures is exactly the
 restriction of the fixed exceptional horizontal Haar product.  The support
 hypothesis is used only to identify the repository's exceptional index set
@@ -97,16 +94,12 @@ theorem map_ambientFiniteExceptionalPadicCentralFiberSourceOverlapMeasure_eq_res
   let α : I → Type := fun v ↦
     P.transportedAmbientPadicCentralFiberSourceOverlap
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
-  letI (v : J) : BorelSpace (α (e v)) := Subtype.borelSpace _
+  let (v : J) : BorelSpace (α (e v)) := Subtype.borelSpace _
   let μ := fun v : I ↦
     P.ambientPadicCentralFiberSourceOverlapProductMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
-  let f := fun v : J ↦
-    fun g : α (e v) ↦
-      (by
-        simpa only [e, ambientFiniteExceptionalPlaceEquiv] using
-          (g : V.HeightOnePadicCliffordGeneralSpinGroup (e v).1) :
-        V.HeightOnePadicCliffordGeneralSpinGroup v.1)
+  let f : (v : J) → α (e v) → V.HeightOnePadicCliffordGeneralSpinGroup v.1 :=
+    fun _ g ↦ g.1
   have hlocal (v : J) :
       Measure.map (f v) (μ (e v)) =
         (V.heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure v.1).restrict
@@ -114,11 +107,9 @@ theorem map_ambientFiniteExceptionalPadicCentralFiberSourceOverlapMeasure_eq_res
             (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx) := by
     simp only [μ]
     rw [P.ambientPadicCentralFiberSourceOverlapProductMeasure_eq_haar]
-    simpa only [e, ambientFiniteExceptionalPlaceEquiv, f, α,
-      heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure] using
-      P.map_ambientPadicCentralFiberSourceOverlapHaarMeasure_subtype
-        (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
-  letI (v : J) : SigmaFinite (Measure.map (f v) (μ (e v))) := by
+    exact P.map_ambientPadicCentralFiberSourceOverlapHaarMeasure_subtype
+      (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
+  let (v : J) : SigmaFinite (Measure.map (f v) (μ (e v))) := by
     rw [hlocal]
     infer_instance
   let reindex := (MeasurableEquiv.piCongrLeft α e).symm
@@ -130,14 +121,13 @@ theorem map_ambientFiniteExceptionalPadicCentralFiberSourceOverlapMeasure_eq_res
       MeasureTheory.measurePreserving_piCongrLeft μ e
     exact (MeasurePreserving.symm reindex.symm hback).map_eq
   have hfiber : Measurable fiber := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro v
-    simpa only [fiber, f, e, ambientFiniteExceptionalPlaceEquiv] using
-      continuous_subtype_val.measurable.comp (measurable_pi_apply v)
+    exact (measurable_pi_apply v).subtype_val
   have hpi :
       Measure.map fiber (Measure.pi fun v : J ↦ μ (e v)) =
         Measure.pi fun v ↦ Measure.map (f v) (μ (e v)) :=
-    Measure.pi_map_pi fun v ↦ continuous_subtype_val.measurable.aemeasurable
+    Measure.pi_map_pi fun v ↦ measurable_subtype_coe.aemeasurable
   simp_rw [hlocal] at hpi
   have hfun :
       P.ambientFiniteExceptionalOverlapToExceptionalProduct hx hS =
@@ -213,8 +203,8 @@ theorem map_ambientFiniteAdelicPresentationOverlapCylinderSourceMeasure_eq_restr
   let νE := V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S
   let μT := V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S
   let f := P.ambientFiniteExceptionalOverlapToExceptionalProduct hx hS
-  letI : SigmaFinite μE := Measure.pi.sigmaFinite _
-  letI : SFinite μE := by infer_instance
+  let : SigmaFinite μE := Measure.pi.sigmaFinite _
+  let : SFinite μE := by infer_instance
   have hf : Measurable f :=
     P.measurable_ambientFiniteExceptionalOverlapToExceptionalProduct hx hS
   have hE : Measure.map f μE =

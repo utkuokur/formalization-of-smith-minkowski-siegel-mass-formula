@@ -47,7 +47,7 @@ theorem map_comap_subtype_of_map_smul
     _ = c • Measure.map Subtype.val (Measure.comap Subtype.val ν) := by
       rw [map_comap_subtype_coe ht]
     _ = Measure.map Subtype.val (c • Measure.comap Subtype.val ν) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul c measurable_subtype_coe.aemeasurable]
 
 /-- Pointwise-membership form of `map_comap_subtype_of_map_smul`.  Keeping the
 dependent preimage-set extensionality inside this carrier-agnostic theorem
@@ -97,7 +97,7 @@ theorem restrict_map_eq_smul_restrict_of_map_subtype_of_mem_iff
       filter_upwards with x
       exact hval x
     _ = Measure.map Subtype.val (c • νt) := by rw [hmap]
-    _ = c • Measure.map Subtype.val νt := Measure.map_smul c νt Subtype.val
+    _ = c • Measure.map Subtype.val νt := Measure.map_smul c measurable_subtype_coe.aemeasurable
     _ = c • ν.restrict t := by rw [hνt]
 
 /-- A pointwise commuting measurable square transports a scalar pushforward.
@@ -122,6 +122,6 @@ theorem map_map_eq_smul_map_of_forall_commutes
     _ = Measure.map k (Measure.map h mu) :=
       (Measure.map_map hk hh).symm
     _ = Measure.map k (c • nu) := by rw [hmap]
-    _ = c • Measure.map k nu := Measure.map_smul c nu k
+    _ = c • Measure.map k nu := Measure.map_smul c hk.aemeasurable
 
 end MeasureTheory.Measure

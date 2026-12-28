@@ -57,7 +57,7 @@ theorem map_blockToAmbientRealGeneralSpinHorizontalMeasure_isHaarMeasure
         (P.blockToAmbientRealGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure)) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       ((P.blockSpace hx)
         |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure) :=
     (P.blockSpace hx)
@@ -77,7 +77,7 @@ theorem map_blockToAmbientFiniteAdelicGeneralSpinHorizontalMeasure_isHaarMeasure
         (P.blockToAmbientFiniteAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure)) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       ((P.blockSpace hx)
         |>.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure) :=
     (P.blockSpace hx)
@@ -135,13 +135,13 @@ noncomputable def blockToAmbientFiniteAdelicGeneralSpinHorizontalHaarScalar
 theorem blockToAmbientRealGeneralSpinHorizontalHaarScalar_pos
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     0 < P.blockToAmbientRealGeneralSpinHorizontalHaarScalar hx := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map
         (P.blockToAmbientRealGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure)) :=
     P.map_blockToAmbientRealGeneralSpinHorizontalMeasure_isHaarMeasure hx
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
   unfold blockToAmbientRealGeneralSpinHorizontalHaarScalar
@@ -150,13 +150,13 @@ theorem blockToAmbientRealGeneralSpinHorizontalHaarScalar_pos
 theorem blockToAmbientFiniteAdelicGeneralSpinHorizontalHaarScalar_pos
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     0 < P.blockToAmbientFiniteAdelicGeneralSpinHorizontalHaarScalar hx := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map
         (P.blockToAmbientFiniteAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure)) :=
     P.map_blockToAmbientFiniteAdelicGeneralSpinHorizontalMeasure_isHaarMeasure hx
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   unfold blockToAmbientFiniteAdelicGeneralSpinHorizontalHaarScalar
@@ -170,13 +170,13 @@ theorem map_blockToAmbientRealGeneralSpinHorizontalMeasure_eq_smul
           |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure) =
       P.blockToAmbientRealGeneralSpinHorizontalHaarScalar hx •
         V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map
         (P.blockToAmbientRealGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure)) :=
     P.map_blockToAmbientRealGeneralSpinHorizontalMeasure_isHaarMeasure hx
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
   exact Measure.isMulLeftInvariant_eq_smul _ _
@@ -189,13 +189,13 @@ theorem map_blockToAmbientFiniteAdelicGeneralSpinHorizontalMeasure_eq_smul
           |>.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure) =
       P.blockToAmbientFiniteAdelicGeneralSpinHorizontalHaarScalar hx •
         V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map
         (P.blockToAmbientFiniteAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure)) :=
     P.map_blockToAmbientFiniteAdelicGeneralSpinHorizontalMeasure_isHaarMeasure hx
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   exact Measure.isMulLeftInvariant_eq_smul _ _
@@ -253,16 +253,16 @@ theorem map_blockToAmbientRealFiniteGeneralSpinHorizontalMeasure_eq_smul
           P.blockToAmbientFiniteAdelicGeneralSpinHorizontalHaarScalar hx) •
         (V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure.prod
           V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       ((P.blockSpace hx)
         |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure) :=
     (P.blockSpace hx)
       |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isLocallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       ((P.blockSpace hx)
         |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure) :=
     sigmaFinite_of_locallyFinite
-  letI : SFinite
+  let : SFinite
       ((P.blockSpace hx)
         |>.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure) := by
     infer_instance
@@ -325,7 +325,7 @@ theorem map_blockToAmbientFullAdelicGeneralSpinHorizontalMeasure_eq_placewise_sm
         V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure.prod
           V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
     exact V.map_fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_realFinite
-  rw [Measure.map_smul, htargetSplit]
+  rw [Measure.map_smul _ hsplitMeasurable.aemeasurable, htargetSplit]
   rw [Measure.map_map hsplitMeasurable hfullMeasurable]
   have hcommutes :
       V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.toHomeomorph ∘
@@ -363,13 +363,13 @@ theorem blockToAmbientFullAdelicGeneralSpinHorizontalHaarScalar_eq_mul_placewise
     P.blockToAmbientFullAdelicGeneralSpinHorizontalHaarScalar hx =
       P.blockToAmbientRealGeneralSpinHorizontalHaarScalar hx *
         P.blockToAmbientFiniteAdelicGeneralSpinHorizontalHaarScalar hx := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.map
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx)
         ((P.blockSpace hx)
           |>.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure)) :=
     P.map_blockToAmbientFullAdelicGeneralSpinHorizontalGroupMeasure_isHaarMeasure hx
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   change Measure.haarScalarFactor

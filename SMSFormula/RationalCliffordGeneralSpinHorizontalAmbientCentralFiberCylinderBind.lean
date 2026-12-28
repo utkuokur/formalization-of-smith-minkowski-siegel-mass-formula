@@ -83,8 +83,6 @@ local instance horizontalAmbientFiberCylinderBindIntegralSOTailBorelSpace
       (L.rationalQuadraticSpaceMatrix.FiniteAdelicSpecialOrthogonalIntegralTail S) :=
   Pi.borelSpace
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-- Height-one evaluation of the literal finite `SO` chart assembly recovers
 the displayed exceptional or integral-tail source coordinate. -/
@@ -123,9 +121,8 @@ theorem cliffordGeneralSpinHorizontalFiniteSOChartToAmbient_component
       _ = (m v).1 := congrArg (fun z => (z v).1) hmixed
       _ = y.1 ⟨v, hv⟩ := hexception
       _ = _ := by
-        rw [dif_pos hv]
-        dsimp [y,
-          RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalExceptionalSOChartToProduct]
+        refine Eq.trans ?_ (dite_eq_left hv).symm
+        rfl
   · have htail :=
       V.finiteAdelicSpecialOrthogonalExceptionalTailMixedMulEquiv_apply_notMem
         B y v hv
@@ -241,7 +238,7 @@ theorem fullAdelicCliffordGeneralSpinToSpecialOrthogonalHom_fullSOChartGSpinOrig
             hv] using hcomponent]
       rw [L.cliffordGeneralSpinHorizontalFiniteSOChartToAmbient_component
         (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces) (x.2.1, x.2.2) v]
-      simp only [dif_pos hv]
+      refine Eq.trans ?_ (dite_eq_left hv).symm
       rfl
     · change
         V.finiteAdelicSpecialOrthogonalHeightOneComponent
@@ -287,7 +284,7 @@ theorem fullAdelicCliffordGeneralSpinToSpecialOrthogonalHom_fullSOChartGSpinOrig
             hv, vg] using hcomponent]
       rw [L.cliffordGeneralSpinHorizontalFiniteSOChartToAmbient_component
         (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces) (x.2.1, x.2.2) v]
-      simp only [dif_neg hv]
+      refine Eq.trans ?_ (dite_eq_right hv).symm
       have htail := congrFun
         (L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailLift_spec E
           (L.cliffordGeneralSpinHorizontalCentralFiberExceptionalPlaces_good_admissible
@@ -408,13 +405,15 @@ theorem
           (V.cliffordGeneralSpinHorizontalFullSOChartToAmbient B)
           (V.measurable_cliffordGeneralSpinHorizontalFullSOChartToAmbient B)) ∘ₘ
         V.cliffordGeneralSpinHorizontalFullSOChartSourceMeasure B := by
-  dsimp only
-  rw [← Measure.deterministic_comp_eq_map
-      (L.rationalQuadraticSpaceMatrix.measurable_cliffordGeneralSpinHorizontalFullSOChartToAmbient
-        (L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces S ∪
-          L.rationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalIntegralBadPlaces)),
-    Measure.comp_assoc,
-    ProbabilityTheory.Kernel.comp_deterministic_eq_comap]
+  intro V E B
+  exact (congrArg
+      (fun m => L.fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart E ∘ₘ m)
+      (Measure.deterministic_comp_eq_map
+        (V.measurable_cliffordGeneralSpinHorizontalFullSOChartToAmbient B)).symm).trans
+    (Measure.comp_assoc.trans
+      (congrArg (fun k : ProbabilityTheory.Kernel _ _ =>
+          k ∘ₘ V.cliffordGeneralSpinHorizontalFullSOChartSourceMeasure B)
+        (ProbabilityTheory.Kernel.comp_deterministic_eq_comap _ _)))
 
 /-- Binding over the ambient differential `SO` chart restriction retains
 exactly its absolute finite block weight.  All fiber geometry is on the bare
@@ -435,9 +434,13 @@ theorem
             (V.cliffordGeneralSpinHorizontalFullSOChartToAmbient B)
             (V.measurable_cliffordGeneralSpinHorizontalFullSOChartToAmbient B)) ∘ₘ
           V.cliffordGeneralSpinHorizontalFullSOChartSourceMeasure B) := by
-  dsimp only
-  rw [L.rationalQuadraticSpaceMatrix.fullAdelicInvariantDifferentialGroupMeasure_restrict_horizontalSOChart,
-    Measure.bind_smul,
-    L.fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart_comp_map_fullSOChart]
+  intro V E B
+  exact (congrArg
+      (fun m => L.fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart E ∘ₘ m)
+      (V.fullAdelicInvariantDifferentialGroupMeasure_restrict_horizontalSOChart B)).trans
+    ((Measure.comp_smul _).trans
+      (congrArg (fun m => V.finiteAdelicSpecialOrthogonalBlockWeight B • m)
+        (L.fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart_comp_map_fullSOChart
+          S)))
 
 end PositiveDefiniteIntegralLattice

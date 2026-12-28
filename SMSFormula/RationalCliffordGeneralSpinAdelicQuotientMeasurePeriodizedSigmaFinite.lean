@@ -38,9 +38,7 @@ theorem measurableEmbedding_fullAdelicCliffordGeneralSpinFundamentalDomainSectio
       V.measurableSet_fullAdelicCliffordGeneralSpinMeasurableFundamentalDomain
   have hcomp := hcoe.comp
     V.fullAdelicCliffordGeneralSpinFundamentalDomainMeasurableEquiv.measurableEmbedding
-  simpa only [Function.comp_apply,
-    V.coe_fullAdelicCliffordGeneralSpinFundamentalDomainMeasurableEquiv_apply]
-    using hcomp
+  exact hcomp
 
 /-- Left multiplication of the ambient integrand by a rational diagonal
 element does not change its descended left periodization. -/
@@ -263,7 +261,7 @@ theorem fullAdelicCliffordGeneralSpinPeriodizedQuotientLift_sigmaFinite
     [SigmaFinite μ] :
     SigmaFinite
       (V.fullAdelicCliffordGeneralSpinPeriodizedQuotientLift μ) := by
-  letI : Countable
+  let : Countable
       V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   let S : Set (Set V.FullAdelicCliffordGeneralSpinGroup) :=
@@ -298,7 +296,7 @@ theorem periodizedHorizontalRawSOFiberHaarBoundMeasure_sigmaFinite
         (L.horizontalRawSOFiberHaarBoundMeasure inst
           (cliffordSpinCandidateRawOnoTamagawaDataOfLattice
             L hn inst hP hconv))) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (L.horizontalRawSOFiberHaarBoundMeasure inst
         (cliffordSpinCandidateRawOnoTamagawaDataOfLattice
           L hn inst hP hconv)) :=

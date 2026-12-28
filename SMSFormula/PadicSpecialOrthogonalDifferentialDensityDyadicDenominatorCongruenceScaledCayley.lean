@@ -20,6 +20,8 @@ closure of attained residues, a quotient equivalence, or the dyadic gauge
 value.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -130,10 +132,13 @@ private theorem dyadicDenominatorCongruence_map_integralGL_add_one
     L.dyadicDenominatorCongruence_integralGL_add_one g
   have h := congrArg (fun M ↦ M.map PadicInt.Coe.ringHom) hGadd
   change G.map PadicInt.Coe.ringHom + 1 = (2 : ℚ_[2]) • A.map PadicInt.Coe.ringHom
+  have h2 : ((2 : ℤ_[2]) • A).map PadicInt.Coe.ringHom =
+      (2 : ℚ_[2]) • A.map PadicInt.Coe.ringHom := by
+    rw [Matrix.map_smul' _ _ _ (map_mul PadicInt.Coe.ringHom), map_ofNat]
+  rw [← h2]
   simpa only [Matrix.map_add _ (fun a b ↦ map_add PadicInt.Coe.ringHom a b),
     Matrix.map_one PadicInt.Coe.ringHom
-      (map_zero PadicInt.Coe.ringHom) (map_one PadicInt.Coe.ringHom),
-    Matrix.map_smul] using h
+      (map_zero PadicInt.Coe.ringHom) (map_one PadicInt.Coe.ringHom)] using h
 
 /-- The field-valued denominator `G + 1` is invertible after the certified
 common scalar two is allowed to become a unit. -/
@@ -224,8 +229,9 @@ theorem
       Gqᵀ * (L.rationalFormMatrix.map (algebraMap ℚ ℚ_[2])) * Gq =
         L.rationalFormMatrix.map (algebraMap ℚ ℚ_[2]) := by
     have hmap := congrArg (fun M ↦ M.map PadicInt.Coe.ringHom) hformz
-    simpa only [Gq, G, Matrix.map_mul, Matrix.transpose_map,
-      L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField] using hmap
+    simp only [Gq, G, Matrix.map_mul, Matrix.transpose_map,
+      L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField] at hmap ⊢
+    exact hmap
   have hcayley :
       skewAdjointOperator
           (L.rationalFormMatrix.map (algebraMap ℚ ℚ_[2]))
@@ -313,7 +319,7 @@ def
       L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField]
     rfl
   rw [← hmap, hXz]
-  simp
+  exact Matrix.map_zero _ (map_zero _)
 
 /-- The rational scaled coordinate is literally twice the original
 field-valued inverse-Cayley expression.  In particular, any later comparison

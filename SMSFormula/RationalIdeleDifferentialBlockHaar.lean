@@ -16,8 +16,6 @@ open PositiveDefiniteIntegralLattice MeasureTheory Topology
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 2400000
 
 local instance rationalIdeleBlockHaarDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -42,10 +40,10 @@ local instance rationalIdeleBlockHaarLocalSecondCountable
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] ×
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ) :=
     inferInstance
@@ -105,7 +103,7 @@ theorem rationalIdeleDifferentialExceptionalProductMeasure_isHaarMeasure
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (rationalIdeleDifferentialExceptionalProductMeasure S) := by
-  letI (v : {v // v ∈ S}) :
+  let (v : {v // v ∈ S}) :
       Measure.IsHaarMeasure
         (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
     rationalPadicIdeleDifferentialHaarMeasure_isHaarMeasure v.1
@@ -117,15 +115,15 @@ theorem rationalIdeleDifferentialNormalizedIntegralTailMeasure_isHaarMeasure
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) := by
-  letI (v : {v // v ∉ S}) : CompactSpace
+  let (v : {v // v ∉ S}) : CompactSpace
       (padicIntegralUnitsSubgroup
         (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
     isCompact_iff_compactSpace.mp
       (isCompact_padicIntegralUnitsSubgroup
         (Rat.HeightOneSpectrum.primesEquiv v.1).1)
-  letI : CompactSpace (RationalIdeleDifferentialIntegralTail S) := by
+  let : CompactSpace (RationalIdeleDifferentialIntegralTail S) := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     rationalIdeleDifferentialNormalizedIntegralTailMeasure_isMulLeftInvariant S
   apply Measure.isHaarMeasure_of_isCompact_nonempty_interior
@@ -142,25 +140,25 @@ theorem rationalIdeleDifferentialExceptionalTailSourceMeasure_isHaarMeasure
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (rationalIdeleDifferentialExceptionalTailSourceMeasure S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (rationalIdeleDifferentialExceptionalProductMeasure S) :=
     rationalIdeleDifferentialExceptionalProductMeasure_isHaarMeasure S
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     rationalIdeleDifferentialNormalizedIntegralTailMeasure_isHaarMeasure S
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialExceptionalProductMeasure S) :=
     rationalIdeleDifferentialExceptionalProductMeasure_isSigmaFinite S
-  letI : SFinite
+  let : SFinite
       (rationalIdeleDifferentialExceptionalProductMeasure S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     rationalIdeleDifferentialNormalizedIntegralTailMeasure_isProbability S
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) := by
     infer_instance
   unfold rationalIdeleDifferentialExceptionalTailSourceMeasure
@@ -173,7 +171,7 @@ theorem rationalIdeleDifferentialGenuinePrincipalBlockMeasure_isHaarMeasure
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (rationalIdeleDifferentialGenuinePrincipalBlockMeasure S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (rationalIdeleDifferentialExceptionalTailSourceMeasure S) :=
     rationalIdeleDifferentialExceptionalTailSourceMeasure_isHaarMeasure S
   unfold rationalIdeleDifferentialGenuinePrincipalBlockMeasure

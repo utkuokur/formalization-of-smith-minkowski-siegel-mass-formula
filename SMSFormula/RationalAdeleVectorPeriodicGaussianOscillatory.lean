@@ -525,9 +525,7 @@ theorem tendsto_periodicShiftedMatrixGaussian_of_imaginaryError_isLittleO
           weight (fun i ↦ (z i : ZMod m)) *
             shiftedMatrixGaussianSummand S
               ((a : ℂ) + (η a : ℂ) * Complex.I) 0 z
-  congr 1
-  apply tsum_congr
-  intro z
+  refine congrArg (fun t => _ * t) (tsum_congr fun z => ?_)
   calc
     weight (fun i ↦ (z i : ZMod m)) * quadraticOscillation S (η a) z *
         centeredMatrixGaussianSummand S a 0 z =

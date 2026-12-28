@@ -34,7 +34,7 @@ theorem nativeRationalQuadraticForm_intVector (L : PositiveDefiniteIntegralLatti
       dotProduct (fun i => (z i : ℚ))
         (L.rationalQuadraticSpaceMatrix.pairingMatrix.mulVec (fun i => (z i : ℚ))) := by
     simpa [RationalQuadraticSpaceMatrix.nativeRationalQuadraticForm,
-      RationalQuadraticSpaceMatrix.quadraticForm, Matrix.toQuadraticMap']
+      RationalQuadraticSpaceMatrix.quadraticForm, Matrix.toQuadraticForm']
       using Matrix.toLinearMap₂'_apply' L.rationalQuadraticSpaceMatrix.pairingMatrix
         (fun i => (z i : ℚ)) (fun i => (z i : ℚ))
   rw [hrat, L.quadForm_eq_dotProduct]

@@ -26,18 +26,18 @@ theorem latticeGlue_toReal_mul_eq_localResidueDensity_of_ne_zero {n : ℕ} (L : 
     (p : ℕ) [Fact p.Prime] {M : ℤ} (hM0 : M ≠ 0)
     (point : ℕ → Fin (n + 1) → ℚ_[p])
     (hpoint : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
     (tH : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (hcover : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point hpoint i)
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] :
     ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
         p point hpoint tH νs (Padic.unitHaar p (Fin (n + 1))) (((M : ℤ) : ℤ_[p]) : ℚ_[p])
           {x | ‖x.1‖ ≤ 1}).toReal * (νs (closedBall 0 1)).toReal =
       L.localResidueDensity M p := by
@@ -51,7 +51,7 @@ theorem latticeGlue_toReal_mul_eq_localResidueDensity_of_ne_zero {n : ℕ} (L : 
   have h := hk₀ k hk
   rw [Padic.unitHaar_unitCube, mul_one] at h
   have hb := PadicInt.pow_mul_measure_closedBall νs ((((M : ℤ) : ℤ_[p]) : ℚ_[p])) k
-  have key : ((p : ℝ≥0∞) ^ k) ^ n * ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+  have key : ((p : ℝ≥0∞) ^ k) ^ n * ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
       p point hpoint tH νs (Padic.unitHaar p (Fin (n + 1))) (((M : ℤ) : ℤ_[p]) : ℚ_[p])
         {x | ‖x.1‖ ≤ 1} * νs (closedBall 0 1)) =
       ((Finset.univ.filter (fun r : Fin (n + 1) → ZMod (p ^ k) ↦

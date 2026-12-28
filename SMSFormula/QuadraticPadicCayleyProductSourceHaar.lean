@@ -6,6 +6,8 @@ proof stays on coordinate spaces `Fin k → Q_p`: the product of unit-cube
 Haar measures is unit-cube Haar on the disjoint-sum coordinates, and the
 source coordinates are the lower coordinates on the first block and the
 identity on the second. No Haar normalization is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -30,14 +32,14 @@ theorem map_sumElim_prod_unitHaar (α β : Type*) [Fintype α] [Fintype β] :
     rw [he]; exact (Homeomorph.sumArrowHomeomorphProdArrow (X := ℚ_[p]) (ι := α) (ι' := β)).symm.continuous
   have hcont' : Continuous e.symm :=
     (Homeomorph.sumArrowHomeomorphProdArrow (X := ℚ_[p]) (ι := α) (ι' := β)).continuous
-  haveI : SigmaCompactSpace (α → ℚ_[p]) := inferInstance
-  haveI : SFinite (unitHaar p α) := inferInstance
-  haveI : SFinite (unitHaar p β) := inferInstance
-  haveI : MeasurableAdd (α → ℚ_[p]) := inferInstance
-  haveI : MeasurableAdd (β → ℚ_[p]) := inferInstance
-  haveI : ((unitHaar p α).prod (unitHaar p β)).IsAddHaarMeasure :=
+  have : SigmaCompactSpace (α → ℚ_[p]) := inferInstance
+  have : SFinite (unitHaar p α) := inferInstance
+  have : SFinite (unitHaar p β) := inferInstance
+  have : MeasurableAdd (α → ℚ_[p]) := inferInstance
+  have : MeasurableAdd (β → ℚ_[p]) := inferInstance
+  have : ((unitHaar p α).prod (unitHaar p β)).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure _ _
-  haveI : (((unitHaar p α).prod (unitHaar p β)).map e).IsAddHaarMeasure :=
+  have : (((unitHaar p α).prod (unitHaar p β)).map e).IsAddHaarMeasure :=
     e.isAddHaarMeasure_map _ hcont hcont'
   rw [← he]
   apply eq_unitHaar_of_unitCube
@@ -99,7 +101,6 @@ theorem skewAdjointPadicCoordinateMeasure_eq_map_unitHaar :
     funext fun x ↦ (skewAdjointPadicCoordinateEquiv W.pairingMatrix p).symm_apply_apply x
   rw [hid, Measure.map_id]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The source coordinates, precomposed with the inverse lower coordinates on
 the first block, are the disjoint-sum identification. -/
 theorem lastCayleyProductSourceCoordinates_prodMap :
@@ -125,7 +126,6 @@ theorem lastCayleyProductSourceCoordinates_prodMap :
     change (Pi.basisFun ℚ_[p] (Fin n)).repr x.2 j = x.2 j
     rw [Pi.basisFun_repr]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The product source measure is the repository lower skew-adjoint coordinate
 measure times the unit-cube Haar on the supplied horizontal coefficients. -/
 theorem lastCayleyProductSourceMeasure_eq_repository :
@@ -144,8 +144,7 @@ theorem lastCayleyProductSourceMeasure_eq_repository :
       (eE.continuous.measurable.comp (eW.symm.continuous.measurable.prodMap measurable_id))]
   congr 1
   funext x
-  change eE.symm (eE (eW.symm x.1, x.2)) = (eW.symm x.1, x.2)
-  rw [ContinuousLinearEquiv.symm_apply_apply]
+  exact eE.symm_apply_apply (eW.symm x.1, x.2)
 
 end SourceHaar
 

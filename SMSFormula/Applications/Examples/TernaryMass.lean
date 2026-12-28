@@ -15,7 +15,7 @@ theorem ternary_ordinaryGenusMass : ternaryLattice.ordinaryGenusMass = (3 / 8 : 
     hpos ternary_inverseProduct_limit
   have hprod : massFormulaProductSide ternaryLattice (3 * Real.pi ^ 2 / 8) = (3 / 8 : ℝ) := by
     rw [massFormulaProductSide, archimedeanMassFactor_three]
-    field_simp [Real.pi_ne_zero] <;> ring
+    field_simp [Real.pi_ne_zero]
   rw [hprod] at h
   apply Rat.cast_injective (α := ℝ)
   norm_num only [Rat.cast_div, Rat.cast_ofNat]

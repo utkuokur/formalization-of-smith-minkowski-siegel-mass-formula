@@ -18,14 +18,13 @@ namespace PositiveDefiniteIntegralLattice
 
 -- The binder `hc` is kept for the existing signature; the diagonal binary
 -- representation also covers `c = 0`.
-set_option linter.unusedVariables false in
 /-- A nonsingular symmetric form in dimension `n+2` over an odd finite field
 represents every nonzero scalar. -/
 theorem exists_vector_gramQuadraticValue_eq_of_rank_add_two
     {K : Type*} [Field K] [Fintype K]
     (A : Matrix (Fin (n + 2)) (Fin (n + 2)) K)
     (hA_symm : A.IsSymm) (hA_det : A.det ≠ 0)
-    (hchar : ringChar K ≠ 2) (c : K) (hc : c ≠ 0) :
+    (hchar : ringChar K ≠ 2) (c : K) (_hc : c ≠ 0) :
     ∃ v : Fin (n + 2) → K, gramQuadraticValue A v = c := by
   obtain ⟨d, P, hd, hP⟩ :=
     exists_gramMatrix_congr_diagonal A hA_symm hA_det hchar

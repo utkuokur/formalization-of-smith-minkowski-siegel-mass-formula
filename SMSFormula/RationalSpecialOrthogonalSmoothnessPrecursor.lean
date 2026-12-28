@@ -146,7 +146,7 @@ theorem exists_specialOrthogonalRelationDifferential_eq_of_isSymm
     ∃ X : Matrix (Fin n) (Fin n) A,
       Matrix.orthogonalRelationDifferential
         (V.specialOrthogonalMappedFormMatrix A) X = S := by
-  letI : Invertible (2 : A) :=
+  let : Invertible (2 : A) :=
     Invertible.copy
       (Invertible.map (algebraMap ℚ A) (2 : ℚ)) (2 : A)
         (map_ofNat (algebraMap ℚ A) 2).symm

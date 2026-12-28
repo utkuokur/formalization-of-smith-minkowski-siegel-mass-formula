@@ -66,8 +66,6 @@ end RationalQuadraticSpaceMatrix
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance finiteAdelicGeneralSpinLatticeSimilitudePrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -142,7 +140,7 @@ theorem finiteAdelicCliffordGeneralSpinSimilitudeHom_surjective
     V.finiteAdelicCliffordGeneralSpinRestrictedFamilyAssembly g
   refine ⟨x, ?_⟩
   apply Units.ext
-  ext v
+  ext v : 1
   apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
   have hcomponents := congrFun
     (V.finiteAdelicCliffordGeneralSpinHeightOneComponents_assembly g) v

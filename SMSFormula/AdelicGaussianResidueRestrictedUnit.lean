@@ -53,7 +53,7 @@ theorem mem_integral_of_realResidueRestrictedIndicator_ne_zero (N₀ : ℕ) [NeZ
   apply hy
   have h' : y ∉ integralFiniteAdeleVectors n := by simpa [standardDividedLattice] using h
   unfold realResidueRestrictedIndicator residueRestrictedIndicator
-  rw [dif_neg h']
+  rw [dite_eq_right h']
   simp
 
 /-- The residue-restricted Gaussian unit, a member of the real Gaussian core. -/
@@ -125,7 +125,7 @@ theorem gaussianFiberMeasure_fiberResidueRestrictedSet (L : PositiveDefiniteInte
         {x : adelicValueFiber L a |
           realGaussianTraceCc L b a (gaussianResidueRestrictedUnit L b a N₀ R) x = 1} := by
       ext x
-      simp only [fiberResidueRestrictedSet, Set.mem_setOf_eq, realGaussianTraceCc_apply,
+      simp only [fiberResidueRestrictedSet, Set.mem_ofPred_eq, realGaussianTraceCc_apply,
         gaussianResidueRestrictedUnit_apply_of_value L b a N₀ R x.property]
     rw [hset]
     exact isClosed_eq hcont continuous_const

@@ -104,10 +104,7 @@ theorem
           (ContinuousLinearMap.fst ℝ
             (identitySpecialOrthogonalMappedTangent n)
             (EuclideanSpace ℝ (Fin n))).hasFDerivAt
-  simpa only [
-    identitySpecialOrthogonalNorthPoleProductMatrix,
-    identitySpecialOrthogonalNorthPoleProductPointwiseDerivative] using
-    hsection.mul' hblock
+  exact hsection.fun_mul' hblock
 
 theorem
     fderiv_identitySpecialOrthogonalNorthPoleProductMatrix_pointwise

@@ -8,6 +8,8 @@ of the actual product equals the rational form ratio times the repository lower
 group-Haar mass of the lower chart image times the Leray factor times the
 lower unit-Haar integral of g over the orbit image. No chart, section or
 baseline is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -51,11 +53,12 @@ theorem lastCayleyProductSourceCoordinates_preimage_closedBall
     intro q
     have h := congrFun (W.lastCayleyProductSourceCoordinates_prodMap p)
       (skewAdjointPadicCoordinateEquiv W.pairingMatrix p q.1, q.2)
-    simp only [ContinuousLinearEquiv.symm_apply_apply] at h
-    exact h
+    exact (congrArg (fun y ↦ W.lastCayleyProductSourceCoordinates p (y, q.2))
+      ((skewAdjointPadicCoordinateEquiv W.pairingMatrix p).symm_apply_apply q.1)).symm.trans h
   ext q
   simp only [mem_preimage, mem_prod, mem_closedBall, hsplit, dist_pi_le_iff hr, Sum.forall,
     Sum.elim_inl, Sum.elim_inr]
+  exact and_congr_left' (dist_pi_le_iff hr).symm
 
 end LocalVolume
 
@@ -123,8 +126,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
     (hv : (Pi.basisFun ℚ_[p] (Fin n)).det
       (fun i j ↦ (dS (v i) *ᵥ lastCoordinateVector) j.castSucc) ≠ 0)
 
-set_option maxHeartbeats 1600000 in
-set_option backward.isDefEq.respectTransparency false in
+/-- The image of a product preimage under `Prod.map f id`, over abstract carriers (so that
+the carriers may be spelled differently at the call site). -/
+private theorem image_prodMap_preimage_prodMap_eq_prod {α β γ δ : Type*} (f : α → β)
+    (i : α → γ) {S : Set (γ × δ)} {U : Set γ} {C : Set δ} (hS : S = U ×ˢ C) :
+    Prod.map f _root_.id '' (Prod.map i _root_.id ⁻¹' S) = (f '' (i ⁻¹' U)) ×ˢ C := by
+  rw [hS, preimage_prod_map_prod, prodMap_image_prod, image_id, preimage_id]
+
 include hSs hSO hY hproduct hs hv in
 /-- Local relative fiber-product volume identity for orbit tests: on every
 sufficiently small exact compact open coordinate rectangle around `(Y, 0)`,
@@ -192,8 +200,8 @@ theorem lastCayleyProduct_exists_forall_lintegral_orbit :
     (Subtype.val ⁻¹' U1) with hA
   have hTW : Prod.map (fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1) _root_.id ''
       (Prod.map Subtype.val _root_.id ⁻¹' (eE ⁻¹' closedBall (eE (Y,0)) r)) =
-      A ×ˢ closedBall (0 : Fin n → ℚ_[p]) r := by
-    rw [hrect, preimage_prod_map_prod, prodMap_image_prod, image_id, preimage_id]
+      A ×ˢ closedBall (0 : Fin n → ℚ_[p]) r :=
+    image_prodMap_preimage_prodMap_eq_prod _ _ hrect
   rw [hTW]
   have hemb : MeasurableEmbedding (fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1) :=
     (MeasurableEmbedding.subtype_coe
@@ -222,16 +230,17 @@ theorem lastCayleyProduct_exists_forall_lintegral_orbit :
       rw [hrect]; exact ⟨hX'U1, hcB⟩
     have hfsrc := hsubsrc ⟨_, hq, rfl⟩
     have hmat := hεsub (closedBall_subset_ball hr3 hq)
-    simp only [Set.mem_setOf_eq, ContinuousLinearEquiv.symm_apply_apply] at hmat
-    simp only [lastCayleyProductLowerGroupTest, dif_pos (h1 X').2, Subtype.coe_eta]
+    simp only [Set.mem_ofPred_eq, ContinuousLinearEquiv.symm_apply_apply] at hmat
+    simp only [lastCayleyProductLowerGroupTest, dite_eq_left (h1 X').2, Subtype.coe_eta]
     rw [← hh1, Homeomorph.symm_apply_apply]
     simp only [lastCayleyChartPullback]
-    rw [dif_pos hfsrc, hmat hfsrc, ← Matrix.mulVec_mulVec]
+    refine (dite_eq_left hfsrc).trans ?_
+    rw [hmat hfsrc, ← Matrix.mulVec_mulVec]
     rw [show fixLastBlockMatrix (skewAdjointPadicCayleyForwardMatrix W.pairingMatrix p X'.1) *ᵥ
         (lastCoordinateVector : Fin (n+1) → ℚ_[p]) = lastCoordinateVector by
       rw [fixLastBlockMatrix, nonisotropicLastBlockMatrix_mulVec_last, one_smul]]
     rfl
-  haveI : SigmaFinite (padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix
+  have : SigmaFinite (padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix
       W.form_det_ne_zero) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite p n W.pairingMatrix W.form_symm
       W.form_det_ne_zero
@@ -239,6 +248,11 @@ theorem lastCayleyProduct_exists_forall_lintegral_orbit :
     (F := fun c ↦ g (lastCayleyHorizontalLower p S z v c))
     (hg.comp_aemeasurable (hcont.aemeasurable isClosed_closedBall.measurableSet))]
   have hLr := hL r hr hr5 g
+  have hAeq : padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix W.form_det_ne_zero A =
+      padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix W.form_det_ne_zero
+        ((fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1) ''
+          (Subtype.val ⁻¹' ((skewAdjointPadicCoordinateEquiv W.pairingMatrix p) ⁻¹'
+            closedBall (skewAdjointPadicCoordinateEquiv W.pairingMatrix p Y) r))) := rfl
   calc _ = (‖W.lastOrbitGaugeRatio a ha ℚ_[p]‖₊ : ℝ≥0∞) *
         padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix W.form_det_ne_zero A *
         ((‖(W.nonisotropicLastExtension a ha).cayleyOrbitRelativeTopForm p X hX
@@ -248,7 +262,7 @@ theorem lastCayleyProduct_exists_forall_lintegral_orbit :
             Y hY X hX hproduct (0, v j))‖₊ : ℝ≥0∞) *
           ∫⁻ c in closedBall 0 r, g (lastCayleyHorizontalLower p S z v c)
             ∂(Padic.unitHaar p (Fin n))) := by ring
-    _ = _ := by rw [hLr]; ring
+    _ = _ := by rw [hLr, hAeq]; ring
 
 end OrbitVolume
 

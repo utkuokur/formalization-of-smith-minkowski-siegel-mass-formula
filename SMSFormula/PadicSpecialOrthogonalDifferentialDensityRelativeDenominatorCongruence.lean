@@ -146,10 +146,7 @@ theorem
                 p Y) i j).val : ℤ)) ∈
         associatedBilinearDualPadicDenominatorIntegralPreimage L p
           (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth p) := by
-  simpa only [
-    localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionColumnDifference,
-    localPadicSpecialOrthogonalDifferentialDensityInfinitelyLiftableRawGramStabilizer,
-    localPadicSpecialOrthogonalDifferentialDensityQuotientFamilyHenselStabilizer] using
+  exact
     L.infinitelyLiftableRawGramFiber_ordinaryReductionColumnDifference_mem_denominator
       p hp2 Y X
 

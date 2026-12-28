@@ -35,8 +35,6 @@ extension `C -> B` remains a separate step.
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 open RationalTamagawa
 
@@ -146,17 +144,16 @@ def csToInvariant : V.CS →ₐ[V.A] V.CSI := by
 
 theorem csToInvariant_tmul (x y : V.B) :
     V.csToInvariant (x ⊗ₜ[V.A] y) = x ⊗ₜ[V.C] y := by
-  letI : SMul V.A V.CSI := V.csiAAlg.toSMul
-  letI : IsScalarTower V.A V.A V.CSI :=
+  let : SMul V.A V.CSI := V.csiAAlg.toSMul
+  let : IsScalarTower V.A V.A V.CSI :=
     IsScalarTower.of_algebraMap_eq' rfl
-  letI : IsScalarTower V.A V.A V.B :=
+  let : IsScalarTower V.A V.A V.B :=
     IsScalarTower.of_algebraMap_eq' rfl
   simp [csToInvariant]
 
 theorem csToInvariant_surjective : Function.Surjective V.csToInvariant := by
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       obtain ⟨x', rfl⟩ := hx
       obtain ⟨y', rfl⟩ := hy
@@ -179,12 +176,11 @@ theorem csToInvariant_surjective : Function.Surjective V.csToInvariant := by
 completed canonical map over `A`. -/
 theorem canInvariant_csToInvariant (z : V.CS) :
     V.canInvariant (V.csToInvariant z) = V.canQ z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       rw [V.csToInvariant_tmul, V.canQ_tmul]
-      simp only [canInvariant, Algebra.TensorProduct.lift_tmul]
+      simp only [canInvariant]
       rfl
 
 -- The `Algebra ℚ V.CS` search returns `instSMulCommClass` for the inner `SMulCommClass` goal

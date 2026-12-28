@@ -15,6 +15,8 @@ No cover is selected, no Haar scaling is computed, and no nonlinear
 transition statement is used.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

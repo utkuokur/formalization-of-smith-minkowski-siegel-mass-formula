@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Round
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.LinearAlgebra.Matrix.Integer
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Bounded Gram reduction and class-number finiteness (core)
@@ -44,7 +44,6 @@ open Matrix
 
 noncomputable section
 
-set_option linter.unusedSimpArgs false
 
 namespace PositiveDefiniteIntegralLattice
 
@@ -84,7 +83,7 @@ lemma _root_.Matrix.finite_int_vectors_bounded_dotProduct_mulVec
         have h_compact : IsCompact {v : Fin n → ℝ | (∑ i, v i ^ 2) = 1} := by
           refine' (Metric.isCompact_iff_isClosed_bounded.mpr _)
           exact ⟨isClosed_eq
-              (continuous_finset_sum _ fun _ _ => Continuous.pow (continuous_apply _) _)
+              (continuous_finsetSum _ fun _ _ => Continuous.pow (continuous_apply _) _)
               continuous_const,
             isBounded_iff_forall_norm_le.mpr ⟨1, by
               rintro v (hv : ∑ i, v i ^ 2 = 1)
@@ -121,13 +120,13 @@ lemma _root_.Matrix.finite_int_vectors_bounded_dotProduct_mulVec
       use c
       refine' ⟨hc₀, fun v => _⟩
       by_cases hv : v = 0
-      · simp [hv, Matrix.mulVec, dotProduct, hc₀.le]
+      · simp [hv, Matrix.mulVec, dotProduct]
       · let N : ℝ := ∑ i, v i ^ 2
         have hN_nonneg : 0 ≤ N := by
           exact Finset.sum_nonneg fun _ _ => sq_nonneg _
         have hN_pos : 0 < N := by
           exact lt_of_le_of_ne hN_nonneg <| Ne.symm <| by
-            contrapose! hv
+            contrapose hv
             ext i
             simp_all +decide [N, Finset.sum_eq_zero_iff_of_nonneg, sq_nonneg]
         have hunit :
@@ -286,7 +285,8 @@ lemma finite_matrices_preserving_form_to_fixed_target
     · exact fun U hU j _ ↦ hU j
   refine hfiniteMatrices.subset ?_
   intro U hU j
-  simpa [Matrix.mul_assoc] using congrFun (congrFun hU j) j
+  rw [← congrFun (congrFun hU j) j, Matrix.mul_assoc]
+  simp only [dotProduct, Matrix.mulVec, Matrix.mul_apply, Matrix.transpose_apply]
 
 /-
 The set of integer matrices preserving a positive-definite form is finite.
@@ -308,8 +308,8 @@ This is the content of the compact-definite argument in Schulze-Pillot
 arithmetic stabilizer `O(F) = O(F_ℝ) ∩ GLₙ(ℤ)` is a discrete subgroup
 of a compact group, hence finite.
 -/
-theorem isometryGroup_finite (L : PositiveDefiniteIntegralLattice n) : Finite L.IsometryGroup := by
-  exact Set.Finite.subset ( finite_form_preserving_matrices L ) fun U hU => hU.2
+theorem isometryGroup_finite (L : PositiveDefiniteIntegralLattice n) : Finite L.IsometryGroup :=
+  Set.Finite.subset (t := {U | L.IsIsometry U}) (finite_form_preserving_matrices L) fun _ hU => hU.2
 
 /-
 The proper integral isometry group is finite (immediate from
@@ -317,9 +317,9 @@ The proper integral isometry group is finite (immediate from
 `IsometryGroup`).
 -/
 theorem properIsometryGroup_finite (L : PositiveDefiniteIntegralLattice n) :
-    Finite L.ProperIsometryGroup := by
-  refine' Set.Finite.subset ( Set.finite_coe_iff.mpr ( finite_form_preserving_matrices L ) ) _;
-  exact fun U hU => hU.1.2
+    Finite L.ProperIsometryGroup :=
+  Set.Finite.subset (t := {U | L.IsProperIsometry U}) (finite_form_preserving_matrices L)
+    fun _ hU => hU.1.2
 
 /-- The ordinary integral isometry group can be used as a `Fintype`, as needed
 for finite sums in the mass formula. -/
@@ -607,7 +607,7 @@ theorem fixed_rank_one_positive_pairingDeterminant_hermite_real_bound
         _ = L.pairingMatrix 0 0 := by
           simp [x, dotProduct, Matrix.mulVec]
         _ = L.pairingDeterminant := by
-          simp [pairingDeterminant, Matrix.det_fin_one]
+          simp [pairingDeterminant]
         _ = d := hdet
     have hbound : hermiteShortVectorRealBound 1 d = (d : ℝ) := by
       norm_num [hermiteShortVectorRealBound, Real.rpow_zero, Real.rpow_one]
@@ -900,8 +900,8 @@ lemma _root_.Matrix.PosDef.basis_change_intCast_of_isUnit
   have hpos :=
     (Matrix.IsUnit.posDef_star_left_conjugate_iff
       (x := S) hP_real).2 hS
-  simpa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose, Matrix.mul_assoc]
-    using hpos
+  simpa [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial,
+    Matrix.mul_assoc] using hpos
 
 /-- A unimodular integral basis-change congruence preserves the real
 determinant after casting the basis matrix to `ℝ`. -/
@@ -1274,7 +1274,7 @@ lemma exists_fin_basis_unimodular_matrix_of_basis_sum_ker_linearForm
   · simp [bFin, hb_line]
   · intro j
     simpa [bFin] using hb_ker j
-  · haveI : Invertible P := (Pi.basisFun ℤ (Fin n)).invertibleToMatrix bFin
+  · have : Invertible P := (Pi.basisFun ℤ (Fin n)).invertibleToMatrix bFin
     exact isUnit_of_invertible P
   · intro i j
     change (Pi.basisFun ℤ (Fin n)).toMatrix bFin i j = bFin j i
@@ -1395,7 +1395,7 @@ lemma exists_gcd_one_multiple_of_nonzero (x : Fin n → ℤ) (hx : x ≠ 0) :
   classical
   obtain ⟨i, hxi⟩ : ∃ i, x i ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hx (funext h)
   let c : ℤ := Finset.univ.gcd x
   let z : Fin n → ℤ := fun i => x i / c
@@ -1443,9 +1443,9 @@ lemma isPrimitiveVector_of_quadForm_minimum (L : PositiveDefiniteIntegralLattice
   · apply isPrimitiveVector_of_finset_gcd_eq_one
     have hx_gcd : Finset.univ.gcd x = 1 := by
       rw [hx_eq, hc]
-      simpa [hz_gcd] using
-        (Finset.gcd_mul_left (s := (Finset.univ : Finset (Fin n)))
-          (f := z) (a := (-1 : ℤ)))
+      have h := Finset.gcd_mul_left (s := (Finset.univ : Finset (Fin n))) (f := z) (a := (-1 : ℤ))
+      rw [hz_gcd, mul_one, Int.normalize_of_nonpos (by norm_num), neg_neg] at h
+      exact h
     exact hx_gcd
 
 /-- A nonzero integral vector attaining a positive real matrix minimum is
@@ -1481,7 +1481,7 @@ lemma _root_.Matrix.isPrimitiveVector_of_dotProduct_mulVec_minimum
     dsimp only
     subst x
     simp [zℝ, qz, Matrix.mulVec, dotProduct, Finset.mul_sum,
-      Finset.sum_mul, mul_assoc, mul_left_comm, mul_comm, pow_two]
+      mul_assoc, mul_left_comm, pow_two]
   have hqz_pos : 0 < qz := by
     have hc_sq_pos : 0 < (c : ℝ) ^ 2 := by
       exact sq_pos_of_ne_zero (by exact_mod_cast hc_ne)
@@ -1501,9 +1501,9 @@ lemma _root_.Matrix.isPrimitiveVector_of_dotProduct_mulVec_minimum
   · apply isPrimitiveVector_of_finset_gcd_eq_one
     have hx_gcd : Finset.univ.gcd x = 1 := by
       rw [hx_eq, hc]
-      simpa [hz_gcd] using
-        (Finset.gcd_mul_left (s := (Finset.univ : Finset (Fin n)))
-          (f := z) (a := (-1 : ℤ)))
+      have h := Finset.gcd_mul_left (s := (Finset.univ : Finset (Fin n))) (f := z) (a := (-1 : ℤ))
+      rw [hz_gcd, mul_one, Int.normalize_of_nonpos (by norm_num), neg_neg] at h
+      exact h
     exact hx_gcd
 
 /-- Rank-at-least-two Hermite normal-form data up to the final reindexing.
@@ -1719,7 +1719,7 @@ theorem hermite_positive_definite_matrix_short_vector_bound_rankAtLeastTwo_induc
           Real.rpow S.det ((n : ℝ)⁻¹) := by
   revert hn S hS_symm hS_pos
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro hn S hS_symm hS_pos
       exact
         Matrix.hermite_positive_definite_matrix_short_vector_bound_rankAtLeastTwo_of_lower_rank_bound
@@ -1990,7 +1990,7 @@ lemma _root_.Matrix.HasBoundedUnimodularCongruent.of_schurComplement_sum_inr {m 
   have hdetA : IsUnit A.det := by
     rw [Matrix.det_unique, isUnit_iff_ne_zero]
     exact ne_of_gt hs
-  letI : Invertible A := Matrix.invertibleOfIsUnitDet A hdetA
+  let : Invertible A := Matrix.invertibleOfIsUnitDet A hdetA
   have hAinv : ∀ i j, A⁻¹ i j = s⁻¹ := by
     intro i j
     cases i
@@ -2104,7 +2104,7 @@ theorem _root_.Matrix.exists_bound_hasBoundedUnimodularCongruent (n : ℕ) :
            xℝ ⬝ᵥ S.mulVec xℝ)) →
         S.HasBoundedUnimodularCongruent B := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
   intro m₀ hm₀ D
   by_cases hn0 : n = 0
   · subst hn0
@@ -2294,29 +2294,26 @@ theorem fixed_rank_pairingDeterminant_isometry_classes_finite (d : ℤ) :
   obtain ⟨L₀, hL₀, hb⟩ := hN L hL
   exact ⟨L₀, hb, (globalIsometryClass_eq_of_isGlobalIsometry hL₀).symm⟩
 
-set_option linter.unusedVariables false in
 /-- Fixed-rank fixed-`pairingDeterminant` finiteness in the positive determinant case. -/
 theorem fixed_rank_positive_pairingDeterminant_isometry_classes_finite (d : ℤ)
-    (hd : 0 < d) :
+    (_hd : 0 < d) :
     Set.Finite { C : Set (PositiveDefiniteIntegralLattice n) |
       ∃ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d ∧ C = L.globalIsometryClass } := by
   exact fixed_rank_pairingDeterminant_isometry_classes_finite d
 
-set_option linter.unusedVariables false in
 /-- Fixed-rank fixed-`pairingDeterminant` finiteness in the positive-rank, positive
 determinant case. -/
 theorem fixed_positiveRank_positive_pairingDeterminant_isometry_classes_finite
-    (hn : 0 < n) (d : ℤ) (hd : 0 < d) :
+    (_hn : 0 < n) (d : ℤ) (_hd : 0 < d) :
     Set.Finite { C : Set (PositiveDefiniteIntegralLattice n) |
       ∃ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d ∧ C = L.globalIsometryClass } := by
   exact fixed_rank_pairingDeterminant_isometry_classes_finite d
 
-set_option linter.unusedVariables false in
 /-- Rank-at-least-two fixed-`pairingDeterminant` class-number finiteness.  The
 proof uses the bounded Gram reduction, which is itself proved by strong
 induction on the rank from the Hermite minimum bound. -/
 theorem fixed_rank_atLeastTwo_positive_pairingDeterminant_isometry_classes_finite_by_rank_induction
-    (hn : 2 ≤ n) (d : ℤ) (hd : 0 < d) :
+    (_hn : 2 ≤ n) (d : ℤ) (_hd : 0 < d) :
     Set.Finite { C : Set (PositiveDefiniteIntegralLattice n) |
       ∃ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = d ∧ C = L.globalIsometryClass } := by
   exact fixed_rank_pairingDeterminant_isometry_classes_finite d
@@ -2344,7 +2341,7 @@ theorem fixed_rank_zero_pairingDeterminant_isometry_classes_finite (d : ℤ) :
     Set.Finite { C : Set (PositiveDefiniteIntegralLattice 0) |
       ∃ L : PositiveDefiniteIntegralLattice 0, L.pairingDeterminant = d ∧ C = L.globalIsometryClass } := by
   classical
-  haveI : Subsingleton (PositiveDefiniteIntegralLattice 0) := subsingleton_rank_zero
+  have : Subsingleton (PositiveDefiniteIntegralLattice 0) := subsingleton_rank_zero
   refine Set.Finite.subset
     (Set.finite_singleton (Set.univ : Set (PositiveDefiniteIntegralLattice 0))) ?_
   intro C hC

@@ -27,7 +27,6 @@ open Topology
 
 namespace MeasureTheory.TranslatedHomChart
 
-set_option linter.unusedSectionVars false
 
 variable {G H : Type*}
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -55,6 +54,8 @@ theorem isOpen_target (f : G →* H) (e : OpenPartialHomeomorph G H) (g : G) :
     IsOpen (target f e g) :=
   e.open_target.preimage (continuous_const.mul continuous_id)
 
+omit [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] [Group H] [IsTopologicalGroup H]
+    [MeasurableSpace H] [BorelSpace H] in
 theorem self_mem_source (e : OpenPartialHomeomorph G H)
     (hone : (1 : G) ∈ e.source) (g : G) : g ∈ source e g := by
   change g⁻¹ * g ∈ e.source
@@ -92,6 +93,7 @@ def chart (f : G →* H) (e : OpenPartialHomeomorph G H) (g : G) :
   (sourceLeftHomeomorph e g).symm.trans
     (e.toHomeomorphSourceTarget.trans (targetLeftHomeomorph f e g))
 
+omit [MeasurableSpace G] [BorelSpace G] [MeasurableSpace H] [BorelSpace H] in
 /-- When the identity chart is literally a homomorphism, every translated
 chart is literally that same homomorphism on its translated source. -/
 theorem chart_apply (f : G →* H) (e : OpenPartialHomeomorph G H)
@@ -103,6 +105,7 @@ theorem chart_apply (f : G →* H) (e : OpenPartialHomeomorph G H)
   rw [← congrFun hfe (g⁻¹ * x.1)]
   simp
 
+omit [MeasurableSpace G] [BorelSpace G] [MeasurableSpace H] [BorelSpace H] in
 /-- The translated chart has the translated target as its literal range
 under the ambient homomorphism. -/
 theorem range_pointMap (f : G →* H) (e : OpenPartialHomeomorph G H)
@@ -120,6 +123,7 @@ theorem range_pointMap (f : G →* H) (e : OpenPartialHomeomorph G H)
     rw [← chart_apply f e hfe g x]
     exact congrArg Subtype.val ((chart f e g).apply_symm_apply y')
 
+omit [MeasurableSpace G] [BorelSpace G] [MeasurableSpace H] [BorelSpace H] in
 /-- The literal homomorphism restricted to a translated source is an open
 embedding into the ambient target group. -/
 theorem isOpenEmbedding_pointMap (f : G →* H)
@@ -167,6 +171,7 @@ theorem map_sourceMeasure_chart (f : G →* H)
   rw [sourceMeasure]
   exact MeasurableEquiv.map_map_symm (chart f e g).toMeasurableEquiv
 
+omit [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] in
 theorem map_targetMeasure_subtype (f : G →* H)
     (e : OpenPartialHomeomorph G H) (g : G) (μ : Measure H) :
     Measure.map Subtype.val (targetMeasure f e g μ) =
@@ -217,6 +222,7 @@ private theorem map_mulLeft_restrict_open
           (Measure.IsMulLeftInvariant.map_mul_left_eq_self (μ := μ) a)
       rw [hmap]
 
+omit [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] in
 /-- The translated target measure is exactly the left translate of the
 identity target measure. -/
 theorem map_identityTargetMeasure_targetLeftHomeomorph
@@ -341,6 +347,7 @@ private def sourceOverlapRightHomeomorph (e : OpenPartialHomeomorph G H)
   continuous_invFun :=
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
 
+omit [Group H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H] in
 theorem measurableEmbedding_sourceOverlapToLeft
     (e : OpenPartialHomeomorph G H) (g h : G) :
     MeasurableEmbedding (sourceOverlapToLeft e g h) := by
@@ -351,9 +358,9 @@ theorem measurableEmbedding_sourceOverlapToLeft
   have hi : MeasurableEmbedding
       (Subtype.val : sourceOverlapWithinLeft e g h → source e g) :=
     MeasurableEmbedding.subtype_coe hU.measurableSet
-  simpa [E, Function.comp_def, sourceOverlapLeftHomeomorph,
-    sourceOverlapToLeft] using hi.comp hE
+  exact hi.comp hE
 
+omit [Group H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H] in
 theorem measurableEmbedding_sourceOverlapToRight
     (e : OpenPartialHomeomorph G H) (g h : G) :
     MeasurableEmbedding (sourceOverlapToRight e g h) := by
@@ -364,8 +371,7 @@ theorem measurableEmbedding_sourceOverlapToRight
   have hi : MeasurableEmbedding
       (Subtype.val : sourceOverlapWithinRight e g h → source e h) :=
     MeasurableEmbedding.subtype_coe hU.measurableSet
-  simpa [E, Function.comp_def, sourceOverlapRightHomeomorph,
-    sourceOverlapToRight] using hi.comp hE
+  exact hi.comp hE
 
 /-- The measures induced by two translated homomorphism charts agree exactly
 after comap to their same-point source overlap. -/
@@ -450,7 +456,6 @@ noncomputable def realCliffordSpinCandidateTranslatedChartSourceMeasure
     V.realCliffordSpinCandidateIdentityChart g
     V.realInvariantDifferentialGroupMeasure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Left translation transports the chosen identity source measure exactly to
 the source measure of the real chart centered at `g`. -/
 theorem map_realCliffordSpinCandidateIdentityChartSourceMeasure_left
@@ -459,19 +464,17 @@ theorem map_realCliffordSpinCandidateIdentityChartSourceMeasure_left
         (sourceLeftHomeomorph V.realCliffordSpinCandidateIdentityChart g)
         V.realCliffordSpinCandidateIdentityChartSourceMeasure =
       V.realCliffordSpinCandidateTranslatedChartSourceMeasure g := by
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
-    V.realInvariantDifferentialGroupMeasure_isHaarMeasure
+  let μ : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  let : Measure.IsHaarMeasure μ := V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   simpa [realCliffordSpinCandidateIdentityChartSourceMeasure,
     realCliffordSpinCandidateIdentityChartTargetMeasure,
     realCliffordSpinCandidateTranslatedChartSourceMeasure,
-    identitySourceMeasure, identityTargetMeasure] using
+    identitySourceMeasure, identityTargetMeasure] using!
     (map_identitySourceMeasure_sourceLeftHomeomorph
       (G := V.RealCliffordSpinCandidateGroup) (H := V.RealSpecialOrthogonalGroup)
       V.realCliffordSpinCandidateToSpecialOrthogonalHom
-      V.realCliffordSpinCandidateIdentityChart g
-      V.realInvariantDifferentialGroupMeasure)
+      V.realCliffordSpinCandidateIdentityChart g μ)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_realCliffordSpinCandidateTranslatedChartSourceMeasure_pointMap
     (g : V.RealCliffordSpinCandidateGroup) :
     Measure.map
@@ -480,15 +483,14 @@ theorem map_realCliffordSpinCandidateTranslatedChartSourceMeasure_pointMap
         (V.realCliffordSpinCandidateTranslatedChartSourceMeasure g) =
       V.realInvariantDifferentialGroupMeasure.restrict
         (target V.realCliffordSpinCandidateToSpecialOrthogonalHom
-          V.realCliffordSpinCandidateIdentityChart g) :=
-  map_sourceMeasure_pointMap
+          V.realCliffordSpinCandidateIdentityChart g) := by
+  let μ : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  exact map_sourceMeasure_pointMap
     (G := V.RealCliffordSpinCandidateGroup) (H := V.RealSpecialOrthogonalGroup)
     V.realCliffordSpinCandidateToSpecialOrthogonalHom
     V.realCliffordSpinCandidateIdentityChart
-    V.realCliffordSpinCandidateIdentityChart_coe g
-    V.realInvariantDifferentialGroupMeasure
+    V.realCliffordSpinCandidateIdentityChart_coe g μ
 
-set_option backward.isDefEq.respectTransparency false in
 theorem comap_realCliffordSpinCandidateTranslatedChartSourceMeasure_overlap
     (g h : V.RealCliffordSpinCandidateGroup) :
     Measure.comap
@@ -496,13 +498,13 @@ theorem comap_realCliffordSpinCandidateTranslatedChartSourceMeasure_overlap
         (V.realCliffordSpinCandidateTranslatedChartSourceMeasure g) =
       Measure.comap
         (sourceOverlapToRight V.realCliffordSpinCandidateIdentityChart g h)
-        (V.realCliffordSpinCandidateTranslatedChartSourceMeasure h) :=
-  comap_sourceMeasure_overlap
+        (V.realCliffordSpinCandidateTranslatedChartSourceMeasure h) := by
+  let μ : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
+  exact comap_sourceMeasure_overlap
     (G := V.RealCliffordSpinCandidateGroup) (H := V.RealSpecialOrthogonalGroup)
     V.realCliffordSpinCandidateToSpecialOrthogonalHom
     V.realCliffordSpinCandidateIdentityChart
-    V.realCliffordSpinCandidateIdentityChart_coe g h
-    V.realInvariantDifferentialGroupMeasure
+    V.realCliffordSpinCandidateIdentityChart_coe g h μ
 
 /-! ## P-adic translated chart measures -/
 
@@ -517,7 +519,6 @@ noncomputable def padicCliffordSpinCandidateTranslatedChartSourceMeasure
     (V.padicCliffordSpinCandidateIdentityChart p) g
     (V.padicInvariantDifferentialGroupMeasure p)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Left translation transports the chosen p-adic identity source measure
 exactly to the source measure of the chart centered at `g`. -/
 theorem map_padicCliffordSpinCandidateIdentityChartSourceMeasure_left
@@ -527,21 +528,19 @@ theorem map_padicCliffordSpinCandidateIdentityChartSourceMeasure_left
           (V.padicCliffordSpinCandidateIdentityChart p) g)
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) =
       V.padicCliffordSpinCandidateTranslatedChartSourceMeasure p g := by
-  letI : Measure.IsHaarMeasure
-      (V.padicInvariantDifferentialGroupMeasure p) :=
-    V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
+  let μ : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let : Measure.IsHaarMeasure μ := V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   simpa [padicCliffordSpinCandidateIdentityChartSourceMeasure,
     padicCliffordSpinCandidateIdentityChartTargetMeasure,
     padicCliffordSpinCandidateTranslatedChartSourceMeasure,
-    identitySourceMeasure, identityTargetMeasure] using
+    identitySourceMeasure, identityTargetMeasure] using!
     (map_identitySourceMeasure_sourceLeftHomeomorph
       (G := V.PadicCliffordSpinCandidateGroup p)
       (H := V.specialOrthogonalMatrixGroup ℚ_[p])
       (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p])
-      (V.padicCliffordSpinCandidateIdentityChart p) g
-      (V.padicInvariantDifferentialGroupMeasure p))
+      (V.padicCliffordSpinCandidateIdentityChart p) g μ)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_padicCliffordSpinCandidateTranslatedChartSourceMeasure_pointMap
     (p : ℕ) [Fact (Nat.Prime p)] (g : V.PadicCliffordSpinCandidateGroup p) :
     Measure.map
@@ -550,16 +549,16 @@ theorem map_padicCliffordSpinCandidateTranslatedChartSourceMeasure_pointMap
         (V.padicCliffordSpinCandidateTranslatedChartSourceMeasure p g) =
       (V.padicInvariantDifferentialGroupMeasure p).restrict
         (target (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p])
-          (V.padicCliffordSpinCandidateIdentityChart p) g) :=
-  map_sourceMeasure_pointMap
+          (V.padicCliffordSpinCandidateIdentityChart p) g) := by
+  let μ : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  exact map_sourceMeasure_pointMap
     (G := V.PadicCliffordSpinCandidateGroup p)
     (H := V.specialOrthogonalMatrixGroup ℚ_[p])
     (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p])
     (V.padicCliffordSpinCandidateIdentityChart p)
-    (V.padicCliffordSpinCandidateIdentityChart_coe p) g
-    (V.padicInvariantDifferentialGroupMeasure p)
+    (V.padicCliffordSpinCandidateIdentityChart_coe p) g μ
 
-set_option backward.isDefEq.respectTransparency false in
 theorem comap_padicCliffordSpinCandidateTranslatedChartSourceMeasure_overlap
     (p : ℕ) [Fact (Nat.Prime p)]
     (g h : V.PadicCliffordSpinCandidateGroup p) :
@@ -570,13 +569,14 @@ theorem comap_padicCliffordSpinCandidateTranslatedChartSourceMeasure_overlap
       Measure.comap
         (sourceOverlapToRight
           (V.padicCliffordSpinCandidateIdentityChart p) g h)
-        (V.padicCliffordSpinCandidateTranslatedChartSourceMeasure p h) :=
-  comap_sourceMeasure_overlap
+        (V.padicCliffordSpinCandidateTranslatedChartSourceMeasure p h) := by
+  let μ : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  exact comap_sourceMeasure_overlap
     (G := V.PadicCliffordSpinCandidateGroup p)
     (H := V.specialOrthogonalMatrixGroup ℚ_[p])
     (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p])
     (V.padicCliffordSpinCandidateIdentityChart p)
-    (V.padicCliffordSpinCandidateIdentityChart_coe p) g h
-    (V.padicInvariantDifferentialGroupMeasure p)
+    (V.padicCliffordSpinCandidateIdentityChart_coe p) g h μ
 
 end RationalQuadraticSpaceMatrix

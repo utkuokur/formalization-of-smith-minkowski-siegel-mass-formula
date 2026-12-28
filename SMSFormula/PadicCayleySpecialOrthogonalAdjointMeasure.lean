@@ -14,6 +14,8 @@ pointwise density identity.
 No target chart or global group measure is used here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

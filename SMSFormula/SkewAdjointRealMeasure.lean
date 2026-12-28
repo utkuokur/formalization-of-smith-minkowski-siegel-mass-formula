@@ -9,10 +9,12 @@ rationally normalized determinant form on the skew-adjoint coordinate model.
 It does not construct a measure on the special orthogonal group.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
-open scoped Matrix.Norms.Operator
+open scoped Matrix.Norms.OperatorMatrixTopology
 
 namespace AlternatingMap
 
@@ -48,9 +50,8 @@ theorem finrank_skewAdjointScalarExtension_real
         (skewAdjointMatricesLieSubalgebra
           (F.map (algebraMap ℚ ℝ))).toSubmodule =
       Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F) := by
-  simpa only [Fintype.card_fin] using
-    Module.finrank_eq_card_basis
-      (skewAdjointScalarExtensionFinBasis (K := ℝ) F)
+  exact (Module.finrank_eq_card_basis
+    (skewAdjointScalarExtensionFinBasis (K := ℝ) F)).trans (Fintype.card_fin _)
 
 /-- The additive Haar measure normalized by the rationally transported real
 skew-adjoint basis. -/
@@ -64,7 +65,6 @@ def skewAdjointRealBasisHaarMeasure
     (skewAdjointRealBorelSpace F)
     (skewAdjointScalarExtensionFinBasis (K := ℝ) F)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real additive measure induced by the rationally normalized
 skew-adjoint coordinate top form. -/
 def skewAdjointRealCoordinateDetMeasure
@@ -83,7 +83,6 @@ def skewAdjointRealCoordinateDetMeasure
   exact
     (skewAdjointScalarExtensionCoordinateDetForm (K := ℝ) F x).toAlternatingMap.measure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The coordinate-form measure gives volume one to the parallelepiped of
 the rationally transported real skew-adjoint basis. -/
 theorem skewAdjointRealCoordinateDetMeasure_parallelepiped
@@ -93,7 +92,7 @@ theorem skewAdjointRealCoordinateDetMeasure_parallelepiped
     skewAdjointRealCoordinateDetMeasure F x
         (_root_.parallelepiped
           (skewAdjointScalarExtensionFinBasis (K := ℝ) F)) = 1 := by
-  letI : Fact
+  let : Fact
       (Module.finrank ℝ
           (skewAdjointMatricesLieSubalgebra
             (F.map (algebraMap ℚ ℝ))).toSubmodule =
@@ -107,7 +106,6 @@ theorem skewAdjointRealCoordinateDetMeasure_parallelepiped
   rw [skewAdjointScalarExtensionCoordinateDetForm_apply_finBasis]
   norm_num
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The measure induced by the normalized coordinate top form is exactly the
 additive Haar measure normalized by the transported rational basis. -/
 theorem skewAdjointRealCoordinateDetMeasure_eq_addHaar
@@ -116,16 +114,16 @@ theorem skewAdjointRealCoordinateDetMeasure_eq_addHaar
       (F.map (algebraMap ℚ ℝ))).toSubmodule) :
     skewAdjointRealCoordinateDetMeasure F x =
       skewAdjointRealBasisHaarMeasure F := by
-  letI : Fact
+  let : Fact
       (Module.finrank ℝ
           (skewAdjointMatricesLieSubalgebra
             (F.map (algebraMap ℚ ℝ))).toSubmodule =
         Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F)) :=
     ⟨finrank_skewAdjointScalarExtension_real F⟩
-  letI : SigmaFinite (skewAdjointRealCoordinateDetMeasure F x) := by
+  let : SigmaFinite (skewAdjointRealCoordinateDetMeasure F x) := by
     rw [skewAdjointRealCoordinateDetMeasure]
     infer_instance
-  letI : Measure.IsAddLeftInvariant
+  let : Measure.IsAddLeftInvariant
       (skewAdjointRealCoordinateDetMeasure F x) := by
     rw [skewAdjointRealCoordinateDetMeasure]
     infer_instance
@@ -133,7 +131,6 @@ theorem skewAdjointRealCoordinateDetMeasure_eq_addHaar
     Module.Basis.addHaar_eq_iff]
   exact skewAdjointRealCoordinateDetMeasure_parallelepiped F x
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The normalized real coordinate-form measure is an additive Haar measure,
 stated without installing a global measure instance. -/
 theorem skewAdjointRealCoordinateDetMeasure_isAddHaarMeasure
@@ -155,6 +152,8 @@ theorem skewAdjointRealCoordinateDetMeasure_sigmaFinite
     SigmaFinite (skewAdjointRealCoordinateDetMeasure F x) := by
   rw [skewAdjointRealCoordinateDetMeasure_eq_addHaar,
     skewAdjointRealBasisHaarMeasure]
-  infer_instance
+  exact @Module.Basis.instSigmaFiniteAddHaar _ _ _ _ _
+    (skewAdjointRealMeasurableSpace F) (skewAdjointRealBorelSpace F)
+    (skewAdjointScalarExtensionFinBasis (K := ℝ) F)
 
 end Matrix

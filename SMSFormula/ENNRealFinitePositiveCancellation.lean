@@ -1,4 +1,4 @@
-import Mathlib.Data.ENNReal.Operations
+import Mathlib.Basic.ENNReal.Operations
 import SMSFormula.StandardAxiomsGuard
 
 /-!

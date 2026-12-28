@@ -19,6 +19,8 @@ sandwiched between a uniform coordinate ball and the level-zero coordinate
 ball.  No coordinate mass is evaluated here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

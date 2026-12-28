@@ -29,8 +29,6 @@ open MeasureTheory.TranslatedHomChart
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 300000
-set_option maxHeartbeats 1200000
 
 noncomputable local instance horizontalHaarRealSchemeSOMeasurableSpace :
     MeasurableSpace
@@ -79,9 +77,9 @@ local instance horizontalHaarRealSchemeSOIsTopologicalGroup :
 
 noncomputable instance realCliffordGeneralSpinGroupSecondCountableTopology_horizontal :
     SecondCountableTopology (V.CliffordGeneralSpinIntrinsicPoint ℝ) := by
-  letI : SecondCountableTopology (Finset (Fin n) → ℝ) :=
+  let : SecondCountableTopology (Finset (Fin n) → ℝ) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact (V.cliffordGeneralSpinPointCoordinateMap_isEmbedding ℝ)
     |>.secondCountableTopology
@@ -89,9 +87,9 @@ noncomputable instance realCliffordGeneralSpinGroupSecondCountableTopology_horiz
 noncomputable instance padicCliffordGeneralSpinGroupSecondCountableTopology_horizontal
     (p : ℕ) [Fact (Nat.Prime p)] :
     SecondCountableTopology (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) := by
-  letI : SecondCountableTopology (Finset (Fin n) → ℚ_[p]) :=
+  let : SecondCountableTopology (Finset (Fin n) → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact (V.cliffordGeneralSpinPointCoordinateMap_isEmbedding ℚ_[p])
     |>.secondCountableTopology
@@ -137,12 +135,12 @@ private theorem restrict_gluedMeasure_identitySource
 theorem realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure :
     Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure := by
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
     V.realInvariantDifferentialGroupMeasure_isHaarMeasure
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SFinite V.realInvariantDifferentialGroupMeasure := by
+  let : SFinite V.realInvariantDifferentialGroupMeasure := by
     infer_instance
   exact Measure.prod.instIsHaarMeasure
     (Measure.haar : Measure ℝˣ) V.realInvariantDifferentialGroupMeasure
@@ -151,12 +149,12 @@ theorem padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasu
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) := by
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
     V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
     PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
       p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SFinite (V.padicInvariantDifferentialGroupMeasure p) := by
+  let : SFinite (V.padicInvariantDifferentialGroupMeasure p) := by
     infer_instance
   exact Measure.prod.instIsHaarMeasure
     (Measure.haar : Measure ℚ_[p]ˣ)
@@ -168,10 +166,10 @@ theorem realCliffordGeneralSpinCentralFiberIdentitySourceMeasure_isLocallyFinite
     IsLocallyFiniteMeasure
       (identitySourceMeasure V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (identityTargetMeasure V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure) :=
     isLocallyFiniteMeasure_comap_openEmbedding Subtype.val
@@ -187,10 +185,10 @@ theorem realCliffordGeneralSpinCentralFiberIdentitySourceMeasure_isOpenPosMeasur
     Measure.IsOpenPosMeasure
       (identitySourceMeasure V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (identityTargetMeasure V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure) := by
     rw [identityTargetMeasure]
@@ -209,10 +207,10 @@ theorem padicCliffordGeneralSpinCentralFiberIdentitySourceMeasure_isLocallyFinit
       (identitySourceMeasure
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure p
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (identityTargetMeasure
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)) :=
@@ -232,10 +230,10 @@ theorem padicCliffordGeneralSpinCentralFiberIdentitySourceMeasure_isOpenPosMeasu
       (identitySourceMeasure
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure p
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (identityTargetMeasure
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)) := by
@@ -249,40 +247,38 @@ theorem padicCliffordGeneralSpinCentralFiberIdentitySourceMeasure_isOpenPosMeasu
       |>.isOpenPosMeasure_map
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p).toHomeomorphSourceTarget.symm.surjective
 
-set_option backward.isDefEq.respectTransparency false in
 theorem realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_isLocallyFinite
     (g : V.CliffordGeneralSpinIntrinsicPoint ℝ) :
     IsLocallyFiniteMeasure
       (V.realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure g) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (identitySourceMeasure V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure) :=
     V.realCliffordGeneralSpinCentralFiberIdentitySourceMeasure_isLocallyFinite
   exact sourceMeasure_isLocallyFinite_of_identity
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart g
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
 
-set_option backward.isDefEq.respectTransparency false in
 theorem realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_isOpenPosMeasure
     (g : V.CliffordGeneralSpinIntrinsicPoint ℝ) :
     Measure.IsOpenPosMeasure
       (V.realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure g) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (identitySourceMeasure V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure) :=
     V.realCliffordGeneralSpinCentralFiberIdentitySourceMeasure_isOpenPosMeasure
   exact sourceMeasure_isOpenPosMeasure_of_identity
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart g
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
@@ -292,10 +288,10 @@ theorem padicCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_isLocal
     (g : V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :
     IsLocallyFiniteMeasure
       (V.padicCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure p g) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure p
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (identitySourceMeasure
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)) :=
@@ -310,10 +306,10 @@ theorem padicCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_isOpenP
     (g : V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :
     Measure.IsOpenPosMeasure
       (V.padicCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure p g) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure p
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (identitySourceMeasure
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)) :=
@@ -325,13 +321,12 @@ theorem padicCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_isOpenP
 
 /-! ## Glued ambient Haar measures -/
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real horizontal differential Haar measure on intrinsic `GSpin`. -/
 noncomputable def realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :
     Measure (V.CliffordGeneralSpinIntrinsicPoint ℝ) :=
   gluedMeasure
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
@@ -344,7 +339,6 @@ noncomputable def padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure
     (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
     (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- On the literal real identity chart, the ambient glued measure recovers
 the already normalized intrinsic chart measure. -/
 theorem restrict_realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_identity :
@@ -352,7 +346,7 @@ theorem restrict_realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_identi
         V.realCliffordGeneralSpinCentralFiberIdentityChart.source =
       Measure.map Subtype.val
         V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
   calc
@@ -364,7 +358,7 @@ theorem restrict_realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_identi
             V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure) := by
       exact restrict_gluedMeasure_identitySource
         (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-        (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+        (H := ℝˣ × V.RealSpecialOrthogonalGroup)
         (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
         V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinCentralFiberIdentityChart_coe
@@ -372,7 +366,7 @@ theorem restrict_realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_identi
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
     _ = Measure.map Subtype.val
         V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure := by
-      simpa using congrArg
+      simpa using! congrArg
         (Measure.map
           (Subtype.val :
             V.realCliffordGeneralSpinCentralFiberIdentityChart.source → _))
@@ -386,7 +380,7 @@ theorem restrict_padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_ident
         (V.padicCliffordGeneralSpinCentralFiberIdentityChart p).source =
       Measure.map Subtype.val
         (V.padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure p
   calc
@@ -404,19 +398,18 @@ theorem restrict_padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_ident
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)
     _ = Measure.map Subtype.val
         (V.padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p) := by
-      simpa using congrArg
+      simpa using! congrArg
         (Measure.map
           (Subtype.val :
             (V.padicCliffordGeneralSpinCentralFiberIdentityChart p).source → _))
         (V.padicCliffordGeneralSpinCentralFiberIdentitySourceMeasure_eq p)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isLocallyFinite :
     IsLocallyFiniteMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
   gluedMeasure_isLocallyFinite
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart
     V.realCliffordGeneralSpinCentralFiberIdentityChart_coe
@@ -424,13 +417,12 @@ theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isLocallyFinite
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
     V.realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_isLocallyFinite
 
-set_option backward.isDefEq.respectTransparency false in
 theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isOpenPosMeasure :
     Measure.IsOpenPosMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
   gluedMeasure_isOpenPosMeasure
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart
     V.realCliffordGeneralSpinCentralFiberIdentityChart_coe
@@ -462,17 +454,16 @@ theorem padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isOpenPosMeasu
     (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p)
     (V.padicCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_isOpenPosMeasure p)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure :
     Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure
   simpa [realCliffordGeneralSpinHorizontalDifferentialHaarMeasure] using
     (gluedMeasure_isHaarMeasure
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart
     V.realCliffordGeneralSpinCentralFiberIdentityChart_coe
@@ -485,7 +476,7 @@ theorem padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) :=
     V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure_isHaarMeasure p
   simpa [padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure] using

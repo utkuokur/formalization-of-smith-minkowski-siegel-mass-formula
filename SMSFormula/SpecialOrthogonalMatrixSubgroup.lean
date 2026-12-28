@@ -101,7 +101,8 @@ def specialOrthogonalMatrixSetHomeomorphSpecialSubgroup
   toEquiv := specialOrthogonalMatrixSetEquivSpecialSubgroup F
   continuous_toFun :=
     continuous_specialOrthogonalMatrixSetToSpecialSubgroup F
-  continuous_invFun := by fun_prop
+  continuous_invFun :=
+    (Units.continuous_val.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
 
 omit [CompleteSpace K] in
 @[simp]

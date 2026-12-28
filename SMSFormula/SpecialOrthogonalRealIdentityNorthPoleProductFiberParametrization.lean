@@ -78,9 +78,11 @@ theorem
     (identitySpecialOrthogonalLowerChartGroup n
       (identitySpecialOrthogonalMeasurableIdentityChartCoordinate n q)
       ) = q := by
-    rw [identitySpecialOrthogonalLowerChartGroup, hcoord]
+    change
+      I.symm (identitySpecialOrthogonalMeasurableIdentityChartCoordinate n q).1 = q
+    rw [hcoord]
     exact congrArg Subtype.val hinv
-  rw [identitySpecialOrthogonalLowerChartRankGroup, hgroup]
+  exact congrArg (identitySpecialOrthogonalMappedIdentityGroupToLiteral n) hgroup
 
 /-- The existing literal last-column fiber parametrization, with its
 representative given by the north-pole section and its lower argument obtained
@@ -179,9 +181,11 @@ theorem
     identitySpecialOrthogonalNorthPoleProductLowerSourceSubtypeCoordinate,
     identitySpecialOrthogonalNorthPoleProductSourceSubtypeToAmbient,
     Function.comp_apply, Subtype.coe_eta]
-  rw [
-    identitySpecialOrthogonalLowerChartRankGroup_measurableIdentityChartCoordinate
-      (n + 1) p.1 hp₁]
+  exact congrArg
+    (fun r => identitySpecialOrthogonalNorthPoleSection (n + 1) p.2 *
+      identitySpecialOrthogonalLastColumnFiberEmbedGroup (n + 1) r)
+    (identitySpecialOrthogonalLowerChartRankGroup_measurableIdentityChartCoordinate
+      (n + 1) p.1 hp₁)
 
 theorem
     identitySpecialOrthogonalNorthPoleProductMappedToLiteral_measurableLowerGroup_eq_fiberParametrization
@@ -299,12 +303,12 @@ theorem
       (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ)
       identityRationalForm_isSymm
       identityRationalForm_det_ne_zero).source
-  letI : SigmaFinite μ :=
+  let : SigmaFinite μ :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ)
       identityRationalForm_isSymm
       identityRationalForm_det_ne_zero
-  letI : IsFiniteMeasure ν :=
+  let : IsFiniteMeasure ν :=
     ⟨identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure_univ_lt_top
       (n + 1)⟩
   apply ae_restrict_of_ae

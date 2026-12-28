@@ -45,7 +45,7 @@ theorem conductorLine_eq_of_sub_mem (J : FractionalIdeal R⁰ F) (u v : F)
 
 theorem conductorLine_one (J : FractionalIdeal R⁰ F) (hJ : J ≤ 1) :
     conductorLine J 1 = 1 := by
-  simp only [conductorLine,spanSingleton_one]
+  simp only [conductorLine,map_one]
   exact sup_eq_left.mpr hJ
 
 /-- A unit residue lift generates the overorder after extension. -/
@@ -63,8 +63,8 @@ theorem conductorLine_mul_overorder (T J : FractionalIdeal R⁰ F)
   have hone : 1 ≤ conductorLine J u*T := by
     apply one_le.mpr
     have hh := ((conductorLine J u*T : FractionalIdeal R⁰ F) : Submodule R F).sub_mem hprod hdiffprod
-    convert hh using 1
-    ring
+    rw [show u*w-(u*w-1)=(1 : F) by ring] at hh
+    exact FractionalIdeal.mem_coeToSubmodule.mp hh
   apply le_antisymm
   · calc
       conductorLine J u*T ≤ T*T := mul_le_mul_left hline T
@@ -92,7 +92,7 @@ theorem conductorLine_mul (T J : FractionalIdeal R⁰ F)
   apply le_antisymm
   · change (spanSingleton R⁰ u+J)*(spanSingleton R⁰ v+J) ≤ conductorLine J (u*v)
     have hsJ : (spanSingleton R⁰ u+J)*J=J := hlineJ
-    rw [mul_add,add_mul,spanSingleton_mul_spanSingleton,hsJ]
+    rw [mul_add,add_mul,← map_mul,hsJ]
     exact sup_le (sup_le le_sup_left (hJv.trans le_sup_right)) le_sup_right
   · apply sup_le
     · apply spanSingleton_le_iff_mem.mpr
@@ -155,6 +155,11 @@ theorem index_mul_mem_orderImage (hD : b^2-4*a*c < 0)
       orderImage a b c :=
   (mem_orderImage_iff_int_add_index_mul a b c hD _).mpr ⟨0,z,by simp⟩
 
+private theorem algebraMap_orderToRingOfIntegers (z : CoefficientOrder a b c) :
+    algebraMap (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
+        (FractionRing (CoefficientOrder a b c)) (orderToRingOfIntegers a b c z) =
+      algebraMap (CoefficientOrder a b c) (FractionRing (CoefficientOrder a b c)) z := rfl
+
 theorem maximalOrderSubalgebra_isFractional (hD : b^2-4*a*c < 0) :
     IsFractional (CoefficientOrder a b c)⁰ (maximalOrderSubalgebra a b c).toSubmodule := by
   refine ⟨(orderIndex a b c : CoefficientOrder a b c),?_,?_⟩
@@ -165,7 +170,8 @@ theorem maximalOrderSubalgebra_isFractional (hD : b^2-4*a*c < 0) :
     refine ⟨r,?_⟩
     have h := congrArg (algebraMap (NumberField.RingOfIntegers
       (FractionRing (CoefficientOrder a b c))) (FractionRing (CoefficientOrder a b c))) hr
-    simpa only [map_mul,map_natCast,orderToRingOfIntegers_coe,Algebra.smul_def,map_natCast] using h
+    simpa only [AlgHom.toLinearMap_apply,algebraMap_orderToRingOfIntegers,map_mul,map_natCast,
+      orderToRingOfIntegers_coe,Algebra.smul_def,map_natCast] using h
 
 /-- The actual maximal order as a fractional ideal over the original order.
 It is not declared invertible over that smaller order. -/
@@ -209,7 +215,8 @@ theorem conductorFractionalIdeal_le_one (hD : b^2-4*a*c < 0) :
   refine ⟨r,?_⟩
   have h := congrArg (algebraMap (NumberField.RingOfIntegers
     (FractionRing (CoefficientOrder a b c))) (FractionRing (CoefficientOrder a b c))) hr
-  simpa only [map_mul,map_natCast,orderToRingOfIntegers_coe] using h
+  simpa only [AlgHom.toLinearMap_apply,algebraMap_orderToRingOfIntegers,map_mul,map_natCast,
+    orderToRingOfIntegers_coe] using h
 
 /-- The fractional conductor has the literal conductor carrier in B. -/
 theorem mem_conductorFractionalIdeal_iff (hD : b^2-4*a*c < 0)
@@ -225,7 +232,13 @@ theorem mem_conductorFractionalIdeal_iff (hD : b^2-4*a*c < 0)
     obtain ⟨w,rfl⟩ := (mem_maximalOrderFractionalIdeal a b c hD x).mp hx
     refine ⟨w,?_⟩
     apply Subtype.ext
-    simpa only [map_mul,map_natCast] using hz
+    have h' : algebraMap (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
+        (FractionRing (CoefficientOrder a b c)) z =
+        algebraMap (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
+          (FractionRing (CoefficientOrder a b c))
+          ((orderIndex a b c : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))*w) := by
+      simpa only [map_mul,map_natCast] using hz
+    exact h'
   · rintro ⟨w,hw⟩
     refine ⟨algebraMap _ _ w,⟨w,rfl⟩,?_⟩
     have h := congrArg (algebraMap (NumberField.RingOfIntegers
@@ -441,7 +454,7 @@ theorem conductorResidueClassHom_integerUnit (hD : b^2-4*a*c < 0)
     rw [mk_conductorResidueLift]
     rfl
   rw [heq,conductorConnectingIdeal_of_integerUnit a b c hD u]
-  rw [FractionalIdeal.coe_spanSingleton]
+  rw [FractionalIdeal.coeToSubmodule_spanSingleton]
   exact ⟨⟨_,rfl⟩⟩
 
 end BinaryNormIdeal

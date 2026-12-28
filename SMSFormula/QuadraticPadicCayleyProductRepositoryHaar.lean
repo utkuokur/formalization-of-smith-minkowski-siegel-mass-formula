@@ -7,6 +7,8 @@ coordinate measure on the target and the lower coordinate measure times the
 unit-cube Haar on the supplied horizontal coefficients on the source. Both are
 unit-cube Haar measures in coordinates, and the index concatenation
 preserves unit-cube Haar, so no new Haar normalization enters. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric
 open scoped Matrix.Norms.Operator Topology ENNReal NNReal
@@ -90,7 +92,6 @@ theorem lastCayleyProductSourceMeasure_unitCube :
   rw [this, Set.preimage_id]
   exact Padic.unitHaar_unitCube p _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The target measure is the repository's higher skew-adjoint coordinate measure
 (mass one on the higher coordinate lattice), on the same underlying type. -/
 theorem lastCayleyProductTargetMeasure_eq_repository :
@@ -103,7 +104,8 @@ theorem lastCayleyProductTargetMeasure_eq_repository :
   have hid : ((W.lastCayleyProductTargetCoordinates a ha p).symm ∘
       (skewAdjointPadicCoordinateEquiv (W.nonisotropicLastExtension a ha).pairingMatrix p)) = id :=
     funext fun x ↦ (W.lastCayleyProductTargetCoordinates a ha p).symm_apply_apply x
-  rw [hid, Measure.map_id]
+  exact (congrArg (Measure.map · (skewAdjointPadicCoordinateMeasure
+    (W.nonisotropicLastExtension a ha).pairingMatrix p)) hid).trans Measure.map_id
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
@@ -125,7 +127,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
     (hv : (Pi.basisFun ℚ_[p] (Fin n)).det
       (fun i j ↦ (dS (v i) *ᵥ lastCoordinateVector) j.castSucc) ≠ 0)
 
-set_option maxHeartbeats 800000 in
 include hs hv in
 /-- Integrated local change of variables in repository measures on every
 sufficiently small exact compact open coordinate ball `U` around `(Y, 0)`: the typed actual product

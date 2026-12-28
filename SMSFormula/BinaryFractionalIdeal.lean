@@ -27,7 +27,7 @@ theorem mul_inverseOfIntegralProduct (I J : Ideal R) (a : R) (ha : a ≠ 0)
     (I : FractionalIdeal R⁰ P) * inverseOfIntegralProduct (P := P) J a = 1 := by
   unfold inverseOfIntegralProduct
   rw [← mul_assoc, ← coeIdeal_mul, hIJ]
-  exact coe_ideal_span_singleton_mul_inv P ha
+  exact coeIdeal_span_singleton_mul_inv P ha
 
 /-- The constructed inverse agrees with the fractional-ideal inverse of `I`. -/
 theorem inverseOfIntegralProduct_eq_inv (I J : Ideal R) (a : R) (ha : a ≠ 0)
@@ -63,7 +63,7 @@ theorem multiplier_iff_of_isUnit (I : FractionalIdeal R⁰ P) (hI : IsUnit I) (x
     apply hspan
     exact (mem_spanSingleton R⁰).mpr ⟨1, one_smul R x⟩
   · rintro ⟨r, rfl⟩ y hy
-    simpa only [← Algebra.smul_def] using (I : Submodule R P).smul_mem r hy
+    simpa only [← Algebra.smul_def, mem_coeToSubmodule] using (I : Submodule R P).smul_mem r hy
 
 end FractionalIdeal
 
@@ -73,7 +73,7 @@ namespace BinaryNormIdeal
 through the already verified rational-field injection. -/
 theorem coefficientOrder_isDomain (a b c : ℤ) (hD : b ^ 2 - 4 * a * c < 0) :
     IsDomain (CoefficientOrder a b c) := by
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   exact Function.Injective.isDomain (rationalMap a b c) (rationalMap_injective a b c)
 
 end BinaryNormIdeal
@@ -84,7 +84,7 @@ namespace PositiveDefiniteIntegralLattice
 This proof is supplied explicitly when a fraction-field instance is needed. -/
 theorem binaryDiscriminantOrder_isDomain (K : PositiveDefiniteIntegralLattice 2) :
     IsDomain (BinaryNormIdeal.DiscriminantOrder K.binaryPrimitiveDiscriminant) := by
-  letI := BinaryNormIdeal.coefficientOrder_isDomain
+  let := BinaryNormIdeal.coefficientOrder_isDomain
     (K.pairingMatrix 0 0 / (K.binaryContent : ℤ))
     ((2 * K.pairingMatrix 0 1) / (K.binaryContent : ℤ))
     (K.pairingMatrix 1 1 / (K.binaryContent : ℤ)) K.binaryPrimitiveDiscriminant_neg
@@ -110,7 +110,8 @@ theorem binaryDiscriminantNormIdeal_mul_conjugate (K : PositiveDefiniteIntegralL
   rw [Ideal.map_mul, Ideal.map_span, Set.image_singleton] at h
   simp only [RingEquiv.toRingHom_eq_coe] at h
   rw [Ideal.map_comap_of_equiv e.toRingEquiv, Ideal.map_comap_of_equiv e.toRingEquiv] at h
-  simpa only [map_intCast] using h
+  simp only [map_intCast] at h
+  exact h
 
 /-- Fractional ideals in the canonical fraction field of the common order. -/
 abbrev BinaryDiscriminantFractionalIdeals (K : PositiveDefiniteIntegralLattice 2) :=
@@ -140,7 +141,7 @@ private lemma binaryLeading_coe_order_ne_zero (K : PositiveDefiniteIntegralLatti
 
 theorem binaryFractionalNormIdeal_mul_inverse (K : PositiveDefiniteIntegralLattice 2) :
     K.binaryFractionalNormIdeal * K.binaryFractionalNormIdealInverse = 1 := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact FractionalIdeal.mul_inverseOfIntegralProduct K.binaryDiscriminantNormIdeal
     K.binaryDiscriminantConjugateNormIdeal _ (binaryLeading_coe_order_ne_zero K)
       K.binaryDiscriminantNormIdeal_mul_conjugate
@@ -162,7 +163,7 @@ lemma binaryFractionalNormIdealUnit_val (K : PositiveDefiniteIntegralLattice 2) 
 theorem binaryFractionalNormIdealInverse_eq_inv (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryFractionalNormIdealInverse = K.binaryFractionalNormIdeal⁻¹ := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact FractionalIdeal.right_inverse_eq _ _ _ K.binaryFractionalNormIdeal_mul_inverse
 
 /-- The actual norm ideal is proper: its multiplier ring in the common
@@ -172,7 +173,7 @@ theorem binaryFractionalNormIdeal_multiplier_iff (K : PositiveDefiniteIntegralLa
     (∀ y ∈ K.binaryFractionalNormIdeal, x * y ∈ K.binaryFractionalNormIdeal) ↔
       ∃ r : BinaryNormIdeal.DiscriminantOrder K.binaryPrimitiveDiscriminant,
         algebraMap _ _ r = x := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact FractionalIdeal.multiplier_iff_of_isUnit K.binaryFractionalNormIdeal
     ⟨K.binaryFractionalNormIdealUnit, rfl⟩ x
 

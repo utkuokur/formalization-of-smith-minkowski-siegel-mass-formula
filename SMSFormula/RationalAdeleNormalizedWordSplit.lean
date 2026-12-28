@@ -35,7 +35,7 @@ import SMSFormula.RationalIdeleFiniteModule
 import SMSFormula.RationalFiniteAdeleStandardFamilyPolarFrequency
 import SMSFormula.RationalAdeleRankOnePolarGaussianLatticeFourierSquare
 import SMSFormula.RealPolarGaussianOperators
-import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 

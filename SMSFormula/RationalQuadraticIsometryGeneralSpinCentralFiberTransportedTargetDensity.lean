@@ -126,7 +126,6 @@ def transportedRealCentralFiberIdentityChartTargetMeasure
       |>.toHomeomorphSourceTarget)
     (P.transportedRealCentralFiberIdentitySourceMeasure hx)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_transportedRealCentralFiberIdentityChartTargetMeasure_subtype
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     Measure.map Subtype.val
@@ -138,11 +137,11 @@ theorem map_transportedRealCentralFiberIdentityChartTargetMeasure_subtype
   rw [Measure.map_map continuous_subtype_val.measurable
     (P.blockToAmbientTransportedRealCentralFiberIdentityChart hx
       |>.toHomeomorphSourceTarget).measurable]
-  rw [Measure.map_map
+  refine (Measure.map_map
     (continuous_subtype_val.measurable.comp
       (P.blockToAmbientTransportedRealCentralFiberIdentityChart hx
         |>.toHomeomorphSourceTarget).measurable)
-    (P.blockRealCentralFiberIdentitySourceHomeomorphTransported hx).measurable]
+    (P.blockRealCentralFiberIdentitySourceHomeomorphTransported hx).measurable).trans ?_
   let T := P.blockToAmbientCentralFiberTargetContinuousMulEquiv hx ℝ
   let cf := fun g :
       (P.blockSpace hx).realCliffordGeneralSpinCentralFiberIdentityChart.source =>
@@ -168,44 +167,22 @@ theorem map_transportedRealCentralFiberIdentityChartTargetMeasure_subtype
   change Measure.map ((fun y => T y) ∘ cf)
       ((P.blockSpace hx)
         |>.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure) = _
-  rw [← Measure.map_map hT hcf]
-  dsimp only [cf]
-  change Measure.map (fun y => T y)
-      (Measure.map
-        (fun g : (P.blockSpace hx)
-            |>.realCliffordGeneralSpinCentralSpinIdentityChart.target =>
-          CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom
-            (P.blockSpace hx) ℝ g)
-        ((P.blockSpace hx)
-          |>.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure)) = _
-  rw [(P.blockSpace hx)
-    |>.map_realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure_centralFiber]
-  rw [transportedBlockRealCentralFiberProductMeasure]
-  change Measure.map (fun y => T y)
-      (((P.blockSpace hx)
-        |>.realCliffordGeneralSpinHorizontalDifferentialProductMeasure).restrict
-          ((P.blockSpace hx)
-            |>.realCliffordGeneralSpinHorizontalProductIdentityChart.target)) =
-    (Measure.map (fun y => T y)
-      ((P.blockSpace hx)
-        |>.realCliffordGeneralSpinHorizontalDifferentialProductMeasure)).restrict
-      (P.blockToAmbientTransportedRealCentralFiberIdentityChart hx).target
-  rw [Measure.restrict_map hT
-    (P.blockToAmbientTransportedRealCentralFiberIdentityChart hx).open_target.measurableSet]
-  congr 2
-  ext y
-  change y ∈ ((P.blockSpace hx)
-      |>.realCliffordGeneralSpinHorizontalProductIdentityChart.target) ↔
-    T y ∈ (P.blockToAmbientTransportedRealCentralFiberIdentityChart hx).target
-  rw [P.mem_blockToAmbientTransportedRealCentralFiberIdentityChart_target_iff hx]
-  change y ∈ ((P.blockSpace hx)
-      |>.realCliffordGeneralSpinHorizontalProductIdentityChart.target) ↔
-    T.symm (T y) ∈ ((P.blockSpace hx)
-      |>.realCliffordGeneralSpinCentralFiberIdentityChart.target)
-  rw [T.symm_apply_apply]
-  rfl
+  have hset : (P.blockSpace hx).realCliffordGeneralSpinHorizontalProductIdentityChart.target =
+      (fun y => T y) ⁻¹' (P.blockToAmbientTransportedRealCentralFiberIdentityChart hx).target := by
+    ext y
+    refine Iff.trans ?_
+      (P.mem_blockToAmbientTransportedRealCentralFiberIdentityChart_target_iff hx (T y)).symm
+    exact (congrArg (fun z => z ∈
+        (P.blockSpace hx).realCliffordGeneralSpinCentralFiberIdentityChart.target)
+      (T.symm_apply_apply y)).to_iff.symm
+  refine (Measure.map_map hT hcf).symm.trans ?_
+  refine (congrArg (Measure.map fun y => T y) (P.blockSpace hx
+    |>.map_realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure_centralFiber)).trans ?_
+  refine Eq.trans ?_ (Measure.restrict_map hT
+    (P.blockToAmbientTransportedRealCentralFiberIdentityChart hx).open_target.measurableSet).symm
+  exact congrArg (fun s => Measure.map (fun y => T y)
+    ((P.blockSpace hx).realCliffordGeneralSpinHorizontalDifferentialProductMeasure.restrict s)) hset
 
-set_option backward.isDefEq.respectTransparency false in
 theorem restrict_transportedBlockRealHaar_identitySource
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     (Measure.map
@@ -234,11 +211,8 @@ theorem restrict_transportedBlockRealHaar_identitySource
     |>.restrict_realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_identity]
   rw [transportedRealCentralFiberIdentitySourceMeasure]
   rw [Measure.map_map hG continuous_subtype_val.measurable]
-  rw [Measure.map_map continuous_subtype_val.measurable
-    (P.blockRealCentralFiberIdentitySourceHomeomorphTransported hx).measurable]
-  apply Measure.map_congr
-  filter_upwards [] with g
-  rfl
+  exact (Measure.map_map continuous_subtype_val.measurable
+    (P.blockRealCentralFiberIdentitySourceHomeomorphTransported hx).measurable).symm
 
 theorem preimage_transportedRealCentralFiberSourceOverlapWithinTransportedSource
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
@@ -341,7 +315,6 @@ def transportedRealCentralFiberTargetOverlapProductMeasure
   Measure.comap Subtype.val
     (P.transportedBlockRealCentralFiberProductMeasure hx)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_transportedRealCentralFiberTargetOverlapHaarMeasure_subtype
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :
     Measure.map Subtype.val
@@ -388,9 +361,10 @@ theorem map_transportedRealCentralFiberTargetOverlapHaarMeasure_subtype
       (P.transportedRealCentralFiberIdentityChartTargetMeasure hx)).restrict
         (P.transportedRealCentralFiberTargetOverlap hx) = _
   rw [P.map_transportedRealCentralFiberIdentityChartTargetMeasure_subtype hx]
-  rw [Measure.restrict_restrict
-    (P.isOpen_transportedRealCentralFiberTargetOverlap hx).measurableSet]
-  rw [Set.inter_eq_left.mpr (fun _ hy => hy.1)]
+  refine (Measure.restrict_restrict
+    (P.isOpen_transportedRealCentralFiberTargetOverlap hx).measurableSet).trans ?_
+  exact congrArg (P.transportedBlockRealCentralFiberProductMeasure hx).restrict
+    (Set.inter_eq_left.mpr fun _ hy => by exact hy.1)
 
 theorem transportedRealCentralFiberTargetOverlapHaarMeasure_eq_product
     (hx : V.nativeRationalQuadraticForm x ≠ 0) :

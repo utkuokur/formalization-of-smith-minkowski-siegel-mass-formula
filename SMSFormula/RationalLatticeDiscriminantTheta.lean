@@ -180,7 +180,6 @@ def polarDiscNormChar (a : L.PolarDiscriminantGroup) : ℂ :=
   Quotient.liftOn' a (fun u ↦ exp (2 * Real.pi * I * (L.polarDualNorm u : ℂ))) (by
     intro u v huv
     obtain ⟨y, rfl⟩ := L.eq_add_gram_of_rel (QuotientAddGroup.leftRel_apply.mp huv)
-    simp only
     rw [L.polarDualNorm_add_gram]
     push_cast
     rw [mul_add, Complex.exp_add, ← Int.cast_add, exp_two_pi_I_intCast, mul_one])
@@ -205,7 +204,6 @@ def polarDiscPairingChar (a₀ a : L.PolarDiscriminantGroup) : ℂ :=
     intro u₀ u v₀ v h₀ h
     obtain ⟨y₀, rfl⟩ := L.eq_add_gram_of_rel (QuotientAddGroup.leftRel_apply.mp h₀)
     obtain ⟨y, rfl⟩ := L.eq_add_gram_of_rel (QuotientAddGroup.leftRel_apply.mp h)
-    simp only
     rw [L.exp_neg_polarDualPairing_add_gram_right, L.polarDualPairing_comm,
       L.polarDualPairing_comm (u₀ + _), L.exp_neg_polarDualPairing_add_gram_right])
 

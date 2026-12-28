@@ -243,9 +243,7 @@ theorem tsum_shiftedMatrixGaussianSummand_sum_eq_schur
         ∑' l : ℤ, tailFactor * scalarDual l := by
       rw [← tsum_mul_left]
     _ = _ := by
-      congr 1
-      apply tsum_congr
-      intro l
+      refine congrArg (fun t : ℂ => _ * t) (tsum_congr fun l => ?_)
       exact exp_fixedTail_dual_eq_schurSummand S hS hb linear u l
 
 end PositiveDefiniteIntegralLattice

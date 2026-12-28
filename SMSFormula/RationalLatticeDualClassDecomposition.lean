@@ -154,12 +154,12 @@ theorem realDilatedPolarDualIndicator_intVector (L : PositiveDefiniteIntegralLat
   rw [show (L.polarDeterminant.natAbs : ℚ) = (L.polarGramMatrix.det.natAbs : ℚ) from rfl,
     finiteAdelicPolarMatrix_mulVec_intVector]
   by_cases h : ∀ i, (L.polarGramMatrix.det.natAbs : ℤ) ∣ (L.polarGramMatrix *ᵥ r) i
-  · rw [if_pos h, rationalFiniteAdeleVectorIntegralIndicator_of_mem, Complex.one_re]
+  · rw [ite_eq_left h, rationalFiniteAdeleVectorIntegralIndicator_of_mem, Complex.one_re]
     intro i
     obtain ⟨c, hc⟩ := h i
     refine (rational_mem_integralFiniteAdeleSubring_iff _).2 ⟨c, ?_⟩
     rw [hc, Int.cast_mul, Int.cast_natCast, eq_intCast, inv_mul_cancel_left₀ hd0]
-  · rw [if_neg h, rationalFiniteAdeleVectorIntegralIndicator_of_not_mem, Complex.zero_re]
+  · rw [ite_eq_right h, rationalFiniteAdeleVectorIntegralIndicator_of_not_mem, Complex.zero_re]
     intro hmem
     apply h
     intro i
@@ -196,8 +196,8 @@ theorem realDilatedPolarDualIndicator_eq_sum (L : PositiveDefiniteIntegralLattic
       rwa [← hρ] at this
     rw [hlift, realDilatedPolarDualIndicator_intVector]
     by_cases h : ρ ∈ Set.range L.discriminantResidue
-    · rw [if_pos (hiff.1 h), if_pos h, Complex.ofReal_one]
-    · rw [if_neg (fun h' ↦ h (hiff.2 h')), if_neg h, Complex.ofReal_zero]
+    · rw [ite_eq_left (hiff.1 h), ite_eq_left h, Complex.ofReal_one]
+    · rw [ite_eq_right (fun h' ↦ h (hiff.2 h')), ite_eq_right h, Complex.ofReal_zero]
   simp_rw [hval, ite_mul, one_mul, zero_mul]
   rw [← Finset.sum_filter]
   rw [show (Finset.univ.filter fun ρ ↦ ρ ∈ Set.range L.discriminantResidue) =
@@ -213,7 +213,7 @@ theorem finiteTubeMass_realDilatedPolarDualIndicator (L : PositiveDefiniteIntegr
           w M := by
   unfold finiteTubeMass
   simp_rw [realDilatedPolarDualIndicator_eq_sum, Finset.sum_mul]
-  rw [integral_finset_sum _ fun a _ ↦ L.integrable_residueRestrictedIndicator_mul_tube _ _ _ _,
+  rw [integral_finsetSum _ fun a _ ↦ L.integrable_residueRestrictedIndicator_mul_tube _ _ _ _,
     Finset.mul_sum]
 
 /-! ## The class tube limits (rank four) -/
@@ -265,7 +265,7 @@ theorem tendsto_dualClassTubeLimit (L : PositiveDefiniteIntegralLattice 4) (a : 
   · obtain ⟨lam, rfl⟩ := h
     rw [L.dualClassTubeLimit_of_eq u lam hM]
     exact L.tendsto_dualClassTubeLimit_of_eq u lam hM
-  · push_neg at h
+  · push Not at h
     rw [L.dualClassTubeLimit_of_ne u h]
     exact L.tendsto_dualClassTubeLimit_of_ne u h
 
@@ -274,6 +274,6 @@ theorem tendsto_finiteTubeMass_realDilatedPolarDualIndicator (L : PositiveDefini
     Tendsto (fun j ↦ L.finiteTubeMass (fun x ↦ ((realDilatedPolarDualIndicator L x : ℝ) : ℂ))
         (Nat.factorial j) M) atTop (𝓝 (∑ a, L.dualClassTubeLimit a M)) := by
   simp_rw [finiteTubeMass_realDilatedPolarDualIndicator]
-  exact tendsto_finset_sum _ fun a _ ↦ L.tendsto_dualClassTubeLimit a hM
+  exact tendsto_finsetSum _ fun a _ ↦ L.tendsto_dualClassTubeLimit a hM
 
 end PositiveDefiniteIntegralLattice

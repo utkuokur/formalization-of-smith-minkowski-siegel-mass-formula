@@ -131,12 +131,12 @@ theorem map_identitySpecialOrthogonalNorthPoleProductLowerDifferentialSphereMeas
       identityRationalForm_det_ne_zero).source
   let ν :=
     identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure (n + 1)
-  letI : SigmaFinite μ :=
+  let : SigmaFinite μ :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ)
       identityRationalForm_isSymm
       identityRationalForm_det_ne_zero
-  letI : IsFiniteMeasure ν :=
+  let : IsFiniteMeasure ν :=
     ⟨identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure_univ_lt_top
       (n + 1)⟩
   rw [

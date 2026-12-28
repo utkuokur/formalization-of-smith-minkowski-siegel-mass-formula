@@ -18,6 +18,8 @@ No finite-set equivalence between the chosen coordinate balls and either
 finite reduction carrier is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -42,7 +44,7 @@ theorem
         localDensityDenominatorExponent n
           (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
             q.1))⁻¹ := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let e :=
     localDensityDenominatorExponent n
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth q.1)
@@ -110,7 +112,7 @@ theorem
           (associatedBilinearDualQuotientCount L q.1
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 q.1) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_coordinateMeasure_mul_ordinaryReductionRangeCard
       q]
@@ -144,7 +146,7 @@ theorem
           (associatedBilinearDualQuotientCount L q.1
               (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                 q.1) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_intrinsicCoordinate_mul_ordinaryReductionRangeCard_eq_inv_primePow_mul_comparison_mul_quotientCount
       q]
@@ -207,7 +209,7 @@ theorem
                 (associatedBilinearDualQuotientCount L q.1
                     (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                       q.1) : ℝ≥0∞)) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   obtain
       ⟨level, balls, center, hcenter, hpairwise, hcover, hcoordinate⟩ :=
     L.exists_localPadicSpecialOrthogonalDifferentialDensityCongruenceSource_coordinateMeasure_commonBall

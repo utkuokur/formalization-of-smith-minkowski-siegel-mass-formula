@@ -65,7 +65,7 @@ theorem fullAdelicRealFiniteLatticeStabilizerCoset_properRepresentative
       (QuotientGroup.eq
         (s := L.fullAdelicRealFiniteLatticeStabilizerSubgroup)).mpr
     convert (h⁻¹).property using 1
-    all_goals simp
+    simp
 
 /-- The adjustment between `Quotient.out` and the chosen proper
 representative, bundled as an element of the open stabilizer. -/
@@ -123,7 +123,7 @@ theorem
     L.concreteFullAdelicProperTransversalRepresentativeAdjustment C
   let q :=
     L.concreteFullAdelicProperTransversalRepresentativeCosetIndex C
-  letI : Measure.IsMulLeftInvariant μ :=
+  let : Measure.IsMulLeftInvariant μ :=
     L.fullAdelicRealFiniteDifferentialStabilizerMeasure_isMulLeftInvariant hP
   have hout :
       Measurable
@@ -159,8 +159,7 @@ theorem
         Measure.map
           (fun h : L.fullAdelicRealFiniteLatticeStabilizerSubgroup =>
             Quotient.out q * (a * h)) μ := by
-          simpa only [Function.comp_apply] using
-            (Measure.map_map hout ha)
+          exact Measure.map_map hout ha
     _ =
         Measure.map
           (fun h : L.fullAdelicRealFiniteLatticeStabilizerSubgroup =>
@@ -198,20 +197,20 @@ theorem
   have hf : Measurable f :=
     (continuous_const.mul continuous_subtype_val).measurable
   have he : Measurable (fun x => e x) := by
-    letI : SecondCountableTopology
+    let : SecondCountableTopology
         L.ConcreteRealSpecialOrthogonalGroup :=
       L.concreteRealSpecialOrthogonalGroup_secondCountable
-    letI : OpensMeasurableSpace
+    let : OpensMeasurableSpace
         L.ConcreteRealSpecialOrthogonalGroup := by
       infer_instance
-    letI : OpensMeasurableSpace
+    let : OpensMeasurableSpace
         L.finiteSpecialOrthogonalLatticeStabilizerSubgroup := by
       infer_instance
-    letI : SecondCountableTopologyEither
+    let : SecondCountableTopologyEither
         L.ConcreteRealSpecialOrthogonalGroup
         L.finiteSpecialOrthogonalLatticeStabilizerSubgroup :=
       ⟨Or.inl L.concreteRealSpecialOrthogonalGroup_secondCountable⟩
-    letI : OpensMeasurableSpace
+    let : OpensMeasurableSpace
         (L.ConcreteRealSpecialOrthogonalGroup ×
           L.finiteSpecialOrthogonalLatticeStabilizerSubgroup) := by
       infer_instance

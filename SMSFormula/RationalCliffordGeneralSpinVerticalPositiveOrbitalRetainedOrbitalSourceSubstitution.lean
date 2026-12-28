@@ -21,8 +21,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-- Central scalar points commute with intrinsic general-Spin points. -/
 theorem scalarGroupHom_mul_comm
@@ -83,7 +81,6 @@ theorem scalar_mul_spin_mem_realCentralFiberIdentityChart_iff
       have hval := congrArg Units.val hnegone
       norm_num at hval
   · intro hs
-    change V.cliffordGeneralSpinCentralSpinMultiplication ℝ (a, s) ∈ c.target
     exact c.map_source ⟨ha, hs⟩
 
 /-- The same fixed-square-source statement at every p-adic place. -/
@@ -134,7 +131,6 @@ theorem scalar_mul_spin_mem_padicCentralFiberIdentityChart_iff
         simpa using hval
       norm_num at hrat
   · intro hs
-    change V.cliffordGeneralSpinCentralSpinMultiplication ℚ_[p] (a, s) ∈ c.target
     exact c.map_source ⟨ha, hs⟩
 
 /-- Orbit form of the real fixed-square-source identity. -/

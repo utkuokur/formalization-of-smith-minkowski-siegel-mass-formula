@@ -155,22 +155,22 @@ theorem summable_rowMajorant {C : ℝ} (hC : 0 ≤ C) (u : Fin 4 → ℤ) :
   refine (summable_prod_of_nonneg hnn).2 ⟨fun k ↦ ?_, ?_⟩
   · by_cases hm : (k : ℝ) + r = 0
     · simp only [Function.comp_def, Equiv.prodComm_apply, Prod.swap_prod_mk, rowMajorant, hr] at hm ⊢
-      simp only [hm, if_true]
+      simp only [hm, ite_true]
       exact summable_zero
     · simp only [Function.comp_def, Equiv.prodComm_apply, Prod.swap_prod_mk, rowMajorant]
       rw [← hr]
-      simp only [hm, if_false]
+      simp only [hm, ite_false]
       exact ((hK' u k hm).1).mul_left _
   · refine Summable.of_nonneg_of_le (fun k ↦ tsum_nonneg fun j ↦ hnn (k, j)) (fun k ↦ ?_)
       (((Real.summable_one_div_int_add_rpow r (3 / 2)).2 (by norm_num)).mul_left (C * K'))
     by_cases hm : (k : ℝ) + r = 0
     · simp only [Function.comp_def, Equiv.prodComm_apply, Prod.swap_prod_mk, rowMajorant]
       rw [← hr]
-      simp only [hm, if_true, tsum_zero]
+      simp only [hm, ite_true, tsum_zero]
       positivity
     · simp only [Function.comp_def, Equiv.prodComm_apply, Prod.swap_prod_mk, rowMajorant]
       rw [← hr]
-      simp only [hm, if_false]
+      simp only [hm, ite_false]
       rw [tsum_mul_left]
       calc C / |(k : ℝ) + r| ^ 2 * ∑' j : ℕ, ‖L.gaussRowCoefficient (j + 1)
             (u : L.PolarDiscriminantGroup) (k + r)‖
@@ -246,8 +246,8 @@ theorem tsum_ite_zero_freq (u : Fin 4 → ℤ) (G : ℝ → ℂ) :
         if k = -n then G 0 else 0 := by
       intro k
       by_cases hk : k = -n
-      · rw [if_pos ((hiff k).2 hk), if_pos hk, (hiff k).2 hk]
-      · rw [if_neg (fun h' ↦ hk ((hiff k).1 h')), if_neg hk]
+      · rw [ite_eq_left ((hiff k).2 hk), ite_eq_left hk, (hiff k).2 hk]
+      · rw [ite_eq_right (fun h' ↦ hk ((hiff k).1 h')), ite_eq_right hk]
     simp_rw [hG]
     exact tsum_ite_eq (-n) (fun _ : ℤ ↦ G 0)
   · have hne : ∀ k : ℤ, (k : ℝ) + L.polarDualNorm u ≠ 0 := by
@@ -256,7 +256,7 @@ theorem tsum_ite_zero_freq (u : Fin 4 → ℤ) (G : ℝ → ℂ) :
       have hr : L.polarDualNorm u = ((-k : ℤ) : ℝ) := by push_cast; linarith
       rw [hr, Complex.ofReal_intCast]
       exact exp_two_pi_I_intCast (-k)
-    simp only [hne, if_false, tsum_zero]
+    simp only [hne, ite_false, tsum_zero]
 
 /-- `b_c[u] = [e(q(ν)) = 1] B_{c,[u]}(0)`. -/
 theorem gaussBoundaryRowVector_apply (c : ℕ) (u : Fin 4 → ℤ) :
@@ -279,7 +279,7 @@ theorem gaussBoundaryAnomaly_apply {s : ℝ} (hs : 0 < s) (u : Fin 4 → ℤ) :
         L.gaussBoundaryRowVector (n + 1) (u : L.PolarDiscriminantGroup) := by
   unfold gaussBoundaryAnomaly
   have hsum := L.summable_anomalyTerm hs
-  rw [Pi.smul_apply, smul_eq_mul, tsum_apply hsum]
+  rw [Pi.smul_apply, smul_eq_mul, Pi.tsum_apply hsum]
   have hsum' : Summable fun c : ℕ ↦ ((((c : ℝ) ^ (-2 * s) : ℝ) : ℂ) • L.gaussBoundaryRowVector c)
       (u : L.PolarDiscriminantGroup) := Pi.summable.1 hsum _
   rw [hsum'.tsum_eq_zero_add]
@@ -412,7 +412,7 @@ theorem regEisenstein_sub_anomaly_apply {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) {
   have hy : 0 < z.im := hz
   set r := L.polarDualNorm u with hr
   rw [Pi.sub_apply, L.regEisenstein_eq_rows hs hz, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    tsum_apply (L.summable_regEisRow_succ hs hz), Pi.smul_apply, smul_eq_mul,
+    Pi.tsum_apply (L.summable_regEisRow_succ hs hz), Pi.smul_apply, smul_eq_mul,
     L.gaussBoundaryAnomaly_apply hs]
   simp_rw [L.regEisRow_succ_apply hs hs1 hz, L.tsum_rowFourier_split hs.le hs1 hz, mul_add]
   -- the zero modes reassemble `y^{-1-s} W_s`
@@ -536,10 +536,10 @@ theorem rowTerm_zero_eq_rowLimitTerm {z : ℂ} (hz : z ∈ upperHalfSet) (u : Fi
   simp only [Real.rpow_zero, neg_zero, mul_one, Complex.ofReal_one, one_mul]
   set m : ℝ := (p.2 : ℝ) + L.polarDualNorm u with hm
   rcases lt_trichotomy m 0 with h | h | h
-  · rw [if_neg h.ne, if_neg (not_lt.2 h.le), L.fourier_rowKernel_zero_of_nonpos hy h.le]
+  · rw [ite_eq_right h.ne, ite_eq_right (not_lt.2 h.le), L.fourier_rowKernel_zero_of_nonpos hy h.le]
     ring
-  · rw [if_pos h, if_neg (lt_irrefl _ |> fun h' ↦ by rw [h]; exact h')]
-  · rw [if_neg h.ne', if_pos h]
+  · rw [ite_eq_left h, ite_eq_right (lt_irrefl _ |> fun h' ↦ by rw [h]; exact h')]
+  · rw [ite_eq_right h.ne', ite_eq_left h]
     have := L.fourier_rowKernel_zero_mul_exp_of_pos hy h z.re
     rw [Complex.re_add_im] at this
     rw [this]
@@ -573,13 +573,15 @@ theorem norm_rowLimitTerm_le {y₀ : ℝ} (hy₀ : 0 < y₀) (u : Fin 4 → ℤ)
     calc 4 * Real.pi ^ 2 * m * Real.exp (-(2 * Real.pi * m) * z.im) *
           ‖L.gaussRowCoefficient (p.1 + 1) (u : L.PolarDiscriminantGroup) m‖
         ≤ 4 * Real.pi ^ 2 * m * Real.exp (-(2 * Real.pi * y₀) * m) *
-          ‖L.gaussRowCoefficient (p.1 + 1) (u : L.PolarDiscriminantGroup) m‖ := by gcongr
+          ‖L.gaussRowCoefficient (p.1 + 1) (u : L.PolarDiscriminantGroup) m‖ :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hmono (by positivity)) hB
       _ ≤ rowKernelDecay y₀ / (4 * Real.pi ^ 2) * (1 / |m| ^ 2) *
-          ‖L.gaussRowCoefficient (p.1 + 1) (u : L.PolarDiscriminantGroup) m‖ := by gcongr
+          ‖L.gaussRowCoefficient (p.1 + 1) (u : L.PolarDiscriminantGroup) m‖ :=
+          mul_le_mul_of_nonneg_right hdec hB
       _ = _ := by ring
   · rw [norm_zero]
   · rw [norm_zero]
-    exact mul_nonneg (mul_nonneg (div_nonneg (rowKernelDecay_nonneg hy₀) (by positivity))
+    exact mul_nonneg (div_nonneg (div_nonneg (rowKernelDecay_nonneg hy₀) (by positivity))
       (by positivity)) (norm_nonneg _)
 
 /-- The coordinate q-expansion `E_row(z)_{[u]} = e₀[u] + Σ_{(n,k)} [m > 0] (-4π² m) e(mz) B_{n+1,[u]}(m)` is

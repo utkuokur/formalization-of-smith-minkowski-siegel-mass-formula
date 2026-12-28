@@ -79,12 +79,12 @@ theorem specialOrthogonalIndependentJacobianAt_apply
                 (Fin n × Fin n) → specialOrthogonalPolynomialRing (n := n))
                   (x, j)) = 0 := by
         rw [Pi.single_apply]
-        rw [if_neg]
+        rw [ite_eq_right]
         · simp
         · intro hpair
           exact h (congrArg Prod.snd hpair).symm
       simp_rw [heval]
-      rw [if_neg h]
+      rw [ite_eq_right h]
       simp
   simp [specialOrthogonalIndependentJacobianAt,
     specialOrthogonalRelation, specialOrthogonalMatrixEvaluation,
@@ -165,6 +165,7 @@ def orthogonalUniversalIndependentJacobian :
 
 /-- The canonical invertibility witness for two in the rational orthogonal
 coordinate ring. -/
+@[instance_reducible]
 def orthogonalCoordinateRingInvertibleTwo :
     Invertible (2 : V.orthogonalCoordinateRing) :=
   Invertible.copy
@@ -190,7 +191,7 @@ matrix as a right inverse. -/
 theorem orthogonalUniversalIndependentJacobian_mul_rightInverse :
     V.orthogonalUniversalIndependentJacobian *
         V.orthogonalUniversalIndependentJacobianRightInverse = 1 := by
-  letI := V.orthogonalCoordinateRingInvertibleTwo
+  let := V.orthogonalCoordinateRingInvertibleTwo
   let g := independentOrthogonalRelationDifferentialAtRightInverse
     V.orthogonalCoordinateRing V.orthogonalMappedFormMatrix
       V.orthogonalUniversalMatrix

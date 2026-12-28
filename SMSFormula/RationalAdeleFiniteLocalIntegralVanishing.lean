@@ -106,7 +106,7 @@ theorem nativeRationalQuadraticForm_mem_intRange (L : PositiveDefiniteIntegralLa
       ∑ i, x i * ∑ j, L.rationalQuadraticSpaceMatrix.pairingMatrix i j * x j := by
     simp [RationalQuadraticSpaceMatrix.nativeRationalQuadraticForm,
       RationalQuadraticSpaceMatrix.quadraticForm,
-      Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+      Matrix.toQuadraticForm', Matrix.toQuadraticForm',
       LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply',
       Matrix.mulVec, dotProduct]
   rw [heq]
@@ -133,7 +133,6 @@ theorem tsum_shell_eq_zero_of_not_int (L : PositiveDefiniteIntegralLattice n) (c
         L c x.1 hmem
   simp [hzero]
 
-set_option maxHeartbeats 1000000 in
 /-- The finite local Gauss integral is absolutely integrable.  This is derived from the
 existing adelic integrability by slicing at one archimedean point where the archimedean
 amplitude is nonzero; no new estimate is introduced. -/

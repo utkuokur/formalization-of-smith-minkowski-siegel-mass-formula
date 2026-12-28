@@ -16,7 +16,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 

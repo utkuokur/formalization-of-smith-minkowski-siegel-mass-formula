@@ -81,7 +81,6 @@ theorem preimage_ambientPadicCentralFiberSourceOverlapWithinIdentitySource
   simp [ambientPadicCentralFiberSourceOverlapWithinIdentitySource,
     transportedAmbientPadicCentralFiberSourceOverlap]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Mapping the intrinsic overlap Haar into the ambient identity source gives
 the established identity-source measure restricted to the corresponding open
 subset. -/
@@ -105,8 +104,8 @@ theorem map_ambientPadicCentralFiberSourceOverlapHaarMeasure_to_identitySource
       (P.ambientPadicCentralFiberSourceOverlapHaarMeasure p hx) = _
   rw [P.map_ambientPadicCentralFiberSourceOverlapHaarMeasure_subtype p hx]
   rw [← P.preimage_ambientPadicCentralFiberSourceOverlapWithinIdentitySource p hx]
-  rw [← Measure.restrict_map continuous_subtype_val.measurable
-    (P.isOpen_transportedAmbientPadicCentralFiberSourceOverlap p hx).measurableSet]
+  refine Eq.trans ?_ (Measure.restrict_map continuous_subtype_val.measurable
+    (P.isOpen_transportedAmbientPadicCentralFiberSourceOverlap p hx).measurableSet)
   calc
     (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p).restrict
         (P.transportedAmbientPadicCentralFiberSourceOverlap p hx) =
@@ -156,7 +155,6 @@ theorem preimage_ambientPadicCentralFiberTargetOverlap_from_identitySource
       rw [(V.padicCliffordGeneralSpinCentralFiberIdentityChart p).left_inv g.2]
       exact hg
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The ambient selected chart carries the intrinsic group-overlap Haar to the
 fixed product measure on the exact coordinate overlap. -/
 theorem map_ambientPadicCentralFiberSourceOverlapHaarMeasure_to_target
@@ -190,8 +188,8 @@ theorem map_ambientPadicCentralFiberSourceOverlapHaarMeasure_to_target
   rw [← Measure.map_map hcf hj]
   rw [P.map_ambientPadicCentralFiberSourceOverlapHaarMeasure_to_identitySource p hx]
   rw [← P.preimage_ambientPadicCentralFiberTargetOverlap_from_identitySource p hx]
-  rw [← Measure.restrict_map hcf
-    (P.isOpen_ambientPadicCentralFiberTargetOverlap p hx).measurableSet]
+  refine Eq.trans (Measure.restrict_map hcf
+    (P.isOpen_ambientPadicCentralFiberTargetOverlap p hx).measurableSet).symm ?_
   change
     (Measure.map
       (fun g :
@@ -205,7 +203,7 @@ theorem map_ambientPadicCentralFiberSourceOverlapHaarMeasure_to_target
       (P.isOpen_ambientPadicCentralFiberTargetOverlap p hx).measurableSet]
   rw [Measure.restrict_restrict
     (P.isOpen_ambientPadicCentralFiberTargetOverlap p hx).measurableSet]
-  rw [Set.inter_eq_left.mpr (fun _ hy => hy.1)]
+  rw [Set.inter_eq_left.mpr (fun _ hy => by exact hy.1)]
 
 /-- The product measure pulled back through the selected ambient
 chart is the restriction/comap of the globally glued p-adic group

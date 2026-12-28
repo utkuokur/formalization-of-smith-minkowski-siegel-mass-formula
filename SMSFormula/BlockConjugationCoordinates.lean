@@ -138,13 +138,12 @@ theorem qmul_eq_rmat_mulVec (h k : Fin 4 → R) : qmul f0 f1 f2 h k = rmat f0 f1
 
 theorem theta_eq_mulVec (c : Fin 4 → R) : theta f0 f1 f2 c = thetaMat f0 f1 f2 *ᵥ c := by
   funext i
-  fin_cases i <;> simp [thetaMat, theta, Matrix.mulVec, dotProduct, Pi.single_apply] <;> ring
+  fin_cases i <;> simp [thetaMat, theta, Matrix.mulVec, dotProduct, Pi.single_apply]
 
 theorem thetaInv_eq_mulVec (u0 u1 u2 dinv : R) (y : Fin 4 → R) :
     thetaInv u0 u1 u2 dinv y = thetaInvMat u0 u1 u2 dinv *ᵥ y := by
   funext i
-  fin_cases i <;> simp [thetaInvMat, thetaInv, Matrix.mulVec, dotProduct, Pi.single_apply] <;>
-    ring
+  fin_cases i <;> simp [thetaInvMat, thetaInv, Matrix.mulVec, dotProduct, Pi.single_apply]
 
 /-- The conjugation matrix `M(h, k) = Θ⁻¹ R_{k̄} L_h Θ`. -/
 def conjMatrix (u0 u1 u2 dinv : R) (h k : Fin 4 → R) : Matrix (Fin 4) (Fin 4) R :=
@@ -189,7 +188,7 @@ theorem transpose_mul_diagonal_mul_eq_of_forall [Invertible (2 : R)] (w : Fin 4 
   have hBsymm : ∀ i j, B i j = B j i := by
     intro i j
     simp only [hB, Matrix.mul_apply, Matrix.transpose_apply, Matrix.diagonal_apply, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     refine Finset.sum_congr rfl fun x _ ↦ by ring
   have hq : ∀ c : Fin 4 → R, c ⬝ᵥ (B *ᵥ c) = c ⬝ᵥ (Matrix.diagonal w *ᵥ c) := by
     intro c

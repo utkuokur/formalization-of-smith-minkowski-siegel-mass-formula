@@ -14,6 +14,8 @@ mass.
 No dyadic stabilizer/associated-bilinear count or gauge value is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -74,7 +76,7 @@ theorem
           2 =
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateSource
         2 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   ext x
   constructor
   · rintro ⟨y, hy, hred⟩
@@ -114,7 +116,7 @@ theorem
           2 =
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet
         2 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   ext X
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -142,7 +144,7 @@ theorem
             2) =
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet
         2 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [L.preimage_localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicFormCoordinateResidueImage_eq_source]
   exact
     L.image_localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicFormCoordinateSource_eq_ambientSet
@@ -159,7 +161,7 @@ theorem
         2 a) =
       L.localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet
         2 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   ext X
   constructor
   · rw [Set.mem_iUnion]
@@ -258,7 +260,7 @@ theorem
             Module.finrank ℚ
               (skewAdjointMatricesLieSubalgebra
                 L.rationalFormMatrix)))⁻¹ := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact L.skewAdjointFormElementaryPadicCoordinateMeasure_densityCongruenceSourceAmbientSet_eq_residueImage_ncard_mul_of_iUnion_eq 2
     L.iUnion_localPadicSpecialOrthogonalDifferentialDensityCongruenceDyadicFormCoordinateResidueBall_eq_ambientSet
 
@@ -280,7 +282,7 @@ theorem
             Module.finrank ℚ
               (skewAdjointMatricesLieSubalgebra
                 L.rationalFormMatrix)))⁻¹ := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   simpa only [
     localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueLevel]
     using

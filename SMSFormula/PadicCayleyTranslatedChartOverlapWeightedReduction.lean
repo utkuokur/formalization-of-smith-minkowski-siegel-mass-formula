@@ -20,6 +20,8 @@ and hence reduces to the bare coordinate pushforward weighted by the forward
 determinant modulus.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -133,7 +135,7 @@ private theorem transitionDeterminantModulus_ne_zero
     (‖LinearMap.det
       (skewAdjointPadicCayleyTranslatedSourceOverlapTransitionTangentEquiv
         F p hF c d X).toLinearMap‖₊ : ENNReal) ≠ 0 := by
-  rw [ENNReal.coe_ne_zero, ne_eq, nnnorm_eq_zero]
+  rw [ENNReal.coe_ne_zero, ne_eq, nnNorm_eq_zero]
   rw [← LinearEquiv.coe_det]
   exact Units.ne_zero _
 
@@ -255,11 +257,11 @@ theorem
         p n F hF c d) := by
   have h :=
     (measurable_skewAdjointPadicCayleyTranslatedSourceOverlapTransitionJacobianInverse
-      p n F hFsymm hF c d).inv
-  simpa only [
-    skewAdjointPadicCayleyTranslatedSourceOverlapTransitionJacobian,
+      p n F hFsymm hF c d).fun_inv
+  simp only [
     skewAdjointPadicCayleyTranslatedSourceOverlapTransitionJacobianInverse,
-    inv_inv] using h
+    inv_inv] at h
+  exact h
 
 /-- With the determinant orientation fixed, the differential densities obey
 the source-form cocycle with the forward transition determinant. -/

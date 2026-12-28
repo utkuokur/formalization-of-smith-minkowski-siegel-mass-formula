@@ -49,7 +49,7 @@ theorem padicSquareBranchFiberMeasure_open_pos (form : QuadraticForm ℚ_[prime]
     (value : ℚ_[prime]) (region : Set {vector : space // form vector = value}) (hopen : IsOpen region)
     (hmeets : (region ∩ Set.range (form.padicSquareBranchFiberMap prime point hpoint value)).Nonempty) :
     0 < form.padicSquareBranchFiberMeasure prime point hpoint transverseMeasure value region := by
-  letI : (Measure.comap (Subtype.val : form.padicSquareBranchFiberDomain prime point value →
+  let : (Measure.comap (Subtype.val : form.padicSquareBranchFiberDomain prime point value →
       form.anisotropicOrthogonal point) transverseMeasure).IsOpenPosMeasure :=
     Measure.IsOpenPosMeasure.comap transverseMeasure
       (form.isOpen_padicSquareBranchFiberDomain prime point value).isOpenEmbedding_subtypeVal
@@ -69,7 +69,7 @@ theorem padicSquareBranchFiberMeasure_open_pos (form : QuadraticForm ℚ_[prime]
   have hsupport : {transverse : form.padicSquareBranchFiberDomain prime point value |
       form.padicSquareBranchFiberJacobianInverse prime point value transverse.val ≠ 0} = univ := by
     ext transverse
-    simp only [mem_setOf_eq, mem_univ, iff_true]
+    simp only [mem_ofPred_eq, mem_univ, iff_true]
     exact (form.padicSquareBranchFiberJacobianInverse_pos prime point value transverse.val).ne'
   rw [hsupport, univ_inter] at hzero'
   exact ((hopen.preimage (form.continuous_padicSquareBranchFiberMap prime point hpoint value)).measure_pos
@@ -96,7 +96,7 @@ theorem padicSquareBranchFiberMeasure_normalized_open_pos [LocallyCompactSpace s
     (hmeets : (region ∩ Set.range (form.padicSquareBranchFiberMap prime point hpoint value)).Nonempty) :
     0 < ((form.anisotropicOrthogonalProductHaarScalar point hpoint transverseHaar scalarHaar vectorHaar : ℝ≥0∞)⁻¹ •
       form.padicSquareBranchFiberMeasure prime point hpoint transverseHaar value) region := by
-  rw [Measure.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
   exact ENNReal.mul_pos (ENNReal.inv_ne_zero.mpr ENNReal.coe_ne_top)
     (form.padicSquareBranchFiberMeasure_open_pos prime point hpoint transverseHaar value region hopen hmeets).ne'
 
@@ -111,7 +111,7 @@ theorem padicSquareBranchFiberMeasure_exists_compact_pos_lt_top [LocallyCompactS
       form.padicSquareBranchFiberMeasure prime point hpoint transverseHaar value compactSet < ∞ := by
   have hform : Continuous form := continuous_iff_continuousAt.mpr
     (fun vector ↦ (form.hasStrictFDerivAt_valueDifferential vector).continuousAt)
-  letI : LocallyCompactSpace {vector : space // form vector = value} :=
+  let : LocallyCompactSpace {vector : space // form vector = value} :=
     (isClosed_eq hform continuous_const).isClosedEmbedding_subtypeVal.locallyCompactSpace
   obtain ⟨compactSet, hcompact, hneighborhood, hsubset⟩ := exists_compact_subset
     (form.isOpenEmbedding_padicSquareBranchFiberMap prime point hpoint value).isOpen_range hvector

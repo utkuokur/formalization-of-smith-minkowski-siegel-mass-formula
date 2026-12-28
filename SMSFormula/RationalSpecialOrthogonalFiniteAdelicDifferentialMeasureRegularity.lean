@@ -23,8 +23,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 400000
 
 /-! ## Compactness of the empty principal block -/
 

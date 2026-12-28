@@ -71,7 +71,7 @@ omit [CharZero field] [LocallyCompactSpace space] [SecondCountableTopology space
   [MeasurableSpace field] [BorelSpace field] [SecondCountableTopology field] in
 theorem vectorHaarModulus_pos (isometry : form.IsometryEquiv form) (vectorHaar : Measure space)
     [vectorHaar.IsAddHaarMeasure] : 0 < isometry.vectorHaarModulus form vectorHaar := by
-  letI := isometry.toLinearEquiv.toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
+  let := isometry.toLinearEquiv.toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
   exact Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _
 
 omit [CharZero field] [MeasurableSpace field] [BorelSpace field] [SecondCountableTopology field] in
@@ -79,7 +79,7 @@ theorem map_vectorHaar (isometry : form.IsometryEquiv form) (vectorHaar : Measur
     [vectorHaar.IsAddHaarMeasure] :
     Measure.map isometry.toLinearEquiv.toContinuousLinearEquiv vectorHaar =
       isometry.vectorHaarModulus form vectorHaar • vectorHaar := by
-  letI := isometry.toLinearEquiv.toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
+  let := isometry.toLinearEquiv.toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
   exact Measure.isAddLeftInvariant_eq_smul _ _
 
 theorem map_transported_anisotropicOrthogonal_productHaar
@@ -115,6 +115,7 @@ theorem map_transported_anisotropicOrthogonal_productHaar
     (form.anisotropicOrthogonalDecompositionContinuousLinearEquiv point hpoint).continuous.measurable,
     form.map_anisotropicOrthogonal_productHaar point hpoint transverseHaar scalarHaar vectorHaar,
     Measure.map_smul, isometry.map_vectorHaar form vectorHaar, smul_smul]
+  exact isometry.toLinearEquiv.toContinuousLinearEquiv.continuous.measurable.aemeasurable
 
 theorem anisotropicOrthogonalProductHaarScalar_transport
     (isometry : form.IsometryEquiv form) (point : space) (hpoint : form point ≠ 0)

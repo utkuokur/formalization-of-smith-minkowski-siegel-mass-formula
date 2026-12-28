@@ -42,7 +42,7 @@ namespace IsRawInvariantDifferentialMeasurableWeilMeasureDataWithScale
 
 /-- Forgetting the explicit finite scale gives the corrected raw
 measurable-Weil normalization. -/
-def toIsRawInvariantDifferentialMeasurableWeilMeasureData
+theorem toIsRawInvariantDifferentialMeasurableWeilMeasureData
     {V : RationalQuadraticSpaceMatrix n}
     {a : ℝ≥0∞}
     {D : SpecialOrthogonalAdelicMeasurableWeilMeasureData V}

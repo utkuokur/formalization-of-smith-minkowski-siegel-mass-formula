@@ -54,13 +54,13 @@ private lemma num_den_factorization_even_of_padic_square
   constructor
   · intro p
     by_cases hp : p.Prime
-    · letI : Fact p.Prime := ⟨hp⟩
+    · let : Fact p.Prime := ⟨hp⟩
       by_cases hpd : p ∣ q.num.natAbs
       · have hcop : p.Coprime q.den := q.reduced.of_dvd_left hpd
         have hnd : ¬p ∣ q.den := hp.coprime_iff_not_dvd.mp hcop
         have hval : padicValRat p q = q.num.natAbs.factorization p := by
           rw [padicValRat_def, padicValInt, Nat.factorization_def _ hp,
-            padicValNat.eq_zero_of_not_dvd hnd]
+            multiplicity_eq_zero_of_not_dvd hnd]
           omega
         have heven := padicValRat_even_of_isSquare hq (hs p)
         rw [hval] at heven
@@ -70,14 +70,14 @@ private lemma num_den_factorization_even_of_padic_square
     · simp [Nat.factorization, hp]
   · intro p
     by_cases hp : p.Prime
-    · letI : Fact p.Prime := ⟨hp⟩
+    · let : Fact p.Prime := ⟨hp⟩
       by_cases hpd : p ∣ q.den
       · have hcop : q.num.natAbs.Coprime p := q.reduced.of_dvd_right hpd
         have hnnum : ¬p ∣ q.num.natAbs :=
           hp.coprime_iff_not_dvd.mp hcop.symm
         have hval : padicValRat p q = -(q.den.factorization p : ℤ) := by
           rw [padicValRat_def, padicValInt,
-            padicValNat.eq_zero_of_not_dvd hnnum, Nat.factorization_def _ hp]
+            multiplicity_eq_zero_of_not_dvd hnnum, Nat.factorization_def _ hp]
           omega
         have heven := padicValRat_even_of_isSquare hq (hs p)
         rw [hval, even_neg] at heven

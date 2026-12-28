@@ -16,6 +16,8 @@ This file does not extend a measure to the full special-orthogonal carrier,
 prove group invariance, or glue charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

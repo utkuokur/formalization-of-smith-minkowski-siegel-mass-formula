@@ -28,9 +28,9 @@ variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 /-- The `ℚ_p` `GSpin → SO` map is open (Mathlib open mapping; surjectivity). -/
 theorem isOpenMap_padicCliffordGeneralSpinToSpecialOrthogonalHom (p : ℕ) [Fact p.Prime] :
     IsOpenMap (V.padicCliffordGeneralSpinToSpecialOrthogonalHom p) := by
-  letI : LocallyCompactSpace (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
+  let : LocallyCompactSpace (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
     V.padicCliffordGeneralSpinGroupLocallyCompactSpace p
-  letI : SecondCountableTopology (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
+  let : SecondCountableTopology (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
     (V.cliffordGeneralSpinClosedCoordinateMap_isClosedEmbedding ℚ_[p]).isEmbedding
       |>.secondCountableTopology
   exact MonoidHom.isOpenMap_of_sigmaCompact _

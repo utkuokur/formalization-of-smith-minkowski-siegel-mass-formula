@@ -75,8 +75,7 @@ theorem measurable_fullAdelicCliffordGeneralSpinFundamentalPieceRepresentative
     (V.measurable_fullAdelicCliffordGeneralSpinLeftQuotientPieceSection m)
     measurable_const
     (V.measurableSet_fullAdelicCliffordGeneralSpinLeftQuotientPiece m)
-  simpa only [fullAdelicCliffordGeneralSpinFundamentalPieceRepresentative]
-    using h
+  exact h
 
 theorem fullAdelicCliffordGeneralSpinFundamentalPieceRepresentative_of_mem
     (m : ℕ)
@@ -101,6 +100,7 @@ theorem measurable_fullAdelicCliffordGeneralSpinFundamentalDomainSection :
   unfold fullAdelicCliffordGeneralSpinFundamentalDomainSection
   unfold fullAdelicCliffordGeneralSpinFundamentalPieceIndex
   exact Measurable.find
+    (p := fun m y => y ∈ V.fullAdelicCliffordGeneralSpinLeftQuotientPiece m)
     V.measurable_fullAdelicCliffordGeneralSpinFundamentalPieceRepresentative
     V.measurableSet_fullAdelicCliffordGeneralSpinLeftQuotientPiece
     V.exists_fullAdelicCliffordGeneralSpinLeftQuotientPiece

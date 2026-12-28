@@ -183,7 +183,7 @@ theorem complexFullAdelicCliffordGeneralSpinThetaCutoffIntegral_ofReal_toReal
 /-- Non-vacuous: at the standard test the agreement is an identity between the complex cutoff
 integral of the existing complex test and the existing nonnegative one. -/
 theorem complexFullAdelicCliffordGeneralSpinThetaCutoffIntegral_standard
-    (L : PositiveDefiniteIntegralLattice n) (hn : 3 ≤ n) {a : ℝ} (ha : 0 < a)
+    (L : PositiveDefiniteIntegralLattice n) (_hn : 3 ≤ n) {a : ℝ} (ha : 0 < a)
     (f : ℝ → ℝ≥0∞) (hf : Measurable f) :
     L.complexFullAdelicCliffordGeneralSpinThetaCutoffIntegral
         (rationalAdeleVectorPolarGaussianLatticeTest L (a : ℂ)) f =

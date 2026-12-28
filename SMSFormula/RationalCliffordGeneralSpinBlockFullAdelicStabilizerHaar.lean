@@ -19,7 +19,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 variable {n : ℕ}
 
@@ -246,22 +245,22 @@ theorem fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure_eq_m
   rw [hcomp]
   rw [← Measure.map_map Eprod.continuous.measurable Elower.continuous.measurable]
   rw [W.map_fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_realFinite]
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       W.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     W.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isLocallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       W.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SFinite
+  let : SFinite
       W.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure := by
     infer_instance
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isLocallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SFinite
+  let : SFinite
       W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
     infer_instance
   rw [show Measure.map Eprod.toHomeomorph
@@ -290,7 +289,7 @@ noncomputable instance
     Measure.IsHaarMeasure
       (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
         a ha) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       W.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     W.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   let Efull :=

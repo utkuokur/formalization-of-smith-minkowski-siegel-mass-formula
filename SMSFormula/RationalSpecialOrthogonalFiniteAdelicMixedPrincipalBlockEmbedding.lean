@@ -27,8 +27,6 @@ noncomputable section
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 local instance mixedPrincipalBlockEmbeddingDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=

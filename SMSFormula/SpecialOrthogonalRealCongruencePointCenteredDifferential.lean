@@ -9,6 +9,8 @@ commutation theorem, using small derivative certificates. The generic
 chain-rule lemma is stated independently of the form-indexed tangent carriers.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

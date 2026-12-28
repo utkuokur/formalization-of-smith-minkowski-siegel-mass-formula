@@ -31,18 +31,18 @@ local instance vdPadicBorelSpace (p : ℕ) [Fact p.Prime] : BorelSpace ℚ_[p] :
 /-- The glue mass of the integral points is finite (no representative needed). -/
 theorem padicSquareBranchAtlasGlue_integral_ne_top {N : ℕ} {p : ℕ} [Fact p.Prime]
     (G : Matrix (Fin N) (Fin N) ℚ_[p]) (point : ℕ → Fin N → ℚ_[p])
-    (hpoint : ∀ i, G.toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure ((G.toQuadraticMap').anisotropicOrthogonal (point i)))
+    (hpoint : ∀ i, G.toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure ((G.toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin N → ℚ_[p]))
     [νv.IsAddHaarMeasure]
-    (hcover : {w | G.toQuadraticMap' w ≠ 0} ⊆
-      ⋃ i, (G.toQuadraticMap').padicSquareBranchAtlasRegion p point hpoint i)
+    (hcover : {w | G.toQuadraticForm' w ≠ 0} ⊆
+      ⋃ i, (G.toQuadraticForm').padicSquareBranchAtlasRegion p point hpoint i)
     {value : ℚ_[p]} (hv0 : value ≠ 0) :
-    (G.toQuadraticMap').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
+    (G.toQuadraticForm').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
         {x | ‖x.val‖ ≤ 1} ≠ ⊤ := by
   obtain ⟨B₀, hB₀o, hMB₀, hB₀⟩ :=
-    (G.toQuadraticMap').exists_isOpen_padicSquareBranchAtlasGlue_integralPoints_mul p
+    (G.toQuadraticForm').exists_isOpen_padicSquareBranchAtlasGlue_integralPoints_mul p
       point hpoint tH νs νv hcover value hv0
   set B := B₀ ∩ ball value 1
   have hBo : IsOpen B := hB₀o.inter isOpen_ball
@@ -50,7 +50,7 @@ theorem padicSquareBranchAtlasGlue_integral_ne_top {N : ℕ} {p : ℕ} [Fact p.P
   have hνB0 : νs B ≠ 0 := hBo.measure_ne_zero νs ⟨value, hMB₀, mem_ball_self one_pos⟩
   have hball : {vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} = closedBall 0 1 := by
     ext w; simp [mem_closedBall, dist_zero_right]
-  have hLt : νv ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticMap' ⁻¹' B) ≠ ⊤ := by
+  have hLt : νv ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticForm' ⁻¹' B) ≠ ⊤ := by
     refine ((measure_mono Set.inter_subset_left).trans_lt ?_).ne
     rw [hball]
     exact (isCompact_closedBall 0 1).measure_lt_top
@@ -96,7 +96,7 @@ theorem heightOneIntegralVolume_ambient_div_lower_eq_localResidueDensity (hm : 1
               ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]‖₊ : ℝ≥0∞) *
           ENNReal.ofReal (L.localResidueDensity M (Rat.HeightOneSpectrum.primesEquiv v).1)) := by
   set p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  haveI : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
+  have : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
   have hM0 : M ≠ 0 := by
     rintro rfl; exact hx (by rw [hM]; simp)
   rw [P.heightOnePadicSpecialOrthogonalIntegralVolume_ambient_div_lower_eq hx hm v hp hgood ν point
@@ -106,7 +106,7 @@ theorem heightOneIntegralVolume_ambient_div_lower_eq_localResidueDensity (hm : 1
   set G := (L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])
   have hvalue : algebraMap ℚ ℚ_[p] (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) ≠ 0 :=
     (map_ne_zero _).mpr hx
-  have hform : ∃ w, G.toQuadraticMap' w ≠ 0 := by
+  have hform : ∃ w, G.toQuadraticForm' w ≠ 0 := by
     refine ⟨P.blockToAmbientPadicContinuousLinearEquiv hx p lastCoordinateVector, ?_⟩
     rw [latticeGram_blockToAmbient L P hx p]
     have hsh := P.lowerSpace.lastCoordinateVector_mem_nonisotropicLastQuadraticShell
@@ -115,7 +115,7 @@ theorem heightOneIntegralVolume_ambient_div_lower_eq_localResidueDensity (hm : 1
       algebraMap ℚ ℚ_[p] _ at hsh
     rw [hsh]; exact hvalue
   obtain ⟨point₂, hpoint₂, hcover₂⟩ := QuadraticMap.exists_padicSquareBranchAtlas_cover p
-    (G.toQuadraticMap') hform
+    (G.toQuadraticForm') hform
   have hbl := blockGlue_integralPoints_eq_latticeGlue L P hx p hp point hpoint tH hcover point₂
     hpoint₂ (fun _ ↦ Measure.addHaar) hcover₂ ν hvalue
   have e1 : ({y | ‖y.1‖ ≤ 1} : Set {w // (P.blockSpace hx).commutativeScalarExtensionQuadraticForm
@@ -124,12 +124,12 @@ theorem heightOneIntegralVolume_ambient_div_lower_eq_localResidueDensity (hm : 1
     ext w; simp [mem_closedBall, dist_zero_right]
   rw [e1, hbl]
   have key : ∀ value : ℚ_[p], (hv : value ≠ 0) → value = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) →
-      ν (closedBall 0 1) * (G.toQuadraticMap').padicSquareBranchAtlasGlue p point₂ hpoint₂
+      ν (closedBall 0 1) * (G.toQuadraticForm').padicSquareBranchAtlasGlue p point₂ hpoint₂
         (fun _ ↦ Measure.addHaar) ν (Padic.unitHaar p (Fin (m + 1))) value
           (Subtype.val ⁻¹' closedBall 0 1) =
         ENNReal.ofReal (L.localResidueDensity M p) := by
     rintro value hv rfl
-    have e2 : (Subtype.val ⁻¹' closedBall 0 1 : Set {w // G.toQuadraticMap' w =
+    have e2 : (Subtype.val ⁻¹' closedBall 0 1 : Set {w // G.toQuadraticForm' w =
         (((M : ℤ) : ℤ_[p]) : ℚ_[p])}) = {y | ‖y.1‖ ≤ 1} := by
       ext w
       change dist (w : Fin (m + 1) → ℚ_[p]) (0 : Fin (m + 1) → ℚ_[p]) ≤ 1 ↔

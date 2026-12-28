@@ -24,7 +24,6 @@ open scoped CompactlySupported Topology
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
 
 variable {n : ℕ}
 
@@ -158,7 +157,7 @@ theorem fullAdelicNonisotropicLastShellStabilizerAverage_mul
     (k : W.FullAdelicNonisotropicLastComplementGeneralSpinStabilizer a ha) :
     W.fullAdelicNonisotropicLastShellStabilizerAverage a ha f (g * k.1) =
       W.fullAdelicNonisotropicLastShellStabilizerAverage a ha f g := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure
         a ha) :=
     (W.fullAdelicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure_isHaarMeasure

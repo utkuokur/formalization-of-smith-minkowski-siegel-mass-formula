@@ -22,7 +22,6 @@ Negative scope: no Fourier transform is computed, no eigenfunction is exhibited,
 orthogonal matrix is shown to preserve the Haar.
 -/
 
-set_option maxHeartbeats 1000000
 
 noncomputable section
 

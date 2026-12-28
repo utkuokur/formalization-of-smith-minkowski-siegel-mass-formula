@@ -87,7 +87,24 @@ theorem coe_inv_rationalIsometryPadicSpecialOrthogonalGroupContinuousMulEquiv_ap
       rw [padic_rationalIsometryInverseMatrix_mul_matrix, Matrix.one_mul, Units.mul_inv,
         Matrix.mul_one, padic_rationalIsometryMatrix_mul_inverseMatrix]
 
-set_option backward.isDefEq.respectTransparency false in
+/-- The coordinate form of `rationalIsometry_mem_heightOneIntegralSubgroup_iff` at a prime `p`. -/
+private theorem rationalIsometry_integral_coordinates_iff (p : ℕ) [Fact (Nat.Prime p)]
+    (hM : ∀ i j, algebraMap ℚ ℚ_[p] (rationalIsometryMatrix U V e i j) ∈ PadicInt.subring p)
+    (hMinv : ∀ i j, algebraMap ℚ ℚ_[p] (rationalIsometryInverseMatrix U V e i j) ∈
+      PadicInt.subring p)
+    (g : U.specialOrthogonalMatrixGroup ℚ_[p]) :
+    ((∀ i j, (rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e ℚ_[p] g).1.1.1 i j ∈
+        PadicInt.subring p) ∧
+      ∀ i j, ((rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e ℚ_[p] g).1.1⁻¹).1
+        i j ∈ PadicInt.subring p) ↔
+      (∀ i j, g.1.1.1 i j ∈ PadicInt.subring p) ∧ ∀ i j, (g.1.1⁻¹).1 i j ∈ PadicInt.subring p := by
+  rw [coe_rationalIsometryPadicSpecialOrthogonalGroupContinuousMulEquiv_apply,
+    coe_inv_rationalIsometryPadicSpecialOrthogonalGroupContinuousMulEquiv_apply,
+    integral_conj_iff (padic_rationalIsometryMatrix_mul_inverseMatrix U V e _)
+      (padic_rationalIsometryInverseMatrix_mul_matrix U V e _) (fun i j ↦ hM i j) (fun i j ↦ hMinv i j),
+    integral_conj_iff (padic_rationalIsometryMatrix_mul_inverseMatrix U V e _)
+      (padic_rationalIsometryInverseMatrix_mul_matrix U V e _) (fun i j ↦ hM i j) (fun i j ↦ hMinv i j)]
+
 /-- At a prime where the isometry matrix and its inverse are integral, the isometry transport maps
 the integral subgroup of `U` onto that of `V`. -/
 theorem rationalIsometry_mem_heightOneIntegralSubgroup_iff
@@ -100,15 +117,12 @@ theorem rationalIsometry_mem_heightOneIntegralSubgroup_iff
     (g : U.HeightOnePadicSpecialOrthogonalGroup v) :
     rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] g ∈ V.heightOnePadicSpecialOrthogonalIntegralSubgroup v ↔
-      g ∈ U.heightOnePadicSpecialOrthogonalIntegralSubgroup v := by
-  rw [mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic,
-    mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic,
-    coe_rationalIsometryPadicSpecialOrthogonalGroupContinuousMulEquiv_apply,
-    coe_inv_rationalIsometryPadicSpecialOrthogonalGroupContinuousMulEquiv_apply,
-    integral_conj_iff (padic_rationalIsometryMatrix_mul_inverseMatrix U V e _)
-      (padic_rationalIsometryInverseMatrix_mul_matrix U V e _) (fun i j ↦ hM i j) (fun i j ↦ hMinv i j),
-    integral_conj_iff (padic_rationalIsometryMatrix_mul_inverseMatrix U V e _)
-      (padic_rationalIsometryInverseMatrix_mul_matrix U V e _) (fun i j ↦ hM i j) (fun i j ↦ hMinv i j)]
+      g ∈ U.heightOnePadicSpecialOrthogonalIntegralSubgroup v :=
+  (mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic V v
+      (rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e
+        ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] g)).trans
+    ((rationalIsometry_integral_coordinates_iff U V e _ hM hMinv g).trans
+      (mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic U v g).symm)
 
 /-- The measure form of the transport on an open set and its preimage. -/
 theorem padicInvariantDifferentialGroupMeasure_eq_of_rationalIsometry_preimage
@@ -119,24 +133,23 @@ theorem padicInvariantDifferentialGroupMeasure_eq_of_rationalIsometry_preimage
       (‖algebraMap ℚ ℚ_[p] (rationalIsometrySkewAdjointDetScalar U V e)‖₊ : ℝ≥0∞) *
         U.padicInvariantDifferentialGroupMeasure p SU := by
   have hc0 : ‖algebraMap ℚ ℚ_[p] (rationalIsometrySkewAdjointDetScalar U V e)‖₊ ≠ 0 := by
-    simp only [ne_eq, nnnorm_eq_zero, map_eq_zero]
+    simp only [ne_eq, nnNorm_eq_zero, map_eq_zero]
     exact rationalIsometrySkewAdjointDetScalar_ne_zero U V e
   have hmap := map_rationalIsometryPadicInvariantDifferentialGroupMeasure U V e p
   have h1 := congrArg (fun μ ↦ μ SV) hmap
-  simp only at h1
-  rw [Measure.map_apply ?hf ?hs, hpre] at h1
-  erw [Measure.smul_apply] at h1
-  rw [ENNReal.smul_def, smul_eq_mul, ENNReal.coe_inv hc0] at h1
-  case hf =>
-    exact (rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e _).continuous.borel_measurable
-  case hs => exact MeasurableSpace.measurableSet_generateFrom hSV
+  have hf : Measurable (rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e ℚ_[p]) :=
+    (rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e _).continuous.borel_measurable
+  have hs : MeasurableSet SV := MeasurableSpace.measurableSet_generateFrom hSV
+  replace h1 := (Measure.map_apply hf hs).symm.trans h1
+  rw [hpre] at h1
   have h2 : U.padicInvariantDifferentialGroupMeasure p SU =
       (‖algebraMap ℚ ℚ_[p] (rationalIsometrySkewAdjointDetScalar U V e)‖₊ : ℝ≥0∞)⁻¹ *
-        V.padicInvariantDifferentialGroupMeasure p SV := h1
+        V.padicInvariantDifferentialGroupMeasure p SV := by
+    rw [← ENNReal.coe_inv hc0]
+    exact h1
   rw [h2, ← mul_assoc, ENNReal.mul_inv_cancel (ENNReal.coe_ne_zero.mpr hc0) ENNReal.coe_ne_top,
     one_mul]
 
-set_option maxHeartbeats 8000000 in
 /-- Integral volumes under an integral isometry: `vol_V(SO_V(ℤ_p)) = ‖c_e‖_p · vol_U(SO_U(ℤ_p))`. -/
 theorem heightOnePadicSpecialOrthogonalIntegralVolume_eq_of_rationalIsometry
     (v : IsDedekindDomain.HeightOneSpectrum ℤ)

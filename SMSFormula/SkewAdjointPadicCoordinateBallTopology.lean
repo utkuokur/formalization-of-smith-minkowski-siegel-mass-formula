@@ -16,6 +16,8 @@ their centers. No Haar scaling, disjoint cover, or nonlinear transition
 control is asserted here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -210,7 +212,7 @@ theorem skewAdjointPadicCoordinateMeasure_translatedUniformCoordinateBall
       skewAdjointPadicCoordinateMeasure F p
         (skewAdjointPadicUniformCoordinateBall F p k) := by
   let μ := skewAdjointPadicCoordinateMeasure F p
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
   change μ ((fun y ↦ -x + y) ⁻¹' skewAdjointPadicUniformCoordinateBall F p k) = _
   exact measure_preimage_add μ (-x) _

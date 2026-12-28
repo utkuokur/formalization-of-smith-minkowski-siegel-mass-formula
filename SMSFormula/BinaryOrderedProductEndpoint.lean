@@ -47,7 +47,7 @@ lemma binaryCharacterEndpointTail_ofReal
             (1 - goodPrimeEvenDirichletCharacter K 1 p *
               (p : ℂ) ^ (-((1 : ℕ) : ℂ)))⁻¹) := by
       rw [← rationalPrimesUpTo_sdiff_map_val_eq_primesBelow_sdiff N M]
-      simp [Finset.prod_map, rationalPrimeValEmbedding]
+      simp [Finset.prod_map, rationalPrimeValEmbedding_apply]
     exact hcast.trans hmap
   exact tendsto_nhds_unique hemb' hcomplex
 
@@ -56,7 +56,7 @@ lemma binaryCharacterEndpointTail_ne_zero
     (K : PositiveDefiniteIntegralLattice 2) (N : ℕ)
     (hB : massBadPrimeSet K ⊆ rationalPrimesUpTo N) :
     goodPrimeEvenCharacterDirichletEndpointTailFactor K N ≠ 0 := by
-  letI : NeZero (goodPrimeEvenDirichletModulus K 1) :=
+  let : NeZero (goodPrimeEvenDirichletModulus K 1) :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos K 1)⟩
   have hcomplex : goodPrimeEvenCharacterDirichletEndpointComplexTailFactor K N ≠ 0 := by
     unfold goodPrimeEvenCharacterDirichletEndpointComplexTailFactor

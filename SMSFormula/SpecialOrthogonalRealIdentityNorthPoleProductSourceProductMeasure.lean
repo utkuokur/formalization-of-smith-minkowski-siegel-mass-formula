@@ -64,7 +64,7 @@ theorem
       (1 : Matrix (Fin n) (Fin n) ℚ))
     (identitySpecialOrthogonalTangentBorelSpace n)
     (Matrix.skewAdjointRealBorelSpace
-      (1 : Matrix (Fin n) (Fin n) ℚ)) _ _
+      (1 : Matrix (Fin n) (Fin n) ℚ)) _
     ((skewAdjointScalarExtensionFinBasis (K := ℝ)
       (1 : Matrix (Fin n) (Fin n) ℚ)).map
       (identitySpecialOrthogonalMappedIdentityTangentEquiv n))
@@ -119,10 +119,13 @@ theorem
       (Matrix.skewAdjointRealCoordinateDetMeasure
         (1 : Matrix (Fin n) (Fin n) ℚ) 0).prod
         (volume : Measure (EuclideanSpace ℝ (Fin n))) := by
-  letI :
+  let :
       SFinite (identitySpecialOrthogonalTangentCoordinateMeasure n) := by
     rw [identitySpecialOrthogonalTangentCoordinateMeasure]
-    infer_instance
+    exact @instSFiniteOfSigmaFinite _ _ _
+      (@Module.Basis.instSigmaFiniteAddHaar _ _ _ _ _
+        (identitySpecialOrthogonalTangentMeasurableSpace n)
+        (identitySpecialOrthogonalTangentBorelSpace n) _)
   rw [
     identitySpecialOrthogonalNorthPoleProductTransitionSourceCoordinateMeasure,
     identitySpecialOrthogonalNorthPoleProductTransitionSourceBasis]
@@ -131,7 +134,7 @@ theorem
     (identitySpecialOrthogonalMappedTangent n × EuclideanSpace ℝ (Fin n))
     _ _ _ _ _ _ _
     (identitySpecialOrthogonalTangentProductBorelSpace n)
-    (identityNorthPoleTransitionProductBorelSpace n) _ _
+    (identityNorthPoleTransitionProductBorelSpace n) _
     (identitySpecialOrthogonalTangentProductBasis n)
     (identitySpecialOrthogonalNorthPoleProductSourceContinuousLinearEquiv n).symm
   erw [← hmap]
@@ -259,7 +262,7 @@ theorem
           (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)).withDensity
             (identitySpecialOrthogonalNorthPoleCoordinateDensity
               (n := n))) := by
-  letI :
+  let :
       SigmaFinite
         (specialFormPreservingSmoothRealChartTargetDensityMeasure
           (1 : Matrix (Fin n) (Fin n) ℚ)
@@ -269,7 +272,7 @@ theorem
       (1 : Matrix (Fin n) (Fin n) ℚ)
       identityRationalForm_isSymm
       identityRationalForm_det_ne_zero 1
-  letI :
+  let :
       IsFiniteMeasure
         (identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure n) :=
     ⟨identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure_univ_lt_top n⟩
@@ -330,7 +333,7 @@ theorem
       identitySpecialOrthogonalMappedTangent n ×
         EuclideanSpace ℝ (Fin n) =>
     f x.1 * g x.2
-  letI : SigmaFinite μ :=
+  let : SigmaFinite μ :=
     Matrix.skewAdjointRealCoordinateDetMeasure_sigmaFinite
       (1 : Matrix (Fin n) (Fin n) ℚ) 0
   have hS : MeasurableSet S :=

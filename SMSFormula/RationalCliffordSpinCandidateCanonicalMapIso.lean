@@ -21,8 +21,6 @@ flatness conclusion is drawn without that condition.
 -/
 noncomputable section
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 open RationalTamagawa
 
@@ -54,9 +52,9 @@ theorem canInv_ctRoot :
 
 theorem canInv_comp_ctActionQ :
     V.canInv.comp V.ctActionQ = V.csRightQ := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT) :=
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CT) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.CT
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] V.CS) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.CS
   have h := congrArg
     (fun p : V.cliffordSpinCandidateCoordinateSelfFiber V.CS => p.1.2)
@@ -90,8 +88,7 @@ theorem canInv_comp_ctActionQ :
 theorem canInv_comp_canQ : V.canInv.comp V.canQ = AlgHom.id ℚ V.CS := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       change V.canInv
@@ -191,14 +188,13 @@ theorem ct_reconstruction (z : V.CT) :
               V.cliffordSpinCandidateCoordinateRing) z)) *
         V.ctGenerator := by
   rw [← V.ctReconstructionLinearMap_apply]
-  induction z using TensorProduct.induction_on with
-  | zero => rw [map_zero]
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       rw [map_add]
       exact congrArg₂ (· + ·) hx hy
   | tmul x h =>
       induction h using AddMonoidAlgebra.induction_on with
-      | hM m =>
+      | of m =>
           have hleftzero : V.ctLeft (0 : V.cliffordSpinCandidateCoordinateRing) = 0 :=
             V.ctLeft.map_zero'
           have hhalf : (2 : ℚ)⁻¹ • (x + x) = x := by
@@ -238,10 +234,10 @@ theorem ct_reconstruction (z : V.CT) :
             change x ⊗ₜ[ℚ] AddMonoidAlgebra.single (1 : ZMod 2) 1 =
               (x ⊗ₜ[ℚ] 1) * (1 ⊗ₜ[ℚ] AddMonoidAlgebra.single (1 : ZMod 2) 1)
             rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-      | hadd h k hh hk =>
+      | add h k hh hk =>
           rw [TensorProduct.tmul_add, map_add]
           exact congrArg₂ (· + ·) hh hk
-      | hsmul q h hh =>
+      | smul q h hh =>
           rw [TensorProduct.tmul_smul, map_smul]
           exact congrArg (q • ·) hh
 
@@ -305,9 +301,7 @@ theorem csRightQ_eq_csLeftQ_iff_negOne_fixed
   · intro h
     have := congrArg V.canInv h
     rw [V.canInv_ctLeft] at this
-    change ((V.canInv.comp V.ctActionQ) b) = V.csLeftQ b at this
-    rw [V.canInv_comp_ctActionQ] at this
-    exact this
+    exact (DFunLike.congr_fun V.canInv_comp_ctActionQ b).symm.trans this
 
 theorem invariant_surjective_iff_tensor_equalizer :
     Function.Surjective V.specialOrthogonalToNegOneInvariantAlgHom ↔

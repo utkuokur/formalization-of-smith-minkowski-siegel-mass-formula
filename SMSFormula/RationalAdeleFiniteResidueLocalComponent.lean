@@ -44,8 +44,6 @@ theorem coe_integralFiniteAdelePadicComponent (v : IsDedekindDomain.HeightOneSpe
       adicCompletion.padicEquiv v ((y : RationalFiniteAdele) v) :=
   rfl
 
-set_option backward.isDefEq.respectTransparency true in
-set_option diagnostics true in
 theorem integralFiniteAdelePadicComponent_add (v : IsDedekindDomain.HeightOneSpectrum ℤ)
     (y z : IntegralFiniteAdele) :
     integralFiniteAdelePadicComponent v (y + z) =
@@ -126,7 +124,7 @@ theorem integralVectorResidue_mem_localRestrictionSet_iff (P : Finset ℕ) (e : 
       ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ, (primesEquiv v : ℕ) ∈ P →
         PadicInt.vectorReduction (e (primesEquiv v))
           (fun i ↦ integralFiniteAdelePadicComponent v (y i)) ∈ R (primesEquiv v) := by
-  haveI : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
+  have : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
   have key : ∀ (v : IsDedekindDomain.HeightOneSpectrum ℤ) (hv : (primesEquiv v : ℕ) ∈ P),
       (fun i ↦ ZMod.castHom (primePow_dvd_localRestrictionLevel hv)
           (ZMod ((primesEquiv v : ℕ) ^ e (primesEquiv v)))
@@ -142,7 +140,8 @@ theorem integralVectorResidue_mem_localRestrictionSet_iff (P : Finset ℕ) (e : 
     exact hz _ hv
   · intro hz p hp
     let v : IsDedekindDomain.HeightOneSpectrum ℤ := primesEquiv.symm ⟨p, hP p hp⟩
-    have hv : (primesEquiv v : ℕ) = p := by simp [v]
+    have hv : (primesEquiv v : ℕ) = p :=
+      congrArg Subtype.val (primesEquiv.apply_symm_apply ⟨p, hP p hp⟩)
     suffices h : ∀ (q : ℕ) (hq : q ∈ P), (primesEquiv v : ℕ) = q →
         (fun i ↦ ZMod.castHom (primePow_dvd_localRestrictionLevel hq) (ZMod (q ^ e q))
           (integralVectorResidue n (localRestrictionLevel P e) y i)) ∈ R q from h p hp hv
@@ -182,11 +181,11 @@ theorem realResidueRestrictedIndicator_localRestriction_eq_one_iff (P : Finset �
         ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ, (primesEquiv v : ℕ) ∈ P →
           (fun i ↦ adicCompletion.padicEquiv v (x i v)) ∈
             PadicInt.restrictedIntegralVectors (e (primesEquiv v)) (R (primesEquiv v)) := by
-  haveI : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
+  have : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
   classical
   unfold realResidueRestrictedIndicator residueRestrictedIndicator
   by_cases hx : x ∈ integralFiniteAdeleVectors n
-  · rw [dif_pos hx]
+  · rw [dite_eq_left hx]
     have hloc := integralVectorResidue_mem_localRestrictionSet_iff P e R hP
       (fun i ↦ (⟨x i, hx i⟩ : IntegralFiniteAdele))
     have hvec : ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ,
@@ -199,12 +198,12 @@ theorem realResidueRestrictedIndicator_localRestriction_eq_one_iff (P : Finset �
     · intro h
       refine ⟨hx, hloc.mp ?_⟩
       by_contra hc
-      rw [if_neg hc] at h
+      rw [ite_eq_right hc] at h
       simp at h
     · rintro ⟨-, h⟩
-      rw [if_pos (hloc.mpr h)]
+      rw [ite_eq_left (hloc.mpr h)]
       simp
-  · rw [dif_neg hx]
+  · rw [dite_eq_right hx]
     simp [hx]
 
 /-- The carried fiber set of the CRT product, read locally. -/

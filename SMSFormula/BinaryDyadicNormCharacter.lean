@@ -189,14 +189,20 @@ theorem dyadicOrderNormCharacter_natCast (D : ℤ) (hD : D%4=0 ∨ D%4=1)
   rw [dyadicOrderNormCharacter_quotientMap]
   change (dyadicResidueCharacter (padicValInt 2 D) (dyadicOddPart D)
     (normResidueUnits 2 u) : ℤ)=_
-  rw [dyadicResidueCharacter_apply]
-  have h8 : (normResidueUnits 2 u).val=(a : ZMod 8) := by
-    change normResidueHom 2 (u : ℤ_[2])=(a : ZMod 8)
+  have h8 : ((normResidueUnits 2 u : (ZMod (normResidueModulus 2))ˣ) :
+      ZMod (normResidueModulus 2))=(a : ZMod (normResidueModulus 2)) := by
+    change normResidueHom 2 (u : ℤ_[2])=(a : ZMod (normResidueModulus 2))
     rw [hu,map_natCast]
-    rfl
-  have h4 : (ZMod.cast (a : ZMod 8) : ZMod 4)=(a : ZMod 4) :=
-    map_natCast (ZMod.castHom (by decide : 4∣8) (ZMod 4)) a
-  rw [h8,h4]
+  have key : ∀ w : (ZMod 8)ˣ, (w : ZMod 8)=(a : ZMod 8) →
+      (dyadicResidueCharacter (padicValInt 2 D) (dyadicOddPart D) w : ℤ)=
+        (if (dyadicOddPart D : ZMod 4)=1 then 1 else ZMod.χ₄ (a : ZMod 4)) *
+          ZMod.χ₈ (a : ZMod 8)^padicValInt 2 D := by
+    intro w hw
+    rw [dyadicResidueCharacter_apply,hw]
+    have h4 : (ZMod.cast (a : ZMod 8) : ZMod 4)=(a : ZMod 4) :=
+      map_natCast (ZMod.castHom (by decide : 4∣8) (ZMod 4)) a
+    rw [h4]
+  exact key (normResidueUnits 2 u) h8
 
 end BinaryNormIdeal
 

@@ -82,7 +82,7 @@ theorem specialFormPreservingRealFormCongruenceFiniteNeighborhood_spec
           F' hF' hdet') < ⊤ := by
   dsimp only
   let ν := specialFormPreservingSmoothRealDifferentialMeasure F' hF' hdet'
-  letI : IsLocallyFiniteMeasure ν :=
+  let : IsLocallyFiniteMeasure ν :=
     specialFormPreservingSmoothRealDifferentialMeasure_isLocallyFinite
       F' hF' hdet'
   exact Classical.choose_spec
@@ -160,7 +160,7 @@ theorem specialFormPreservingRealFormCongruenceFiniteCommonMass_pos
   let ν := specialFormPreservingSmoothRealDifferentialMeasure F' hF' hdet'
   let B := specialFormPreservingRealFormCongruenceFiniteCommonSet
     F F' hF hdet hF' hdet' c
-  letI : Measure.IsOpenPosMeasure ν :=
+  let : Measure.IsOpenPosMeasure ν :=
     specialFormPreservingSmoothRealDifferentialMeasure_isOpenPosMeasure
       F' hF' hdet'
   have hB : IsOpen B :=

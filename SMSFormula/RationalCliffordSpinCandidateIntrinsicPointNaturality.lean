@@ -123,8 +123,7 @@ theorem cliffordCoordinateBaseChangeMap_involute
         (V.cliffordCoordinateBaseChangeInvolute A x) =
       V.cliffordCoordinateBaseChangeInvolute B
         (V.cliffordCoordinateBaseChangeMap f x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a x =>
       rw [V.cliffordCoordinateBaseChangeInvolute_tmul,
@@ -139,8 +138,7 @@ theorem cliffordCoordinateBaseChangeMap_reverse
         (V.cliffordCoordinateBaseChangeReverse A x) =
       V.cliffordCoordinateBaseChangeReverse B
         (V.cliffordCoordinateBaseChangeMap f x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a x =>
       rw [V.cliffordCoordinateBaseChangeReverse_tmul,
@@ -173,8 +171,7 @@ theorem cliffordCoordinateBaseChangeMap_cliffordSpinCandidateElement
 theorem cliffordCoordinateBaseChangeMap_id_apply
     (x : V.cliffordCoordinateBaseChangeAlgebra A) :
     V.cliffordCoordinateBaseChangeMap (AlgHom.id ℚ A) x = x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a x => simp
 
@@ -185,8 +182,7 @@ theorem cliffordCoordinateBaseChangeMap_comp_apply
     V.cliffordCoordinateBaseChangeMap g
         (V.cliffordCoordinateBaseChangeMap f x) =
       V.cliffordCoordinateBaseChangeMap (g.comp f) x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a x => simp
 

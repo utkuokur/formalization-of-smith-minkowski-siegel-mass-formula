@@ -65,7 +65,7 @@ theorem sum_natCard_finiteGramNormVectors_sub_sq_of_rootAffine
       Nat.card K * base + correction *
         Nat.card (weightedBinarySumSquaresFiber K ε (ε * c)) := by
   classical
-  letI (x : K) : Finite (squareRootFiber K (ε * (c - x ^ 2))) :=
+  let (x : K) : Finite (squareRootFiber K (ε * (c - x ^ 2))) :=
     Finite.of_injective Subtype.val Subtype.val_injective
   have hconst : (∑ _x : K, base) = Nat.card K * base := by
     rw [Finset.sum_const, Finset.card_univ, ← Nat.card_eq_fintype_card]
@@ -194,7 +194,7 @@ theorem sum_natCard_finiteGramNormVectors_sub_sq_of_rootCoaffine
           Nat.card (weightedBinarySumSquaresFiber K ε (ε * c)) =
       Nat.card K * base := by
   classical
-  letI (x : K) : Finite (squareRootFiber K (ε * (c - x ^ 2))) :=
+  let (x : K) : Finite (squareRootFiber K (ε * (c - x ^ 2))) :=
     Finite.of_injective Subtype.val Subtype.val_injective
   have hpoint :
       (∑ x : K, (Nat.card (finiteGramNormVectors B (c - x ^ 2)) +

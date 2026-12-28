@@ -14,6 +14,8 @@ set the excess vanishes, leaving the quotient count alone.  No coordinate
 normalization or bad-prime excess is evaluated here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -114,7 +116,7 @@ theorem
               (associatedBilinearDualQuotientCount L q.1
                 (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                   q.1) : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   obtain
       ⟨level, balls, center, hcenter, hpairwise, hcover, hvolume⟩ :=
     L.exists_localPadicSpecialOrthogonalDifferentialStabilizerVolume_mul_two_eq_densityBallCard_mul_quotientCount_add_fiberExcess

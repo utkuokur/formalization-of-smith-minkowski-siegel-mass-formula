@@ -24,7 +24,7 @@ omit [CharZero field] [LocallyCompactSpace space] [SecondCountableTopology space
 theorem scalarVectorHaarModulus_pos (scalar : field) (hscalar : scalar ≠ 0)
     (vectorHaar : Measure space) [vectorHaar.IsAddHaarMeasure] :
     0 < scalarVectorHaarModulus scalar hscalar vectorHaar := by
-  letI := (LinearEquiv.smulOfNeZero field space scalar hscalar).toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
+  let := (LinearEquiv.smulOfNeZero field space scalar hscalar).toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
   exact Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _
 
 omit [CharZero field] [MeasurableSpace field] [BorelSpace field] [SecondCountableTopology field] in
@@ -32,7 +32,7 @@ theorem map_scalarVectorHaar (scalar : field) (hscalar : scalar ≠ 0)
     (vectorHaar : Measure space) [vectorHaar.IsAddHaarMeasure] :
     Measure.map (LinearEquiv.smulOfNeZero field space scalar hscalar).toContinuousLinearEquiv vectorHaar =
       scalarVectorHaarModulus scalar hscalar vectorHaar • vectorHaar := by
-  letI := (LinearEquiv.smulOfNeZero field space scalar hscalar).toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
+  let := (LinearEquiv.smulOfNeZero field space scalar hscalar).toContinuousLinearEquiv.isAddHaarMeasure_map vectorHaar
   exact Measure.isAddLeftInvariant_eq_smul _ _
 
 theorem map_scalar_anisotropicOrthogonal_productHaar (form : QuadraticForm field space)
@@ -68,7 +68,9 @@ theorem map_scalar_anisotropicOrthogonal_productHaar (form : QuadraticForm field
     (LinearEquiv.smulOfNeZero field space scalar hscalar).toContinuousLinearEquiv.continuous.measurable
     (form.anisotropicOrthogonalDecompositionContinuousLinearEquiv point hpoint).continuous.measurable,
     form.map_anisotropicOrthogonal_productHaar point hpoint transverseHaar scalarHaar vectorHaar,
-    Measure.map_smul, map_scalarVectorHaar scalar hscalar vectorHaar, smul_smul]
+    Measure.map_smul _
+      (LinearEquiv.smulOfNeZero field space scalar hscalar).toContinuousLinearEquiv.continuous.aemeasurable,
+    map_scalarVectorHaar scalar hscalar vectorHaar, smul_smul]
 
 theorem anisotropicOrthogonalProductHaarScalar_scalar (form : QuadraticForm field space)
     (point : space) (hpoint : form point ≠ 0) (scalar : field) (hscalar : scalar ≠ 0)

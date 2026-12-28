@@ -30,7 +30,7 @@ theorem map_realScalarCoordinateHaar {index : Type*} [Fintype index]
     (hdet.trans_ne (pow_ne_zero _ hscalar)) vectorHaar
   have hfactor : |(scalar ^ Fintype.card index)⁻¹| =
       (((‖scalar‖₊ ^ Fintype.card index)⁻¹ : ℝ≥0) : ℝ) := by
-    simp only [NNReal.coe_inv, NNReal.coe_pow, coe_nnnorm, Real.norm_eq_abs, abs_inv, abs_pow]
+    simp only [NNReal.coe_inv, NNReal.coe_pow, coe_nnNorm, Real.norm_eq_abs, abs_inv, abs_pow]
   rw [hdet, hfactor, ENNReal.ofReal_coe_nnreal] at hmap
   exact hmap
 
@@ -58,9 +58,10 @@ theorem map_padicScalarCoordinateHaar {index : Type*} [Fintype index] [Decidable
   have hdet : (LinearMap.toMatrix' linear).det = scalar ^ Fintype.card index := by
     rw [LinearMap.det_toMatrix']
     exact det_scalarCoordinate scalar hscalar
-  simpa only [hdet, nnnorm_pow, Matrix.toLin'_toMatrix'] using
-    Padic.map_vectorHaar_matrix prime scalarHaar vectorHaar (LinearMap.toMatrix' linear)
-      (hdet.trans_ne (pow_ne_zero _ hscalar))
+  have hmap := Padic.map_vectorHaar_matrix prime scalarHaar vectorHaar (LinearMap.toMatrix' linear)
+    (hdet.trans_ne (pow_ne_zero _ hscalar))
+  simp only [hdet, nnNorm_pow, Matrix.toLin'_toMatrix'] at hmap
+  exact hmap
 
 theorem padicScalarVectorHaarModulus {index : Type*} [Fintype index] [DecidableEq index]
     (scalar : ℚ_[prime]) (hscalar : scalar ≠ 0)

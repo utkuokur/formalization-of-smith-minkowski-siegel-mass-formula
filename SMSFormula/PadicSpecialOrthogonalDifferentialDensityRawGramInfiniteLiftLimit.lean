@@ -28,13 +28,14 @@ theorem LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.primePow_dvd_value_s
       ((C.value (r + 1)).1 i j).val - ((C.value r).1 i j).val := by
   have hval := congrArg Subtype.val (C.succReduction r)
   rw [localPadicSpecialOrthogonalRawGramSolutionSuccReduction_val] at hval
-  have hij := congrFun (congrFun hval i) j
-  simp only [Matrix.map_apply] at hij
+  have hij :
+      (ZMod.cast ((C.value (r + 1)).1 i j) : ZMod (p ^ (k + r))) =
+        (C.value r).1 i j :=
+    congrFun (congrFun hval i) j
   have hcast :
       (((((C.value r).1 i j).val : ℕ) : ℤ) : ZMod (p ^ (k + r))) =
         (((((C.value (r + 1)).1 i j).val : ℕ) : ℤ) :
           ZMod (p ^ (k + r))) := by
-    rw [ZMod.castHom_apply] at hij
     have hnat :
         ((((C.value r).1 i j).val : ℕ) : ZMod (p ^ (k + r))) =
           ((((C.value (r + 1)).1 i j).val : ℕ) : ZMod (p ^ (k + r))) := by
@@ -73,7 +74,7 @@ def LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.representativeEntry
       (((C.value r).1 i j).val : ℕ) := by
   have hsub : k + r - k = r := by omega
   rw [LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.representativeEntry,
-    if_neg (by omega), hsub]
+    ite_eq_right (by omega), hsub]
 
 /-- The shifted representative sequence has the exact adjacent divisibility
 required by `PadicInt.ofIntSeq`, including the transition into the base
@@ -98,11 +99,11 @@ theorem LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.pow_dvd_representati
       have hnext : C.representativeEntry i j (m + 1) =
           (((X.1 i j).val : ℕ) : ℤ) := by
         rw [LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.representativeEntry,
-          if_neg hms, hsub, hzeroVal]
+          ite_eq_right hms, hsub, hzeroVal]
       have hcurrent : C.representativeEntry i j m =
           (((X.1 i j).val : ℕ) : ℤ) := by
         rw [LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.representativeEntry,
-          if_pos hm]
+          ite_eq_left hm]
       rw [hnext, hcurrent, sub_self]
       exact dvd_zero _
   · have hkm : k ≤ m := Nat.le_of_not_gt hm

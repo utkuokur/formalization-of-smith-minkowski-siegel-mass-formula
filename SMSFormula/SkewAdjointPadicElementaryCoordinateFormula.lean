@@ -10,6 +10,8 @@ scalar-extended form-adapted basis is then unreindexed by strict upper pairs
 and transported to the canonical skew-symmetric basis.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix
@@ -160,6 +162,7 @@ theorem skewSymmetricBasis_equivFun_apply
       (Y : Matrix (Fin n) (Fin n) K) q.1.1 q.1.2 := by
   simp [skewSymmetricBasis, Module.Basis.map_equivFun,
     skewSymmetricUpperCoordinateEquiv]
+  rfl
 
 /-- The unreindexed form-adapted coordinate equivalence is the p-adic form
 equivalence followed by strict-upper skew-symmetric coordinates. -/
@@ -225,7 +228,7 @@ theorem skewAdjointFormElementaryPadicFinBasis_equivFun_apply
         (skewAdjointFormElementaryPadicBasis p F hF hdet).equivFun X q := by
     simp only [Module.Basis.equivFun_apply,
       skewAdjointFormElementaryPadicBasis]
-    simpa only [Finsupp.mapDomain_equiv_apply, Equiv.symm_symm,
+    simpa only [Finsupp.equivMapDomain_apply, Equiv.symm_symm,
       Equiv.apply_symm_apply, q] using hcoord.symm
   rw [hcoord']
   exact skewAdjointFormElementaryPadicBasis_equivFun_apply

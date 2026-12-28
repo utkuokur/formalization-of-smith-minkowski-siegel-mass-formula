@@ -14,6 +14,8 @@ No determinant norm, top-form or measure transport, chart gluing, or
 stabilizer-volume calculation is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology
@@ -30,7 +32,7 @@ theorem finrank_skewAdjointScalarExtension_padic
         (skewAdjointMatricesLieSubalgebra
           (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule =
       Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F) := by
-  simpa only [Fintype.card_fin] using
+  simpa only [Fintype.card_fin] using!
     Module.finrank_eq_card_basis
       (skewAdjointScalarExtensionFinBasis (K := ℚ_[p]) F)
 

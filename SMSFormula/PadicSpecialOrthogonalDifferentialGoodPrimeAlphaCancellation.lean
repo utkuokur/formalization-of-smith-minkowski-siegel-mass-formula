@@ -13,6 +13,8 @@ coordinate-normalization identity.  It does not assert that identity or use a
 reference-Haar comparison.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -113,7 +115,7 @@ theorem
                   (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
                     q.1))⁻¹ : ℚ) : ℝ) *
             gramDetPadicNormFactor L q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let Q :=
     associatedBilinearDualQuotientCount L q.1
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth q.1)

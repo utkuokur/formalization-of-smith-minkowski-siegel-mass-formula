@@ -13,6 +13,8 @@ The translated Cayley homeomorphism transports this property to every exact
 translated-target differential measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -75,7 +77,7 @@ theorem
     IsLocallyFiniteMeasure
       (skewAdjointPadicCayleySourceDifferentialSubtypeMeasure p n F) := by
   let μ := skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F
-  letI : IsLocallyFiniteMeasure μ :=
+  let : IsLocallyFiniteMeasure μ :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_isLocallyFinite
       p n F
   change IsLocallyFiniteMeasure
@@ -145,7 +147,7 @@ theorem
     Matrix.skewAdjointPadicCayleySourceDifferentialSubtypeMeasure p n F
   let e :=
     skewAdjointPadicCayleyTranslatedHomeomorph F p hF c
-  letI : IsLocallyFiniteMeasure μ :=
+  let : IsLocallyFiniteMeasure μ :=
     Matrix.skewAdjointPadicCayleySourceDifferentialSubtypeMeasure_isLocallyFinite
       p n F
   rw [padicCayleySpecialOrthogonalTranslatedTargetDifferentialMeasure]

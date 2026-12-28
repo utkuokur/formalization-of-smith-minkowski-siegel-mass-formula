@@ -30,8 +30,13 @@ theorem rational_shell_integer_of_finitePart_integral
     rfl
   have hform : lattice.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue
       (rationalAdeleVectorFinitePart rank vector) ∈ integralFiniteAdeleSubring := by
-    simpa [finiteAdelicQuadraticFormValue] using
-      lattice.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring _ _ hintegral hintegral
+    have hmat : lattice.rationalQuadraticSpaceMatrix.finiteAdelicFormMatrix =
+        lattice.finiteAdelicFormMatrix := by
+      rw [RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
+        rationalQuadraticSpaceMatrix_pairingMatrix,
+        ← lattice.finiteAdelicFormMatrix_eq_map_rationalFormMatrix]
+    rw [finiteAdelicQuadraticFormValue, hmat]
+    exact lattice.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring _ _ hintegral hintegral
   rw [hfinite] at hform
   exact (rational_mem_integralFiniteAdeleSubring_iff value).mp hform
 
@@ -85,8 +90,9 @@ theorem fullAdelicQuadraticFormValue_generalSpinRationalAction
     exact (groupElement.matrixGroup⁻¹).1.2
   rw [fullAdelicQuadraticFormValue_eq_dotProduct, fullAdelicCliffordGeneralSpinRationalVectorAction,
     dotProduct_mulVec_eq_of_matrix_conj hconj]
-  simpa only [fullAdelicQuadraticFormValue_eq_dotProduct] using
-    space.fullAdelicQuadraticFormValue_rationalDiagonal vector
+  have h := space.fullAdelicQuadraticFormValue_rationalDiagonal vector
+  simp only [fullAdelicQuadraticFormValue_eq_dotProduct] at h
+  exact h
 
 theorem one_le_standardTheta_supported_nonzero_norm
     (lattice : PositiveDefiniteIntegralLattice rank) (gaussianScale dilation phase : ℝ)

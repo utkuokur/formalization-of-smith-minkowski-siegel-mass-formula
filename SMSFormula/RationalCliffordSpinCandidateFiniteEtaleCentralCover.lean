@@ -39,7 +39,6 @@ local instance finiteCoverInvariantCommRing : CommRing V.negOneInvariantSubalgeb
 local instance finiteCoverInvariantCommSemiring : CommSemiring V.negOneInvariantSubalgebra :=
   (finiteCoverInvariantCommRing V).toCommSemiring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The actual coordinate-ring homomorphism of the Spin cover is finite.
 This is the composite of the completed `SO`--invariant equivalence and the
 rank-two finite invariant extension. -/

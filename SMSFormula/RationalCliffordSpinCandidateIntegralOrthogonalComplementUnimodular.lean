@@ -229,7 +229,7 @@ theorem localPadicIntegralOrthogonalGramMatrix_det_isUnit
     bSplit.reindex e
   let bStd := Pi.basisFun ℤ_[p] (Fin n)
   let P : Matrix (Fin n) (Fin n) ℤ_[p] := bStd.toMatrix bFin
-  letI : Invertible P := Module.Basis.invertibleToMatrix bStd bFin
+  let : Invertible P := Module.Basis.invertibleToMatrix bStd bFin
   have hPdet : IsUnit P.det :=
     (Matrix.isUnit_iff_isUnit_det P).mp (isUnit_of_invertible P)
   have hstd :

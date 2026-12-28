@@ -20,8 +20,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 local instance retainedOriginPreimageDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -172,11 +170,11 @@ theorem cliffordSpinCandidateRealFiniteRawMeasure_spinOrbit_fullSOChartGSpinOrig
           D.spinFiniteScale
           (L.cliffordGeneralSpinHorizontalRetainedFiniteSpinOrbitPreimage S x) := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI : SigmaFinite V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
+  let : SigmaFinite V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
-  letI : SFinite V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
+  let : SFinite V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
         D.spinFiniteScale) := by
     unfold

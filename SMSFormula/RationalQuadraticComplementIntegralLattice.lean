@@ -130,7 +130,7 @@ theorem exists_integralLattice_isometryEquiv_orthogonalRestriction_integral
           rw [hmap, ← Matrix.mulVec_mulVec, hy, Matrix.mulVec_zero]
         have hr0 := Matrix.exists_mulVec_eq_zero_iff.1 ⟨y, hy0, hGy⟩
         rw [show FW.map (Int.cast : ℤ → ℝ) = f.mapMatrix FW from rfl, ← RingHom.map_det] at hr0
-        exact hdet (Int.cast_eq_zero.1 (by simpa [f] using hr0))
+        exact hdet (by simpa [f] using hr0)
       intro y y' hyy'
       have : Br *ᵥ (y - y') = 0 := by
         rw [Matrix.mulVec_sub, sub_eq_zero]

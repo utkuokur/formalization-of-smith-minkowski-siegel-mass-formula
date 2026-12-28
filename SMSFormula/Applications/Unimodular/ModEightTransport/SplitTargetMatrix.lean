@@ -80,7 +80,8 @@ def typeIISeedSplitCertificate : (k : ℕ) →
         exact Cfin
       let C := reindexCertificate (finCongr h) C0
       simpa [PositiveDefiniteIntegralLattice.typeIISeed, hyperbolicSplitTarget, PositiveDefiniteIntegralLattice.blockSumLattice_pairingMatrix,
-        PositiveDefiniteIntegralLattice.reindexLattice_pairingMatrix, PositiveDefiniteIntegralLattice.e8Lattice_pairingMatrix] using C
+        PositiveDefiniteIntegralLattice.reindexLattice_pairingMatrix, PositiveDefiniteIntegralLattice.e8Lattice_pairingMatrix,
+        Matrix.submatrix_map] using C
 
 end TypeIIModEightCertificates
 

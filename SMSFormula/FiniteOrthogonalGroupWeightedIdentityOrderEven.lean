@@ -90,9 +90,7 @@ theorem natCard_evenWeightedIdentityOrthogonalGroup_eq_split_of_neg_one_square
           (oddIdentityAffineBase (Nat.card K) m)
           (oddIdentityShellCorrection (Nat.card K) m) := by
         simpa only [finSuccGramBlock_one] using hroot
-      simpa only [Nat.succ_eq_add_one,
-        show 2 * ((m + 1) + 1) - 1 = 2 * (m + 1) + 1 by omega,
-        show (m + 1) + 1 = m + 2 by omega] using
+      exact
           natCard_weightedEvenOrthogonalGroup_eq_split_of_rootAffine_of_neg_square
             hchar hq m hroot' d hd t ht
 
@@ -126,9 +124,7 @@ theorem natCard_evenWeightedIdentityOrthogonalGroup_eq_nonsplit_of_neg_one_squar
           (oddIdentityAffineBase (Nat.card K) m)
           (oddIdentityShellCorrection (Nat.card K) m) := by
         simpa only [finSuccGramBlock_one] using hroot
-      simpa only [Nat.succ_eq_add_one,
-        show 2 * ((m + 1) + 1) - 1 = 2 * (m + 1) + 1 by omega,
-        show (m + 1) + 1 = m + 2 by omega] using
+      exact
           natCard_weightedEvenOrthogonalGroup_eq_nonsplit_of_rootAffine_of_neg_nonsquare
             hchar hq m hroot' d hd hneg
 
@@ -166,10 +162,7 @@ theorem natCard_evenWeightedIdentityOrthogonalGroup_eq_split_of_neg_one_nonsquar
           (oddIdentityShellCorrection (Nat.card K) (2 * m + 1)) := by
         simpa only [finSuccGramBlock_one,
           show 2 * (2 * m + 2) = 2 * (2 * m + 1 + 1) by omega] using hroot
-      simpa only [Nat.succ_eq_add_one,
-        show 2 * ((m + 1) + (m + 1) + 1) - 1 =
-          2 * (2 * m + 1 + 1) + 1 by omega,
-        show (m + 1) + (m + 1) + 1 = (2 * m + 1) + 2 by omega] using
+      exact
           natCard_weightedEvenOrthogonalGroup_eq_split_of_rootAffine_of_neg_square
             hchar hq (2 * m + 1) hroot' d hd t ht
 
@@ -205,10 +198,7 @@ theorem natCard_evenWeightedIdentityOrthogonalGroup_eq_nonsplit_of_neg_one_nonsq
           (oddIdentityShellCorrection (Nat.card K) (2 * m + 1)) := by
         simpa only [finSuccGramBlock_one,
           show 2 * (2 * m + 2) = 2 * (2 * m + 1 + 1) by omega] using hroot
-      simpa only [Nat.succ_eq_add_one,
-        show 2 * ((m + 1) + (m + 1) + 1) - 1 =
-          2 * (2 * m + 1 + 1) + 1 by omega,
-        show (m + 1) + (m + 1) + 1 = (2 * m + 1) + 2 by omega] using
+      exact
           natCard_weightedEvenOrthogonalGroup_eq_nonsplit_of_rootAffine_of_neg_nonsquare
             hchar hq (2 * m + 1) hroot' d hd hneg
 

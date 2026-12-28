@@ -71,7 +71,6 @@ noncomputable local instance coreShellTargetBorelSpace
     BorelSpace (V.anisotropicRationalAmbientShell x RationalAdele) :=
   ⟨rfl⟩
 
-set_option maxHeartbeats 1600000 in
 /-- Ratio-parametric form of `ratio_mul_representedNormTheta_core_eq`: for every ratio `ρ` and
 every measurable `φ ≥ 0`,
 `ρ · Θ_a(φ) = (h_amb/h_low) · (ρ · ∫⁻_{X_a} φ dM_native) · τ_W/τ_V`.  No Riesz identity is used. -/
@@ -132,7 +131,6 @@ theorem ratio_mul_representedNormTheta_eq_of_ratio
   rw [htheta, hS]
   ring
 
-set_option maxHeartbeats 1600000 in
 /-- The one-shell comparison for every nonnegative core test: for a represented nonzero norm `a`
 with supplied rational vector `x` and local complement-lattice witness `e`, the Riesz ratio times
 the normalized represented-norm theta contribution is

@@ -41,13 +41,13 @@ theorem comap_id_prodMap_id
     MeasurableEmbedding.id
   have hκ : MeasurableEmbedding (fun x : ζ => x) :=
     MeasurableEmbedding.id
-  letI : SigmaFinite (κ.comap (fun x => x)) := by
+  let : SigmaFinite (κ.comap (fun x => x)) := by
     rw [comap_id]
     infer_instance
-  letI : SigmaFinite (μ.comap (fun x => x)) := by
+  let : SigmaFinite (μ.comap (fun x => x)) := by
     rw [comap_id]
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       ((ν.prod κ).comap (Prod.map f (fun x => x))) := by
     rw [comap_prodMap hf hκ, comap_id]
     infer_instance

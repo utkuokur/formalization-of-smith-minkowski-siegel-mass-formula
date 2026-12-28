@@ -24,7 +24,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option maxHeartbeats 2000000 in
 /-- The dilated factor tube at an integer: `T_{j!}(h(·/k))(k² m) → k²/kⁿ⁺¹ · lim T_{j!}(h)(m)`. -/
 theorem tendsto_finiteTubeMass_comp_scale_of_tendsto (L : PositiveDefiniteIntegralLattice (n + 1)) (hn : 3 ≤ n)
     {h : (Fin (n + 1) → RationalFiniteAdele) → ℂ} {N : ℕ} (hN : N ≠ 0) (hcar : IsStandardCarried 1 h)
@@ -56,7 +55,6 @@ theorem tendsto_finiteTubeMass_comp_scale_of_tendsto (L : PositiveDefiniteIntegr
     filter_upwards [eventually_ge_atTop N] with j hj
     exact Nat.dvd_factorial (Nat.pos_of_ne_zero hN) hj
 
-set_option maxHeartbeats 2000000 in
 /-- The dilated factor tube at a non-integral shell vanishes: if `k² b = M` is an integer but `b` is not,
 the `j!`-tube masses of `h(·/k)` at `M` converge to `0`. -/
 theorem tendsto_finiteTubeMass_comp_scale_of_not_int (L : PositiveDefiniteIntegralLattice (n + 1)) (hn : 3 ≤ n)
@@ -75,8 +73,8 @@ theorem tendsto_finiteTubeMass_comp_scale_of_not_int (L : PositiveDefiniteIntegr
     ⟨Nat.prime_of_mem_primeFactors hp,
       (Nat.Prime.factorization_pos_of_dvd (Nat.prime_of_mem_primeFactors hp) hkN
         (Nat.dvd_of_mem_primeFactors hp))⟩
-  have hlevel : localRestrictionLevel P e = k * N := Nat.factorization_prod_pow_eq_self hkN
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have hlevel : localRestrictionLevel P e = k * N := Nat.prod_factorization_pow_eq_self hkN
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hper' : IsStandardPeriodic (localRestrictionLevel P e) g := by
     rw [hlevel]; exact isStandardPeriodic_mul_comp_scale hk hper
@@ -106,15 +104,15 @@ theorem tendsto_finiteTubeMass_comp_scale_of_not_int (L : PositiveDefiniteIntegr
           intro σ
           have hint : (fun i ↦ ((y i : IntegralFiniteAdele) : RationalFiniteAdele)) ∈
               integralFiniteAdeleVectors (n + 1) := fun i ↦ (y i).2
-          rw [residueRestrictedIndicator, dif_pos hint]
+          rw [residueRestrictedIndicator, dite_eq_left hint]
           have hy' : integralVectorResidue (n + 1) (localRestrictionLevel P e)
               (fun i ↦ ⟨((y i : IntegralFiniteAdele) : RationalFiniteAdele), hint i⟩) = ρ := hyρ
           simp only [Set.mem_singleton_iff, hy']
           by_cases hσ : σ = ρ
-          · rw [if_pos hσ.symm, if_pos hσ]
-          · rw [if_neg (Ne.symm hσ), if_neg hσ]
+          · rw [ite_eq_left hσ.symm, ite_eq_left hσ]
+          · rw [ite_eq_right (Ne.symm hσ), ite_eq_right hσ]
         simp_rw [hind, mul_ite, mul_one, mul_zero]
-        rw [Finset.sum_ite_eq', if_pos (Finset.mem_univ _)]
+        rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _)]
       rw [hval] at hg0
       set w := rationalFiniteAdeleCoordinateScale ((k : ℚ))⁻¹
         (fun i ↦ ((y i : IntegralFiniteAdele) : RationalFiniteAdele)) with hwdef
@@ -134,7 +132,7 @@ theorem tendsto_finiteTubeMass_comp_scale_of_not_int (L : PositiveDefiniteIntegr
       exact hQw
     · rw [tendsto_nhds_unique (hD ρ _ hm0 hmdvd)
         (tendsto_const_nhds.congr' (hzero.mono fun j hj ↦ hj.symm)), mul_zero]
-  have hlim := tendsto_finset_sum Finset.univ fun ρ _ ↦ (hD ρ _ hm0 hmdvd).const_mul
+  have hlim := tendsto_finsetSum Finset.univ fun ρ _ ↦ (hD ρ _ hm0 hmdvd).const_mul
     (g (residueFiniteAdeleLift _ ρ))
   rw [Finset.sum_eq_zero fun ρ _ ↦ hterm ρ] at hlim
   refine hlim.congr fun j ↦ ?_

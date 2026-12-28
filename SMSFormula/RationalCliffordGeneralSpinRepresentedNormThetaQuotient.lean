@@ -1,5 +1,6 @@
 import SMSFormula.RationalQuadraticIsometrySpinCandidateAmbientOneShellCalibration
 import SMSFormula.RationalCliffordGeneralSpinAllRationalThetaQuotient
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # Section-free represented-norm theta densities on the GSpin quotient
@@ -42,7 +43,7 @@ private theorem commutativeScalarExtensionQuadraticForm_rational_eq_native
     V.commutativeScalarExtensionQuadraticForm ℚ y =
       V.nativeRationalQuadraticForm y := by
   simp [commutativeScalarExtensionQuadraticForm,
-    commutativeScalarExtensionFormMatrix, quadraticForm]
+    commutativeScalarExtensionFormMatrix, quadraticForm, Matrix.toQuadraticForm']
 
 /-- The rational inverse special-orthogonal action preserves the literal
 fiber of a represented nonzero rational norm. -/
@@ -128,7 +129,7 @@ theorem measurable_fullAdelicCliffordGeneralSpinRepresentedNormTheta
     (hPhi : Measurable Phi) :
     Measurable (V.fullAdelicCliffordGeneralSpinRepresentedNormTheta a Phi) := by
   unfold fullAdelicCliffordGeneralSpinRepresentedNormTheta
-  exact Measurable.ennreal_tsum fun x ↦
+  exact Measurable.tsum fun x ↦
     V.measurable_fullAdelicCliffordGeneralSpinRationalVectorThetaSummand
       Phi hPhi x.1
 
@@ -364,11 +365,11 @@ theorem fullAdelicCliffordGeneralSpinThetaLogCutoffIntegral_eq_zero_add_represen
     _ = Phi 0 * (∫⁻ Z, cutoff Z ∂mu) +
         ∑' a : V.RepresentedNonzeroRationalNorm,
           ∫⁻ Z, fiberTheta a Z * cutoff Z ∂mu := by
-      rw [lintegral_add_left (measurable_const.mul hcutoff)]
+      rw [lintegral_add_left (hcutoff.const_mul (Phi 0))]
       rw [lintegral_const_mul _ hcutoff]
       rw [lintegral_tsum]
       intro a
-      exact ((hfiberTheta a).mul hcutoff).aemeasurable
+      exact ((hfiberTheta a).fun_mul hcutoff).aemeasurable
     _ = Phi 0 * (∫⁻ Z, cutoff Z ∂mu) +
         ∑' a : V.RepresentedNonzeroRationalNorm,
           L.fullAdelicCliffordGeneralSpinRepresentedNormThetaLogCutoffIntegral

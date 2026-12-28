@@ -194,11 +194,10 @@ theorem relativeCoordinateTopForm_nonisotropicLastExtension_ne_zero [CharZero K]
   intro hzero
   have he := W.relativeCoordinateTopForm_nonisotropicLastExtension a ha (K := K)
     (Pi.basisFun K (Fin n))
-  rw [hzero, AlternatingMap.zero_apply, Module.Basis.det_self, mul_one] at he
+  rw [hzero, zero_apply, Module.Basis.det_self, mul_one] at he
   exact (div_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
     (mul_ne_zero two_ne_zero ((map_ne_zero (algebraMap ℚ K)).mpr ha))) he.symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The local evaluations really are scalar extensions of one rational
 evaluation, including its orientation and denominator. This is not an adelic
 product formula for the independent raw group-Haar factors. -/

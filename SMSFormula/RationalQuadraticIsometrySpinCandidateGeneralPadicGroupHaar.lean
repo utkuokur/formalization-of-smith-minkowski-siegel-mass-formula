@@ -16,6 +16,8 @@ No independently selected Spin chart, integral structure, finite cylinder,
 raw certificate, quotient measure, or Tamagawa value is transported here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix
@@ -37,11 +39,44 @@ private theorem nnreal_eq_of_smul_eq_smul_of_apply_ne_zero_ne_top_generalIsometr
   apply (ENNReal.mul_right_inj h0 htop).mp
   simpa only [mul_comm] using hmass
 
+/-- A continuous group isomorphism carrying one Haar measure to `c` times another on an open
+neighbourhood of `1` carries it to `c` times the other everywhere. -/
+private theorem map_eq_smul_of_restrict_eq_smul_generalIsometry
+    {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [MeasurableSpace G] [BorelSpace G]
+    [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
+    [LocallyCompactSpace H] [SecondCountableTopology H] [T2Space H]
+    (E : G ≃ₜ* H) (μ : Measure G) (hμ : μ.IsHaarMeasure) (ν : Measure H)
+    (hν : ν.IsHaarMeasure) {U : Set H} (hU : IsOpen U) (hone : (1 : H) ∈ U) (c : ℝ≥0)
+    (hlocal : (Measure.map E μ).restrict U = c • ν.restrict U) :
+    Measure.map E μ = c • ν := by
+  have hmapHaar : Measure.IsHaarMeasure (Measure.map E μ) :=
+    E.toMulEquiv.isHaarMeasure_map μ E.continuous E.symm.continuous
+  let d : ℝ≥0 := Measure.haarScalarFactor (Measure.map E μ) ν
+  have hglobal : Measure.map E μ = d • ν :=
+    Measure.isMulLeftInvariant_eq_smul (Measure.map E μ) ν
+  have hdMeasure : (d : ℝ≥0∞) • ν.restrict U = (c : ℝ≥0∞) • ν.restrict U := by
+    have hr := congrArg (fun ρ : Measure H ↦ ρ.restrict U) hglobal
+    change (Measure.map E μ).restrict U = (d • ν).restrict U at hr
+    rw [Measure.restrict_smul] at hr
+    exact hr.symm.trans hlocal
+  obtain ⟨K, hK, honeK, hKU⟩ := exists_compact_subset hU hone
+  have hKmeas : MeasurableSet K := hK.isClosed.measurableSet
+  have hν0 : ν K ≠ 0 :=
+    (Measure.measure_pos_of_nonempty_interior ν ⟨1, honeK⟩).ne'
+  have hνtop : ν K ≠ ∞ := hK.measure_ne_top
+  have hrestrict : (ν.restrict U) K = ν K := by
+    rw [Measure.restrict_apply hKmeas, Set.inter_eq_left.mpr hKU]
+  have hdc : d = c :=
+    nnreal_eq_of_smul_eq_smul_of_apply_ne_zero_ne_top_generalIsometry
+      (ν.restrict U) K c d (by simpa only [hrestrict])
+      (by simpa only [hrestrict]) hdMeasure
+  exact hglobal.trans (by rw [hdc])
+
 end MeasureTheory.Measure
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 800000
 
 variable {m : ℕ}
 variable (U V : RationalQuadraticSpaceMatrix (m + 1))
@@ -278,7 +313,6 @@ theorem restrict_map_rationalIsometryPadicInvariantDifferentialGroupMeasure_iden
     (fun _ ↦ rfl)
     (fun g ↦ rationalIsometryPadicCayleyIdentityTarget_iff U V e p g)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The repository's glued p-adic invariant-differential SO measure
 transforms by the reciprocal p-adic norm of the canonical rational tangent
 modulus. -/
@@ -292,53 +326,26 @@ theorem map_rationalIsometryPadicInvariantDifferentialGroupMeasure
         V.padicInvariantDifferentialGroupMeasure p := by
   let E := rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv
     U V e ℚ_[p]
-  let μ := U.padicInvariantDifferentialGroupMeasure p
-  let ν := V.padicInvariantDifferentialGroupMeasure p
-  let target := padicCayleySpecialOrthogonalSubgroupInverseDomain V.pairingMatrix p
+  let μ : Measure (U.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    U.padicInvariantDifferentialGroupMeasure p
+  let ν : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
+  let target : Set (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    padicCayleySpecialOrthogonalSubgroupInverseDomain V.pairingMatrix p
   let c : ℝ≥0 := ‖algebraMap ℚ ℚ_[p]
     (rationalIsometrySkewAdjointDetScalar U V e)‖₊⁻¹
-  letI : Measure.IsHaarMeasure μ :=
-    U.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  have hmapHaar : Measure.IsHaarMeasure (Measure.map E μ) :=
-    E.toMulEquiv.isHaarMeasure_map μ E.continuous E.symm.continuous
-  letI : Measure.IsHaarMeasure (Measure.map E μ) := hmapHaar
-  letI : Measure.IsHaarMeasure ν :=
-    V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  let d : ℝ≥0 := Measure.haarScalarFactor (Measure.map E μ) ν
-  have hglobal : Measure.map E μ = d • ν :=
-    Measure.isMulLeftInvariant_eq_smul (Measure.map E μ) ν
-  have hlocal : (Measure.map E μ).restrict target = c • ν.restrict target :=
-    restrict_map_rationalIsometryPadicInvariantDifferentialGroupMeasure_identityTarget
-      U V e p
-  have hdMeasure : (d : ℝ≥0∞) • ν.restrict target =
-      (c : ℝ≥0∞) • ν.restrict target := by
-    have hr := congrArg
-      (fun ρ : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) ↦
-        ρ.restrict target) hglobal
-    change (Measure.map E μ).restrict target = (d • ν).restrict target at hr
-    rw [Measure.restrict_smul] at hr
-    exact hr.symm.trans hlocal
   have htarget : IsOpen target :=
     isOpen_padicCayleySpecialOrthogonalSubgroupInverseDomain V.pairingMatrix p
   have hone : (1 : V.specialOrthogonalMatrixGroup ℚ_[p]) ∈ target :=
     one_mem_padicCayleySpecialOrthogonalSubgroupInverseDomain V.pairingMatrix p
-  letI : LocallyCompactSpace
-      (specialFormPreservingMatrixSubgroup
-        (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
+  let : LocallyCompactSpace (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
     padicCayleySpecialOrthogonalGroup_locallyCompact
       p (m + 1) V.pairingMatrix V.form_det_ne_zero
-  obtain ⟨K, hK, honeK, hKtarget⟩ := exists_compact_subset htarget hone
-  have hKmeas : MeasurableSet K := hK.isClosed.measurableSet
-  have hν0 : ν K ≠ 0 :=
-    (Measure.measure_pos_of_nonempty_interior ν ⟨1, honeK⟩).ne'
-  have hνtop : ν K ≠ ∞ := hK.measure_ne_top
-  have hrestrict : (ν.restrict target) K = ν K := by
-    rw [Measure.restrict_apply hKmeas, Set.inter_eq_left.mpr hKtarget]
-  have hdc : d = c :=
-    Measure.nnreal_eq_of_smul_eq_smul_of_apply_ne_zero_ne_top_generalIsometry
-      (ν.restrict target) K c d (by simpa only [hrestrict])
-      (by simpa only [hrestrict]) hdMeasure
-  exact hglobal.trans (by rw [hdc])
+  exact Measure.map_eq_smul_of_restrict_eq_smul_generalIsometry E μ
+    (U.padicInvariantDifferentialGroupMeasure_isHaarMeasure p) ν
+    (V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p) htarget hone c
+    (restrict_map_rationalIsometryPadicInvariantDifferentialGroupMeasure_identityTarget
+      U V e p)
 
 end RationalQuadraticSpaceMatrix
 

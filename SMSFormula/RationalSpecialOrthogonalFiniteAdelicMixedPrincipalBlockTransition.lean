@@ -30,8 +30,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance mixedPrincipalBlockTransitionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -213,11 +211,13 @@ private theorem
   apply continuous_pi
   intro v
   by_cases hv : v.1 ∈ S
-  · simpa [finiteAdelicSpecialOrthogonalExceptionalTransitionAssemble, hv]
-      using
+  · simp only [finiteAdelicSpecialOrthogonalExceptionalTransitionAssemble, hv,
+      dite_true]
+    exact
         (continuous_apply (⟨v.1, hv⟩ : {v // v ∈ S})).comp continuous_fst
-  · simpa [finiteAdelicSpecialOrthogonalExceptionalTransitionAssemble, hv]
-      using
+  · simp only [finiteAdelicSpecialOrthogonalExceptionalTransitionAssemble, hv,
+      dite_false]
+    exact
         (continuous_apply
           (⟨v.1, Finset.mem_sdiff.mpr ⟨v.2, hv⟩⟩ :
             {v // v ∈ T \ S})).comp continuous_snd
@@ -386,13 +386,15 @@ private theorem
   apply continuous_pi
   intro v
   by_cases hv : v.1 ∈ T
-  · simpa [finiteAdelicSpecialOrthogonalIntegralTailTransitionAssemble, hv]
-      using
+  · simp only [finiteAdelicSpecialOrthogonalIntegralTailTransitionAssemble, hv,
+      dite_true]
+    exact
         (continuous_apply
           (⟨v.1, Finset.mem_sdiff.mpr ⟨hv, v.2⟩⟩ :
             {v // v ∈ T \ S})).comp continuous_fst
-  · simpa [finiteAdelicSpecialOrthogonalIntegralTailTransitionAssemble, hv]
-      using
+  · simp only [finiteAdelicSpecialOrthogonalIntegralTailTransitionAssemble, hv,
+      dite_false]
+    exact
         (continuous_apply (⟨v.1, hv⟩ : {v // v ∉ T})).comp continuous_snd
 
 /-- The integral-tail transition splitting is a homeomorphism for the

@@ -13,6 +13,8 @@ This file does not apply `Measure.withDensity`, construct a Cayley-chart
 measure, move a measure to the orthogonal group, or glue charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

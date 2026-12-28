@@ -12,9 +12,9 @@ namespace BinaryNormIdeal
 section NormFibers
 
 variable {B : Type*} [CommRing B] [IsDedekindDomain B]
-  [Module.Free ℤ B] [Module.Finite ℤ B] [CharZero B]
+  [Module.Free ℤ B] [Module.Finite ℤ B]
 
-omit [Module.Finite ℤ B] in
+omit [Module.Free ℤ B] [Module.Finite ℤ B] in
 /-- Coprime actual norms force the original ideals to be coprime. -/
 theorem ideal_isCoprime_of_absNorm_coprime {P Q : Ideal B}
     (h : (Ideal.absNorm P).Coprime (Ideal.absNorm Q)) : IsCoprime P Q := by
@@ -24,7 +24,7 @@ theorem ideal_isCoprime_of_absNorm_coprime {P Q : Ideal B}
     (Ideal.absNorm_dvd_absNorm_of_le le_sup_left)
     (Ideal.absNorm_dvd_absNorm_of_le le_sup_right)
 
-omit [Module.Finite ℤ B] in
+omit [Module.Free ℤ B] [Module.Finite ℤ B] in
 /-- The actual factors of a coprime-norm product are unique. -/
 theorem ideal_norm_coprime_product_injective (m n : ℕ) (hm : m ≠ 0)
     (hn : n ≠ 0) (hc : m.Coprime n) {P Q R S : Ideal B}
@@ -89,15 +89,17 @@ theorem card_normIdeals_mul_of_coprime (e : Module.Basis (Fin 2) ℤ B)
         Nat.card {Q : Ideal B // Ideal.absNorm Q=n} := by
   rw [← Nat.card_congr (coprimeNormIdealsEquiv e m n hm hn hc),Nat.card_prod]
 
-omit [Module.Finite ℤ B] in
+omit [Module.Free ℤ B] [Module.Finite ℤ B] in
 /-- The actual coefficient at one is the unit ideal singleton. -/
 theorem card_normIdeals_one : Nat.card {J : Ideal B // Ideal.absNorm J=1}=1 := by
   simp only [Ideal.absNorm_eq_one_iff]
   exact Nat.card_unique
 
+omit [Module.Free ℤ B] in
 /-- The all-ideal sequence has coefficient one at zero, from the zero
 ideal. It must be normalized before an arithmetic-function comparison. -/
 theorem card_normIdeals_zero : Nat.card {J : Ideal B // Ideal.absNorm J=0}=1 := by
+  have : Ring.HasFiniteQuotients B := .of_module_finite ℤ B
   simp only [Ideal.absNorm_eq_zero_iff]
   exact Nat.card_unique
 
@@ -116,7 +118,7 @@ theorem card_maximalNormIdeals_mul_of_coprime (hD : b^2-4*a*c<0)
         Ideal.absNorm J=m} *
       Nat.card {J : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) //
         Ideal.absNorm J=n} := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   exact card_normIdeals_mul_of_coprime (maximalOrderBasisOne a b c hD) m n hm hn hc
 
 end BinaryNormIdeal

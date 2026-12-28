@@ -24,8 +24,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1200000
 
 local instance horizontalGenuineBlockOpenPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -227,6 +225,7 @@ theorem isOpen_isFiniteAdelicCliffordGeneralSpinIntegralOutside
       {x : V.FiniteAdelicCliffordGeneralSpinGroup |
         V.IsFiniteAdelicCliffordGeneralSpinIntegralOutside S x} := by
   unfold IsFiniteAdelicCliffordGeneralSpinIntegralOutside
+  simp only [Set.ofPred_and]
   apply IsOpen.inter
   · have h : IsOpen
       (⋂ s, {x : V.FiniteAdelicCliffordGeneralSpinGroup |
@@ -244,7 +243,7 @@ theorem isOpen_isFiniteAdelicCliffordGeneralSpinIntegralOutside
       ((V.cliffordCoordinateBaseChangeBasis RationalFiniteAdele).repr
         (x.cliffordUnit :
           V.cliffordCoordinateBaseChangeAlgebra RationalFiniteAdele) s) ⊆ S) ↔ _
-    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
   · apply IsOpen.inter
     · have h : IsOpen
         (⋂ s, {x : V.FiniteAdelicCliffordGeneralSpinGroup |
@@ -264,7 +263,7 @@ theorem isOpen_isFiniteAdelicCliffordGeneralSpinIntegralOutside
           (((x⁻¹).cliffordUnit :
             (V.cliffordCoordinateBaseChangeAlgebra RationalFiniteAdele)ˣ) :
               V.cliffordCoordinateBaseChangeAlgebra RationalFiniteAdele) s) ⊆ S) ↔ _
-      simp only [Set.mem_iInter, Set.mem_setOf_eq]
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     · apply IsOpen.inter
       · exact (isOpen_finiteAdeleNonintegralPlaces_subset_gspin S).preimage
           (Units.continuous_val.comp
@@ -291,7 +290,7 @@ theorem isOpen_isFiniteAdelicCliffordGeneralSpinIntegralOutside
             ext x
             change (∀ i j, finiteAdeleNonintegralPlaces
               (x.matrixGroup.1.1.1 i j) ⊆ S) ↔ _
-            simp only [Set.mem_iInter, Set.mem_setOf_eq]
+            simp only [Set.mem_iInter, Set.mem_ofPred_eq]
           · have h : IsOpen
               (⋂ i, ⋂ j, {x : V.FiniteAdelicCliffordGeneralSpinGroup |
                 finiteAdeleNonintegralPlaces
@@ -307,7 +306,7 @@ theorem isOpen_isFiniteAdelicCliffordGeneralSpinIntegralOutside
             ext x
             change (∀ i j, finiteAdeleNonintegralPlaces
               ((x.matrixGroup.1.1⁻¹).1 i j) ⊆ S) ↔ _
-            simp only [Set.mem_iInter, Set.mem_setOf_eq]
+            simp only [Set.mem_iInter, Set.mem_ofPred_eq]
 
 /-- Every genuine horizontal principal block is open in the ambient intrinsic
 finite-adelic `GSpin` group. -/

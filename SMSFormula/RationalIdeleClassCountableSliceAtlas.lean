@@ -23,20 +23,20 @@ namespace RationalQuadraticSpaceMatrix
 embedding into the adele ring and its opposite. -/
 noncomputable instance rationalIdeleSecondCountableTopology :
     SecondCountableTopology RationalAdeleˣ := by
-  letI : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
+  let : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 /-- Rational ideles are locally compact in their intrinsic unit topology. -/
 noncomputable instance rationalIdeleLocallyCompactSpace :
     LocallyCompactSpace RationalAdeleˣ := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
   infer_instance
@@ -45,13 +45,13 @@ local instance : MulAction RationalAdeleˣ RationalAdeleˣ :=
   Monoid.toMulAction RationalAdeleˣ
 
 local instance : MulAction rationalIdeleDiagonalSubgroup RationalAdeleˣ :=
-  Subgroup.instMulAction
+  inferInstance
 
 /-- The rational diagonal is countable because it is the image of the
 countable group of rational units. -/
 theorem rationalIdeleDiagonalSubgroup_countable :
     Countable rationalIdeleDiagonalSubgroup := by
-  letI : Countable ℚˣ :=
+  let : Countable ℚˣ :=
     Function.Injective.countable (f := fun q : ℚˣ ↦ (q : ℚ)) Units.val_injective
   let diagonalLift : ℚˣ → rationalIdeleDiagonalSubgroup :=
     fun q ↦
@@ -109,7 +109,7 @@ theorem mem_rationalIdeleClassLocalBase (y : RationalIdeleClassGroup) :
     (rationalIdeleClassLocalChart y).map_source
       (rationalIdeleClassLocalChart_spec y).1
   rw [← rationalIdeleClassLocalChart_spec y |>.2] at hsource
-  simpa using hsource
+  simpa [rationalIdeleClassLocalBase] using hsource
 
 /-- The continuous inverse section over a chosen local base. -/
 noncomputable def rationalIdeleClassLocalSection
@@ -117,7 +117,7 @@ noncomputable def rationalIdeleClassLocalSection
     C(rationalIdeleClassLocalBase y, RationalAdeleˣ) where
   toFun z := (rationalIdeleClassLocalChart y).symm z
   continuous_toFun :=
-    continuousOn_iff_continuous_restrict.mp
+    continuousOn_iff_continuous_domRestrict.mp
       (rationalIdeleClassLocalChart y).continuousOn_symm
 
 theorem rationalIdeleClassQuotientMap_localSection
@@ -141,7 +141,7 @@ theorem range_rationalIdeleClassLocalSection (y : RationalIdeleClassGroup) :
 private theorem exists_countable_rationalIdeleClassSliceCenters :
     ∃ k : ℕ → RationalIdeleClassGroup,
       ⋃ m, rationalIdeleClassLocalBase (k m) = Set.univ := by
-  letI : Nonempty RationalIdeleClassGroup :=
+  let : Nonempty RationalIdeleClassGroup :=
     ⟨rationalIdeleClassQuotientMap 1⟩
   obtain ⟨k, hk⟩ := eq_open_union_nat
     (fun y : RationalIdeleClassGroup ↦ rationalIdeleClassLocalBase y)

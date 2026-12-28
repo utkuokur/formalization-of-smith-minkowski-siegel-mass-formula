@@ -215,12 +215,12 @@ theorem cliffordCoordinateBaseChange_eq_of_real_finite_maps_eq
     have h := congrArg (fun z =>
       (V.cliffordCoordinateBaseChangeBasis ℝ).repr z s) hreal
     simpa [V.cliffordCoordinateBaseChangeBasis_repr_map,
-      fullAdelicCliffordGeneralSpinRealAlgHom] using h
+      fullAdelicCliffordGeneralSpinRealAlgHom] using! h
   · have h := congrArg (fun z =>
       (V.cliffordCoordinateBaseChangeBasis RationalFiniteAdele).repr z s)
         hfinite
     simpa [V.cliffordCoordinateBaseChangeBasis_repr_map,
-      fullAdelicCliffordGeneralSpinFiniteAlgHom] using h
+      fullAdelicCliffordGeneralSpinFiniteAlgHom] using! h
 
 theorem isCliffordGeneralSpinClosedCoordinate_realFinite
     (x : V.RealCliffordGeneralSpinGroup ×

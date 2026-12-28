@@ -14,9 +14,10 @@ The signed comparison retains the determinant of the resulting finite
 reindexing.  Only its absolute value is discarded.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
-set_option maxRecDepth 2000
 
 open scoped Matrix BigOperators
 open PositiveDefiniteIntegralLattice
@@ -533,7 +534,8 @@ theorem skewAdjointFormElementaryRealBasis_det_congruenceTransported
   rw [hA, hB] at h
   rw [skewAdjointFormElementaryRationalBasis_det_congruenceTransported]
     at h
-  simpa only [map_pow, Rat.cast_ofNat, Rat.cast_natCast] using h
+  simp only [map_pow, eq_ratCast] at h
+  exact h
 
 /-- The source strict-pair reindexing followed by the literal target tangent
 dimension cast used in the retained real congruence determinant. -/
@@ -567,26 +569,10 @@ theorem
     skewAdjointFormElementaryRealFinBasis_eq_reindex]
   apply DFunLike.ext _ _
   intro j
-  rw [Module.Basis.map_apply]
-  let E := (skewAdjointRealCongruenceContinuousLinearEquiv F W).toLinearEquiv
-  let b := skewAdjointFormElementaryRealBasis F hF hdet
-  let e := skewAdjointFormElementaryIndexEquiv F hF hdet
-  let c := Fin.castOrderIso
-    (finrank_skewAdjoint_eq_of_real_linearEquiv F
-      (skewAdjointCongruenceForm F W)
-      (skewAdjointRealCongruenceContinuousLinearEquiv F W))
-  let C := skewAdjointRealCongruenceTransportedFormElementaryRealBasis
-    F hF hdet W
-  change E (((b.reindex e).reindex c) j) =
-    (C.reindex (e.trans c)) j
-  rw [C.reindex_apply (e.trans c) j]
-  change E (((b.reindex e).reindex c) j) = E (b ((e.trans c).symm j))
-  congr 1
-  calc
-    ((b.reindex e).reindex c) j =
-        (b.reindex e) (c.symm j) := Module.Basis.reindex_apply _ _ _
-    _ = b (e.symm (c.symm j)) := Module.Basis.reindex_apply _ _ _
-    _ = b ((e.trans c).symm j) := rfl
+  rw [Module.Basis.map_apply, Module.Basis.reindex_apply, Module.Basis.reindex_apply,
+    Module.Basis.reindex_apply, skewAdjointRealCongruenceTransportedFormElementaryRealBasis,
+    Module.Basis.map_apply, skewAdjointRealCongruenceSourceElementaryIndexEquiv,
+    Equiv.symm_trans_apply]
 
 /-- The signed permutation determinant comparing the independently selected
 target form-elementary reindexing with the source reindexing followed by the
@@ -651,18 +637,17 @@ theorem skewAdjointRealCongruenceFormElementaryDetScalar_eq_reindex_mul_det_pow
   have hBC : B.det C' =
       (((W : Matrix (Fin n) (Fin n) ℚ).det : ℚ) : ℝ) ^ (n - 1) := by
     rw [show B.det C' = D.det C by
-      exact Module.Basis.det_reindex_reindex _ _ _]
+      with_reducible exact Module.Basis.det_reindex_reindex D C eS]
     exact skewAdjointFormElementaryRealBasis_det_congruenceTransported
       F hF hdet W
-  rw [skewAdjointRealCongruenceFormElementaryDetScalar,
-    skewAdjointFormElementaryRealFinBasis_eq_reindex,
-    skewAdjointRealCongruenceTransportedFormElementaryFinBasis_eq_reindex]
-  change A.det C' = _
-  calc
-    A.det C' = A.det B * B.det C' := hABC.symm
-    _ = skewAdjointRealCongruenceElementaryReindexDetScalar F hF hdet W *
-        (((W : Matrix (Fin n) (Fin n) ℚ).det : ℚ) : ℝ) ^
-          (n - 1) := by rw [hBC]; rfl
+  -- After the rewrites both sides differ only by the `let` names and the two spellings
+  -- `↥L`/`↥L.toSubmodule` of the carrier: the closing `rfl` of `rw` (reducible transparency)
+  -- accepts this, while `change` (default transparency) unfolds the bases.
+  have hlhs : skewAdjointRealCongruenceFormElementaryDetScalar F hF hdet W = A.det C' := by
+    rw [skewAdjointRealCongruenceFormElementaryDetScalar,
+      skewAdjointFormElementaryRealFinBasis_eq_reindex,
+      skewAdjointRealCongruenceTransportedFormElementaryFinBasis_eq_reindex]
+  rw [hlhs, ← hABC, hBC, skewAdjointRealCongruenceElementaryReindexDetScalar]
 
 /-- The real rational-congruence elementary residual has absolute value
 `|det W|^(n-1)`; the independent finite reindexings remove only a sign. -/

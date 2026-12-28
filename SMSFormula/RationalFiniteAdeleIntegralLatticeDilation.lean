@@ -209,6 +209,7 @@ noncomputable def residueEquivIntegralFiniteAdeleModDilation
 theorem integralFiniteAdeleNatDilation_range_index
     (m : ℕ) (hm : m ≠ 0) :
     (integralFiniteAdeleNatDilation m).range.index = m := by
+  rw [AddSubgroup.index]
   simpa using Nat.card_congr
     (residueEquivIntegralFiniteAdeleModDilation m hm).symm.toEquiv
 
@@ -245,7 +246,7 @@ noncomputable instance integralFiniteAdeleAddHaarMeasure_isProbability :
 
 local instance integralFiniteAdeleAddHaarMeasure_isAddLeftInvariant :
     Measure.IsAddLeftInvariant integralFiniteAdeleAddHaarMeasure := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   exact Measure.IsAddLeftInvariant.comap
     (G := IntegralFiniteAdele)
@@ -307,7 +308,7 @@ theorem integralFiniteAdeleAddHaarMeasure_natDilation_range
         ((integralFiniteAdeleNatDilation m).range :
           Set IntegralFiniteAdele) =
       (m : ℝ≥0∞)⁻¹ := by
-  letI : (integralFiniteAdeleNatDilation m).range.FiniteIndex :=
+  let : (integralFiniteAdeleNatDilation m).range.FiniteIndex :=
     ⟨by rw [integralFiniteAdeleNatDilation_range_index m hm]; exact hm⟩
   have hindex := AddSubgroup.index_mul_measure
     (integralFiniteAdeleNatDilation m).range

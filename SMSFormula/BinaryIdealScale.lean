@@ -26,7 +26,7 @@ noncomputable def fractionRationalMap (hD : b^2-4*a*c < 0) :
 lemma fractionRationalMap_algebraMap (hD : b^2-4*a*c < 0) (z : CoefficientOrder a b c) :
     fractionRationalMap a b c hD (algebraMap _ (FractionRing (CoefficientOrder a b c)) z)=
       rationalMap a b c z := by
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   unfold fractionRationalMap
   exact IsFractionRing.lift_algebraMap _ z
 
@@ -43,7 +43,7 @@ lemma fractionNorm_algebraMap (hD : b^2-4*a*c < 0) (z : CoefficientOrder a b c) 
 
 lemma fractionNorm_pos (hD : b^2-4*a*c < 0)
     (z : FractionRing (CoefficientOrder a b c)) (hz : z ≠ 0) : 0 < fractionNorm a b c hD z := by
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   let w := fractionRationalMap a b c hD z
   have hw : w ≠ 0 := by simpa only [map_zero] using (fractionRationalMap a b c hD).injective.ne hz
   have hneg : (b : ℚ)^2-4*(a : ℚ)*(c : ℚ)<0 := by exact_mod_cast hD
@@ -83,7 +83,7 @@ lemma fractionRationalMap_conjugation (hD : b^2-4*a*c < 0)
     (z : FractionRing (CoefficientOrder a b c)) :
     fractionRationalMap a b c hD (fractionConjugation a b c z)=
       star (fractionRationalMap a b c hD z) := by
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   have hh : (fractionRationalMap a b c hD).comp (fractionConjugation a b c).toRingHom =
       (starRingAut : QuadraticAlgebra ℚ (-(a : ℚ)*(c : ℚ)) (b : ℚ) ≃+*
         QuadraticAlgebra ℚ (-(a : ℚ)*(c : ℚ)) (b : ℚ)).toRingHom.comp
@@ -100,7 +100,7 @@ lemma fractionRationalMap_conjugation (hD : b^2-4*a*c < 0)
 lemma fraction_mul_conjugation (hD : b^2-4*a*c < 0)
     (z : FractionRing (CoefficientOrder a b c)) :
     z*fractionConjugation a b c z=(fractionNorm a b c hD z : FractionRing (CoefficientOrder a b c)) := by
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   apply (fractionRationalMap a b c hD).injective
   rw [map_mul,fractionRationalMap_conjugation,map_ratCast]
   exact (QuadraticAlgebra.algebraMap_norm_eq_mul_star (fractionRationalMap a b c hD z)).symm
@@ -110,7 +110,7 @@ theorem rat_mem_fractional_one_iff (hD : b^2-4*a*c < 0) (q : ℚ) :
     (q : FractionRing (CoefficientOrder a b c)) ∈
       (1 : FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) ↔
       ∃ n : ℤ, (n : ℚ)=q := by
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   rw [FractionalIdeal.mem_one_iff]
   constructor
   · rintro ⟨z,hz⟩
@@ -126,7 +126,7 @@ theorem rat_mem_fractional_one_iff (hD : b^2-4*a*c < 0) (q : ℚ) :
 rational coefficient embedding. No global inference rule is added. -/
 theorem fractionField_charZero (hD : b^2-4*a*c < 0) :
     CharZero (FractionRing (CoefficientOrder a b c)) := by
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   exact charZero_of_inj_zero (fun n hn => by
     have hh := congrArg (fractionRationalMap a b c hD) hn
     rw [map_natCast,map_zero] at hh
@@ -138,8 +138,8 @@ theorem fractionField_charZero (hD : b^2-4*a*c < 0) :
 theorem rat_eq_one_of_spanSingleton_eq_one (hD : b^2-4*a*c < 0) (q : ℚ) (hq : 0<q)
     (h : FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰
       (q : FractionRing (CoefficientOrder a b c))=1) : q=1 := by
-  letI := rationalField a b c hD
-  letI := fractionField_charZero a b c hD
+  let := rationalField a b c hD
+  let := fractionField_charZero a b c hD
   have hqmem : (q : FractionRing (CoefficientOrder a b c)) ∈
       (1 : FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) := by
     rw [← h]
@@ -175,11 +175,10 @@ theorem rat_eq_of_spanSingleton_eq (hD : b^2-4*a*c < 0) (r s : ℚ)
         (r : FractionRing (CoefficientOrder a b c))=
       FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰
         (s : FractionRing (CoefficientOrder a b c))) : r=s := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   have hscale : FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰
       ((r/s : ℚ) : FractionRing (CoefficientOrder a b c))=1 := by
-    rw [Rat.cast_div,div_eq_mul_inv,← FractionalIdeal.spanSingleton_mul_spanSingleton,h,
-      FractionalIdeal.spanSingleton_mul_spanSingleton,mul_inv_cancel₀, FractionalIdeal.spanSingleton_one]
+    rw [Rat.cast_div,div_eq_mul_inv,map_mul,h,← map_mul,mul_inv_cancel₀,map_one]
     exact_mod_cast (ne_of_gt hs)
   have hh := rat_eq_one_of_spanSingleton_eq_one a b c hD (r/s) (div_pos hr hs) hscale
   exact (div_eq_one_iff_eq (ne_of_gt hs)).mp hh
@@ -200,7 +199,7 @@ lemma fractionalConjugation_spanSingleton (z : FractionRing (CoefficientOrder a 
 lemma fractionConjugation_involutive (hD : b^2-4*a*c < 0) :
     Function.Involutive (fractionConjugation a b c) := by
   intro z
-  letI := rationalField a b c hD
+  let := rationalField a b c hD
   apply (fractionRationalMap a b c hD).injective
   rw [fractionRationalMap_conjugation,fractionRationalMap_conjugation,star_star]
 
@@ -209,9 +208,9 @@ lemma mem_fractionalConjugation_iff (hD : b^2-4*a*c < 0)
     (x : FractionRing (CoefficientOrder a b c)) :
     x ∈ fractionalConjugation a b c I ↔ fractionConjugation a b c x ∈ I := by
   let e : CoefficientOrder a b c ≃+* CoefficientOrder a b c := starRingAut
-  letI : RingHomInvPair (e : CoefficientOrder a b c →+* CoefficientOrder a b c)
+  let : RingHomInvPair (e : CoefficientOrder a b c →+* CoefficientOrder a b c)
       (e.symm : CoefficientOrder a b c →+* CoefficientOrder a b c) := RingHomInvPair.of_ringEquiv e
-  letI : RingHomInvPair (e.symm : CoefficientOrder a b c →+* CoefficientOrder a b c)
+  let : RingHomInvPair (e.symm : CoefficientOrder a b c →+* CoefficientOrder a b c)
       (e : CoefficientOrder a b c →+* CoefficientOrder a b c) := RingHomInvPair.of_ringEquiv e.symm
   change x ∈ Submodule.map
     (IsFractionRing.semilinearEquivOfRingEquiv (FractionRing (CoefficientOrder a b c))
@@ -276,14 +275,14 @@ theorem norm_scale_of_fractional_product (hD : b^2-4*a*c < 0)
     (gamma : FractionRing (CoefficientOrder a b c)) (hgamma : gamma ≠ 0)
     (hprod : I1*I2=FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰ gamma*I3) :
     fractionNorm a b c hD gamma*A3=A1*A2 := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   have hp : FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰
         ((A1*A2 : ℚ) : FractionRing (CoefficientOrder a b c))=
       FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰
         ((fractionNorm a b c hD gamma*A3 : ℚ) : FractionRing (CoefficientOrder a b c)) := by
     calc
       _ = (I1*fractionalConjugation a b c I1)*(I2*fractionalConjugation a b c I2) := by
-        rw [h1,h2,FractionalIdeal.spanSingleton_mul_spanSingleton,Rat.cast_mul]
+        rw [h1,h2,← map_mul,Rat.cast_mul]
       _ = (I1*I2)*fractionalConjugation a b c (I1*I2) := by rw [map_mul]; ring
       _ = (FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰ gamma*I3)*
           fractionalConjugation a b c (FractionalIdeal.spanSingleton (CoefficientOrder a b c)⁰ gamma*I3) := by rw [hprod]
@@ -292,8 +291,7 @@ theorem norm_scale_of_fractional_product (hD : b^2-4*a*c < 0)
           (I3*fractionalConjugation a b c I3) := by
         rw [map_mul,fractionalConjugation_spanSingleton]; ring
       _ = _ := by
-        rw [FractionalIdeal.spanSingleton_mul_spanSingleton,fraction_mul_conjugation a b c hD,h3,
-          FractionalIdeal.spanSingleton_mul_spanSingleton,Rat.cast_mul]
+        rw [← map_mul,fraction_mul_conjugation a b c hD,h3,← map_mul,Rat.cast_mul]
   exact (rat_eq_of_spanSingleton_eq a b c hD _ _ (mul_pos hA1 hA2)
     (mul_pos (fractionNorm_pos a b c hD gamma hgamma) hA3) hp).symm
 
@@ -335,7 +333,7 @@ theorem binaryFractionalNormIdeal_mul_fractionalConjugation (K : PositiveDefinit
       FractionalIdeal.spanSingleton (DiscriminantOrder K.binaryPrimitiveDiscriminant)⁰
         (((K.pairingMatrix 0 0/(K.binaryContent : ℤ) : ℤ) :
           FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   have hneg := discriminantOrder_coefficients K.binaryPrimitiveDiscriminant K.binaryPrimitiveDiscriminant_mod_four
   have hn : (K.binaryPrimitiveDiscriminant%2)^2-
       4*1*(((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)<0 := by
@@ -392,8 +390,8 @@ theorem binaryFractionNorm_mul_leading_eq_of_ideal_product
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryFractionNorm gamma*(M.pairingMatrix 0 0/(M.binaryContent : ℤ) : ℤ)=
       (K.pairingMatrix 0 0/(K.binaryContent : ℤ) : ℤ)*(L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := fractionField_charZero 1 (K.binaryPrimitiveDiscriminant%2)
+  let := K.binaryDiscriminantOrder_isDomain
+  let := fractionField_charZero 1 (K.binaryPrimitiveDiscriminant%2)
     (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)
     K.binaryDiscriminantOrder_discriminant_neg
   have hc (N : PositiveDefiniteIntegralLattice 2) : (0 : ℚ)<(N.pairingMatrix 0 0/(N.binaryContent : ℤ) : ℤ) := by
@@ -429,7 +427,7 @@ theorem exists_binaryIdealProduct_scaling_of_class_mul
         (binaryFractionalNormIdealUnitAt M K.binaryPrimitiveDiscriminant hM : K.BinaryDiscriminantFractionalIdeals) ∧
       K.binaryFractionNorm gamma.val*(M.pairingMatrix 0 0/(M.binaryContent : ℤ) : ℤ)=
         (K.pairingMatrix 0 0/(K.binaryContent : ℤ) : ℤ)*(L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   let O := DiscriminantOrder K.binaryPrimitiveDiscriminant
   let F := FractionRing O
   let I := binaryFractionalNormIdealUnitAt K K.binaryPrimitiveDiscriminant rfl
@@ -470,7 +468,7 @@ theorem exists_binaryIdealProduct_realization (K L : PositiveDefiniteIntegralLat
           (binaryFractionalNormIdealUnitAt M K.binaryPrimitiveDiscriminant hM : K.BinaryDiscriminantFractionalIdeals) ∧
         K.binaryFractionNorm gamma.val*(M.pairingMatrix 0 0/(M.binaryContent : ℤ) : ℤ)=
           (K.pairingMatrix 0 0/(K.binaryContent : ℤ) : ℤ)*(L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨M,hg,hM,hclass⟩ := K.exists_lattice_of_binaryIdealClass
     (binaryIdealClassAt K K.binaryPrimitiveDiscriminant rfl*
       binaryIdealClassAt L K.binaryPrimitiveDiscriminant hL)

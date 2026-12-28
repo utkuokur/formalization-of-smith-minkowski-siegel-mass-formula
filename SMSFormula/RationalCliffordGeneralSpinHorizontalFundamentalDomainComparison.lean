@@ -211,8 +211,9 @@ theorem horizontalRawSOFiberHaarBoundMeasure_eq_smul_horizontalQuotientMeasure
   have hmap := congrArg
     (Measure.map V.fullAdelicCliffordGeneralSpinLeftQuotientMap) hrestrict
   rw [V.map_fullAdelicCliffordGeneralSpinLeftQuotientMap_fundamentalSectionLift μ,
-    Measure.map_smul] at hmap
+    Measure.map_smul _
+      V.fullAdelicCliffordGeneralSpinLeftQuotientMap_measurable.aemeasurable] at hmap
   rw [V.fullAdelicCliffordGeneralSpinHorizontalMeasurableWeilData_quotientMeasure_eq_fundamentalDomain]
-  simpa only [leftQuotientFundamentalDomainMeasure_eq_map_restrict] using hmap
+  exact hmap
 
 end PositiveDefiniteIntegralLattice

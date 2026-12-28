@@ -19,6 +19,8 @@ themselves), and the chart density `‖2‖^d` together with the explicit elemen
 determinants computes both masses.  Nothing is chosen: the ball radius is existential.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Topology PositiveDefiniteIntegralLattice Set Matrix Metric Filter
@@ -484,7 +486,6 @@ theorem diagonalBlockLocalConstant_mul :
   unfold diagonalBlockLocalConstant
   field_simp
 
-set_option synthInstance.maxHeartbeats 400000 in
 /-- The local block measure identity at a prime `p`:
 `Φ_p(μ_T ⊗ μ_T) = ‖κ‖_p μ_U`. -/
 theorem map_diagonalBlock_padicChartGluedMeasure :
@@ -516,55 +517,55 @@ theorem map_diagonalBlock_padicChartGluedMeasure :
         (T.ternaryCayleyPoint hT hδ ℚ_[p] '' closedBall 0 (min ρT ρU / 2)) := by
     rw [hEK, preimage_image_eq _ (T.diagonalBlockSpinGroupContinuousMulEquiv hT hδ ℚ_[p]).injective]
   -- Haar structure
-  haveI := T.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
-  haveI := (UU).padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
-  haveI hprod : ((T.padicCliffordSpinCandidateChartGluedMeasure p).prod
+  have := T.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
+  have := (UU).padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
+  have hprod : ((T.padicCliffordSpinCandidateChartGluedMeasure p).prod
       (T.padicCliffordSpinCandidateChartGluedMeasure p)).IsHaarMeasure := inferInstance
-  haveI : (Measure.map (T.diagonalBlockSpinGroupContinuousMulEquiv hT hδ ℚ_[p])
+  have : (Measure.map (T.diagonalBlockSpinGroupContinuousMulEquiv hT hδ ℚ_[p])
       ((T.padicCliffordSpinCandidateChartGluedMeasure p).prod
         (T.padicCliffordSpinCandidateChartGluedMeasure p))).IsHaarMeasure :=
     ContinuousMulEquiv.isHaarMeasure_map _ (T.diagonalBlockSpinGroupContinuousMulEquiv hT hδ ℚ_[p])
   have hκ0 : (‖algebraMap ℚ ℚ_[p] (T.diagonalBlockLocalConstant hδ)‖₊ : ℝ≥0∞) ≠ 0 := by
-    rw [ENNReal.coe_ne_zero, nnnorm_ne_zero_iff, map_ne_zero]
+    rw [ENNReal.coe_ne_zero, nnNorm_ne_zero_iff, map_ne_zero]
     exact T.diagonalBlockLocalConstant_ne_zero hδ
-  haveI : ((‖algebraMap ℚ ℚ_[p] (T.diagonalBlockLocalConstant hδ)‖₊ : ℝ≥0∞) •
+  have : ((‖algebraMap ℚ ℚ_[p] (T.diagonalBlockLocalConstant hδ)‖₊ : ℝ≥0∞) •
       (UU).padicCliffordSpinCandidateChartGluedMeasure p).IsHaarMeasure :=
     Measure.IsHaarMeasure.smul _ hκ0 ENNReal.coe_ne_top
   -- the ball mass
-  letI : MeasurableSpace ℚ_[p] := borel _
-  haveI : BorelSpace ℚ_[p] := ⟨rfl⟩
+  let : MeasurableSpace ℚ_[p] := borel _
+  have : BorelSpace ℚ_[p] := ⟨rfl⟩
   have hm0 : Padic.unitHaar p (Fin 3) (closedBall 0 (min ρT ρU / 2)) ≠ 0 :=
     ((IsUltrametricDist.isOpen_closedBall (0 : Fin 3 → ℚ_[p]) hρ0.ne').measure_ne_zero _
       ⟨0, mem_closedBall_self hρ0.le⟩)
   have hmt : Padic.unitHaar p (Fin 3) (closedBall 0 (min ρT ρU / 2)) ≠ ⊤ :=
     (isCompact_closedBall _ _).measure_lt_top.ne
   have h2 : (‖(2 : ℚ_[p])‖₊ : ℝ≥0∞) ≠ 0 := by
-    rw [ENNReal.coe_ne_zero, nnnorm_ne_zero_iff]
+    rw [ENNReal.coe_ne_zero, nnNorm_ne_zero_iff]
     exact two_ne_zero
   have heU : (‖algebraMap ℚ ℚ_[p] (skewAdjointFixedFormElementaryDetScalar (UU).pairingMatrix (UU).form_symm
       (UU).form_det_ne_zero)‖₊ : ℝ≥0∞) ≠ 0 := by
-    rw [ENNReal.coe_ne_zero, nnnorm_ne_zero_iff, map_ne_zero]
+    rw [ENNReal.coe_ne_zero, nnNorm_ne_zero_iff, map_ne_zero]
     exact skewAdjointFixedFormElementaryDetScalar_ne_zero _ _ _
   have hd : (‖algebraMap ℚ ℚ_[p] (-(8 * (f 0 * f 1 * f 2) ^ 5))‖₊ : ℝ≥0∞) ≠ 0 := by
-    rw [ENNReal.coe_ne_zero, nnnorm_ne_zero_iff, map_ne_zero]
+    rw [ENNReal.coe_ne_zero, nnNorm_ne_zero_iff, map_ne_zero]
     exact neg_ne_zero.2 (mul_ne_zero (by norm_num) (pow_ne_zero _ hδ))
   refine Measure.eq_of_isHaarMeasure_of_apply_eq _ _
     (E := (fun w : (Fin 3 → ℚ_[p]) × (Fin 3 → ℚ_[p]) ↦ T.blockCayleyPoint hT hδ ℚ_[p] w.1 w.2) ''
       closedBall 0 (min ρT ρU / 2)) ?_ ?_ ?_
-  · rw [Measure.smul_apply, hE, smul_eq_mul]
+  · rw [smul_apply, hE, smul_eq_mul]
     exact mul_ne_zero hκ0 (mul_ne_zero (pow_ne_zero _ h2) (mul_ne_zero heU (mul_ne_zero hd (mul_ne_zero hm0 hm0))))
-  · rw [Measure.smul_apply, hE, smul_eq_mul]
+  · rw [smul_apply, hE, smul_eq_mul]
     exact ENNReal.mul_ne_top ENNReal.coe_ne_top (ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.coe_ne_top)
       (ENNReal.mul_ne_top ENNReal.coe_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top (ENNReal.mul_ne_top hmt hmt))))
   · rw [Measure.map_apply (map_continuous (T.diagonalBlockSpinGroupContinuousMulEquiv hT hδ ℚ_[p])).measurable hEm, hpre,
-      Measure.prod_prod, hK, Measure.smul_apply, hE, smul_eq_mul]
+      Measure.prod_prod, hK, smul_apply, hE, smul_eq_mul]
     have key : ‖algebraMap ℚ ℚ_[p] (T.diagonalBlockLocalConstant hδ)‖₊ *
           ‖algebraMap ℚ ℚ_[p] (skewAdjointFixedFormElementaryDetScalar (UU).pairingMatrix (UU).form_symm
             (UU).form_det_ne_zero)‖₊ * ‖algebraMap ℚ ℚ_[p] (-(8 * (f 0 * f 1 * f 2) ^ 5))‖₊ =
         ‖algebraMap ℚ ℚ_[p] (skewAdjointFixedFormElementaryDetScalar T.pairingMatrix T.form_symm
             T.form_det_ne_zero)‖₊ ^ 2 * ‖algebraMap ℚ ℚ_[p] (8 * (f 0 * f 1 * f 2) ^ 2)‖₊ ^ 2 := by
-      rw [← nnnorm_mul, ← nnnorm_mul, ← map_mul, ← map_mul, T.diagonalBlockLocalConstant_mul hδ, map_neg,
-        nnnorm_neg, map_mul, nnnorm_mul, map_pow, map_pow, nnnorm_pow, nnnorm_pow]
+      rw [← nnNorm_mul, ← nnNorm_mul, ← map_mul, ← map_mul, T.diagonalBlockLocalConstant_mul hδ, map_neg,
+        nnNorm_neg, map_mul, nnNorm_mul, map_pow, map_pow, nnNorm_pow, nnNorm_pow]
     have key' : (‖algebraMap ℚ ℚ_[p] (T.diagonalBlockLocalConstant hδ)‖₊ : ℝ≥0∞) *
           ‖algebraMap ℚ ℚ_[p] (skewAdjointFixedFormElementaryDetScalar (UU).pairingMatrix (UU).form_symm
             (UU).form_det_ne_zero)‖₊ * ‖algebraMap ℚ ℚ_[p] (-(8 * (f 0 * f 1 * f 2) ^ 5))‖₊ =

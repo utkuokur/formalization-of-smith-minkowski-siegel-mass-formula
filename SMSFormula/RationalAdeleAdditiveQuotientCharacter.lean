@@ -42,8 +42,10 @@ theorem rationalAdeleScaledFourierChar_apply (t : ℚ) (a : RationalAdele) :
   rfl
 
 theorem continuous_rationalAdeleScaledFourierChar (t : ℚ) :
-    Continuous (rationalAdeleScaledFourierChar t) :=
-  continuous_rationalAdeleFourierChar.comp
+    Continuous (rationalAdeleScaledFourierChar t) := by
+  change Continuous fun a : RationalAdele =>
+    rationalAdeleFourierChar (algebraMap ℚ RationalAdele t * a)
+  exact continuous_rationalAdeleFourierChar.comp
     (continuous_const.mul continuous_id)
 
 /-- Every rational-frequency character is trivial on the rational diagonal. -/
@@ -88,7 +90,6 @@ noncomputable def rationalAdeleHalfFrequencyWitness (t : ℚ) : RationalAdele :=
   (rationalInfiniteAdeleContinuousAddEquivReal.symm
       (1 / (2 * (t : ℝ))), 0)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The explicit half-frequency witness has nontrivial global phase at every
 nonzero rational frequency. -/
 theorem rationalAdeleScaledFourierChar_halfFrequencyWitness_ne_one
@@ -168,7 +169,7 @@ theorem integral_rationalAdeleModRationalFourierChar
           simp [rationalAdeleScaledFourierChar_apply]
     rw [hfun, integral_const]
     simp
-  · rw [if_neg ht]
+  · rw [ite_eq_right ht]
     let chi := rationalAdeleModRationalFourierChar t
     let y := rationalAdeleModRationalQuotientMap
       (rationalAdeleHalfFrequencyWitness t)

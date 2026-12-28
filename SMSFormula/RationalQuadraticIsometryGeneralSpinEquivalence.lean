@@ -169,7 +169,7 @@ def ambientToBlockGeneralSpinIntrinsicPoint
             z.cliffordUnit := by
         apply Units.ext
         exact hunit
-      simpa only [map_inv, Units.coe_map] using
+      simpa only [map_inv, Units.coe_map] using!
         congrArg Units.val (congrArg Inv.inv hunitU)
     have hbvec :
         (P.blockSpace hx).cliffordCoordinateBaseChangeVector A i =

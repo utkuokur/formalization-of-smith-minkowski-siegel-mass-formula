@@ -13,6 +13,8 @@ define an exceptional-prime set, compare integral coordinate lattices, or
 transport a measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix

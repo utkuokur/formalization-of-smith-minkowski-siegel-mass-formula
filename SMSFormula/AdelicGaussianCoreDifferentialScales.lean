@@ -28,7 +28,6 @@ noncomputable local instance polarShellDiffTargetBorelSpaceK
     BorelSpace (V.anisotropicRationalAmbientShell x RationalAdele) :=
   ⟨rfl⟩
 
-set_option maxHeartbeats 3200000 in
 /-- Ratio-parametric form of `ratio_mul_representedNormTheta_mul_differentialScales_eq_core`:
 `ρ · Θ_a(φ) · (t_W · b_W) · τ_V = (t_V · b_V) · τ_W · (ρ · ∫⁻_{X_a} φ dM_native)`. -/
 theorem ratio_mul_representedNormTheta_mul_differentialScales_eq_of_ratio
@@ -108,7 +107,6 @@ theorem ratio_mul_representedNormTheta_mul_differentialScales_eq_of_ratio
     (RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData.spinTamagawaNumberENNReal_ne_top_of_integralLattice
       A (by omega) _)
 
-set_option maxHeartbeats 3200000 in
 /-- The idele-free one-shell identity: the periodization scalars are `h = a · t · b` with the
 global idele-class conversion `a` common to both ranks, so it cancels, leaving
 `r_a · Θ_a · (t_W · b_W) · τ_V = (t_V · b_V) · τ_W · ofReal(Re d_Φ(a))`

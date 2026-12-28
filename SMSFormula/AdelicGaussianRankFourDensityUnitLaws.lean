@@ -107,7 +107,7 @@ theorem rankFourFiniteDensity_unit_localRestriction (P : Finset ℕ) (e : ℕ �
         (localRestrictionSet P e R)).val =
       (((∏ p ∈ P, gR p) / ∏ p ∈ P, gF p).toReal : ℂ) *
         ((∏' p : Nat.Primes, L.localResidueDensity M p : ℝ) : ℂ) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   unfold rankFourFiniteDensity
   simp_rw [finiteTubeMass_finiteSectionAverage_unit L b a _ _ x₀ hx₀]
@@ -172,7 +172,6 @@ theorem realQuadraticFormValue_intVector_eq_realScalar (L : PositiveDefiniteInte
   rw [rationalInfiniteAdeleContinuousAddEquivReal_algebraMap, L.nativeRationalQuadraticForm_intVector z]
   simp
 
-set_option maxHeartbeats 1600000 in
 /-- The rank-four shell identity at an integral representative: in every lattice rank at least four,
 `Θ_b(ψ) · τ(Spin_L) = τ(Spin_{L_W}) · ofReal(D⁴_z(ψ))` for every nonnegative core test `ψ`. -/
 theorem exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_rankFour
@@ -208,7 +207,7 @@ theorem exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_r
   have hDloc : (rankFourDensityAt L (by omega : 3 ≤ s + 2) hw z hz0).HasLocalRestrictionLaw
       (L.quadForm z) := by
     intro Pr e R hPr gF gR hgF0 hgFt hloc hFne
-    haveI : NeZero (localRestrictionLevel Pr e) :=
+    have : NeZero (localRestrictionLevel Pr e) :=
       ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hPr p hp).1⟩
     rw [rankFourDensityAt_apply, rankFourDensityAt_apply,
       rankFourFiniteDensity_unit_localRestriction L (by omega) hz0 _ _ hx₀ Pr e R hPr gF gR hgF0 hgFt

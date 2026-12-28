@@ -38,7 +38,7 @@ theorem finitePolarDualLatticeIndicator_zero (L : PositiveDefiniteIntegralLattic
   refine RationalQuadraticSpaceMatrix.finitePolarDualLatticeIndicator_of_mem _ ?_
   rw [RationalQuadraticSpaceMatrix.mem_finitePolarDualLattice_iff, Matrix.mulVec_zero]
   intro i
-  simpa using Subring.zero_mem integralFiniteAdeleSubring
+  simp
 
 /-- The origin value of the Weyl transform of the standard test. -/
 theorem weylStandardTestENNReal_zero (L : PositiveDefiniteIntegralLattice n) {a : ℝ} (ha : 0 < a) :

@@ -13,8 +13,6 @@ open MeasureTheory
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 local instance identitySpecialOrthogonalGroupMeasurableSpace_fiberProbability
     (n : ℕ) :

@@ -19,7 +19,7 @@ namespace RationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationCertifi
 
 /-- A datum-level differential certificate gives the corresponding ambient
 certificate without changing either measure or the stored Weil identity. -/
-def toAmbientCertificate
+theorem toAmbientCertificate
     {L : PositiveDefiniteIntegralLattice n} [Nonempty (Fin n)] [NeZero n]
     {inst : Fintype L.ConcreteProperRationalDoubleCosetSet}
     {P : ℝ} {hP : 0 < P}
@@ -47,7 +47,7 @@ def toAmbientCertificate
 
 /-- A certified lattice datum has the corrected raw measurable-Weil
 normalization at the finite stabilizer-volume scale. -/
-def toIsRawInvariantDifferentialMeasurableWeilMeasureDataWithScale
+theorem toIsRawInvariantDifferentialMeasurableWeilMeasureDataWithScale
     {L : PositiveDefiniteIntegralLattice n} [Nonempty (Fin n)]
     {inst : Fintype L.ConcreteProperRationalDoubleCosetSet}
     {P : ℝ} {hP : 0 < P}
@@ -61,7 +61,7 @@ def toIsRawInvariantDifferentialMeasurableWeilMeasureDataWithScale
         |>.IsRawInvariantDifferentialMeasurableWeilMeasureDataWithScale
           (L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P)
           D := by
-  letI : NeZero n := ⟨by
+  let : NeZero n := ⟨by
     intro hn
     subst n
     exact Fin.elim0 (Classical.choice (inferInstance : Nonempty (Fin 0)))⟩
@@ -71,7 +71,7 @@ def toIsRawInvariantDifferentialMeasurableWeilMeasureDataWithScale
 
 /-- A certified lattice datum satisfies the existential corrected
 raw measurable-Weil normalization. -/
-def toIsRawInvariantDifferentialMeasurableWeilMeasureData
+theorem toIsRawInvariantDifferentialMeasurableWeilMeasureData
     {L : PositiveDefiniteIntegralLattice n} [Nonempty (Fin n)]
     {inst : Fintype L.ConcreteProperRationalDoubleCosetSet}
     {P : ℝ} {hP : 0 < P}
@@ -91,7 +91,7 @@ end RationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationCertificate
 /-- The raw lattice differential measurable-Weil datum has the
 corrected scale-explicit normalization whenever its local inverse products
 have the certified cutoff limit. -/
-def rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasurableWeilMeasureData_isRawInvariantDifferentialWithScale
+theorem rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasurableWeilMeasureData_isRawInvariantDifferentialWithScale
     (L : PositiveDefiniteIntegralLattice n) [Nonempty (Fin n)]
     (inst : Fintype L.ConcreteProperRationalDoubleCosetSet)
     {P : ℝ} (hP : 0 < P)
@@ -108,7 +108,7 @@ def rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasurableWeilMeasureData_
 /-- The raw lattice differential measurable-Weil datum satisfies the
 corrected existential normalization whenever its local inverse products have
 the certified cutoff limit. -/
-def rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasurableWeilMeasureData_isRawInvariantDifferential
+theorem rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasurableWeilMeasureData_isRawInvariantDifferential
     (L : PositiveDefiniteIntegralLattice n) [Nonempty (Fin n)]
     (inst : Fintype L.ConcreteProperRationalDoubleCosetSet)
     {P : ℝ} (hP : 0 < P)

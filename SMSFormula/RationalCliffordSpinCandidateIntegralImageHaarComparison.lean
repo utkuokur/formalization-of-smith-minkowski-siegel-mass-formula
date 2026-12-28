@@ -36,8 +36,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance integralImageHaarComparisonPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -199,7 +197,6 @@ theorem
         (g : V.HeightOnePadicSpecialOrthogonalGroup v.1)))
   convert hpre using 1
   ext g
-  simp only [Set.mem_preimage, Set.mem_image]
   constructor
   · rintro ⟨x, hx⟩
     exact ⟨x.1, x.2, congrArg Subtype.val hx⟩
@@ -216,7 +213,7 @@ theorem
     IsCompact
       ((V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMap S v).range :
         Set (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1)) := by
-  letI : CompactSpace
+  let : CompactSpace
       (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     isCompact_iff_compactSpace.mp
       (V.isCompact_heightOnePadicSpecialOrthogonalIntegralSubgroup v.1)
@@ -273,7 +270,7 @@ noncomputable instance
       (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1 ⧸
         (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMap
           S v).range) := by
-  letI : CompactSpace
+  let : CompactSpace
       (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     isCompact_iff_compactSpace.mp
       (V.isCompact_heightOnePadicSpecialOrthogonalIntegralSubgroup v.1)
@@ -312,7 +309,6 @@ theorem natCard_padicCliffordSpinCandidatePointMap_ker_eq_two
         (V.rootsOfUnityMulEquivCliffordSpinCandidateAffineCoordinateKernelPoint
           ℚ_[p]).symm.toEquiv
     _ = 2 := by
-      rw [Nat.card_eq_fintype_card]
       exact
         (IsPrimitiveRoot.neg_one 0 (R := ℚ_[p]) (by norm_num)).card_rootsOfUnity
 
@@ -405,12 +401,12 @@ noncomputable instance
     Measure.IsHaarMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactorMeasure
         S v) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordSpinCandidateChartGluedMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI : MeasurableMul
+  let : MeasurableMul
       (V.HeightOnePadicCliffordSpinCandidateGroup v.1) :=
     ContinuousMul.measurableMul
   unfold finiteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactorMeasure
@@ -430,12 +426,12 @@ noncomputable instance heightOnePadicSpecialOrthogonalIntegralMeasure_isHaar
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Measure.IsHaarMeasure
       (V.heightOnePadicSpecialOrthogonalIntegralMeasure v) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicInvariantDifferentialGroupMeasure
         (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     V.padicInvariantDifferentialGroupMeasure_isHaarMeasure
       (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : MeasurableMul (V.HeightOnePadicSpecialOrthogonalGroup v) :=
+  let : MeasurableMul (V.HeightOnePadicSpecialOrthogonalGroup v) :=
     ContinuousMul.measurableMul
   unfold heightOnePadicSpecialOrthogonalIntegralMeasure
   exact Measure.IsHaarMeasure.comap
@@ -531,11 +527,11 @@ theorem
           S v) =
       V.heightOnePadicCliffordSpinCandidateIntegralPointMapHaarScalar S v •
         V.heightOnePadicCliffordSpinCandidateIntegralImageMeasure S v := by
-  letI : CompactSpace
+  let : CompactSpace
       (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     isCompact_iff_compactSpace.mp
       (V.isCompact_heightOnePadicSpecialOrthogonalIntegralSubgroup v.1)
-  letI : CompactSpace
+  let : CompactSpace
       (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMap
         S v).range :=
     isCompact_iff_compactSpace.mp
@@ -573,7 +569,7 @@ theorem measure_univ_eq_nnreal_mul_of_map_eq_smul
   have huniv := congrArg (fun m : Measure β => m Set.univ) h
   change (Measure.map f μ) Set.univ = (c • ν) Set.univ at huniv
   rw [Measure.map_apply_of_aemeasurable hf MeasurableSet.univ,
-    Set.preimage_univ, Measure.smul_apply] at huniv
+    Set.preimage_univ, smul_apply] at huniv
   exact huniv
 
 /-- The Spin integral volume is the point-map Haar scalar times the
@@ -624,7 +620,7 @@ theorem
             S v).range :
               Set (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1)) =
       V.heightOnePadicSpecialOrthogonalIntegralVolume v.1 := by
-  letI :
+  let :
       (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMap
         S v).range.FiniteIndex := ⟨by
       exact Nat.ne_of_gt

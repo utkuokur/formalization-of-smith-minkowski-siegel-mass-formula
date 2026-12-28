@@ -33,14 +33,14 @@ omit [CharZero K] in
 theorem quadraticReflectionOfNeZero_apply (v m : M) (hv : Q v ≠ 0) :
     quadraticReflectionOfNeZero Q v hv m =
       m - ((Q v)⁻¹ * QuadraticMap.polar Q v m) • v := by
-  letI : Invertible (Q v) := invertibleOfNonzero hv
+  let : Invertible (Q v) := invertibleOfNonzero hv
   rw [quadraticReflectionOfNeZero, quadraticReflection_apply]
   rw [invOf_eq_right_inv (mul_inv_cancel₀ hv)]
 
 omit [CharZero K] in
 theorem quadraticReflectionOfNeZero_map_app (v m : M) (hv : Q v ≠ 0) :
     Q (quadraticReflectionOfNeZero Q v hv m) = Q m := by
-  letI : Invertible (Q v) := invertibleOfNonzero hv
+  let : Invertible (Q v) := invertibleOfNonzero hv
   exact quadraticReflection_map_app Q v m
 
 def quadraticReflectionIsometryEquivOfNeZero (v : M) (hv : Q v ≠ 0) :
@@ -65,7 +65,7 @@ theorem quadraticForm_sub_ne_zero_or_add_ne_zero
     (x y : M) (hx : Q x ≠ 0) (hxy : Q y = Q x) :
     Q (y - x) ≠ 0 ∨ Q (y + x) ≠ 0 := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hsum := quadraticForm_sub_add_sum_of_eq Q x y hxy
   rw [h.1, h.2, zero_add] at hsum
   have hfour : (4 : K) ≠ 0 := by norm_num

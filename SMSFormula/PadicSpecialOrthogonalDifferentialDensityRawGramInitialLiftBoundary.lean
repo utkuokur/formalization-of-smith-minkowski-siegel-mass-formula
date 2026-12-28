@@ -119,7 +119,7 @@ theorem polarGramMatrix_mod_prime_not_isUnit_of_padicValInt_polarDeterminant_pos
     (L : PositiveDefiniteIntegralLattice n) (p : ℕ) [Fact (Nat.Prime p)]
     (hval : 0 < padicValInt p L.polarDeterminant) :
     ¬ IsUnit (matrixMod L.polarGramMatrix (primePowModulus p 1)) := by
-  letI : Fact (1 < (primePowModulus p 1 : ℕ)) :=
+  let : Fact (1 < (primePowModulus p 1 : ℕ)) :=
     ⟨by simpa [primePowModulus] using (Fact.out : Nat.Prime p).one_lt⟩
   rw [Matrix.isUnit_iff_isUnit_det]
   have hdet :
@@ -155,7 +155,7 @@ theorem not_nonempty_invertible_polarGramMatrix_mod_prime_of_padicValInt_polarDe
     (hval : 0 < padicValInt p L.polarDeterminant) :
     ¬ Nonempty (Invertible (matrixMod L.polarGramMatrix (primePowModulus p 1))) := by
   rintro ⟨hA⟩
-  letI := hA
+  let := hA
   exact L.polarGramMatrix_mod_prime_not_isUnit_of_padicValInt_polarDeterminant_pos p hval
     (isUnit_of_invertible _)
 

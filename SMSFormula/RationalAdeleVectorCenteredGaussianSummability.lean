@@ -34,7 +34,7 @@ private theorem summable_fin_coordinate_product_family
     Summable (fun x : Fin n → α => ∏ i, f i (x i)) := by
   induction n with
   | zero =>
-      apply summable_of_finite_support
+      apply summable_of_hasFiniteSupport
       exact Set.toFinite _
   | succ n ih =>
       let e : (Fin (n + 1) → α) ≃ α × (Fin n → α) :=

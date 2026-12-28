@@ -65,9 +65,9 @@ theorem natCard_finSuccGramBlock_fixedNorm_add_roots_mul_nonzero_eq
   let p : K → Prop := fun x => c - x ^ 2 = 0
   have hp_card :
       (Finset.univ.filter p).card = Nat.card (squareRootFiber K c) := by
-    letI : Finite (squareShiftZeroFiber K c) :=
+    let : Finite (squareShiftZeroFiber K c) :=
       Finite.of_injective Subtype.val Subtype.val_injective
-    letI : Fintype (squareShiftZeroFiber K c) := Fintype.ofFinite _
+    let : Fintype (squareShiftZeroFiber K c) := Fintype.ofFinite _
     let e : ↥(Finset.univ.filter p) ≃
         squareShiftZeroFiber K c :=
       { toFun := fun x => ⟨x.1, (Finset.mem_filter.mp x.2).2⟩

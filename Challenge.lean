@@ -1,5 +1,5 @@
 import SMSFormula.Statements
-import Mathlib.Data.Matrix.Cartan
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
 /-!
 # Challenge
@@ -41,8 +41,8 @@ theorem genusMass_A4 :
 
 /-- Rank 8: the root lattice `E₈`. -/
 theorem genusMass_E8 :
-    Finite (IsometryClasses (SameGenus CartanMatrix.E₈)) ∧
-      genusMass CartanMatrix.E₈ = 1 / 696729600 := sorry
+    Finite (IsometryClasses (SameGenus (CartanMatrix.E 8))) ∧
+      genusMass (CartanMatrix.E 8) = 1 / 696729600 := sorry
 
 /-- The total mass of the Type I (odd) unimodular lattices of every rank. -/
 theorem mass_typeI (n : ℕ) :

@@ -8,6 +8,8 @@ carrier.  This is the form used by the ambient nonlinear
 change-of-variables theorem.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

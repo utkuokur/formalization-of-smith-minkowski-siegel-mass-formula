@@ -106,5 +106,6 @@ theorem periodized_nonisotropicLastShellAmbientRationalFiberKernel_apply
   rw [D.periodized_nonisotropicLastComplementVerticalSpinFiberBoundMeasure_eq_rawFibers
     L hn a ha hsurj]
   rw [Measure.map_smul]
+  exact (measurable_mul_const g⁻¹).aemeasurable
 
 end RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData

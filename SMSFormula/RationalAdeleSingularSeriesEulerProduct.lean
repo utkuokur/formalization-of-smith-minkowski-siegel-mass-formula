@@ -55,7 +55,7 @@ theorem normalizedResidueCount_eq_prod_primeFactors (L : PositiveDefiniteIntegra
     {m : ℕ} (hm : m ≠ 0) :
     L.normalizedResidueCount M m =
       ∏ p ∈ m.primeFactors, L.normalizedResidueCount M (p ^ m.factorization p) := by
-  have hself := Nat.factorization_prod_pow_eq_self hm
+  have hself := Nat.prod_factorization_pow_eq_self hm
   rw [Finsupp.prod, Nat.support_factorization] at hself
   have hm' : (m : ℝ) = ∏ p ∈ m.primeFactors, ((p ^ m.factorization p : ℕ) : ℝ) := by
     rw [← Nat.cast_prod, hself]
@@ -103,7 +103,7 @@ theorem abs_normalizedResidueCount_prime_sub_one_le_of_three_le (L : PositiveDef
     |L.normalizedResidueCount M (p ^ 1) - 1| ≤ 1 / (p : ℝ) ^ 2 := by
   have hunit : ∀ z : ℤ, ¬ (p : ℤ) ∣ z → ‖(((z : ℤ) : ℤ_[p]) : ℚ_[p])‖ = 1 := by
     intro z hz
-    rw [PadicInt.padic_norm_e_of_padicInt]
+    rw [PadicInt.norm_coe]
     exact le_antisymm (PadicInt.norm_le_one _)
       (not_lt.1 fun h ↦ hz ((PadicInt.norm_int_lt_one_iff_dvd z).1 h))
   have hF : (L.pairingMatrix.map (Int.castRingHom ℤ_[p])).IsSymm := L.form_symm.map _
@@ -184,7 +184,7 @@ theorem multipliable_goodResidueFactor_and_tprod_pos_of_three_le (L : PositiveDe
   have hbound : ∀ p : Nat.Primes,
       |L.goodResidueFactor M T p - 1| ≤ 1 / ((p : ℕ) : ℝ) ^ 2 := by
     intro p
-    haveI : Fact (p : ℕ).Prime := ⟨p.2⟩
+    have : Fact (p : ℕ).Prime := ⟨p.2⟩
     unfold goodResidueFactor
     split_ifs with hpT
     · rw [sub_self, abs_zero]; positivity
@@ -231,7 +231,7 @@ theorem normalizedResidueCount_factorial_eq_block_mul (L : PositiveDefiniteInteg
   refine Finset.prod_congr rfl fun p hp ↦ ?_
   simp only [P, Finset.mem_filter, Finset.mem_range] at hp
   obtain ⟨⟨hpk, hprime⟩, hpT⟩ := hp
-  haveI : Fact p.Prime := ⟨hprime⟩
+  have : Fact p.Prime := ⟨hprime⟩
   have hp2 : p ≠ 2 := fun h ↦ hpT (h ▸ hT.1)
   have hM : ¬ (p : ℤ) ∣ M := fun h ↦ hpT (hT.2.1 p hprime h)
   have hv : 1 ≤ (Nat.factorial k).factorization p :=
@@ -274,7 +274,9 @@ theorem finiteLocal_eq_blockLimit_mul_tprod (L : PositiveDefiniteIntegralLattice
     exact mul_div_mul_left _ _ (by exact_mod_cast hk0)
   have hre : Tendsto (fun k : ℕ ↦ L.normalizedResidueCount M (Nat.factorial k)) atTop
       (𝓝 S.re) := by
-    simpa using (Complex.continuous_re.tendsto S).comp hS
+    have h := (Complex.continuous_re.tendsto S).comp hS
+    simp only [Function.comp_def, Complex.ofReal_re] at h
+    exact h
   have him : S.im = 0 := by
     have h := (Complex.continuous_im.tendsto S).comp hS
     simp only [Function.comp_def, Complex.ofReal_im] at h

@@ -129,7 +129,7 @@ theorem continuous_padicSquareBranchValueKernel_of_compactSupport
     rw [Set.indicator_of_mem hmem]
     dsimp only
     rw [Rat.padicUnitSquareTargetSupportedInverse_eq prime hmem]
-    simpa only [← coe_nnnorm, ENNReal.ofReal_coe_nnreal] using
+    simpa only [← coe_nnNorm, ENNReal.ofReal_coe_nnreal] using
       (ENNReal.ofReal_div_of_pos (hpositive target hmem)).symm
   · have hnot : pair ∉ form.padicSquareBranchForwardSupport prime point hpoint weight :=
       fun hmem ↦ htarget (form.padicSquareBranchForwardSupport_subset_target prime point hpoint weight hbranch hmem)

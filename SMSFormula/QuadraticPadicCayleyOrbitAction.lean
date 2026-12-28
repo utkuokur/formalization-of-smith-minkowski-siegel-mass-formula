@@ -54,8 +54,8 @@ theorem lastFiberMulAction_smul_eq_valueFiberMap (g : specialFormPreservingMatri
       ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]) (algebraMap ℚ ℚ_[p] a) y := by
   apply Subtype.ext
   change _ = (W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] g y.1
-  rw [specialOrthogonalMatrixGroupIsometryEquiv_padic_apply]
-  rfl
+  exact ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv_padic_apply
+    p g y.1).symm
 
 /-- The base point `x_old` of the value fiber. -/
 def lastFiberBasePoint : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} :=
@@ -106,9 +106,9 @@ theorem measure_lastFiberOrbit_eq_index_mul [MeasurableSpace {y : Fin (n+1) → 
   have hidx : K'.subgroupOf K ⊔ MulAction.stabilizer K (W.lastFiberBasePoint p a ha) =
       (K ⊓ (W.lastFiberEmbedHom p a ha).range).subgroupOf K ⊔ K'.subgroupOf K := by
     rw [W.stabilizer_subgroup_lastFiberBasePoint p a ha K, sup_comm]
-  haveI : (K'.subgroupOf K ⊔ MulAction.stabilizer K (W.lastFiberBasePoint p a ha)).FiniteIndex :=
+  have : (K'.subgroupOf K ⊔ MulAction.stabilizer K (W.lastFiberBasePoint p a ha)).FiniteIndex :=
     ⟨by rw [hidx]; exact hm⟩
-  haveI : Finite (K ⧸ (K'.subgroupOf K ⊔ MulAction.stabilizer K (W.lastFiberBasePoint p a ha))) :=
+  have : Finite (K ⧸ (K'.subgroupOf K ⊔ MulAction.stabilizer K (W.lastFiberBasePoint p a ha))) :=
     Subgroup.finite_quotient_of_finiteIndex
   rw [MulAction.measure_orbit_eq_index_mul (K'.subgroupOf K) (W.lastFiberBasePoint p a ha) μ hmeas hc,
     hidx]

@@ -82,8 +82,6 @@ end QuadraticMap.IsometryEquiv
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-! ## Support-free arbitrary-isometry coefficient covariance -/
 

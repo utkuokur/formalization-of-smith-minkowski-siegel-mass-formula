@@ -14,6 +14,8 @@ This is a chart-subtype statement.  It does not compare independently chosen
 cylinder.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix

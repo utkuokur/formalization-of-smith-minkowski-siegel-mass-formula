@@ -29,8 +29,6 @@ local instance retainedOuterCarrierPrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 /-- Membership in the real central-fiber identity chart forces the
 similitude into the existing real square target. -/
@@ -67,8 +65,6 @@ local instance retainedOuterCarrierPrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 /-- The positive similitude of every point in the certified identity carrier
 belongs to the retained positive-idèle base carrier. -/
@@ -120,7 +116,7 @@ theorem fullAdelicCliffordGeneralSpinPositiveSimilitude_mem_retainedBaseCarrier_
     apply Prod.ext
     · rfl
     · apply Units.ext
-      ext v
+      ext v : 1
       apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
       have hcomponent (u : RationalFiniteAdeleˣ) :
           (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).toAlgEquiv
@@ -151,8 +147,8 @@ theorem fullAdelicCliffordGeneralSpinPositiveSimilitude_mem_retainedBaseCarrier_
               ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) = _
       rw [V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient E x v]
       by_cases hv : v ∈ B
-      · rw [dif_pos hv, dif_pos hv]
-      · rw [dif_neg hv, dif_neg hv]
+      · rw [dite_eq_left hv, dite_eq_left hv]
+      · rw [dite_eq_right hv, dite_eq_right hv]
   change
     V.fullAdelicCliffordGeneralSpinSimilitudeHom
       (V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.symm z) ∈

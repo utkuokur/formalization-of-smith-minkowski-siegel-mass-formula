@@ -154,10 +154,9 @@ theorem tendsto_integral_regularizedArchimedean (L : PositiveDefiniteIntegralLat
     have hexp : Tendsto (fun k : ℕ =>
         Complex.exp (-Real.pi * ((1 / ((k : ℝ) + 1) : ℝ) : ℂ) * (v : ℂ) ^ 2))
         atTop (𝓝 1) := by
-      simpa using (Complex.continuous_exp.tendsto 0).comp hx
+      simpa [Function.comp_def] using (Complex.continuous_exp.tendsto 0).comp hx
     simpa using (tendsto_const_nhds.mul hexp).mul tendsto_const_nhds
 
-set_option maxHeartbeats 1000000 in
 /-- The vanishing: the archimedean local integral is zero at every positive frequency
 parameter.  Elementary: Gaussian regulator, the nonnegative polar value, and a limit. -/
 theorem integral_archimedeanBruhatFactor_eq_zero (L : PositiveDefiniteIntegralLattice n) {c t : ℝ}

@@ -17,6 +17,8 @@ and the lower-coordinate cylinder, and combines with the fiber-mass form. The
 atlas glue (`padicSquareBranchAtlasGlue`) is the intended `μ`; its
 agreement at every `g ∈ K` is not asserted here. No chart, section, baseline or
 Haar normalization is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -101,8 +103,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
 
 variable (ν : Measure ℚ_[p]) [ν.IsAddHaarMeasure]
 
-set_option maxHeartbeats 3200000 in
-set_option backward.isDefEq.respectTransparency false in
 include hSs hSO hY hproduct hs hv in
 /-- Orbit-mass form: at the identity-centred chart, for every compact open subgroup
 `K`, every measure `μ` on `{Q = a}` agreeing for each `g ∈ K` with the
@@ -142,20 +142,30 @@ theorem lastCayleyProduct_measure_compactOpen_eq_orbitMass
       lastCoordinateVector) (Fin.last n) ∈ Rat.padicUnitSquareScalarSource p := by
     rw [W.cayleyOrbitVectorEquiv_last_eq_one_of_base p a ha X hX hbase]
     exact Rat.one_mem_padicUnitSquareScalarSource p
-  obtain ⟨δ1, hδ1, hFM⟩ := W.lastCayleyProduct_exists_forall_measure_compactOpen_fiberMass p a ha S dS
-    z hSs hSO Y hY X hX hproduct v hs hv ν hbase K hKc hKo
-  obtain ⟨δ2, hδ2, hlast⟩ := W.lastCayleyProduct_exists_forall_orbitPoint_last_mem_source p a ha S dS
-    z hSs hSO Y hY X hX hproduct v hsrc
-  set r := min δ1 δ2 / 2 with hr
+  refine (W.lastCayleyProduct_exists_forall_measure_compactOpen_fiberMass p a ha S dS
+    z hSs hSO Y hY X hX hproduct v hs hv ν hbase K hKc hKo).elim fun δ1 hδ1FM ↦ ?_
+  refine (W.lastCayleyProduct_exists_forall_orbitPoint_last_mem_source p a ha S dS
+    z hSs hSO Y hY X hX hproduct v hsrc).elim fun δ2 hδ2last ↦ ?_
+  have hδ1 : 0 < δ1 := hδ1FM.1
+  have hFM := hδ1FM.2
+  have hδ2 : 0 < δ2 := hδ2last.1
+  have hlast := hδ2last.2
+  set! r := min δ1 δ2 / 2 with hr
   have hr0 : 0 < r := by positivity
   have hr1 : r < δ1 := by
     rw [hr]; linarith [min_le_left δ1 δ2]
   have hr2 : r < δ2 := by
     rw [hr]; linarith [min_le_right δ1 δ2]
-  obtain ⟨K', hle, hK'c, hK'o, hK'U, hnorm, hm, hvol⟩ := hFM r hr0 hr1
-  haveI := hnorm
-  set xF := W.lastFiberBasePoint p a ha with hxF
-  set A := (fun k : specialFormPreservingMatrixSubgroup
+  refine (hFM r hr0 hr1).elim fun K' hK' ↦ ?_
+  have hle := hK'.1
+  have hK'c := hK'.2.1
+  have hK'U := hK'.2.2.2.1
+  have hnorm := hK'.2.2.2.2.1
+  have hm := hK'.2.2.2.2.2.1
+  have hvol := hK'.2.2.2.2.2.2
+  have := hnorm
+  set! xF := W.lastFiberBasePoint p a ha with hxF
+  set! A := (fun k : specialFormPreservingMatrixSubgroup
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])) ↦ k • xF) '' (K' : Set (specialFormPreservingMatrixSubgroup
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])))) with hA
   have hAc : IsCompact A := hK'c.image (W.continuous_smul_lastFiberBasePoint p a ha)
@@ -203,7 +213,7 @@ theorem lastCayleyProduct_measure_compactOpen_eq_orbitMass
   have hpiece : ∀ q, μ (MulAction.normalOrbitTranslate (K'.subgroupOf K) xF q) =
       (ν (closedBall 0 1))⁻¹ * (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMeasure p lastCoordinateVector (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha) (Measure.map (W.lastOrthogonalLowerEquiv a ha p).symm (Padic.unitHaar p (Fin n))) (algebraMap ℚ ℚ_[p] a) A) := by
     intro q
-    set g : specialFormPreservingMatrixSubgroup
+    set! g : specialFormPreservingMatrixSubgroup
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])) := ((q.out : K) : specialFormPreservingMatrixSubgroup
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p]))) with hg
     have hpreV : (((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] g).valueFiberMap ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]) (algebraMap ℚ ℚ_[p] a))⁻¹'
@@ -224,7 +234,7 @@ theorem lastCayleyProduct_measure_compactOpen_eq_orbitMass
         lastCoordinateVector (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha) (algebraMap ℚ ℚ_[p] a)] at hrange
       rw [hginv]
       exact hrange
-    haveI : ProperSpace (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).anisotropicOrthogonal ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] g lastCoordinateVector)) :=
+    have : ProperSpace (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).anisotropicOrthogonal ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] g lastCoordinateVector)) :=
       FiniteDimensional.proper ℚ_[p] _
     have horb : MulAction.normalOrbitTranslate (K'.subgroupOf K) xF q ⊆
         range (fun γ : K ↦ γ • W.lastFiberBasePoint p a ha) := by
@@ -235,27 +245,29 @@ theorem lastCayleyProduct_measure_compactOpen_eq_orbitMass
         (hPm q), hpreV]
   have horbit := W.measure_lastFiberOrbit_eq_index_mul p a ha K K' hm μ hPm hpiece
   -- the fiber-mass form at g = 1 with T the lower cylinder
-  set C := (fun y : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦ fun i : Fin n ↦ y.1 i.castSucc) ⁻¹' ((fun k ↦ fun j : Fin n ↦ (specialFormPreservingMatrixHom
+  set! C := (fun y : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦ fun i : Fin n ↦ y.1 i.castSucc) ⁻¹' ((fun k ↦ fun j : Fin n ↦ (specialFormPreservingMatrixHom
                   ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])) k *ᵥ
                   lastCoordinateVector) j.castSucc) '' (K' : Set (specialFormPreservingMatrixSubgroup
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p]))))) with hC
   have hCm : MeasurableSet C := by
     rw [hC, ← hlowA]
-    exact (measurable_pi_lambda _ fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe) hlowm
+    exact (Measurable.of_eval fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe) hlowm
   have hid : (((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] 1).valueFiberMap ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]) (algebraMap ℚ ℚ_[p] a)) ⁻¹' C = C := by
     have h1 : ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] 1).valueFiberMap ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]) (algebraMap ℚ ℚ_[p] a) = id := by
       funext y
-      rw [← W.lastFiberMulAction_smul_eq_valueFiberMap p a ha 1 y, one_smul]
-      rfl
+      exact (W.lastFiberMulAction_smul_eq_valueFiberMap p a ha 1 y).symm.trans (one_smul _ y)
     rw [h1, Set.preimage_id]
-  haveI : ProperSpace (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).anisotropicOrthogonal ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] 1 lastCoordinateVector)) :=
+  have : ProperSpace (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).anisotropicOrthogonal ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroupIsometryEquiv ℚ_[p] 1 lastCoordinateVector)) :=
     FiniteDimensional.proper ℚ_[p] _
   have hvol1 := hvol 1 Measure.addHaar C hCm hid
   have htr1 := W.normalized_fiberMeasure_translate_apply a ha p ν 1 Measure.addHaar
     (algebraMap ℚ ℚ_[p] a) hCm
   rw [hid] at htr1
-  rw [hvol1, htr1, horbit]
-  rw [show (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMeasure p lastCoordinateVector (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha) (Measure.map (W.lastOrthogonalLowerEquiv a ha p).symm (Padic.unitHaar p (Fin n))) (algebraMap ℚ ℚ_[p] a) C) = (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMeasure p lastCoordinateVector (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha) (Measure.map (W.lastOrthogonalLowerEquiv a ha p).symm (Padic.unitHaar p (Fin n))) (algebraMap ℚ ℚ_[p] a) A) by rw [hC, ← hlowA]; exact hcyl]
-  ring
+  have hCA := hlowA ▸ hcyl
+  exact hvol1.trans ((congrArg (fun t : ℝ≥0∞ ↦ _ * (_ * (_ * t)))
+      (htr1.trans (congrArg (fun t : ℝ≥0∞ ↦ _ * t) hCA))).trans
+    (((fun x y z w ↦ by ring : ∀ x y z w : ℝ≥0∞, x * (y * (z * w)) = y * (z * (x * w)))
+        _ _ _ _).trans
+      (congrArg (fun t : ℝ≥0∞ ↦ _ * (_ * t)) horbit.symm)))
 
 end RationalQuadraticSpaceMatrix

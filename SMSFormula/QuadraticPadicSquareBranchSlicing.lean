@@ -60,8 +60,8 @@ theorem lintegral_padicSquareBranch_valueMeasure (form : QuadraticForm ℚ_[prim
             ((value - form.orthogonalRestriction point transverse) / form point) • point + transverse) * test value /
             (‖2 * form point * Rat.padicUnitSquareScalarInverse prime
               ((value - form.orthogonalRestriction point transverse) / form point)‖₊ : ℝ≥0∞) ∂scalarHaar ∂transverseHaar := by
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
-    (form.anisotropicOrthogonal point).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal point) :=
+    (form.anisotropicOrthogonal point).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
   rw [form.lintegral_quadraticValueMeasure_anisotropicOrthogonal point hpoint transverseHaar scalarHaar vectorHaar
     (form.padicSquareBranchWeight prime point hpoint weight) (form.measurable_padicSquareBranchWeight prime point hpoint weight hweight)
     test htest]

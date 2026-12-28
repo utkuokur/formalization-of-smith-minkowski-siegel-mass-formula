@@ -50,8 +50,7 @@ theorem normalizes_word_of_perm {left right : List R8} (perm : left.Perm right)
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_apply_apply, wordMatrix,
       Matrix.diagonal_apply, equiv.injective.eq_iff]
     have hget := perm.getElem_idxBij_eq_getElem row
-    simpa only [List.get_eq_getElem] using congrArg (fun value : R8 =>
-      if row = col then value else 0) hget.symm
+    exact congrArg (fun value : R8 => if row = col then value else 0) hget.symm
   apply (normalizes_reindex_iff equiv (wordMatrix left)).mp
   rw [hgram]
   exact hright
@@ -179,8 +178,8 @@ theorem normalizes_countWord_of_reduces {ones threes fives sevens : ℕ}
   | ones ones =>
       have hgram : wordMatrix (countWord ones 0 0 0) = 1 := by
         ext row col
-        simp [wordMatrix, countWord, Matrix.one_apply, Matrix.diagonal_apply,
-          List.get_eq_getElem]
+        rw [wordMatrix, Matrix.diagonal_apply, Matrix.one_apply, List.get_eq_getElem]
+        simp [countWord]
       rw [hgram]
       exact normalizes_one
   | @fivePair ones threes fives sevens reduction ih =>

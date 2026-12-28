@@ -1,4 +1,4 @@
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 
 /-!
 # Clearing finite positive denominators in `ENNReal`

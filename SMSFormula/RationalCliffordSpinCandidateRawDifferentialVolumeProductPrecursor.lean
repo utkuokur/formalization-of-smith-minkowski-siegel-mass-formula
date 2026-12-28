@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 300000
-set_option maxHeartbeats 600000
 
 local instance rawSpinDifferentialVolumeProductDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -57,19 +55,9 @@ def cliffordSpinCandidateRationalHeightOnePlacesUpTo (N : ℕ) :
 theorem mem_cliffordSpinCandidateRationalHeightOnePlacesUpTo_iff
     (N : ℕ) (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     v ∈ cliffordSpinCandidateRationalHeightOnePlacesUpTo N ↔
-      (Rat.HeightOneSpectrum.primesEquiv v).1 ≤ N := by
-  simp only [cliffordSpinCandidateRationalHeightOnePlacesUpTo,
-    Finset.mem_map, Equiv.toEmbedding_apply]
-  constructor
-  · rintro ⟨q, hq, hqv⟩
-    have hqv' : q = Rat.HeightOneSpectrum.primesEquiv v := by
-      simpa using congrArg Rat.HeightOneSpectrum.primesEquiv hqv
-    subst q
-    exact (mem_rationalPrimesUpTo_iff N _).1 hq
-  · intro hv
-    refine ⟨Rat.HeightOneSpectrum.primesEquiv v, ?_, ?_⟩
-    · exact (mem_rationalPrimesUpTo_iff N _).2 hv
-    · simp
+      (Rat.HeightOneSpectrum.primesEquiv v).1 ≤ N :=
+  (Finset.mem_map_equiv (f := Rat.HeightOneSpectrum.primesEquiv.symm)).trans
+    (mem_rationalPrimesUpTo_iff N _)
 
 /-- The finite product of the Spin differential volumes at places up
 to `N` outside the fixed coordinate-presentation bad set.  The fixed bad
@@ -179,15 +167,16 @@ theorem map_fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_realFinit
       V.realCliffordSpinCandidateChartGluedMeasure.prod
         (V.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
           finiteScale) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
-  letI : SFinite
+  let : SFinite
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
     infer_instance
   unfold fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
     finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-  rw [Measure.map_smul,
+  rw [Measure.map_smul _
+      V.fullAdelicCliffordSpinCandidateGroupRealFiniteContinuousEquiv.toHomeomorph.measurable.aemeasurable,
     V.map_fullAdelicCliffordSpinCandidateCoherentGroupMeasure_realFinite,
     Measure.prod_smul_right]
 
@@ -199,7 +188,7 @@ theorem fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
     Measure.IsHaarMeasure
       (V.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
         finiteScale) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   unfold fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
@@ -259,7 +248,7 @@ theorem
   rw [V.fullAdelicCliffordSpinCandidateRawDifferentialQuotientVolume_eq_smul_coherent,
     V.fullAdelicCliffordSpinCandidateCoherentQuotientVolume_eq_domainMass]
   unfold fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-  rw [Measure.smul_apply]
+  rw [smul_apply]
   simp only [smul_eq_mul]
 
 /-- The conditionally raw quotient scale relative to the original reference
@@ -296,7 +285,7 @@ structure IsRawCliffordSpinCandidateDifferentialMeasurableWeilDataWithScale
 
 /-- A positive-finite cutoff-product certificate inhabits the raw
 normalization structure for the simultaneously scaled coherent datum. -/
-def
+theorem
     fullAdelicCliffordSpinCandidateRawDifferentialMeasurableWeilData_isRawWithScale
     (V : RationalQuadraticSpaceMatrix n) (finiteScale : ℝ≥0)
     (C : V.CliffordSpinCandidateRawDifferentialVolumeProductCertificate

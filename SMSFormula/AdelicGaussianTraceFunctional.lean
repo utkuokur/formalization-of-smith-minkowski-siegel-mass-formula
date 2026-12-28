@@ -25,7 +25,8 @@ theorem continuous_of_mem_realGaussianCore (L : PositiveDefiniteIntegralLattice 
   induction hf using Submodule.span_induction with
   | mem f hf =>
     obtain ⟨u, c, d, g, _, hd, _, hper, rfl⟩ := hf
-    have hg : Continuous g := by simpa using Complex.continuous_re.comp (hper.continuous hd)
+    have hg : Continuous g := by
+      simpa [Function.comp_def] using Complex.continuous_re.comp (hper.continuous hd)
     have hR : Continuous (rationalAdeleVectorRealPart n) := by
       unfold rationalAdeleVectorRealPart; fun_prop
     have hS : Continuous (rationalAdeleVectorFinitePart n) := by
@@ -34,7 +35,8 @@ theorem continuous_of_mem_realGaussianCore (L : PositiveDefiniteIntegralLattice 
   | zero => exact continuous_const
   | add f g _ _ hf hg => exact hf.add hg
   | smul c f _ hf =>
-    simpa only [Pi.smul_apply, smul_eq_mul] using (continuous_const.mul hf : Continuous (fun x ↦ c * f x))
+    simpa only [Pi.smul_apply, smul_eq_mul] using!
+      (continuous_const.mul hf : Continuous (fun x ↦ c * f x))
 
 /-- Restriction to the literal value fiber. This uses no shell point, rational
 representative, quotient section or extension of a shell function. -/

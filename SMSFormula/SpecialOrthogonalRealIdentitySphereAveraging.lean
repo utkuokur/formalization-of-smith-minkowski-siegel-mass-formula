@@ -13,8 +13,6 @@ open MeasureTheory
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 /-- The jointly defined matrix action on the identity-model unit sphere. -/
 def identitySpecialOrthogonalLastColumnSphereJointAction
@@ -26,7 +24,7 @@ def identitySpecialOrthogonalLastColumnSphereJointAction
     ⟨identitySpecialOrthogonalMatrixActionVector n p.1 p.2, by
       rw [Metric.mem_sphere, dist_zero_right,
         norm_identitySpecialOrthogonalMatrixActionVector]
-      simpa [Metric.mem_sphere, dist_zero_right] using p.2.2⟩
+      simp⟩
 
 @[simp] theorem coe_identitySpecialOrthogonalLastColumnSphereJointAction
     (n : ℕ)
@@ -63,7 +61,7 @@ theorem continuous_identitySpecialOrthogonalLastColumnSphereJointAction
       identitySpecialOrthogonalLastColumnSphere n =>
     ∑ j, p.1.1.1.1 i j *
       (p.2 : EuclideanSpace ℝ (Fin (n + 1))) j
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro j _
   exact
     ((continuous_apply j).comp ((continuous_apply i).comp hmatrix)).mul
@@ -136,14 +134,13 @@ theorem map_identitySpecialOrthogonalProbabilityHaarMeasure_mul_right
     Measure.map (fun g : identitySpecialOrthogonalGroup n => g * h)
         (identitySpecialOrthogonalProbabilityHaarMeasure n) =
       identitySpecialOrthogonalProbabilityHaarMeasure n := by
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (identitySpecialOrthogonalProbabilityHaarMeasure n) :=
     ⟨identitySpecialOrthogonalProbabilityHaarMeasure_univ n⟩
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (Measure.map (fun g : identitySpecialOrthogonalGroup n => g * h)
         (identitySpecialOrthogonalProbabilityHaarMeasure n)) :=
-    Measure.isProbabilityMeasure_map
-      (continuous_mul_right h).measurable.aemeasurable
+    inferInstance
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
 
 theorem exists_identitySpecialOrthogonalLastColumnSphereAction_eq
@@ -207,7 +204,7 @@ theorem map_identitySpecialOrthogonalSphereOrbit_probabilityHaar_eq
       rw [map_identitySpecialOrthogonalProbabilityHaarMeasure_mul_right]
     _ = Measure.map (f ∘ fun g : identitySpecialOrthogonalGroup n => g * h)
           (identitySpecialOrthogonalProbabilityHaarMeasure n) := by
-      rw [Measure.map_map hf.measurable (continuous_mul_right h).measurable]
+      rw [Measure.map_map hf.measurable (continuous_mul_const h).measurable]
     _ = Measure.map
           (fun g : identitySpecialOrthogonalGroup n =>
             identitySpecialOrthogonalLastColumnSphereActionHomeomorph n hn g
@@ -311,9 +308,7 @@ theorem invariant_probabilityMeasure_eq_identitySpecialOrthogonalLastColumnProba
       rw [identitySpecialOrthogonalLastColumnProbabilityMeasure]
       congr 1
       funext g
-      simpa [identitySpecialOrthogonalNorthPole] using
-        identitySpecialOrthogonalLastColumnSphereActionHomeomorph_apply
-          n hn g 1
+      simp [identitySpecialOrthogonalNorthPole]
 
 theorem identitySpecialOrthogonalLastColumnProbabilityMeasure_eq_normalizedSphereMeasure
     (n : ℕ) (hn : 0 < n) :

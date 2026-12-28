@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 300000
-set_option maxHeartbeats 1200000
 
 noncomputable local instance realCentralUnitMeasurableSpace : MeasurableSpace ℝˣ := borel _
 noncomputable local instance realCentralUnitBorelSpace : BorelSpace ℝˣ := ⟨rfl⟩
@@ -48,7 +46,6 @@ local instance realCentralSchemeSOIsTopologicalGroup :
       (V.pairingMatrix.map (algebraMap ℚ ℝ)))
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Real two-sheet mass: `μ_GSpin(φ⁻¹ B) = 2 · (Haar × μ_SO)(B ∩ range φ)`. -/
 theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage
     {B : Set (ℝˣ × V.specialOrthogonalMatrixGroup ℝ)} (hB : MeasurableSet B) :
@@ -65,7 +62,7 @@ theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage
     rwa [← hfe] at h
   exact MeasureTheory.TranslatedHomChart.gluedMeasure_preimage_eq_two_mul
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ) _ _ hfe hone _
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup) _ _ hfe hone _
     (CliffordGeneralSpinIntrinsicPoint.centralFiberNegOnePoint V ℝ)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberNegOnePoint_ne_one V ℝ)
     (MeasureTheory.TranslatedHomChart.fiber_iff_of_ker_eq_pair _
@@ -76,7 +73,7 @@ theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage
 theorem Units.exists_sq_eq_iff_pos (u : ℝˣ) : (∃ b : ℝˣ, u = b ^ 2) ↔ 0 < (u : ℝ) := by
   constructor
   · rintro ⟨b, rfl⟩
-    simpa [pow_two] using mul_self_pos.mpr b.ne_zero
+    simp [pow_two]
   · intro hu
     refine ⟨Units.mk0 (Real.sqrt u) (Real.sqrt_ne_zero'.mpr hu), ?_⟩
     ext
@@ -95,7 +92,7 @@ theorem two_mul_haar_inter_half (T : Set ℝˣ) (hT : MeasurableSet T)
     (isOpen_lt continuous_const ((Units.continuous_val).mul continuous_const).neg).measurableSet
   have hsplit : T = (T ∩ {t | 0 < (t : ℝ) * (c : ℝ)}) ∪ (T ∩ {t | 0 < -((t : ℝ) * (c : ℝ))}) := by
     ext t
-    simp only [mem_union, mem_inter_iff, mem_setOf_eq]
+    simp only [mem_union, mem_inter_iff, mem_ofPred_eq]
     constructor
     · intro ht
       rcases lt_or_gt_of_ne (mul_ne_zero t.ne_zero hc) with h | h
@@ -105,14 +102,14 @@ theorem two_mul_haar_inter_half (T : Set ℝˣ) (hT : MeasurableSet T)
   have hdisj : Disjoint (T ∩ {t | 0 < (t : ℝ) * (c : ℝ)}) (T ∩ {t | 0 < -((t : ℝ) * (c : ℝ))}) := by
     rw [Set.disjoint_left]
     rintro t ⟨-, h1⟩ ⟨-, h2⟩
-    simp only [mem_setOf_eq] at h1 h2
+    simp only [mem_ofPred_eq] at h1 h2
     linarith
   have hneghalf : (Measure.haar : Measure ℝˣ) (T ∩ {t | 0 < -((t : ℝ) * (c : ℝ))}) =
       (Measure.haar : Measure ℝˣ) (T ∩ {t | 0 < (t : ℝ) * (c : ℝ)}) := by
     have hpre : (fun t : ℝˣ ↦ (-1 : ℝˣ) * t) ⁻¹' (T ∩ {t | 0 < (t : ℝ) * (c : ℝ)}) =
         T ∩ {t | 0 < -((t : ℝ) * (c : ℝ))} := by
       ext t
-      simp only [mem_preimage, mem_inter_iff, mem_setOf_eq, neg_mul, one_mul, Units.val_neg]
+      simp only [mem_preimage, mem_inter_iff, mem_ofPred_eq, neg_mul, one_mul, Units.val_neg]
       rw [hneg]
     rw [← hpre, measure_preimage_mul]
   conv_rhs => rw [hsplit]
@@ -167,9 +164,19 @@ theorem mem_range_centralFiberGroupHom_iff (y : V.CliffordGeneralSpinIntrinsicPo
         exact ⟨b, rfl⟩
       rw [MonoidHom.mem_ker.mp this, one_mul]
 
+/-- Fubini over the right factor when twice every slice is an indicator of `S`. -/
+private theorem two_mul_prod_apply_eq_of_slices {α β : Type*}
+    [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
+    (hμ : SFinite μ) (hν : SFinite ν) {A : Set (α × β)} (hA : MeasurableSet A)
+    {S : Set β} (hS : MeasurableSet S) (c : ℝ≥0∞)
+    (hslice : ∀ y, 2 * μ ((fun x ↦ (x, y)) ⁻¹' A) = S.indicator (fun _ ↦ c) y) :
+    2 * (μ.prod ν) A = c * ν S := by
+  rw [Measure.prod_apply_symm hA, ← lintegral_const_mul _ (measurable_measure_prodMk_right hA)]
+  simp_rw [hslice]
+  exact lintegral_indicator_const hS c
+
 variable (V)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real central factor: for measurable `T ⊆ ℝˣ` stable under `-1` and measurable
 `S ⊆ SO(V)(ℝ)`, `μ_GSpin({ν ∈ T, toSO ∈ S}) = Haar(T) · μ_SO(S)`. -/
 theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber
@@ -178,11 +185,10 @@ theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure
         (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ ⁻¹' (T ×ˢ S)) =
       (Measure.haar : Measure ℝˣ) T * V.realInvariantDifferentialGroupMeasure S := by
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  have : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SFinite V.realInvariantDifferentialGroupMeasure := by
-    infer_instance
+  have hν : SFinite V.realInvariantDifferentialGroupMeasure := inferInstance
   have hRo := V.isOpen_realCliffordGeneralSpinCentralFiberImage
   rw [MonoidHom.coe_range] at hRo
   have hA : MeasurableSet ((T ×ˢ S) ∩
@@ -200,18 +206,16 @@ theorem realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_centralFiber
           Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)) =
           T ∩ {t | 0 < (t : ℝ) * (y.similitude : ℝ)} := by
         ext t
-        simp only [mem_preimage, mem_inter_iff, mem_prod, mem_setOf_eq]
+        simp only [mem_preimage, mem_inter_iff, mem_prod, mem_ofPred_eq]
         rw [← hyg, mem_range_centralFiberGroupHom_iff]
         simp [hyg, hg]
       rw [hsl, two_mul_haar_inter_half T hT hneg]
     · rw [Set.indicator_of_notMem hg]
       exact mul_eq_zero_of_right _ (measure_mono_null (fun t ht ↦ (hg ht.1.2).elim) measure_empty)
-  rw [V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage (hT.prod hS),
-    realCliffordGeneralSpinHorizontalDifferentialProductMeasure]
-  erw [Measure.prod_apply_symm hA]
-  rw [← lintegral_const_mul _ (measurable_measure_prodMk_right hA)]
-  simp_rw [hslice]
-  rw [lintegral_indicator_const hS]
-  rfl
+  -- The SO measure lives on the unfolded carrier, `S` on `V.specialOrthogonalMatrixGroup ℝ`:
+  -- the Fubini step goes through an abstract helper with explicit `SFinite` facts.
+  exact (V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_preimage (hT.prod hS)).trans
+    (two_mul_prod_apply_eq_of_slices (β := V.specialOrthogonalMatrixGroup ℝ) _
+      V.realInvariantDifferentialGroupMeasure inferInstance hν hA hS _ hslice)
 
 end RationalQuadraticSpaceMatrix

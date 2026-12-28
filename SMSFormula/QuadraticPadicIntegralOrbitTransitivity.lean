@@ -71,7 +71,7 @@ theorem padicVector_norm_sub_smul_le_one {x u : E} {c : ℚ_[p]} (hx : ‖x‖ �
   rw [padicVector_norm_le_one_iff] at *
   intro i
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-  exact padic_norm_sub_le_one (hx i) (by rw [norm_mul]; exact mul_le_one₀ hc (norm_nonneg _) (hu i))
+  exact padic_norm_sub_le_one (hx i) (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hc).trans (hu i))
 
 variable (Q : QuadraticForm ℚ_[p] (Fin N → ℚ_[p]))
 

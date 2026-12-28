@@ -76,7 +76,7 @@ noncomputable local instance fullAdelicShellRationalFiberBoundMeasureSFinite
     SFinite (D.nonisotropicLastComplementVerticalSpinFiberBoundMeasure
       L hn a ha hsurj) := by
   rw [CliffordSpinCandidateRawOnoTamagawaData.nonisotropicLastComplementVerticalSpinFiberBoundMeasure]
-  letI : SigmaFinite (D.verticalSpinFiberHaarBoundMeasure L hn hsurj) :=
+  let : SigmaFinite (D.verticalSpinFiberHaarBoundMeasure L hn hsurj) :=
     D.verticalSpinFiberHaarBoundMeasure_sigmaFinite L hn hsurj
   infer_instance
 
@@ -321,9 +321,9 @@ theorem measurable_fullAdelicNonisotropicLastShellQuotientRationalFiberMeasure
       (D.fullAdelicNonisotropicLastShellQuotientRationalFiberMeasure
         L hn a ha hsurj) := by
   let W := L.rationalQuadraticSpaceMatrix
-  letI : T2Space (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
+  let : T2Space (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellRationalFiberQuotientT2Space a ha
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (W.FullAdelicNonisotropicLastShellHomogeneousSpace a ha) :=
     W.fullAdelicShellRationalFiberQuotientSecondCountable a ha
   let G := (W.nonisotropicLastExtension a ha)

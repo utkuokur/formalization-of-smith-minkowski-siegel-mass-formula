@@ -20,8 +20,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 2000000
 
 local instance horizontalFiniteHaarMeasurableSpace
     (V : RationalQuadraticSpaceMatrix n) :
@@ -47,9 +45,9 @@ noncomputable instance finiteAdelicCliffordGeneralSpinGroupSecondCountableTopolo
   let hClifford : SecondCountableTopology
       (Finset (Fin n) → RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology RationalFiniteAdeleᵐᵒᵖ :=
+  let : SecondCountableTopology RationalFiniteAdeleᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (RationalFiniteAdele × RationalFiniteAdeleᵐᵒᵖ) :=
     inferInstance
   let hUnits : SecondCountableTopology RationalFiniteAdeleˣ :=
@@ -57,9 +55,9 @@ noncomputable instance finiteAdelicCliffordGeneralSpinGroupSecondCountableTopolo
   let hMatrix : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI := hClifford
-  letI := hUnits
-  letI := hMatrix
+  let := hClifford
+  let := hUnits
+  let := hMatrix
   let hTarget : SecondCountableTopology
       (((Finset (Fin n) → RationalFiniteAdele) × RationalFiniteAdeleˣ) ×
         (Matrix (Fin n) (Fin n) RationalFiniteAdele ×
@@ -69,7 +67,7 @@ noncomputable instance finiteAdelicCliffordGeneralSpinGroupSecondCountableTopolo
         hClifford hUnits)
       (@TopologicalSpace.instSecondCountableTopologyProd _ _ _ _
         hMatrix hMatrix)
-  letI := hTarget
+  let := hTarget
   exact (V.cliffordGeneralSpinPointCoordinateMap_isEmbedding RationalFiniteAdele)
     |>.secondCountableTopology
 
@@ -93,9 +91,9 @@ instance finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isLocallyFinite
     (V.isOpen_cliffordGeneralSpinHorizontalGenuinePrincipalBlock)
     (V.exists_mem_cliffordGeneralSpinHorizontalGenuinePrincipalBlock) ?_
   intro S
-  letI : LocallyCompactSpace (V.CliffordGeneralSpinHorizontalGenuinePrincipalBlock S) :=
+  let : LocallyCompactSpace (V.CliffordGeneralSpinHorizontalGenuinePrincipalBlock S) :=
     (V.isOpen_cliffordGeneralSpinHorizontalGenuinePrincipalBlock S).locallyCompactSpace
-  letI := haar_comap_genuineBlock V S
+  let := haar_comap_genuineBlock V S
   exact inferInstanceAs (IsLocallyFiniteMeasure (V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure.comap
     (Subtype.val : V.CliffordGeneralSpinHorizontalGenuinePrincipalBlock S → _)))
 
@@ -116,7 +114,7 @@ theorem finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isLocallyFinite
   refine

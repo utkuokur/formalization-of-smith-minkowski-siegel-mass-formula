@@ -105,7 +105,7 @@ omit [TopologicalSpace X] [TopologicalSpace G] [ContinuousConstSMul G X] in
 the scalar explicitly and must never normalise it away. -/
 theorem smul_measure_smul_set (nu : Measure X) [SMulInvariantMeasure G X nu] (c : ℝ≥0∞) (g : G)
     (s : Set X) : (c • nu) (g • s) = (c • nu) s := by
-  simp [Measure.smul_apply, measure_smul]
+  simp [measure_smul]
 
 omit [TopologicalSpace G] in
 /-- Invariance transports the local comparison to every translate.  No measurability of the tested

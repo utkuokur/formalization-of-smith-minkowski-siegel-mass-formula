@@ -34,9 +34,10 @@ variable {m : ℕ} [NeZero m] (A : PositiveDefiniteIntegralLattice (m + 1)) (LW 
 variable (P : A.rationalQuadraticSpaceMatrix.AnisotropicComplementPresentation x m)
 variable (hx : A.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x ≠ 0)
 
+omit [NeZero m] in
 theorem localResidueDensity_nonneg (M : ℤ) (hM0 : M ≠ 0) (q : {p : ℕ // Nat.Prime p}) :
     0 ≤ A.localResidueDensity M q.1 := by
-  haveI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  have : Fact (Nat.Prime q.1) := ⟨q.2⟩
   obtain ⟨k, hk⟩ := (A.eventually_normalizedResidueCount_eq_localResidueDensity q.1 hM0).exists
   rw [← hk, normalizedResidueCount]
   exact mul_nonneg (inv_nonneg.mpr (pow_nonneg (Nat.cast_nonneg _) _)) (Nat.cast_nonneg _)
@@ -58,7 +59,7 @@ theorem nnnorm_algebraMap_eq_one_of_not_mem {c : ℚ} (hc : c ≠ 0)
     ext; simpa using h
   rw [h', ENNReal.coe_one]
 
-set_option maxHeartbeats 1600000 in
+omit [NeZero m] in
 /-- The per-prime factorization off the supplied exceptional set: `vol_A(q) = vol_W(q) · δ_q(M)`. -/
 theorem stabilizerVolumeAtPrime_eq_mul_localResidueDensity (hm : 1 ≤ m)
     (hlow : P.lowerSpace = LW.rationalQuadraticSpaceMatrix)
@@ -76,7 +77,8 @@ theorem stabilizerVolumeAtPrime_eq_mul_localResidueDensity (hm : 1 ≤ m)
         ENNReal.ofReal (A.localResidueDensity M q.1) := by
   obtain ⟨hqD, hq2, hqM, hqg, hqc, hqr⟩ := hq
   set v : IsDedekindDomain.HeightOneSpectrum ℤ := Rat.HeightOneSpectrum.primesEquiv.symm q with hvdef
-  have hvq : Rat.HeightOneSpectrum.primesEquiv v = q := by rw [hvdef]; simp
+  have hvq : Rat.HeightOneSpectrum.primesEquiv v = q := by
+    rw [hvdef]; exact Rat.HeightOneSpectrum.primesEquiv.apply_symm_apply q
   -- a covering block atlas
   have hbform : ∃ w, (P.blockSpace hx).commutativeScalarExtensionQuadraticForm
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] w ≠ 0 := by
@@ -105,7 +107,6 @@ theorem stabilizerVolumeAtPrime_eq_mul_localResidueDensity (hm : 1 ≤ m)
     (LW.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime_ne_top q)).mp h.symm
   exact h2.symm
 
-set_option maxHeartbeats 1600000 in
 /-- The Euler product cancels (ambient rank at least four):
 `(t_A/t_W) · ∏_E δ · ∏_E vol_W = ∏_E vol_A · ∏' δ` for every supplied
 finite set `E` of primes outside which the presentation is integral, the prime is odd, prime to
@@ -143,7 +144,6 @@ theorem finiteStabilizerVolume_div_mul_prod_eq_prod_mul_tprod_of_three_le (hm : 
       (hE q hq))
     (tendsto_prod_stabilizerVolume_div_prod_stabilizerVolume A LW hPA0 hA hL)
 
-set_option maxHeartbeats 1600000 in
 /-- The rank-at-least-five form of the Euler cancellation. -/
 theorem finiteStabilizerVolume_div_mul_prod_eq_prod_mul_tprod (hm : 4 ≤ m)
     (hlow : P.lowerSpace = LW.rationalQuadraticSpaceMatrix)

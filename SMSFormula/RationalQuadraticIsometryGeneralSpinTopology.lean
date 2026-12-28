@@ -48,7 +48,7 @@ theorem continuous_conjugatedMatrixCoordinate
   intro k
   change Continuous (fun z ↦
     ∑ l, M z k l * E.symm (Pi.single j 1) l)
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro l _
   exact (hM k l).mul continuous_const
 
@@ -69,7 +69,7 @@ theorem continuous_blockToAmbientGeneralSpinIntrinsicPoint
     have hcont : Continuous (fun z :
         (P.blockSpace hx).CliffordGeneralSpinIntrinsicPoint A ↦
         E (Matrix.mulVec z.matrixPoint.1 v) i) := by
-      simpa only [v] using
+      exact
         (continuous_conjugatedMatrixCoordinate E
           (P.continuous_blockToAmbientBaseChangeIsometryEquiv hx A)
           (fun z :
@@ -120,14 +120,13 @@ theorem continuous_blockToAmbientGeneralSpinIntrinsicPoint
           rw [← ((P.blockSpace hx).cliffordCoordinateBaseChangeBasis A).sum_repr
             (z.cliffordUnit :
               (P.blockSpace hx).cliffordCoordinateBaseChangeAlgebra A)]
-        simp only [map_sum, map_smul, Finsupp.coe_finset_sum,
+        simp only [map_sum, map_smul, Finsupp.coe_finsetSum,
           Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro s _
       exact ((P.blockSpace hx).continuous_cliffordGeneralSpinCliffordCoordinate
         A s).mul continuous_const
-    · simpa using
-        (P.blockSpace hx).continuous_cliffordGeneralSpinSimilitude A
+    · exact (P.blockSpace hx).continuous_cliffordGeneralSpinSimilitude A
   · apply Continuous.prodMk
     · apply continuous_pi
       intro i
@@ -179,7 +178,7 @@ theorem continuous_ambientToBlockGeneralSpinIntrinsicPoint
     let v : Fin n → A := E b
     have hcont : Continuous (fun z : V.CliffordGeneralSpinIntrinsicPoint A ↦
         E.symm (Matrix.mulVec z.matrixPoint.1 v) i) := by
-      simpa only [v] using
+      exact
         (continuous_conjugatedMatrixCoordinate E.symm
           (P.continuous_blockToAmbientBaseChangeIsometryEquiv_symm hx A)
           (fun z : V.CliffordGeneralSpinIntrinsicPoint A ↦ z.matrixPoint.1)
@@ -223,13 +222,13 @@ theorem continuous_ambientToBlockGeneralSpinIntrinsicPoint
         conv_lhs =>
           rw [← (V.cliffordCoordinateBaseChangeBasis A).sum_repr
             (z.cliffordUnit : V.cliffordCoordinateBaseChangeAlgebra A)]
-        simp only [map_sum, map_smul, Finsupp.coe_finset_sum,
+        simp only [map_sum, map_smul, Finsupp.coe_finsetSum,
           Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro s _
       exact (V.continuous_cliffordGeneralSpinCliffordCoordinate A s).mul
         continuous_const
-    · simpa using V.continuous_cliffordGeneralSpinSimilitude A
+    · exact V.continuous_cliffordGeneralSpinSimilitude A
   · apply Continuous.prodMk
     · apply continuous_pi
       intro i
@@ -322,14 +321,12 @@ def blockToAmbientGeneralSpinFullAdelicLeftQuotientHomeomorph
   toEquiv := P.blockToAmbientGeneralSpinFullAdelicLeftQuotientEquiv hx
   continuous_toFun := by
     apply Continuous.quotient_lift
-    simpa only [Function.comp_apply,
-      P.blockToAmbientGeneralSpinFullAdelicLeftQuotientEquiv_mk hx] using
+    exact
       V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.continuous.comp
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx).continuous
   continuous_invFun := by
     apply Continuous.quotient_lift
-    simpa only [Function.comp_apply,
-      P.blockToAmbientGeneralSpinFullAdelicLeftQuotientEquiv_symm_mk hx] using
+    exact
       (P.blockSpace hx).fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.continuous.comp
         (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx).symm.continuous
 

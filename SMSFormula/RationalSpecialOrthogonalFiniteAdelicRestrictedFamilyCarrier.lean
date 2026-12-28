@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicRestrictedFamilyPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -212,7 +210,7 @@ noncomputable def finiteAdelicSpecialOrthogonalRestrictedFamilyGL
   let B :=
     V.finiteAdelicSpecialOrthogonalRestrictedFamilyInverseMatrix g
   refine ⟨A, B, ?_, ?_⟩
-  · ext i j v
+  · ext i j v : 2
     let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
@@ -242,7 +240,7 @@ noncomputable def finiteAdelicSpecialOrthogonalRestrictedFamilyGL
     · subst j
       simpa [Matrix.one_apply] using hij
     · simpa [Matrix.one_apply, h] using hij
-  · ext i j v
+  · ext i j v : 2
     let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
@@ -308,7 +306,7 @@ noncomputable def finiteAdelicSpecialOrthogonalRestrictedFamilyAssembly
   have hform :
       U.1ᵀ * V.finiteAdelicFormMatrix * U.1 =
         V.finiteAdelicFormMatrix := by
-    ext i j v
+    ext i j v : 2
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
         (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦
@@ -338,7 +336,7 @@ noncomputable def finiteAdelicSpecialOrthogonalRestrictedFamilyAssembly
   let go : V.finiteAdelicOrthogonalMatrixSubgroup :=
     ⟨U, hform⟩
   have hdet : U.1.det = 1 := by
-    ext v
+    ext v : 1
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
         (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦

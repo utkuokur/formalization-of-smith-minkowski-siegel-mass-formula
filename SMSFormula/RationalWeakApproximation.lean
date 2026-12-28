@@ -262,19 +262,19 @@ theorem exists_rat_mem_real_and_finitely_many_padic_opens
     if hp : p ∈ S then Classical.choose (hnePadic p hp) else 0
   have hxPadic (p : {p : ℕ // p.Prime}) (hp : p ∈ S) :
       xPadic p ∈ UPadic p := by
-    simpa only [xPadic, dif_pos hp] using Classical.choose_spec (hnePadic p hp)
+    simpa only [xPadic, dite_eq_left hp] using Classical.choose_spec (hnePadic p hp)
   let padicBall (p : {p : ℕ // p.Prime}) (hp : p ∈ S) :=
     Metric.isOpen_iff.mp (hUPadic p hp) (xPadic p) (hxPadic p hp)
   let εPadic (p : {p : ℕ // p.Prime}) : ℝ :=
     if hp : p ∈ S then Classical.choose (padicBall p hp) else 1
   have hεPadic (p : {p : ℕ // p.Prime}) : 0 < εPadic p := by
     by_cases hp : p ∈ S
-    · simpa only [εPadic, dif_pos hp] using
+    · simpa only [εPadic, dite_eq_left hp] using
         (Classical.choose_spec (padicBall p hp)).1
-    · simp only [εPadic, dif_neg hp, zero_lt_one]
+    · simp only [εPadic, dite_eq_right hp, zero_lt_one]
   have hballPadic (p : {p : ℕ // p.Prime}) (hp : p ∈ S) :
       Metric.ball (xPadic p) (εPadic p) ⊆ UPadic p := by
-    simpa only [εPadic, dif_pos hp] using
+    simpa only [εPadic, dite_eq_left hp] using
       (Classical.choose_spec (padicBall p hp)).2
   obtain ⟨q, hqReal, hqPadic⟩ :=
     exists_rat_near_real_and_finitely_many_padic S xReal xPadic
@@ -299,7 +299,7 @@ private def rationalPadicUnit
     (p : {p : ℕ // p.Prime}) (a : ℚ) (ha : a ≠ 0)
     (hval : padicValRat p.1 a = 0) : ℤ_[p.1] :=
   ⟨(a : ℚ_[p.1]), by
-    rw [Padic.norm_eq_zpow_neg_valuation]
+    rw [PadicInt.mem_subring_iff, Padic.norm_eq_zpow_neg_valuation]
     · simp [Padic.valuation_ratCast, hval]
     · exact_mod_cast ha⟩
 
@@ -319,35 +319,28 @@ private lemma padicValRat_prime_zpow_aux
   cases k with
   | ofNat n =>
       change padicValRat p.1 ((p.1 : ℚ) ^ n) = (n : ℤ)
-      rw [padicValRat.pow]
-      · rw [padicValRat.of_nat, padicValNat.self p.2.one_lt]
-        simp
-      · exact_mod_cast p.2.ne_zero
+      rw [padicValRat.pow, padicValRat.of_nat, Nat.multiplicity_self p.2.one_lt]
+      simp
   | negSucc n =>
       change padicValRat p.1 ((p.1 : ℚ) ^ (Int.negSucc n)) = -(n + 1 : ℕ)
-      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow]
-      · rw [padicValRat.of_nat, padicValNat.self p.2.one_lt]
-        simp
-      · exact_mod_cast p.2.ne_zero
+      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow, padicValRat.of_nat,
+        Nat.multiplicity_self p.2.one_lt]
+      simp
 
 private lemma padicValRat_other_prime_zpow_aux
     (p r : {p : ℕ // p.Prime}) (hpr : p ≠ r) (k : ℤ) :
     padicValRat p.1 ((r.1 : ℚ) ^ k) = 0 := by
-  have hnat : padicValNat p.1 r.1 = 0 :=
-    padicValNat_primes (fun h => hpr (Subtype.ext h))
+  have hnat : multiplicity p.1 r.1 = 0 :=
+    multiplicity_primes (fun h => hpr (Subtype.ext h))
   cases k with
   | ofNat n =>
       change padicValRat p.1 ((r.1 : ℚ) ^ n) = 0
-      rw [padicValRat.pow]
-      · rw [padicValRat.of_nat, hnat]
-        simp
-      · exact_mod_cast r.2.ne_zero
+      rw [padicValRat.pow, padicValRat.of_nat, hnat]
+      simp
   | negSucc n =>
       change padicValRat p.1 ((r.1 : ℚ) ^ (Int.negSucc n)) = 0
-      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow]
-      · rw [padicValRat.of_nat, hnat]
-        simp
-      · exact_mod_cast r.2.ne_zero
+      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow, padicValRat.of_nat, hnat]
+      simp
 
 private def auxiliaryPrimeValuationBase
     (S : Finset {p : ℕ // p.Prime})
@@ -480,7 +473,8 @@ theorem exists_fresh_prime_with_prescribed_local_unit_squareClasses
     have hu : IsUnit (unit p hp) :=
       rationalPadicUnit_isUnit p (a p) (ha p hp) (hval p hp)
     have hmap := hu.map (PadicInt.toZModPow (exponent p))
-    simpa [residue, hp, unit, modulus] using hmap
+    simp only [residue, hp, dite_true, unit, modulus]
+    exact hmap
   obtain ⟨ell, hellM, hellPrime, hellCongr⟩ :=
     Nat.forall_exists_prime_gt_and_modEq M hM hRcoprime
   refine ⟨ell, hellPrime, ?_, ?_⟩
@@ -522,7 +516,12 @@ theorem exists_fresh_prime_with_prescribed_local_unit_squareClasses
       (PadicInt.norm_le_pow_iff_mem_span_pow _ _).2 hmem
     have hnormDiff : ‖(ell : ℚ_[p.1]) - (a p : ℚ_[p.1])‖ ≤
         (p.1 : ℝ) ^ (-(exponent p : ℤ)) := by
-      simpa [u, unit, rationalPadicUnit] using hnormInt
+      have hcoe : (((ell : ℤ_[p.1]) - u : ℤ_[p.1]) : ℚ_[p.1]) =
+          (ell : ℚ_[p.1]) - (a p : ℚ_[p.1]) := by
+        rw [PadicInt.coe_sub, PadicInt.coe_natCast]
+        rfl
+      rw [← hcoe, ← PadicInt.norm_def]
+      exact hnormInt
     have hthreshold : (p.1 : ℝ) ^ (-(exponent p : ℤ)) <
         ‖(2 : ℚ_[p.1])‖ ^ 2 := by
       by_cases hp2 : p.1 = 2
@@ -632,11 +631,11 @@ theorem exists_rat_with_prescribed_local_squareClasses_and_one_auxiliary_prime
       exact zpow_pos (by exact_mod_cast p.2.pos) _
     have hddiv : 0 < d / aReal := by
       by_cases hpos : 0 < aReal
-      · simp only [d, auxiliaryPrimeValuationBase, if_pos hpos, one_mul]
+      · simp only [d, auxiliaryPrimeValuationBase, ite_eq_left hpos, one_mul]
         exact div_pos hprodpos hpos
       · have hneg : aReal < 0 := lt_of_le_of_ne (le_of_not_gt hpos)
           haReal
-        simp only [d, auxiliaryPrimeValuationBase, if_neg hpos, neg_one_mul]
+        simp only [d, auxiliaryPrimeValuationBase, ite_eq_right hpos, neg_one_mul]
         exact div_pos_of_neg_of_neg (neg_neg_of_pos hprodpos) hneg
     have hellPos : (0 : ℚ) < ell := by exact_mod_cast hellPrime.pos
     have hrat : 0 < q / aReal := by
@@ -666,10 +665,10 @@ theorem exists_rat_with_prescribed_local_squareClasses_and_one_auxiliary_prime
       have hdval : padicValRat k d = 0 := by
         simpa [p, d] using
           padicValRat_auxiliaryPrimeValuationBase_of_not_mem S a aReal p hpnot
-      letI : Fact k.Prime := ⟨hkPrime⟩
-      letI : Fact ell.Prime := ⟨hellPrime⟩
+      let : Fact k.Prime := ⟨hkPrime⟩
+      let : Fact ell.Prime := ⟨hellPrime⟩
       have hellval : padicValRat k (ell : ℚ) = 0 := by
-        rw [padicValRat.of_nat, padicValNat_primes hkell]
+        rw [padicValRat.of_nat, multiplicity_primes hkell]
         simp
       have hpar0 : valuationParity k q = 0 := by
         rw [valuationParity, show q = d * (ell : ℚ) by rfl,
@@ -1174,7 +1173,7 @@ theorem exists_binaryTernaryCommonRepresents_rat_of_real_and_padic
     exists_binary_gramQuadraticValue_eq_padic_of_real_and_all_but_one
       A hA_symm hA_det q hq ell' hcommonRealQ.1
       (fun p hp => (hcommonExcept p hp).1)
-  letI : Fact ell.Prime := ⟨hellPrime⟩
+  let : Fact ell.Prime := ⟨hellPrime⟩
   obtain ⟨hellOdd, _hAden, hBden, _hAnum, _hAdenDet,
       hBnum, hBdenDet⟩ :=
     matrixPairGoodPrimeData A B hA_det hB_det hellPrime hellNotBad
@@ -1423,8 +1422,8 @@ theorem gramIsotropic_rat_of_real_and_padic_of_add_representation_local_global
       PositiveDefiniteIntegralLattice.GramIsotropic
         (M.map (algebraMap ℚ ℚ_[p]))) :
     PositiveDefiniteIntegralLattice.GramIsotropic M := by
-  letI : NeZero m := ⟨by omega⟩
-  letI : NeZero n := ⟨by omega⟩
+  let : NeZero m := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
   obtain ⟨A, B, P, hA_symm, hA_det, hB_symm, hB_det, hP,
       hcommonReal, hcommonPadic⟩ :=
     exists_differenceGramBlock_common_values_of_real_and_padic
@@ -1750,7 +1749,7 @@ theorem gramIsotropic_rat_of_real_and_padic
         (M.map (algebraMap ℚ ℚ_[p]))) :
     PositiveDefiniteIntegralLattice.GramIsotropic M := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       by_cases hn10 : n ≤ 10
       · interval_cases n
         · exact ternaryGramIsotropic_rat_of_real_and_padic

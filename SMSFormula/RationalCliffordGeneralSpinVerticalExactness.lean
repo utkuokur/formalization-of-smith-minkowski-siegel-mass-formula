@@ -21,8 +21,6 @@ local notation "C" => V.cliffordCoordinateBaseChangeAlgebra A
 
 namespace CliffordGeneralSpinIntrinsicPoint
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- Reversion is the inverse Clifford unit multiplied by the scalar
 similitude. -/

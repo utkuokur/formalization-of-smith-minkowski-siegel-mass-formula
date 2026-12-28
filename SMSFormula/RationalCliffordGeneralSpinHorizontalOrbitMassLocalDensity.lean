@@ -44,8 +44,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 local instance omldDecidableEq : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
@@ -66,7 +64,6 @@ noncomputable local instance omldSOBorelSpace (V : RationalQuadraticSpaceMatrix 
 
 variable (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The lower volume of the pullback of an open subgroup is nonzero (it is open and contains `1`). -/
 theorem padicInvariantDifferentialGroupMeasure_preimage_embed_ne_zero (p : ℕ) [Fact (Nat.Prime p)]
     (K : Subgroup ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroup ℚ_[p]))
@@ -74,26 +71,26 @@ theorem padicInvariantDifferentialGroupMeasure_preimage_embed_ne_zero (p : ℕ) 
     W.padicInvariantDifferentialGroupMeasure p
         (W.nonisotropicLastCoordinateFiberEmbedGroup a ha ℚ_[p] ⁻¹'
           (K : Set ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroup ℚ_[p]))) ≠ 0 := by
-  haveI := W.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  haveI : Measure.IsOpenPosMeasure (W.padicInvariantDifferentialGroupMeasure p) :=
-    (W.padicInvariantDifferentialGroupMeasure_isHaarMeasure p).toIsOpenPosMeasure
+  -- the measure retyped to the carrier of the open set
+  let μ : Measure (W.specialOrthogonalMatrixGroup ℚ_[p]) := W.padicInvariantDifferentialGroupMeasure p
+  have : μ.IsHaarMeasure := W.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   have hopen := hK.preimage (W.continuous_nonisotropicLastCoordinateFiberEmbedGroup a ha ℚ_[p])
-  refine hopen.measure_ne_zero _ ⟨1, ?_⟩
+  refine hopen.measure_ne_zero μ ⟨1, ?_⟩
   change W.nonisotropicLastCoordinateFiberEmbedHom a ha ℚ_[p] 1 ∈ K
   rw [map_one]
   exact K.one_mem
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The lower volume of the pullback of a compact set is finite (the pullback is compact). -/
 theorem padicInvariantDifferentialGroupMeasure_preimage_embed_ne_top (p : ℕ) [Fact (Nat.Prime p)]
     {K : Set ((W.nonisotropicLastExtension a ha).specialOrthogonalMatrixGroup ℚ_[p])}
     (hK : IsCompact K) :
     W.padicInvariantDifferentialGroupMeasure p
         (W.nonisotropicLastCoordinateFiberEmbedGroup a ha ℚ_[p] ⁻¹' K) ≠ ⊤ := by
-  haveI := W.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  haveI : IsFiniteMeasureOnCompacts (W.padicInvariantDifferentialGroupMeasure p) :=
-    (W.padicInvariantDifferentialGroupMeasure_isHaarMeasure p).toIsFiniteMeasureOnCompacts
-  exact (W.isCompact_preimage_nonisotropicLastCoordinateFiberEmbedGroup a ha ℚ_[p] hK).measure_lt_top.ne
+  -- the measure retyped to the carrier of the compact set
+  let μ : Measure (W.specialOrthogonalMatrixGroup ℚ_[p]) := W.padicInvariantDifferentialGroupMeasure p
+  have : μ.IsHaarMeasure := W.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
+  exact ((W.isCompact_preimage_nonisotropicLastCoordinateFiberEmbedGroup a ha ℚ_[p] hK).measure_lt_top
+    (μ := μ)).ne
 
 /-- The orbit mass through local orbit densities: for supplied compact open `U_v`, `K_v` with the
 lift hypothesis, and supplied local densities `c_v` with `vol_V(K_v) = vol_W(e⁻¹K_v) · c_v` and

@@ -60,7 +60,7 @@ theorem rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_sigmaFinite
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P) :
     SigmaFinite
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure P) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_sigmaFinite hP
   unfold rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure
@@ -74,7 +74,7 @@ theorem
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P) :
     Measure.IsHaarMeasure
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure P) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_isHaarMeasure hP
   exact
@@ -89,7 +89,7 @@ theorem
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P) :
     Measure.IsMulLeftInvariant
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure P) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure P) :=
     L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_isHaarMeasure
       hP
@@ -100,7 +100,7 @@ theorem rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_regular
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P) :
     Measure.Regular
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure P) := by
-  letI : Measure.Regular
+  let : Measure.Regular
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_regular hP
   unfold rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure

@@ -133,7 +133,7 @@ theorem exists_oddOrderNormCharacter_eq_neg_one (p : ℕ) [Fact p.Prime] (hp : p
     ∃ q : OrderUnitNormQuotient ℤ_[p] D, oddOrderNormCharacter p hp D hD q = -1 := by
   obtain ⟨v,hv⟩ := quadraticChar_exists_neg_one' (F := ZMod p)
     (by simpa only [ZMod.ringChar_zmod_n] using hp)
-  have hm : normResidueModulus p=p := if_neg hp
+  have hm : normResidueModulus p=p := ite_eq_right hp
   let w : (ZMod (normResidueModulus p))ˣ :=
     Units.map (ZMod.ringEquivCongr hm).symm.toRingHom.toMonoidHom v
   obtain ⟨u,hu⟩ := normResidueUnits_surjective p w
@@ -223,9 +223,9 @@ theorem binaryOddNormCharacter_scalar (K : PositiveDefiniteIntegralLattice 2)
   intro p _
   by_cases hp : p.val.val=2
   · simp [hp]
-  · letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+  · let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     obtain ⟨u,hu,hq⟩ := ha p
-    simp only [dif_neg hp,if_neg hp]
+    simp only [dite_eq_right hp,ite_eq_right hp]
     rw [← hq]
     exact oddOrderNormCharacter_natCast p.val.val hp K.binaryPrimitiveDiscriminant
       K.binaryPrimitiveDiscriminant_mod_four a u hu

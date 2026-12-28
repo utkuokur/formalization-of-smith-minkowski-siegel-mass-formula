@@ -15,6 +15,8 @@ This is only a coordinate-space measure. It does not move the measure to an
 orthogonal group or identify a stabilizer volume.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -24,14 +26,13 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-set_option backward.isDefEq.respectTransparency false in
 private def padicUnitCoordinateBall (p d : ℕ) [Fact (Nat.Prime p)] :
     TopologicalSpace.PositiveCompacts (Fin d → ℚ_[p]) where
   carrier := Set.range (fun z : Fin d → ℤ_[p] ↦ fun i ↦ (z i : ℚ_[p]))
   isCompact' := by
-    exact isCompact_range <|
-      (Topology.IsOpenEmbedding.piMap
-        (fun _ : Fin d ↦ PadicInt.isOpenEmbedding_coe)).continuous
+    have hcoe : Continuous (fun z : ℤ_[p] ↦ (z : ℚ_[p])) :=
+      Metric.continuous_iff.mpr fun _ ε hε ↦ ⟨ε, hε, fun _ h ↦ h⟩
+    exact isCompact_range (continuous_pi fun i ↦ hcoe.comp (continuous_apply i))
   interior_nonempty' := by
     have hopen :
         IsOpen (Set.range (fun z : Fin d → ℤ_[p] ↦ fun i ↦ (z i : ℚ_[p]))) := by
@@ -45,7 +46,7 @@ local instance skewAdjointPadicIsTopologicalAddGroup
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance skewAdjointPadicMeasurableSpace
     (F : Matrix ι ι ℚ) (p : ℕ) [Fact (Nat.Prime p)] :
@@ -122,9 +123,9 @@ theorem skewAdjointPadicCoordinateMeasure_lattice
     (F : Matrix ι ι ℚ) (p : ℕ) [Fact (Nat.Prime p)] :
     skewAdjointPadicCoordinateMeasure F p
         (skewAdjointPadicCoordinateLattice F p) = 1 := by
-  letI := skewAdjointPadicIsTopologicalAddGroup F p
-  letI := skewAdjointPadicMeasurableSpace F p
-  letI := skewAdjointPadicBorelSpace F p
+  let := skewAdjointPadicIsTopologicalAddGroup F p
+  let := skewAdjointPadicMeasurableSpace F p
+  let := skewAdjointPadicBorelSpace F p
   exact Measure.addHaarMeasure_self
 
 /-- The p-adic coordinate measure is an additive Haar measure. This remains an
@@ -132,9 +133,9 @@ explicit theorem value because the model's Borel structure is kept local. -/
 theorem skewAdjointPadicCoordinateMeasure_isAddHaarMeasure
     (F : Matrix ι ι ℚ) (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsAddHaarMeasure (skewAdjointPadicCoordinateMeasure F p) := by
-  letI := skewAdjointPadicIsTopologicalAddGroup F p
-  letI := skewAdjointPadicMeasurableSpace F p
-  letI := skewAdjointPadicBorelSpace F p
+  let := skewAdjointPadicIsTopologicalAddGroup F p
+  let := skewAdjointPadicMeasurableSpace F p
+  let := skewAdjointPadicBorelSpace F p
   unfold skewAdjointPadicCoordinateMeasure
   infer_instance
 

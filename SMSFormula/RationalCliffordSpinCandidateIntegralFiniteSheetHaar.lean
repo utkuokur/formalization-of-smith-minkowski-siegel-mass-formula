@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 3000000
 
 local instance integralFiniteSheetPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -147,7 +145,6 @@ theorem map_padicCliffordSpinCandidateChartGluedMeasure_restrict_identitySource
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]).measurable
   · exact continuous_subtype_val.measurable
 
-set_option backward.isDefEq.respectTransparency false in
 theorem preimage_padicCliffordSpinCandidateIntegralIdentityChart_target_inter_source
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ))
     (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
@@ -168,8 +165,8 @@ theorem preimage_padicCliffordSpinCandidateIntegralIdentityChart_target_inter_so
   · rintro ⟨hxTarget, hxSource⟩
     rw [← eK.image_source_eq_target] at hxTarget
     rcases hxTarget with ⟨k, hkSource, hkx⟩
-    have hkAmbient : k.1 ∈ e.source := by
-      simpa [eK, padicCliffordSpinCandidateIntegralIdentityChart] using hkSource
+    have hkAmbient : k.1 ∈ e.source :=
+      (OpenPartialHomeomorph.subtypeRestr_source e _).le hkSource
     have hfx : e k.1 = e x := by
       have hchart : e k.1 = eK k := rfl
       exact hchart.trans (hkx.trans
@@ -177,8 +174,8 @@ theorem preimage_padicCliffordSpinCandidateIntegralIdentityChart_target_inter_so
     have hkx' : k.1 = x := e.injOn hkAmbient hxSource hfx
     exact ⟨k, hkSource, hkx'⟩
   · rintro ⟨k, hkSource, rfl⟩
-    have hkAmbient : k.1 ∈ e.source := by
-      simpa [eK, padicCliffordSpinCandidateIntegralIdentityChart] using hkSource
+    have hkAmbient : k.1 ∈ e.source :=
+      (OpenPartialHomeomorph.subtypeRestr_source e _).le hkSource
     constructor
     · change f k.1 ∈ eK.target
       have hmap := eK.map_source hkSource
@@ -226,7 +223,7 @@ theorem padicCliffordSpinCandidateIntegralIdentityChart_source_mass_eq_ambient_t
       exact (Measure.restrict_apply (ht.preimage hf)).symm
     _ = (μH.restrict e.target) eK.target := hmap
     _ = μH eK.target := by
-      rw [Measure.restrict_apply ht]
+      refine (Measure.restrict_apply ht).trans ?_
       congr 1
       exact Set.inter_eq_left.mpr
         (e.subtypeRestr_target_subset
@@ -329,7 +326,7 @@ theorem heightOnePadicCliffordSpinCandidateIntegralImageIdentityTargetPatch_none
     change (1 : V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactor
       S v) ∈ (V.padicCliffordSpinCandidateIntegralIdentityChart S v).source
     simpa only [padicCliffordSpinCandidateIntegralIdentityChart,
-      OpenPartialHomeomorph.subtypeRestr_source] using
+      OpenPartialHomeomorph.subtypeRestr_source] using!
       V.one_mem_padicCliffordSpinCandidateIdentityChart_source
         (Rat.HeightOneSpectrum.primesEquiv v.1).1
   let y : fK.range := ⟨fK 1, ⟨1, rfl⟩⟩
@@ -376,14 +373,12 @@ end RationalQuadraticSpaceMatrix
 
 namespace MeasureTheory.TranslatedHomChart
 
-set_option linter.unusedSectionVars false
 
 variable {G H : Type*}
-  [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-  [MeasurableSpace G] [BorelSpace G]
-  [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
-  [MeasurableSpace H] [BorelSpace H]
+  [Group G] [TopologicalSpace G] [MeasurableSpace G]
+  [Group H] [TopologicalSpace H] [MeasurableSpace H]
 
+omit [MeasurableSpace G] [MeasurableSpace H] in
 theorem preimage_target_eq_source_union_of_two_point_kernel
     (f : G →* H) (e : OpenPartialHomeomorph G H)
     (hfe : (f : G → H) = e) (k : G) (hk : f k = 1)
@@ -427,6 +422,7 @@ theorem preimage_target_eq_source_union_of_two_point_kernel
       convert ht using 1
       simp [hk]
 
+omit [MeasurableSpace G] [MeasurableSpace H] in
 theorem disjoint_source_translate_of_kernel_point
     (f : G →* H) (e : OpenPartialHomeomorph G H)
     (hfe : (f : G → H) = e) (k : G) (hk : f k = 1)
@@ -444,6 +440,7 @@ theorem disjoint_source_translate_of_kernel_point
     simpa [mul_assoc] using h
   exact hkone (inv_eq_one.mp hkinv)
 
+omit [TopologicalSpace G] [Group H] [TopologicalSpace H] in
 theorem haarScalar_eq_two_of_two_sheet_patch
     [MeasurableMul G]
     (f : G → H) (μ : Measure G) (ν : Measure H) (c : NNReal)
@@ -461,7 +458,7 @@ theorem haarScalar_eq_two_of_two_sheet_patch
   change (Measure.map f μ) A = (c • ν) A at heval
   rw [Measure.map_apply_of_aemeasurable hf hA, hpre,
     measure_union hdisj htranslate,
-    measure_preimage_mul μ k⁻¹ B, Measure.smul_apply, hmass] at heval
+    measure_preimage_mul μ k⁻¹ B, smul_apply, hmass] at heval
   have hcancel : ν A * (c : ℝ≥0∞) = ν A * 2 := by
     calc
       ν A * (c : ℝ≥0∞) = (c : ℝ≥0∞) * ν A := mul_comm _ _
@@ -475,8 +472,6 @@ end MeasureTheory.TranslatedHomChart
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 3000000
 
 local instance integralFiniteSheetPrimeFact'
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -566,7 +561,7 @@ theorem rangePointMap_preimage_integralImageIdentityTargetPatch
       (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralNegOnePoint S v)
       (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMapToPadic_negOne S v)
       (V.eq_one_or_negOne_of_integralPointMapToPadic_eq_one S v)
-  simpa [heightOnePadicCliffordSpinCandidateIntegralImageIdentityTargetPatch, finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMapToPadic] using h
+  simpa [heightOnePadicCliffordSpinCandidateIntegralImageIdentityTargetPatch, finiteAdelicCliffordSpinCandidateAdmissibleIntegralPointMapToPadic] using! h
 
 theorem padicCliffordSpinCandidateIntegralIdentityChart_source_disjoint_negOne_translate
     {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
@@ -607,7 +602,7 @@ theorem heightOnePadicCliffordSpinCandidateIntegralPointMapHaarScalar_eq_two
     V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralNegOnePoint S v
   let A := V.heightOnePadicCliffordSpinCandidateIntegralImageIdentityTargetPatch S v
   let B := (V.padicCliffordSpinCandidateIntegralIdentityChart S v).source
-  letI : MeasurableMul K := ContinuousMul.measurableMul
+  let : MeasurableMul K := ContinuousMul.measurableMul
   apply MeasureTheory.TranslatedHomChart.haarScalar_eq_two_of_two_sheet_patch
     f μ ν
     (V.heightOnePadicCliffordSpinCandidateIntegralPointMapHaarScalar S v)

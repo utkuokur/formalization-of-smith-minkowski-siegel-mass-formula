@@ -29,7 +29,7 @@ positive-bump space is a statement about a family and is untouched.
 
 namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
-open MeasureTheory Matrix RationalQuadraticSpaceMatrix
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix RationalQuadraticSpaceMatrix
 open scoped ENNReal NNReal
 
 variable {n : ℕ}
@@ -80,7 +80,7 @@ theorem integrable_of_standardScaleOne {r : ℕ} [NeZero r]
     (hcarried : IsStandardCarried 1 g) (hperiodic : IsStandardPeriodic r g) :
     Integrable g (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
   rw [standardScaleOne_eq_sum_cosetIndicator hcarried hperiodic]
-  exact integrable_finset_sum _ fun alpha _ ↦
+  exact integrable_finsetSum _ fun alpha _ ↦
     (integrable_standardCosetIndicator (NeZero.ne r) alpha).const_mul _
 
 /-! ## Transport to a general carrier scale -/
@@ -97,7 +97,7 @@ theorem measurable_of_standardCarried {c d : ℕ} (hc : c ≠ 0) (hd : d ≠ 0)
     {g : (Fin n → RationalFiniteAdele) → ℂ}
     (hcarried : IsStandardCarried c g) (hperiodic : IsStandardPeriodic d g) :
     Measurable g := by
-  haveI : NeZero (c * d) := ⟨Nat.mul_ne_zero hc hd⟩
+  have : NeZero (c * d) := ⟨Nat.mul_ne_zero hc hd⟩
   have hgp : Measurable (standardScalePullback c g) :=
     measurable_of_standardScaleOne (hcarried.scalePullback hc) (hperiodic.scalePullback hc)
   have hcomp : g = (standardScalePullback c g) ∘
@@ -111,7 +111,7 @@ theorem integrable_of_standardCarried {c d : ℕ} (hc : c ≠ 0) (hd : d ≠ 0)
     {g : (Fin n → RationalFiniteAdele) → ℂ}
     (hcarried : IsStandardCarried c g) (hperiodic : IsStandardPeriodic d g) :
     Integrable g (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
-  haveI : NeZero (c * d) := ⟨Nat.mul_ne_zero hc hd⟩
+  have : NeZero (c * d) := ⟨Nat.mul_ne_zero hc hd⟩
   have hq : ((c : ℚ))⁻¹ ≠ 0 := inv_ne_zero (Nat.cast_ne_zero.mpr hc)
   have hgp : Integrable (standardScalePullback c g)
       (rationalFiniteAdeleCoordinateAddHaarMeasure n) :=
@@ -155,7 +155,7 @@ theorem stronglyMeasurable_finiteFactor {g : (Fin n → RationalFiniteAdele) →
     StronglyMeasurable (fun t : RationalFiniteAdele ↦
       ∫ x, g x * complexFiniteChar (t * dotQuadratic C x)
         ∂(rationalFiniteAdeleCoordinateAddHaarMeasure n)) := by
-  letI : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
+  let : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
   have hjoint : StronglyMeasurable
@@ -257,7 +257,7 @@ theorem integrable_shiftedGaussianProductTest (L : PositiveDefiniteIntegralLatti
         polarRealGaussian L ((b : ℂ)) (rationalAdeleVectorRealPart n x - u) *
           g (rationalAdeleVectorFinitePart n x))
       (rationalAdeleCoordinateAddHaarMeasure n) := by
-  letI : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
+  let : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
   have hbre : 0 < ((b : ℂ)).re := by simpa using hb
@@ -348,7 +348,7 @@ theorem isAdelicBruhatL1_of_mem_span_shiftedGaussianGenerators (L : PositiveDefi
       have h0 := isAdelicBruhatL1_shiftedGaussianGenerator L hn hb (0 : Fin n → ℝ)
         one_ne_zero one_ne_zero
         (g := (0 : (Fin n → RationalFiniteAdele) → ℂ)) (fun _ _ ↦ rfl) (fun _ _ _ ↦ rfl)
-      simpa using h0
+      simpa using! h0
   | add x y _ _ hx hy => exact hx.add hy
   | smul a x _ hx => exact hx.const_smul a
 

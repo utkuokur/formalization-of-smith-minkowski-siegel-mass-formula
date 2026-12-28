@@ -139,8 +139,8 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.eval_evenAlignmentWord
         (fun i ↦ (x i : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1])) =
       fun i ↦ (y i : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) := by
   rw [P.eval_unitReflectionWordToPadic_apply]
-  rw [P.unimodularForm.eval_evenAlignmentWord_apply_source]
-  rfl
+  exact congrArg (fun z i ↦ (z i : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]))
+    (P.unimodularForm.eval_evenAlignmentWord_apply_source P.prime_ne_two x y hxy hx)
 
 /-- The cast determinant-corrected shell word is literally a list of
 reflection pairs. -/

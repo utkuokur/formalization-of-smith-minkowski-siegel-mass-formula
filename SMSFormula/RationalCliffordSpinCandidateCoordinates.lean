@@ -161,7 +161,7 @@ theorem scalarExtensionCliffordCoordinateBasis_sum_standardVector_repr_eq_mulVec
       ∑ j, M j i • (Pi.single j 1 : Fin n → K) := by
     ext k
     simp [Pi.single_apply]
-  rw [hvec, map_sum, map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [hvec, map_sum, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro j _
   rw [map_smul, map_smul]

@@ -42,20 +42,20 @@ theorem
     (C : L.ConcreteProperRationalDoubleCosetSet) :
     MeasurableEmbedding
       (L.concreteFullAdelicProperTransversalPieceSourceMap C) := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       L.ConcreteRealSpecialOrthogonalGroup :=
     L.concreteRealSpecialOrthogonalGroup_secondCountable
-  letI : OpensMeasurableSpace
+  let : OpensMeasurableSpace
       L.ConcreteRealSpecialOrthogonalGroup := by
     infer_instance
-  letI : OpensMeasurableSpace
+  let : OpensMeasurableSpace
       L.finiteSpecialOrthogonalLatticeStabilizerSubgroup := by
     infer_instance
-  letI : SecondCountableTopologyEither
+  let : SecondCountableTopologyEither
       L.ConcreteRealSpecialOrthogonalGroup
       L.finiteSpecialOrthogonalLatticeStabilizerSubgroup :=
     ⟨Or.inl L.concreteRealSpecialOrthogonalGroup_secondCountable⟩
-  letI : OpensMeasurableSpace
+  let : OpensMeasurableSpace
       (L.ConcreteRealSpecialOrthogonalGroup ×
         L.finiteSpecialOrthogonalLatticeStabilizerSubgroup) := by
     infer_instance
@@ -76,8 +76,7 @@ theorem
     (Homeomorph.mulLeft
       (L.concreteFullAdelicProperTransversalRepresentative C))
         |>.toMeasurableEquiv.measurableEmbedding
-  simpa [concreteFullAdelicProperTransversalPieceSourceMap,
-    Function.comp_def] using htranslate.comp hstabilizer
+  exact htranslate.comp hstabilizer
 
 /-- Transport to a proper piece preserves the mass of its literal source
 subset. -/

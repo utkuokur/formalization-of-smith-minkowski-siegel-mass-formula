@@ -117,10 +117,10 @@ lemma oddPrimeUnitCharacter_sq {p : ℕ} [Fact p.Prime]
     apply legendreSym.sq_one
     simp
   by_cases hneg : q < 0
-  · simp only [oddPrimeUnitCharacter, if_pos hneg, mul_pow]
+  · simp only [oddPrimeUnitCharacter, ite_eq_left hneg, mul_pow]
     rw [hnegOneSq, hnumSq, hdenSq]
     norm_num
-  · simp only [oddPrimeUnitCharacter, if_neg hneg, one_mul, mul_pow]
+  · simp only [oddPrimeUnitCharacter, ite_eq_right hneg, one_mul, mul_pow]
     rw [hnumSq, hdenSq]
     norm_num
 
@@ -173,7 +173,7 @@ lemma oddPrimeUnitCharacter_mul {p : ℕ} [Fact p.Prime]
   by_cases hqneg : q < 0 <;> by_cases hrneg : r < 0
   · have hspos : ¬s < 0 := by
       exact not_lt_of_ge (mul_pos_of_neg_of_neg hqneg hrneg).le
-    simp only [if_neg hspos, if_pos hqneg, if_pos hrneg]
+    simp only [ite_eq_right hspos, ite_eq_left hqneg, ite_eq_left hrneg]
     ring_nf
     rw [hnegOneSq]
     ring
@@ -181,13 +181,13 @@ lemma oddPrimeUnitCharacter_mul {p : ℕ} [Fact p.Prime]
       have hrpos : 0 < r :=
         lt_of_le_of_ne (not_lt.mp hrneg) (Ne.symm hr)
       exact mul_neg_of_neg_of_pos hqneg hrpos
-    simp only [if_pos hsneg, if_pos hqneg, if_neg hrneg]
+    simp only [ite_eq_left hsneg, ite_eq_left hqneg, ite_eq_right hrneg]
     ring
   · have hsneg : s < 0 := by
       have hqpos : 0 < q :=
         lt_of_le_of_ne (not_lt.mp hqneg) (Ne.symm hq)
       exact mul_neg_of_pos_of_neg hqpos hrneg
-    simp only [if_pos hsneg, if_neg hqneg, if_pos hrneg]
+    simp only [ite_eq_left hsneg, ite_eq_right hqneg, ite_eq_left hrneg]
     ring
   · have hspos : ¬s < 0 := by
       have hqpos : 0 < q :=
@@ -195,7 +195,7 @@ lemma oddPrimeUnitCharacter_mul {p : ℕ} [Fact p.Prime]
       have hrpos : 0 < r :=
         lt_of_le_of_ne (not_lt.mp hrneg) (Ne.symm hr)
       exact not_lt_of_ge (mul_pos hqpos hrpos).le
-    simp only [if_neg hspos, if_neg hqneg, if_neg hrneg]
+    simp only [ite_eq_right hspos, ite_eq_right hqneg, ite_eq_right hrneg]
     ring
 
 /-- Inversion does not change the odd-prime unit character of a nonzero
@@ -324,7 +324,7 @@ lemma valuationParity_mul_sq {p : ℕ} [Fact p.Prime]
     (q x : ℚ) (hq : q ≠ 0) (hx : x ≠ 0) :
     valuationParity p (q * x ^ 2) = valuationParity p q := by
   unfold valuationParity
-  rw [padicValRat.mul hq (pow_ne_zero 2 hx), padicValRat.pow hx]
+  rw [padicValRat.mul hq (pow_ne_zero 2 hx), padicValRat.pow x]
   congr 1
   omega
 
@@ -489,9 +489,9 @@ lemma dyadicUnitRepresentative_odd {q : ℚ} (hq : q ≠ 0) :
     rw [Int.natAbs_ne_zero]
     exact Rat.num_ne_zero.mpr hq
   have hnumOdd : Odd (pFreeNatPart 2 q.num.natAbs : ℤ) :=
-    (Int.odd_coe_nat _).mpr (pFreeNatPart_two_odd hnum0)
+    (Int.odd_natCast _).mpr (pFreeNatPart_two_odd hnum0)
   have hdenOdd : Odd (pFreeNatPart 2 q.den : ℤ) :=
-    (Int.odd_coe_nat _).mpr (pFreeNatPart_two_odd q.den_nz)
+    (Int.odd_natCast _).mpr (pFreeNatPart_two_odd q.den_nz)
   have hsign : Odd (if q < 0 then (-1 : ℤ) else 1) := by
     split <;> norm_num
   exact (hsign.mul hnumOdd).mul hdenOdd
@@ -512,7 +512,7 @@ private lemma pFreeNatPart_sq_cast_zmod_eight {n : ℕ} (hn : n ≠ 0) :
     ((pFreeNatPart 2 n : ℕ) : ZMod 8) ^ 2 = 1 := by
   simpa only [Int.cast_natCast] using
     odd_int_sq_cast_zmod_eight
-      ((Int.odd_coe_nat _).mpr (pFreeNatPart_two_odd hn))
+      ((Int.odd_natCast _).mpr (pFreeNatPart_two_odd hn))
 
 /-- The explicit dyadic unit representative is multiplicative modulo eight on
 nonzero rational inputs. -/
@@ -562,19 +562,19 @@ lemma dyadicUnitRepresentative_mul_cast
   by_cases hqneg : q < 0 <;> by_cases hrneg : r < 0
   · have hspos : ¬s < 0 :=
       not_lt_of_ge (mul_pos_of_neg_of_neg hqneg hrneg).le
-    simp only [if_neg hspos, if_pos hqneg, if_pos hrneg]
+    simp only [ite_eq_right hspos, ite_eq_left hqneg, ite_eq_left hrneg]
     ring
   · have hsneg : s < 0 := by
       have hrpos : 0 < r :=
         lt_of_le_of_ne (not_lt.mp hrneg) (Ne.symm hr)
       exact mul_neg_of_neg_of_pos hqneg hrpos
-    simp only [if_pos hsneg, if_pos hqneg, if_neg hrneg]
+    simp only [ite_eq_left hsneg, ite_eq_left hqneg, ite_eq_right hrneg]
     ring
   · have hsneg : s < 0 := by
       have hqpos : 0 < q :=
         lt_of_le_of_ne (not_lt.mp hqneg) (Ne.symm hq)
       exact mul_neg_of_pos_of_neg hqpos hrneg
-    simp only [if_pos hsneg, if_neg hqneg, if_pos hrneg]
+    simp only [ite_eq_left hsneg, ite_eq_right hqneg, ite_eq_left hrneg]
     ring
   · have hspos : ¬s < 0 := by
       have hqpos : 0 < q :=
@@ -582,7 +582,7 @@ lemma dyadicUnitRepresentative_mul_cast
       have hrpos : 0 < r :=
         lt_of_le_of_ne (not_lt.mp hrneg) (Ne.symm hr)
       exact not_lt_of_ge (mul_pos hqpos hrpos).le
-    simp only [if_neg hspos, if_neg hqneg, if_neg hrneg]
+    simp only [ite_eq_right hspos, ite_eq_right hqneg, ite_eq_right hrneg]
     ring
 
 /-- Removing one rational factor of two does not change the explicit dyadic
@@ -754,7 +754,7 @@ a nonzero rational square. -/
 lemma dyadicHilbertSymbol_mul_sq_left
     (a b x : ℚ) (ha : a ≠ 0) (hx : x ≠ 0) :
     dyadicHilbertSymbol (a * x ^ 2) b = dyadicHilbertSymbol a b := by
-  letI : Fact (Nat.Prime 2) := ⟨by norm_num⟩
+  let : Fact (Nat.Prime 2) := ⟨by norm_num⟩
   simp [dyadicHilbertSymbol, dyadicUnitEpsilon_mul_sq a x ha hx,
     dyadicUnitOmega_mul_sq a x ha hx,
     valuationParity_mul_sq (p := 2) a x ha hx]

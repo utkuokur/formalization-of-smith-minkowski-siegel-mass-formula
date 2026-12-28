@@ -18,7 +18,7 @@ theorem MeasureTheory.Measure.eq_of_isHaarMeasure_of_apply_eq {G : Type*} [Group
     {E : Set G} (h0 : ν E ≠ 0) (htop : ν E ≠ ⊤) (h : μ E = ν E) : μ = ν := by
   have hs := Measure.isMulLeftInvariant_eq_smul μ ν
   have hE := congrArg (fun m : Measure G ↦ m E) hs
-  simp only [Measure.smul_apply, h] at hE
+  simp only [smul_apply, h] at hE
   have hc : (Measure.haarScalarFactor μ ν : ℝ≥0∞) = 1 := by
     have := (ENNReal.mul_eq_right h0 htop).1 hE.symm
     exact this

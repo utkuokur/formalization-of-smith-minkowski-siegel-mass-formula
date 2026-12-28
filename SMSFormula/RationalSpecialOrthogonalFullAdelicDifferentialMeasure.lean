@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 400000
 
 local instance fullAdelicDifferentialProductRealMeasurableSpace
     (V : RationalQuadraticSpaceMatrix n) :
@@ -74,15 +72,14 @@ def realFiniteInvariantDifferentialGroupMeasure
   V.realInvariantDifferentialGroupMeasure.prod
     V.finiteAdelicInvariantDifferentialGroupMeasure
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The literal real/finite differential product is sigma-finite. -/
 theorem realFiniteInvariantDifferentialGroupMeasure_sigmaFinite
     (V : RationalQuadraticSpaceMatrix n) :
     SigmaFinite V.realFiniteInvariantDifferentialGroupMeasure := by
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
     finiteAdelicInvariantDifferentialGroupMeasure_isSigmaFinite V
   unfold realFiniteInvariantDifferentialGroupMeasure
   exact Measure.prod.instSigmaFinite
@@ -94,18 +91,18 @@ theorem realFiniteInvariantDifferentialGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure
       V.realFiniteInvariantDifferentialGroupMeasure := by
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
     finiteAdelicInvariantDifferentialGroupMeasure_isSigmaFinite V
-  letI : SFinite V.realInvariantDifferentialGroupMeasure := by
+  let : SFinite V.realInvariantDifferentialGroupMeasure := by
     infer_instance
-  letI : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
+  let : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
     infer_instance
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
     V.realInvariantDifferentialGroupMeasure_isHaarMeasure
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.finiteAdelicInvariantDifferentialGroupMeasure :=
     V.finiteAdelicInvariantDifferentialGroupMeasure_isHaarMeasure
   unfold realFiniteInvariantDifferentialGroupMeasure
@@ -117,14 +114,14 @@ theorem realFiniteInvariantDifferentialGroupMeasure_isHaarMeasure
 theorem realFiniteInvariantDifferentialGroupMeasure_ne_zero
     (V : RationalQuadraticSpaceMatrix n) :
     V.realFiniteInvariantDifferentialGroupMeasure ≠ 0 := by
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
     finiteAdelicInvariantDifferentialGroupMeasure_isSigmaFinite V
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
     V.realInvariantDifferentialGroupMeasure_isHaarMeasure
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.finiteAdelicInvariantDifferentialGroupMeasure :=
     V.finiteAdelicInvariantDifferentialGroupMeasure_isHaarMeasure
   have hreal : V.realInvariantDifferentialGroupMeasure Set.univ ≠ 0 :=
@@ -145,37 +142,36 @@ theorem realFiniteInvariantDifferentialGroupMeasure_ne_zero
         (V.RealSpecialOrthogonalGroup ×
           V.FiniteAdelicSpecialOrthogonalGroup)) Set.univ at huniv
   rw [Measure.prod_apply MeasurableSet.univ] at huniv
-  simp only [Set.preimage_univ, lintegral_const, Measure.coe_zero,
+  simp only [Set.preimage_univ, lintegral_const, FunLike.coe_zero,
     Pi.zero_apply] at huniv
   exact (mul_ne_zero hfinite hreal) huniv
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The literal real/finite differential product is regular. -/
 theorem realFiniteInvariantDifferentialGroupMeasure_regular
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.Regular V.realFiniteInvariantDifferentialGroupMeasure := by
-  letI : LocallyCompactSpace V.RealSpecialOrthogonalGroup :=
+  let : LocallyCompactSpace V.RealSpecialOrthogonalGroup :=
     specialFormPreservingRealGroup_locallyCompact
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SecondCountableTopology V.RealSpecialOrthogonalGroup :=
+  let : SecondCountableTopology V.RealSpecialOrthogonalGroup :=
     specialFormPreservingRealGroup_secondCountable V.pairingMatrix
-  letI : IsLocallyFiniteMeasure V.realInvariantDifferentialGroupMeasure :=
+  let : IsLocallyFiniteMeasure V.realInvariantDifferentialGroupMeasure :=
     specialFormPreservingSmoothRealDifferentialMeasure_isLocallyFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.finiteAdelicInvariantDifferentialGroupMeasure :=
     finiteAdelicInvariantDifferentialGroupMeasure_isLocallyFinite V
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realFiniteInvariantDifferentialGroupMeasure := by
     unfold realFiniteInvariantDifferentialGroupMeasure
     exact Measure.prod.instIsLocallyFiniteMeasure
       (μ := V.realInvariantDifferentialGroupMeasure)
       (ν := V.finiteAdelicInvariantDifferentialGroupMeasure)
-  letI : RegularSpace
+  let : RegularSpace
       (V.RealSpecialOrthogonalGroup ×
         V.FiniteAdelicSpecialOrthogonalGroup) :=
     IsTopologicalGroup.regularSpace _
-  letI : TopologicalSpace.PseudoMetrizableSpace
+  let : TopologicalSpace.PseudoMetrizableSpace
       (V.RealSpecialOrthogonalGroup ×
         V.FiniteAdelicSpecialOrthogonalGroup) :=
     TopologicalSpace.PseudoMetrizableSpace.of_regularSpace_secondCountableTopology
@@ -226,7 +222,7 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_ne_zero
 theorem fullAdelicInvariantDifferentialGroupMeasure_sigmaFinite
     (V : RationalQuadraticSpaceMatrix n) :
     SigmaFinite V.fullAdelicInvariantDifferentialGroupMeasure := by
-  letI : SigmaFinite V.realFiniteInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realFiniteInvariantDifferentialGroupMeasure :=
     V.realFiniteInvariantDifferentialGroupMeasure_sigmaFinite
   unfold fullAdelicInvariantDifferentialGroupMeasure
   exact
@@ -237,7 +233,7 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure
       V.fullAdelicInvariantDifferentialGroupMeasure := by
-  letI : Measure.IsHaarMeasure V.realFiniteInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.realFiniteInvariantDifferentialGroupMeasure :=
     V.realFiniteInvariantDifferentialGroupMeasure_isHaarMeasure
   unfold fullAdelicInvariantDifferentialGroupMeasure
   exact
@@ -251,7 +247,7 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_isMulLeftInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsMulLeftInvariant
       V.fullAdelicInvariantDifferentialGroupMeasure := by
-  letI : Measure.IsHaarMeasure V.fullAdelicInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.fullAdelicInvariantDifferentialGroupMeasure :=
     V.fullAdelicInvariantDifferentialGroupMeasure_isHaarMeasure
   infer_instance
 
@@ -259,7 +255,7 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_isMulLeftInvariant
 theorem fullAdelicInvariantDifferentialGroupMeasure_regular
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.Regular V.fullAdelicInvariantDifferentialGroupMeasure := by
-  letI : Measure.Regular V.realFiniteInvariantDifferentialGroupMeasure :=
+  let : Measure.Regular V.realFiniteInvariantDifferentialGroupMeasure :=
     V.realFiniteInvariantDifferentialGroupMeasure_regular
   unfold fullAdelicInvariantDifferentialGroupMeasure
   exact

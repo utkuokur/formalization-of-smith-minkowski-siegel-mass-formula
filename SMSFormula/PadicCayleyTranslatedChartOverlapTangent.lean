@@ -16,6 +16,8 @@ The reverse transition has the inverse factorization.
 All exact-chart comparisons are pointwise.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology
@@ -48,7 +50,6 @@ theorem padicCayleyInverseDerivative_comp_forwardDerivative
   exact hcomp.unique
     ((hasFDerivAt_id (𝕜 := ℚ_[p]) X).congr_of_eventuallyEq heq)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The restricted forward derivative is the Cayley image multiplied by its
 intrinsic left-trivialized derivative. -/
 theorem skewAdjointPadicCayleyForwardDerivative_eq_forward_mul_leftTrivialized

@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.Topology.Algebra.Group.Units
 import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 /-! # The compact-open subgroup of p-adic integral units -/
@@ -37,8 +38,8 @@ theorem isOpen_padicIntegralUnitsSubgroup
 theorem isCompact_padicIntegralUnitsSubgroup
     (p : ℕ) [Fact p.Prime] :
     IsCompact (padicIntegralUnitsSubgroup p : Set ℚ_[p]ˣ) := by
-  have hp : IsCompact (PadicInt.subring p : Set ℚ_[p]) := by
-    simpa only [isCompact_iff_compactSpace] using PadicInt.compactSpace p
+  have hp : IsCompact (PadicInt.subring p : Set ℚ_[p]) :=
+    isCompact_iff_compactSpace.mpr (PadicInt.compactSpace p)
   exact Submonoid.units_isCompact hp
 
 end RationalQuadraticSpaceMatrix

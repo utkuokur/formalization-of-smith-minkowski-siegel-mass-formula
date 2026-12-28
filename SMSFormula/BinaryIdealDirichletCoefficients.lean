@@ -23,7 +23,7 @@ noncomputable def fieldSignExtension (d : ℤ) : ℕ →*₀ ℂ where
     · simp [hm]
     by_cases hn : n=0
     · simp [hn]
-    simp only [if_neg hm,if_neg hn,if_neg (mul_ne_zero hm hn),Nat.factorization_mul hm hn]
+    simp only [ite_eq_right hm,ite_eq_right hn,ite_eq_right (mul_ne_zero hm hn),Nat.factorization_mul hm hn]
     exact Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
 /-- Its values on all prime powers include exponent zero. -/
@@ -37,7 +37,7 @@ theorem fieldSignExtension_prime_pow (d : ℤ) (p k : ℕ) [Fact p.Prime] :
 theorem conductorPrimeSign_norm_le_one (d : ℤ) (p : ℕ) :
     ‖(conductorPrimeSign d p : ℂ)‖ ≤ 1 := by
   by_cases hp : p.Prime
-  · letI : Fact p.Prime := ⟨hp⟩
+  · let : Fact p.Prime := ⟨hp⟩
     rcases conductorPrimeSign_trichotomy d p with h | h | h <;> rw [h] <;> norm_num
   · simp [conductorPrimeSign,hp]
 
@@ -46,8 +46,8 @@ theorem fieldSignExtension_norm_le_one (d : ℤ) (n : ℕ) : ‖fieldSignExtensi
   by_cases hn : n=0
   · simp [hn]
   change ‖if n=0 then (0 : ℂ) else _‖ ≤ 1
-  rw [if_neg hn,Nat.prod_factorization_eq_prod_primeFactors,norm_prod]
-  apply Finset.prod_le_one
+  rw [ite_eq_right hn,Nat.prod_factorization_eq_prod_primeFactors,norm_prod]
+  apply Finset.prod_le_one₀
   · intro p _
     exact norm_nonneg _
   · intro p _
@@ -78,13 +78,13 @@ theorem maximalNormArithmetic_apply (hD : b^2-4*a*c<0) (n : ℕ) (hn : n ≠ 0) 
     maximalNormArithmetic a b c hD n =
       (Nat.card {J : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) //
         Ideal.absNorm J=n} : ℂ) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   simp [maximalNormArithmetic,toArithmeticFunction,hn]
 
 theorem maximalNormArithmetic_isMultiplicative (hD : b^2-4*a*c<0) :
     letI := fractionNumberField a b c hD
     (maximalNormArithmetic a b c hD).IsMultiplicative := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply ArithmeticFunction.IsMultiplicative.iff_ne_zero.mpr
   constructor
   · rw [maximalNormArithmetic_apply a b c hD 1 one_ne_zero,card_normIdeals_one]
@@ -101,12 +101,12 @@ theorem maximalNormArithmetic_eq_zeta_mul_fieldSign (hD : b^2-4*a*c<0) :
     maximalNormArithmetic a b c hD =
       (ζ : ArithmeticFunction ℂ) *
         fieldSignArithmetic (NumberField.discr (FractionRing (CoefficientOrder a b c))) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply (ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_prime_powers _
     (maximalNormArithmetic_isMultiplicative a b c hD) _
     (ArithmeticFunction.isMultiplicative_zeta.natCast.mul (fieldSignArithmetic_isMultiplicative _))).mpr
   intro p k hp
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   rw [maximalNormArithmetic_apply a b c hD (p^k) (pow_ne_zero k hp.ne_zero),
     ArithmeticFunction.coe_zeta_mul_apply,Nat.divisors_prime_pow hp,
     Finset.sum_map]
@@ -123,7 +123,7 @@ theorem card_maximalNormIdeals_eq_divisor_sum (hD : b^2-4*a*c<0)
       Ideal.absNorm J=n} : ℂ) =
         ∑ r ∈ n.divisors,fieldSignExtension
           (NumberField.discr (FractionRing (CoefficientOrder a b c))) r := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [← maximalNormArithmetic_apply a b c hD n hn,
     maximalNormArithmetic_eq_zeta_mul_fieldSign a b c hD,ArithmeticFunction.coe_zeta_mul_apply]
   rfl
@@ -136,7 +136,7 @@ theorem dedekindZeta_eq_riemannZeta_mul_fieldSignLSeries (hD : b^2-4*a*c<0)
     NumberField.dedekindZeta (FractionRing (CoefficientOrder a b c)) s =
       riemannZeta s * LSeries (fieldSignExtension
         (NumberField.discr (FractionRing (CoefficientOrder a b c)))) s := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   let d := NumberField.discr (FractionRing (CoefficientOrder a b c))
   have he : NumberField.dedekindZeta (FractionRing (CoefficientOrder a b c)) s =
       LSeries (maximalNormArithmetic a b c hD) s := by

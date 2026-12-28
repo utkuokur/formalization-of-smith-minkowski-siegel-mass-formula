@@ -52,7 +52,6 @@ local instance feriPrimeFact (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
 local instance feriPadicMeasurableSpace (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p] := borel _
 local instance feriPadicBorelSpace (p : ℕ) [Fact p.Prime] : BorelSpace ℚ_[p] := ⟨rfl⟩
 
-set_option maxHeartbeats 8000000 in
 /-- The represented-norm theta identity at an integral representative for a supplied Euler
 fiber measure: `Θ_b(φ) · τ_L = τ_{L_W} · ∫⁻ φ dσ` in every rank at least four. -/
 theorem exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_of_measure
@@ -178,9 +177,9 @@ theorem exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_o
     rationalIdeleClassUnitLogCutoff measurable_rationalIdeleClassUnitLogCutoff
     rationalIdeleClassLogCutoffLIntegral_unit_ne_zero rationalIdeleClassLogCutoffLIntegral_unit_ne_top
     ∅ ∅ hPA0 hPL0 hA hL TE hE Sp hSp hST h2T hOddA hOddW hBT hqT φ hφm
-  letI := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ s + 2 + 1)
-  letI := secondCountableTopology_fiberActingGroup L
-  letI := sigmaCompactSpace_fiberActingGroup L
+  let := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ s + 2 + 1)
+  let := secondCountableTopology_fiberActingGroup L
+  let := sigmaCompactSpace_fiberActingGroup L
   have hσ := eq_smul_of_compactOpen_subgroup σ (nativeShellMeasureOnValueFiber L P hx)
     (isTransitiveAction_nativeValueFiber L P hx) (L.rationalDiagonalValueFiberPoint x)
     L.fullAdelicLatticeStabilizerOnMatrixCarrier

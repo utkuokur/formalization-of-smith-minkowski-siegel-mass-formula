@@ -51,7 +51,7 @@ theorem zero_mem_translatedCarrier (M : Matrix (Fin n) (Fin n) RationalFiniteAde
     M.mulVec (0 : Fin n → RationalFiniteAdele) ∈ integralFiniteAdeleVectors n := by
   rw [Matrix.mulVec_zero]
   intro i
-  simpa using (integralFiniteAdeleSubring).zero_mem
+  simp
 
 /-- The moved carrier is closed under addition. -/
 theorem add_mem_translatedCarrier (M : Matrix (Fin n) (Fin n) RationalFiniteAdele)

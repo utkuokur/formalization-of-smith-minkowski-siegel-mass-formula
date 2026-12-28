@@ -63,7 +63,7 @@ theorem realCoordinateFourierChar_neg_mul_eq_dotProduct
 theorem continuous_realCoordinateFourierChar (d : ℕ) :
     Continuous (realCoordinateFourierChar d) := by
   simpa [realCoordinateFourierChar] using
-    (continuous_finset_prod Finset.univ fun i _ ↦
+    (continuous_finsetProd Finset.univ fun i _ ↦
       Real.continuous_fourierChar.comp (continuous_apply i))
 
 noncomputable def realCoordinateGaussian (d : ℕ) (b : ℂ) (x : Fin d → ℝ) : ℂ :=
@@ -77,7 +77,7 @@ noncomputable def realCoordinateGaussianFourierProduct
 
 theorem continuous_realCoordinateGaussian (d : ℕ) (b : ℂ) :
     Continuous (realCoordinateGaussian d b) := by
-  apply continuous_finset_prod Finset.univ
+  apply continuous_finsetProd Finset.univ
   intro i _hi
   exact Complex.continuous_exp.comp (by fun_prop)
 
@@ -145,6 +145,7 @@ theorem realCoordinate_fourierIntegral_gaussian
       intro i _hi
       change Fourier.fourierIntegral Real.fourierChar volume
         (fun x : ℝ ↦ Complex.exp (-Real.pi * b * (x : ℂ) ^ 2)) (w i) = _
+      rw [Fourier.fourierIntegral_def]
       have h := congrFun (fourier_gaussian_pi hb) (w i)
       rw [Real.fourier_real_eq] at h
       simpa only [Circle.smul_def, smul_eq_mul] using h
@@ -162,8 +163,7 @@ theorem polarRealSqrtMatrix_posDef (L : PositiveDefiniteIntegralLattice n) :
 
 theorem polarRealSqrtMatrix_isSymm (L : PositiveDefiniteIntegralLattice n) :
     L.polarRealSqrtMatrix.IsSymm := by
-  have h := L.polarRealSqrtMatrix_posDef.posSemidef.isHermitian.eq
-  simpa [conjTranspose, transpose] using h
+  exact L.polarRealSqrtMatrix_posDef.posSemidef.isHermitian.isSymm
 
 theorem polarRealSqrtMatrix_mul_self (L : PositiveDefiniteIntegralLattice n) :
     L.polarRealSqrtMatrix * L.polarRealSqrtMatrix =
@@ -245,7 +245,7 @@ theorem integrable_polarRealGaussian
     (Matrix.toLin' L.polarRealSqrtMatrix).continuous_of_finiteDimensional.measurable.aemeasurable
   have hcomp := (integrable_map_measure
     hstdmap.aestronglyMeasurable hmeas).mp hstdmap
-  simpa [polarRealGaussian] using hcomp
+  exact hcomp
 
 /-- Exact positive-definite matrix Gaussian Fourier formula for the fixed
 coordinate measure and exact polar frequency `Cy`. -/
@@ -282,7 +282,7 @@ theorem polarReal_fourierIntegral_gaussian
       (volume : Measure (Fin n → ℝ)) :=
     (Matrix.toLin' L.polarRealSqrtMatrix).continuous_of_finiteDimensional.measurable.aemeasurable
   have hgcont : Continuous g := by
-    apply Continuous.smul
+    apply Continuous.fun_smul
     · exact continuous_realCoordinateFourierChar n |>.comp (by fun_prop)
     · exact continuous_realCoordinateGaussian n b
   have hchange :

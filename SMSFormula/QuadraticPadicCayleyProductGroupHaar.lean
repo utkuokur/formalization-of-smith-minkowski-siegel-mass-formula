@@ -10,6 +10,8 @@ followed by the identity Cayley chart therefore has group-Haar integral equal to
 the rational form ratio times the actual horizontal orbit-relative factor times
 the lower-density-weighted source integral. No chart is chosen: the identity
 chart is the Cayley map; the group Haar is the repository's. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Filter Set
 open scoped Matrix.Norms.Operator Topology ENNReal NNReal
@@ -37,7 +39,7 @@ local instance groupHaarPadicBorelSpace : BorelSpace ℚ_[p] := ⟨rfl⟩
 local instance groupHaarLowerLieIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 local instance groupHaarSkewMeasurableSpace (F : Matrix (Fin (n+1)) (Fin (n+1)) ℚ) :
     MeasurableSpace (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
   borel _
@@ -98,7 +100,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
     (hv : (Pi.basisFun ℚ_[p] (Fin n)).det
       (fun i j ↦ (dS (v i) *ᵥ lastCoordinateVector) j.castSucc) ≠ 0)
 
-set_option maxHeartbeats 1600000 in
 include hs hv in
 /-- Relative fiber product on the group: on every sufficiently small exact compact
 open coordinate ball `U` around `(Y, 0)`, the actual product maps `U`
@@ -173,7 +174,7 @@ theorem lastCayleyProduct_exists_forall_lintegral_groupHaar :
   have hUsrc : f '' U ⊆ (skewAdjointPadicCayleySource (W.nonisotropicLastExtension a ha).pairingMatrix p) := by
     rintro _ ⟨q, hq, rfl⟩
     have := hεsub (closedBall_subset_ball hr3 hq)
-    simpa only [Set.mem_setOf_eq, ContinuousLinearEquiv.symm_apply_apply] using this
+    simpa only [Set.mem_ofPred_eq, ContinuousLinearEquiv.symm_apply_apply] using! this
   refine ⟨hUsrc, hinj, fun G ↦ ?_⟩
   -- measurability of the image
   have hUc : IsCompact U := eE.toHomeomorph.isCompact_preimage.mpr (isCompact_closedBall _ _)
@@ -227,7 +228,7 @@ theorem lastCayleyProduct_exists_forall_lintegral_groupHaar :
           (skewAdjointPadicCoordinateMeasure (W.nonisotropicLastExtension a ha).pairingMatrix p)) := by
     apply setLIntegral_congr_fun hAm
     intro X _
-    simp only [Pi.mul_apply, lastCayleyChartPullback, dif_pos X.2, Subtype.coe_eta]
+    simp only [Pi.mul_apply, lastCayleyChartPullback, dite_eq_left X.2, Subtype.coe_eta]
     rfl
   rw [hint, ← hback, ← W.lastCayleyProductTargetMeasure_eq_repository a ha p]
   exact hlaw (W.lastCayleyChartPullback a ha p G)

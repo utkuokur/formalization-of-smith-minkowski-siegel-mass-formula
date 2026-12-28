@@ -16,7 +16,6 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-set_option synthInstance.maxHeartbeats 100000
 
 namespace PositiveDefiniteIntegralLattice
 
@@ -49,7 +48,7 @@ theorem concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure_isLeftMea
       L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P)
       (L.concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure P) := by
-  letI : Countable
+  let : Countable
       L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup :=
     L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup_countable
   constructor

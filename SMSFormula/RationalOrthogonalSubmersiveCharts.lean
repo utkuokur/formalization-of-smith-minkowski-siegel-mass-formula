@@ -146,22 +146,24 @@ theorem orthogonalCoordinateRing_smooth :
     Algebra.Smooth ℚ V.orthogonalCoordinateRing :=
   RingHom.smooth_algebraMap.mp V.orthogonalCoordinateRing_ringHom_smooth
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The existing special-orthogonal coordinate algebra is smooth over `ℚ`,
 as the determinant-one localization of the orthogonal coordinate algebra. -/
 theorem specialOrthogonalCoordinateRing_smooth :
     Algebra.Smooth ℚ V.specialOrthogonalCoordinateRing := by
-  letI : Algebra.Smooth ℚ V.orthogonalCoordinateRing :=
+  let : Algebra.Smooth ℚ V.orthogonalCoordinateRing :=
     V.orthogonalCoordinateRing_smooth
-  letI : Algebra V.orthogonalCoordinateRing V.orthogonalDetOneComponentRing :=
+  let : Algebra V.orthogonalCoordinateRing V.orthogonalDetOneComponentRing :=
     RingHom.toAlgebra (R := V.orthogonalCoordinateRing)
       (S := V.orthogonalDetOneComponentRing)
       (Ideal.Quotient.mk (Ideal.span {V.orthogonalDeterminant - 1}))
-  letI : Algebra.Smooth V.orthogonalCoordinateRing
+  let : Algebra.Smooth V.orthogonalCoordinateRing
       V.orthogonalDetOneComponentRing :=
     Algebra.Smooth.of_isLocalization_Away
       (V.orthogonalDeterminant + 1)
-  letI : Algebra.Smooth ℚ V.orthogonalDetOneComponentRing :=
+  have : @IsScalarTower ℚ V.orthogonalCoordinateRing V.orthogonalDetOneComponentRing
+      Algebra.toSMul Algebra.toSMul Algebra.toSMul :=
+    IsScalarTower.of_algebraMap_eq' (RingHom.ext_rat _ _)
+  let : Algebra.Smooth ℚ V.orthogonalDetOneComponentRing :=
     Algebra.Smooth.comp ℚ V.orthogonalCoordinateRing
       V.orthogonalDetOneComponentRing
   exact Algebra.Smooth.of_equiv (R := ℚ) (A := V.orthogonalDetOneComponentRing)

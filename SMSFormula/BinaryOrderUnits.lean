@@ -44,8 +44,8 @@ theorem coefficientUnitsToIntegerUnits_injective :
 
 theorem finite_coefficientOrder_units (hD : b^2-4*a*c < 0) :
     Finite (CoefficientOrder a b c)ˣ := by
-  letI := fractionNumberField a b c hD
-  letI := fraction_finite_integerUnits a b c hD
+  let := fractionNumberField a b c hD
+  let := fraction_finite_integerUnits a b c hD
   exact Finite.of_injective _ (coefficientUnitsToIntegerUnits_injective a b c)
 
 /-- The index of the actual original unit image in the same maximal-order
@@ -53,8 +53,8 @@ unit group. It is not silently replaced by one. -/
 noncomputable def orderUnitIndex : ℕ := (coefficientUnitsToIntegerUnits a b c).range.index
 
 theorem orderUnitIndex_pos (hD : b^2-4*a*c < 0) : 0 < orderUnitIndex a b c := by
-  letI := fractionNumberField a b c hD
-  letI := fraction_finite_integerUnits a b c hD
+  let := fractionNumberField a b c hD
+  let := fraction_finite_integerUnits a b c hD
   exact Nat.pos_of_ne_zero (Subgroup.index_ne_zero_of_finite
     (H := (coefficientUnitsToIntegerUnits a b c).range))
 
@@ -88,7 +88,7 @@ theorem card_binaryOrderUnits_eq_normOneUnits (K : PositiveDefiniteIntegralLatti
 
 theorem finite_binaryOrderUnits (K : PositiveDefiniteIntegralLattice 2) :
     Finite (DiscriminantOrder K.binaryPrimitiveDiscriminant)ˣ := by
-  letI := K.finite_discriminantNormOneUnits
+  let := K.finite_discriminantNormOneUnits
   exact Finite.of_equiv _ K.binaryOrderUnitsEquivNormOneUnits.symm
 
 /-- The index of the actual original-order unit image. -/
@@ -98,7 +98,7 @@ noncomputable def binaryOrderUnitIndex (K : PositiveDefiniteIntegralLattice 2) :
     (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)
 
 theorem binaryOrderUnitIndex_pos (K : PositiveDefiniteIntegralLattice 2) : 0 < K.binaryOrderUnitIndex := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact orderUnitIndex_pos _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 /-- The field torsion count is w_D times the actual unit index. This keeps
@@ -108,8 +108,8 @@ theorem binaryFraction_torsionOrder_eq_normOneUnits_mul_orderUnitIndex (K : Posi
     letI := K.binaryFractionNumberField
     NumberField.Units.torsionOrder (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)) =
       Nat.card (DiscriminantNormOneUnits K.binaryPrimitiveDiscriminant) * K.binaryOrderUnitIndex := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   rw [K.binaryFraction_torsionOrder_eq_card_integerUnits,
     card_integerUnits_eq_orderUnits_mul_index _ _ _,
     K.card_binaryOrderUnits_eq_normOneUnits]
@@ -124,7 +124,7 @@ theorem ordinaryGenusMass_eq_classNumber_div_two_orderUnits_twoTorsion (K : Posi
         (2 * (Nat.card (DiscriminantOrder K.binaryPrimitiveDiscriminant)ˣ : ℚ) *
           Nat.card ((powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
             ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [card_binaryOrderUnits_eq_normOneUnits]
   exact K.ordinaryGenusMass_eq_classNumber_div_two_normOneUnits_twoTorsion
 

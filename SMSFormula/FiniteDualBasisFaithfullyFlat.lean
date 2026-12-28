@@ -56,9 +56,9 @@ theorem faithfullyFlat_of_finite_dual_basis {ι : Type*} [Fintype ι]
     (h : ∀ b, ∑ i, (φ i b) • x i = b)
     (hinj : Function.Injective (algebraMap A B)) :
     (algebraMap A B).FaithfullyFlat := by
-  letI : Module.Finite A B := Module.finite_of_finite_dual_basis x φ h
-  letI : Module.Projective A B := Module.projective_of_finite_dual_basis x φ h
-  letI : Module.Flat A B := inferInstance
+  let : Module.Finite A B := Module.finite_of_finite_dual_basis x φ h
+  let : Module.Projective A B := Module.projective_of_finite_dual_basis x φ h
+  let : Module.Flat A B := inferInstance
   rw [RingHom.faithfullyFlat_algebraMap_iff]
   exact Module.FaithfullyFlat.of_comap_surjective
     ((RingHom.Finite.to_isIntegral

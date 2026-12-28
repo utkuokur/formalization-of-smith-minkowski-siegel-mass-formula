@@ -58,7 +58,7 @@ theorem a4FiveSymmetricLift_mem (S : A4FiveMatrix) (hS : S.IsSymm)
   have h12 : S 1 2 = S 2 1 := (hS.apply 1 2).symm
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [a4FiveSymmetricLift, Matrix.transpose_apply, h01, h02, h12] <;>
+    simp [a4FiveSymmetricLift, h01, h02, h12] <;>
     ring_nf <;> simp only [show (6 : ZMod 5) = 1 by decide, mul_one]
 
 def a4FiveSymmetricFiberEquiv (S : A4FiveMatrix) (hS : S.IsSymm) :

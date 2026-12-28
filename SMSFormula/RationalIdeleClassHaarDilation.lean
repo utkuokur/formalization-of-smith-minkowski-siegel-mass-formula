@@ -33,9 +33,9 @@ local instance rationalIdeleLogMultiplicativeBorelSpace :
 
 local instance rationalIdeleLogMultiplicativeVolumeIsHaarMeasure :
     Measure.IsHaarMeasure (volume : Measure (Multiplicative ℝ)) := by
-  letI : IsFiniteMeasureOnCompacts (volume : Measure (Multiplicative ℝ)) :=
+  let : IsFiniteMeasureOnCompacts (volume : Measure (Multiplicative ℝ)) :=
     inferInstanceAs (IsFiniteMeasureOnCompacts (volume : Measure ℝ))
-  letI : Measure.IsOpenPosMeasure (volume : Measure (Multiplicative ℝ)) :=
+  let : Measure.IsOpenPosMeasure (volume : Measure (Multiplicative ℝ)) :=
     inferInstanceAs (Measure.IsOpenPosMeasure (volume : Measure ℝ))
   refine
     { toIsMulLeftInvariant := ?_

@@ -3,7 +3,7 @@ import SMSFormula.FiniteAdelicClosedRange
 import SMSFormula.CoareaRieszInvariance
 import SMSFormula.CompactOpenSubgroupOrbit
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Data.ENNReal.Operations
+import Mathlib.Basic.ENNReal.Operations
 
 /-!
 # The actual fiber measure in the existing orbital-comparison interface
@@ -64,7 +64,7 @@ instance continuousSMul_adelicValueFiber (L : PositiveDefiniteIntegralLattice n)
         (continuous_subtype_val.comp continuous_fst))
     have hx : Continuous (fun p : L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup ×
         adelicValueFiber L a ↦ p.2.val) := continuous_subtype_val.comp continuous_snd
-    exact continuous_finset_sum _ (fun j _ ↦
+    exact continuous_finsetSum _ (fun j _ ↦
       ((continuous_apply j).comp ((continuous_apply i).comp hM)).mul
         ((continuous_apply j).comp hx))
 
@@ -97,7 +97,7 @@ theorem exists_compactOpen_fiberActingGroup (L : PositiveDefiniteIntegralLattice
 /-- Local compactness and second countability discharge sigma-compactness too. -/
 theorem sigmaCompactSpace_fiberActingGroup (L : PositiveDefiniteIntegralLattice n) :
     SigmaCompactSpace L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup := by
-  letI := secondCountableTopology_fiberActingGroup L
+  let := secondCountableTopology_fiberActingGroup L
   obtain ⟨K, hc, ho⟩ := exists_compactOpen_fiberActingGroup L
   exact SMSFormula.CompactOpenCriterion.sigmaCompactSpace_of_compactOpen_subgroup hc ho
 
@@ -116,8 +116,8 @@ theorem gaussianFiberMeasure_eq_smul_of_transitive (L : PositiveDefiniteIntegral
     gaussianFiberMeasure L hn hb a =
       (gaussianFiberMeasure L hn hb a ((fun g ↦ g • x₀) '' (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)) /
         M ((fun g ↦ g • x₀) '' (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))) • M := by
-  letI := secondCountableTopology_fiberActingGroup L
-  letI := sigmaCompactSpace_fiberActingGroup L
+  let := secondCountableTopology_fiberActingGroup L
+  let := sigmaCompactSpace_fiberActingGroup L
   exact eq_smul_of_compactOpen_subgroup _ M htrans x₀ K hc ho hM
 
 /-- The actual raw orbit ratio is finite even if the Riesz measure is zero.
@@ -136,8 +136,8 @@ theorem gaussianFiberMeasure_orbit_ratio_lt_top (L : PositiveDefiniteIntegralLat
         (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)) /
       M ((fun g ↦ g • x₀) ''
         (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)) < ⊤ := by
-  letI := secondCountableTopology_fiberActingGroup L
-  letI := sigmaCompactSpace_fiberActingGroup L
+  let := secondCountableTopology_fiberActingGroup L
+  let := sigmaCompactSpace_fiberActingGroup L
   have hU : IsCompact ((fun g ↦ g • x₀) ''
       (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)) :=
     hc.image (continuous_id.smul continuous_const)
@@ -159,8 +159,8 @@ theorem gaussianFiberMeasure_eq_of_orbit_mass_eq (L : PositiveDefiniteIntegralLa
     (hmass : gaussianFiberMeasure L hn hb a ((fun g ↦ g • x₀) '' (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)) =
       M ((fun g ↦ g • x₀) '' (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))) :
     gaussianFiberMeasure L hn hb a = M := by
-  letI := secondCountableTopology_fiberActingGroup L
-  letI := sigmaCompactSpace_fiberActingGroup L
+  let := secondCountableTopology_fiberActingGroup L
+  let := sigmaCompactSpace_fiberActingGroup L
   exact eq_of_measure_orbit_eq _ M htrans x₀ K hc ho hM hmass
 
 end PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase

@@ -16,6 +16,8 @@ No orthogonal-group measure, stabilizer normalization, or reference Haar
 comparison occurs here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -58,9 +60,10 @@ theorem map_skewAdjointPadicCoordinateMeasure_uniformCoordinateDilation
     rw [skewAdjointPadicUniformCoordinateDilation_apply,
       skewAdjointPadicSignedDiagonalDilation_coordinate_apply, map_smul]
     simp [z]
-  rw [heq]
-  simpa [z, nsmul_eq_mul, mul_comm] using
-    map_skewAdjointPadicCoordinateMeasure_signedDiagonalDilation F p z
+  have hsum : (∑ i, z i) =
+      ((k * Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F) : ℕ) : ℤ) := by
+    simp [z, mul_comm]
+  rw [heq, map_skewAdjointPadicCoordinateMeasure_signedDiagonalDilation, hsum, zpow_natCast]
 
 /-- The level-`k` zero-centered uniform coordinate ball has mass
 `p ^ (-k d)`. -/
@@ -82,7 +85,7 @@ theorem skewAdjointPadicCoordinateMeasure_uniformCoordinateBall
   change Measure.map A μ B = (q • μ) B at happly
   rw [Measure.map_apply A.continuous.measurable
       (isClopen_skewAdjointPadicUniformCoordinateBall F p k).2.measurableSet,
-    hpre, Measure.smul_apply] at happly
+    hpre, smul_apply] at happly
   have hC : μ C = 1 := skewAdjointPadicCoordinateMeasure_lattice F p
   rw [hC] at happly
   exact ENNReal.eq_inv_of_mul_eq_one_left (by simpa [q, mul_comm] using happly.symm)

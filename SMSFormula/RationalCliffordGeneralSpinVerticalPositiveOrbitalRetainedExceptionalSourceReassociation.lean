@@ -78,7 +78,7 @@ theorem lintegral_finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductM
   let g := fun x : ∀ v : I, (V.padicCliffordSpinCandidateIdentityChart
       (Rat.HeightOneSpectrum.primesEquiv v.1).1).source =>
     fun v : I => ι v (x v)
-  letI (v : I) : SigmaFinite ((μ v).map (ι v)) := by
+  let (v : I) : SigmaFinite ((μ v).map (ι v)) := by
     rw [show (μ v).map (ι v) =
       (V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1).restrict
         (V.padicCliffordSpinCandidateIdentityChart
@@ -89,7 +89,7 @@ theorem lintegral_finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductM
             (Rat.HeightOneSpectrum.primesEquiv v.1).1]
     infer_instance
   have hg : Measurable g := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro v
     exact continuous_subtype_val.measurable.comp (measurable_pi_apply _)
   have hpi :
@@ -141,7 +141,7 @@ theorem measurable_retainedExceptionalSpinChartSourceToAdmissibleProduct
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (L.retainedExceptionalSpinChartSourceToAdmissibleProduct S) := by
   unfold retainedExceptionalSpinChartSourceToAdmissibleProduct
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   exact continuous_subtype_val.measurable.comp (measurable_pi_apply _)
 
@@ -163,7 +163,7 @@ theorem retainedExceptionalSpinIdentityChartTotal_sourceToAdmissibleProduct_appl
   unfold retainedExceptionalSpinIdentityChartTotal retainedExceptionalSpinIdentityChartValue
     retainedExceptionalSpinChartSourceToAdmissibleProduct
   dsimp only
-  rw [dif_pos]
+  rw [dite_eq_left]
   exact (x v).2
 
 /-- The preceding coefficient-one source identity specialized to the retained
@@ -210,7 +210,6 @@ theorem lintegral_retainedExceptionalSpinSource
     |>.lintegral_finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_restrict_retainedCarrier
       _ f hf
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The retained exceptional restriction integrates exactly as the
 horizontal exceptional Spin chart source. -/
 theorem lintegral_retainedExceptionalSpinSource_to_horizontalChart
@@ -254,18 +253,12 @@ theorem lintegral_retainedExceptionalSpinSource_to_horizontalChart
   let μ := fun v : I =>
     V.padicCliffordSpinCandidateIdentityChartSourceMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI (v : I) : SigmaFinite (μ v) := by
+  let (v : I) : SigmaFinite (μ v) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p (r + 2) V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [RationalQuadraticSpaceMatrix.padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
     rw [show μ v = V.padicCliffordSpinCandidateIdentityChartSourceMeasure p by rfl,
       RationalQuadraticSpaceMatrix.padicCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -274,7 +267,7 @@ theorem lintegral_retainedExceptionalSpinSource_to_horizontalChart
     f (fun v => (x v : V.HeightOnePadicCliffordSpinCandidateGroup v.1))
   have hambient : Measurable (fun x : ∀ v, α v =>
       fun v => (x v : V.HeightOnePadicCliffordSpinCandidateGroup v.1)) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro v
     exact continuous_subtype_val.measurable.comp (measurable_pi_apply _)
   have hF : Measurable F := hf.comp hambient

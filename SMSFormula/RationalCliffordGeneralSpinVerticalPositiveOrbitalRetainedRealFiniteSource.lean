@@ -19,8 +19,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance retainedRealSourceDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -161,7 +159,6 @@ theorem realCliffordSpinCandidateChartGluedMeasure_comap_retainedRealSpinSource
     _ = μ.comap i := by rw [hfji]
     _ = _ := hsource
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pulling the raw real--finite Spin product back to the paired translated
 sources preserves the real chart measure and contributes only the normalized
 finite block coefficient. -/
@@ -202,43 +199,37 @@ theorem cliffordSpinCandidateRealFiniteRawMeasure_comap_retainedOrbitPreimageSou
           V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure B) :=
     L.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_comap_retainedOrbitPreimageSource
       S D.spinFiniteScale x
-  letI : IsLocallyFiniteMeasure μR :=
+  let : IsLocallyFiniteMeasure μR :=
     V.realCliffordSpinCandidateChartGluedMeasure_isLocallyFinite
-  letI : SigmaFinite μR := sigmaFinite_of_locallyFinite
-  letI : SigmaFinite μF := by
+  let : SigmaFinite μR := sigmaFinite_of_locallyFinite
+  let : SigmaFinite μF := by
     unfold μF
       RationalQuadraticSpaceMatrix.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
     change SigmaFinite
       (D.spinFiniteScale • V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure)
     infer_instance
   let realSpinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe realSpinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
     rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact realSpinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite (μR.comap jR) := by
+  let : SigmaFinite (μR.comap jR) := by
     rw [hR]
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure B) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite B
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability B
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B) := by
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure B) :=
     by
       unfold
@@ -249,14 +240,14 @@ theorem cliffordSpinCandidateRealFiniteRawMeasure_comap_retainedOrbitPreimageSou
   have hc : c ≠ ⊤ := by
     exact ENNReal.mul_ne_top ENNReal.coe_ne_top
       (V.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight_ne_top B)
-  letI : SigmaFinite
+  let : SigmaFinite
       (c • V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure B) := by
     rw [← ENNReal.coe_toNNReal hc]
     change SigmaFinite
       (c.toNNReal •
         V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure B)
     infer_instance
-  letI : SigmaFinite (μF.comap jF) := by
+  let : SigmaFinite (μF.comap jF) := by
     rw [hF]
     change SigmaFinite
       (c • V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure B)

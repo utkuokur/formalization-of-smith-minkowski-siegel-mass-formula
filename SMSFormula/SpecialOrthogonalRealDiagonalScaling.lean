@@ -8,6 +8,8 @@ from rational congruence so that the rational differential-basis
 normalization remains visible.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

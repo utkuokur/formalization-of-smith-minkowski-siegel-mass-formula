@@ -15,6 +15,8 @@ presentation modulus.  No p-adic group chart, finite directed cylinder, or
 restricted-product measure is evaluated in this file.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open PositiveDefiniteIntegralLattice MeasureTheory Matrix
@@ -33,14 +35,14 @@ local instance blockPadicSkewAdjointIsTopologicalAddGroup
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         ((P.blockSpace hx).pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance ambientPadicSkewAdjointIsTopologicalAddGroup
     (p : ℕ) [Fact (Nat.Prime p)] :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance blockPadicSkewAdjointMeasurableSpace
     (hx : V.nativeRationalQuadraticForm x ≠ 0)
@@ -214,7 +216,8 @@ theorem blockToAmbientPadicSkewAdjointSourceBasis_equivFun_apply
       (skewAdjointMatricesLieSubalgebra V.pairingMatrix)) →₀ ℚ_[p] => c i) hrepr
   change (b.reindex e).equivFun X i = b.equivFun X (e.symm i)
   simp only [Module.Basis.equivFun_apply]
-  simpa only [Finsupp.mapDomain_equiv_apply, Equiv.apply_symm_apply] using hcoord
+  simp only [Finsupp.equivMapDomain_apply] at hcoord
+  exact hcoord
 
 /-- The auxiliary fixed-coordinate equivalence maps the normalized block
 unit-coordinate lattice exactly onto the ambient one. -/
@@ -269,7 +272,6 @@ theorem blockToAmbientPadicFixedCoordinateEquiv_image_coordinateLattice
     rw [← hcoord]
     exact hY' (e j)
 
-set_option synthInstance.maxHeartbeats 200000 in
 /-- Literal transport of the block fixed-coordinate p-adic Haar to the
 ambient fixed-coordinate Haar.  The determinant-bearing presentation map is
 factored through this normalized auxiliary equivalence below. -/
@@ -317,7 +319,6 @@ def blockToAmbientPadicSkewAdjointAutomorphism
   (P.blockToAmbientPadicFixedCoordinateEquiv hx p).symm.trans
     (P.blockToAmbientPadicSkewAdjointContinuousLinearEquiv hx p)
 
-set_option maxRecDepth 2048 in
 /-- The determinant of the residual ambient automorphism is the literal
 p-adic image of the rational presentation modulus. -/
 theorem blockToAmbientPadicSkewAdjointAutomorphism_det
@@ -338,6 +339,7 @@ theorem blockToAmbientPadicSkewAdjointAutomorphism_det
     have hb : e.symm (b i) = c i := by
       apply e.injective
       rw [e.apply_symm_apply]
+      simp only [b, c, e]
       exact
         (P.blockToAmbientPadicFixedCoordinateEquiv_apply_sourceBasis
           hx p i).symm
@@ -347,18 +349,15 @@ theorem blockToAmbientPadicSkewAdjointAutomorphism_det
     LinearMap.det A.toLinearMap = b.det (fun i ↦ A (b i)) := by
       symm
       have hcomp := Module.Basis.det_comp b A.toLinearMap b
-      simpa only [Module.Basis.det_self, mul_one] using hcomp
+      simp only [Module.Basis.det_self, mul_one] at hcomp
+      exact hcomp
     _ = b.det (c.map
-        (P.blockToAmbientPadicSkewAdjointLinearEquiv hx p)) := by
-      congr 1
-      funext i
-      rw [Module.Basis.map_apply]
-      exact hA i
+        (P.blockToAmbientPadicSkewAdjointLinearEquiv hx p)) :=
+      congrArg b.det (funext fun i => (hA i).trans (Module.Basis.map_apply _ _ _).symm)
     _ = algebraMap ℚ ℚ_[p]
         (P.blockToAmbientSkewAdjointDetScalar hx) := by
       exact P.blockToAmbientPadicSkewAdjointDet_apply hx p
 
-set_option maxRecDepth 2048 in
 /-- The actual p-adic presentation tangent map carries the fixed normalized
 block coordinate Haar to the ambient coordinate Haar scaled by the reciprocal
 local norm of the single rational presentation modulus. -/

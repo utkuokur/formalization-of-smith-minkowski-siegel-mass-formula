@@ -225,10 +225,10 @@ theorem integrable_of_isStandardCarried_isStandardPeriodic
     {f : (Fin n → RationalFiniteAdele) → ℂ}
     (hcarried : IsStandardCarried c f) (hperiodic : IsStandardPeriodic d f) :
     Integrable f (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
-  letI : IsFiniteMeasureOnCompacts rationalFiniteAdeleAddHaarMeasure := inferInstance
-  letI : IsFiniteMeasureOnCompacts (rationalFiniteAdeleCoordinateAddHaarMeasure n) :=
+  let : IsFiniteMeasureOnCompacts rationalFiniteAdeleAddHaarMeasure := inferInstance
+  let : IsFiniteMeasureOnCompacts (rationalFiniteAdeleCoordinateAddHaarMeasure n) :=
     show IsFiniteMeasureOnCompacts
       (Measure.pi fun _ : Fin n => rationalFiniteAdeleAddHaarMeasure) from inferInstance
   exact (hperiodic.continuous hd).integrable_of_hasCompactSupport
@@ -254,8 +254,13 @@ private theorem standardFamily_quadraticValue_mem (L : PositiveDefiniteIntegralL
     {u : Fin n → RationalFiniteAdele} (hu : u ∈ integralFiniteAdeleVectors n) :
     L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue u ∈
       integralFiniteAdeleSubring := by
-  simpa [finiteAdelicQuadraticFormValue] using
-    L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring u u hu hu
+  have hmat : L.rationalQuadraticSpaceMatrix.finiteAdelicFormMatrix =
+      L.finiteAdelicFormMatrix := by
+    rw [RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
+      rationalQuadraticSpaceMatrix_pairingMatrix,
+      ← L.finiteAdelicFormMatrix_eq_map_rationalFormMatrix]
+  rw [finiteAdelicQuadraticFormValue, hmat]
+  exact L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring u u hu hu
 
 /-! ## Closure under the standard quadratic phase -/
 
@@ -354,7 +359,7 @@ theorem isStandardPeriodic_quadraticPhase_mul
 local instance rationalFiniteAdeleCoordinateAddHaarMeasure_isAddLeftInvariant''
     (e : ℕ) :
     Measure.IsAddLeftInvariant (rationalFiniteAdeleCoordinateAddHaarMeasure e) := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   refine ⟨fun z => ?_⟩
   change Measure.map (fun x => z + x)
@@ -432,7 +437,7 @@ theorem IsStandardPeriodic.isStandardCarried_standardFiniteFourier {d : ℕ}
   obtain ⟨z, hz, hzne⟩ : ∃ z ∈ integralFiniteAdeleVectors n,
       rationalFiniteAdeleVectorPairingChar z (d • w) ≠ 1 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hw ((rationalFiniteAdeleVector_integral_annihilator_iff (d • w)).mp hcon)
   have hcirc : rationalFiniteAdeleFourierChar (-(dotProduct (d • z) w)) ≠ 1 := by
     rw [← dotProduct_nsmul_comm, AddChar.map_neg_eq_inv]

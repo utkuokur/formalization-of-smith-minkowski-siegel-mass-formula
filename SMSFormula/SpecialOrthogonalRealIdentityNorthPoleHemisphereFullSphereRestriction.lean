@@ -75,7 +75,7 @@ theorem
         (identitySpecialOrthogonalLastColumnFiberAt (n + 1) x)ᶜ = 0 := by
   rw [
     identitySpecialOrthogonalLastColumnSphereFiberDifferentialMeasure,
-    Measure.smul_apply,
+    smul_apply,
     identitySpecialOrthogonalLastColumnSphereFiberProbabilityMeasure_compl_fiber_eq_zero]
   simp
 

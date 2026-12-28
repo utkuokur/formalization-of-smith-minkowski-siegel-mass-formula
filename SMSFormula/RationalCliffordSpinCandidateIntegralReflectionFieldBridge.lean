@@ -30,7 +30,6 @@ local instance integralReflectionFieldBridgePrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The quadratic value of the certified integral form becomes the quadratic
 value of the original rational form over `Q_p`. -/
 theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.coe_unimodularForm_quadraticForm
@@ -44,13 +43,14 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.coe_unimodularForm_qua
         V.commutativeScalarExtensionQuadraticForm
           ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]
           (fun i ↦ (x i : ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1])) := by
-  rw [LocalPadicIntegralUnimodularForm.quadraticForm_apply,
+  rw [LocalPadicIntegralUnimodularForm.quadraticForm_apply P.unimodularForm x,
     V.commutativeScalarExtensionQuadraticForm_apply_eq_gramQuadraticValue]
   simp only [
     CliffordSpinCandidateIntegralSpinorRangeGoodPlace.unimodularForm_pairingMatrix,
     specialOrthogonalMappedFormMatrix]
   rw [← P.integralFormMatrix_map]
-  simp [gramQuadraticValue, Matrix.mulVec, dotProduct] <;> rfl
+  simp [gramQuadraticValue, Matrix.mulVec, dotProduct]
+  rfl
 
 /-- An integral unit vector, regarded as an anisotropic vector of the
 original scalar-extended rational form. -/
@@ -80,7 +80,6 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.quadraticForm_unitVect
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) :=
   (P.coe_unimodularForm_quadraticForm x.1).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Polarization commutes with the same pointwise scalar extension. -/
 theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.polar_toPadic
     {V : RationalQuadraticSpaceMatrix n}
@@ -106,7 +105,8 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.polar_toPadic
   rw [← P.coe_unimodularForm_quadraticForm (x + y),
     ← P.coe_unimodularForm_quadraticForm x,
     ← P.coe_unimodularForm_quadraticForm y]
-  simp <;> rfl
+  simp
+  rfl
 
 /-- A single integral unit reflection commutes with pointwise scalar
 extension to the p-adic field. -/
@@ -127,14 +127,14 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.quadraticReflection_to
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
   let U := P.unimodularForm
   let Q := V.commutativeScalarExtensionQuadraticForm ℚ_[p]
-  letI : Invertible (U.quadraticForm x) := x.property.invertible
+  let : Invertible (U.quadraticForm x) := x.property.invertible
   have hinv :
       (Q (P.unitVectorToPadic x).1)⁻¹ =
         ((⅟(U.quadraticForm x) : ℤ_[p]) : ℚ_[p]) := by
     rw [show Q (P.unitVectorToPadic x).1 =
         ((U.quadraticForm x : ℤ_[p]) : ℚ_[p]) by
       exact (P.coe_unimodularForm_quadraticForm x.1).symm]
-    letI hfield : Invertible
+    let hfield : Invertible
         (PadicInt.Coe.ringHom (U.quadraticForm x.1)) :=
       Invertible.map PadicInt.Coe.ringHom (U.quadraticForm x)
     calc
@@ -143,10 +143,12 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.quadraticReflection_to
         (invOf_eq_inv _).symm
       _ = PadicInt.Coe.ringHom (⅟(U.quadraticForm x.1)) :=
         (map_invOf PadicInt.Coe.ringHom (U.quadraticForm x.1)).symm
-  rw [CliffordAlgebra.quadraticReflectionOfNeZero_apply,
-    LocalPadicIntegralUnimodularForm.unitReflection,
-    CliffordAlgebra.quadraticReflection_apply]
+  have hU (i : Fin U.rank) : U.unitReflection x y i =
+      y i - ⅟(U.quadraticForm x) * QuadraticMap.polar U.quadraticForm x y * x.1 i :=
+    congrFun (CliffordAlgebra.quadraticReflection_apply U.quadraticForm x.1 y) i
+  rw [CliffordAlgebra.quadraticReflectionOfNeZero_apply]
   funext i
+  rw [hU i]
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   have hpolar :
       QuadraticMap.polar Q (P.unitVectorToPadic x).1
@@ -203,11 +205,9 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.eval_unitReflectionWor
   induction xs generalizing y with
   | nil => rfl
   | cons x xs ih =>
-      rw [CliffordSpinCandidateIntegralSpinorRangeGoodPlace.unitReflectionWordToPadic,
-        List.map_cons, QuadraticMap.ReflectionWord.eval_cons_apply,
-        LocalPadicIntegralUnimodularForm.UnitReflectionWord.eval_cons_apply,
-        P.quadraticReflection_toPadic_apply]
-      exact ih (P.unimodularForm.unitReflection x y)
+      exact (congrArg (eval _ (P.unitReflectionWordToPadic xs))
+        (P.quadraticReflection_toPadic_apply x y)).trans
+          (ih (P.unimodularForm.unitReflection x y))
 
 /-- Matrix form of word-evaluation compatibility. -/
 theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.eval_unitReflectionWordToPadic_toMatrix'
@@ -225,7 +225,7 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.eval_unitReflectionWor
           P.unimodularForm xs).toLinearEquiv.toLinearMap).map
             PadicInt.Coe.ringHom := by
   ext i j
-  simp only [LinearMap.toMatrix'_apply, Matrix.map_apply]
+  simp only [LinearMap.toMatrix'_apply]
   let ez : Fin n → ℤ_[(Rat.HeightOneSpectrum.primesEquiv v).1] :=
     Pi.single j 1
   let eq : Fin n → ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] :=

@@ -216,7 +216,12 @@ theorem ordinaryGenusMass_real_eq_typeIConstant_of_rank_one
 /-- Codes for the signed permutation matrices in the rank-two identity stabilizer. -/
 private inductive RankTwoSignedPermutationCode where
   | diagPP | diagPN | diagNP | diagNN | swapPP | swapPN | swapNP | swapNN
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+private instance : Fintype RankTwoSignedPermutationCode where
+  elems := ⟨(([.diagPP, .diagPN, .diagNP, .diagNN, .swapPP, .swapPN, .swapNP, .swapNN] :
+      List RankTwoSignedPermutationCode) : Multiset RankTwoSignedPermutationCode), by decide⟩
+  complete x := by cases x <;> decide
 
 /-- The signed permutation matrix attached to a rank-two stabilizer code. -/
 private def RankTwoSignedPermutationCode.matrix :
@@ -620,7 +625,7 @@ theorem binary_det_one_repr_one :
   have hP : ∀ n, P n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a b c hnat ha hdet
       by_cases ha_one : a = 1
       · refine ⟨1, 0, ?_⟩
@@ -905,7 +910,7 @@ theorem identityLattice_two_genus_card_of_rank_two_primitive_norm_one
     (hprim : ∀ L : PositiveDefiniteIntegralLattice 2, L.IsUnimodular →
       ∃ x : Fin 2 → ℤ, IsCoprime (x 0) (x 1) ∧ L.quadForm x = 1) :
     Fintype.card (identityLattice 2).genus = 1 := by
-  haveI := identityLattice_two_genus_subsingleton_of_rank_two_primitive_norm_one hprim
+  have := identityLattice_two_genus_subsingleton_of_rank_two_primitive_norm_one hprim
   rw [Fintype.card_eq_one_iff]
   exact ⟨⟨(identityLattice 2).globalIsometryClass, mem_genus_self _⟩,
     fun C => Subsingleton.elim C _⟩
@@ -928,7 +933,7 @@ theorem identityLattice_two_genus_card_of_rank_two_norm_one
     (hnorm : ∀ L : PositiveDefiniteIntegralLattice 2, L.IsUnimodular →
       ∃ x : Fin 2 → ℤ, L.quadForm x = 1) :
     Fintype.card (identityLattice 2).genus = 1 := by
-  haveI := identityLattice_two_genus_subsingleton_of_rank_two_norm_one hnorm
+  have := identityLattice_two_genus_subsingleton_of_rank_two_norm_one hnorm
   rw [Fintype.card_eq_one_iff]
   exact ⟨⟨(identityLattice 2).globalIsometryClass, mem_genus_self _⟩,
     fun C => Subsingleton.elim C _⟩
@@ -1053,7 +1058,7 @@ theorem identityLattice_two_ordinaryGenusMass_of_genus_subsingleton
     (hgenus : Subsingleton (identityLattice 2).genus) :
     (identityLattice 2).ordinaryGenusMass = (1 / 8 : ℚ) := by
   classical
-  letI := hgenus
+  let := hgenus
   let C0 : (identityLattice 2).genus :=
     ⟨(identityLattice 2).globalIsometryClass, mem_genus_self _⟩
   have hcard_genus : Fintype.card (identityLattice 2).genus = 1 := by

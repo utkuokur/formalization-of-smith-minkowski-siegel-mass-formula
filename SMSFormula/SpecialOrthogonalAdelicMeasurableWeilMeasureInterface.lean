@@ -83,7 +83,7 @@ theorem tamagawaNumberENNReal_smul
     (D.smul c).tamagawaNumberENNReal = c * D.tamagawaNumberENNReal := by
   change (c • D.quotientMeasure) Set.univ =
     c * D.quotientMeasure Set.univ
-  rw [Measure.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
 
 @[simp]
 theorem tamagawaNumber_eq

@@ -23,8 +23,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- The finite proper double coset of a concrete full-adelic `SO` point. -/
 noncomputable def concreteFullAdelicSpecialOrthogonalToProperDoubleCoset

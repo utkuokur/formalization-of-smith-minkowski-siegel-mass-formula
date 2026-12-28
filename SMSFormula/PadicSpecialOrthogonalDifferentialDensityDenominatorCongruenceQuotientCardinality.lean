@@ -14,6 +14,8 @@ defect.
 No dyadic statement or finite prime product is formed.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 namespace PositiveDefiniteIntegralLattice
@@ -141,7 +143,7 @@ theorem
         associatedBilinearDualQuotientCount L q.1
           (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
             q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   have hcarriers :=
     L.natCard_localPadicSpecialOrthogonalDifferentialDensityLeftDoubleCountCarrier_eq_rightDoubleCountCarrier
       q.1 hq2
@@ -161,7 +163,7 @@ theorem
           (L.localPadicSpecialOrthogonalDifferentialComparisonNormAtPrime q)⁻¹ =
       L.localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime
         q := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   exact
     (L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_densityResidueCardinalityPrimePower
       q hq2).2

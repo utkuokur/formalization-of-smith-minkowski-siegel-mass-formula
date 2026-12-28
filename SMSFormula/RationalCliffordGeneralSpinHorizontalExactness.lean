@@ -21,8 +21,6 @@ local notation "C" => V.cliffordCoordinateBaseChangeAlgebra A
 
 namespace CliffordGeneralSpinIntrinsicPoint
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- A general-Spin point acting trivially on the vector module commutes with
 every standard Clifford vector. -/

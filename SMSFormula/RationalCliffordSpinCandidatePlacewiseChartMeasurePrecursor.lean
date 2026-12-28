@@ -189,6 +189,7 @@ theorem map_realCliffordSpinCandidateIdentityChartSourceMeasure_pointMap :
         V.realCliffordSpinCandidateIdentityChartSourceMeasure =
       V.realInvariantDifferentialGroupMeasure.restrict
         V.realCliffordSpinCandidateIdentityChart.target := by
+  refine Eq.trans ?_ V.map_realCliffordSpinCandidateIdentityChartTargetMeasure_subtype
   calc
     Measure.map
         (fun x : V.realCliffordSpinCandidateIdentityChart.source ↦
@@ -208,34 +209,32 @@ theorem map_realCliffordSpinCandidateIdentityChartSourceMeasure_pointMap :
     _ = Measure.map Subtype.val
         V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
       rw [V.map_realCliffordSpinCandidateIdentityChartSourceMeasure]
-    _ = V.realInvariantDifferentialGroupMeasure.restrict
-        V.realCliffordSpinCandidateIdentityChart.target :=
-      V.map_realCliffordSpinCandidateIdentityChartTargetMeasure_subtype
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The restricted target measure is locally finite. -/
 theorem realCliffordSpinCandidateIdentityChartTargetMeasure_isLocallyFinite :
     IsLocallyFiniteMeasure
       V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-  letI : BorelSpace V.RealSpecialOrthogonalGroup := ⟨rfl⟩
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
     V.realInvariantDifferentialGroupMeasure_isHaarMeasure
-  letI : IsLocallyFiniteMeasure V.realInvariantDifferentialGroupMeasure :=
+  let hfin : IsLocallyFiniteMeasure V.realInvariantDifferentialGroupMeasure :=
     by
       simpa [realInvariantDifferentialGroupMeasure] using
         (PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_isLocallyFinite
           V.pairingMatrix V.form_symm V.form_det_ne_zero)
-  exact isLocallyFiniteMeasure_comap_openEmbedding
-    (X := V.realCliffordSpinCandidateIdentityChart.target)
-    (Y := V.RealSpecialOrthogonalGroup) Subtype.val
+  -- The measure lives on the unfolded carrier, the chart on `V.RealSpecialOrthogonalGroup`:
+  -- the Borel instances of the latter are passed through explicitly.
+  exact @isLocallyFiniteMeasure_comap_openEmbedding
+    V.realCliffordSpinCandidateIdentityChart.target V.RealSpecialOrthogonalGroup _ _ _ _
+    V.realSpecialOrthogonalGroupMeasurableSpace_spinorNorm
+    V.realSpecialOrthogonalGroupBorelSpace_spinorNorm Subtype.val
     V.realCliffordSpinCandidateIdentityChart.open_target.isOpenEmbedding_subtypeVal
-    V.realInvariantDifferentialGroupMeasure
+    V.realInvariantDifferentialGroupMeasure hfin
 
 /-- The real chart-source measure is locally finite. -/
 theorem realCliffordSpinCandidateIdentityChartSourceMeasure_isLocallyFinite :
     IsLocallyFiniteMeasure
       V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
     V.realCliffordSpinCandidateIdentityChartTargetMeasure_isLocallyFinite
   rw [realCliffordSpinCandidateIdentityChartSourceMeasure]
@@ -248,7 +247,7 @@ set. -/
 theorem realCliffordSpinCandidateIdentityChartTargetMeasure_isOpenPosMeasure :
     Measure.IsOpenPosMeasure
       V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
     V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   rw [realCliffordSpinCandidateIdentityChartTargetMeasure]
   exact Measure.IsOpenPosMeasure.comap V.realInvariantDifferentialGroupMeasure
@@ -258,7 +257,7 @@ theorem realCliffordSpinCandidateIdentityChartTargetMeasure_isOpenPosMeasure :
 theorem realCliffordSpinCandidateIdentityChartSourceMeasure_isOpenPosMeasure :
     Measure.IsOpenPosMeasure
       V.realCliffordSpinCandidateIdentityChartSourceMeasure := by
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
     V.realCliffordSpinCandidateIdentityChartTargetMeasure_isOpenPosMeasure
   rw [realCliffordSpinCandidateIdentityChartSourceMeasure]
@@ -319,6 +318,7 @@ theorem map_padicCliffordSpinCandidateIdentityChartSourceMeasure_pointMap
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) =
       (V.padicInvariantDifferentialGroupMeasure p).restrict
         (V.padicCliffordSpinCandidateIdentityChart p).target := by
+  refine Eq.trans ?_ (V.map_padicCliffordSpinCandidateIdentityChartTargetMeasure_subtype p)
   calc
     Measure.map
         (fun x : (V.padicCliffordSpinCandidateIdentityChart p).source ↦
@@ -338,36 +338,34 @@ theorem map_padicCliffordSpinCandidateIdentityChartSourceMeasure_pointMap
     _ = Measure.map Subtype.val
         (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
       rw [V.map_padicCliffordSpinCandidateIdentityChartSourceMeasure p]
-    _ = (V.padicInvariantDifferentialGroupMeasure p).restrict
-        (V.padicCliffordSpinCandidateIdentityChart p).target :=
-      V.map_padicCliffordSpinCandidateIdentityChartTargetMeasure_subtype p
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The restricted p-adic target measure is locally finite. -/
 theorem padicCliffordSpinCandidateIdentityChartTargetMeasure_isLocallyFinite
     (p : ℕ) [Fact (Nat.Prime p)] :
     IsLocallyFiniteMeasure
       (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-  letI : BorelSpace (V.specialOrthogonalMatrixGroup ℚ_[p]) := ⟨rfl⟩
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
     V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
-  letI : IsLocallyFiniteMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
+  let hfin : IsLocallyFiniteMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
     by
       simpa [padicInvariantDifferentialGroupMeasure] using
         (PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_isLocallyFinite
           p n V.pairingMatrix V.form_symm V.form_det_ne_zero)
-  exact isLocallyFiniteMeasure_comap_openEmbedding
-    (X := (V.padicCliffordSpinCandidateIdentityChart p).target)
-    (Y := V.specialOrthogonalMatrixGroup ℚ_[p]) Subtype.val
+  -- The measure lives on the unfolded carrier, the chart on `V.specialOrthogonalMatrixGroup`:
+  -- the Borel instances of the latter are passed through explicitly.
+  exact @isLocallyFiniteMeasure_comap_openEmbedding
+    (V.padicCliffordSpinCandidateIdentityChart p).target (V.specialOrthogonalMatrixGroup ℚ_[p])
+    _ _ _ _ (V.padicSpecialOrthogonalGroupMeasurableSpace_spinorNorm p)
+    (V.padicSpecialOrthogonalGroupBorelSpace_spinorNorm p) Subtype.val
     (V.padicCliffordSpinCandidateIdentityChart p).open_target.isOpenEmbedding_subtypeVal
-    (V.padicInvariantDifferentialGroupMeasure p)
+    (V.padicInvariantDifferentialGroupMeasure p) hfin
 
 /-- The p-adic chart-source measure is locally finite. -/
 theorem padicCliffordSpinCandidateIdentityChartSourceMeasure_isLocallyFinite
     (p : ℕ) [Fact (Nat.Prime p)] :
     IsLocallyFiniteMeasure
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
     V.padicCliffordSpinCandidateIdentityChartTargetMeasure_isLocallyFinite p
   rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
@@ -381,7 +379,7 @@ theorem padicCliffordSpinCandidateIdentityChartTargetMeasure_isOpenPosMeasure
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsOpenPosMeasure
       (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
     V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   rw [padicCliffordSpinCandidateIdentityChartTargetMeasure]
   exact Measure.IsOpenPosMeasure.comap
@@ -393,7 +391,7 @@ theorem padicCliffordSpinCandidateIdentityChartSourceMeasure_isOpenPosMeasure
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsOpenPosMeasure
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
     V.padicCliffordSpinCandidateIdentityChartTargetMeasure_isOpenPosMeasure p
   rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]

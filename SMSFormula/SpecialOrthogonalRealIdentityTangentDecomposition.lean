@@ -15,6 +15,8 @@ No quotient measure, disintegration, rank recurrence, or basis determinant is
 introduced here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator
 
 noncomputable section
@@ -294,7 +296,7 @@ def identitySpecialOrthogonalTangentBlockEmbedLinearMap (n : ℕ) :
     ext i j
     cases i using Fin.lastCases <;>
       cases j using Fin.lastCases <;>
-      simp [identitySpecialOrthogonalTangentUnsplit, add_apply]
+      simp [identitySpecialOrthogonalTangentUnsplit]
   map_smul' c B := by
     apply Subtype.ext
     ext i j

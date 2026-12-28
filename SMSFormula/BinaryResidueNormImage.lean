@@ -173,11 +173,11 @@ theorem card_orderUnitNormQuotient_eq_one_of_odd_not_dvd (p : ℕ) [Fact p.Prime
     (D : ℤ) (hD : D%4=0 ∨ D%4=1) (hp : p≠2) (hpD : ¬ (p : ℤ) ∣ D) :
     Nat.card (OrderUnitNormQuotient ℤ_[p] D)=1 := by
   rw [card_orderUnitNormQuotient_eq_finiteNorm]
-  have hm : normResidueModulus p=p := if_neg hp
+  have hm : normResidueModulus p=p := ite_eq_right hp
   rw [hm]
   unfold OrderUnitNormQuotient
   rw [orderUnitNormSubgroup_finite_eq_top_of_odd_not_dvd p D hD hp hpD]
-  letI : Subsingleton ((ZMod p)ˣ ⧸ (⊤ : Subgroup (ZMod p)ˣ)) :=
+  let : Subsingleton ((ZMod p)ˣ ⧸ (⊤ : Subgroup (ZMod p)ˣ)) :=
     QuotientGroup.subsingleton_quotient_top
   exact Nat.card_unique
 
@@ -213,7 +213,7 @@ theorem card_orderUnitNormQuotient_two_eq_one_of_odd (D : ℤ) (hD : D%2=1) :
     MonoidHom.range_eq_top.mpr (orderUnitNorm_eight_surjective_of_odd D hD)
   change Nat.card ((ZMod 8)ˣ ⧸ orderUnitNormSubgroup (ZMod 8) D)=1
   rw [hn]
-  letI : Subsingleton ((ZMod 8)ˣ ⧸ (⊤ : Subgroup (ZMod 8)ˣ)) :=
+  let : Subsingleton ((ZMod 8)ˣ ⧸ (⊤ : Subgroup (ZMod 8)ˣ)) :=
     QuotientGroup.subsingleton_quotient_top
   exact Nat.card_unique
 

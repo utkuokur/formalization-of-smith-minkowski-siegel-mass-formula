@@ -185,7 +185,7 @@ theorem binaryIdealLocalNormClass_spec (K L : PositiveDefiniteIntegralLattice 2)
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryIdealLocalNormClass p (L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD)=
       L.binaryLocalNormClassAt K.binaryPrimitiveDiscriminant hD p := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact binaryLocalNormClassAt_eq_of_class_eq _ L
     ((K.binaryIdealClassLattice_content _).trans hg.symm) _
     (K.binaryIdealClassLattice_discriminant _) hD (K.binaryIdealClassLattice_class _) p
@@ -198,7 +198,7 @@ theorem binaryIdealLocalNormClass_mul (K : PositiveDefiniteIntegralLattice 2)
       ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryIdealLocalNormClass p (xi*eta)=K.binaryIdealLocalNormClass p xi*K.binaryIdealLocalNormClass p eta := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   symm
   apply binaryLocalNormClassAt_mul _ _ _ _
     (K.binaryIdealClassLattice_discriminant xi)
@@ -246,7 +246,7 @@ theorem isSameGenus_iff_binaryIdealLocalNormHom_eq (K L : PositiveDefiniteIntegr
           K.binaryIdealLocalNormHom p (K.binaryIdealClassAt K.binaryPrimitiveDiscriminant rfl)) ∧
       Nonempty ((K.binaryPrimitivePolynomialOver ℝ).IsometryEquiv
         (L.binaryPrimitivePolynomialOver ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   have he (p : ℕ) [Fact (Nat.Prime p)] :
       K.binaryLocalUnitNormCondition L ℤ_[p] ↔
         K.binaryIdealLocalNormHom p (L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD)=
@@ -281,7 +281,7 @@ theorem square_mem_binaryIdealLocalNormKernel (K : PositiveDefiniteIntegralLatti
       ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)) :
     letI := K.binaryDiscriminantOrder_isDomain
     xi*xi ∈ K.binaryIdealLocalNormKernel := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   intro p hp
   rw [map_mul]
   exact orderUnitNormQuotient_sq _ _ _
@@ -297,7 +297,7 @@ theorem isSameGenus_iff_binaryIdealLocalNormKernel (K L : PositiveDefiniteIntegr
         (K.binaryIdealClassAt K.binaryPrimitiveDiscriminant rfl)⁻¹ ∈ K.binaryIdealLocalNormKernel ∧
       Nonempty ((K.binaryPrimitivePolynomialOver ℝ).IsometryEquiv
         (L.binaryPrimitivePolynomialOver ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [isSameGenus_iff_binaryIdealLocalNormHom_eq K L hg hD]
   have he : (∀ (p : ℕ) [Fact (Nat.Prime p)],
       K.binaryIdealLocalNormHom p (L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD)=

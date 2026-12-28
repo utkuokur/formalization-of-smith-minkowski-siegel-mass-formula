@@ -8,6 +8,8 @@ restrictions of the corresponding native identity-chart density measures.
 Only ordinary subtype inclusions and measurable embeddings are used.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -236,9 +238,7 @@ theorem measurableEmbedding_specialFormPreservingSmoothRealFormCongruenceStandar
       ((isOpen_specialFormPreservingSmoothRealFormCongruenceStandardTargetOverlapSet
         F F' hF hdet hF' hdet' c).measurableSet.preimage
           continuous_subtype_val.measurable)
-  simpa [e, Function.comp_def,
-    specialFormPreservingSmoothRealFormCongruenceStandardTargetWithinIdentityTargetHomeomorph]
-    using hi.comp he
+  exact hi.comp he
 
 /-- The standard target overlap measure is the restriction of the target
 identity-chart density measure after inclusion into its target. -/
@@ -375,7 +375,7 @@ theorem measurableEmbedding_specialFormPreservingSmoothRealFormCongruenceAmbient
     MeasurableEmbedding.subtype_coe
       (measurableSet_specialFormPreservingSmoothRealFormCongruenceAmbientSourceWithinIdentityTarget
         F F' hF hdet hF' hdet' c)
-  simpa [e, P, Function.comp_def] using hi.comp he
+  exact hi.comp he
 
 /-- The source overlap measure is the restriction of the source identity-chart
 target-density measure after inclusion. -/

@@ -105,7 +105,7 @@ theorem isCompact_quadratic_le (Q : QuadraticForm ℝ E) (hQ : Continuous Q) (hp
   rcases lt_or_ge a 0 with ha | ha
   · have hempty : {x : E | Q x ≤ a} = ∅ := by
       ext x
-      simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_le]
+      simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_le]
       exact lt_of_lt_of_le ha (hpos.nonneg x)
     rw [hempty]
     exact isCompact_empty
@@ -146,7 +146,9 @@ vanishes. -/
 theorem ae_of_measure_compl_eq_zero {μ : Measure X} {K : Set X} (hK : μ Kᶜ = 0) {p : X → Prop}
     (hp : ∀ x ∈ K, p x) : ∀ᵐ x ∂μ, p x := by
   rw [ae_iff]
-  exact measure_mono_null (fun x hx hxK ↦ hx (hp x hxK)) hK
+  refine measure_mono_null ?_ hK
+  intro x hx hxK
+  exact hx (hp x hxK)
 
 end AlmostEverywhere
 

@@ -213,7 +213,7 @@ theorem exists_eq_algebraMap_of_mem_even_of_commute_ι_all
     (hcomm : ∀ v : M, CliffordAlgebra.ι Q v * x =
       x * CliffordAlgebra.ι Q v) :
     ∃ r : K, x = algebraMap K (CliffordAlgebra Q) r := by
-  letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
+  let : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
   have hcontract :=
     (CliffordAlgebra.commute_ι_all_iff_contractLeft_all_eq_zero_of_mem_even
       Q x hx hQ).mp hcomm

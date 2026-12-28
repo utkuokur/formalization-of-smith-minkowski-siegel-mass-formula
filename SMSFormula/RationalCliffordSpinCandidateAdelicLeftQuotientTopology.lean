@@ -29,16 +29,16 @@ Hausdorff instances on rational adeles are assembled locally to avoid adding
 new global instances to the underlying adelic presentation. -/
 noncomputable instance fullAdelicCliffordSpinCandidateGroupT2Space :
     T2Space V.FullAdelicCliffordSpinCandidateGroup := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       T2Space (v.adicCompletion ℚ) :=
     (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).toHomeomorph.symm.t2Space
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
   exact V.cliffordSpinCandidateGroupT2Space RationalAdele
@@ -152,9 +152,10 @@ noncomputable instance
 noncomputable instance
     fullAdelicCliffordSpinCandidateLeftQuotientSecondCountableTopology :
     SecondCountableTopology V.FullAdelicCliffordSpinCandidateLeftQuotient :=
-  V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isQuotientMap
-    |>.secondCountableTopology
-      V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isOpenMap
+  Topology.IsOpenQuotientMap.secondCountableTopology
+    ⟨V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isQuotientMap.surjective,
+      V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isQuotientMap.continuous,
+      V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isOpenMap⟩
 
 /-! ## Comparison with the map-generated measurable structure -/
 

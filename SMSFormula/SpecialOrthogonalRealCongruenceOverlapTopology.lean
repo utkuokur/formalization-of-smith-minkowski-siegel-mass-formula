@@ -7,6 +7,8 @@ The exact source and target overlap sets on the fixed source tangent carrier
 are open and therefore measurable.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

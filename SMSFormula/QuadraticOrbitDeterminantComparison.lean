@@ -9,6 +9,8 @@ an isomorphism; no complement, basis, chart or group section is selected.
 The fixed group forms retain their coordinate change determinant.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 
@@ -58,13 +60,16 @@ theorem lastOrbitProjection_lift (y : Fin n → K) :
   have h := W.lastOrbitLift_mulVec a ha K y
   rw [lastCoordinateVector, mulVec_single_one] at h
   funext i
-  simpa [lastOrbitProjection] using congrFun h i.castSucc
+  have h' : (W.lastOrbitLift a ha K y).1 i.castSucc (Fin.last n) = y i := by
+    simpa using congrFun h i.castSucc
+  exact h'
 
 theorem lastOrbitProjection_embed
     (z : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix K)) :
     W.lastOrbitProjection a ha K (W.nonisotropicLastSkewAdjointEmbed a ha K z) = 0 := by
   ext i
-  simp [lastOrbitProjection]
+  change (W.nonisotropicLastSkewAdjointEmbed a ha K z).1 i.castSucc (Fin.last n) = 0
+  simp
 
 theorem lastOrbitProjection_ker
     (A : skewAdjointMatricesLieSubalgebra
@@ -138,7 +143,8 @@ theorem lastOrbit_finrank :
     Module.finrank ℚ (W.nonisotropicLastExtension a ha).skewAdjointTangent =
       Module.finrank ℚ W.skewAdjointTangent + n := by
   have h := Module.finrank_eq_card_basis (W.lastOrbitFrame a ha ℚ)
-  simpa using h
+  simp at h
+  exact h
 
 /-- Canonical index concatenation, lower tangent first. -/
 def lastOrbitIndexEquiv :
@@ -192,15 +198,20 @@ theorem lastOrbitGroupForm_apply_vertical_add
       W.lastOrbitDeterminant a ha K *
         skewAdjointScalarExtensionDetForm (K := K) W.pairingMatrix u *
           (Pi.basisFun K (Fin n)).det w := by
-  have h := congrArg (fun f ↦ f
-    (Sum.elim (fun i ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (u i))
-      (fun j ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (v j) + W.lastOrbitLift a ha K (w j))))
-    ((W.lastOrbitGroupForm a ha K).eq_smul_basis_det (W.lastOrbitFrame a ha K))
-  dsimp only at h
-  rw [AlternatingMap.smul_apply, smul_eq_mul] at h
+  have h : W.lastOrbitGroupForm a ha K
+      (Sum.elim (fun i ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (u i))
+        (fun j ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (v j) +
+          W.lastOrbitLift a ha K (w j))) =
+      W.lastOrbitDeterminant a ha K * (W.lastOrbitFrame a ha K).det
+        (Sum.elim (fun i ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (u i))
+          (fun j ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (v j) +
+            W.lastOrbitLift a ha K (w j))) :=
+    DFunLike.congr_fun
+      ((W.lastOrbitGroupForm a ha K).eq_smul_basis_det (W.lastOrbitFrame a ha K)) _
   refine h.trans ?_
-  change _ * (W.lastOrbitFrame a ha K).det _ = _
-  rw [lastOrbitFrame, Module.Basis.det_map]
+  refine (congrArg (W.lastOrbitDeterminant a ha K * ·)
+    (Module.Basis.det_map ((skewAdjointScalarExtensionFinBasis (K := K) W.pairingMatrix).prod
+      (Pi.basisFun K (Fin n))) (W.lastOrbitAssemblyEquiv a ha K) _)).trans ?_
   have he : (W.lastOrbitAssemblyEquiv a ha K).symm ∘
       Sum.elim (fun i ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (u i))
         (fun j ↦ W.nonisotropicLastSkewAdjointEmbed a ha K (v j) + W.lastOrbitLift a ha K (w j)) =
@@ -326,13 +337,20 @@ theorem lastOrbitGroupForm_eq_ratio_mul_orbitRelative
 @[simp] theorem lastOrbitFrame_inl (i : Fin (Module.finrank ℚ W.skewAdjointTangent)) :
     W.lastOrbitFrame a ha K (Sum.inl i) = W.nonisotropicLastSkewAdjointEmbed a ha K
       (skewAdjointScalarExtensionFinBasis (K := K) W.pairingMatrix i) := by
-  simp only [lastOrbitFrame, Module.Basis.map_apply, Module.Basis.prod_apply]
+  have hp : ((skewAdjointScalarExtensionFinBasis (K := K) W.pairingMatrix).prod
+      (Pi.basisFun K (Fin n))) (Sum.inl i) =
+        (skewAdjointScalarExtensionFinBasis (K := K) W.pairingMatrix i, 0) :=
+    Prod.ext (Module.Basis.prod_apply_inl_fst _ _ i) (Module.Basis.prod_apply_inl_snd _ _ i)
+  refine (congrArg (W.lastOrbitAssemblyEquiv a ha K) hp).trans ?_
   change W.nonisotropicLastSkewAdjointEmbed a ha K _ + W.lastOrbitLift a ha K 0 = _
   simp
 
 @[simp] theorem lastOrbitFrame_inr (i : Fin n) :
     W.lastOrbitFrame a ha K (Sum.inr i) = W.lastOrbitLift a ha K (Pi.basisFun K (Fin n) i) := by
-  simp only [lastOrbitFrame, Module.Basis.map_apply, Module.Basis.prod_apply]
+  have hp : ((skewAdjointScalarExtensionFinBasis (K := K) W.pairingMatrix).prod
+      (Pi.basisFun K (Fin n))) (Sum.inr i) = (0, Pi.basisFun K (Fin n) i) :=
+    Prod.ext (Module.Basis.prod_apply_inr_fst _ _ i) (Module.Basis.prod_apply_inr_snd _ _ i)
+  refine (congrArg (W.lastOrbitAssemblyEquiv a ha K) hp).trans ?_
   change W.nonisotropicLastSkewAdjointEmbed a ha K 0 + W.lastOrbitLift a ha K _ = _
   simp
 
@@ -359,12 +377,21 @@ theorem lastOrbitFrame_scalarExtension
       skewAdjointScalarExtensionEquiv (K := K) (W.nonisotropicLastExtension a ha).pairingMatrix
         (1 ⊗ₜ[ℚ] W.lastOrbitFrame a ha ℚ i) := by
   apply Subtype.ext
-  rw [coe_skewAdjointScalarExtensionEquiv_tmul, one_smul]
+  refine Eq.trans ?_ ((coe_skewAdjointScalarExtensionEquiv_tmul (K := K)
+    (W.nonisotropicLastExtension a ha).pairingMatrix 1 (W.lastOrbitFrame a ha ℚ i)).trans
+      (one_smul _ _)).symm
+  change (W.lastOrbitFrame a ha K i).1 = (W.lastOrbitFrame a ha ℚ i).1.map (algebraMap ℚ K)
   cases i with
   | inl i =>
-      simp only [lastOrbitFrame_inl, coe_nonisotropicLastSkewAdjointEmbed_apply,
+      rw [lastOrbitFrame_inl, lastOrbitFrame_inl]
+      change zeroLastBlockMatrix
+          (skewAdjointScalarExtensionFinBasis (K := K) W.pairingMatrix i).1 =
+        (zeroLastBlockMatrix
+          (skewAdjointScalarExtensionFinBasis (K := ℚ) W.pairingMatrix i).1).map
+            (algebraMap ℚ K)
+      rw [zeroLastBlockMatrix_map, skewAdjointScalarExtensionFinBasis,
         skewAdjointScalarExtensionFinBasis, coe_skewAdjointScalarExtensionBasis_apply,
-        zeroLastBlockMatrix_map]
+        coe_skewAdjointScalarExtensionBasis_apply]
       rfl
   | inr i =>
       simp only [lastOrbitFrame_inr]
@@ -373,7 +400,6 @@ theorem lastOrbitFrame_scalarExtension
       ext j
       simp [Pi.basisFun_apply, Pi.single_apply]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- One rational determinant supplies every local determinant. No local
 basis is selected and no raw compact-volume factor is cancelled. -/
 theorem lastOrbitDeterminant_scalarExtension :
@@ -390,7 +416,7 @@ theorem lastOrbitDeterminant_scalarExtension :
       (W.nonisotropicLastExtension a ha).pairingMatrix.skewAdjointDetForm
           (fun j ↦ W.lastOrbitFrame a ha ℚ (W.lastOrbitIndexEquiv a ha j)) =
         W.lastOrbitDeterminant a ha ℚ := by
-    simpa [lastOrbitDeterminant, lastOrbitGroupForm] using hQ.symm
+    simpa [lastOrbitDeterminant, lastOrbitGroupForm, Function.comp_def] using! hQ.symm
   exact hK.trans (congrArg (algebraMap ℚ K) hQvalue)
 
 theorem lastOrbitGaugeRatio_scalarExtension :

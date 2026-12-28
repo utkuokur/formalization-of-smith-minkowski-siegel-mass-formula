@@ -25,8 +25,6 @@ is assumed here.
 
 noncomputable section
 
-set_option maxHeartbeats 3000000
-set_option synthInstance.maxHeartbeats 800000
 
 open RationalTamagawa
 
@@ -72,13 +70,13 @@ theorem coordinateComul_comp_negOne_eq_tensorRight :
         V.cliffordSpinCandidateNegOneCoordinateEnd =
       V.negOneTensorRight.comp V.cliffordSpinCandidateCoordinateComul := by
   let T := V.BB
-  letI : Group (V.B →ₐ[ℚ] T) :=
+  let : Group (V.B →ₐ[ℚ] T) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup T
-  letI : Monoid (V.B →ₐ[ℚ] T) :=
+  let : Monoid (V.B →ₐ[ℚ] T) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup T).toMonoid
-  letI : Group (V.B →ₐ[ℚ] V.B) :=
+  let : Group (V.B →ₐ[ℚ] V.B) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.B
-  letI : Monoid (V.B →ₐ[ℚ] V.B) :=
+  let : Monoid (V.B →ₐ[ℚ] V.B) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup V.B).toMonoid
   let l : V.B →ₐ[ℚ] T := Algebra.TensorProduct.includeLeft
   let r : V.B →ₐ[ℚ] T := Algebra.TensorProduct.includeRight
@@ -139,13 +137,13 @@ theorem coordinateComul_comp_negOne_eq_tensorLeft :
         V.cliffordSpinCandidateNegOneCoordinateEnd =
       V.negOneTensorLeft.comp V.cliffordSpinCandidateCoordinateComul := by
   let T := V.BB
-  letI : Group (V.B →ₐ[ℚ] T) :=
+  let : Group (V.B →ₐ[ℚ] T) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup T
-  letI : Monoid (V.B →ₐ[ℚ] T) :=
+  let : Monoid (V.B →ₐ[ℚ] T) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup T).toMonoid
-  letI : Group (V.B →ₐ[ℚ] V.B) :=
+  let : Group (V.B →ₐ[ℚ] V.B) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.B
-  letI : Monoid (V.B →ₐ[ℚ] V.B) :=
+  let : Monoid (V.B →ₐ[ℚ] V.B) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup V.B).toMonoid
   let l : V.B →ₐ[ℚ] T := Algebra.TensorProduct.includeLeft
   let r : V.B →ₐ[ℚ] T := Algebra.TensorProduct.includeRight
@@ -207,9 +205,9 @@ theorem coordinateAntipode_commutes_negOne :
         V.cliffordSpinCandidateNegOneCoordinateEnd =
       V.cliffordSpinCandidateNegOneCoordinateEnd.comp
         V.cliffordSpinCandidateCoordinateAntipode := by
-  letI : Group (V.B →ₐ[ℚ] V.B) :=
+  let : Group (V.B →ₐ[ℚ] V.B) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup V.B
-  letI : Monoid (V.B →ₐ[ℚ] V.B) :=
+  let : Monoid (V.B →ₐ[ℚ] V.B) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup V.B).toMonoid
   let e : V.B →ₐ[ℚ] V.B := AlgHom.id ℚ V.B
   let k : V.B →ₐ[ℚ] V.B := V.cliffordSpinCandidateNegOneKernelPoint

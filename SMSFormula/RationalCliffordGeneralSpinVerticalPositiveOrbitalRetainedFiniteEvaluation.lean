@@ -21,8 +21,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance retainedTranslationDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -306,7 +304,7 @@ theorem finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_retainedSpi
           V.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight B) •
             V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure B) C
       at h
-  rw [Measure.smul_apply,
+  rw [smul_apply,
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure_identityCylinder]
     at h
   simpa only [smul_eq_mul] using h
@@ -468,10 +466,10 @@ theorem finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_comap_retai
   have hf : MeasurableEmbedding f := f.measurableEmbedding
   have hj : MeasurableEmbedding j :=
     L.measurableEmbedding_retainedSpinBlockSourceToOrbitPreimage S x
-  letI : Measure.IsMulRightInvariant
+  let : Measure.IsMulRightInvariant
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulRightInvariant
-  letI : Measure.IsMulRightInvariant μ := by
+  let : Measure.IsMulRightInvariant μ := by
     unfold μ RationalQuadraticSpaceMatrix.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
     infer_instance
   have hmap : Measure.map f μ = μ := by
@@ -653,10 +651,10 @@ theorem finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_retainedFin
   let rightMul := fun y : V.FiniteAdelicCliffordSpinCandidateGroup => y * t
   have hright : Measurable rightMul :=
     (continuous_id.mul continuous_const).measurable
-  letI : Measure.IsMulRightInvariant
+  let : Measure.IsMulRightInvariant
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulRightInvariant
-  letI : Measure.IsMulRightInvariant μ := by
+  let : Measure.IsMulRightInvariant μ := by
     unfold μ RationalQuadraticSpaceMatrix.finiteAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
     infer_instance
   have hmap : Measure.map rightMul μ = μ := by

@@ -11,6 +11,8 @@ value at zero. Its orbit differential is transported by the Cayley matrix;
 relative-form invariance then identifies its pullback with the orbit form
 composed with the full left-trivialized derivative.
 -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice QuadraticMap
 open scoped Matrix.Norms.Operator
@@ -97,10 +99,13 @@ theorem cayleyOrbitDerivative_inverse (x : Fin (n + 1) → ℚ_[p])
     (A : skewAdjointMatricesLieSubalgebra (V.specialOrthogonalMappedFormMatrix ℚ_[p])) :
     V.cayleyOrbitDerivative p X x
       (skewAdjointPadicCayleyLeftTrivializedInverse V.pairingMatrix p X A) =
-        V.cayleyOrbitVectorEquiv p X hX (Matrix.mulVec A.1 x) := by
-  rw [V.cayleyOrbitDerivative_apply p X hX,
-    skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply_inverse
-      V.pairingMatrix p V.form_det_ne_zero X A hX]
+        V.cayleyOrbitVectorEquiv p X hX (Matrix.mulVec A.1 x) :=
+  (V.cayleyOrbitDerivative_apply p X hX x _).trans
+    (congrArg (fun K : (skewAdjointMatricesLieSubalgebra
+        (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule ↦
+        V.cayleyOrbitVectorEquiv p X hX (Matrix.mulVec K.1 x))
+      (skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply_inverse
+        V.pairingMatrix p V.form_det_ne_zero X A hX))
 
 variable (x : Fin (n + 1) → ℚ_[p])
     (hx : V.commutativeScalarExtensionQuadraticForm ℚ_[p] x ≠ 0)
@@ -153,8 +158,9 @@ theorem cayleyOrbitRelativeTopForm_inverse
     V.cayleyOrbitRelativeTopForm p X hX x hx
       (fun i ↦ skewAdjointPadicCayleyLeftTrivializedInverse V.pairingMatrix p X (A i)) =
         V.orbitRelativeCoordinateTopForm ℚ_[p] x hx A := by
-  rw [V.cayleyOrbitRelativeTopForm_apply p X hX x hx]
-  simp only [skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply_inverse
-    V.pairingMatrix p V.form_det_ne_zero X _ hX]
+  refine (V.cayleyOrbitRelativeTopForm_apply p X hX x hx _).trans ?_
+  exact congrArg (V.orbitRelativeCoordinateTopForm ℚ_[p] x hx)
+    (funext fun i ↦ skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply_inverse
+      V.pairingMatrix p V.form_det_ne_zero X (A i) hX)
 
 end RationalQuadraticSpaceMatrix

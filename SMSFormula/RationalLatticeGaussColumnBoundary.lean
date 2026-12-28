@@ -112,7 +112,7 @@ theorem gaussColumnWeight_intCast {c : ℤ} (hc : c ≠ 0) (d : ℤ) (a : L.Pola
     haveI : NeZero (L.gaussColumnLevel c) := ⟨L.gaussColumnLevel_ne_zero hc⟩
     L.gaussColumnWeight c d a (fun i ↦ (z i : ZMod (L.gaussColumnLevel c))) =
       if (z : L.PolarDiscriminantGroup) = a then L.polarDualPhase (-(d : ℚ) / c) z else 0 := by
-  haveI : NeZero (L.gaussColumnLevel c) := ⟨L.gaussColumnLevel_ne_zero hc⟩
+  have : NeZero (L.gaussColumnLevel c) := ⟨L.gaussColumnLevel_ne_zero hc⟩
   unfold gaussColumnWeight
   rw [residueLift_intCast, L.coe_add_levelShift, L.polarDualPhase_add_level hc]
 
@@ -141,7 +141,7 @@ theorem tendsto_polarClassTheta_boundary {c : ℤ} (hc : c ≠ 0) (d : ℤ) (a :
     Tendsto (fun x ↦ (Real.sqrt ((σ x) ^ n * (L.rationalQuadraticSpaceMatrix.realPolarMatrix⁻¹).det) : ℂ) *
         L.polarClassTheta (((-(d : ℚ) / c : ℚ) : ℂ) - ε x + σ x * I) a) l
       (𝓝 ((((L.gaussColumnLevel c : ℝ) ^ n : ℂ)⁻¹) * ∑ r, L.gaussColumnWeight c d a r)) := by
-  haveI : NeZero (L.gaussColumnLevel c) := ⟨L.gaussColumnLevel_ne_zero hc⟩
+  have : NeZero (L.gaussColumnLevel c) := ⟨L.gaussColumnLevel_ne_zero hc⟩
   classical
   have h := tendsto_periodicShiftedMatrixGaussian_along
     (L.rationalQuadraticSpaceMatrix.realPolarMatrix⁻¹)
@@ -154,10 +154,10 @@ theorem tendsto_polarClassTheta_boundary {c : ℤ} (hc : c ≠ 0) (d : ℤ) (a :
   rw [← tsum_subtype_eq_of_support_subset (s := {u : Fin n → ℤ | (u : L.PolarDiscriminantGroup) = a})]
   · refine tsum_congr fun u ↦ ?_
     have hu : ((u : Fin n → ℤ) : L.PolarDiscriminantGroup) = a := u.2
-    rw [if_pos hu, L.polarDualPhase_mul_shiftedMatrixGaussianSummand]
+    rw [ite_eq_left hu, L.polarDualPhase_mul_shiftedMatrixGaussianSummand]
   · intro u hu
     by_contra hna
-    simp only [Set.mem_setOf_eq] at hna
+    simp only [Set.mem_ofPred_eq] at hna
     exact hu (by simp [hna])
 
 end PositiveDefiniteIntegralLattice

@@ -14,7 +14,7 @@ section IdealNorms
 variable {B : Type*} [CommRing B] [IsDedekindDomain B]
   [Module.Free ℤ B] [Module.Finite ℤ B] [CharZero B]
 
-omit [Module.Finite ℤ B] in
+omit [Module.Free ℤ B] [Module.Finite ℤ B] [CharZero B] in
 /-- A divisor with the same nonzero absolute norm is the original ideal. -/
 theorem ideal_eq_of_dvd_of_absNorm_eq {I J : Ideal B} (hd : J ∣ I)
     (hn : Ideal.absNorm J=Ideal.absNorm I) (hI : Ideal.absNorm I ≠ 0) : I=J := by
@@ -28,18 +28,20 @@ theorem ideal_eq_of_dvd_of_absNorm_eq {I J : Ideal B} (hd : J ∣ I)
   rw [Ideal.absNorm_eq_one_iff] at hunit
   simpa only [hunit,Ideal.mul_top] using hL
 
+omit [CharZero B] in
 /-- The original rank-two integer basis computes the scalar ideal norm. -/
 theorem absNorm_span_nat_rank_two (e : Module.Basis (Fin 2) ℤ B) (n : ℕ) :
     Ideal.absNorm (Ideal.span {(n : B)})=n^2 := by
   rw [Ideal.absNorm_span_natCast,Module.finrank_eq_card_basis e,Fintype.card_fin]
 
-omit [Module.Finite ℤ B] in
+omit [Module.Free ℤ B] [Module.Finite ℤ B] [CharZero B] in
 /-- Every actual ideal of norm p divides the literal scalar ideal pB. -/
 theorem normPrimeIdeal_dvd_span (p : ℕ) {P : Ideal B} (hP : Ideal.absNorm P=p) :
     P ∣ Ideal.span {(p : B)} := by
   rw [Ideal.dvd_iff_le]
   simpa only [hP] using Ideal.span_singleton_absNorm_le P
 
+omit [CharZero B] in
 /-- A norm-p ideal leaves an actual second norm-p factor of pB. -/
 theorem exists_normPrime_factor_pair (e : Module.Basis (Fin 2) ℤ B)
     (p : ℕ) [Fact p.Prime] {P : Ideal B} (hP : Ideal.absNorm P=p) :
@@ -50,6 +52,7 @@ theorem exists_normPrime_factor_pair (e : Module.Basis (Fin 2) ℤ B)
   rw [absNorm_span_nat_rank_two e,map_mul,hP,pow_two] at h
   exact mul_left_cancel₀ (Fact.out : p.Prime).ne_zero h.symm
 
+omit [CharZero B] in
 /-- Norms of nonzero prime factors of pB are p or p^2. This is actual
 norm divisibility, not a residue-degree premise. -/
 theorem absNorm_prime_factor_span (e : Module.Basis (Fin 2) ℤ B)
@@ -60,9 +63,10 @@ theorem absNorm_prime_factor_span (e : Module.Basis (Fin 2) ℤ B)
   obtain ⟨k,hk,heq⟩ := (Nat.dvd_prime_pow (Fact.out : p.Prime)).mp hdiv
   have hone : Ideal.absNorm P ≠ 1 := by
     intro h
-    exact hP.not_unit (Ideal.isUnit_iff.mpr (Ideal.absNorm_eq_one_iff.mp h))
+    exact hP.not_isUnit (Ideal.isUnit_iff.mpr (Ideal.absNorm_eq_one_iff.mp h))
   interval_cases k <;> simp_all
 
+omit [CharZero B] in
 /-- If there are no actual norm-p ideals, the literal pB is prime. -/
 theorem span_prime_of_no_normPrimeIdeal (e : Module.Basis (Fin 2) ℤ B)
     (p : ℕ) [Fact p.Prime] (hno : ∀ P : Ideal B, Ideal.absNorm P ≠ p) :
@@ -86,6 +90,7 @@ theorem span_prime_of_no_normPrimeIdeal (e : Module.Basis (Fin 2) ℤ B)
     (by rw [hn]; exact pow_ne_zero 2 (Fact.out : p.Prime).ne_zero)
   rwa [heq]
 
+omit [CharZero B] in
 /-- If the actual norm-p carrier is a singleton, pB is its ideal squared. -/
 theorem span_prime_square_of_card_one (e : Module.Basis (Fin 2) ℤ B)
     (p : ℕ) [Fact p.Prime]
@@ -96,12 +101,12 @@ theorem span_prime_square_of_card_one (e : Module.Basis (Fin 2) ℤ B)
   have heq : Q=P.val := congrArg Subtype.val (hP ⟨Q,hQ⟩)
   exact ⟨P.val,P.prop,by simpa only [heq,pow_two] using hprod⟩
 
-omit [Module.Finite ℤ B] in
+omit [Module.Finite ℤ B] [Module.Free ℤ B] in
 /-- Any norm-p ideal is one of the displayed norm-p factors of pB. -/
 theorem normPrimeIdeal_eq_factor (p : ℕ) [Fact p.Prime]
     {P Q R : Ideal B} (hP : Ideal.absNorm P=p) (hQ : Ideal.absNorm Q=p)
     (hR : Ideal.absNorm R=p) (hprod : Ideal.span {(p : B)}=P*Q) : R=P ∨ R=Q := by
-  have hmax := idealCardPrime_isMaximal p R hR
+  have hmax := idealCardPrime_isMaximal p R ((Ideal.absNorm_eq_natCard R).symm.trans hR)
   have hr : Prime R := Ideal.prime_of_isPrime
     (by
       intro h
@@ -129,7 +134,7 @@ theorem span_prime_split_of_card_two (e : Module.Basis (Fin 2) ℤ B)
   have hrq := (normPrimeIdeal_eq_factor p P.prop hQ R.prop hprod).resolve_left hrp
   exact ⟨P.val,Q,P.prop,hQ,by simpa only [← hrq] using hrp.symm,hprod⟩
 
-omit [Module.Finite ℤ B] in
+omit [Module.Finite ℤ B] [Module.Free ℤ B] [CharZero B] in
 /-- The norm condition forces divisibility by the literal scalar power. -/
 theorem normPrimePowerIdeal_dvd_span_pow (p k : ℕ) {J : Ideal B}
     (hJ : Ideal.absNorm J=p^k) : J ∣ (Ideal.span {(p : B)})^k := by
@@ -143,7 +148,7 @@ theorem ideal_dvd_prime_pow_iff {P J : Ideal B} (hP : Prime P) (k : ℕ) :
     J ∣ P^k ↔ ∃ i ≤ k, J=P^i := by
   simpa only [associated_iff_eq] using dvd_prime_pow hP k
 
-omit [Module.Finite ℤ B] in
+omit [Module.Free ℤ B] [Module.Finite ℤ B] [CharZero B] in
 /-- An ideal of norm p is prime in the ideal monoid. -/
 theorem normPrimeIdeal_prime (p : ℕ) [Fact p.Prime] {P : Ideal B}
     (hP : Ideal.absNorm P=p) : Prime P := by
@@ -152,7 +157,7 @@ theorem normPrimeIdeal_prime (p : ℕ) [Fact p.Prime] {P : Ideal B}
   rw [hP]
   exact (Nat.irreducible_iff_nat_prime _).mpr Fact.out
 
-omit [Module.Finite ℤ B] in
+omit [Module.Finite ℤ B] [Module.Free ℤ B] [CharZero B] in
 /-- In the ramified factorization, every norm-p^k ideal is P^k. -/
 theorem normPrimePowerIdeal_eq_ramified (p k : ℕ) [Fact p.Prime]
     {P J : Ideal B} (hP : Ideal.absNorm P=p)
@@ -165,7 +170,7 @@ theorem normPrimePowerIdeal_eq_ramified (p k : ℕ) [Fact p.Prime]
   have hik := (Nat.pow_right_injective (Fact.out : p.Prime).two_le) heq
   simpa only [← hik] using hi
 
-omit [Module.Finite ℤ B] in
+omit [Module.Finite ℤ B] [Module.Free ℤ B] [CharZero B] in
 /-- The ramified actual ideal-norm coefficient is one at every exponent. -/
 theorem card_normPrimePowerIdeals_ramified (p k : ℕ) [Fact p.Prime]
     {P : Ideal B} (hP : Ideal.absNorm P=p) (hspan : Ideal.span {(p : B)}=P^2) :
@@ -175,6 +180,7 @@ theorem card_normPrimePowerIdeals_ramified (p k : ℕ) [Fact p.Prime]
   intro J
   exact Subtype.ext (normPrimePowerIdeal_eq_ramified p k hP hspan J.prop)
 
+omit [CharZero B] in
 /-- Inert prime powers have an actual ideal exactly when the exponent
 is even; that ideal is a scalar prime ideal power. -/
 theorem normPrimePowerIdeal_eq_inert (e : Module.Basis (Fin 2) ℤ B)
@@ -188,6 +194,7 @@ theorem normPrimePowerIdeal_eq_inert (e : Module.Basis (Fin 2) ℤ B)
   rw [hJ,map_pow,absNorm_span_nat_rank_two e,← pow_mul] at h
   exact (Nat.pow_right_injective (Fact.out : p.Prime).two_le) h
 
+omit [CharZero B] in
 /-- The inert coefficient is one for even exponents and zero for odd
 exponents. The constant coefficient k=0 is included. -/
 theorem card_normPrimePowerIdeals_inert (e : Module.Basis (Fin 2) ℤ B)
@@ -206,12 +213,12 @@ theorem card_normPrimePowerIdeals_inert (e : Module.Basis (Fin 2) ℤ B)
       apply Subtype.ext
       have : j=i := by omega
       simpa only [this] using hj
-  · letI : IsEmpty {J : Ideal B // Ideal.absNorm J=p^k} := ⟨fun J => by
+  · let : IsEmpty {J : Ideal B // Ideal.absNorm J=p^k} := ⟨fun J => by
       obtain ⟨j,-,hj⟩ := normPrimePowerIdeal_eq_inert e p k hpB J.prop
       exact hk ⟨j,by omega⟩⟩
     simp
 
-omit [Module.Finite ℤ B] in
+omit [Module.Finite ℤ B] [Module.Free ℤ B] [CharZero B] in
 /-- In the split factorization, every norm-p^k ideal is P^i*Q^j
 with i+j=k. This is an actual factorization of the original ideal. -/
 theorem normPrimePowerIdeal_eq_split (p k : ℕ) [Fact p.Prime]
@@ -228,7 +235,7 @@ theorem normPrimePowerIdeal_eq_split (p k : ℕ) [Fact p.Prime]
   rw [hJ,map_mul,hi,hj,map_pow,map_pow,hP,hQ,← pow_add] at h
   exact ((Nat.pow_right_injective (Fact.out : p.Prime).two_le) h).symm
 
-omit [Module.Finite ℤ B] in
+omit [Module.Finite ℤ B] [Module.Free ℤ B] [CharZero B] in
 /-- Distinct norm-p factors give unique exponents in their products. -/
 theorem split_prime_powers_exponent_injective (p : ℕ) [Fact p.Prime]
     {P Q : Ideal B} (hP : Ideal.absNorm P=p) (hQ : Ideal.absNorm Q=p) (hne : P ≠ Q)
@@ -240,11 +247,11 @@ theorem split_prime_powers_exponent_injective (p : ℕ) [Fact p.Prime]
       (hQ ▸ (Fact.out : p.Prime).ne_zero)).symm
   have hn (l : ℕ) : ¬P ∣ Q^l := fun hd => hnot (hp.dvd_of_dvd_pow hd)
   apply le_antisymm
-  · apply (pow_dvd_pow_iff hp.ne_zero hp.not_unit).mp
+  · apply (pow_dvd_pow_iff hp.ne_zero hp.not_isUnit).mp
     apply hp.pow_dvd_of_dvd_mul_right i (hn j')
     rw [← h]
     exact dvd_mul_right _ _
-  · apply (pow_dvd_pow_iff hp.ne_zero hp.not_unit).mp
+  · apply (pow_dvd_pow_iff hp.ne_zero hp.not_isUnit).mp
     apply hp.pow_dvd_of_dvd_mul_right i' (hn j)
     rw [h]
     exact dvd_mul_right _ _
@@ -271,7 +278,7 @@ noncomputable def splitNormPrimePowerIdealsEquiv (p k : ℕ) [Fact p.Prime]
     have : k-i=j := by omega
     simpa only [this] using hJ.symm
 
-omit [Module.Finite ℤ B] in
+omit [Module.Finite ℤ B] [Module.Free ℤ B] [CharZero B] in
 /-- The split actual ideal-norm coefficient is k+1, including k=0. -/
 theorem card_normPrimePowerIdeals_split (p k : ℕ) [Fact p.Prime]
     {P Q : Ideal B} (hP : Ideal.absNorm P=p) (hQ : Ideal.absNorm Q=p) (hne : P ≠ Q)
@@ -288,7 +295,7 @@ theorem maximalOrder_absNorm_span_prime (hD : b^2-4*a*c<0) (p : ℕ) :
     letI := fractionNumberField a b c hD
     Ideal.absNorm (Ideal.span {(p : NumberField.RingOfIntegers
       (FractionRing (CoefficientOrder a b c)))})=p^2 := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   exact absNorm_span_nat_rank_two (maximalOrderBasisOne a b c hD) p
 
 /-- A negative same field prime sign makes the actual pB prime.
@@ -299,14 +306,14 @@ theorem maximalOrder_span_prime_inert (hD : b^2-4*a*c<0)
     conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p = -1 →
     Prime (Ideal.span {(p : NumberField.RingOfIntegers
       (FractionRing (CoefficientOrder a b c)))}) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   intro hs
   have hcard := card_maximalNormPrimeIdeals a b c hD p
   rw [hs] at hcard
   apply span_prime_of_no_normPrimeIdeal (maximalOrderBasisOne a b c hD) p
   intro P hP
-  letI := finite_maximalNormPrimeIdeals a b c hD p
-  letI : Nonempty {J : Ideal (NumberField.RingOfIntegers
+  let := finite_maximalNormPrimeIdeals a b c hD p
+  let : Nonempty {J : Ideal (NumberField.RingOfIntegers
     (FractionRing (CoefficientOrder a b c))) // Ideal.absNorm J=p} := ⟨⟨P,hP⟩⟩
   have := Nat.card_pos (α := {J : Ideal (NumberField.RingOfIntegers
     (FractionRing (CoefficientOrder a b c))) // Ideal.absNorm J=p})
@@ -320,14 +327,14 @@ theorem maximalOrder_span_prime_ramified (hD : b^2-4*a*c<0)
     conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p = 0 →
     ∃ P : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))),
       Ideal.absNorm P=p ∧ P.IsMaximal ∧ Ideal.span {(p : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))}=P^2 := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   intro hs
   have hcard := card_maximalNormPrimeIdeals a b c hD p
   rw [hs,add_zero] at hcard
   have hc : Nat.card {J : Ideal (NumberField.RingOfIntegers
     (FractionRing (CoefficientOrder a b c))) // Ideal.absNorm J=p}=1 := by exact_mod_cast hcard
   obtain ⟨P,hP,hprod⟩ := span_prime_square_of_card_one (maximalOrderBasisOne a b c hD) p hc
-  exact ⟨P,hP,idealCardPrime_isMaximal p P hP,hprod⟩
+  exact ⟨P,hP,idealCardPrime_isMaximal p P ((Ideal.absNorm_eq_natCard P).symm.trans hP),hprod⟩
 
 /-- A positive same field sign gives two distinct actual maximal
 norm-p ideals with product pB. These exhaust its norm-p ideal carrier. -/
@@ -338,7 +345,7 @@ theorem maximalOrder_span_prime_split (hD : b^2-4*a*c<0)
     ∃ P Q : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))),
       Ideal.absNorm P=p ∧ Ideal.absNorm Q=p ∧ P.IsMaximal ∧ Q.IsMaximal ∧ P ≠ Q ∧
         Ideal.span {(p : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))}=P*Q ∧ ∀ R, Ideal.absNorm R=p → R=P ∨ R=Q := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   intro hs
   have hcard := card_maximalNormPrimeIdeals a b c hD p
   rw [hs] at hcard
@@ -346,7 +353,8 @@ theorem maximalOrder_span_prime_split (hD : b^2-4*a*c<0)
     (FractionRing (CoefficientOrder a b c))) // Ideal.absNorm J=p}=2 := by
     exact_mod_cast hcard
   obtain ⟨P,Q,hP,hQ,hne,hprod⟩ := span_prime_split_of_card_two (maximalOrderBasisOne a b c hD) p hc
-  exact ⟨P,Q,hP,hQ,idealCardPrime_isMaximal p P hP,idealCardPrime_isMaximal p Q hQ,
+  exact ⟨P,Q,hP,hQ,idealCardPrime_isMaximal p P ((Ideal.absNorm_eq_natCard P).symm.trans hP),
+    idealCardPrime_isMaximal p Q ((Ideal.absNorm_eq_natCard Q).symm.trans hQ),
     hne,hprod,fun R hR => normPrimeIdeal_eq_factor p hP hQ hR hprod⟩
 
 /-- At a prime the finite conductor helper has the three actual field
@@ -373,7 +381,7 @@ theorem card_maximalNormPrimePowerIdeals (hD : b^2-4*a*c<0)
       Ideal.absNorm J=p^k} : ℤ) =
         ∑ j ∈ Finset.range (k+1),
           conductorPrimeSign (NumberField.discr (FractionRing (CoefficientOrder a b c))) p ^ j := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   have hn (l : ℕ) : (∑ j ∈ Finset.range (l+1),(-1 : ℤ)^j)=if Even l then 1 else 0 := by
     induction l with
     | zero => norm_num

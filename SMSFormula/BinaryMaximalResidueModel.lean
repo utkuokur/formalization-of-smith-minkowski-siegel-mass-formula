@@ -124,7 +124,7 @@ theorem discr_basis_one {B : Type*} [CommRing B]
     rw [Algebra.traceMatrix_apply,Algebra.traceForm_apply,algebraTrace_eq_coefficients]
     fin_cases i <;> fin_cases j <;>
       simp [QuadraticAlgebra.basis,QuadraticAlgebra.linearEquivTuple,QuadraticAlgebra.equivProd]
-    all_goals ring
+    ring
   have h := Algebra.discr_eq_discr_of_algEquiv (QuadraticAlgebra.basis A T) f
   rw [hb] at h
   rw [← h,Algebra.discr_def,hm]
@@ -173,7 +173,7 @@ theorem maximalOrder_parameters_discriminant (hD : b^2-4*a*c<0) :
     (basisSquareTrace (maximalOrderBasisOne a b c hD))^2+
       4*basisSquareConstant (maximalOrderBasisOne a b c hD)=
         NumberField.discr (FractionRing (CoefficientOrder a b c)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [← discr_basis_one _ (maximalOrderBasisOne_zero a b c hD)]
   exact NumberField.discr_eq_discr _ (maximalOrderBasisOne a b c hD)
 

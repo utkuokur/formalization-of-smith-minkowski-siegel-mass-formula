@@ -256,7 +256,7 @@ theorem nativeMatrix_preserves (L : PositiveDefiniteIntegralLattice n) (X : nati
     norm L (X.1.mulVec v) = norm L (fun i => (y i : ZMod 4)) :=
       congrArg (norm L) hvec.symm
     _ = (L.quadForm y : ZMod 8) := norm_intCast L y
-    _ = (L.quadForm x : ZMod 8) := by simpa [primePowModulus] using hquad
+    _ = (L.quadForm x : ZMod 8) := by exact hquad
     _ = norm L (fun i => (x i : ZMod 4)) := (norm_intCast L x).symm
     _ = norm L v := by rw [hxv]
 

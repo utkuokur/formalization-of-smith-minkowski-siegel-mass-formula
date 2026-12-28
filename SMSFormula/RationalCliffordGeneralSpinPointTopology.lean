@@ -185,9 +185,9 @@ theorem continuous_mul_cliffordGeneralSpinIntrinsicPoint
         V.CliffordGeneralSpinIntrinsicPoint A =>
           (V.cliffordGeneralSpinPointCoordinateMap A (z.1 * z.2)).1.1 u)
       simp_rw [V.cliffordGeneralSpinPointCoordinateMap_mul_clifford A]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro s _
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro t _
       exact (((V.continuous_cliffordGeneralSpinCliffordCoordinate A s).comp
         continuous_fst).mul
@@ -205,7 +205,7 @@ theorem continuous_mul_cliffordGeneralSpinIntrinsicPoint
         V.CliffordGeneralSpinIntrinsicPoint A =>
           (V.cliffordGeneralSpinPointCoordinateMap A (z.1 * z.2)).2.1 i j)
       simp_rw [V.cliffordGeneralSpinPointCoordinateMap_mul_matrix A]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro k _
       exact ((V.continuous_cliffordGeneralSpinMatrixCoordinate A i k).comp
         continuous_fst).mul
@@ -219,7 +219,7 @@ theorem continuous_mul_cliffordGeneralSpinIntrinsicPoint
         V.CliffordGeneralSpinIntrinsicPoint A =>
           (V.cliffordGeneralSpinPointCoordinateMap A (z.1 * z.2)).2.2 i j)
       simp_rw [V.cliffordGeneralSpinPointCoordinateMap_mul_invMatrix A]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro k _
       exact ((V.continuous_cliffordGeneralSpinInvMatrixCoordinate A i k).comp
         continuous_snd).mul
@@ -283,7 +283,7 @@ theorem continuous_inv_cliffordGeneralSpinIntrinsicPoint
       simp_rw [V.cliffordGeneralSpinPointCoordinateMap_inv_clifford A]
       exact (Units.continuous_val.comp
         (continuous_inv.comp (V.continuous_cliffordGeneralSpinSimilitude A))).mul
-          (continuous_finset_sum _ fun s _ =>
+          (continuous_finsetSum _ fun s _ =>
             (V.continuous_cliffordGeneralSpinCliffordCoordinate A s).mul
               continuous_const)
     · exact continuous_inv.comp
@@ -364,8 +364,7 @@ theorem cliffordCoordinateBaseChangeBasis_repr_map
     (V.cliffordCoordinateBaseChangeBasis B).repr
         (V.cliffordCoordinateBaseChangeMap f x) u =
       f ((V.cliffordCoordinateBaseChangeBasis A).repr x u) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy =>
       simp only [map_add, Finsupp.add_apply, hx, hy]
   | tmul a x =>

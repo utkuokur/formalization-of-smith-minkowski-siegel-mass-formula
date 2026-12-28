@@ -21,13 +21,14 @@ theorem padicInvariantDifferentialIntegralVolumeAtPrime_eq_lattice
     (L.rationalQuadraticSpaceMatrix
         |>.padicInvariantDifferentialIntegralVolumeAtPrime q) =
       L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold padicInvariantDifferentialIntegralVolumeAtPrime
   unfold PositiveDefiniteIntegralLattice.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime
   unfold PositiveDefiniteIntegralLattice.localPadicSpecialOrthogonalDifferentialStabilizerVolume
   unfold padicInvariantDifferentialGroupMeasure
   unfold PositiveDefiniteIntegralLattice.localPadicSpecialOrthogonalDifferentialStabilizerSubgroup
-  simp only [PositiveDefiniteIntegralLattice.rationalQuadraticSpaceMatrix_pairingMatrix] <;> rfl
+  simp only [PositiveDefiniteIntegralLattice.rationalQuadraticSpaceMatrix_pairingMatrix]
+  rfl
 
 /-- On a lattice form, every carrier-independent inverse-volume cutoff is
 the lattice cutoff product. -/
@@ -64,7 +65,7 @@ namespace IsRawInvariantDifferentialFullAdelicGroupMeasureWithScale
 /-- The lattice ambient normalization certificate supplies the corrected raw
 carrier-independent interface with the literal finite stabilizer-volume
 scale. -/
-def of_latticeAmbientCertificate
+theorem of_latticeAmbientCertificate
     (L : PositiveDefiniteIntegralLattice n) [NeZero n]
     {P : ℝ} (hP : 0 < P)
     {mu :
@@ -101,11 +102,18 @@ def of_latticeAmbientCertificate
     rw [←
       L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerInverseVolume_eq_inv_volume]
     exact C.finiteInverseVolumeProduct_tendsto
-  · rw [C.measure_eq]
+  · have hmeas :
+        Measurable V.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv.toHomeomorph := by
+      let := V.fullAdelicDifferentialProductRealCarrierBorelSpace
+      let := V.fullAdelicDifferentialProductFiniteBorelSpace
+      let : SecondCountableTopology V.RealSpecialOrthogonalGroup :=
+        specialFormPreservingRealGroup_secondCountable V.pairingMatrix
+      exact V.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv.toHomeomorph.measurable
+    rw [C.measure_eq]
     rw [
       L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_eq_stabilizerVolume_smul_general
         hP,
-      Measure.map_smul,
+      Measure.map_smul _ hmeas.aemeasurable,
       V.map_fullAdelicInvariantDifferentialGroupMeasure_realFinite,
       Measure.prod_smul_right]
     rfl
@@ -132,7 +140,7 @@ namespace IsRawInvariantDifferentialFullAdelicGroupMeasure
 /-- The lattice ambient certificate supplies the existential corrected raw
 normalization predicate, with the finite stabilizer volume as its explicit
 witness. -/
-def of_latticeAmbientCertificate
+theorem of_latticeAmbientCertificate
     (L : PositiveDefiniteIntegralLattice n) [NeZero n]
     {P : ℝ} (hP : 0 < P)
     {mu :

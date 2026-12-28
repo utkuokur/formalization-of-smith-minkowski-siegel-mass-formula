@@ -20,8 +20,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedCylinderOrderDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -99,7 +97,52 @@ local instance retainedCylinderOrderIntegralSOTailBorelSpace
       (L.rationalQuadraticSpaceMatrix.FiniteAdelicSpecialOrthogonalIntegralTail S) :=
   Pi.borelSpace
 
-set_option backward.isDefEq.respectTransparency false in
+/-- Abstract form of the triple parallel bind below (abstract types, so that
+neither instance search nor rewriting runs on the large carriers). -/
+private theorem parallelComp_parallelComp_bind_prod_prod
+    {A₁ A₂ A₃ B₁ B₂ B₃ : Type*}
+    {_ : MeasurableSpace A₁} {_ : MeasurableSpace A₂} {_ : MeasurableSpace A₃}
+    {_ : MeasurableSpace B₁} {_ : MeasurableSpace B₂} {_ : MeasurableSpace B₃}
+    {κ₁ : ProbabilityTheory.Kernel A₁ B₁} {κ₂ : ProbabilityTheory.Kernel A₂ B₂}
+    {κ₃ : ProbabilityTheory.Kernel A₃ B₃}
+    (hκ₁ : ProbabilityTheory.IsSFiniteKernel κ₁)
+    (hκ₂ : ProbabilityTheory.IsSFiniteKernel κ₂)
+    (hκ₃ : ProbabilityTheory.IsSFiniteKernel κ₃)
+    {μ₁ : Measure A₁} {μ₂ : Measure A₂} {μ₃ : Measure A₃}
+    (hμ₁ : SFinite μ₁) (hμ₂ : SFinite μ₂) (hμ₃ : SFinite μ₃)
+    {ν₁ : Measure B₁} {ν₃ : Measure B₃}
+    (h₁ : κ₁ ∘ₘ μ₁ = ν₁) (h₃ : κ₃ ∘ₘ μ₃ = ν₃) :
+    (κ₁ ∥ₖ (κ₂ ∥ₖ κ₃)) ∘ₘ (μ₁.prod (μ₂.prod μ₃)) =
+      ν₁.prod ((κ₂ ∘ₘ μ₂).prod ν₃) := by
+  rw [parallelComp_bind_prod κ₁ (κ₂ ∥ₖ κ₃) μ₁ (μ₂.prod μ₃),
+    parallelComp_bind_prod κ₂ κ₃ μ₂ μ₃, h₁, h₃]
+
+/-- Abstract form: the integral over a triple product is the iterated
+integral. -/
+private theorem lintegral_prod_prod_eq_iterated
+    {X Y Z : Type*} {_ : MeasurableSpace X} {_ : MeasurableSpace Y}
+    {_ : MeasurableSpace Z} (μ : Measure X) {ν : Measure Y} {ρ : Measure Z}
+    (hν : SFinite ν) (hρ : SFinite ρ) {f : X × Y × Z → ℝ≥0∞}
+    (hf : Measurable f) :
+    ∫⁻ w, f w ∂(μ.prod (ν.prod ρ)) = ∫⁻ x, ∫⁻ y, ∫⁻ z, f (x, y, z) ∂ρ ∂ν ∂μ := by
+  rw [lintegral_prod _ hf.aemeasurable]
+  exact lintegral_congr fun x ↦
+    lintegral_prod _ (hf.comp measurable_prodMk_left).aemeasurable
+
+/-- Abstract form: a kernel bind of s-finite data is s-finite. -/
+private theorem sFinite_comp_of_isSFiniteKernel {X Y : Type*}
+    {_ : MeasurableSpace X} {_ : MeasurableSpace Y}
+    {κ : ProbabilityTheory.Kernel X Y} {μ : Measure X}
+    (hκ : ProbabilityTheory.IsSFiniteKernel κ) (hμ : SFinite μ) :
+    SFinite (κ ∘ₘ μ) :=
+  inferInstance
+
+/-- Abstract form: a probability measure is s-finite. -/
+private theorem sFinite_of_isProbabilityMeasure {X : Type*}
+    {_ : MeasurableSpace X} {μ : Measure X} (h : IsProbabilityMeasure μ) :
+    SFinite μ :=
+  inferInstance
+
 /-- The horizontal reassociation bind is exactly the product measure exposed
 by the retained outer integral: real differential/Spin pair, exceptional
 reassociation bind, and normalized horizontal `GSpin` tail. -/
@@ -136,27 +179,25 @@ theorem cliffordGeneralSpinHorizontalReassociationBind_eq_retainedProducts
   let μR :=
     RationalQuadraticSpaceMatrix.realUnitSquareIdentityChartAmbientSourceMeasure.prod μSpinR
   let μG := V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure E
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
   let realSpinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe realSpinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite μSpinR := by
+  have : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  have hSpinR : SigmaFinite μSpinR := by
     rw [show μSpinR = V.realCliffordSpinCandidateIdentityChartSourceMeasure by rfl,
       RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact realSpinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI : SigmaFinite μES := by infer_instance
-  letI : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
-  letI : ProbabilityTheory.IsSFiniteKernel κR := by
+  have hES : SigmaFinite μES := by infer_instance
+  have hSO : SigmaFinite μSO := IsFiniteMeasure.toSigmaFinite _
+  have hκR : ProbabilityTheory.IsSFiniteKernel κR := by
     unfold κR cliffordGeneralSpinHorizontalRealDifferentialPairKernel
     infer_instance
-  letI : ProbabilityTheory.IsSFiniteKernel κE := by
+  have hκE : ProbabilityTheory.IsSFiniteKernel κE := by
     unfold κE cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel
     infer_instance
+  have hκT : ProbabilityTheory.IsSFiniteKernel κT :=
+    have : ProbabilityTheory.IsMarkovKernel κT :=
+      L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_isMarkov E _ _
+    inferInstance
   have hR : κR ∘ₘ μSpinR = μR :=
     L.cliffordGeneralSpinHorizontalRealDifferentialPairKernel_comp_spinMeasure
   have hT : κT ∘ₘ μSO = μG :=
@@ -164,13 +205,9 @@ theorem cliffordGeneralSpinHorizontalReassociationBind_eq_retainedProducts
       (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S)
   change (κR ∥ₖ (κE ∥ₖ κT)) ∘ₘ (μSpinR.prod (μES.prod μSO)) =
     μR.prod ((κE ∘ₘ μES).prod μG)
-  calc
-    _ = (κR ∘ₘ μSpinR).prod ((κE ∥ₖ κT) ∘ₘ (μES.prod μSO)) :=
-      parallelComp_bind_prod κR (κE ∥ₖ κT)
-        μSpinR (μES.prod μSO)
-    _ = (κR ∘ₘ μSpinR).prod ((κE ∘ₘ μES).prod (κT ∘ₘ μSO)) := by
-      rw [parallelComp_bind_prod κE κT μES μSO]
-    _ = _ := by rw [hR, hT]
+  exact parallelComp_parallelComp_bind_prod_prod hκR hκE hκT
+    (@instSFiniteOfSigmaFinite _ _ _ hSpinR) (@instSFiniteOfSigmaFinite _ _ _ hES)
+    (@instSFiniteOfSigmaFinite _ _ _ hSO) hR hT
 
 /-- The ordered retained-cylinder integral is the horizontal differential
 reassociation bind.  It is used in place of a global map through the
@@ -213,8 +250,6 @@ theorem lintegral_cliffordGeneralSpinVerticalRetainedCylinderIntegrationOrder
         ∂(L.cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel S ∘ₘ
           V.cliffordGeneralSpinHorizontalFullSOChartSourceMeasure B) := by
   dsimp only
-  rw [L.lintegral_cliffordGeneralSpinVerticalRetainedOuterProductReassociation S f hf]
-  rw [L.cliffordGeneralSpinHorizontalReassociationBind_eq_retainedProducts S]
   let V := L.rationalQuadraticSpaceMatrix
   let E := L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces S
   let B := E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces
@@ -224,24 +259,18 @@ theorem lintegral_cliffordGeneralSpinVerticalRetainedCylinderIntegrationOrder
   let μES := V.cliffordGeneralSpinHorizontalExceptionalSOChartSourceMeasure B
   let κE := L.cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel B
   let μG := V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure E
-  letI : SigmaFinite μES := by infer_instance
-  letI : ProbabilityTheory.IsSFiniteKernel κE := by
+  have hES : SigmaFinite μES := by infer_instance
+  have hκE : ProbabilityTheory.IsSFiniteKernel κE := by
     unfold κE cliffordGeneralSpinHorizontalExceptionalDifferentialPairKernel
     infer_instance
-  letI : IsProbabilityMeasure μG :=
+  have hG : IsProbabilityMeasure μG :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isProbability E
-  letI : IsFiniteMeasure μG := by infer_instance
-  letI : SigmaFinite μG := IsFiniteMeasure.toSigmaFinite _
-  letI : SFinite (κE ∘ₘ μES) := by infer_instance
-  rw [lintegral_prod _ hf.aemeasurable]
-  apply lintegral_congr
-  intro zR
-  have hzR : Measurable (fun z :
-      V.CliffordGeneralSpinHorizontalExceptionalChartSplitSource B ×
-        V.CliffordGeneralSpinHorizontalIntegralTail E =>
-      f (zR, z.1, z.2)) :=
-    hf.comp (measurable_const.prodMk (measurable_fst.prodMk measurable_snd))
-  rw [lintegral_prod _ hzR.aemeasurable]
+  exact (L.lintegral_cliffordGeneralSpinVerticalRetainedOuterProductReassociation S f hf).trans
+    ((lintegral_prod_prod_eq_iterated μR
+        (sFinite_comp_of_isSFiniteKernel hκE (@instSFiniteOfSigmaFinite _ _ _ hES))
+        (sFinite_of_isProbabilityMeasure hG) hf).symm.trans
+      (congrArg (fun μ ↦ ∫⁻ w, f w ∂μ)
+        (L.cliffordGeneralSpinHorizontalReassociationBind_eq_retainedProducts S).symm))
 
 /-- Mapping the ordered horizontal reassociation bind into intrinsic
 full-adelic `GSpin` gives the already calibrated differential cylinder. -/
@@ -267,17 +296,14 @@ theorem map_cliffordGeneralSpinHorizontalReassociationBind_eq_fullAdelicCylinder
     (L.fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart E)
     (V.cliffordGeneralSpinHorizontalFullSOChartToAmbient B)
     (V.measurable_cliffordGeneralSpinHorizontalFullSOChartToAmbient B)
-  rw [Measure.map_comp μ κ
-    (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E)]
-  have hpoint : κ.map F = η := by
-    ext x s hs
-    rw [ProbabilityTheory.Kernel.map_apply _
-      (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E)]
-    rw [L.map_cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_apply S x]
-  rw [hpoint]
-  exact
-    L.comap_fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart_comp_fullSOChartSourceMeasure
-      S
+  have hF : Measurable F :=
+    V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E
+  have hpoint : κ.map F = η := ProbabilityTheory.Kernel.ext fun x ↦
+    (ProbabilityTheory.Kernel.map_apply κ hF x).trans
+      (L.map_cliffordGeneralSpinHorizontalDifferentialSOChartReassociationKernel_apply S x)
+  exact (Measure.map_comp μ κ hF).trans ((congrArg (fun k : ProbabilityTheory.Kernel _ _ ↦ k ∘ₘ μ) hpoint).trans
+    (L.comap_fullAdelicDifferentialCentralFiberKernelAtSORestrictIdentityChart_comp_fullSOChartSourceMeasure
+      S))
 
 /-- Full-adelic form of the ordered retained-cylinder reassociation.  Every
 real, exceptional, scalar-tail, Spin-tail, and `SO`-tail coordinate is

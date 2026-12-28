@@ -5,6 +5,8 @@ import Mathlib.Analysis.Calculus.Deriv.Inverse
 /-! The moving Cayley orbit differential in the value-branch frame.
 The exact overlap is supplied. No branch inverse, chart or section is chosen;
 the Jacobian between the two tangent frames is kept explicit. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice QuadraticMap
 open scoped ENNReal NNReal Matrix.Norms.Operator
@@ -78,6 +80,6 @@ theorem lastCayley_relative_eq_branchDensity
       (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha)
       (algebraMap ℚ ℚ_[p] a) z).property.trans_ne hvalue),
     Module.Basis.det_self, mul_one] at hd
-  rw [W.lastCayley_relative_graph a ha p X hX (by rw [hz]; exact hs) H, nnnorm_mul, ENNReal.coe_mul, hz, hd]
+  rw [W.lastCayley_relative_graph a ha p X hX (by rw [hz]; exact hs) H, nnNorm_mul, ENNReal.coe_mul, hz, hd]
 
 end RationalQuadraticSpaceMatrix

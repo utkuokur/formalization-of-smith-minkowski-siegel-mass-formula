@@ -36,7 +36,7 @@ theorem continuous_fullAdelicMatrixMulVec (M : Matrix (Fin n) (Fin n) RationalAd
     Continuous (fun x : Fin n → RationalAdele ↦ M.mulVec x) := by
   refine continuous_pi fun i ↦ ?_
   simp only [Matrix.mulVec, dotProduct]
-  exact continuous_finset_sum _ fun j _ ↦ continuous_const.mul (continuous_apply j)
+  exact continuous_finsetSum _ fun j _ ↦ continuous_const.mul (continuous_apply j)
 
 /-- A full-adelic matrix unit acts as a measurable equivalence of the coordinate carrier. -/
 def fullAdelicMatrixUnitMeasurableEquiv (g : (Matrix (Fin n) (Fin n) RationalAdele)ˣ) :

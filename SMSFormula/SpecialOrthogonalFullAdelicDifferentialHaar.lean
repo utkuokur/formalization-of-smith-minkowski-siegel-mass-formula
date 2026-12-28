@@ -34,7 +34,7 @@ theorem isCompact_fullAdelicRealFiniteLatticeStabilizerSubgroup
     IsCompact
       (L.fullAdelicRealFiniteLatticeStabilizerSubgroup :
         Set L.ConcreteFullAdelicSpecialOrthogonalGroup) := by
-  letI : CompactSpace
+  let : CompactSpace
       L.finiteSpecialOrthogonalLatticeStabilizerSubgroup :=
     isCompact_iff_compactSpace.mp
       L.isCompact_finiteSpecialOrthogonalLatticeStabilizerSubgroup
@@ -156,7 +156,7 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_coset_ne_top
   rw [
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_coset_eq_real_mul_finite
       hP C]
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isFinite
   exact
@@ -171,7 +171,7 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_isHaarMeasure
     (L : PositiveDefiniteIntegralLattice n) {P : ℝ} (hP : 0 < P) :
     Measure.IsHaarMeasure
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_isMulLeftInvariant hP
   let C : L.FullAdelicRealFiniteLatticeStabilizerCosetIndex :=
@@ -205,11 +205,11 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_regular
   let μ := L.fullAdelicSpecialOrthogonalDifferentialMeasure P
   have hhaar : Measure.IsHaarMeasure μ :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_isHaarMeasure hP
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       μ := hhaar
-  letI : IsFiniteMeasureOnCompacts μ :=
+  let : IsFiniteMeasureOnCompacts μ :=
     hhaar.toIsFiniteMeasureOnCompacts
-  letI : IsLocallyFiniteMeasure μ :=
+  let : IsLocallyFiniteMeasure μ :=
     ⟨fun x => by
       let C : L.FullAdelicRealFiniteLatticeStabilizerCosetIndex :=
         (x :
@@ -223,7 +223,7 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_regular
       · exact
           (L.fullAdelicSpecialOrthogonalDifferentialMeasure_coset_ne_top
             hP C).lt_top⟩
-  letI : SigmaCompactSpace
+  let : SigmaCompactSpace
       L.ConcreteFullAdelicSpecialOrthogonalGroup := by
     let S :
         Set
@@ -240,11 +240,11 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_regular
       exact L.isCompact_fullAdelicRealFiniteLatticeStabilizerCoset C
     · simp only [S, Set.sUnion_range]
       exact L.iUnion_fullAdelicRealFiniteLatticeStabilizerCoset
-  letI : RegularSpace
+  let : RegularSpace
       L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     IsTopologicalGroup.regularSpace
       L.ConcreteFullAdelicSpecialOrthogonalGroup
-  letI : TopologicalSpace.PseudoMetrizableSpace
+  let : TopologicalSpace.PseudoMetrizableSpace
       L.ConcreteFullAdelicSpecialOrthogonalGroup :=
     TopologicalSpace.PseudoMetrizableSpace.of_regularSpace_secondCountableTopology
       L.ConcreteFullAdelicSpecialOrthogonalGroup

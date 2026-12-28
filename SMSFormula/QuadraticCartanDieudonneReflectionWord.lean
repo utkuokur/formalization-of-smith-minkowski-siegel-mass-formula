@@ -84,7 +84,8 @@ theorem length_liftOrthogonal (x : M)
 theorem quadraticReflection_liftOrthogonal_apply_distinguished
     (x : M) (y : (Q.orthogonalRestriction x).AnisotropicVector) :
     quadraticReflectionOfNeZero Q (y : M) y.property x = x := by
-  rw [quadraticReflectionOfNeZero_apply]
+  refine (quadraticReflectionOfNeZero_apply (Q := Q) (v := (y : M)) (m := x)
+    (hv := y.property)).trans ?_
   have hxy : Q.associated x (y : M) = 0 :=
     Q.mem_anisotropicOrthogonal_iff.mp y.val.property
   have hyx : Q.associated (y : M) x = 0 := by
@@ -108,8 +109,9 @@ theorem quadraticReflection_liftOrthogonal_apply
     (z : Q.anisotropicOrthogonal x) :
     quadraticReflectionOfNeZero Q (y : M) y.property (z : M) =
       (quadraticReflectionOfNeZero (Q.orthogonalRestriction x) y y.property z : M) := by
-  rw [quadraticReflectionOfNeZero_apply,
-    quadraticReflectionOfNeZero_apply]
+  refine (quadraticReflectionOfNeZero_apply (Q := Q) (v := (y : M)) (m := (z : M))
+    (hv := y.property)).trans ?_
+  rw [quadraticReflectionOfNeZero_apply]
   rfl
 
 theorem eval_liftOrthogonal_apply_distinguished (x : M)
@@ -146,8 +148,6 @@ theorem eval_liftOrthogonal_eq_of_fixed_of_restrict_eq
   funext m
   obtain ⟨⟨y, z⟩, rfl⟩ := (Q.anisotropicDecompositionEquiv x hx).surjective m
   rw [Q.anisotropicDecompositionEquiv_apply x hx]
-  change eval Q (liftOrthogonal Q x xs) ((y : M) + (z : M)) =
-    g ((y : M) + (z : M))
   rw [map_add, map_add]
   congr 1
   · obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp y.property
@@ -188,7 +188,7 @@ variable [FiniteDimensional K M]
 theorem exists_anisotropic_of_finrank_pos
     (hQ : Q.associated.Nondegenerate) (hpos : 0 < finrank K M) :
     ∃ x : M, Q x ≠ 0 := by
-  letI : Nontrivial M := Module.finrank_pos_iff.mp hpos
+  let : Nontrivial M := Module.finrank_pos_iff.mp hpos
   have hBne : Q.associated ≠ 0 :=
     LinearMap.BilinForm.Nondegenerate.ne_zero hQ
   obtain ⟨x, hx⟩ := LinearMap.BilinForm.exists_bilinForm_self_ne_zero
@@ -207,7 +207,7 @@ theorem exists_reflectionWord_eval_eq
     ∃ xs : Q'.ReflectionWord,
       eval Q' xs = g ∧ xs.length ≤ 2 * finrank K' M' := by
   by_cases hzero : finrank K' M' = 0
-  · letI : Subsingleton M' := Module.finrank_zero_iff.mp hzero
+  · let : Subsingleton M' := Module.finrank_zero_iff.mp hzero
     refine ⟨[], ?_, by simp [hzero]⟩
     apply DFunLike.coe_injective
     funext m

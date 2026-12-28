@@ -15,8 +15,8 @@ theorem rationalAdele_real_ae_zero_of_integral_fourierChar_mul_eq_zero
     density =ᵐ[measure] 0 := by
   let positive := measure.withDensity (fun value => ENNReal.ofReal (density value))
   let negative := measure.withDensity (fun value => ENNReal.ofReal (-density value))
-  letI : IsFiniteMeasure positive := isFiniteMeasure_withDensity_ofReal hdensity.hasFiniteIntegral
-  letI : IsFiniteMeasure negative :=
+  let : IsFiniteMeasure positive := isFiniteMeasure_withDensity_ofReal hdensity.hasFiniteIntegral
+  let : IsFiniteMeasure negative :=
     isFiniteMeasure_withDensity_ofReal hdensity.neg.hasFiniteIntegral
   have hphase (test : RationalAdele → ℝ) (htest : Integrable test measure)
       (frequency : RationalAdele) :
@@ -87,13 +87,10 @@ theorem rationalAdele_complex_ae_zero_of_integral_fourierChar_mul_eq_zero
       ∫ value, (rationalAdeleFourierChar (frequency * value) : ℂ) *
         star (density value) ∂measure = 0 := by
     have heq := congrArg (starRingEnd ℂ) (hzero (-frequency))
-    rw [← integral_conj] at heq
-    convert heq using 1
-    · congr 1
-      funext value
-      simp only [map_mul, neg_mul, AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj,
-        Complex.star_def, starRingEnd_self_apply]
-    · simp
+    rw [← integral_conj, map_zero] at heq
+    refine Eq.trans (integral_congr_ae (Filter.Eventually.of_forall fun value => ?_)) heq
+    simp only [map_mul, neg_mul, AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj,
+      Complex.star_def, starRingEnd_self_apply]
   have hreal : (fun value => (density value).re) =ᵐ[measure] 0 := by
     apply rationalAdele_real_ae_zero_of_integral_fourierChar_mul_eq_zero hdensity.re
     intro frequency

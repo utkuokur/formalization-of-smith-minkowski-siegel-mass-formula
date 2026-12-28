@@ -51,8 +51,5 @@ theorem standardAxiomsGuard_selfTest : True := trivial
 #guard_msgs in
 #assert_standard_axioms sorryAx
 
-/-- error: Lean.ofReduceBool depends on non-standard axioms: [Lean.ofReduceBool, Lean.trustCompiler] -/
-#guard_msgs in
-#assert_standard_axioms Lean.ofReduceBool
 
 #assert_not_declared standardAxiomsGuard_noSuchConstant

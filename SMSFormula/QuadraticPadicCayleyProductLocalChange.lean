@@ -7,6 +7,8 @@ group determinant form on the actual frame columns, and after the full
 higher density it is the closed density law. Haar measure on the source
 coordinates is supplied; the target Haar is its index-concatenation
 transport. Gluing on compact domains and Haar-normalization translation remain. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric
 open scoped Matrix.Norms.Operator Topology ENNReal NNReal

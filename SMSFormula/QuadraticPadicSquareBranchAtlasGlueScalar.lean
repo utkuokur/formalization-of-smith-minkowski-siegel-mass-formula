@@ -106,7 +106,7 @@ theorem padicSquareBranchAtlasGlue_scalar (form : QuadraticForm ℚ_[prime] E)
     S ∩ {y | scalar⁻¹ • y.val ∈ disjointed R i} with hPdef
   have hPm : ∀ i, MeasurableSet (P i) := fun i ↦ hS.inter
     ((MeasurableSet.disjointed hR i).preimage
-      ((continuous_const.smul continuous_subtype_val).measurable))
+      ((continuous_const.fun_smul continuous_subtype_val).measurable))
   have hPdisj : Pairwise (Function.onFun Disjoint P) := fun i j hij ↦
     ((disjoint_disjointed R hij).preimage (fun y : {vector : E // form vector = scalar ^ 2 * value}
       ↦ scalar⁻¹ • y.val)).mono Set.inter_subset_right Set.inter_subset_right
@@ -120,7 +120,7 @@ theorem padicSquareBranchAtlasGlue_scalar (form : QuadraticForm ℚ_[prime] E)
       rw [smul_inv_smul₀ hscalar]
   have hSP : S = ⋃ i, P i := by
     ext y
-    simp only [hPdef, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [hPdef, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hy
       obtain ⟨x, hxy, hxval⟩ := hunscale y
@@ -176,7 +176,7 @@ theorem padicSquareBranchAtlasGlue_scalar (form : QuadraticForm ℚ_[prime] E)
     simp only [Measure.restrict_apply (hPm i), Set.inter_eq_left.mpr hsub] at happ
     rw [happ, form.padicCoordinateBranch_normalized_scalar prime (point i) (hpoint i) scalar
       hscalar (transverseHaar i) haar₀ scalarHaar vectorHaar value,
-      Measure.smul_apply, smul_eq_mul, Measure.map_apply hφm (hPm i),
+      smul_apply, smul_eq_mul, Measure.map_apply hφm (hPm i),
       form.padicSquareBranchAtlasGlue_apply_of_subset prime point hpoint transverseHaar
         scalarHaar vectorHaar value i (hφm (hPm i)) (hunscaledRange i)]
   rw [hpreP, measure_iUnion (fun i j hij ↦ (hPdisj hij).preimage φ) (fun i ↦ hφm (hPm i)),
@@ -217,7 +217,7 @@ theorem padicSquareBranchAtlasGlue_preimage_unit_sq_mul (form : QuadraticForm �
     ext x
     exact hstable x.val
   have hnorm : (‖unit‖₊ : ℝ≥0∞) = 1 := by
-    rw [ENNReal.coe_eq_one, ← NNReal.coe_eq_one, coe_nnnorm, hunit]
+    rw [ENNReal.coe_eq_one, ← NNReal.coe_eq_one, coe_nnNorm, hunit]
   rw [form.padicSquareBranchAtlasGlue_scalar prime point hpoint transverseHaar scalarHaar
     vectorHaar unit hunit0 value (measurable_subtype_coe hT) (hcover _) (hpre ▸ hcover value),
     hpre, hnorm]
@@ -278,18 +278,18 @@ theorem padicSquareBranchAtlasGlue_integralPoints_mul (form : QuadraticForm ℚ_
     exact mul_ne_zero (pow_ne_zero 2 hunit0) hvalue
   have htube : T ∩ form ⁻¹' B = {vector : E | ‖vector‖ ≤ 1} ∩ form ⁻¹' B := by
     ext v
-    simp only [hTdef, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [hTdef, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_preimage]
     exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, hne _ h.2⟩, h.2⟩⟩
   have hslice : (Subtype.val ⁻¹' T : Set {vector : E // form vector = value}) =
       {x | ‖x.val‖ ≤ 1} := by
     ext x
-    simp only [hTdef, Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, x.property]
+    simp only [hTdef, Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, x.property]
     exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, hvalue⟩⟩
   have hstable : ∀ unit : ℚ_[prime], ‖unit‖ = 1 → ∀ vector, unit • vector ∈ T ↔ vector ∈ T := by
     intro unit hunit vector
     have hunit0 : unit ≠ 0 := by
       intro h; rw [h, norm_zero] at hunit; exact zero_ne_one hunit
-    simp only [hTdef, Set.mem_inter_iff, Set.mem_setOf_eq, norm_smul, hunit, one_mul,
+    simp only [hTdef, Set.mem_inter_iff, Set.mem_ofPred_eq, norm_smul, hunit, one_mul,
       QuadraticMap.map_smul, smul_eq_mul, ne_eq, mul_eq_zero, hunit0,
       false_or]
   rw [← htube, ← hslice]

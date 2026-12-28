@@ -24,8 +24,6 @@ local instance integralGeneralSpinRangePrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance integralGeneralSpinRangeSquareClassGroup
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -58,7 +56,7 @@ theorem heightOnePadicSpecialOrthogonalIntegralSpinorNormRange_eq_padicUnitSquar
   have hcardU : Nat.card U = 2 :=
     Rat.natCard_padicUnitSquareClassSubgroup_eq_two
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 P.prime_ne_two
-  letI : Finite U :=
+  let : Finite U :=
     (Nat.card_pos_iff.mp (hcardU.symm ▸ (by norm_num : 0 < 2))).2
   apply Subgroup.eq_of_le_of_card_ge hle
   rw [hcardU]

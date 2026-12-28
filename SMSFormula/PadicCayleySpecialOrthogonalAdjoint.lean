@@ -14,6 +14,8 @@ Measure preservation and right translation of target charts are treated in
 subsequent modules.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

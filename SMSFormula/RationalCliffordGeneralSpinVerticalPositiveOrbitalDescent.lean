@@ -27,8 +27,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-- The actual full-adelic `GSpin` similitude, with codomain restricted to its
 positive-idèle image. -/
@@ -124,8 +122,6 @@ local instance verticalPositiveOrbitalDataFullGSpinSecondCountableTopology :
     SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
   V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-- Raw adelic Spin Haar is s-finite, without requiring finite total Spin
 volume. -/
@@ -134,7 +130,7 @@ instance positiveSpinOrbitalAdelicMeasure_sFinite
     SFinite D.spinData.adelicMeasure := by
   rw [D.spinRaw.adelicMeasure_eq]
   unfold fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-  letI : SigmaFinite V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
+  let : SigmaFinite V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_sigmaFinite
   infer_instance
 
@@ -188,15 +184,15 @@ theorem positiveSpinOrbitalKernelAtAmbient_spin_mul
     D.positiveSpinOrbitalKernelAtAmbient (V := V)
         (V.fullAdelicCliffordSpinCandidateToGeneralSpinHom s * g) =
       D.positiveSpinOrbitalKernelAtAmbient (V := V) g := by
-  letI : Measure.IsInvInvariant D.spinData.adelicMeasure :=
+  let : Measure.IsInvInvariant D.spinData.adelicMeasure :=
     D.spinRaw.adelicMeasure_isInvInvariant
-  letI : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
+  let : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
     rw [D.spinRaw.adelicMeasure_eq]
     exact V.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
       D.spinFiniteScale D.spinRaw.volumeProductCertificate
-  letI : Measure.IsMulLeftInvariant D.spinData.adelicMeasure := by
+  let : Measure.IsMulLeftInvariant D.spinData.adelicMeasure := by
     infer_instance
-  letI : Measure.IsMulRightInvariant D.spinData.adelicMeasure :=
+  let : Measure.IsMulRightInvariant D.spinData.adelicMeasure :=
     Measure.isMulRightInvariant_of_isInvInvariant D.spinData.adelicMeasure
   rw [D.positiveSpinOrbitalKernelAtAmbient_apply,
     D.positiveSpinOrbitalKernelAtAmbient_apply]
@@ -206,7 +202,7 @@ theorem positiveSpinOrbitalKernelAtAmbient_spin_mul
   have horbit : Measurable orbit :=
     (V.continuous_cliffordSpinCandidateToCliffordGeneralSpinHom
       RationalAdele).mul continuous_const |>.measurable
-  have hright : Measurable right := (continuous_mul_right s).measurable
+  have hright : Measurable right := (continuous_mul_const s).measurable
   calc
     Measure.map
         (fun y : V.FullAdelicCliffordSpinCandidateGroup =>
@@ -252,8 +248,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 900000
-set_option maxHeartbeats 3000000
 
 /-- The raw Spin orbital measure indexed by a positive idèle.  The chosen
 ambient lift is definition-only; representative independence is proved below. -/
@@ -288,28 +282,28 @@ theorem measurable_positiveSpinOrbitalMeasure
     Measurable (L.positiveSpinOrbitalMeasure hr D) := by
   let V := L.rationalQuadraticSpaceMatrix
   let f := L.fullAdelicCliffordGeneralSpinPositiveSimilitudeHom hr
-  letI : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
+  let : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupStandardBorelSpaceForMeasurableDescent
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  letI : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
+  let : SecondCountableTopology RationalAdeleᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology RationalAdeleˣ :=
+  let : SecondCountableTopology RationalAdeleˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       RationalQuadraticSpaceMatrix.positiveRationalAdeleUnitsSubgroup := by
     exact Topology.IsEmbedding.subtypeVal.secondCountableTopology
-  letI : T1Space
+  let : T1Space
       RationalQuadraticSpaceMatrix.positiveRationalAdeleUnitsSubgroup := by
     infer_instance
-  letI : CountablyGenerated
+  let : CountablyGenerated
       RationalQuadraticSpaceMatrix.positiveRationalAdeleUnitsSubgroup :=
     BorelSpace.countablyGenerated
-  letI : CountablySeparated
+  let : CountablySeparated
       RationalQuadraticSpaceMatrix.positiveRationalAdeleUnitsSubgroup :=
     countablySeparated_of_separatesPoints
   have hf : Measurable f :=

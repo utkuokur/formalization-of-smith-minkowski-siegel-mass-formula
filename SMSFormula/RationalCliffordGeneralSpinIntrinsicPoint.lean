@@ -30,8 +30,6 @@ namespace RationalQuadraticSpaceMatrix
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local notation "C" => V.cliffordCoordinateBaseChangeAlgebra A
 

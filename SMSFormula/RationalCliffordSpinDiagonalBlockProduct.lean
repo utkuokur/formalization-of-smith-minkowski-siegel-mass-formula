@@ -64,6 +64,7 @@ theorem commutativeScalarExtensionQuadraticForm_isOrtho_of_diagonal {w : Fin n �
       simp [hki]
     · simp [hki, hkj]
 
+omit [Algebra ℚ A] in
 theorem single_mem_span_range (m : Fin n → A) :
     m ∈ Submodule.span A (Set.range fun i : Fin n ↦ (Pi.single i 1 : Fin n → A)) := by
   rw [show m = ∑ i, m i • (Pi.single i 1 : Fin n → A) from
@@ -184,9 +185,11 @@ theorem diagonalBlock_orthoU : ∀ i j, i ≠ j → QuadraticMap.IsOrtho QU (std
     (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).commutativeScalarExtensionQuadraticForm_isOrtho_of_diagonal
       A (T.nonisotropicLastExtension_pairingMatrix_eq_diagonal hT hδ) hij
 
+omit [Algebra ℚ A] in
 theorem diagonalBlock_spanT : ∀ m : Fin 3 → A, m ∈ Submodule.span A (Set.range (stdVec 3 A)) :=
   single_mem_span_range A
 
+omit [Algebra ℚ A] in
 theorem diagonalBlock_spanU : ∀ m : Fin 4 → A, m ∈ Submodule.span A (Set.range (stdVec 4 A)) :=
   single_mem_span_range A
 
@@ -209,13 +212,14 @@ theorem diagonalBlock_hd :
   rw [← T.diagonalBlock_hD hT hδ A, show ∀ q d : A, q * q * (d * d) = (d * q) * (d * q) by
     intros; ring, T.diagonalBlock_hdinv hT hδ A, one_mul]
 
+omit [Algebra ℚ A] in
 theorem nonisotropicLastComplementInclude_single (i : Fin 3) :
     nonisotropicLastComplementInclude (Pi.single i (1 : A)) = Pi.single (Fin.castSucc i) 1 := by
   ext j
   cases j using Fin.lastCases with
   | last =>
     simp only [nonisotropicLastComplementInclude, Fin.lastCases_last]
-    rw [Pi.single_apply, if_neg (Fin.castSucc_lt_last i).ne']
+    rw [Pi.single_apply, ite_eq_right (Fin.castSucc_lt_last i).ne']
   | cast j => simp [Pi.single_apply]
 
 theorem complementCliffordMap_ι_single (i : Fin 3) :
@@ -549,6 +553,17 @@ theorem diagonalBlockClifford_mul_reverse {x y : CliffordAlgebra QT} (hx : x ∈
   rw [T.diagonalBlockClifford_reverse hT hδ A hx hy,
     ← T.diagonalBlockClifford_mul hT hδ A _ _ (T.reverse_mem_even A hx) (T.reverse_mem_even A hy)]
 
+/-- The three conditions of an intrinsic Spin point, with the vector graph in explicit form. -/
+private theorem isCliffordSpinIntrinsicPoint_of_vectorGraph {m : ℕ} (V : RationalQuadraticSpaceMatrix m)
+    {x : V.cliffordCoordinateBaseChangeAlgebra A}
+    (h₁ : V.cliffordCoordinateBaseChangeInvolute A x = x)
+    (h₂ : x * V.cliffordCoordinateBaseChangeReverse A x = 1)
+    (M : V.specialOrthogonalMatrixPoint A)
+    (hM : ∀ i, x * V.cliffordCoordinateBaseChangeVector A i * V.cliffordCoordinateBaseChangeReverse A x =
+      ∑ j, M.1 j i • V.cliffordCoordinateBaseChangeVector A j) :
+    V.IsCliffordSpinIntrinsicPoint A x :=
+  ⟨h₁, h₂, M, hM⟩
+
 include hT in
 /-- `Φ(x, y)` is an intrinsic Spin point for even norm-one `x, y`. -/
 theorem isCliffordSpinIntrinsicPoint_diagonalBlock {x y : CliffordAlgebra QT} (hx : x ∈ even QT)
@@ -559,8 +574,9 @@ theorem isCliffordSpinIntrinsicPoint_diagonalBlock {x y : CliffordAlgebra QT} (h
   obtain ⟨k, rfl⟩ := T.diagonalBlock_exists_coords hT A hy
   have hh := T.diagonalBlockNorm_eq_one hT A hxr
   have hk := T.diagonalBlockNorm_eq_one hT A hyr
-  refine ⟨?_, ?_, ⟨⟨diagonalBlockConjMatrix f A h k, T.diagonalBlockConjMatrix_mem hT hδ A hh hk⟩,
-    T.diagonalBlock_vectorGraph hT hδ A h k⟩⟩
+  refine isCliffordSpinIntrinsicPoint_of_vectorGraph A _ ?_ ?_
+    ⟨diagonalBlockConjMatrix f A h k, T.diagonalBlockConjMatrix_mem hT hδ A hh hk⟩
+    (T.diagonalBlock_vectorGraph hT hδ A h k)
   · apply ((T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).commutativeTensorCliffordEquiv_mem_even_iff
       A _).1
     rw [commutativeTensorCliffordEquiv_diagonalBlockPointClifford]
@@ -587,12 +603,15 @@ theorem exists_spinPoint_of_even_of_mul_reverse {a : CliffordAlgebra QT} (ha : a
   have hc := T.diagonalBlockNorm_eq_one hT A har
   let w : (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).CliffordSpinIntrinsicPoint A :=
     ⟨T.diagonalBlockPointClifford hδ A _ _, T.isCliffordSpinIntrinsicPoint_diagonalBlock hT hδ A ha ha har har⟩
+  have hw : w.1 = T.diagonalBlockPointClifford hδ A (OrthogonalTriple.evenElem QT (stdVec 3 A) c)
+      (OrthogonalTriple.evenElem QT (stdVec 3 A) c) := rfl
+  have hgraph := T.diagonalBlock_vectorGraph hT hδ A c c
+  rw [← hw] at hgraph
   have hfix : T.IsNonisotropicLastBlockSpinFixedPoint (f 0 * f 1 * f 2) hδ A w := by
     unfold IsNonisotropicLastBlockSpinFixedPoint
     rw [CliffordSpinIntrinsicPoint.matrixPoint_eq _ A w
       (⟨diagonalBlockConjMatrix f A c c, T.diagonalBlockConjMatrix_mem hT hδ A hc hc⟩ :
-        (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).specialOrthogonalMatrixPoint A)
-      (T.diagonalBlock_vectorGraph hT hδ A c c)]
+        (T.nonisotropicLastExtension (f 0 * f 1 * f 2) hδ).specialOrthogonalMatrixPoint A) hgraph]
     exact diagonalBlockConjMatrix_fixesLastCoordinate hδ A hc
   obtain ⟨x, hx, -⟩ :=
     T.existsUnique_nonisotropicLastComplementSpinPreimage_of_fixes (f 0 * f 1 * f 2) hδ A w hfix

@@ -5,6 +5,8 @@ import SMSFormula.PadicCayleyTranslatedChartOverlapTangent
 chart point, right multiplication by the embedded Cayley curve has the
 vertical derivative used by the density theorem. The lower parameter here is
 zero; this is neither a new product chart nor a nonlinear change of variables. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice QuadraticMap
 open scoped ENNReal NNReal Matrix.Norms.Operator Topology
@@ -20,15 +22,14 @@ local instance lastSkewIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (W.specialOrthogonalMappedFormMatrix ℚ_[p])).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance lastSkewLiteralIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The existing lower tangent embedding followed by ambient inclusion.
 Continuity uses finite dimension; no new coordinates are introduced. -/
 def lastSkewAmbientInclusion :
@@ -76,7 +77,6 @@ theorem lastCayley_verticalProduct_orbit
       S *ᵥ lastCoordinateVector := by
   rw [← Matrix.mulVec_mulVec, W.lastCayley_embedded_fixes a ha p Y hY]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The exact source condition used above holds on a neighborhood of the
 lower identity, by the openness of the source and linear embedding. -/
 theorem eventually_lastCayley_embedded_source :
@@ -86,8 +86,12 @@ theorem eventually_lastCayley_embedded_source :
   have hopen := (isOpen_skewAdjointPadicCayleySource
     (W.nonisotropicLastExtension a ha).pairingMatrix p).preimage
       (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]).toContinuousLinearMap.continuous
-  exact hopen.mem_nhds (by simpa only [Set.mem_preimage, map_zero] using
-    zero_mem_skewAdjointPadicCayleySource (W.nonisotropicLastExtension a ha).pairingMatrix p)
+  have h0 : W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p] 0 ∈
+      skewAdjointPadicCayleySource (W.nonisotropicLastExtension a ha).pairingMatrix p :=
+    (congrArg (· ∈ skewAdjointPadicCayleySource (W.nonisotropicLastExtension a ha).pairingMatrix p)
+      (map_zero (W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]))).mpr
+      (zero_mem_skewAdjointPadicCayleySource (W.nonisotropicLastExtension a ha).pairingMatrix p)
+  exact hopen.mem_nhds h0
 
 /-- The actual group product has locally constant orbit in its lower variable.
 This checks the vertical derivative without assuming a fiber parametrization. -/
@@ -116,7 +120,8 @@ theorem hasFDerivAt_lastCayleyVerticalProduct :
   have hrel : skewAdjointPadicCayleyForwardMatrix
       (W.nonisotropicLastExtension a ha).pairingMatrix p X * padicCayleyForwardMatrix p 0 ∈
       padicCayleyInverseDomain p := by
-    simpa [padicCayleyForwardMatrix] using padicCayleyForwardMatrix_mem_inverseDomain p X.1 hX
+    simpa [skewAdjointPadicCayleyForwardMatrix, padicCayleyForwardMatrix] using
+      padicCayleyForwardMatrix_mem_inverseDomain p X.1 hX
   have ht := (hasFDerivAt_padicCayleyRelativeTransitionMatrix p
     (skewAdjointPadicCayleyForwardMatrix (W.nonisotropicLastExtension a ha).pairingMatrix p X)
     0 (zero_mem_padicCayleySource p) hrel)
@@ -129,7 +134,6 @@ theorem hasFDerivAt_lastCayleyVerticalProduct :
   exact ht'.comp 0 (W.lastSkewAmbientInclusion a ha p).hasFDerivAt
 
 include hX in
-set_option backward.isDefEq.respectTransparency false in
 /-- The actual product derivative equals precisely the inverse ambient
 Cayley differential of the embedded lower differential. Higher X is arbitrary;
 only the lower parameter is at its identity. -/
@@ -157,7 +161,7 @@ theorem lastCayleyVerticalProduct_derivative
       skewAdjointPadicCayleyLeftTrivializedEndomorphism F p 0
           (zero_mem_skewAdjointPadicCayleySource F p) Y = Y + Y := by
     apply Subtype.ext
-    simp [coe_skewAdjointPadicCayleyLeftTrivializedEndomorphism_apply, two_smul]
+    simp [two_smul]
   have hinput :
       skewAdjointPadicCayleyLeftTrivializedEndomorphism
           (W.nonisotropicLastExtension a ha).pairingMatrix p 0
@@ -166,9 +170,11 @@ theorem lastCayleyVerticalProduct_derivative
         W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]
           (skewAdjointPadicCayleyLeftTrivializedEndomorphism W.pairingMatrix p 0
             (zero_mem_skewAdjointPadicCayleySource _ p) H) := by
-    rw [hzero, hzero]
-    exact ((W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]).map_add H H).symm
+    exact (hzero _ _).trans (((W.nonisotropicLastSkewAdjointEmbed a ha ℚ_[p]).map_add H H).symm.trans
+      (congrArg _ (hzero _ H).symm))
   simp only [ZeroMemClass.coe_zero] at ht
-  rw [hinc, ht, skewAdjointPadicCayleyTransitionTangentEquiv_apply, hinput]
+  rw [hinc, ht]
+  exact congrArg (fun Z ↦ (skewAdjointPadicCayleyLeftTrivializedInverse
+    (W.nonisotropicLastExtension a ha).pairingMatrix p X Z).1) hinput
 
 end RationalQuadraticSpaceMatrix

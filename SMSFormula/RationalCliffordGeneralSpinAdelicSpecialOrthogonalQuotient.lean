@@ -22,7 +22,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 200000
 
 /-- The intrinsic general-Spin projection on rational full-adelic left
 quotients. -/
@@ -77,8 +76,8 @@ theorem fullAdelicCliffordGeneralSpinLeftQuotientToSpecialOrthogonal_measurable 
           (V.fullAdelicCliffordGeneralSpinToSpecialOrthogonalHom x)) :=
     V.fullAdelicSpecialOrthogonalLeftQuotientMap_measurable.comp
       V.continuous_fullAdelicCliffordGeneralSpinToSpecialOrthogonalHom.measurable
-  simpa [fullAdelicCliffordGeneralSpinLeftQuotientToSpecialOrthogonal,
-    Function.comp_def] using measurable_iff_comap_le.mp hrep
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hrep
 
 /-- Representative-level horizontal fiber exactness.  Equality after
 projection to the rational `SO` quotient is exactly equality, in the

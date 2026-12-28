@@ -15,12 +15,12 @@ theorem pi_eq_prod_smul
     [∀ i, IsFiniteMeasure (μ i)] [∀ i, IsFiniteMeasure (ν i)]
     (h : ∀ i, μ i = c i • ν i) :
     Measure.pi μ = (∏ i, c i) • Measure.pi ν := by
-  letI (i : ι) : SigmaFinite (μ i) := IsFiniteMeasure.toSigmaFinite _
-  letI (i : ι) : SigmaFinite (ν i) := IsFiniteMeasure.toSigmaFinite _
+  let (i : ι) : SigmaFinite (μ i) := IsFiniteMeasure.toSigmaFinite _
+  let (i : ι) : SigmaFinite (ν i) := IsFiniteMeasure.toSigmaFinite _
   apply Measure.pi_eq
   intro s _
-  rw [Measure.smul_apply, Measure.pi_pi]
-  simp_rw [h, Measure.smul_apply, smul_eq_mul]
+  rw [_root_.smul_apply, Measure.pi_pi]
+  simp_rw [h, _root_.smul_apply, smul_eq_mul]
   exact Finset.prod_mul_distrib.symm
 
 end MeasureTheory.Measure

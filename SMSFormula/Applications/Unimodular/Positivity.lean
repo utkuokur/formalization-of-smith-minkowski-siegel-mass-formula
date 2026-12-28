@@ -52,7 +52,7 @@ lemma unimodularEvenExpandedProduct_pos_of_one_lt
           (1 - (2 : ℝ) ^ (-((2 : ℝ) * (j : ℝ))))) *
           goodPrimeEvenCharacterDirichletTailFactor L 2 m) := by
   simpa [goodPrimeEvenCharacterDirichletTailFactor,
-    if_neg (Nat.ne_of_gt hm)] using
+    ite_eq_right (Nat.ne_of_gt hm)] using
     (unimodularEvenExpandedProductOfCharacter_pos_of_one_lt
       (L := L) hm hn)
 

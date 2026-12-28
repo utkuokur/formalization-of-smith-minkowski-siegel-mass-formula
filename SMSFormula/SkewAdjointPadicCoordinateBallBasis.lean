@@ -18,6 +18,8 @@ This module is purely topological: it contains no Haar scaling, cover
 selection, or nonlinear transition control.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

@@ -119,7 +119,7 @@ theorem CliffordSpinCandidateIntegralSpinorRangeGoodPlace.exists_integral_padicC
     exact hmatrix
   let gIntegral : V.HeightOnePadicSpecialOrthogonalIntegralGroup v :=
     ⟨g, by
-      rw [V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic]
+      refine (V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic v g).2 ?_
       constructor
       · intro i j
         rw [← hmatrix]

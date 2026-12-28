@@ -31,7 +31,8 @@ theorem rationalAdele_measure_eq_of_gaussian_weight_eq
     apply ne_of_gt
     apply ENNReal.ofReal_pos.mpr
     apply rationalAdeleScalarGaussianWeight_pos_of_mem
-    simpa only [sub_eq_add_neg] using hrational.2
+    rw [sub_eq_add_neg] at hrational
+    exact hrational.2
   apply Measure.ext_of_iUnion_eq_univ hcover
   intro rational
   have hrestricted : (left.restrict (carrier rational)).withDensity (weight rational) =
@@ -48,7 +49,6 @@ theorem rationalAdele_measure_eq_of_gaussian_weight_eq
     · exact (ae_restrict_mem (hcarrier rational)).mono fun _ hmem => hmem
     · filter_upwards [] with value
       exact ENNReal.ofReal_ne_top
-  dsimp only at hinverse
   rw [hcancel left, hcancel right] at hinverse
   exact hinverse
 

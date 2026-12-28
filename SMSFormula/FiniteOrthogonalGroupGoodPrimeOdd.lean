@@ -28,7 +28,7 @@ theorem natCard_goodPrimeFiniteGramOrthogonalGroup_odd_closedExpression
         finiteOrthogonalOrderEulerProduct] using
         natCard_goodPrimeFiniteGramOrthogonalGroup_rank_one L p hp
   | succ m =>
-      letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+      let : Fact (Nat.Prime p.1) := ⟨p.2⟩
       have hchar : ringChar (ZMod p.1) ≠ 2 := by
         rw [ZMod.ringChar_zmod_n]
         exact not_mem_massBadPrimeSet_ne_two L hp

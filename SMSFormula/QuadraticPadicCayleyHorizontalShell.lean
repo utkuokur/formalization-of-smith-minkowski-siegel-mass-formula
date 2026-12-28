@@ -9,6 +9,8 @@ closed graph formula |orbit-relative| = |(-1)^n / (2 a s)| · |transverse det|,
 the product |orbit-relative| × horizontal Haar is the graph (Leray) shell
 measure |1/(2 a s)| × lower unit-cube Haar, at the base orbit point with last
 coordinate s. No chart, section or baseline is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -43,7 +45,7 @@ theorem hasStrictFDerivAt_lastCayleyHorizontalLower (hSs : HasStrictFDerivAt S d
       (Fintype.linearCombination ℚ_[p] v).toContinuousLinearMap 0 := by
     have h := ((Fintype.linearCombination ℚ_[p] v).toContinuousLinearMap.hasStrictFDerivAt
       (x := (0 : Fin n → ℚ_[p]))).const_add z
-    convert h using 1
+    exact h
   have hz : z + ∑ i, (0 : Fin n → ℚ_[p]) i • v i = z := by simp
   have hS' : HasStrictFDerivAt S dS (z + ∑ i, (0 : Fin n → ℚ_[p]) i • v i) := by rw [hz]; exact hSs
   have h1 := hS'.comp (0 : Fin n → ℚ_[p]) hσ
@@ -173,7 +175,7 @@ theorem lastCayleyProduct_orbitRelative_horizontal_eq_leray (hSs : HasStrictFDer
   refine ⟨δ, hδ, fun r hr hrδ g ↦ ?_⟩
   obtain ⟨-, -, hlaw⟩ := h r hr hrδ
   rw [W.lastCayleyProduct_relative_graph a ha p S dS z hSs.hasFDerivAt hSO Y hY X hX hproduct v hs,
-    nnnorm_mul, ENNReal.coe_mul, hlaw g, mul_assoc]
+    nnNorm_mul, ENNReal.coe_mul, hlaw g, mul_assoc]
 
 end Leray
 

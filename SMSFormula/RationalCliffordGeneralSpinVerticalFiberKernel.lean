@@ -38,8 +38,6 @@ local instance verticalFiberKernelGSpinQuotientSecondCountableTopology :
       V.FullAdelicCliffordGeneralSpinLeftQuotient :=
   V.fullAdelicCliffordGeneralSpinLeftQuotientSecondCountableTopology
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-! ## Joint right translation on the rational GSpin quotient -/
 
@@ -69,10 +67,7 @@ theorem continuous_fullAdelicCliffordGeneralSpinVerticalJointRightOrbit :
       V.fullAdelicCliffordGeneralSpinLeftQuotientMap (p.2 * p.1)) :=
     V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.continuous.comp
       (continuous_snd.mul continuous_fst)
-  simpa [Q, Prod.map,
-    fullAdelicCliffordGeneralSpinVerticalJointRightOrbit,
-    fullAdelicCliffordGeneralSpinLeftQuotientRightMul]
-    using hrep
+  exact hrep
 
 end RationalQuadraticSpaceMatrix
 
@@ -89,8 +84,6 @@ local instance verticalFiberKernelDataGSpinQuotientSecondCountableTopology :
       V.FullAdelicCliffordGeneralSpinLeftQuotient :=
   V.fullAdelicCliffordGeneralSpinLeftQuotientSecondCountableTopology
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-! ## S-finiteness of the neutral translated source -/
 
@@ -103,13 +96,13 @@ instance spinGeneralSpinQuotientPushforwardMeasure_sFinite
   rw [spinGeneralSpinQuotientPushforwardMeasure,
     fullAdelicCliffordSpinCandidateLeftQuotientToGeneralSpinPushforward,
     D.spinData.quotientMeasure_eq_fundamentalDomain]
-  letI : SFinite D.spinData.adelicMeasure := by
+  let : SFinite D.spinData.adelicMeasure := by
     rw [D.spinRaw.adelicMeasure_eq]
     unfold fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure
-    letI : SigmaFinite
+    let : SigmaFinite
         V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_sigmaFinite
-    letI : SFinite
+    let : SFinite
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
       infer_instance
     infer_instance

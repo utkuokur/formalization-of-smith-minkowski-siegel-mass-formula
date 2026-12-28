@@ -100,7 +100,7 @@ theorem tsum_norm_le_of_multiplicative (f : ℕ → ℂ) (hf0 : f 0 = 0) (hf1 : 
         have hpp : p.Prime := Nat.prime_of_mem_primesBelow (mem_filter.1 hp).1
         refine (hloc p hpp).trans (hc.trans ?_)
         exact pow_le_pow_left₀ (by norm_num) (by exact_mod_cast hpp.two_le) c
-      refine (Finset.prod_le_prod (fun p _ ↦ hS0 p) hle).trans ?_
+      refine (Finset.prod_le_prod₀ (fun p _ ↦ hS0 p) hle).trans ?_
       rw [Finset.prod_pow]
       refine pow_le_pow_left₀ (Finset.prod_nonneg fun _ _ ↦ Nat.cast_nonneg _) ?_ c
       have hsub : N.primesBelow.filter (· ∣ X) ⊆ X.primeFactors := by
@@ -108,7 +108,7 @@ theorem tsum_norm_le_of_multiplicative (f : ℕ → ℂ) (hf0 : f 0 = 0) (hf1 : 
         obtain ⟨hp1, hp2⟩ := mem_filter.1 hp
         exact Nat.mem_primeFactors.2 ⟨Nat.prime_of_mem_primesBelow hp1, hp2, hX⟩
       have hprodX : ∏ p ∈ N.primesBelow.filter (· ∣ X), p ≤ X :=
-        (Finset.prod_le_prod_of_subset_of_one_le' hsub fun p hp _ ↦
+        (Finset.prod_le_prod_of_subset_of_one_le hsub fun p hp _ ↦
           (Nat.prime_of_mem_primeFactors hp).one_lt.le).trans
           (Nat.le_of_dvd (Nat.pos_of_ne_zero hX) (Nat.prod_primeFactors_dvd X))
       have hcast := (Nat.cast_le (α := ℝ)).2 hprodX
@@ -120,7 +120,7 @@ theorem tsum_norm_le_of_multiplicative (f : ℕ → ℂ) (hf0 : f 0 = 0) (hf1 : 
         refine (hlocgood p hpp hpX).trans ?_
         have := Real.add_one_le_exp (1 / (p : ℝ) ^ 2)
         linarith
-      refine (Finset.prod_le_prod (fun p _ ↦ hS0 p) hle).trans ?_
+      refine (Finset.prod_le_prod₀ (fun p _ ↦ hS0 p) hle).trans ?_
       rw [← Real.exp_sum]
       refine Real.exp_le_exp.2 ?_
       have hsub : N.primesBelow.filter (fun p ↦ ¬ p ∣ X) ⊆ Ioo 0 N := by
@@ -241,7 +241,7 @@ theorem prod_primeFactors_div_sub_one_le_sqrt {M : ℕ} (hM : M ≠ 0) :
             · have := hpp.two_le; obtain ⟨k, hk⟩ := hodd; omega
           exact_mod_cast this
         nlinarith
-    refine (Finset.prod_le_prod (fun p _ ↦ by positivity) hloc).trans ?_
+    refine (Finset.prod_le_prod₀ (fun p _ ↦ by positivity) hloc).trans ?_
     rw [Finset.prod_mul_distrib]
     have h2 : ∏ p ∈ M.primeFactors, (if p = 2 then (2 : ℝ) else 1) ≤ 2 := by
       rw [Finset.prod_ite_eq' M.primeFactors 2 (fun _ ↦ (2 : ℝ))]
@@ -347,7 +347,7 @@ theorem tsum_norm_le_sqrt_of_multiplicative (f : ℕ → ℂ) (hf0 : f 0 = 0) (h
     · -- the bad primes
       have hle : ∀ p ∈ N.primesBelow.filter (· ∣ D₀), S p ≤ 2 * (1 + B) := fun p hp ↦
         hloc p (Nat.prime_of_mem_primesBelow (mem_filter.1 hp).1)
-      refine (Finset.prod_le_prod (fun p _ ↦ hS0 p) hle).trans ?_
+      refine (Finset.prod_le_prod₀ (fun p _ ↦ hS0 p) hle).trans ?_
       rw [Finset.prod_const]
       refine pow_le_pow_right₀ hB1 (Finset.card_le_card fun p hp ↦ ?_)
       obtain ⟨hp1, hp2⟩ := mem_filter.1 hp
@@ -359,7 +359,7 @@ theorem tsum_norm_le_sqrt_of_multiplicative (f : ℕ → ℂ) (hf0 : f 0 = 0) (h
         obtain ⟨hp1, -⟩ := mem_filter.1 hp
         obtain ⟨hp0, hpD⟩ := mem_filter.1 hp1
         exact hlocD p (Nat.prime_of_mem_primesBelow hp0) hpD
-      refine (Finset.prod_le_prod (fun p _ ↦ hS0 p) hle).trans ?_
+      refine (Finset.prod_le_prod₀ (fun p _ ↦ hS0 p) hle).trans ?_
       refine le_trans ?_ (prod_primeFactors_div_sub_one_le_sqrt hM₀)
       refine prod_le_prod_of_subset_of_one_le_real (fun p hp ↦ ?_) _ fun p hp ↦ ?_
       · obtain ⟨hp1, hpM⟩ := mem_filter.1 hp
@@ -376,7 +376,7 @@ theorem tsum_norm_le_sqrt_of_multiplicative (f : ℕ → ℂ) (hf0 : f 0 = 0) (h
         refine (hlocgood p (Nat.prime_of_mem_primesBelow hp0) hpD hpM).trans ?_
         have := Real.add_one_le_exp (1 / (p : ℝ) ^ 2)
         linarith
-      refine (Finset.prod_le_prod (fun p _ ↦ hS0 p) hle).trans ?_
+      refine (Finset.prod_le_prod₀ (fun p _ ↦ hS0 p) hle).trans ?_
       rw [← Real.exp_sum]
       refine Real.exp_le_exp.2 ?_
       have hsub : (N.primesBelow.filter fun p ↦ ¬ p ∣ D₀).filter (fun p ↦ ¬ p ∣ M₀) ⊆ Ioo 0 N := by

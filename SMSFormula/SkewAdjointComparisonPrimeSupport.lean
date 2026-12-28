@@ -91,7 +91,7 @@ theorem padicValRat_skewAdjointFixedFormElementaryDetScalar_eq_zero_of_not_mem
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     padicValRat q.1
       (skewAdjointFixedFormElementaryDetScalar F hF hdet) = 0 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let c := skewAdjointFixedFormElementaryDetScalar F hF hdet
   have hsupp : ¬(q.1 ∣ c.num.natAbs ∨ q.1 ∣ c.den) := by
     intro h
@@ -116,7 +116,7 @@ theorem nnnorm_skewAdjointFixedFormElementaryDetScalar_eq_one_of_not_mem
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     ‖algebraMap ℚ ℚ_[q.1]
         (skewAdjointFixedFormElementaryDetScalar F hF hdet)‖₊ = 1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let c := skewAdjointFixedFormElementaryDetScalar F hF hdet
   have hc : c ≠ 0 :=
     skewAdjointFixedFormElementaryDetScalar_ne_zero F hF hdet

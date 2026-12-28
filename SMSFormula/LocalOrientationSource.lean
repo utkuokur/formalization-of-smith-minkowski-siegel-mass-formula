@@ -25,7 +25,7 @@ theorem exists_padicIntegralOrthogonal_det_neg_one_of_nonempty
     ∃ R : GL (Fin n) ℤ_[p],
       R.1ᵀ * L.pairingMatrix_padic p * R.1 = L.pairingMatrix_padic p ∧
         R.1.det = -1 := by
-  letI : NeZero n := ⟨by
+  let : NeZero n := ⟨by
     intro hn
     subst n
     exact Fin.elim0 (Classical.choice (inferInstance : Nonempty (Fin 0)))⟩

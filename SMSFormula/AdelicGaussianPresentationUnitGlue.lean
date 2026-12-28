@@ -41,7 +41,7 @@ theorem map_continuousLinearEquiv_unitHaar {κ ι : Type*} [Fintype κ] [Fintype
     (E : (κ → ℚ_[p]) ≃L[ℚ_[p]] (ι → ℚ_[p]))
     (hE : E ⁻¹' closedBall (0 : ι → ℚ_[p]) 1 = closedBall 0 1) :
     (unitHaar p κ).map E = unitHaar p ι := by
-  haveI : ((unitHaar p κ).map E).IsAddHaarMeasure := E.isAddHaarMeasure_map _
+  have : ((unitHaar p κ).map E).IsAddHaarMeasure := E.isAddHaarMeasure_map _
   apply eq_unitHaar_of_unitCube
   rw [Measure.map_apply E.continuous.measurable isClosed_closedBall.measurableSet, hE,
     unitHaar_unitCube]
@@ -96,21 +96,21 @@ theorem blockGlue_integralPoints_eq_latticeGlue (p : ℕ) [Fact (Nat.Prime p)]
         p point₁ hpoint₁ i)
     (point₂ : ℕ → Fin n → ℚ_[p])
     (hpoint₂ : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point₂ i) ≠ 0)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point₂ i) ≠ 0)
     (tH₂ : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point₂ i)))
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point₂ i)))
     [∀ i, (tH₂ i).IsAddHaarMeasure]
     (hcover₂ : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point₂ hpoint₂ i)
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] {value : ℚ_[p]} (hvalue : value ≠ 0) :
     ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchAtlasGlue
         p point₁ hpoint₁ tH₁ νs (Padic.unitHaar p (Fin (m + 1))) value
         (Subtype.val ⁻¹' closedBall 0 1) =
       (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
         p point₂ hpoint₂ tH₂ νs (Padic.unitHaar p (Fin n)) value
           (Subtype.val ⁻¹' closedBall 0 1) := by
   have hpre := P.preimage_blockToAmbientPadicContinuousLinearEquiv_closedBall hx p hp
@@ -144,18 +144,18 @@ theorem latticeGlue_toReal_mul_eq_localResidueDensity {n : ℕ} (L : PositiveDef
     (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) {M : ℤ} (hM0 : M ≠ 0) (hM : ¬ (p : ℤ) ∣ M)
     (point : ℕ → Fin (n + 1) → ℚ_[p])
     (hpoint : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
     (tH : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (hcover : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point hpoint i)
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] :
     ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
         p point hpoint tH νs (Padic.unitHaar p (Fin (n + 1))) (((M : ℤ) : ℤ_[p]) : ℚ_[p])
           {x | ‖x.1‖ ≤ 1}).toReal * (νs (closedBall 0 1)).toReal =
       L.localResidueDensity M p := by

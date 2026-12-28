@@ -11,6 +11,8 @@ skew-adjoint coordinate measure under the basis coordinates. These are
 identifications of existing normalizations, not new Haar choices.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Metric
@@ -88,7 +90,7 @@ coordinates, is the unit-cube Haar measure. -/
 theorem map_skewAdjointPadicCoordinateMeasure :
     (skewAdjointPadicCoordinateMeasure F p).map (skewAdjointPadicCoordinateEquiv F p) =
       Padic.unitHaar p (Fin (Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F))) := by
-  haveI := skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
+  have := skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
   apply Padic.eq_unitHaar_of_unitCube
   rw [Measure.map_apply (skewAdjointPadicCoordinateEquiv F p).continuous.measurable
     isClosed_closedBall.measurableSet]

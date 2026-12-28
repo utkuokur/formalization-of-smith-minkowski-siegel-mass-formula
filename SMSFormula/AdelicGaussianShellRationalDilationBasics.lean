@@ -151,7 +151,7 @@ theorem rationalAdeleRankOneAdelicBruhatCoefficient_dilate (V : RationalQuadrati
       (V.rationalAdeleRankOneQuadraticPhase u (rationalAdeleVectorRationalDilation q y) : ℂ) =
     Phi y * (V.rationalAdeleRankOneQuadraticPhase (algebraMap ℚ RationalAdele (q ^ 2) * u) y : ℂ)
   rw [rationalAdeleVectorRationalDilation_inv_cancel hq]
-  congr 2
+  refine congrArg (fun t : Circle => Phi y * (t : ℂ)) ?_
   unfold rationalAdeleRankOneQuadraticPhase
   rw [rationalAdeleVectorRationalDilation_eq_smul, V.fullAdelicQuadraticFormValue_smul, map_pow]
   ring_nf

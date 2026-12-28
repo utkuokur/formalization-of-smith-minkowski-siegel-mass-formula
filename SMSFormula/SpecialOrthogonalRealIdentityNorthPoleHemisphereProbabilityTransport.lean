@@ -76,7 +76,9 @@ theorem
           n := by
   rw [
     identitySpecialOrthogonalNorthPoleCoordinateHemisphereProbabilityMeasure_eq_two_smul_normalized,
-    Measure.map_smul,
+    Measure.map_smul _
+      (identitySpecialOrthogonalNorthPoleCoordinateHomeomorph
+        n).symm.continuous.aemeasurable,
     map_identitySpecialOrthogonalNorthPoleCoordinateNormalizedSphereMeasure_symm]
 
 /-- After forgetting the hemisphere proof, the coordinate probability is
@@ -117,7 +119,7 @@ theorem
           Measure.map Subtype.val
             (identitySpecialOrthogonalNorthPoleHemisphereNormalizedSphereMeasure
               n) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ continuous_subtype_val.aemeasurable]
     _ = (2 : ℝ≥0∞) •
           (identitySpecialOrthogonalNormalizedSphereMeasure n).restrict
             (identitySpecialOrthogonalNorthPoleHemisphere n) := by

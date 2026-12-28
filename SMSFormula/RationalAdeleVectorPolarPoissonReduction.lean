@@ -75,7 +75,7 @@ theorem rationalAdeleVectorFinitePart_rationalDiagonal_mem_iff
         integralFiniteAdeleVectors d ↔
       q ∈ rationalIntegralVectors d := by
   rw [rationalAdeleVectorFinitePart_rationalDiagonal]
-  simp only [rationalIntegralVectors, Set.mem_setOf_eq]
+  simp only [rationalIntegralVectors, Set.mem_ofPred_eq]
   constructor
   · intro h i
     exact (rational_mem_integralFiniteAdeleSubring_iff (q i)).mp (h i)
@@ -96,10 +96,10 @@ theorem rationalAdeleVectorFinitePart_rationalDiagonal_mem_polarDual_iff
           (rationalAdeleVectorFinitePart n (rationalAdeleVectorDiagonal n q)) =
         rationalAdeleVectorFinitePart n
           (rationalAdeleVectorDiagonal n (V.polarMatrix.mulVec q)) := by
-    simpa [rationalAdeleVectorDiagonal] using hfin
+    exact hfin
   rw [hfin']
   simp only [RationalQuadraticSpaceMatrix.rationalPolarDualVectors,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   rw [rationalAdeleVectorFinitePart_rationalDiagonal]
   constructor
   · intro h i

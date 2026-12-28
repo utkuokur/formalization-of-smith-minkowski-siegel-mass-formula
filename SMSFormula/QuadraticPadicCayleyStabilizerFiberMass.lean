@@ -15,6 +15,8 @@ with `C` the cylinder `{y | lower y ∈ lower(K' · x_old)}` in the fiber `{Q = 
 and `ν` a supplied Haar on `ℚ_p`. Identifying the `[K : K'(K ∩ H)]` translates of
 `C` with a partition of `K · x_old` is not asserted here. No chart, section,
 baseline or Haar normalization is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -127,7 +129,6 @@ theorem cayleyOrbitVectorEquiv_last_eq_one_of_base
 
 variable (ν : Measure ℚ_[p]) [ν.IsAddHaarMeasure]
 
-set_option maxHeartbeats 1600000 in
 include hSs hSO hY hproduct hs hv in
 /-- Fiber-mass form: at the identity-centred chart, for every compact open subgroup
 `K` and every sufficiently small exact rectangle there is a compact open
@@ -221,7 +222,7 @@ theorem lastCayleyProduct_exists_forall_measure_compactOpen_fiberMass
   rw [lintegral_indicator_one hP'm, Measure.restrict_apply hP'm, Set.inter_eq_left.mpr hP'sub] at hL
   have hlowm : Measurable (fun y : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦
       fun i : Fin n ↦ y.1 i.castSucc) :=
-    measurable_pi_lambda _ fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe
+    Measurable.of_eval fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe
   have hind : (fun y : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦
       (lastCayleyHorizontalLower p S z v '' closedBall 0 r).indicator (P'.indicator (1 : (Fin n → ℚ_[p]) → ℝ≥0∞))
         (fun i : Fin n ↦ y.1 i.castSucc)) =
@@ -229,8 +230,8 @@ theorem lastCayleyProduct_exists_forall_measure_compactOpen_fiberMass
         fun i : Fin n ↦ y.1 i.castSucc) ⁻¹' P').indicator (1 : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} → ℝ≥0∞) := by
     funext y
     by_cases hy : (fun i : Fin n ↦ y.1 i.castSucc) ∈ P'
-    · simp only [Set.indicator, Set.mem_preimage, hy, hP'sub hy, if_true, Pi.one_apply]
-    · simp only [Set.indicator, Set.mem_preimage, hy, if_false, ite_self]
+    · simp only [Set.indicator, Set.mem_preimage, hy, hP'sub hy, ite_true, Pi.one_apply]
+    · simp only [Set.indicator, Set.mem_preimage, hy, ite_false, ite_self]
   rw [hind, lintegral_indicator_one (hlowm hP'm)] at hL
   have htr := W.normalized_fiberMeasure_translate_apply a ha p ν g targetHaar (algebraMap ℚ ℚ_[p] a) hT
   rw [hTpre] at htr

@@ -132,7 +132,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 4000000 in
 /-- The cancelled orbit Riesz ratio with no supplied chart data: the identity chart
 `S(c) = Cayley(H(c))` is the chart package at every bad place. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_identityChart
@@ -226,7 +225,6 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_identityChar
     (fun v ↦ P.lowerSpace.identityCarryingChartData
       (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx (primesEquiv v.1).1) hgp
 
-set_option maxHeartbeats 4000000 in
 /-- The cancelled orbit Riesz ratio from lattice-stable bad-place cutoffs: no chart data, and the
 orbit integrality at the bad places follows from `K_v` preserving `E_v⁻¹ ℤ_p^N` and `x` being
 `p`-integral. -/
@@ -327,7 +325,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_latticeStabl
           CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom (P.blockSpace hx)
             ℚ_[(primesEquiv v).1] ⁻¹' (((Uv ⟨v, h⟩) : Set _) ×ˢ ((Kv ⟨v, h⟩) : Set _)) := by
         unfold integralCompletedLocalSubgroups
-        rw [dif_pos h]
+        rw [dite_eq_left h]
         rfl
       rw [hs] at hz
       exact P.integral_of_mem_image_centralCutoffOrbit_of_latticeStable hx (primesEquiv v).1

@@ -81,7 +81,10 @@ theorem mem_fullAdelicCliffordSpinCandidateLeftQuotientLocalBase
       (V.fullAdelicCliffordSpinCandidateLeftQuotientLocalChart_spec y).1
   rw [← V.fullAdelicCliffordSpinCandidateLeftQuotientLocalChart_spec y |>.2]
     at hsource
-  simpa using hsource
+  have htarget :
+      y ∈ (V.fullAdelicCliffordSpinCandidateLeftQuotientLocalChart y).target := by
+    simpa using hsource
+  exact htarget
 
 /-- The continuous inverse section of the chosen local chart. -/
 noncomputable def fullAdelicCliffordSpinCandidateLeftQuotientLocalSection
@@ -91,7 +94,7 @@ noncomputable def fullAdelicCliffordSpinCandidateLeftQuotientLocalSection
   toFun z :=
     (V.fullAdelicCliffordSpinCandidateLeftQuotientLocalChart y).symm z
   continuous_toFun :=
-    continuousOn_iff_continuous_restrict.mp
+    continuousOn_iff_continuous_domRestrict.mp
       (V.fullAdelicCliffordSpinCandidateLeftQuotientLocalChart y).continuousOn_symm
 
 theorem fullAdelicCliffordSpinCandidateLeftQuotientMap_localSection
@@ -124,7 +127,7 @@ theorem range_fullAdelicCliffordSpinCandidateLeftQuotientLocalSection
 private theorem exists_countable_fullAdelicCliffordSpinCandidateLeftQuotientSliceCenters :
     ∃ k : ℕ → V.FullAdelicCliffordSpinCandidateLeftQuotient,
       ⋃ m, V.fullAdelicCliffordSpinCandidateLeftQuotientLocalBase (k m) = Set.univ := by
-  letI : Nonempty V.FullAdelicCliffordSpinCandidateLeftQuotient :=
+  let : Nonempty V.FullAdelicCliffordSpinCandidateLeftQuotient :=
     ⟨V.fullAdelicCliffordSpinCandidateLeftQuotientMap 1⟩
   obtain ⟨k, hk⟩ := eq_open_union_nat
     (fun y : V.FullAdelicCliffordSpinCandidateLeftQuotient =>

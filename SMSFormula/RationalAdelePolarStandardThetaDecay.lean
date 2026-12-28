@@ -92,7 +92,7 @@ theorem one_le_sum_sq_integerVectorReal {z : Fin n → ℤ} (hz : z ≠ 0) :
     (1 : ℝ) ≤ ∑ i, integerVectorReal z i ^ 2 := by
   obtain ⟨i, hi⟩ : ∃ i, z i ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hz (funext h)
   have hone : (1 : ℝ) ≤ integerVectorReal z i ^ 2 := by
     have h1 : (1 : ℤ) ≤ |z i| := Int.one_le_abs hi

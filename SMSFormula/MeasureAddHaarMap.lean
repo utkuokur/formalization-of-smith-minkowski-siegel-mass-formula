@@ -11,7 +11,7 @@ theorem map_addHaarMeasure_of_image_eq
     (C D : TopologicalSpace.PositiveCompacts V) (e : V ≃L[K] V)
     (himage : e '' (C : Set V) = D) :
     Measure.map e (addHaarMeasure C) = addHaarMeasure D := by
-  letI : SigmaFinite (Measure.map e (addHaarMeasure C)) :=
+  let : SigmaFinite (Measure.map e (addHaarMeasure C)) :=
     e.toHomeomorph.toMeasurableEquiv.sigmaFinite_map
   symm
   apply (addHaarMeasure_eq_iff D _).2

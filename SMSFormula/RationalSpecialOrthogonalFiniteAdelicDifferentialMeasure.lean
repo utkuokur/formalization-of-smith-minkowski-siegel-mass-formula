@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicDifferentialMeasurePrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :

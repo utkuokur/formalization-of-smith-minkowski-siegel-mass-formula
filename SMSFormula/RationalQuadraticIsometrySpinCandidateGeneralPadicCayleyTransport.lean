@@ -16,6 +16,8 @@ No new chart, Haar measure, integral structure, raw certificate, quotient
 measure, or Tamagawa value is selected.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix
@@ -23,7 +25,6 @@ open scoped Matrix Matrix.Norms.Operator ENNReal TensorProduct
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 800000
 
 variable {n : ℕ}
 variable (U V : RationalQuadraticSpaceMatrix n)
@@ -90,7 +91,6 @@ theorem rationalIsometryBaseChangeIsometryEquiv_padic_symm_eq_mulVec
     _ = Matrix.mulVec M (Matrix.mulVec N y) :=
       (Matrix.mulVec_mulVec y M N).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The scalar-extended p-adic tangent equivalence is literal matrix
 conjugation. -/
 theorem coe_rationalIsometryPadicSkewAdjointLinearEquiv_apply
@@ -233,7 +233,6 @@ theorem rationalIsometryPadicCayleySourceHomeomorph_apply
       rationalIsometryPadicSkewAdjointLinearEquiv U V e p X.1 :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Arbitrary-isometry conjugation preserves the exact identity Cayley target
 in the native units-valued special-orthogonal carrier. -/
 theorem rationalIsometryPadicCayleyIdentityTarget_iff
@@ -253,8 +252,10 @@ theorem rationalIsometryPadicCayleyIdentityTarget_iff
     simpa [M, N, Matrix.map_mul] using congrArg
       (fun A ↦ A.map (algebraMap ℚ ℚ_[p]))
       (rationalIsometryInverseMatrix_mul_matrix U V e)
-  rw [mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff,
-    mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff]
+  refine (mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff V.pairingMatrix p
+      (rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv U V e ℚ_[p] g)).trans
+    (Iff.trans ?_ (mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff
+      U.pairingMatrix p g).symm)
   change IsUnit
       (((rationalIsometrySpecialOrthogonalGroupContinuousMulEquiv
         U V e ℚ_[p] g).1.1.1 : Matrix (Fin n) (Fin n) ℚ_[p]) + 1) ↔
@@ -296,7 +297,10 @@ theorem rationalIsometryPadicCayleyIdentityHomeomorph_commutes
       (AnisotropicComplementPresentation.padicCayleySpecialOrthogonalIdentityHomeomorph
         W p X).1).1.1.1) :
         Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ_[p]) i j = _
-  rw [coe_rationalIsometryPadicSpecialOrthogonalGroupContinuousMulEquiv_apply]
+  refine (congrArg (fun A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ_[p] ↦ A i j)
+    (coe_rationalIsometryPadicSpecialOrthogonalGroupContinuousMulEquiv_apply W Z f p
+      (AnisotropicComplementPresentation.padicCayleySpecialOrthogonalIdentityHomeomorph
+        W p X).1)).trans ?_
   change (M * Matrix.padicCayleyForwardMatrix p
       (X.1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ_[p]) * N) i j =
     (Matrix.padicCayleyForwardMatrix p

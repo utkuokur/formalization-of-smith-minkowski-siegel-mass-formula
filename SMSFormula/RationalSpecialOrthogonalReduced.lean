@@ -39,7 +39,7 @@ injective, unconditionally. -/
 theorem specialOrthogonalToCliffordSpinCandidateCoordinateRingHom_injective :
     Function.Injective
       V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom.toRingHom := by
-  letI : IsReduced V.specialOrthogonalCoordinateRing :=
+  let : IsReduced V.specialOrthogonalCoordinateRing :=
     V.specialOrthogonalCoordinateRing_isReduced
   exact V.specialOrthogonalToCliffordSpinCandidateCoordinateRingHom_injective_of_isReduced
 

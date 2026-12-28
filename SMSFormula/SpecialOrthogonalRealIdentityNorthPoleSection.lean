@@ -12,8 +12,6 @@ open Metric Set
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 100000
-set_option synthInstance.maxHeartbeats 200000
 
 def identitySpecialOrthogonalNorthPoleSectionMatrix
     (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) :
@@ -133,7 +131,7 @@ theorem identitySpecialOrthogonalNorthPoleSectionMatrix_transpose_mul_self
             identitySpecialOrthogonalNorthPoleSectionMatrix_castSucc_last,
             identitySpecialOrthogonalNorthPoleSectionMatrix_last_last]
           rw [hsum]
-          simp only [Matrix.one_apply, if_pos]
+          simp only [Matrix.one_apply, ite_eq_left]
           nlinarith
       | cast j =>
           rw [Matrix.mul_apply, Fin.sum_univ_castSucc]
@@ -142,7 +140,7 @@ theorem identitySpecialOrthogonalNorthPoleSectionMatrix_transpose_mul_self
             identitySpecialOrthogonalNorthPoleSectionMatrix_castSucc_castSucc,
             identitySpecialOrthogonalNorthPoleSectionMatrix_last_last,
             identitySpecialOrthogonalNorthPoleSectionMatrix_last_castSucc]
-          rw [Matrix.one_apply, if_neg (Fin.castSucc_ne_last j).symm]
+          rw [Matrix.one_apply, ite_eq_right (Fin.castSucc_ne_last j).symm]
           simp [Matrix.one_apply, div_eq_mul_inv]
           ring_nf
           simp only [Finset.sum_sub_distrib]
@@ -161,7 +159,7 @@ theorem identitySpecialOrthogonalNorthPoleSectionMatrix_transpose_mul_self
             identitySpecialOrthogonalNorthPoleSectionMatrix_castSucc_last,
             identitySpecialOrthogonalNorthPoleSectionMatrix_last_castSucc,
             identitySpecialOrthogonalNorthPoleSectionMatrix_last_last]
-          rw [Matrix.one_apply, if_neg (Fin.castSucc_ne_last i)]
+          rw [Matrix.one_apply, ite_eq_right (Fin.castSucc_ne_last i)]
           simp [Matrix.one_apply, div_eq_mul_inv]
           ring_nf
           simp only [Finset.sum_sub_distrib]
@@ -211,13 +209,13 @@ theorem identitySpecialOrthogonalNorthPoleSectionMatrix_zero (n : ℕ) :
           simp [identitySpecialOrthogonalNorthPoleFinalCoordinate]
       | cast j =>
           rw [identitySpecialOrthogonalNorthPoleSectionMatrix_last_castSucc]
-          rw [Matrix.one_apply, if_neg (Fin.castSucc_ne_last j).symm]
+          rw [Matrix.one_apply, ite_eq_right (Fin.castSucc_ne_last j).symm]
           simp
   | cast i =>
       cases j using Fin.lastCases with
       | last =>
           rw [identitySpecialOrthogonalNorthPoleSectionMatrix_castSucc_last]
-          rw [Matrix.one_apply, if_neg (Fin.castSucc_ne_last i)]
+          rw [Matrix.one_apply, ite_eq_right (Fin.castSucc_ne_last i)]
           simp
       | cast j =>
           simp [identitySpecialOrthogonalNorthPoleFinalCoordinate,
@@ -260,7 +258,7 @@ theorem continuous_identitySpecialOrthogonalNorthPoleSectionMatrix
               (fun v : EuclideanSpace ℝ (Fin n) =>
                 v i * v j /
                   (1 + identitySpecialOrthogonalNorthPoleFinalCoordinate v)) := by
-            apply Continuous.div
+            apply Continuous.div₀
             · exact
                 (PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) i).mul
                   (PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) j)
@@ -272,7 +270,7 @@ theorem continuous_identitySpecialOrthogonalNorthPoleSectionMatrix
                 Real.sqrt_nonneg _
               linarith
           simpa [identitySpecialOrthogonalNorthPoleSectionMatrix] using
-            (continuous_const.sub hdiv)
+            (continuous_const.fun_sub hdiv)
 
 theorem contDiffOn_identitySpecialOrthogonalNorthPoleFinalCoordinate
     (n : ℕ) :
@@ -435,9 +433,6 @@ theorem identitySpecialOrthogonalNorthPoleSection_zero (n : ℕ) :
   apply Subtype.ext
   apply Subtype.ext
   apply Units.ext
-  change
-    (identitySpecialOrthogonalNorthPoleSection n ⟨0, by simp⟩).1.1.1 =
-      (1 : identitySpecialOrthogonalGroup n).1.1.1
   rw [coe_identitySpecialOrthogonalNorthPoleSection]
   exact identitySpecialOrthogonalNorthPoleSectionMatrix_zero n
 

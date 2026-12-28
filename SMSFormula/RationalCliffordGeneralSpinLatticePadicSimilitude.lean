@@ -25,7 +25,7 @@ theorem exists_positive_rationalUnit_same_padicSquareClass
       rationalSquareClassToPadic p (q : RationalSquareClass) =
         (a : SquareClass ℚ_[p]) := by
   classical
-  letI primeFact (r : {r : ℕ // r.Prime}) : Fact r.1.Prime := ⟨r.2⟩
+  let primeFact (r : {r : ℕ // r.Prime}) : Fact r.1.Prime := ⟨r.2⟩
   let P : {r : ℕ // r.Prime} := ⟨p, Fact.out⟩
   let S : Finset {r : ℕ // r.Prime} := {P}
   let y : (r : ↥S) → SquareClass ℚ_[r.1.1] := fun r ↦ by

@@ -182,8 +182,7 @@ theorem evenIdentitySplitNonzero_mul_oddOrthogonal_eq_nextEven
     (n := 2 * (m + 1) + 1) hchar
   have hone := h.2 (1 : K) one_ne_zero
   rw [hone] at hrec
-  simpa only [show 2 * (m + 1) + 1 + 1 = 2 * ((m + 1) + 1) by omega]
-    using hrec
+  exact hrec
 
 /-- A named nonsplit shell state in the next even rank gives the exact
 odd-to-even order multiplier. -/
@@ -202,7 +201,6 @@ theorem evenIdentityNonsplitNonzero_mul_oddOrthogonal_eq_nextEven
     (n := 2 * (m + 1) + 1) hchar
   have hone := h.2 (1 : K) one_ne_zero
   rw [hone] at hrec
-  simpa only [show 2 * (m + 1) + 1 + 1 = 2 * ((m + 1) + 1) by omega]
-    using hrec
+  exact hrec
 
 end PositiveDefiniteIntegralLattice

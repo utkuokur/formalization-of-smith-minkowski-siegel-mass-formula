@@ -98,7 +98,7 @@ theorem
   intro q hq
   have hqGood : q ∉ massBadPrimeSet L :=
     (Finset.mem_sdiff.mp hq).2
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [localPadicSpecialOrthogonalDifferentialLocalCorrectionAtPrime,
     Rat.padicNormENNRealAtPrime] using
     L.localPadicSpecialOrthogonalDifferentialLocalCorrection_eq_comparisonNorm_of_not_mem_massBadPrimeSet
@@ -156,7 +156,7 @@ theorem
   unfold localPadicSpecialOrthogonalDifferentialBadComparisonNormProduct
   apply Finset.prod_ne_zero_iff.mpr
   intro q hq
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [Rat.padicNormENNRealAtPrime] using
     Matrix.ENNReal_coe_nnnorm_skewAdjointFixedFormElementaryDetScalar_ne_zero
       q.1 L.rationalFormMatrix
@@ -171,7 +171,7 @@ theorem
   unfold localPadicSpecialOrthogonalDifferentialBadComparisonNormProduct
   apply ENNReal.prod_ne_top
   intro q hq
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   simpa only [Rat.padicNormENNRealAtPrime] using
     Matrix.ENNReal_coe_nnnorm_skewAdjointFixedFormElementaryDetScalar_ne_top
       q.1 L.rationalFormMatrix

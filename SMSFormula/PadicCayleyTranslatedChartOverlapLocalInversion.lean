@@ -15,13 +15,15 @@ The generic closed-coset contraction theorem therefore makes the normalized
 transition a bijection of the selected coordinate ball onto itself.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -220,10 +222,10 @@ theorem skewAdjointPadicTranslatedUniformCoordinateBall_image_eq_and_injOn
       (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule) := by
     simpa only [L, Matrix.skewAdjointPadicUniformCoordinateBallAddSubgroup_coe] using
       (Matrix.isClopen_skewAdjointPadicUniformCoordinateBall F p k).1
-  letI uniformAdd : IsUniformAddGroup (skewAdjointMatricesLieSubalgebra
+  let uniformAdd : IsUniformAddGroup (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
     SeminormedAddCommGroup.to_isUniformAddGroup
-  letI : IsBoundedSMul ℚ_[p] (skewAdjointMatricesLieSubalgebra
+  let : IsBoundedSMul ℚ_[p] (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
     NormedSpace.toIsBoundedSMul
   let scalarContinuous : ContinuousSMul ℚ_[p] (skewAdjointMatricesLieSubalgebra
@@ -231,7 +233,7 @@ theorem skewAdjointPadicTranslatedUniformCoordinateBall_image_eq_and_injOn
     NormedSpace.toIsBoundedSMul.continuousSMul
   let complete : CompleteSpace (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-    @FiniteDimensional.complete ℚ_[p] (skewAdjointMatricesLieSubalgebra
+    @FiniteDimensional.completeSpace ℚ_[p] (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule _ _ _ _ _ uniformAdd _ scalarContinuous _
   rw [skewAdjointPadicTranslatedUniformCoordinateBall_eq_translatedCoset F p k x]
     at hcongr hnorm ⊢

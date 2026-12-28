@@ -26,15 +26,14 @@ def matrixQuadraticCount {N : ℕ} (M : Matrix (Fin N) (Fin N) K) (a : K) : ℕ 
 
 omit [Fintype K] [DecidableEq K] in
 theorem toQuadraticMap'_apply {N : ℕ} (M : Matrix (Fin N) (Fin N) K) (x : Fin N → K) :
-    M.toQuadraticMap' x = x ⬝ᵥ M *ᵥ x := by
-  change Matrix.toQuadraticForm' M x = _
+    M.toQuadraticForm' x = x ⬝ᵥ M *ᵥ x := by
   simp only [Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
     Matrix.toLinearMap₂'_apply']
 
-omit [Fintype K] in
+omit [Fintype K] [DecidableEq K] in
 /-- For symmetric `M`, the matrix of `x ↦ xᵀ M x` is `M`. -/
 theorem toMatrix'_toQuadraticMap' [Invertible (2 : K)] {N : ℕ} (M : Matrix (Fin N) (Fin N) K)
-    (hM : M.IsSymm) : M.toQuadraticMap'.toMatrix' = M := by
+    (hM : M.IsSymm) : M.toQuadraticForm'.toMatrix' = M := by
   ext i j
   rw [QuadraticForm.toMatrix', LinearMap.toMatrix₂'_apply, QuadraticMap.associated_apply]
   simp only [toQuadraticMap'_apply, add_dotProduct, mulVec_add, dotProduct_add,
@@ -47,9 +46,9 @@ theorem toMatrix'_toQuadraticMap' [Invertible (2 : K)] {N : ℕ} (M : Matrix (Fi
     ring
   rw [hx, smul_smul, invOf_mul_self, one_smul]
 
-omit [Fintype K] in
+omit [Fintype K] [DecidableEq K] in
 theorem weightedSumSquares_eq_toQuadraticMap' {N : ℕ} (w : Fin N → Kˣ) :
-    weightedSumSquares K w = (Matrix.diagonal fun i ↦ (w i : K)).toQuadraticMap' := by
+    weightedSumSquares K w = (Matrix.diagonal fun i ↦ (w i : K)).toQuadraticForm' := by
   ext x
   rw [toQuadraticMap'_apply, weightedSumSquares_apply]
   simp only [dotProduct, mulVec_diagonal, Units.smul_def, smul_eq_mul]
@@ -62,14 +61,14 @@ theorem exists_diagonal_of_det_ne_zero (hK : ringChar K ≠ 2) {N : ℕ}
     ∃ w : Fin N → K, (∀ i, w i ≠ 0) ∧
       (∀ a, matrixQuadraticCount M a = diagonalQuadraticCount w a) ∧
       ∃ c : K, c ≠ 0 ∧ M.det = c ^ 2 * ∏ i, w i := by
-  haveI : Invertible (2 : K) := invertibleOfNonzero (Ring.two_ne_zero hK)
-  have hQM : (M.toQuadraticMap').toMatrix' = M := toMatrix'_toQuadraticMap' M hM
-  have hsep : (associated (R := K) (M.toQuadraticMap')).SeparatingLeft := by
+  have : Invertible (2 : K) := invertibleOfNonzero (Ring.two_ne_zero hK)
+  have hQM : (M.toQuadraticForm').toMatrix' = M := toMatrix'_toQuadraticMap' M hM
+  have hsep : (associated (R := K) (M.toQuadraticForm')).SeparatingLeft := by
     rw [← LinearMap.separatingLeft_toMatrix₂'_iff]
-    change ((M.toQuadraticMap').toMatrix').SeparatingLeft
+    change ((M.toQuadraticForm').toMatrix').SeparatingLeft
     rw [hQM]
     exact Matrix.separatingLeft_iff_det_ne_zero.mpr hdet
-  obtain ⟨w, ⟨e⟩⟩ := QuadraticForm.equivalent_weightedSumSquares_units_of_nondegenerate' (M.toQuadraticMap') hsep
+  obtain ⟨w, ⟨e⟩⟩ := QuadraticForm.equivalent_weightedSumSquares_units_of_nondegenerate' (M.toQuadraticForm') hsep
   have hr := Module.finrank_fin_fun K (n := N)
   generalize Module.finrank K (Fin N → K) = r at w e hr
   subst hr
@@ -77,7 +76,7 @@ theorem exists_diagonal_of_det_ne_zero (hK : ringChar K ≠ 2) {N : ℕ}
     intro x
     rw [← toQuadraticMap'_apply, ← e.map_app x, weightedSumSquares_apply]
     simp only [Units.smul_def, smul_eq_mul, pow_two]
-  have hcomp : M.toQuadraticMap' = (weightedSumSquares K w).comp e.toLinearEquiv.toLinearMap := by
+  have hcomp : M.toQuadraticForm' = (weightedSumSquares K w).comp e.toLinearEquiv.toLinearMap := by
     ext x
     exact (e.map_app x).symm
   have hdisc := QuadraticForm.discr'_comp (Q := weightedSumSquares K w) e.toLinearEquiv.toLinearMap

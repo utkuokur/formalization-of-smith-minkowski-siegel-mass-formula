@@ -19,6 +19,8 @@ right translation on the nonlinear `SO` charts; by itself it does not give
 right invariance of the glued group measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -153,6 +155,6 @@ theorem map_skewAdjointPadicCoordinateMeasure_specialOrthogonalAdjoint
       skewAdjointPadicCoordinateMeasure F p := by
   rw [map_skewAdjointPadicCoordinateMeasure_continuousLinearEquiv_det,
     det_skewAdjointPadicSpecialOrthogonalAdjointContinuousLinearEquiv_eq_one,
-    nnnorm_one, inv_one, one_smul]
+    nnNorm_one, inv_one, one_smul]
 
 end Matrix

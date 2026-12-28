@@ -128,7 +128,7 @@ theorem identitySpecialOrthogonalLastColumnFiber_eq_lastBlockMatrix
       | cast j =>
           rw [identitySpecialOrthogonalLastColumnFiber_finalRow n g hg]
           simp only [Matrix.one_apply,
-            if_neg (Fin.castSucc_ne_last j).symm]
+            ite_eq_right (Fin.castSucc_ne_last j).symm]
           symm
           exact identitySpecialOrthogonalLastBlockMatrix_last_castSucc n _ j
   | cast i =>
@@ -205,7 +205,7 @@ theorem identitySpecialOrthogonalLastBlockMatrix_transpose_mul_self
             identitySpecialOrthogonalLastBlockMatrix_last_last,
             zero_mul, one_mul, Finset.sum_const_zero, zero_add]
           rw [Matrix.one_apply,
-            if_neg (Fin.castSucc_ne_last j).symm]
+            ite_eq_right (Fin.castSucc_ne_last j).symm]
   | cast i =>
       cases j using Fin.lastCases with
       | last =>
@@ -235,7 +235,7 @@ theorem identitySpecialOrthogonalLastBlockMatrix_one :
       | cast j =>
           simp only [identitySpecialOrthogonalLastBlockMatrix_last_castSucc,
             Matrix.one_apply,
-            if_neg (Fin.castSucc_ne_last j).symm]
+            ite_eq_right (Fin.castSucc_ne_last j).symm]
   | cast i =>
       cases j using Fin.lastCases with
       | last => simp

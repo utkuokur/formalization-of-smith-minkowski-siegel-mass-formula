@@ -5,7 +5,7 @@ import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.Algebra.Indicator
-import Mathlib.Topology.Separation.Profinite
+import Mathlib.Topology.Separation.Regular
 import SMSFormula.RationalFiniteAdeleStandardCompactFamily
 import SMSFormula.RationalAdeleFiniteLocalTruncation
 import SMSFormula.FiniteAdelicEntryMap
@@ -73,10 +73,10 @@ theorem eq_of_compact_exhaustion [T2Space X] [LocallyCompactSpace X]
   refine Measure.ext_of_iUnion_eq_univ hcover fun j ↦ ?_
   have hμt : μ (K j) ≠ ⊤ := (hKc j).measure_lt_top.ne
   have hνt : ν (K j) ≠ ⊤ := (hKc j).measure_lt_top.ne
-  haveI := isFiniteMeasure_restrict hμt
-  haveI := isFiniteMeasure_restrict hνt
-  haveI : (μ.restrict (K j)).Regular := Measure.Regular.restrict_of_measure_ne_top hμt
-  haveI : (ν.restrict (K j)).Regular := Measure.Regular.restrict_of_measure_ne_top hνt
+  have := isFiniteMeasure_restrict hμt
+  have := isFiniteMeasure_restrict hνt
+  have : (μ.restrict (K j)).Regular := Measure.Regular.restrict_of_measure_ne_top hμt
+  have : (ν.restrict (K j)).Regular := Measure.Regular.restrict_of_measure_ne_top hνt
   exact SMSFormula.RealShell.eq_of_concentrated (hKc j)
     (restrict_compl_eq_zero μ (hKm j)) (restrict_compl_eq_zero ν (hKm j)) A hA (hagree j)
 
@@ -120,7 +120,7 @@ theorem exists_natScale_mem_standardDividedLattice (n : ℕ) (x : Fin n → Rati
 /-- The divided lattices are clopen and compact, so they are an admissible exhaustion. -/
 theorem isClopen_standardDividedLattice {n c : ℕ} (hc : c ≠ 0) :
     IsClopen (standardDividedLattice n c) := by
-  haveI := t2Space_rationalFiniteAdele
+  have := t2Space_rationalFiniteAdele
   exact ⟨(isCompact_standardDividedLattice hc).isClosed, isOpen_standardDividedLattice n c⟩
 
 end PositiveDefiniteIntegralLattice

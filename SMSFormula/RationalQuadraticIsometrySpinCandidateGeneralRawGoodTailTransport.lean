@@ -23,8 +23,6 @@ open MeasureTheory PositiveDefiniteIntegralLattice
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 500000
 
 variable {m : ℕ}
 variable (W Z : RationalQuadraticSpaceMatrix (m + 1))
@@ -150,7 +148,7 @@ theorem cliffordSpinCandidateAdmissibleIntegralTailRawGood_measurePreserving
       (fun v : V.CliffordSpinCandidateAdmissibleIntegralPlace S ↦
         V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactor S v)
       ι.symm).symm
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       IsProbabilityMeasure (μ v) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
       S v
@@ -163,10 +161,7 @@ theorem cliffordSpinCandidateAdmissibleIntegralTailRawGood_measurePreserving
       (Measure.infinitePi μ)
       (Measure.infinitePi fun w : SpinCandidateRawGoodPlace S ↦ μ (ι.symm w)) :=
     MeasurePreserving.symm reindex.symm hBack
-  simpa only [
-    cliffordSpinCandidateAdmissibleIntegralTailRawGoodMeasurableEquiv,
-    finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure,
-    spinCandidateRawGoodNormalizedTailMeasure, ι, μ, reindex] using hForward
+  exact hForward
 
 /-- Fiberwise arbitrary-isometry transport over the literal raw good-prime
 index.  There is no index reindexing in this map. -/
@@ -204,11 +199,11 @@ theorem rationalIsometrySpinCandidateRawGoodTail_measurePreserving
         spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces Z hZ v⟩
   let fiber := rationalIsometrySpinCandidateRawGoodTailMeasurableEquiv
     W Z e hS hW hZ
-  letI (v : SpinCandidateRawGoodPlace S) : IsProbabilityMeasure (μ v) :=
+  let (v : SpinCandidateRawGoodPlace S) : IsProbabilityMeasure (μ v) :=
     W.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
       S ⟨v.1,
         spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces W hW v⟩
-  letI (v : SpinCandidateRawGoodPlace S) : IsProbabilityMeasure (ν v) :=
+  let (v : SpinCandidateRawGoodPlace S) : IsProbabilityMeasure (ν v) :=
     Z.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
       S ⟨v.1,
         spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces Z hZ v⟩

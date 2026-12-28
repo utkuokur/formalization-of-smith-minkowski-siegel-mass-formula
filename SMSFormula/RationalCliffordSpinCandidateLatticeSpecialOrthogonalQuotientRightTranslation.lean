@@ -30,8 +30,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- Right multiplication is measurable on the concrete rational `SO` left
 quotient. -/
@@ -45,9 +43,17 @@ theorem measurable_concreteFullAdelicSpecialOrthogonalLeftQuotientRightMul
       (fun y : L.ConcreteFullAdelicSpecialOrthogonalGroup =>
         L.concreteFullAdelicSpecialOrthogonalLeftQuotientMap (y * x)) :=
     L.concreteFullAdelicSpecialOrthogonalLeftQuotientMap_measurable.comp
-      (continuous_mul_right x).measurable
-  simpa [concreteFullAdelicSpecialOrthogonalLeftQuotientRightMul,
-    Function.comp_def] using measurable_iff_comap_le.mp hrep
+      (continuous_mul_const x).measurable
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hrep
+
+/-- The homeomorphism underlying a continuous multiplicative equivalence has
+the same coercion (stated for a variable equivalence, so that the kernel never
+unfolds a concrete one). -/
+private theorem continuousMulEquiv_coe_toHomeomorph {A B : Type*} [Mul A] [Mul B]
+    [TopologicalSpace A] [TopologicalSpace B] (F : A ≃ₜ* B) :
+    ⇑F.toHomeomorph = ⇑F :=
+  rfl
 
 /-- The concrete lattice differential measure is inversion invariant under
 the exact hypotheses that construct its raw Spin--`SO` datum. -/
@@ -67,14 +73,18 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_isInvInvariant_of_converg
   have hmap : Measure.IsInvInvariant
       (Measure.map E.toHomeomorph
         (L.fullAdelicSpecialOrthogonalDifferentialMeasure P)) := by
-    simpa [D, E,
+    simpa [D, E, rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasurableWeilMeasureData,
       rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure] using
       D.specialOrthogonalRaw.adelicMeasure_isInvInvariant
+  have hfinv : ∀ x, E.toHomeomorph (x⁻¹) = (E.toHomeomorph x)⁻¹ := by
+    intro x
+    rw [continuousMulEquiv_coe_toHomeomorph]
+    exact map_inv E x
   exact Measure.isInvInvariant_of_map_of_commutes
     (mu := L.fullAdelicSpecialOrthogonalDifferentialMeasure P)
     (f := E.toHomeomorph)
     E.toHomeomorph.measurableEmbedding
-    (fun x => E.map_inv x) hmap
+    hfinv hmap
 
 /-- The concrete lattice differential measure is right invariant under the
 same exact convergence hypotheses. -/
@@ -86,10 +96,10 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_isMulRightInvariant_of_co
     (hconv : massLocalInverseProductTendsTo L P) :
     Measure.IsMulRightInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_isMulLeftInvariant hP
-  letI : Measure.IsInvInvariant
+  let : Measure.IsInvInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_isInvInvariant_of_convergence
       hn inst hP hconv
@@ -108,19 +118,19 @@ theorem map_concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure_right
     Measure.map (L.concreteFullAdelicSpecialOrthogonalLeftQuotientRightMul x)
         (L.concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure P) =
       L.concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure P := by
-  letI : Countable L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup :=
+  let : Countable L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup :=
     L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup_countable
-  letI : Measure.IsInvInvariant
+  let : Measure.IsInvInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_isInvInvariant_of_convergence
       hn inst hP hconv
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     L.fullAdelicSpecialOrthogonalDifferentialMeasure_isHaarMeasure hP
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) := by
     infer_instance
-  letI : Measure.IsMulRightInvariant
+  let : Measure.IsMulRightInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) :=
     Measure.isMulRightInvariant_of_isInvInvariant
       (L.fullAdelicSpecialOrthogonalDifferentialMeasure P)
@@ -146,7 +156,7 @@ theorem map_concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure_right
       (L.measurable_concreteFullAdelicSpecialOrthogonalLeftQuotientRightMul x).aemeasurable]
     let fx : L.ConcreteFullAdelicSpecialOrthogonalGroup → ℝ≥0∞ :=
       fun y => f (y * x)
-    have hfx : Measurable fx := hf.comp (continuous_mul_right x).measurable
+    have hfx : Measurable fx := hf.comp (continuous_mul_const x).measurable
     have hperiodTranslate :
         (leftPeriodize
             L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup f) ∘
@@ -177,7 +187,7 @@ theorem map_concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure_right
           ∫⁻ y, f y ∂Measure.map (fun y => y * x)
             (L.fullAdelicSpecialOrthogonalDifferentialMeasure P) := by
         rw [lintegral_map' hf.aemeasurable
-          (continuous_mul_right x).measurable.aemeasurable]
+          (continuous_mul_const x).measurable.aemeasurable]
       _ = ∫⁻ y, f y ∂L.fullAdelicSpecialOrthogonalDifferentialMeasure P := by
         rw [MeasureTheory.map_mul_right_eq_self]
   have htranslatedEq := htranslated.eq_leftQuotientFundamentalDomainMeasure
@@ -191,6 +201,6 @@ theorem map_concreteFullAdelicSpecialOrthogonalDifferentialQuotientMeasure_right
         L.rationalSpecialOrthogonalFullAdelicDiagonalSubgroup rfl
         (L.concreteFullAdelicProperTransversal_measurableSet inst)
         L.concreteFullAdelicProperTransversal_existsUnique_diagonal
-  simpa only [translated] using htranslatedEq.trans horiginalEq.symm
+  exact htranslatedEq.trans horiginalEq.symm
 
 end PositiveDefiniteIntegralLattice

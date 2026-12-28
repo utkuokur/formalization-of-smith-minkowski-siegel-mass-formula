@@ -75,16 +75,15 @@ theorem cliffordSpinCandidateNegOneKernelPoint_map_end :
       V.cliffordSpinCandidateNegOneCoordinateEnd
       (negOneRootOfUnity V.cliffordSpinCandidateCoordinateRing))
 
-set_option maxHeartbeats 800000 in
 /-- Right multiplication by the nontrivial scalar point is involutive. -/
 theorem cliffordSpinCandidateNegOneCoordinateEnd_comp_self :
     V.cliffordSpinCandidateNegOneCoordinateEnd.comp
         V.cliffordSpinCandidateNegOneCoordinateEnd =
       AlgHom.id ℚ V.cliffordSpinCandidateCoordinateRing := by
   let B := V.cliffordSpinCandidateCoordinateRing
-  letI : Group (B →ₐ[ℚ] B) :=
+  let : Group (B →ₐ[ℚ] B) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup B
-  letI : Monoid (B →ₐ[ℚ] B) :=
+  let : Monoid (B →ₐ[ℚ] B) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup B).toMonoid
   let e : B →ₐ[ℚ] B := AlgHom.id ℚ B
   let k : B →ₐ[ℚ] B := V.cliffordSpinCandidateNegOneKernelPoint
@@ -115,7 +114,6 @@ theorem cliffordSpinCandidateNegOneCoordinateEnd_comp_self :
     rfl]
   simp [e]
 
-set_option maxHeartbeats 800000 in
 /-- The nontrivial scalar action fixes the special-orthogonal coordinate
 subalgebra. -/
 theorem cliffordSpinCandidateNegOneCoordinateEnd_comp_base :
@@ -123,9 +121,9 @@ theorem cliffordSpinCandidateNegOneCoordinateEnd_comp_base :
         V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom =
       V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom := by
   let B := V.cliffordSpinCandidateCoordinateRing
-  letI : Group (B →ₐ[ℚ] B) :=
+  let : Group (B →ₐ[ℚ] B) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup B
-  letI : Monoid (B →ₐ[ℚ] B) :=
+  let : Monoid (B →ₐ[ℚ] B) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup B).toMonoid
   let e : B →ₐ[ℚ] B := AlgHom.id ℚ B
   let k : B →ₐ[ℚ] B := V.cliffordSpinCandidateNegOneKernelPoint

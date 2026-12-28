@@ -14,6 +14,8 @@ Consequently, a locally finite Borel measure is determined by its values on
 all sufficiently deep translated coordinate balls.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -43,9 +45,9 @@ local instance skewAdjointPadicCoordinateBallDeterminationSecondCountable
     SecondCountableTopology
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule := by
-  letI : SecondCountableTopology (ι → ℚ_[p]) :=
+  let : SecondCountableTopology (ι → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix ι ι ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix ι ι ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact TopologicalSpace.secondCountableTopology_induced
     (skewAdjointMatricesLieSubalgebra

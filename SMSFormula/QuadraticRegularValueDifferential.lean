@@ -63,7 +63,7 @@ theorem valueDifferential_ker [CharZero field]
   ext tangent
   rw [LinearMap.mem_ker, form.mem_anisotropicOrthogonal_iff]
   change form.polarBilin point tangent = 0 ↔ form.associated point tangent = 0
-  rw [← form.two_nsmul_associated ℕ]
-  simp [two_smul, ← two_mul, mul_eq_zero]
+  rw [isOrtho_polarBilin]
+  simp
 
 end QuadraticMap

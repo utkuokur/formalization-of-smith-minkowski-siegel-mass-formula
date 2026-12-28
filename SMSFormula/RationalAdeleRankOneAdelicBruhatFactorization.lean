@@ -144,7 +144,7 @@ theorem rationalAdeleRankOneAdelicBruhatCoefficient_polarGaussianLattice_eq_real
           (b - (rationalAdeleRealScalar a : ℂ) * Complex.I) 0 *
         (L.rationalQuadraticSpaceMatrix
           |>.rationalFiniteAdeleQuadraticGaussIntegralAt a.2) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance

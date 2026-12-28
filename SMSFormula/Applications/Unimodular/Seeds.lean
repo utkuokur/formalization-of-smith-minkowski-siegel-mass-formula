@@ -1,5 +1,5 @@
 import SMSFormula.Applications.Unimodular.Gram
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Concrete seed lattices for unimodular mass applications
@@ -233,7 +233,7 @@ private lemma blockSum_left_or_right_ne_zero {x : Fin (m + n) → ℝ} (hx : x �
     (fun i : Fin m => x (Fin.castAdd n i)) ≠ 0 ∨
       (fun i : Fin n => x (Fin.natAdd m i)) ≠ 0 := by
   by_contra h
-  push_neg at h
+  push Not at h
   apply hx
   funext i
   obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
@@ -319,7 +319,7 @@ theorem blockSumLattice_hasOddNorm_left {L : PositiveDefiniteIntegralLattice m} 
   have hzero : Even (M.quadForm 0) := by
     rw [M.quadForm_eq_dotProduct]
     exact ⟨0, by simp⟩
-  simpa using hx.add_even hzero
+  simpa using! hx.add_even hzero
 
 /-- A Type I right summand makes the block sum Type I. -/
 theorem blockSumLattice_hasOddNorm_right {L : PositiveDefiniteIntegralLattice m} {M : PositiveDefiniteIntegralLattice n}
@@ -331,7 +331,7 @@ theorem blockSumLattice_hasOddNorm_right {L : PositiveDefiniteIntegralLattice m}
   have hzero : Even (L.quadForm 0) := by
     rw [L.quadForm_eq_dotProduct]
     exact ⟨0, by simp⟩
-  simpa using hzero.add_odd hy
+  simpa using! hzero.add_odd hy
 
 /-- Reindex an integral lattice along an equivalence of coordinate types. -/
 def reindexLattice (e : Fin m ≃ Fin n) (L : PositiveDefiniteIntegralLattice m) : PositiveDefiniteIntegralLattice n where

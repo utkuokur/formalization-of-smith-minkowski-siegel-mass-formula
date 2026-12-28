@@ -121,7 +121,7 @@ theorem localPadicSpecialOrthogonalDifferentialAllBadComparisonNormProduct_eq_ba
         apply Finset.prod_eq_one
         intro q hq
         have hqS : q ∉ S := (Finset.mem_sdiff.mp hq).2
-        letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+        let : Fact (Nat.Prime q.1) := ⟨q.2⟩
         change
           (↑‖algebraMap ℚ ℚ_[q.1]
               (skewAdjointFixedFormElementaryDetScalar F hF hdet)‖₊ :
@@ -151,7 +151,7 @@ theorem localPadicSpecialOrthogonalDifferentialBadGaugeDefectProduct_eq_badCorre
     rw [← Finset.prod_mul_distrib]
     apply Finset.prod_eq_one
     intro q hq
-    letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+    let : Fact (Nat.Prime q.1) := ⟨q.2⟩
     apply ENNReal.inv_mul_cancel
     · simpa only [Rat.padicNormENNRealAtPrime] using
         ENNReal_coe_nnnorm_skewAdjointFixedFormElementaryDetScalar_ne_zero

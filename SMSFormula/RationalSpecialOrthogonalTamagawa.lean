@@ -24,6 +24,8 @@ the raw lattice differential datum are proved in
 `τ(Spin) = 1`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 variable {n : ℕ}
@@ -165,7 +167,7 @@ def rationalSpecialOrthogonalFullAdelicDiagonalHom
     (V : RationalQuadraticSpaceMatrix n) :
     V.RationalSpecialOrthogonalGroup →*
       V.FullAdelicSpecialOrthogonalGroup :=
-  (V.rationalOrthogonalFullAdelicDiagonalHom.restrict
+  (V.rationalOrthogonalFullAdelicDiagonalHom.domRestrict
       V.rationalSpecialOrthogonalMatrixSubgroup).codRestrict
     V.fullAdelicSpecialOrthogonalMatrixSubgroup (by
       intro g
@@ -296,7 +298,7 @@ theorem tamagawaNumberENNReal_smul
     (D.smul c).tamagawaNumberENNReal = c * D.tamagawaNumberENNReal := by
   change (c • D.quotientMeasure) Set.univ =
     c * D.quotientMeasure Set.univ
-  rw [Measure.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
 
 @[simp]
 theorem tamagawaNumber_eq

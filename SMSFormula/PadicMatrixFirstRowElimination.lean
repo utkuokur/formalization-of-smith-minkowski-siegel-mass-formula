@@ -152,19 +152,19 @@ theorem firstColumnEliminatedMatrix_mul_firstRowEliminationMatrices_zero_apply
       rw [
         P.firstColumnEliminatedMatrix_mul_firstRowEliminationMatrices_apply_zero_take
           0 hnd.le]
-      simp [n']
-      simpa using
+      simp [n', -Fin.succ_mk]
+      simpa [-Fin.succ_mk] using
         P.firstColumnEliminatedMatrix_add_firstRowCoefficient_mul_pivot
           n'.succ
     · rw [Matrix.mul_transvection_apply_of_ne 0 n'.succ 0 j.succ]
       · rw [ih hnd.le]
         rcases le_or_gt (n + 1) j with hj | hj
-        · simp only [hj, Nat.le_trans (Nat.le_succ n) hj, if_true]
+        · simp only [hj, Nat.le_trans (Nat.le_succ n) hj, ite_true]
         · have hne : n ≠ j := by
             intro h
             apply hnj
             exact Fin.ext h
-          rw [if_neg (by omega), if_neg (by omega)]
+          rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       · intro h
         apply hnj
         exact (Fin.succ_inj.mp h).symm

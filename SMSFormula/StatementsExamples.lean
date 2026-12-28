@@ -1,7 +1,7 @@
 import SMSFormula.StatementsBridge
 import SMSFormula.RankOneMass
 import SMSFormula.Applications.Unimodular.Seeds
-import Mathlib.Data.Matrix.Cartan
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
 /-!
 # The example lattices of the statements in Mathlib terms
@@ -58,12 +58,12 @@ Mathlib's (Bourbaki's labelling). -/
 def e8Relabel : Matrix (Fin 8) (Fin 8) ℤ :=
   Matrix.of fun a b => if a = ![0, 7, 1, 2, 3, 4, 5, 6] b then 1 else 0
 
-theorem cartanE8_isometric : Isometric CartanMatrix.E₈ e8CartanMatrix :=
+theorem cartanE8_isometric : Isometric (CartanMatrix.E 8) e8CartanMatrix :=
   ⟨e8Relabel, isUnit_of_mul_eq_one (V := e8Relabel.transpose) (by decide), by decide⟩
 
 theorem genusMass_cartanE8 :
-    Finite (IsometryClasses (SameGenus CartanMatrix.E₈)) ∧
-      genusMass CartanMatrix.E₈ = e8Lattice.ordinaryGenusMass :=
+    Finite (IsometryClasses (SameGenus (CartanMatrix.E 8))) ∧
+      genusMass (CartanMatrix.E 8) = e8Lattice.ordinaryGenusMass :=
   genusMass_of_isometric e8Lattice cartanE8_isometric
 
 /-! ### Type I and Type II -/

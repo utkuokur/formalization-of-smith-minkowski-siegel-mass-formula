@@ -75,24 +75,24 @@ theorem eventually_restrictedResidueCount_primePow_mul_glue_eq (L : PositiveDefi
     (hP : ∀ p ∈ P, p.Prime ∧ 1 ≤ e p) {p : ℕ} [Fact p.Prime] (hpP : p ∈ P)
     (hM : (((M : ℤ) : ℤ_[p]) : ℚ_[p]) ≠ 0) (point : ℕ → Fin n → ℚ_[p])
     (hpoint : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
     (tH : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin n → ℚ_[p])) [νv.IsAddHaarMeasure]
     (hcover : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point hpoint i) :
     ∀ᶠ v : ℕ in atTop,
       (L.restrictedResidueCount M P e R (p ^ v) : ℝ≥0∞) *
           (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-            (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+            (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (((M : ℤ) : ℤ_[p]) : ℚ_[p]) {x | ‖x.1‖ ≤ 1} =
         (L.fullResidueCount M (p ^ v) : ℝ≥0∞) *
           (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-            (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+            (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (((M : ℤ) : ℤ_[p]) : ℚ_[p])
             (Subtype.val ⁻¹' PadicInt.restrictedIntegralVectors (e p) (R p)) := by
   classical
@@ -110,18 +110,18 @@ theorem eventually_fullResidueCount_primePow_ne_zero (L : PositiveDefiniteIntegr
     {p : ℕ} [Fact p.Prime]
     (hM : (((M : ℤ) : ℤ_[p]) : ℚ_[p]) ≠ 0) (point : ℕ → Fin n → ℚ_[p])
     (hpoint : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
     (tH : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin n → ℚ_[p])) [νv.IsAddHaarMeasure]
     (hcover : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point hpoint i)
     (hg0 : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-            (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+            (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (((M : ℤ) : ℤ_[p]) : ℚ_[p]) {x | ‖x.1‖ ≤ 1} ≠ 0) :
     ∀ᶠ v : ℕ in atTop, L.fullResidueCount M (p ^ v) ≠ 0 := by
   classical

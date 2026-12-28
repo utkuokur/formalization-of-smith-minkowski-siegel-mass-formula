@@ -119,12 +119,12 @@ private lemma dyadicUnitRepresentative_eq_num_mul_den_of_valuation_eq_zero
         rcases Int.natAbs_eq q.num with h | h
         · omega
         · exact h
-      rw [if_pos hneg, hnum_eq]
+      rw [ite_eq_left hneg, hnum_eq]
       simp
     · have hqpos : 0 < q :=
         lt_of_le_of_ne (not_lt.mp hneg) (Ne.symm hq)
       have hnumpos : 0 < q.num := Rat.num_pos.mpr hqpos
-      rw [if_neg hneg, one_mul]
+      rw [ite_eq_right hneg, one_mul]
       exact Int.natAbs_of_nonneg hnumpos.le
   simp only [dyadicUnitRepresentative, pFreeNatPart, hnumfac, hdenfac,
     pow_zero, Nat.div_one]
@@ -141,7 +141,7 @@ theorem exists_padicInt_unit_of_padicValRat_eq_zero
         (dyadicUnitRepresentative q : ZMod 8) := by
   let u : ℤ_[2] :=
     ⟨(q : ℚ_[2]), by
-      rw [Padic.norm_eq_zpow_neg_valuation]
+      rw [PadicInt.mem_subring_iff, Padic.norm_eq_zpow_neg_valuation]
       · simp [Padic.valuation_ratCast, hv]
       · exact_mod_cast hq⟩
   have hu : IsUnit u := by
@@ -205,7 +205,7 @@ theorem isSquare_padic_iff_valuationParity_and_dyadicUnitRepresentative
     have hxsq : IsSquare ((x : ℚ_[2]) ^ 2) :=
       ⟨(x : ℚ_[2]), by simp [pow_two]⟩
     have hnormalized : IsSquare ((q * x ^ 2 : ℚ) : ℚ_[2]) := by
-      simpa only [map_mul, map_pow] using hsq.mul hxsq
+      simpa only [Rat.cast_mul, Rat.cast_pow] using hsq.mul hxsq
     have hrep :=
       (isSquare_padic_iff_dyadicUnitRepresentative_of_valuation_eq_zero
         (mul_ne_zero hq (pow_ne_zero 2 hx)) hv).mp hnormalized

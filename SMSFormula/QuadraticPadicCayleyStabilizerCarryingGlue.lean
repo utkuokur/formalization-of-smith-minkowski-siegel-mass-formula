@@ -17,6 +17,8 @@ This is the local comparison `δ_{p,U_p} = κ_p⁻¹ · vol_G(t_p)/vol_H(t_p ∩
 the Cayley normalization, with the glue read in the replacement lemma's own atlas.  All chart,
 atlas and Haar data are supplied; nothing is chosen.
 -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology

@@ -155,19 +155,19 @@ theorem firstColumnEliminationMatrices_mul_firstColumn
     · rw [Matrix.transvection_mul_apply_of_ne n'.succ 0 i.succ 0]
       · rw [ih]
         rcases le_or_gt (n + 1) i with hi | hi
-        · simp only [hi, Nat.le_trans (Nat.le_succ n) hi, if_true]
+        · simp only [hi, Nat.le_trans (Nat.le_succ n) hi, ite_true]
         · have hne : n ≠ i := by
             intro h
             apply hni
             exact Fin.ext h
-          rw [if_neg (by omega), if_neg (by omega)]
+          rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       · intro h
         apply hni
         exact (Fin.succ_inj.mp h).symm
   | self =>
     simp only [length_firstColumnEliminationMatrices, le_refl,
       List.drop_eq_nil_of_le, List.prod_nil, Matrix.one_mul]
-    rw [if_neg]
+    rw [ite_eq_right]
     exact Nat.not_le_of_lt i.isLt
 
 @[simp]

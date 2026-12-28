@@ -89,13 +89,13 @@ theorem integral_comp_mk [MeasurableAdd G] (μ : Measure G) [IsFiniteMeasure μ]
       fun x ↦ ∑ q : G ⧸ K, (QuotientAddGroup.mk ⁻¹' {q}).indicator (fun _ ↦ F q) x := by
     funext x
     rw [Finset.sum_eq_single (QuotientAddGroup.mk x : G ⧸ K)]
-    · exact (Set.indicator_of_mem rfl _).symm
+    · rw [Set.indicator_of_mem (by exact rfl)]
     · intro q _ hq
       refine Set.indicator_of_notMem ?_ _
       simpa [eq_comm] using hq
     · intro h
       exact absurd (Finset.mem_univ _) h
-  rw [hpt, integral_finset_sum]
+  rw [hpt, integral_finsetSum]
   · have hterm : ∀ q : G ⧸ K,
         ∫ x, (QuotientAddGroup.mk ⁻¹' {q}).indicator (fun _ ↦ F q) x ∂μ =
           (μ (K : Set G)).toReal • F q := by

@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.LinearAlgebra.Matrix.Integer
 import Mathlib.Data.ZMod.Coprime
+import Mathlib.Data.ZMod.Units
 import Mathlib.Data.Sym.Card
 import Mathlib.NumberTheory.Padics.RingHoms
 
@@ -125,10 +126,9 @@ lemma primePowCoordinateSubmodule_rank (p k : ℕ) [Fact (Nat.Prime p)] :
     Module.finrank ℤ (primePowCoordinateSubmodule (n := n) p k) = n := by
   have hp_pos : 0 < p ^ k := pow_pos (Fact.out : Nat.Prime p).pos k
   have hp_ne : (p ^ k : ℤ) ≠ 0 := by exact_mod_cast (ne_of_gt hp_pos)
-  simpa [primePowCoordinateSubmodule, Module.finrank_fintype_fun_eq_card,
-    Fintype.card_fin] using
-      (LinearMap.finrank_range_of_inj
-        (LinearMap.lsmul_injective (R := ℤ) (M := Fin n → ℤ) hp_ne))
+  rw [primePowCoordinateSubmodule,
+    LinearMap.finrank_range_of_inj (LinearMap.lsmul_injective (R := ℤ) (M := Fin n → ℤ) hp_ne)]
+  simp
 
 lemma primePowCoordinateSubmodule_subquotient_card
     (p k a : ℕ) [Fact (Nat.Prime p)] (ha : a ≤ k) :
@@ -262,7 +262,6 @@ def primePowQuotientCoordinate (p k : ℕ) [Fact (Nat.Prime p)] (i : Fin n) :
     (coordinateModLinearMap (n := n) p k i)
     (primePowCoordinateSubmodule_le_coordinateModLinearMap_ker (n := n) p k i)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp] lemma primePowQuotientCoordinate_mkQ
     (p k : ℕ) [Fact (Nat.Prime p)] (i : Fin n) (x : Fin n → ℤ) :
     primePowQuotientCoordinate (n := n) p k i
@@ -461,7 +460,7 @@ lemma matrixModLinearMap_ker_mul_right_isUnit
         ext i
         simp [matrixModLinearMap, matrixMod, Matrix.mulVec, dotProduct]
       rw [hQx] at hx
-      simpa [matrixModLinearMap, Matrix.toLin'_apply] using hx
+      simpa [matrixModLinearMap, Matrix.toLin'_apply, e] using hx
     · exact e.symm_apply_apply x
   · intro hx
     rcases hx with ⟨y, hy, hxy⟩
@@ -653,8 +652,19 @@ lemma diagonalPrimePowCoordinateSubmodule_subquotient_card
   let f : E →ₗ[ℤ] E := N.subtype ∘ₗ (e : E →ₗ[ℤ] N)
   have hf_basis : ∀ i : Fin n, f (bE i) = (p ^ v i : ℤ) • bE i := by
     intro i
+    have hbE : bE i = toE (Pi.single i 1) := by
+      show ((Pi.basisFun ℤ (Fin n)).map toE) i = _
+      rw [Module.Basis.map_apply, Pi.basisFun_apply]
+    have hf : f (bE i) = (toN (Pi.single i 1) : E) := by
+      rw [hbE]
+      show ((toN (toE.symm (toE (Pi.single i 1))) : N) : E) = _
+      rw [LinearEquiv.symm_apply_apply]
+    rw [hf, hbE]
     apply Subtype.ext
-    ext j
+    funext j
+    change ((p : ℤ) ^ k • (Pi.single i (1 : ℤ) : Fin n → ℤ)) j =
+      ((p : ℤ) ^ v i • ((Matrix.diagonal fun i : Fin n => (p ^ (k - v i) : ℤ)) *ᵥ
+        (Pi.single i 1 : Fin n → ℤ))) j
     by_cases hji : j = i
     · subst j
       have hpowNat : p ^ k = p ^ v i * p ^ (k - v i) := by
@@ -662,10 +672,8 @@ lemma diagonalPrimePowCoordinateSubmodule_subquotient_card
       have hpowInt : (p ^ k : ℤ) =
           (p ^ v i : ℤ) * (p ^ (k - v i) : ℤ) := by
         exact_mod_cast hpowNat
-      simp [f, e, bE, toE, toEMap, toN, toNMap, scaleToN_E, scaleToE,
-        Matrix.toLin'_apply, hpowInt]
-    · simp [f, e, bE, toE, toEMap, toN, toNMap, scaleToN_E, scaleToE,
-        Matrix.toLin'_apply, Pi.basisFun, hji]
+      simp [hpowInt]
+    · simp [hji]
   have hmatrix :
       LinearMap.toMatrix bE bE f =
         Matrix.diagonal (fun i : Fin n => (p ^ v i : ℤ)) := by
@@ -1055,7 +1063,7 @@ noncomputable def padicMatrixLinearEquivOfIsUnit
     (Fin n → ℤ_[p]) ≃ₗ[ℤ_[p]] (Fin n → ℤ_[p]) := by
   have hdet : IsUnit U.det := by
     rwa [Matrix.isUnit_iff_isUnit_det] at hU
-  refine LinearEquiv.ofLinear (Matrix.toLin' U) (Matrix.toLin' U⁻¹) ?_ ?_
+  refine LinearEquiv.ofLinearMap (Matrix.toLin' U) (Matrix.toLin' U⁻¹) ?_ ?_
   · rw [← Matrix.toLin'_mul, Matrix.mul_nonsing_inv U hdet]
     ext v i
     simp
@@ -1214,7 +1222,6 @@ def padicSubmoduleIntegralPreimageQuotientMap
     (integralVectorToPadicQuotientLinearMap (n := n) p D)
     (padicSubmoduleIntegralPreimage_le_ker_quotient_cast (n := n) p D)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp] lemma padicSubmoduleIntegralPreimageQuotientMap_mkQ
     (p : ℕ) [Fact (Nat.Prime p)]
     (D : Submodule ℤ_[p] (Fin n → ℤ_[p])) (x : Fin n → ℤ) :
@@ -1222,6 +1229,15 @@ set_option backward.isDefEq.respectTransparency false in
         ((padicSubmoduleIntegralPreimage (n := n) p D).mkQ x) =
       D.mkQ (integralVectorToPadic (n := n) p x) := by
   simp [padicSubmoduleIntegralPreimageQuotientMap]
+
+/-- `padicSubmoduleIntegralPreimageQuotientMap_mkQ` in simp normal form (`mkQ x` simplifies to
+`Submodule.Quotient.mk x`). -/
+@[simp] lemma padicSubmoduleIntegralPreimageQuotientMap_mk
+    (p : ℕ) [Fact (Nat.Prime p)]
+    (D : Submodule ℤ_[p] (Fin n → ℤ_[p])) (x : Fin n → ℤ) :
+    padicSubmoduleIntegralPreimageQuotientMap (n := n) p D (Submodule.Quotient.mk x) =
+      Submodule.Quotient.mk (integralVectorToPadic (n := n) p x) :=
+  padicSubmoduleIntegralPreimageQuotientMap_mkQ p D x
 
 lemma padicSubmoduleIntegralPreimageQuotientMap_injective
     (p : ℕ) [Fact (Nat.Prime p)]
@@ -1235,7 +1251,7 @@ lemma padicSubmoduleIntegralPreimageQuotientMap_injective
           change (padicSubmoduleIntegralPreimage (n := n) p D).mkQ x =
             (padicSubmoduleIntegralPreimage (n := n) p D).mkQ y
           rw [padicSubmoduleIntegralPreimage_mkQ_eq_iff (n := n) p D]
-          simpa using hqr
+          exact hqr
 
 /-- The quotient map induced by an inclusion of `p`-adic submodules. -/
 noncomputable def padicSubmoduleQuotientMapOfLE
@@ -2078,7 +2094,6 @@ lemma exists_prime_smul_eq_of_mem_associatedBilinearDualPadicDenominator_succ
   let e : Fin n → ℤ_[p] := fun i => ⟨(p : ℚ_[p]) ^ k * y i, hk y hy i⟩
   have hpe : (p : ℤ_[p]) • e = d := by
     ext i
-    apply PadicInt.ext
     change (p : ℚ_[p]) * ((p : ℚ_[p]) ^ k * y i) = (d i : ℚ_[p])
     dsimp [y]
     have hp : (p : ℚ_[p]) ≠ 0 := by
@@ -2172,7 +2187,6 @@ lemma exists_prime_smul_eq_of_mem_localDualPadicDenominator_succ
   let e : Fin n → ℤ_[p] := fun i => ⟨(p : ℚ_[p]) ^ k * y i, hk y hy i⟩
   have hpe : (p : ℤ_[p]) • e = d := by
     ext i
-    apply PadicInt.ext
     change (p : ℚ_[p]) * ((p : ℚ_[p]) ^ k * y i) = (d i : ℚ_[p])
     dsimp [y]
     have hp : (p : ℚ_[p]) ≠ 0 := by
@@ -2571,8 +2585,8 @@ lemma primePowQuotientVector_injective
   rw [Submodule.Quotient.eq]
   rw [mem_primePowCoordinateSubmodule_iff_coordinate_zmod_eq_zero]
   intro i
-  have hi := congr_fun hxy i
-  simpa [primePowQuotientVector_mkQ, Int.cast_sub] using sub_eq_zero.mpr hi
+  have hi : (x i : ZMod (primePowModulus p k : ℕ)) = y i := congr_fun hxy i
+  simpa [Int.cast_sub] using sub_eq_zero.mpr hi
 
 /-- A family of images of the coordinate basis determines the corresponding
 `ℤ`-linear map from the based lattice to the finite coordinate quotient. -/
@@ -2614,7 +2628,6 @@ lemma quotientBasisFamilyMap_add (D : Submodule ℤ (Fin n → ℤ))
   classical
   simp [quotientBasisFamilyMap, Pi.add_apply, add_smul, Finset.sum_add_distrib]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma quotientBasisFamilyMap_zsmul (D : Submodule ℤ (Fin n → ℤ))
     (Y : Fin n → localDualQuotientTarget D) (a : ℤ) (x : Fin n → ℤ) :
     quotientBasisFamilyMap D Y (a • x) =
@@ -2769,7 +2782,6 @@ lemma localDualQuotientMapOfLE_ker_eq_map
       simpa [sub_add_cancel] using hsum
     exact (Submodule.Quotient.mk_eq_zero E).mpr hxE
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The image of `E` in `ℤ^n / D` has the cardinality of the subquotient
 `E / (D ∩ E)`, written as the comap of `D` along `E.subtype`. -/
 lemma localDualQuotientMapOfLE_map_card_eq_subquotient
@@ -2818,7 +2830,6 @@ lemma localDualPadicDenominatorIntegralPreimageQuotientEquiv_commutes_succ
   induction q using Quotient.inductionOn with
   | h x => rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The one-column correction kernel in the finite integral-integral model quotient
 is the kernel of the adjacent map between the corresponding `p`-adic
 quotients. -/
@@ -2859,10 +2870,10 @@ noncomputable def
     exact LinearEquiv.apply_symm_apply _ q.1
   map_add' q r := by
     ext
-    simp
+    exact map_add _ _ _
   map_smul' a q := by
     ext
-    simp
+    exact map_smul _ _ _
 
 /-- The integral-integral model correction kernel is the adjacent `p`-adic
 denominator subquotient. -/
@@ -2913,7 +2924,6 @@ lemma
   induction q using Quotient.inductionOn with
   | h x => rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The source integral-integral model correction kernel is its p-adic adjacent
 quotient kernel. -/
 noncomputable def
@@ -2956,10 +2966,10 @@ noncomputable def
     exact LinearEquiv.apply_symm_apply _ q.1
   map_add' q r := by
     ext
-    simp
+    exact map_add _ _ _
   map_smul' a q := by
     ext
-    simp
+    exact map_smul _ _ _
 
 /-- The source integral-integral model correction kernel is the adjacent source
 p-adic denominator subquotient. -/
@@ -3217,7 +3227,7 @@ lemma exists_truncated_padic_unit_factor
       have hcop : IsCoprime (p : ℤ) u :=
         (Prime.coprime_iff_not_dvd hp_int).mpr hnot_dvd
       have hcop_pow : IsCoprime ((p : ℤ) ^ k) u := hcop.pow_left
-      rw [ZMod.coe_int_isUnit_iff_isCoprime]
+      rw [ZMod.isUnit_intCast_iff_isCoprime]
       simpa [primePowModulus, Int.natCast_pow] using hcop_pow
     · rw [hu, mul_comm]
 
@@ -3294,7 +3304,7 @@ lemma exists_unit_factor_truncatedPadicValInt
       have hcop : IsCoprime (p : ℤ) u :=
         (Prime.coprime_iff_not_dvd hp_int).mpr hnot_dvd
       have hcop_pow : IsCoprime ((p : ℤ) ^ k) u := hcop.pow_left
-      rw [ZMod.coe_int_isUnit_iff_isCoprime]
+      rw [ZMod.isUnit_intCast_iff_isCoprime]
       simpa [primePowModulus, Int.natCast_pow] using hcop_pow
     · simpa [v, mul_comm] using hu
 
@@ -3541,7 +3551,6 @@ lemma associatedBilinearDualPadicToCoordinates_surjective
     exact (z i).property
   refine ⟨⟨y, hy⟩, ?_⟩
   ext i
-  apply PadicInt.ext
   exact congr_fun hGy i
 
 /-- The associated-bilinear Gram matrix identifies the source dual with the
@@ -3584,7 +3593,6 @@ lemma associatedBilinearDualPadicDenominatorToLocalDual_injective
   intro d e hde
   apply Subtype.ext
   ext i
-  apply PadicInt.ext
   have hi := congrArg
     (fun y : associatedBilinearDualPadicSubmodule L p => y.1 i) hde
   change (d.1 i : ℚ_[p]) / (p : ℚ_[p]) ^ k =
@@ -3811,7 +3819,6 @@ lemma
   obtain ⟨a, ha⟩ := hk.coordinate_prime_mul L p k y hy i
   have hcast : ((d i : ℤ) : ℤ_[p]) = (p : ℤ_[p]) * a := by
     apply PadicInt.ext
-    change ((d i : ℤ_[p]) : ℚ_[p]) = (((p : ℤ_[p]) * a : ℤ_[p]) : ℚ_[p])
     rw [← ha]
     dsimp [y, integralVectorToPadic]
     have hp : (p : ℚ_[p]) ^ k ≠ 0 :=
@@ -3919,7 +3926,6 @@ lemma localDualPadicToCoordinates_surjective
     exact (z i).property
   refine ⟨⟨y, hy⟩, ?_⟩
   ext i
-  apply PadicInt.ext
   exact congr_fun hFy i
 
 /-- The form matrix identifies the local dual lattice with the standard free
@@ -3966,7 +3972,6 @@ lemma localDualPadicDenominatorToLocalDual_injective
   intro d e hde
   apply Subtype.ext
   ext i
-  apply PadicInt.ext
   have hi := congrArg
     (fun y : localDualPadicSubmodule L p => y.1 i) hde
   change (d.1 i : ℚ_[p]) / (p : ℚ_[p]) ^ k =
@@ -4138,8 +4143,7 @@ lemma localDualPadicDenominatorPrimeSubquotientToResidue_injective
       apply (Submodule.Quotient.mk_eq_zero P).mpr
       have hxmod : ∀ i, PadicInt.toZMod (e x i) = 0 := by
         intro i
-        have hi := congr_fun hzero i
-        simpa [e, P] using hi
+        exact congr_fun hzero i
       have hxdiv : ∀ i, (p : ℤ_[p]) ∣ e x i := by
         intro i
         have hi : e x i ∈ RingHom.ker (PadicInt.toZMod (p := p)) :=
@@ -4152,7 +4156,7 @@ lemma localDualPadicDenominatorPrimeSubquotientToResidue_injective
       have hyd : (p : ℤ_[p]) • yd = x := by
         apply e.injective
         rw [e.map_smul, e.apply_symm_apply]
-        ext i
+        funext i
         simpa [smul_eq_mul] using (hy i).symm
       refine ⟨yd.1, yd.2, ?_⟩
       change (p : ℤ_[p]) • yd.1 = x.1
@@ -4337,8 +4341,7 @@ lemma
       apply (Submodule.Quotient.mk_eq_zero _).mpr
       have hxmod : ∀ i, PadicInt.toZMod (e x i) = 0 := by
         intro i
-        have hi := congr_fun hzero i
-        simpa [D, Dsucc, e] using hi
+        exact congr_fun hzero i
       have hxdiv : ∀ i, (p : ℤ_[p]) ∣ e x i := by
         intro i
         have hi : e x i ∈ RingHom.ker (PadicInt.toZMod (p := p)) :=
@@ -4351,7 +4354,7 @@ lemma
       have hyd : (p : ℤ_[p]) • yd = x := by
         apply e.injective
         rw [e.map_smul, e.apply_symm_apply]
-        ext i
+        funext i
         simpa [smul_eq_mul] using (hy i).symm
       have hxsucc : x.1 ∈ Dsucc := by
         change x.1 ∈
@@ -4624,13 +4627,13 @@ lemma exists_integral_diagonalization_of_det_ne_zero
     LinearMap.codRestrict R f (fun x => ⟨x, rfl⟩)
   have hfR_inj : Function.Injective fR := by
     intro x y hxy
-    exact hf_inj (by simpa [fR] using congrArg Subtype.val hxy)
+    exact hf_inj (congrArg Subtype.val hxy)
   have hfR_surj : Function.Surjective fR := by
     intro y
     rcases y.property with ⟨x, hx⟩
     refine ⟨x, ?_⟩
     ext i
-    simpa [fR] using congr_fun hx i
+    exact congr_fun hx i
   let eR : (Fin n → ℤ) ≃ₗ[ℤ] R :=
     LinearEquiv.ofBijective fR ⟨hfR_inj, hfR_surj⟩
   let bD : Module.Basis (Fin n) ℤ (Fin n → ℤ) := bR.map eR.symm
@@ -4639,8 +4642,7 @@ lemma exists_integral_diagonalization_of_det_ne_zero
     have hcast : fR (bD j) = bR j := by
       change eR (eR.symm (bR j)) = bR j
       exact eR.apply_symm_apply (bR j)
-    have hval := congrArg Subtype.val hcast
-    simpa [fR, bD, hsnf j] using hval
+    exact (congrArg Subtype.val hcast).trans (hsnf j)
   have hmatrix :
       LinearMap.toMatrix bD bM f = Matrix.diagonal d := by
     ext i j
@@ -4652,10 +4654,10 @@ lemma exists_integral_diagonalization_of_det_ne_zero
     · simp [hij]
   let P : Matrix (Fin n) (Fin n) ℤ := bM.toMatrix bStd
   let Q : Matrix (Fin n) (Fin n) ℤ := bStd.toMatrix bD
-  haveI : Invertible P := by
+  have : Invertible P := by
     dsimp [P]
     exact Module.Basis.invertibleToMatrix bM bStd
-  haveI : Invertible Q := by
+  have : Invertible Q := by
     dsimp [Q]
     exact Module.Basis.invertibleToMatrix bStd bD
   refine ⟨P, Q, d, isUnit_of_invertible P, isUnit_of_invertible Q, ?_⟩
@@ -4747,13 +4749,13 @@ lemma localDualQuotientFamilyOfLE_fiber_card_eq_pow
     simpa [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hD_rank
   have hE_rank' : Module.finrank ℤ E = Module.finrank ℤ (Fin n → ℤ) := by
     simpa [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hE_rank
-  letI : Finite (localDualQuotientTarget D) :=
+  let : Finite (localDualQuotientTarget D) :=
     Submodule.finiteQuotientOfFreeOfRankEq (M := Fin n → ℤ) D hD_rank'
-  letI : Fintype (localDualQuotientTarget D) :=
+  let : Fintype (localDualQuotientTarget D) :=
     Fintype.ofFinite (localDualQuotientTarget D)
-  letI : Finite (localDualQuotientTarget E) :=
+  let : Finite (localDualQuotientTarget E) :=
     Submodule.finiteQuotientOfFreeOfRankEq (M := Fin n → ℤ) E hE_rank'
-  letI : Fintype (localDualQuotientTarget E) :=
+  let : Fintype (localDualQuotientTarget E) :=
     Fintype.ofFinite (localDualQuotientTarget E)
   calc
     Nat.card
@@ -4935,7 +4937,6 @@ lemma padicInt_toZModPow_eq_intCast_of_primePow_dvd_sub
   have hzero := RingHom.mem_ker.mp hker
   exact sub_eq_zero.mp (by simpa [map_sub] using hzero)
 
-set_option backward.isDefEq.respectTransparency false in
 lemma padic_quadForm_toZModPow_eq_of_forall_primePow_dvd_sub
     (L : PositiveDefiniteIntegralLattice n) (p k : ℕ) [Fact (Nat.Prime p)]
     (v : Fin n → ℤ_[p]) (x : Fin n → ℤ)
@@ -4949,6 +4950,7 @@ lemma padic_quadForm_toZModPow_eq_of_forall_primePow_dvd_sub
     intro i
     exact padicInt_toZModPow_eq_intCast_of_primePow_dvd_sub p k
       (v i) (x i) (hv i)
+  change _ = ((L.quadForm x : ℤ) : ZMod (p ^ k))
   simp [pairingMatrix_padic, quadForm_eq_dotProduct, dotProduct,
     Matrix.mulVec, hvi]
 
@@ -5099,7 +5101,6 @@ lemma padicSubmodule_map_symm_eq_of_map_eq
     (hDE : Submodule.map e.toLinearMap D = E) :
     Submodule.map e.symm.toLinearMap E = D := by
   rw [← hDE, ← Submodule.map_comp]
-  change Submodule.map (e.symm.toLinearMap.comp e.toLinearMap) D = D
   simp [Submodule.map_id]
 
 lemma padicQuotientTransportedBasisFamily_symm

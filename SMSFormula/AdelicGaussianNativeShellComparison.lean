@@ -67,9 +67,9 @@ local instance : BorelSpace (P.lowerSpace.nonisotropicLastQuadraticShell
 scalar remains exactly the scalar in its original definition. -/
 theorem anisotropicRationalAmbientShellMeasure_regular :
     (P.anisotropicRationalAmbientShellMeasure hx).Regular := by
-  letI := P.lowerSpace.fullAdelicNonisotropicLastShellMeasure_regular
+  let := P.lowerSpace.fullAdelicNonisotropicLastShellMeasure_regular
     (V.nativeRationalQuadraticForm x) hx
-  letI := Measure.Regular.map (μ := P.lowerSpace.fullAdelicNonisotropicLastShellMeasure
+  let := Measure.Regular.map (μ := P.lowerSpace.fullAdelicNonisotropicLastShellMeasure
     (V.nativeRationalQuadraticForm x) hx) (P.blockToAmbientShellHomeomorph hx RationalAdele)
   apply Measure.Regular.smul
   exact ENNReal.inv_ne_top.mpr (ENNReal.coe_ne_zero.mpr
@@ -78,7 +78,7 @@ theorem anisotropicRationalAmbientShellMeasure_regular :
 /-- Nonvanishing is forced by the coefficient-one bind to nonzero Haar. -/
 theorem anisotropicRationalAmbientShellMeasure_ne_zero :
     P.anisotropicRationalAmbientShellMeasure hx ≠ 0 := by
-  letI := V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
+  let := V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   intro hz
   have hbind := P.anisotropicRationalAmbientShellMeasure_bind_orbitFiberKernel_eq_horizontal hx
   rw [hz, Measure.bind_zero_left] at hbind
@@ -166,11 +166,11 @@ private theorem map_nativeAmbientShellMeasure_generalSpin
       (specialOrthogonalFiberHomeomorph L (algebraMap ℚ RationalAdele
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)) g.matrixGroup)
       (P.anisotropicRationalAmbientShellMeasure hx) = P.anisotropicRationalAmbientShellMeasure hx := by
-  letI : MeasurableSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x RationalAdele) := borel _
-  letI : BorelSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x RationalAdele) := ⟨rfl⟩
-  letI : MeasurableSpace (P.lowerSpace.nonisotropicLastQuadraticShell
+  let : MeasurableSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x RationalAdele) := borel _
+  let : BorelSpace (L.rationalQuadraticSpaceMatrix.anisotropicRationalAmbientShell x RationalAdele) := ⟨rfl⟩
+  let : MeasurableSpace (P.lowerSpace.nonisotropicLastQuadraticShell
       (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx RationalAdele) := borel _
-  letI : BorelSpace (P.lowerSpace.nonisotropicLastQuadraticShell
+  let : BorelSpace (P.lowerSpace.nonisotropicLastQuadraticShell
       (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx RationalAdele) := ⟨rfl⟩
   obtain ⟨g, rfl⟩ := (P.blockToAmbientFullAdelicGeneralSpinContinuousMulEquiv hx).surjective g
   let e := P.blockToAmbientShellHomeomorph hx RationalAdele
@@ -197,6 +197,7 @@ private theorem map_nativeAmbientShellMeasure_generalSpin
   rw [Measure.map_smul, Measure.map_map A.continuous.measurable e.continuous.measurable,
     heq, ← Measure.map_map e.continuous.measurable ht,
     P.lowerSpace.map_fullAdelicNonisotropicLastShellMeasure_translate]
+  exact A.continuous.measurable.aemeasurable
 
 /-- Native GSpin invariance reaches the literal analytic fiber, with the old
 horizontal scalar unchanged and with no selected lift. -/
@@ -298,9 +299,9 @@ theorem nativeShellMeasureOnValueFiber_orbit_pos_lt_top :
     let U := (fun g ↦ g • x₀) ''
       (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)
     0 < M U ∧ M U < ⊤ := by
-  letI := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
-  letI := secondCountableTopology_fiberActingGroup L
-  letI := sigmaCompactSpace_fiberActingGroup L
+  let := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
+  let := secondCountableTopology_fiberActingGroup L
+  let := sigmaCompactSpace_fiberActingGroup L
   exact SMSFormula.CompactOrbit.measure_pos_lt_top_of_compactOpen_subgroup
     (nativeShellMeasureOnValueFiber L P hx)
     (isTransitiveAction_nativeValueFiber L P hx) x₀ K hc ho
@@ -316,7 +317,7 @@ theorem gaussianFiberMeasure_eq_smul_nativeShellMeasure :
     let U := (fun g ↦ g • x₀) ''
       (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)
     σ = (σ U / M U) • M := by
-  letI := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
+  let := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
   exact gaussianFiberMeasure_eq_smul_of_transitive L hn hb _
     (nativeShellMeasureOnValueFiber L P hx) (nativeShellMeasureOnValueFiber_ne_zero L P hx)
     (isTransitiveAction_nativeValueFiber L P hx) x₀ K hc ho
@@ -327,7 +328,7 @@ theorem gaussianFiberMeasure_nativeShell_ratio_lt_top :
     let U := (fun g ↦ g • x₀) ''
       (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)
     gaussianFiberMeasure L hn hb a U / nativeShellMeasureOnValueFiber L P hx U < ⊤ := by
-  letI := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
+  let := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
   exact gaussianFiberMeasure_orbit_ratio_lt_top L hn hb _
     (nativeShellMeasureOnValueFiber L P hx) (nativeShellMeasureOnValueFiber_ne_zero L P hx)
     (isTransitiveAction_nativeValueFiber L P hx) x₀ K hc ho
@@ -359,7 +360,7 @@ theorem gaussianFiberMeasure_eq_nativeShellMeasure_of_orbit_mass_eq
     gaussianFiberMeasure L hn hb
         (algebraMap ℚ RationalAdele (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)) =
       nativeShellMeasureOnValueFiber L P hx := by
-  letI := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
+  let := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n)
   exact gaussianFiberMeasure_eq_of_orbit_mass_eq L hn hb _
     (nativeShellMeasureOnValueFiber L P hx) (nativeShellMeasureOnValueFiber_ne_zero L P hx)
     (isTransitiveAction_nativeValueFiber L P hx) x₀ K hc ho hmass

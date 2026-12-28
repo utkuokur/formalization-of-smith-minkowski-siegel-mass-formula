@@ -82,7 +82,7 @@ include hpos in
 theorem integrable_orbit [NeZero n] {F : (Fin n → ℝ) → ℝ} (hF : Continuous F) {C : ℝ} (hC : ∀ x, |F x| ≤ C) :
     Integrable (fun g : specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℝ)) ↦
       F ((g.1.1.1 : Matrix (Fin n) (Fin n) ℝ) *ᵥ x₀)) V.realInvariantDifferentialGroupMeasure := by
-  haveI := V.isFiniteMeasure_realInvariantDifferentialGroupMeasure hpos
+  have := V.isFiniteMeasure_realInvariantDifferentialGroupMeasure hpos
   refine (integrable_const C).mono' (hF.comp (V.continuous_orbitMap x₀)).aestronglyMeasurable ?_
   exact Filter.Eventually.of_forall fun g ↦ by simpa [Real.norm_eq_abs] using hC _
 
@@ -128,7 +128,7 @@ theorem realOrbitAverage_comp_mulVec
     (F : (Fin n → ℝ) → ℝ) :
     V.realOrbitAverage x₀ (fun x ↦ F ((h.1.1.1 : Matrix (Fin n) (Fin n) ℝ) *ᵥ x)) =
       V.realOrbitAverage x₀ F := by
-  haveI := V.realInvariantDifferentialGroupMeasure_isHaarMeasure
+  have := V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   unfold realOrbitAverage
   congr 1
   have hmul : ∀ g : specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℝ)),

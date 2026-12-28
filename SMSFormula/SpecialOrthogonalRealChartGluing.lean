@@ -14,6 +14,8 @@ normalization. Cover independence and left invariance require the local
 overlap restriction theorem recorded below; no Haar rescaling is used.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -70,21 +72,21 @@ theorem specialFormPreservingRealGroup_secondCountable
     SecondCountableTopology
       (specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ))) :=
   by
-    letI : SecondCountableTopology (Fin n → ℝ) :=
+    let : SecondCountableTopology (Fin n → ℝ) :=
       TopologicalSpace.instSecondCountableTopologyForallOfCountable
-    letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
+    let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
       TopologicalSpace.instSecondCountableTopologyForallOfCountable
-    letI : SecondCountableTopology
+    let : SecondCountableTopology
         (Matrix (Fin n) (Fin n) ℝ)ᵐᵒᵖ :=
       MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-    letI : SecondCountableTopology
+    let : SecondCountableTopology
         (Matrix (Fin n) (Fin n) ℝ ×
           (Matrix (Fin n) (Fin n) ℝ)ᵐᵒᵖ) :=
       inferInstance
-    letI : SecondCountableTopology
+    let : SecondCountableTopology
         (Matrix (Fin n) (Fin n) ℝ)ˣ :=
       Units.isEmbedding_embedProduct.secondCountableTopology
-    letI : SecondCountableTopology
+    let : SecondCountableTopology
         (formPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ))) :=
       TopologicalSpace.secondCountableTopology_induced _ _
         ((↑) : formPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ)) →
@@ -149,7 +151,7 @@ theorem iUnion_specialFormPreservingSmoothRealChartCoverCenter_source
     (⋃ k, specialFormPreservingSmoothRealCenteredChartSource F hF hdet
       (specialFormPreservingSmoothRealChartCoverCenter F hF hdet k)) =
       Set.univ := by
-  letI := specialFormPreservingRealGroup_secondCountable F
+  let := specialFormPreservingRealGroup_secondCountable F
   have hcover := Classical.choose_spec
     (eq_open_union_nat
       (specialFormPreservingSmoothRealCenteredChartSource F hF hdet)
@@ -264,7 +266,7 @@ theorem specialFormPreservingSmoothRealChartSourceDensityMeasure_sigmaFinite
     SigmaFinite
       (specialFormPreservingSmoothRealChartSourceDensityMeasure
         F hF hdet g) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (specialFormPreservingSmoothRealChartTargetDensityMeasure F hF hdet g) :=
     specialFormPreservingSmoothRealChartTargetDensityMeasure_sigmaFinite
       F hF hdet g
@@ -458,7 +460,6 @@ theorem specialFormPreservingSmoothRealChartCoverPieceMeasure_compl
     simp [specialFormPreservingSmoothRealChartCoverPieceWithinSource]
   rw [hset, measure_empty]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Each disjoint chart-piece contribution is sigma-finite. -/
 theorem specialFormPreservingSmoothRealChartCoverPieceMeasure_sigmaFinite
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0)
@@ -466,22 +467,22 @@ theorem specialFormPreservingSmoothRealChartCoverPieceMeasure_sigmaFinite
     SigmaFinite
       (specialFormPreservingSmoothRealChartCoverPieceMeasure
         F hF hdet k) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (specialFormPreservingSmoothRealChartSourceDensityMeasure F hF hdet
         (specialFormPreservingSmoothRealChartCoverCenter F hF hdet k)) :=
     specialFormPreservingSmoothRealChartSourceDensityMeasure_sigmaFinite
       F hF hdet _
-  letI : SigmaFinite
+  let hrestrict : SigmaFinite
       ((specialFormPreservingSmoothRealChartSourceDensityMeasure F hF hdet
         (specialFormPreservingSmoothRealChartCoverCenter F hF hdet k)).restrict
         (specialFormPreservingSmoothRealChartCoverPieceWithinSource
           F hF hdet k)) :=
     inferInstance
   rw [specialFormPreservingSmoothRealChartCoverPieceMeasure]
-  exact
+  exact @MeasurableEmbedding.sigmaFinite_map _ _ _ _ _ _
     (MeasurableEmbedding.subtype_coe
       (isOpen_specialFormPreservingSmoothRealCenteredChartSource F hF hdet
-        (specialFormPreservingSmoothRealChartCoverCenter F hF hdet k)).measurableSet).sigmaFinite_map
+        (specialFormPreservingSmoothRealChartCoverCenter F hF hdet k)).measurableSet) hrestrict
 
 /-- A measurable finite-measure exhaustion piece for the `k`-th disjoint
 chart contribution. -/
@@ -504,7 +505,7 @@ theorem measurableSet_specialFormPreservingSmoothRealChartCoverPieceFiniteSet
     MeasurableSet
       (specialFormPreservingSmoothRealChartCoverPieceFiniteSet
         F hF hdet k j) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (specialFormPreservingSmoothRealChartCoverPieceMeasure F hF hdet k) :=
     specialFormPreservingSmoothRealChartCoverPieceMeasure_sigmaFinite
       F hF hdet k
@@ -551,7 +552,7 @@ theorem specialFormPreservingSmoothRealDifferentialMeasure_finiteSet_lt_top
         (specialFormPreservingSmoothRealChartCoverPieceFiniteSet
           F hF hdet k j) <
       (∞ : ENNReal) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (specialFormPreservingSmoothRealChartCoverPieceMeasure F hF hdet k) :=
     specialFormPreservingSmoothRealChartCoverPieceMeasure_sigmaFinite
       F hF hdet k
@@ -586,7 +587,7 @@ theorem iUnion_specialFormPreservingSmoothRealChartCoverPieceFiniteSet
     rw [iUnion_specialFormPreservingSmoothRealChartCoverPiece F hF hdet]
     trivial
   rcases Set.mem_iUnion.mp hxcover with ⟨k, hxk⟩
-  letI : SigmaFinite
+  let : SigmaFinite
       (specialFormPreservingSmoothRealChartCoverPieceMeasure F hF hdet k) :=
     specialFormPreservingSmoothRealChartCoverPieceMeasure_sigmaFinite
       F hF hdet k
@@ -681,8 +682,8 @@ theorem preimage_specialFormPreservingSmoothRealChartTargetOverlapCoordinateImag
             F hF hdet g h z = x :=
       (specialFormPreservingSmoothRealChartSourceTargetHomeomorph
         F hF hdet g).injective hz
-    simpa [specialFormPreservingSmoothRealChartSourceOverlapWithinLeft, ← hzx]
-      using z.2.2
+    subst hzx
+    exact z.2.2
   · intro hx
     change
       specialFormPreservingSmoothRealChartSourceTargetHomeomorph

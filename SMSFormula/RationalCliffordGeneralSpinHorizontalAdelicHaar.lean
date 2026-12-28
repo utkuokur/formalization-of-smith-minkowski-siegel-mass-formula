@@ -54,22 +54,22 @@ def realFiniteCliffordGeneralSpinHorizontalGroupMeasure
 theorem realFiniteCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure V.realFiniteCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isLocallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SFinite
+  let : SFinite
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
     infer_instance
   unfold realFiniteCliffordGeneralSpinHorizontalGroupMeasure
@@ -105,7 +105,7 @@ theorem fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realFiniteCliffordGeneralSpinHorizontalGroupMeasure :=
     V.realFiniteCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   unfold fullAdelicCliffordGeneralSpinHorizontalGroupMeasure
@@ -119,7 +119,7 @@ instance fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isLocallyFinite
     (V : RationalQuadraticSpaceMatrix n) :
     IsLocallyFiniteMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   infer_instance

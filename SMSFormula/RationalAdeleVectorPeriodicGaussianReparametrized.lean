@@ -215,9 +215,7 @@ theorem tendsto_periodicShiftedMatrixGaussian_along
           weight (fun i ↦ (z i : ZMod m)) *
             shiftedMatrixGaussianSummand S
               ((scale x : ℂ) + (error x : ℂ) * Complex.I) 0 z
-  congr 1
-  apply tsum_congr
-  intro z
+  refine congrArg (fun t => _ * t) (tsum_congr fun z => ?_)
   calc
     weight (fun i ↦ (z i : ZMod m)) * quadraticOscillation S (error x) z *
         centeredMatrixGaussianSummand S (scale x) 0 z =

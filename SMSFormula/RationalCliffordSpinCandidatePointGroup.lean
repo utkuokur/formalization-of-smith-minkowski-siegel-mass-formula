@@ -397,16 +397,14 @@ def cliffordSpinCandidateCoordinateAlgHomMap
         f ((V.cliffordCoordinateBaseChangeBasis A).repr 1 u) =
             f (algebraMap ℚ A (V.cliffordCoordinateBasis.repr 1 u)) := by
           congr 1
-          simpa [cliffordCoordinateBaseChangeOfRational] using
-            V.cliffordCoordinateBaseChangeOfRational_repr A
-              (1 : CliffordAlgebra V.quadraticForm) u
+          exact V.cliffordCoordinateBaseChangeOfRational_repr A
+            (1 : CliffordAlgebra V.quadraticForm) u
         _ = algebraMap ℚ B (V.cliffordCoordinateBasis.repr 1 u) :=
           f.commutes _
         _ = (V.cliffordCoordinateBaseChangeBasis B).repr 1 u := by
           symm
-          simpa [cliffordCoordinateBaseChangeOfRational] using
-            V.cliffordCoordinateBaseChangeOfRational_repr B
-              (1 : CliffordAlgebra V.quadraticForm) u
+          exact V.cliffordCoordinateBaseChangeOfRational_repr B
+            (1 : CliffordAlgebra V.quadraticForm) u
     · apply Subtype.ext
       ext i j
       rw [V.cliffordSpinCandidatePointDataOfCoordinateAlgHom_matrix_apply,

@@ -41,7 +41,7 @@ namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
 section Affine
 
-open MeasureTheory SMSFormula.QuadraticPhaseDescent SMSFormula.FiniteQuadraticSum Matrix
+open MeasureTheory SMSFormula.QuadraticPhaseDescent SMSFormula.FiniteQuadraticSum _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -224,7 +224,7 @@ end Affine
 
 section Coset
 
-open MeasureTheory Matrix RationalQuadraticSpaceMatrix
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
@@ -232,7 +232,7 @@ variable {n : ℕ}
 
 local instance coordinateAddHaarMeasure_isAddLeftInvariant (e : ℕ) :
     Measure.IsAddLeftInvariant (rationalFiniteAdeleCoordinateAddHaarMeasure e) := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   refine ⟨fun z => ?_⟩
   change Measure.map (fun x => z + x)

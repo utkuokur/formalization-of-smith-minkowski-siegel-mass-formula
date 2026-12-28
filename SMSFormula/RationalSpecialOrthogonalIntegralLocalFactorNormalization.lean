@@ -232,7 +232,7 @@ theorem heightOnePadicSpecialOrthogonalIntegralVolume_lt_top
   let μ :=
     V.padicInvariantDifferentialGroupMeasure
       (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : IsFiniteMeasureOnCompacts μ :=
+  let : IsFiniteMeasureOnCompacts μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isFiniteOnCompacts
       (Rat.HeightOneSpectrum.primesEquiv v).1 n
       V.pairingMatrix V.form_symm V.form_det_ne_zero
@@ -249,7 +249,7 @@ theorem heightOnePadicSpecialOrthogonalIntegralVolume_pos
   let μ :=
     V.padicInvariantDifferentialGroupMeasure
       (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : Measure.IsOpenPosMeasure μ :=
+  let : Measure.IsOpenPosMeasure μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isOpenPosMeasure
       (Rat.HeightOneSpectrum.primesEquiv v).1 n
       V.pairingMatrix V.form_symm V.form_det_ne_zero
@@ -333,7 +333,7 @@ instance heightOnePadicSpecialOrthogonalIntegralMeasure_isMulLeftInvariant
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Measure.IsMulLeftInvariant
       (V.heightOnePadicSpecialOrthogonalIntegralMeasure v) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.padicInvariantDifferentialGroupMeasure
         (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     (V.padicInvariantDifferentialGroupMeasure_isHaarMeasure
@@ -362,7 +362,7 @@ theorem heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_univ
       1 := by
   rw [
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure,
-    Measure.smul_apply,
+    smul_apply,
     V.heightOnePadicSpecialOrthogonalIntegralMeasure_univ v]
   exact ENNReal.inv_mul_cancel
     (V.heightOnePadicSpecialOrthogonalIntegralVolume_ne_zero v)

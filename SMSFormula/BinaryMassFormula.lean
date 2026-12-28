@@ -18,7 +18,7 @@ theorem exists_pos_massLocalInverseProductTendsTo_and_ordinaryGenusMass_rank_two
     (K : PositiveDefiniteIntegralLattice 2) :
     ∃ P : ℝ, 0<P ∧ massLocalInverseProductTendsTo K P ∧
       ((ordinaryGenusMass K : ℚ) : ℝ)=archimedeanMassFactor 2*P := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact K.binaryMassFormula_iff_localNormImage_index_two.mpr
     K.binaryBadLocalNormImage_index_two
 

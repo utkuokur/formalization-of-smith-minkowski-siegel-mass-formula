@@ -196,7 +196,7 @@ theorem block_fullAdelicCliffordGeneralSpinHorizontalQuotientVolume_eq_smul
       (P.measurable_blockToAmbientGeneralSpinFullAdelicLeftQuotientHomeomorph hx)
       MeasurableSet.univ] at hmass
   simpa [CliffordGeneralSpinMeasurableWeilMeasureData.quotientVolumeENNReal,
-    Measure.smul_apply, Measure.nnreal_smul_coe_apply] using hmass
+    smul_apply, Measure.nnreal_smul_coe_apply] using! hmass
 
 end AnisotropicComplementPresentation
 end RationalQuadraticSpaceMatrix

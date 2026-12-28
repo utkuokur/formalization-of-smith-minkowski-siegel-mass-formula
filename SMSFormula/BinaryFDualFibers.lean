@@ -116,7 +116,7 @@ theorem binary_cleanFamily_mem_iff_raw (K : PositiveDefiniteIntegralLattice 2)
   · intro h x y hxy
     have hh := h (fun i=>(x i : ZMod (p^k)))
     rw [hv x y hxy] at hh
-    simpa only [K.binary_quadForm_intCast_over] using hh
+    simpa only [K.binary_quadForm_intCast_over] using! hh
 
 /-- Raw original polynomial matrices and clean quotient solution families
 are in exact bijection. Only the columns are reduced; no GL2 filter occurs. -/
@@ -128,7 +128,7 @@ def binaryRawMatricesEquivCleanFamilies (K : PositiveDefiniteIntegralLattice 2)
       Y∈localDualQuotientSolutionFamilies K p k (primePowCoordinateSubmodule p k)
         (primePowCoordinateSubmodule_rank p k)} where
   toFun U := ⟨localDualQuotientLiftFamily p k U.val,by
-    rw [K.binary_cleanFamily_mem_iff_raw,localDualQuotientFamilyMatrix_liftFamily]
+    rw [K.binary_cleanFamily_mem_iff_raw,localDualQuotientFamilyMatrix_liftFamily p k U.val]
     exact U.prop⟩
   invFun Y := ⟨localDualQuotientFamilyMatrix p k Y.val,
     (K.binary_cleanFamily_mem_iff_raw p k Y.val).mp Y.prop⟩
@@ -237,9 +237,10 @@ theorem binary_polarDeterminant_val_eq_content (K : PositiveDefiniteIntegralLatt
     norm_num
   have ha : K.polarDeterminant.natAbs=K.binaryContent^2*K.binaryPrimitiveDiscriminant.natAbs := by
     rw [he,Int.natAbs_neg,Int.natAbs_mul,Int.natAbs_pow,Int.natAbs_natCast]
-  rw [padicValInt,ha,padicValNat.mul (pow_ne_zero _ (ne_of_gt K.binaryContent_pos))
+  rw [padicValInt,ha,Nat.multiplicity_mul (pow_ne_zero _ (ne_of_gt K.binaryContent_pos))
     (Int.natAbs_ne_zero.mpr (ne_of_lt K.binaryPrimitiveDiscriminant_neg)),
-    padicValNat.pow _ (ne_of_gt K.binaryContent_pos)]
+    Nat.multiplicity_pow]
+  simp only [Nat.padicValNat_def]
 
 /-- The density's existing preferred depth is the content lift of the
 explicit stable primitive depth h+a+3. -/
@@ -283,8 +284,8 @@ theorem binary_dualCount_preferred_evaluated (K : PositiveDefiniteIntegralLattic
         (if p ∣ K.binaryOrderIndex then 1 else 1-
           (conductorPrimeSign (NumberField.discr
             (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) p : ℚ)/(p : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have hc : (p : ℚ)^(2*padicValInt p K.pairingDeterminant)*
       (localDualQuotientCount K p (localDensityHenselExponent K p) : ℚ)=
       (p : ℚ)^(4*padicValNat p K.binaryContent)*

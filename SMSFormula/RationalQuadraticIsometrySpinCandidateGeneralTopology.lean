@@ -22,8 +22,6 @@ open scoped Matrix
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 800000
 
 variable {r s : ℕ}
 variable (U : RationalQuadraticSpaceMatrix r)
@@ -71,7 +69,7 @@ private theorem continuous_conjugatedMatrixCoordinate
   intro k
   change Continuous (fun z ↦
     ∑ l, M z k l * E.symm (Pi.single j 1) l)
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro l _
   exact (hM k l).mul continuous_const
 
@@ -90,7 +88,7 @@ theorem continuous_rationalIsometryGeneralSpinIntrinsicPoint
     let v : Fin r → A := E.symm b
     have hcont : Continuous (fun z : U.CliffordGeneralSpinIntrinsicPoint A ↦
         E (Matrix.mulVec z.matrixPoint.1 v) i) := by
-      simpa only [v] using
+      exact
         (continuous_conjugatedMatrixCoordinate E
           (continuous_rationalIsometryBaseChangeIsometryEquiv U V e A)
           (fun z : U.CliffordGeneralSpinIntrinsicPoint A ↦ z.matrixPoint.1)
@@ -131,9 +129,9 @@ theorem continuous_rationalIsometryGeneralSpinIntrinsicPoint
         conv_lhs =>
           rw [← (U.cliffordCoordinateBaseChangeBasis A).sum_repr
             (z.cliffordUnit : U.cliffordCoordinateBaseChangeAlgebra A)]
-        simp only [map_sum, map_smul, Finsupp.coe_finset_sum,
+        simp only [map_sum, map_smul, Finsupp.coe_finsetSum,
           Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro t _
       exact (U.continuous_cliffordGeneralSpinCliffordCoordinate A t).mul
         continuous_const
@@ -316,15 +314,13 @@ def rationalIsometryGeneralSpinFullAdelicLeftQuotientHomeomorph :
   toEquiv := rationalIsometryGeneralSpinFullAdelicLeftQuotientEquiv U V e
   continuous_toFun := by
     apply Continuous.quotient_lift
-    simpa only [Function.comp_apply,
-      rationalIsometryGeneralSpinFullAdelicLeftQuotientEquiv_mk] using
+    exact
       V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.continuous.comp
         (rationalIsometryGeneralSpinContinuousMulEquiv
           U V e RationalAdele).continuous
   continuous_invFun := by
     apply Continuous.quotient_lift
-    simpa only [Function.comp_apply,
-      rationalIsometryGeneralSpinFullAdelicLeftQuotientEquiv_symm_mk] using
+    exact
       U.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.continuous.comp
         (rationalIsometryGeneralSpinContinuousMulEquiv
           U V e RationalAdele).symm.continuous
@@ -358,15 +354,13 @@ def rationalIsometrySpinCandidateFullAdelicLeftQuotientHomeomorph :
   toEquiv := rationalIsometrySpinCandidateFullAdelicLeftQuotientEquiv U V e
   continuous_toFun := by
     apply Continuous.quotient_lift
-    simpa only [Function.comp_apply,
-      rationalIsometrySpinCandidateFullAdelicLeftQuotientEquiv_mk] using
+    exact
       V.fullAdelicCliffordSpinCandidateLeftQuotientMap_isQuotientMap.continuous.comp
         (rationalIsometrySpinCandidateContinuousMulEquiv
           U V e RationalAdele).continuous
   continuous_invFun := by
     apply Continuous.quotient_lift
-    simpa only [Function.comp_apply,
-      rationalIsometrySpinCandidateFullAdelicLeftQuotientEquiv_symm_mk] using
+    exact
       U.fullAdelicCliffordSpinCandidateLeftQuotientMap_isQuotientMap.continuous.comp
         (rationalIsometrySpinCandidateContinuousMulEquiv
           U V e RationalAdele).symm.continuous

@@ -15,6 +15,8 @@ No orthogonal-group chart, integral group locus, finite cylinder, or raw
 normalization certificate is selected.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open PositiveDefiniteIntegralLattice MeasureTheory Matrix
@@ -32,14 +34,14 @@ local instance sourcePadicSkewAdjointIsTopologicalAddGroup
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (U.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance targetPadicSkewAdjointIsTopologicalAddGroup
     (p : ℕ) [Fact (Nat.Prime p)] :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance sourcePadicSkewAdjointMeasurableSpace
     (p : ℕ) [Fact (Nat.Prime p)] :
@@ -74,9 +76,9 @@ local instance sourcePadicSkewAdjointSecondCountableTopology
     SecondCountableTopology
       (skewAdjointMatricesLieSubalgebra
         (U.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule := by
-  letI : SecondCountableTopology (Fin r → ℚ_[p]) :=
+  let : SecondCountableTopology (Fin r → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin r) (Fin r) ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix (Fin r) (Fin r) ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact TopologicalSpace.secondCountableTopology_induced _ _
     ((↑) : (skewAdjointMatricesLieSubalgebra
@@ -206,7 +208,8 @@ theorem rationalIsometryPadicSkewAdjointSourceBasis_equivFun_apply
       (skewAdjointMatricesLieSubalgebra V.pairingMatrix)) →₀ ℚ_[p] => c i) hrepr
   change (b.reindex h).equivFun X i = b.equivFun X (h.symm i)
   simp only [Module.Basis.equivFun_apply]
-  simpa only [Finsupp.mapDomain_equiv_apply, Equiv.apply_symm_apply] using hcoord
+  rw [Finsupp.equivMapDomain_apply] at hcoord
+  exact hcoord
 
 /-- The auxiliary fixed-coordinate equivalence maps the normalized source
 unit-coordinate lattice exactly onto the target lattice. -/
@@ -255,7 +258,6 @@ theorem rationalIsometryPadicFixedCoordinateEquiv_image_coordinateLattice
     rw [← hcoord]
     exact hY' (h j)
 
-set_option synthInstance.maxHeartbeats 200000 in
 /-- Literal transport of the fixed-coordinate p-adic Haar by the normalized
 auxiliary equivalence. -/
 theorem map_rationalIsometryPadicFixedCoordinateMeasure
@@ -298,7 +300,6 @@ def rationalIsometryPadicSkewAdjointAutomorphism
   (rationalIsometryPadicFixedCoordinateEquiv U V e p).symm.trans
     (rationalIsometryPadicSkewAdjointContinuousLinearEquiv U V e p)
 
-set_option maxRecDepth 2048 in
 /-- The residual target automorphism has determinant equal to the p-adic image
 of the canonical rational tangent modulus. -/
 theorem rationalIsometryPadicSkewAdjointAutomorphism_det
@@ -318,6 +319,7 @@ theorem rationalIsometryPadicSkewAdjointAutomorphism_det
     have hb : h.symm (b i) = c i := by
       apply h.injective
       rw [h.apply_symm_apply]
+      simp only [b, c, h]
       exact (rationalIsometryPadicFixedCoordinateEquiv_apply_sourceBasis
         U V e p i).symm
     exact congrArg
@@ -326,10 +328,11 @@ theorem rationalIsometryPadicSkewAdjointAutomorphism_det
     LinearMap.det A.toLinearMap = b.det (fun i => A (b i)) := by
       symm
       have hcomp := Module.Basis.det_comp b A.toLinearMap b
-      simpa only [Module.Basis.det_self, mul_one] using hcomp
+      rw [Module.Basis.det_self, mul_one] at hcomp
+      exact hcomp
     _ = b.det (c.map
         (rationalIsometryPadicSkewAdjointLinearEquiv U V e p)) := by
-      congr 1
+      refine congrArg b.det ?_
       funext i
       rw [Module.Basis.map_apply]
       exact hA i
@@ -337,7 +340,6 @@ theorem rationalIsometryPadicSkewAdjointAutomorphism_det
         (rationalIsometrySkewAdjointDetScalar U V e) :=
       rationalIsometryPadicSkewAdjointDet_apply U V e p
 
-set_option maxRecDepth 2048 in
 /-- The arbitrary-isometry p-adic tangent map transports the fixed coordinate
 Haar by the reciprocal norm of the canonical rational tangent modulus. -/
 theorem map_rationalIsometryPadicSkewAdjointCoordinateMeasure

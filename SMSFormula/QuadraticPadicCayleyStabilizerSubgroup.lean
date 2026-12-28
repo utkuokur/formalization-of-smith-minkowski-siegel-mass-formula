@@ -13,6 +13,8 @@ profinite van Dantzig lemma), so when the base point is `1` every such image
 contains a compact open subgroup, and the local stabilizer volume identity has
 non-vacuous instances. No chart, section, baseline or Haar normalization is
 chosen; the subgroup is obtained by existence, not selected. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -26,8 +28,8 @@ theorem IsTopologicalGroup.exists_isCompact_isOpen_subgroup_subset {G T : Type*}
     (f : G → T) (hf : Continuous f) (hfi : Function.Injective f) (C : Subgroup G)
     (hCc : IsCompact (C : Set G)) (hCo : IsOpen (C : Set G)) {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
     ∃ K : Subgroup G, IsCompact (K : Set G) ∧ IsOpen (K : Set G) ∧ (K : Set G) ⊆ U := by
-  haveI : CompactSpace C := isCompact_iff_compactSpace.mp hCc
-  haveI : TotallyDisconnectedSpace C := by
+  have : CompactSpace C := isCompact_iff_compactSpace.mp hCc
+  have : TotallyDisconnectedSpace C := by
     rw [totallyDisconnectedSpace_iff]
     exact isTotallyDisconnected_of_image (hf.comp continuous_subtype_val).continuousOn
       (hfi.comp Subtype.val_injective) (isTotallyDisconnected_of_totallyDisconnectedSpace _)
@@ -53,13 +55,13 @@ variable (a : ℚ) (ha : a ≠ 0)
 local instance stabilizerLowerSkewIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance stabilizerHigherSkewIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         ((W.nonisotropicLastExtension a ha).specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance stabilizerLowerSkewIsUniformAddGroup :
     IsUniformAddGroup
@@ -101,13 +103,13 @@ theorem exists_isCompact_isOpen_subgroup_subset_of_mem_nhds_one
     ∃ K : Subgroup (specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))),
       IsCompact (K : Set (specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p])))) ∧ IsOpen (K : Set (specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p])))) ∧
         (K : Set (specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p])))) ⊆ U := by
-  haveI : IsTopologicalGroup
+  have : IsTopologicalGroup
       (formPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
-    Topology.IsInducing.subtypeVal.topologicalGroup
+    Topology.IsInducing.subtypeVal.isTopologicalGroup
       (formPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).subtype
   have hgroup : IsTopologicalGroup
       (specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
-    Topology.IsInducing.subtypeVal.topologicalGroup
+    Topology.IsInducing.subtypeVal.isTopologicalGroup
       (specialFormPreservingMatrixSubgroup (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).subtype
   have hc : Continuous (fun g : specialFormPreservingMatrixSubgroup
       (V.pairingMatrix.map (algebraMap ℚ ℚ_[p])) ↦ (g.1.1.1 : Matrix (Fin n) (Fin n) ℚ_[p])) :=
@@ -162,7 +164,6 @@ theorem lastCayleyHigherChart_eq_one_of_eq_zero
   rw [hX0]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 include hSs hSO hY hproduct hs hv in
 /-- The Cayley image of every exact rectangle is a neighbourhood of the
 base point `Cayley(X)` in the higher group. -/
@@ -176,12 +177,12 @@ theorem lastCayleyProduct_image_mem_nhds {r : ℝ} (hr : 0 < r) :
       𝓝 ((skewAdjointPadicCayleyTranslatedHomeomorph
         (W.nonisotropicLastExtension a ha).pairingMatrix p
         (W.nonisotropicLastExtension a ha).form_det_ne_zero 1 ⟨X, hX⟩).1) := by
-  haveI : CompleteSpace
+  have := FiniteDimensional.proper ℚ_[p]
       (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) ×
-        (Fin n → ℚ_[p])) := FiniteDimensional.complete ℚ_[p] _
-  haveI : CompleteSpace (skewAdjointMatricesLieSubalgebra
+        (Fin n → ℚ_[p]))
+  have : CompleteSpace (skewAdjointMatricesLieSubalgebra
       ((W.nonisotropicLastExtension a ha).specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-    FiniteDimensional.complete ℚ_[p] _
+    FiniteDimensional.completeSpace ℚ_[p] _
   set eE := W.lastCayleyProductSourceCoordinates p with heE
   obtain ⟨e, -, he, heX, -, -⟩ := W.lastCayleyProduct_exists_localInverse a ha p S dS z hSs hSO Y hY
     X hX hproduct v hs hv
@@ -192,8 +193,8 @@ theorem lastCayleyProduct_image_mem_nhds {r : ℝ} (hr : 0 < r) :
       (W.specialOrthogonalMappedFormMatrix ℚ_[p]) × (Fin n → ℚ_[p])) :=
     eE.continuous.continuousAt.preimage_mem_nhds (closedBall_mem_nhds _ hr)
   have hFV : W.lastCayleyProductFrameValue a ha p S z v '' (eE ⁻¹' closedBall (eE (Y,0)) r) ∈ 𝓝 X := by
-    rw [← hbase, ← hf.map_nhds_eq_of_equiv]
-    exact image_mem_map hR
+    rw [← hbase]
+    exact hf.map_nhds_eq_of_equiv.ge (image_mem_map hR)
   have hsrc : Subtype.val ⁻¹' (W.lastCayleyProductFrameValue a ha p S z v ''
       (eE ⁻¹' closedBall (eE (Y,0)) r)) ∈
       𝓝 (⟨X, hX⟩ : skewAdjointPadicCayleySource (W.nonisotropicLastExtension a ha).pairingMatrix p) :=

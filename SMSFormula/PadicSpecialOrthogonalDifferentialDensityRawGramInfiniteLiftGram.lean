@@ -34,7 +34,8 @@ theorem LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.map_toZModPow_padicL
       (L.polarGramMatrix_padic p).map (PadicInt.toZModPow (k + r)) =
         matrixMod L.polarGramMatrix (primePowModulus p (k + r)) := by
     ext i j
-    simp [polarGramMatrix_padic, matrixMod, primePowModulus] <;> rfl
+    simp [polarGramMatrix_padic, matrixMod, primePowModulus]
+    rfl
   have hraw :=
     (mem_gramCongruenceSolutionMatrices_iff).1 (C.value r).2
   rw [Matrix.map_mul, Matrix.map_mul, Matrix.transpose_map, hX, hG]
@@ -48,7 +49,7 @@ theorem LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain.padicLimit_preserves
     (C : L.LocalPadicSpecialOrthogonalRawGramInfiniteLiftChain p k X) :
     C.padicLimit.transpose * L.polarGramMatrix_padic p * C.padicLimit =
       L.polarGramMatrix_padic p := by
-  ext i j
+  refine Matrix.ext fun i j => ?_
   apply PadicInt.ext_of_toZModPow.mp
   intro m
   have hdeep := C.map_toZModPow_padicLimit_preserves_gram m

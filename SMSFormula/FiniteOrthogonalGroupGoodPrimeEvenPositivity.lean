@@ -18,7 +18,7 @@ Dirichlet character is the complex embedding of a real number. -/
 lemma goodPrimeEvenDirichletCharacter_apply_exists_ofReal
     (L : PositiveDefiniteIntegralLattice n) (s m : ℕ) (hn : n = 2 * s) :
     ∃ r : ℝ, goodPrimeEvenDirichletCharacter L s m = (r : ℂ) := by
-  rw [goodPrimeEvenDirichletCharacter, dif_pos hn]
+  rw [goodPrimeEvenDirichletCharacter, dite_eq_left hn]
   let q := goodPrimeEvenDirichletModulus L s
   by_cases hm : IsUnit (m : ZMod q)
   · let u : (ZMod q)ˣ := hm.unit
@@ -68,7 +68,6 @@ lemma goodPrimeEvenDirichletEulerFactor_exists_pos_real
     dsimp [a]
     rw [Complex.ofReal_cpow]
     · congr 1
-      norm_num
     · positivity
   rw [hc, ← hpow]
   norm_cast
@@ -119,7 +118,7 @@ lemma goodPrimeEvenDirichletLSeries_exists_pos_real
     (1 - χ p * (p : ℂ) ^ (-z))⁻¹
   have hprod' : Filter.Tendsto F Filter.atTop
       (nhds (LSeries (fun m : ℕ => (χ m : ℂ)) z)) := by
-    simpa [F, χ, z] using hprod
+    exact hprod
   have hre := Complex.continuous_re.tendsto _ |>.comp hprod'
   have hre_nonneg :
       0 ≤ (LSeries (fun m : ℕ => (χ m : ℂ)) z).re := by

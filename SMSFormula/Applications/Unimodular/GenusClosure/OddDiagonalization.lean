@@ -16,7 +16,7 @@ theorem oddDiagonalizes_line_sum_by_card : ∀ rank : ℕ,
     ∀ value : R8, IsUnit value → OddDiagonalizes (sumBlockMatrix (unitLine value) tail) := by
   intro rank
   induction rank using Nat.strong_induction_on with
-  | h rank ih =>
+  | ind rank ih =>
     intro β _ _ hcard tail hsymm hdet value hvalue
     classical
     by_cases hodd : ∃ pivot, IsUnit (tail pivot pivot)
@@ -41,7 +41,7 @@ theorem oddDiagonalizes_line_sum_by_card : ∀ rank : ℕ,
         simpa only [not_exists] using hodd
       cases isEmpty_or_nonempty β with
       | inl hempty =>
-        letI := hempty
+        let := hempty
         have heq : sumBlockMatrix (unitLine value) tail =
             Matrix.diagonal (Sum.elim (fun _ : Fin 1 => value) (fun index : β => isEmptyElim index)) := by
           ext row col
@@ -57,7 +57,7 @@ theorem oddDiagonalizes_line_sum_by_card : ∀ rank : ℕ,
         · exact hvalue
         · exact isEmptyElim index
       | inr hnonempty =>
-        letI := hnonempty
+        let := hnonempty
         obtain ⟨pivot⟩ := hnonempty
         obtain ⟨partner, hpartner, hcross⟩ :=
           exists_unit_offdiag_of_det_isUnit tail hdet heven pivot

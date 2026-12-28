@@ -11,6 +11,8 @@ fiber.  The equivalence between predecessor fibers and
 doubling fibers then gives the uniform cardinal `2^d`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

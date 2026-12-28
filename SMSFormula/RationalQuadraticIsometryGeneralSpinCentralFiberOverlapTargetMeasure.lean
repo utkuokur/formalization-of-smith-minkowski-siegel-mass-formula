@@ -167,14 +167,16 @@ theorem map_transportedRealCentralFiberTargetOverlapHaarMeasure_eq_smul
     P.transportedRealCentralFiberOverlapHaarMeasure_eq_smul hx]
   rw [Measure.map_smul
     (P.blockToAmbientRealGeneralSpinHorizontalHaarScalar hx)
-    (P.ambientRealCentralFiberOverlapHaarMeasure hx)
-    (P.transportedRealCentralFiberSourceOverlapHomeomorphTarget hx)]
+    (μ := P.ambientRealCentralFiberOverlapHaarMeasure hx)
+    (f := P.transportedRealCentralFiberSourceOverlapHomeomorphTarget hx)
+    (P.transportedRealCentralFiberSourceOverlapHomeomorphTarget hx).measurable.aemeasurable]
   rw [Measure.map_smul
     (P.blockToAmbientRealGeneralSpinHorizontalHaarScalar hx)
-    (Measure.map
+    (μ := Measure.map
       (P.transportedRealCentralFiberSourceOverlapHomeomorphTarget hx)
       (P.ambientRealCentralFiberOverlapHaarMeasure hx))
-    (P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph hx)]
+    (f := P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph hx)
+    (P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph hx).measurable.aemeasurable]
   rw [Measure.map_map
     (P.transportedAmbientRealCentralFiberTargetOverlapHomeomorph hx).measurable
     (P.transportedRealCentralFiberSourceOverlapHomeomorphTarget hx).measurable]

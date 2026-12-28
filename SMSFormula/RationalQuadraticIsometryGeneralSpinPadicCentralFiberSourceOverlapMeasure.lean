@@ -211,7 +211,7 @@ theorem transportedPadicCentralFiberSourceOverlapProductMeasure_eq_smul
     _ = q • Measure.map b ν := by
       rw [P.map_ambientPadicCentralFiberSourceOverlapProductMeasure p hx]
     _ = Measure.map b (q • ν) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ b.measurable.aemeasurable]
 
 end AnisotropicComplementPresentation
 end RationalQuadraticSpaceMatrix

@@ -61,7 +61,7 @@ theorem card_mul_measure_restrictedQuadraticCongruence (μ : Measure (Fin N → 
           (fun i ↦ ZMod.castHom (pow_dvd_pow p hek) (ZMod (p ^ e)) (r i)) ∈ R) : Finset _) :
         Set _) := by
     ext x
-    simp only [mem_setOf_eq, mem_preimage, Finset.coe_filter, Finset.mem_univ, true_and]
+    simp only [mem_ofPred_eq, mem_preimage, Finset.coe_filter, Finset.mem_univ, true_and]
     rw [castHom_vectorReduction hek x]
     rw [← toZModPow_eq_zero_iff, map_sub, sub_eq_zero, RingHom.map_dotProduct]
     have hmv : (toZModPow k) ∘ (F *ᵥ x) = F.map (toZModPow k) *ᵥ ((toZModPow k) ∘ x) := by
@@ -116,23 +116,23 @@ theorem card_mul_measure_restrictedIntegralPoints_closedBall
     (R : Set (Fin N → ZMod (p ^ e))) [DecidablePred (· ∈ R)] :
     ((p ^ k) ^ N : ℝ≥0∞) *
         ν (restrictedIntegralVectors e R ∩
-          (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' ⁻¹'
+          (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' ⁻¹'
             closedBall (a : ℚ_[p]) ((p : ℝ) ^ (-(k : ℤ)))) =
       (Finset.univ.filter (fun r : Fin N → ZMod (p ^ k) ↦
         r ⬝ᵥ (F.map (toZModPow k)) *ᵥ r = toZModPow k a ∧
           (fun i ↦ ZMod.castHom (pow_dvd_pow p hek) (ZMod (p ^ e)) (r i)) ∈ R)).card *
         ν (closedBall 0 1) := by
-  haveI := isAddLeftInvariant_comap_vectorInclusion (p := p) (N := N) ν
+  have := isAddLeftInvariant_comap_vectorInclusion (p := p) (N := N) ν
   have hemb := measurableEmbedding_vectorInclusion (p := p) (N := N)
   have h := card_mul_measure_restrictedQuadraticCongruence
     (Measure.comap (vectorInclusion (p := p) (N := N)) ν) F a hek R
   rw [comap_vectorInclusion_univ, hemb.comap_apply] at h
   convert h using 3
   have hval : ∀ x : Fin N → ℤ_[p],
-      (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (vectorInclusion x) =
+      (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (vectorInclusion x) =
         ((x ⬝ᵥ F *ᵥ x : ℤ_[p]) : ℚ_[p]) := by
     intro x
-    simp only [Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+    simp only [Matrix.toQuadraticForm', Matrix.toQuadraticForm',
       LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply']
     rw [show ((x ⬝ᵥ F *ᵥ x : ℤ_[p]) : ℚ_[p]) =
       (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p]) (x ⬝ᵥ F *ᵥ x) from rfl, RingHom.map_dotProduct]
@@ -141,17 +141,17 @@ theorem card_mul_measure_restrictedIntegralPoints_closedBall
     exact (RingHom.map_mulVec _ _ _ i).symm
   ext v
   simp only [restrictedIntegralVectors, mem_inter_iff, mem_image, mem_preimage, mem_closedBall,
-    dist_eq_norm, mem_setOf_eq]
+    dist_eq_norm, mem_ofPred_eq]
   constructor
   · rintro ⟨⟨x, hxR, rfl⟩, hQ⟩
     refine ⟨x, ⟨?_, hxR⟩, rfl⟩
     rw [hval] at hQ
-    rw [← PadicInt.padic_norm_e_of_padicInt]
+    rw [← PadicInt.norm_coe]
     simpa using hQ
   · rintro ⟨x, ⟨hx, hxR⟩, rfl⟩
     refine ⟨⟨x, hxR, rfl⟩, ?_⟩
     rw [hval]
-    rw [← PadicInt.padic_norm_e_of_padicInt] at hx
+    rw [← PadicInt.norm_coe] at hx
     simpa using hx
 
 omit [ν.IsAddHaarMeasure] in
@@ -160,17 +160,17 @@ Haars, for all large `k ≥ e`,
 `p^{kN} · glue_a(T_R) · ν_s(closedBall a p^{-k}) = #R_k(restricted) · ν(ℤ_p^N)`. -/
 theorem exists_card_eq_restrictedLocalDensity (F : Matrix (Fin N) (Fin N) ℤ_[p]) (a : ℤ_[p])
     (ha : (a : ℚ_[p]) ≠ 0) (point : ℕ → Fin N → ℚ_[p])
-    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin N → ℚ_[p])) [νv.IsAddHaarMeasure]
-    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' v ≠ 0} ⊆
-      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' v ≠ 0} ⊆
+      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
         p point hpoint i)
     (e : ℕ) (R : Set (Fin N → ZMod (p ^ e))) [DecidablePred (· ∈ R)] :
     ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ hek : e ≤ k,
       ((p ^ k) ^ N : ℝ≥0∞) *
-          (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+          (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
               p point hpoint tH νs νv (a : ℚ_[p]) (Subtype.val ⁻¹' restrictedIntegralVectors e R) *
             νs (closedBall (a : ℚ_[p]) ((p : ℝ) ^ (-(k : ℤ))))) =
         (Finset.univ.filter (fun r : Fin N → ZMod (p ^ k) ↦
@@ -178,7 +178,7 @@ theorem exists_card_eq_restrictedLocalDensity (F : Matrix (Fin N) (Fin N) ℤ_[p
             (fun i ↦ ZMod.castHom (pow_dvd_pow p hek) (ZMod (p ^ e)) (r i)) ∈ R)).card *
           νv (closedBall 0 1) := by
   obtain ⟨B₀, hB₀o, haB₀, hB₀⟩ :=
-    ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').exists_isOpen_padicSquareBranchAtlasGlue_compactOpen_mul
+    ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').exists_isOpen_padicSquareBranchAtlasGlue_compactOpen_mul
       p point hpoint tH νs νv hcover (a : ℚ_[p]) ha (isCompact_restrictedIntegralVectors e R)
       (isOpen_restrictedIntegralVectors e R)
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hB₀o _ haB₀
@@ -197,23 +197,23 @@ omit [ν.IsAddHaarMeasure] in
 `#R_k(restricted) · glue_a(ℤ_p^N) = #R_k(full) · glue_a(T_R)`. -/
 theorem exists_card_restricted_mul_glue_eq (F : Matrix (Fin N) (Fin N) ℤ_[p]) (a : ℤ_[p])
     (ha : (a : ℚ_[p]) ≠ 0) (point : ℕ → Fin N → ℚ_[p])
-    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin N → ℚ_[p])) [νv.IsAddHaarMeasure]
-    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' v ≠ 0} ⊆
-      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' v ≠ 0} ⊆
+      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
         p point hpoint i)
     (e : ℕ) (R : Set (Fin N → ZMod (p ^ e))) [DecidablePred (· ∈ R)] :
     ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ hek : e ≤ k,
       ((Finset.univ.filter (fun r : Fin N → ZMod (p ^ k) ↦
           r ⬝ᵥ (F.map (toZModPow k)) *ᵥ r = toZModPow k a ∧
             (fun i ↦ ZMod.castHom (pow_dvd_pow p hek) (ZMod (p ^ e)) (r i)) ∈ R)).card : ℝ≥0∞) *
-          ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+          ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (a : ℚ_[p]) {x | ‖x.1‖ ≤ 1} =
         ((Finset.univ.filter (fun r : Fin N → ZMod (p ^ k) ↦
           r ⬝ᵥ (F.map (toZModPow k)) *ᵥ r = toZModPow k a)).card : ℝ≥0∞) *
-          ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+          ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (a : ℚ_[p]) (Subtype.val ⁻¹' restrictedIntegralVectors e R) := by
   obtain ⟨k₁, hk₁⟩ := exists_card_eq_localDensity F a ha point hpoint tH νs νv hcover
   obtain ⟨k₂, hk₂⟩ := exists_card_eq_restrictedLocalDensity F a ha point hpoint tH νs νv
@@ -222,9 +222,9 @@ theorem exists_card_restricted_mul_glue_eq (F : Matrix (Fin N) (Fin N) ℤ_[p]) 
   have hA := hk₁ k (le_of_max_le_left hk)
   have hB := hk₂ k (le_of_max_le_right hk) hek
   set P : ℝ≥0∞ := ((p ^ k) ^ N : ℝ≥0∞)
-  set gF := ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+  set gF := ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
     p point hpoint tH νs νv (a : ℚ_[p]) {x | ‖x.1‖ ≤ 1}
-  set gR := ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+  set gR := ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
     p point hpoint tH νs νv (a : ℚ_[p]) (Subtype.val ⁻¹' restrictedIntegralVectors e R)
   set Bk := νs (closedBall (a : ℚ_[p]) ((p : ℝ) ^ (-(k : ℤ))))
   set C := νv (closedBall 0 1)

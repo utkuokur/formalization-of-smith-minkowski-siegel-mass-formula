@@ -33,8 +33,6 @@ candidate cover is inferred here.
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 open CategoryTheory AlgebraicGeometry
 
@@ -206,7 +204,7 @@ theorem cliffordSpinCandidateToNegOneInvariantQuotient_finite_fppf :
 
 instance negOneInvariantQuotientToSpecialOrthogonalSurjective :
     Surjective V.negOneInvariantQuotientToSpecialOrthogonalSchemeHom := by
-  haveI : Surjective
+  have : Surjective
       (V.cliffordSpinCandidateToNegOneInvariantQuotientSchemeHom ≫
         V.negOneInvariantQuotientToSpecialOrthogonalSchemeHom) := by
     rw [V.cliffordSpinCandidateToNegOneInvariantQuotient_comp_comparison]

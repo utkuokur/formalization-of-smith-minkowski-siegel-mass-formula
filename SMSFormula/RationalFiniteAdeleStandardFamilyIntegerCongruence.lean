@@ -34,7 +34,6 @@ def integerToIntegralFiniteAdeleVector (n : ℕ) (m : Fin n → ℤ) :
     Fin n → IntegralFiniteAdele :=
   fun i => integerToIntegralFiniteAdele (m i)
 
-@[simp]
 theorem integerToIntegralFiniteAdeleVector_coe (n : ℕ) (m : Fin n → ℤ) :
     (fun i => ((integerToIntegralFiniteAdeleVector n m i : IntegralFiniteAdele) :
       RationalFiniteAdele)) =
@@ -169,8 +168,8 @@ theorem standardCosetIndicator_integerDiagonal_eq {N : ℕ} (hN : N ≠ 0)
       integerCongruenceIndicator n N m' m := by
   unfold integerCongruenceIndicator
   by_cases hdvd : ∀ i, (N : ℤ) ∣ (m i - m' i)
-  · rw [standardCosetIndicator_integerDiagonal_of_dvd hN m m' hdvd, if_pos hdvd]
-  · rw [standardCosetIndicator_integerDiagonal_of_not_dvd hN m m' hdvd, if_neg hdvd]
+  · rw [standardCosetIndicator_integerDiagonal_of_dvd hN m m' hdvd, ite_eq_left hdvd]
+  · rw [standardCosetIndicator_integerDiagonal_of_not_dvd hN m m' hdvd, ite_eq_right hdvd]
 
 /-- The rational-diagonal sum against a coset indicator is the literal integer
 congruence-class sum.  This removes the last adelic ingredient: what remains for

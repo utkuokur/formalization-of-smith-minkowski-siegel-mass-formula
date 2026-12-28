@@ -90,7 +90,7 @@ theorem quotientVolumeENNReal_smul
       (c : ℝ≥0∞) * D.quotientVolumeENNReal := by
   change (c • D.quotientMeasure) Set.univ =
     (c : ℝ≥0∞) * D.quotientMeasure Set.univ
-  rw [Measure.smul_apply, Measure.nnreal_smul_coe_apply]
+  rw [smul_apply, Measure.nnreal_smul_coe_apply]
 
 end CliffordGeneralSpinMeasurableWeilMeasureData
 
@@ -126,7 +126,7 @@ theorem CliffordGeneralSpinMeasurableWeilMeasureData.quotientMeasure_eq_fundamen
         V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup
         D.adelicMeasure
         V.fullAdelicCliffordGeneralSpinMeasurableFundamentalDomain := by
-  letI : Countable
+  let : Countable
       V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   exact
@@ -158,7 +158,9 @@ theorem CliffordGeneralSpinMeasurableWeilMeasureData.quotientMeasure_eq_smul_ref
           V.fullAdelicCliffordGeneralSpinReferenceHaarMeasure
           V.fullAdelicCliffordGeneralSpinMeasurableFundamentalDomain
   simp only [leftQuotientFundamentalDomainMeasure_eq_map_restrict,
-    Measure.restrict_smul, Measure.map_smul]
+    Measure.restrict_smul]
+  exact Measure.map_smul c
+    V.fullAdelicCliffordGeneralSpinLeftQuotientMap_measurable.aemeasurable
 
 /-- The corresponding total quotient volume has the same forced scalar. -/
 theorem CliffordGeneralSpinMeasurableWeilMeasureData.quotientVolumeENNReal_eq_smul_reference_of_adelicMeasure_eq
@@ -174,6 +176,6 @@ theorem CliffordGeneralSpinMeasurableWeilMeasureData.quotientVolumeENNReal_eq_sm
       V.fullAdelicCliffordGeneralSpinReferenceHaarMeasurableWeilData.quotientMeasure
         Set.univ
   rw [D.quotientMeasure_eq_smul_reference_of_adelicMeasure_eq V c hD,
-    Measure.smul_apply, Measure.nnreal_smul_coe_apply]
+    smul_apply, Measure.nnreal_smul_coe_apply]
 
 end RationalQuadraticSpaceMatrix

@@ -70,7 +70,7 @@ theorem lintegral_padicUnitSquareScalarSource_additiveJacobian_arbitrary
   exact lintegral_withDensity_eq_lintegral_mul_non_measurable
     (haar.restrict (padicUnitSquareScalarSource prime))
     (f := fun scalar : ℚ_[prime] ↦ (‖2 * coefficient * scalar‖₊ : ℝ≥0∞))
-    (continuous_const.mul continuous_id).nnnorm.measurable.coe_nnreal_ennreal
+    (continuous_const.mul continuous_id).nnNorm.measurable.coe_nnreal_ennreal
     (Filter.Eventually.of_forall fun _ ↦ ENNReal.coe_lt_top)
     (fun scalar ↦ test (forward scalar))
 
@@ -89,7 +89,7 @@ theorem padicUnitSquareScalarInverse_sq {scalar : ℚ_[prime]}
     (hscalar : scalar ∈ padicUnitSquareScalarSource prime) :
     padicUnitSquareScalarInverse prime (scalar ^ 2) = scalar := by
   obtain ⟨unit, hunit, rfl⟩ := hscalar
-  rw [padicUnitSquareScalarInverse, dif_pos (pow_ne_zero 2 unit.ne_zero)]
+  rw [padicUnitSquareScalarInverse, dite_eq_left (pow_ne_zero 2 unit.ne_zero)]
   have hinput : Units.mk0 ((unit : ℚ_[prime]) ^ 2) (pow_ne_zero 2 unit.ne_zero) =
       unitSquareIdentityChart ℚ_[prime] unit := by
     apply Units.ext
@@ -101,7 +101,7 @@ theorem padicUnitSquareScalarInverse_mem_and_sq {value : ℚ_[prime]}
     padicUnitSquareScalarInverse prime value ∈ padicUnitSquareScalarSource prime ∧
       padicUnitSquareScalarInverse prime value ^ 2 = value := by
   obtain ⟨unit, hunit, rfl⟩ := hvalue
-  rw [padicUnitSquareScalarInverse, dif_pos unit.ne_zero]
+  rw [padicUnitSquareScalarInverse, dite_eq_left unit.ne_zero]
   have hinput : Units.mk0 (unit : ℚ_[prime]) unit.ne_zero = unit := Units.ext rfl
   rw [hinput]
   constructor
@@ -133,7 +133,7 @@ theorem lintegral_padicUnitSquareScalarSource_substitution
   dsimp only
   rw [padicUnitSquareScalarInverse_affine_square prime offset coefficient hcoefficient hscalar]
   have hnonzero : (‖2 * coefficient * scalar‖₊ : ℝ≥0∞) ≠ 0 :=
-    ENNReal.coe_ne_zero.mpr (nnnorm_ne_zero_iff.mpr
+    ENNReal.coe_ne_zero.mpr (nnNorm_ne_zero_iff.mpr
       (mul_ne_zero (mul_ne_zero (by norm_num) hcoefficient)
         (padicUnitSquareScalarSource_ne_zero prime hscalar)))
   rw [div_eq_mul_inv, mul_left_comm, ENNReal.mul_inv_cancel hnonzero ENNReal.coe_ne_top, mul_one]

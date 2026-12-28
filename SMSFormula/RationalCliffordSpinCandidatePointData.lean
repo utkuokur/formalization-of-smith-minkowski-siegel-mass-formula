@@ -44,10 +44,10 @@ theorem cliffordCoordinateBaseChangeBasis_repr_mul
     rw [← (V.cliffordCoordinateBaseChangeBasis A).sum_repr y]
   rw [Finset.sum_mul]
   simp_rw [Finset.mul_sum]
-  rw [map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro s _
-  rw [map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro t _
   rw [smul_mul_smul]
@@ -55,7 +55,7 @@ theorem cliffordCoordinateBaseChangeBasis_repr_mul
   simp_rw [V.cliffordCoordinateBaseChange_rat_smul A]
   rw [map_smul, map_sum]
   simp only [Finsupp.smul_apply]
-  rw [Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [Finsupp.coe_finsetSum, Finset.sum_apply]
   simp only [map_smul, Module.Basis.repr_self, smul_eq_mul]
   rw [Finset.sum_eq_single u]
   · simp [← IsScalarTower.algebraMap_smul A, mul_comm]
@@ -75,14 +75,14 @@ theorem cliffordCoordinateBaseChangeBasis_repr_involute
     rw [← (V.cliffordCoordinateBaseChangeBasis A).sum_repr x]
   rw [map_sum]
   simp_rw [map_smul]
-  rw [map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro s _
   rw [V.cliffordCoordinateBaseChangeBasis_involute_eq_sum,
     Finset.smul_sum]
   simp_rw [V.cliffordCoordinateBaseChange_rat_smul A, smul_smul]
   rw [map_sum]
-  rw [Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [Finsupp.coe_finsetSum, Finset.sum_apply]
   simp only [map_smul, Module.Basis.repr_self]
   rw [Finset.sum_eq_single u]
   · simp
@@ -102,14 +102,14 @@ theorem cliffordCoordinateBaseChangeBasis_repr_reverse
     rw [← (V.cliffordCoordinateBaseChangeBasis A).sum_repr x]
   rw [map_sum]
   simp_rw [map_smul]
-  rw [map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro s _
   rw [V.cliffordCoordinateBaseChangeBasis_reverse_eq_sum,
     Finset.smul_sum]
   simp_rw [V.cliffordCoordinateBaseChange_rat_smul A, smul_smul]
   rw [map_sum]
-  rw [Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [Finsupp.coe_finsetSum, Finset.sum_apply]
   simp only [map_smul, Module.Basis.repr_self]
   rw [Finset.sum_eq_single u]
   · simp
@@ -159,7 +159,7 @@ theorem cliffordSpinCandidateElementOfCoordinateAlgHom_repr
         (V.cliffordSpinCandidateElementOfCoordinateAlgHom A F) u =
       F (V.cliffordSpinCandidateCliffordCoordinate u) := by
   rw [cliffordSpinCandidateElementOfCoordinateAlgHom, map_sum,
-    Finsupp.coe_finset_sum, Finset.sum_apply]
+    Finsupp.coe_finsetSum, Finset.sum_apply]
   rw [Finset.sum_eq_single u]
   · rw [map_smul, Module.Basis.repr_self]
     simp
@@ -528,7 +528,7 @@ def cliffordSpinCandidatePointDataOfCoordinateAlgHom
       V.cliffordSpinCandidateBaseChangeEvaluation_relation_eq_zero A F hmem
     rw [V.cliffordSpinCandidateBaseChangeEvaluation_vectorGraphRelation,
       sub_eq_zero] at hzero
-    rw [map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+    rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
     simpa only [map_smul, Finsupp.smul_apply, smul_eq_mul,
       cliffordSpinCandidateMatrixOfCoordinateAlgHom,
       V.cliffordSpinCandidateSpecialOrthogonalPointOfCoordinateAlgHom_apply]
@@ -573,7 +573,7 @@ theorem CliffordSpinCandidatePointData.evaluation_relationSet_eq_zero
           simp
       · rcases hp with ⟨iu, rfl⟩
         rw [V.cliffordSpinCandidateBaseChangeEvaluation_vectorGraphRelation,
-          d.vectorGraph iu.1, map_sum, Finsupp.coe_finset_sum,
+          d.vectorGraph iu.1, map_sum, Finsupp.coe_finsetSum,
           Finset.sum_apply]
         simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, sub_self]
     · rcases hp with ⟨ij, rfl⟩
@@ -614,8 +614,8 @@ theorem cliffordSpinCandidateCoordinateAlgHomOfPointData_cliffordCoordinate
     V.cliffordSpinCandidateCoordinateAlgHomOfPointData A d
         (V.cliffordSpinCandidateCliffordCoordinate u) =
       (V.cliffordCoordinateBaseChangeBasis A).repr d.clifford u := by
-  simp [cliffordSpinCandidateCoordinateAlgHomOfPointData,
-    cliffordSpinCandidateCliffordCoordinate]
+  exact V.cliffordSpinCandidateBaseChangeEvaluation_cliffordVariable A
+    d.clifford d.matrixPoint.1 u
 
 @[simp]
 theorem cliffordSpinCandidateCoordinateAlgHomOfPointData_matrixCoordinate
@@ -623,8 +623,8 @@ theorem cliffordSpinCandidateCoordinateAlgHomOfPointData_matrixCoordinate
     V.cliffordSpinCandidateCoordinateAlgHomOfPointData A d
         (V.cliffordSpinCandidateMatrixCoordinate i j) =
       d.matrixPoint.1 i j := by
-  simp [cliffordSpinCandidateCoordinateAlgHomOfPointData,
-    cliffordSpinCandidateMatrixCoordinate]
+  exact V.cliffordSpinCandidateBaseChangeEvaluation_matrixVariable A
+    d.clifford d.matrixPoint.1 i j
 
 def cliffordSpinCandidateCoordinateAlgHomEquivPointData :
     (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ] A) ≃

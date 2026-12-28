@@ -39,7 +39,7 @@ theorem quadraticRootPolynomial_monic (a : A) :
 
 theorem quadraticRootPolynomial_natDegree [Nontrivial A] (a : A) :
     (quadraticRootPolynomial A a).natDegree = 2 := by
-  exact natDegree_X_pow_sub_C (R := A)
+  exact natDegree_X_pow_sub_C a
 
 /-- The quadratic algebra obtained by adjoining a square root of `a`. -/
 abbrev QuadraticRootAlgebra (a : A) :=
@@ -54,14 +54,13 @@ def quadraticRootPowerBasis (a : A) :
     (quadraticRootPowerBasis A a).dim = 2 := by
   exact quadraticRootPolynomial_natDegree A a
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The distinguished element of the quadratic root algebra squares to `a`. -/
 theorem quadraticRootAlgebra_root_sq (a : A) :
     (AdjoinRoot.root (quadraticRootPolynomial A a)) ^ 2 =
       algebraMap A (QuadraticRootAlgebra A a) a := by
   have h := AdjoinRoot.eval₂_root (quadraticRootPolynomial A a)
-  apply sub_eq_zero.mp
-  simpa only [quadraticRootPolynomial, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C] using h
+  rw [quadraticRootPolynomial, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C] at h
+  exact sub_eq_zero.mp h
 
 /-- The standard two-element basis makes the quadratic root algebra
 faithfully flat. -/
@@ -69,7 +68,7 @@ theorem quadraticRootAlgebra_faithfullyFlat [Nontrivial A] (a : A) :
     (algebraMap A (QuadraticRootAlgebra A a)).FaithfullyFlat := by
   rw [RingHom.faithfullyFlat_algebraMap_iff]
   let pb := quadraticRootPowerBasis A a
-  haveI : Nonempty (Fin pb.dim) := by
+  have : Nonempty (Fin pb.dim) := by
     rw [show pb.dim = 2 by exact quadraticRootPowerBasis_dim A a]
     infer_instance
   exact Module.FaithfullyFlat.of_linearEquiv A (Fin pb.dim →₀ A) pb.basis.repr

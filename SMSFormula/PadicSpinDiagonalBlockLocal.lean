@@ -10,6 +10,8 @@ images of small balls, whose Spin masses are computed by the chart density, usin
 Cayley coordinates `X_T(u) = X(u, u)`, `X_U(u, v)`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Topology PositiveDefiniteIntegralLattice Set Matrix
@@ -23,7 +25,6 @@ section ChartValue
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n) (p : ℕ) [Fact (Nat.Prime p)]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem isUnit_det_add_one_of_mem_padicSpecialOrthogonalCayleyIdentityChart_source
     {g : V.specialOrthogonalMatrixGroup ℚ_[p]} (hg : g ∈ (V.padicSpecialOrthogonalCayleyIdentityChart p).source) :
     IsUnit ((g.1.1.1 : Matrix (Fin n) (Fin n) ℚ_[p]) + 1).det := by
@@ -32,7 +33,8 @@ theorem isUnit_det_add_one_of_mem_padicSpecialOrthogonalCayleyIdentityChart_sour
     (mem_padicCayleySpecialOrthogonalTranslatedTarget_iff_inverseDomain
       V.pairingMatrix p 1 g).mp hg
   rw [← Matrix.isUnit_iff_isUnit_det]
-  simpa [Matrix.padicCayleyInverseDomain] using hdomain
+  simp only [inv_one] at hdomain
+  exact (one_mul g) ▸ hdomain
 
 /-- The chart value of a Spin point whose matrix satisfies a Cayley identity. -/
 theorem padicSkewAdjointIdentityChart_coe_eq_of_mul {x : V.PadicCliffordSpinCandidateGroup p}
@@ -105,7 +107,7 @@ def ternaryCayleyPoint (u : Fin 3 → K) : T.CliffordSpinCandidateGroup K :=
 theorem ternaryCayleyPoint_intrinsic {u : Fin 3 → K} (hu : 1 + blockPureNorm f K u ≠ 0) :
     T.cliffordSpinCandidateCoordinateAlgHomMulEquivIntrinsicPoint K (T.ternaryCayleyPoint hT hδ K u) =
       T.diagonalBlockTernaryPoint hT hδ K (blockCayleyCoords_norm K hu) := by
-  rw [ternaryCayleyPoint, dif_pos hu, MulEquiv.apply_symm_apply]
+  rw [ternaryCayleyPoint, dite_eq_left hu, MulEquiv.apply_symm_apply]
 
 theorem ternaryCayleyPoint_matrix {u : Fin 3 → K} (hu : 1 + blockPureNorm f K u ≠ 0) :
     (T.cliffordSpinCandidateGroupToSpecialOrthogonal K (T.ternaryCayleyPoint hT hδ K u)).1.1.1 =
@@ -155,6 +157,7 @@ theorem ternary_evenElem_eq_sum (c : Fin 4 → K) :
   simp only [CliffordAlgebra.OrthogonalTriple.evenElem, Fin.sum_univ_four, Algebra.algebraMap_eq_smul_one]
   simp
 
+omit [Algebra ℚ K] in
 theorem continuous_pureNorm (a0 a1 a2 : K) :
     Continuous fun u : Fin 3 → K ↦ BlockConjugationCoordinates.pureNorm a0 a1 a2 u := by
   unfold BlockConjugationCoordinates.pureNorm
@@ -171,7 +174,7 @@ theorem eventually_blockPureNorm_ne : ∀ᶠ u in 𝓝 (0 : Fin 3 → K), 1 + bl
 
 theorem continuousAt_blockCayleyCoords : ContinuousAt (blockCayleyCoords f K) 0 := by
   unfold blockCayleyCoords BlockConjugationCoordinates.cayleyCoords
-  refine ContinuousAt.smul ?_ ?_
+  refine ContinuousAt.fun_smul ?_ ?_
   · refine ((continuous_const.add (continuous_blockPureNorm (f := f) K)).continuousAt).inv₀ ?_
     simp [blockPureNorm_zero]
   · refine Continuous.continuousAt (continuous_pi fun i ↦ ?_)
@@ -182,6 +185,7 @@ theorem continuousAt_blockCayleyCoords : ContinuousAt (blockCayleyCoords f K) 0 
     · exact continuous_const.sub hN
     all_goals fun_prop
 
+omit [Algebra ℚ K] in
 theorem continuous_qmul_left (a0 a1 a2 : K) (k : Fin 4 → K) :
     Continuous fun h : Fin 4 → K ↦ BlockConjugationCoordinates.qmul a0 a1 a2 h k := by
   refine continuous_pi fun i ↦ ?_
@@ -189,6 +193,7 @@ theorem continuous_qmul_left (a0 a1 a2 : K) (k : Fin 4 → K) :
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons,
     Matrix.tail_cons] <;> fun_prop
 
+omit [Algebra ℚ K] in
 theorem continuous_qmul_right (a0 a1 a2 : K) (h : Fin 4 → K) :
     Continuous fun k : Fin 4 → K ↦ BlockConjugationCoordinates.qmul a0 a1 a2 h k := by
   refine continuous_pi fun i ↦ ?_
@@ -196,12 +201,15 @@ theorem continuous_qmul_right (a0 a1 a2 : K) (h : Fin 4 → K) :
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons,
     Matrix.tail_cons] <;> fun_prop
 
+omit [Algebra ℚ K] in
 theorem continuous_lmat (a0 a1 a2 : K) : Continuous fun c : Fin 4 → K ↦ BlockConjugationCoordinates.lmat a0 a1 a2 c :=
   continuous_pi fun i ↦ continuous_pi fun _j ↦ (continuous_apply i).comp (continuous_qmul_left K a0 a1 a2 _)
 
+omit [Algebra ℚ K] in
 theorem continuous_rmat (a0 a1 a2 : K) : Continuous fun c : Fin 4 → K ↦ BlockConjugationCoordinates.rmat a0 a1 a2 c :=
   continuous_pi fun i ↦ continuous_pi fun _j ↦ (continuous_apply i).comp (continuous_qmul_right K a0 a1 a2 _)
 
+omit [Algebra ℚ K] in
 theorem continuous_qconj : Continuous fun c : Fin 4 → K ↦ BlockConjugationCoordinates.qconj c := by
   refine continuous_pi fun i ↦ ?_
   fin_cases i <;> simp only [BlockConjugationCoordinates.qconj, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
@@ -228,7 +236,7 @@ theorem continuousAt_ternaryCayleyPoint : ContinuousAt (T.ternaryCayleyPoint hT 
         funext c
         simp only [G]
         rw [T.ternary_evenElem_eq_sum K c]
-        simp only [map_sum, map_smul, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]
+        simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]
       rw [hsum]
       fun_prop
     refine (hG.continuousAt.comp hκ).congr ?_

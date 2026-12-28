@@ -16,7 +16,6 @@ noncomputable section
 
 open MeasureTheory
 
-set_option synthInstance.maxHeartbeats 100000
 
 namespace PositiveDefiniteIntegralLattice
 

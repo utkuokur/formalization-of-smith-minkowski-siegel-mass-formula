@@ -254,7 +254,7 @@ theorem exists_normalized_class_representative (a b c : ℤ) (hD : b^2-4*a*c < 0
             (normIdeal A (b+2*t) ((⟨t,1⟩ : CoefficientOrder a b c).norm/A)) :
               FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) ∧
         ClassGroup.mk (FractionRing (CoefficientOrder a b c)) u = xi := by
-  letI := coefficientOrder_isDomain a b c hD
+  let := coefficientOrder_isDomain a b c hD
   obtain ⟨I,u,hu,hclass⟩ := ClassGroup.exists_integral_unit_representative xi
   have hI : I ≠ ⊥ := by
     intro hz
@@ -278,7 +278,8 @@ theorem exists_normalized_class_representative (a b c : ℤ) (hD : b^2-4*a*c < 0
   have heq := (ClassGroup.mk_eq_mk_of_coe_ideal hu hunit.unit_spec).mpr
     (show ∃ x y : CoefficientOrder a b c, x ≠ 0 ∧ y ≠ 0 ∧
       Ideal.span {x} * I = Ideal.span {y} * J from
-      ⟨1,(C : CoefficientOrder a b c),one_ne_zero,hCne,by simpa using hIeq⟩)
+      ⟨1,(C : CoefficientOrder a b c),one_ne_zero,hCne,by
+        rw [Ideal.span_singleton_one, Ideal.top_mul]; exact hIeq⟩)
   exact heq.symm.trans hclass
 
 end BinaryNormIdeal

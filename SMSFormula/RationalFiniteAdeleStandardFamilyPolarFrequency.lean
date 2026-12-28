@@ -76,7 +76,8 @@ theorem IsStandardCarried.polar_mulVec (L : PositiveDefiniteIntegralLattice n)
     rw [Matrix.mulVec_smul]
     exact hmem
   have h := polarDeterminant_nsmul_mem_integral_of_polar_mulVec_mem L hpolar
-  simpa only [smul_smul, mul_comm L.polarDeterminant.natAbs c] using h
+  simpa only [smul_smul, mul_comm L.polarDeterminant.natAbs c,
+    mem_standardDividedLattice_iff] using h
 
 /-- Exact family bounds for the actual finite polar Fourier factor. -/
 theorem standardFiniteFourier_polar_mulVec_scales (L : PositiveDefiniteIntegralLattice n)

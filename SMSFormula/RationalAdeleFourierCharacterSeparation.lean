@@ -11,7 +11,7 @@ theorem rationalFiniteAdele_eq_zero_of_fourierChar_mul_eq_one
     (hvalue : ∀ frequency : RationalFiniteAdele,
       rationalFiniteAdeleFourierChar (frequency * value) = 1) : value = 0 := by
   classical
-  ext place
+  ext place : 1
   by_contra hne
   change value place ≠ 0 at hne
   obtain ⟨outside, houtside⟩ := place.valuedAdicCompletion_surjective ℚ

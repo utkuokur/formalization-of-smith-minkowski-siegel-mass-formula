@@ -28,12 +28,12 @@ abbrev BinaryBadNormProduct (K : PositiveDefiniteIntegralLattice 2) :=
 /-- Each factor is the existing finite p-adic order-unit norm quotient. -/
 theorem finite_binaryBadNormQuotient (K : PositiveDefiniteIntegralLattice 2)
     (p : ↥(massBadPrimeSet K)) : Finite (K.BinaryBadNormQuotient p) := by
-  letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+  let : Fact p.val.val.Prime := ⟨p.val.prop⟩
   exact finite_orderUnitNormQuotient p.val.val K.binaryPrimitiveDiscriminant
 
 theorem finite_binaryBadNormProduct (K : PositiveDefiniteIntegralLattice 2) :
     Finite K.BinaryBadNormProduct := by
-  letI (p : ↥(massBadPrimeSet K)) := K.finite_binaryBadNormQuotient p
+  let (p : ↥(massBadPrimeSet K)) := K.finite_binaryBadNormQuotient p
   infer_instance
 
 /-- The product carrier has exactly the original norm-index product size. -/
@@ -57,11 +57,11 @@ def binaryBadLocalNormHom (K : PositiveDefiniteIntegralLattice 2) :
       K.binaryIdealLocalNormHom p.val.val xi
     map_one' := by
       funext p
-      letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+      let : Fact p.val.val.Prime := ⟨p.val.prop⟩
       exact map_one (K.binaryIdealLocalNormHom p.val.val)
     map_mul' := fun xi eta => by
       funext p
-      letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+      let : Fact p.val.val.Prime := ⟨p.val.prop⟩
       exact map_mul (K.binaryIdealLocalNormHom p.val.val) xi eta }
 
 /-- Evaluate a coordinate on the literal represented unit of an actual
@@ -76,8 +76,8 @@ theorem binaryBadLocalNormHom_apply (K L : PositiveDefiniteIntegralLattice 2)
       L.binaryPrimitivePolynomialOver ℤ_[p.val.val] v=(u : ℤ_[p.val.val]) →
       K.binaryBadLocalNormHom (L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD) p=
         orderUnitNormQuotientMap ℤ_[p.val.val] K.binaryPrimitiveDiscriminant u := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+  let := K.binaryDiscriminantOrder_isDomain
+  let : Fact p.val.val.Prime := ⟨p.val.prop⟩
   exact K.binaryIdealLocalNormHom_apply L hg hD p.val.val
 
 /-- Every omitted prime has trivial quotient; restriction loses no kernel
@@ -86,7 +86,7 @@ theorem binaryBadLocalNormHom_ker (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryBadLocalNormHom.ker=K.binaryIdealLocalNormKernel := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   ext xi
   constructor
   · intro hx p hp
@@ -99,11 +99,11 @@ theorem binaryBadLocalNormHom_ker (K : PositiveDefiniteIntegralLattice 2) :
         simpa only [Int.natAbs_natCast] using Int.natAbs_dvd_natAbs.mpr hd
       have hc := card_orderUnitNormQuotient_eq_one_of_not_dvd p
         K.binaryPrimitiveDiscriminant K.binaryPrimitiveDiscriminant_mod_four hnot
-      letI := (Nat.card_eq_one_iff_unique.mp hc).1
+      let := (Nat.card_eq_one_iff_unique.mp hc).1
       exact Subsingleton.elim _ _
   · intro hx
     funext p
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     exact hx p.val.val
 
 /-- The actual finite map has precisely the existing class-square kernel. -/
@@ -112,7 +112,7 @@ theorem binaryBadLocalNormHom_ker_eq_squares (K : PositiveDefiniteIntegralLattic
     K.binaryBadLocalNormHom.ker=
       (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.binaryBadLocalNormHom_ker,K.binaryIdealLocalNormKernel_eq_squares]
 
 /-- The actual subgroup represented by native Picard classes. -/
@@ -134,7 +134,7 @@ theorem card_binaryBadLocalNormImage (K : PositiveDefiniteIntegralLattice 2) :
     Nat.card K.binaryBadLocalNormImage=
       Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   let G := ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)
   let f : G →* K.BinaryBadNormProduct := K.binaryBadLocalNormHom
   have he := card_normImage G K.BinaryBadNormProduct f
@@ -150,7 +150,7 @@ theorem binaryLocalNormIndexProduct_eq_imageIndex_mul_twoTorsion
     K.binaryLocalNormIndexProduct=K.binaryBadLocalNormImage.index *
       Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   calc
     K.binaryLocalNormIndexProduct=Nat.card K.BinaryBadNormProduct :=
       K.card_binaryBadNormProduct.symm
@@ -166,8 +166,8 @@ theorem binaryMassFormula_iff_localNormImage_index_two (K : PositiveDefiniteInte
     (∃ P : ℝ, 0<P ∧ massLocalInverseProductTendsTo K P ∧
       ((ordinaryGenusMass K : ℚ) : ℝ)=archimedeanMassFactor 2*P) ↔
       K.binaryBadLocalNormImage.index=2 := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.finite_binaryClassGroup
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.finite_binaryClassGroup
   rw [K.binaryMassFormula_iff_normIndexProduct_eq_twoTorsion,
     K.binaryLocalNormIndexProduct_eq_imageIndex_mul_twoTorsion]
   exact mul_left_inj' (Nat.card_pos.ne' :

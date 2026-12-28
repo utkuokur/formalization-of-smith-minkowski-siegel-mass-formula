@@ -61,7 +61,7 @@ theorem measurable_padicSquareBranchFiberJacobianInverse (form : QuadraticForm �
       (value - form.orthogonalRestriction point transverse) / form point) :=
     ((continuous_const.sub hquadratic).div_const (form point)).measurable
   exact (measurable_const.mul
-    ((Rat.measurable_padicUnitSquareTargetSupportedInverse prime).comp hparameter)).nnnorm.coe_nnreal_ennreal.inv
+    ((Rat.measurable_padicUnitSquareTargetSupportedInverse prime).comp hparameter)).nnNorm.coe_nnreal_ennreal.inv
 
 def padicSquareBranchFiberMeasure (form : QuadraticForm ℚ_[prime] space) (point : space)
     (hpoint : form point ≠ 0) (transverseMeasure : Measure (form.anisotropicOrthogonal point))

@@ -11,6 +11,8 @@ This file does not package an `SO`-valued map, add topology, transport a
 measure, or compute a stabilizer volume.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix

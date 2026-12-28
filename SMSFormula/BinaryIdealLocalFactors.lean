@@ -115,8 +115,8 @@ theorem binaryPadicIdealExtension_eq_one_of_leading_unit (K L : PositiveDefinite
     letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
     K.binaryPadicIdealExtension p
       (L.binaryFractionalNormIdealUnitAt K.binaryPrimitiveDiscriminant hD : K.BinaryDiscriminantFractionalIdeals)=1 := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   obtain ⟨u,hu⟩ := hA
   have hv : L.binaryPrimitivePolynomialOver ℤ_[p] ![1,0]=(u : ℤ_[p]) := by
     rw [binaryPrimitivePolynomialOver_apply]
@@ -135,9 +135,9 @@ theorem binaryPadicIdealExtension_eq_one_of_leading_unit (K L : PositiveDefinite
       apply QuadraticAlgebra.ext <;> simp [normVector]
     rw [hnv,map_intCast]
   rw [hgen]
-  change Submodule.span _ {algebraMap (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant)
+  change Submodule.span _ {(algebraMap (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant)
     (DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant)
-    ((L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) : DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant)}=1
+    ((L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) : DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant))}=1
   exact Submodule.span_singleton_algebraMap_of_isUnit
     ((hu ▸ u.isUnit).map (algebraMap ℤ_[p] (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant)))
 
@@ -158,8 +158,8 @@ theorem exists_binaryPadicIdeal_unit_twist (K L : PositiveDefiniteIntegralLattic
           (L.binaryFractionalNormIdealUnitAt K.binaryPrimitiveDiscriminant hD : K.BinaryDiscriminantFractionalIdeals)*
           Submodule.span _ {star y.val}=
         Submodule.span _ {K.binaryPadicFractionMap p beta.val}*Submodule.span _ {y.val} := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   obtain ⟨v,u,hu⟩ := L.binaryPrimitivePolynomialOver_padic_exists_unit p
   have hv := hu.symm
   have hm : orderUnitNormQuotientMap ℤ_[p] K.binaryPrimitiveDiscriminant u=1 :=
@@ -217,7 +217,7 @@ theorem exists_finite_binaryPadicIdeal_unit_twists (K L : PositiveDefiniteIntegr
             Submodule.span _ {star y.val}=
           Submodule.span _ {K.binaryPadicFractionMap p beta.val}*Submodule.span _ {y.val} := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨S,hS⟩ := exists_finite_fractionScalarMap_order_units
     1 (K.binaryPrimitiveDiscriminant%2)
     (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)
@@ -225,7 +225,7 @@ theorem exists_finite_binaryPadicIdeal_unit_twists (K L : PositiveDefiniteIntegr
   let A : ℤ := L.pairingMatrix 0 0/(L.binaryContent : ℤ)
   refine ⟨S ∪ A.natAbs.primeFactors,?_⟩
   intro p hp
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   by_cases hmem : p ∈ S ∪ A.natAbs.primeFactors
   · obtain ⟨y,hy⟩ := K.exists_binaryPadicIdeal_unit_twist L hg hD hk beta hb p
     exact ⟨y,by simp [hmem],hy⟩
@@ -269,7 +269,7 @@ theorem exists_binaryKernelClass_finite_local_factors (K : PositiveDefiniteInteg
                   (L.binaryFractionalNormIdealUnitAt K.binaryPrimitiveDiscriminant hD : K.BinaryDiscriminantFractionalIdeals)*
                   Submodule.span _ {star y.val}=
                 Submodule.span _ {K.binaryPadicFractionMap p beta.val}*Submodule.span _ {y.val} := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨L,hg,hD,hclass,beta,hb,_⟩ := K.exists_binaryKernelClass_global_norm xi hxi
   exact ⟨L,hg,hD,hclass,beta,hb,
     K.exists_finite_binaryPadicIdeal_unit_twists L hg hD (hclass ▸ hxi) beta hb⟩

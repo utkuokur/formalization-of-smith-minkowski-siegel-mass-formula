@@ -94,7 +94,7 @@ theorem exists_compact_badSets_on_carrier (L : PositiveDefiniteIntegralLattice n
       {x | f x + ε * h x < 0} ⊆ C := by
   classical
   let K := standardDividedLattice n c
-  letI : CompactSpace K := isCompact_iff_compactSpace.mp (isCompact_standardDividedLattice hc)
+  let : CompactSpace K := isCompact_iff_compactSpace.mp (isCompact_standardDividedLattice hc)
   let e : (Fin n → ℝ) × K → (Fin n → RationalAdele) :=
     fun p ↦ (rationalAdeleVectorRealFiniteEquiv n).symm (p.1, p.2.val)
   have he : Continuous e := continuous_realFiniteEquiv_symm.comp
@@ -110,12 +110,12 @@ theorem exists_compact_badSets_on_carrier (L : PositiveDefiniteIntegralLattice n
       (mul_pos Real.pi_pos hb) hspan u (hf.comp he) (hh.comp he) hε hM
     · intro p
       simpa only [heReal, realShiftedGaussian_eq, quadraticShiftedGaussian_apply,
-        ContinuousMap.fst_apply, ContinuousMap.id_apply] using hdom (e p)
+        ContinuousMap.fst_apply, ContinuousMap.id_apply, Function.comp_apply] using hdom (e p)
     · intro j k p
       have hp : rationalAdeleVectorFinitePart n (e p) ∈ standardDividedLattice n c :=
         (heFin p).symm ▸ p.2.property
       simpa only [heReal, realShiftedGaussian_eq, quadraticShiftedGaussian_apply,
-        ContinuousMap.fst_apply, ContinuousMap.id_apply] using hmaj j k (e p) hp
+        ContinuousMap.fst_apply, ContinuousMap.id_apply, Function.comp_apply] using hmaj j k (e p) hp
   refine ⟨e '' {p | f (e p) + ε * h (e p) ≤ 0}, hcompact.image he, ?_, ?_⟩
   · rw [Set.disjoint_left]
     rintro x ⟨p, hp, rfl⟩ hpa
@@ -126,7 +126,7 @@ theorem exists_compact_badSets_on_carrier (L : PositiveDefiniteIntegralLattice n
       (add_pos (realShiftedGaussian_pos L b _ _) (realShiftedGaussian_pos L b _ _))
       (hmaj (Classical.arbitrary ι) (Classical.arbitrary (Fin n)) (e p) hpK)
     have := mul_pos hε hhp
-    dsimp only [Set.mem_setOf_eq] at hp
+    dsimp only [Set.mem_ofPred_eq] at hp
     linarith
   · intro x hx
     have hxK : rationalAdeleVectorFinitePart n x ∈ K := by
@@ -177,7 +177,7 @@ theorem realValueDensity_nonneg_of_finite_gaussian_sum (L : PositiveDefiniteInte
       (fun x ↦ ∑ j, realShiftedGaussian L b (u j) (rationalAdeleVectorRealPart n x) *
         g j (rationalAdeleVectorFinitePart n x)) a := by
   classical
-  letI : NeZero n := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
   let I : (Fin n → RationalFiniteAdele) → ℝ :=
     (standardDividedLattice n c).indicator (fun _ ↦ 1)
   let v : Fin n → Fin n → ℝ := Pi.basisFun ℝ (Fin n)
@@ -193,16 +193,16 @@ theorem realValueDensity_nonneg_of_finite_gaussian_sum (L : PositiveDefiniteInte
   have hS : Continuous (rationalAdeleVectorFinitePart n) := by
     unfold rationalAdeleVectorFinitePart; fun_prop
   have hgcont : ∀ j, Continuous (g j) := fun j ↦ by
-    simpa using Complex.continuous_re.comp ((hper j).continuous (hd j))
+    simpa [Function.comp_def] using Complex.continuous_re.comp ((hper j).continuous (hd j))
   have hIcont : Continuous I := by
     have hIC : Continuous (fun y ↦ (I y : ℂ)) :=
       (dividedIndicator_standard (n := n) c).2.continuous one_ne_zero
     simpa only [Function.comp_def, Complex.ofReal_re] using Complex.continuous_re.comp hIC
   have hFcont : Continuous F := by
-    exact continuous_finset_sum _ fun j _ ↦
+    exact continuous_finsetSum _ fun j _ ↦
       ((continuous_realShiftedGaussian L b (u j)).comp hR).mul ((hgcont j).comp hS)
   have hHcont : Continuous H := by
-    exact continuous_finset_sum _ fun j _ ↦ continuous_finset_sum _ fun k _ ↦
+    exact continuous_finsetSum _ fun j _ ↦ continuous_finsetSum _ fun k _ ↦
       (((continuous_realShiftedGaussian L b (u j + v k)).comp hR).add
         ((continuous_realShiftedGaussian L b (u j - v k)).comp hR)).mul (hIcont.comp hS)
   have hFsigned : L.rationalQuadraticSpaceMatrix.HasSignedValueDensity F :=
@@ -217,7 +217,7 @@ theorem realValueDensity_nonneg_of_finite_gaussian_sum (L : PositiveDefiniteInte
       one_ne_zero (g := I) (dividedIndicator_standard (n := n) c).1 (dividedIndicator_standard (n := n) c).2
     have hminus := hasSignedValueDensity_shiftedGaussian L hn hb (u j - v k) hc
       one_ne_zero (g := I) (dividedIndicator_standard (n := n) c).1 (dividedIndicator_standard (n := n) c).2
-    simpa only [Pi.add_apply, add_mul] using hplus.add hminus
+    simpa only [Pi.add_apply, add_mul] using! hplus.add hminus
   have hHnonneg : ∀ x, 0 ≤ H x := by
     intro x
     apply Finset.sum_nonneg
@@ -291,7 +291,7 @@ theorem realValueDensity_nonneg_of_trace_nonneg (L : PositiveDefiniteIntegralLat
   classical
   obtain ⟨w, t, hts, _, hrep⟩ := Submodule.mem_span_iff_exists_finset_subset.mp hf
   by_cases ht : t.Nonempty
-  · letI : Nonempty ↥t := ht.to_subtype
+  · let : Nonempty ↥t := ht.to_subtype
     have hgen : ∀ j : ↥t, ∃ (u : Fin n → ℝ) (c d : ℕ)
         (g : (Fin n → RationalFiniteAdele) → ℝ), c ≠ 0 ∧ d ≠ 0 ∧
         IsStandardCarried c (fun y ↦ (g y : ℂ)) ∧ IsStandardPeriodic d (fun y ↦ (g y : ℂ)) ∧

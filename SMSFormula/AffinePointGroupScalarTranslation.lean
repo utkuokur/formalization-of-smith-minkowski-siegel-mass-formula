@@ -41,7 +41,7 @@ def pointInv (G : AffinePointGroupData R A) (p : A →ₐ[R] K) : A →ₐ[R] K 
 @[simp]
 theorem pointInv_inv (G : AffinePointGroupData R A) (p : A →ₐ[R] K) :
     G.pointInv (G.pointInv p) = p := by
-  letI := G.pointGroup K
+  let := G.pointGroup K
   simp [pointInv]
 
 /-- The universal point after left multiplication by a constant point. -/
@@ -74,8 +74,8 @@ theorem rightTensorLeftTranslationAlgHom_tmul
     G.rightTensorLeftTranslationAlgHom p (a ⊗ₜ[R] k) =
       G.rightTensorLeftTranslatedPoint p a *
         (Algebra.TensorProduct.includeRight k : A ⊗[R] K) := by
-  letI := G.pointGroup K
-  letI := G.pointGroup (A ⊗[R] K)
+  let := G.pointGroup K
+  let := G.pointGroup (A ⊗[R] K)
   simp [rightTensorLeftTranslationAlgHom]
 
 @[simp]
@@ -92,8 +92,8 @@ theorem rightTensorLeftTranslation_restrict_comp_constant
     ((G.rightTensorLeftTranslationAlgHom p).restrictScalars R).comp
         (G.rightTensorConstantPoint q) =
       G.rightTensorConstantPoint q := by
-  letI := G.pointGroup K
-  letI := G.pointGroup (A ⊗[R] K)
+  let := G.pointGroup K
+  let := G.pointGroup (A ⊗[R] K)
   apply AlgHom.ext
   intro a
   simp only [rightTensorConstantPoint, G.map_apply, AlgHom.comp_apply]
@@ -120,12 +120,11 @@ theorem rightTensorLeftTranslationAlgHom_comp_inv
     (G.rightTensorLeftTranslationAlgHom p).comp
         (rightTensorLeftTranslationAlgHom G (G.pointInv p)) =
       AlgHom.id K (A ⊗[R] K) := by
-  letI := G.pointGroup K
-  letI := G.pointGroup (A ⊗[R] K)
+  let := G.pointGroup K
+  let := G.pointGroup (A ⊗[R] K)
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a k =>
       rw [AlgHom.comp_apply,

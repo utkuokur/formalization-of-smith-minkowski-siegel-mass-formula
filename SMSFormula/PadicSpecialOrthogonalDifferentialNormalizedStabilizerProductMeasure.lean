@@ -64,7 +64,7 @@ theorem
       1 := by
   rw [
     localPadicSpecialOrthogonalDifferentialNormalizedStabilizerMeasureAtPrime,
-    Measure.smul_apply,
+    smul_apply,
     L.localPadicSpecialOrthogonalDifferentialStabilizerMeasureAtPrime_univ q]
   exact ENNReal.inv_mul_cancel
     (L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime_ne_zero
@@ -119,7 +119,7 @@ instance
     (L : PositiveDefiniteIntegralLattice n) :
     IsProbabilityMeasure
       L.localPadicSpecialOrthogonalDifferentialNormalizedStabilizerProductMeasure := by
-  letI (q : {p : ℕ // Nat.Prime p}) :
+  let (q : {p : ℕ // Nat.Prime p}) :
       IsProbabilityMeasure
         (L.localPadicSpecialOrthogonalDifferentialNormalizedStabilizerMeasureAtPrime
           q) :=
@@ -139,7 +139,7 @@ theorem
       Measure.pi fun q : {q // q ∈ S} ↦
         L.localPadicSpecialOrthogonalDifferentialNormalizedStabilizerMeasureAtPrime
           q.1 := by
-  letI (q : {p : ℕ // Nat.Prime p}) :
+  let (q : {p : ℕ // Nat.Prime p}) :
       IsProbabilityMeasure
         (L.localPadicSpecialOrthogonalDifferentialNormalizedStabilizerMeasureAtPrime
           q) :=
@@ -161,17 +161,17 @@ instance
     (L : PositiveDefiniteIntegralLattice n) :
     Measure.IsMulLeftInvariant
       L.localPadicSpecialOrthogonalDifferentialNormalizedStabilizerProductMeasure := by
-  letI (q : {p : ℕ // Nat.Prime p}) :
+  let (q : {p : ℕ // Nat.Prime p}) :
       IsProbabilityMeasure
         (L.localPadicSpecialOrthogonalDifferentialNormalizedStabilizerMeasureAtPrime
           q) :=
     localPadicSpecialOrthogonalDifferentialNormalizedStabilizerMeasureAtPrime_isProbability
       L q
-  letI (q : {p : ℕ // Nat.Prime p}) :
+  let (q : {p : ℕ // Nat.Prime p}) :
       MeasurableMul
         (L.localPadicSpecialOrthogonalDifferentialStabilizerAtPrime q) :=
     inferInstance
-  letI (q : {p : ℕ // Nat.Prime p}) :
+  let (q : {p : ℕ // Nat.Prime p}) :
       Measure.IsMulLeftInvariant
         (L.localPadicSpecialOrthogonalDifferentialNormalizedStabilizerMeasureAtPrime
           q) :=

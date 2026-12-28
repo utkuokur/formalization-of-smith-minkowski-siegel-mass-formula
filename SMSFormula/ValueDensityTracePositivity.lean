@@ -58,7 +58,7 @@ theorem nonneg_of_setIntegral_nonneg [T2Space Y] [LocallyCompactSpace Y] [ν.IsO
     (h : ∀ s : Set Y, MeasurableSet s → s ⊆ V → 0 ≤ ∫ y in s, d y ∂ν) {y₀ : Y} (hy₀ : y₀ ∈ V) :
     0 ≤ d y₀ := by
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   set c : ℝ := d y₀ / 2 with hc
   have hcneg : c < 0 := by rw [hc]; linarith
   have hy₀c : d y₀ < c := by rw [hc]; linarith
@@ -113,7 +113,7 @@ theorem density_nonneg_of_trace_nonneg_of_compact_bad_set [T2Space Y] [LocallyCo
       {x : M | Φ x + ε * Ψ x < 0} ⊆ C) :
     0 ≤ dΦ a := by
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   set ε : ℝ := -dΦ a / (2 * (1 + dΨ a)) with hε
   have hden : (0 : ℝ) < 2 * (1 + dΨ a) := by linarith
   have hεpos : 0 < ε := by
@@ -133,7 +133,7 @@ theorem density_nonneg_of_trace_nonneg_of_compact_bad_set [T2Space Y] [LocallyCo
   have hH : ∀ x ∈ q ⁻¹' ((q '' C)ᶜ), 0 ≤ Φ x + ε * Ψ x := by
     intro x hx
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact hx ⟨x, hCsub hlt, rfl⟩
   have hkey : 0 ≤ dΦ a + ε * dΨ a :=
     density_nonneg_on_open_of_nonneg_on_preimage (μ := μ) (ν := ν) hqm
@@ -187,10 +187,10 @@ theorem isCompact_badSet_of_hasCompactSupport {Φ Ψ : M → ℝ} {q : M → Y} 
     rintro x ⟨hxK, hxle⟩ hxa
     have h1 : 0 ≤ Φ x := htrace x hxa
     have h2 : 1 ≤ Ψ x := hΨone x hxK
-    simp only [Set.mem_setOf_eq] at hxle
+    simp only [Set.mem_ofPred_eq] at hxle
     nlinarith
   · intro x hx
-    simp only [Set.mem_setOf_eq] at hx
+    simp only [Set.mem_ofPred_eq] at hx
     have hxK : x ∈ K := by
       by_contra hxK
       rw [hsupp x hxK] at hx

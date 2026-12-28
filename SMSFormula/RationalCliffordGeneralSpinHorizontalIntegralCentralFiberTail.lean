@@ -56,8 +56,6 @@ local instance horizontalIntegralCentralFiberTailMeasurableMul₂
       ((measurable_subtype_coe.comp measurable_fst).prodMk
         (measurable_subtype_coe.comp measurable_snd))⟩
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-! ## The product central measure and source-indexed kernel -/
 
@@ -75,7 +73,7 @@ instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     IsProbabilityMeasure
       (V.cliffordGeneralSpinHorizontalIntegralCentralFiberTailMeasure S) := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure S v) :=
     V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure_isProbability S v
@@ -92,7 +90,7 @@ theorem
         T.restrict =
       Measure.pi fun v : {v // v ∈ T} ↦
         V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure S v.1 := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure S v) :=
     V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure_isProbability S v
@@ -115,7 +113,7 @@ theorem measurable_cliffordGeneralSpinHorizontalIntegralCentralFiberTailJointOrb
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable
       (V.cliffordGeneralSpinHorizontalIntegralCentralFiberTailJointOrbit S) := by
-  exact measurable_pi_lambda _ fun v ↦
+  exact Measurable.of_eval fun v ↦
     measurable_mul.comp
       (((measurable_pi_apply v).comp measurable_snd).prodMk
         ((measurable_pi_apply v).comp measurable_fst))
@@ -164,7 +162,7 @@ theorem
           v : V.CliffordGeneralSpinHorizontalIntegralPlace S ↦
         V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberKernel S v
           (g v) := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure S v) :=
     V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure_isProbability S v
@@ -224,8 +222,7 @@ instance
       S v hsurj q)
   unfold padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasureAtSO
   rw [V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberKernel_apply]
-  exact Measure.isProbabilityMeasure_map
-    (measurable_mul_const _).aemeasurable
+  exact inferInstance
 
 end RationalQuadraticSpaceMatrix
 
@@ -269,8 +266,6 @@ noncomputable local instance
   L.rationalQuadraticSpaceMatrix.padicSpecialOrthogonalGroupSecondCountable_spinorNorm
     (Rat.HeightOneSpectrum.primesEquiv v).1
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-! ## Lattice good-tail descent -/
 
@@ -436,44 +431,44 @@ theorem
   let hsurj :=
     L.cliffordGeneralSpinHorizontalIntegralTailToSO_surjective
       S hvAdmissible hvOdd
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       PolishSpace (V.HeightOnePadicCliffordGeneralSpinGroup v.1) :=
     V.padicCliffordGeneralSpinHorizontalPolishSpace v.1
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       PolishSpace (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v) :=
     (V.isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v
       ).isClosed.polishSpace
-  letI : StandardBorelSpace
+  let : StandardBorelSpace
       (V.CliffordGeneralSpinHorizontalIntegralTail S) := by
     infer_instance
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       SecondCountableTopology
         (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     TopologicalSpace.Subtype.secondCountableTopology _
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       BorelSpace
         (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     Subtype.borelSpace _
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       CountablySeparated
         (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) := by
     infer_instance
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (V.FiniteAdelicSpecialOrthogonalIntegralTail
         (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : BorelSpace
+  let : BorelSpace
       (V.FiniteAdelicSpecialOrthogonalIntegralTail
         (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) :=
     Pi.borelSpace
-  letI : CountablySeparated
+  let : CountablySeparated
       (V.FiniteAdelicSpecialOrthogonalIntegralTail
         (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) := by
-    letI : CountablyGenerated
+    let : CountablyGenerated
         (V.FiniteAdelicSpecialOrthogonalIntegralTail
           (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) :=
       BorelSpace.countablyGenerated
-    letI : SeparatesPoints
+    let : SeparatesPoints
         (V.FiniteAdelicSpecialOrthogonalIntegralTail
           (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) := by
       infer_instance

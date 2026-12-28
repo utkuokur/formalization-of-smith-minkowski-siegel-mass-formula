@@ -80,7 +80,6 @@ theorem rationalAdeleFourierChar_neg_mul_eq_real_mul_finite (u w : RationalAdele
       map_neg rationalInfiniteAdeleContinuousAddEquivReal (u * w).1,
       rationalAdeleRealScalar_mul]
 
-set_option maxHeartbeats 1000000 in
 /-- The value density of a product test is a local product: the adelic Fourier density of
 `Phi_inf(x_inf) Phi_fin(x_fin)` at `w` is the real local density at the literal real scalar of
 `w` times the finite local density at `w_f`.  No integrability hypothesis is needed, since

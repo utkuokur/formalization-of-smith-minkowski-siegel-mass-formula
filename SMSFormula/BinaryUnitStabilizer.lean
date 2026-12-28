@@ -111,7 +111,7 @@ theorem binaryNormOneUnitToProperIsometry_surjective (K : PositiveDefiniteIntegr
   let c := K.pairingMatrix 1 1 / (K.binaryContent : ℤ)
   have hmat : U.val.transpose * K.pairingMatrix.map (Int.cast : ℤ → ℤ) * U.val =
       K.pairingMatrix.map (Int.cast : ℤ → ℤ) := by
-    simpa only [Int.cast_id, Matrix.map_id] using U.prop.1.2
+    exact U.prop.1.2
   have hp := (binaryPrimitivePolynomialOver_matrix_congruence_iff K K rfl U.val).mp hmat
   simp only [binaryPrimitivePolynomialOver_int, binaryPrimitivePolynomial_apply] at hp
   obtain ⟨z, hz, hM⟩ := BinaryNormIdeal.exists_norm_one_of_proper_polynomial_matrix a b c

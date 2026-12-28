@@ -339,7 +339,6 @@ block. -/
       quaternaryPairDifferenceGramBlock (A.map f) (B.map f) := by
   simpa [quaternaryPairDifferenceGramBlock] using differenceGramBlock_map f A B
 
-set_option maxHeartbeats 800000 in
 /-- Scalar extension commutes with forming a quaternary-versus-quinary
 difference block. -/
 @[simp] theorem quaternaryQuinaryDifferenceGramBlock_map
@@ -350,7 +349,6 @@ difference block. -/
   simpa [quaternaryQuinaryDifferenceGramBlock] using
     differenceGramBlock_map f A B
 
-set_option maxHeartbeats 800000 in
 /-- Scalar extension commutes with forming a quinary-pair difference block. -/
 @[simp] theorem quinaryPairDifferenceGramBlock_map
     {K L : Type*} [Field K] [Field L] (f : K →+* L)
@@ -563,7 +561,7 @@ lemma finSuccTailMatrix_congr_map
     ((finSuccTailMatrix X).map f)ᵀ * B.map f *
         (finSuccTailMatrix X).map f = C.map f := by
   have htail := finSuccTailMatrix_congr c hc B C X hcongr hfix
-  simpa using congrArg (fun M => M.map f) htail
+  simpa [Matrix.transpose_map] using congrArg (fun M => M.map f) htail
 
 /-- An isometry of `diag(c,B)` fixing the head vector also has zero
 off-diagonal entries in its first row when `c` is nonzero. -/
@@ -593,11 +591,11 @@ theorem exists_orthogonal_basis_with_head
     {K : Type*} [Field K] (hchar : ringChar K ≠ 2)
     (B : LinearMap.BilinForm K (Fin (n + 1) → K))
     (hB : LinearMap.IsSymm B) (x : Fin (n + 1) → K)
-    (hx : ¬ B.IsOrtho x x) :
+    (hx : B x x ≠ 0) :
     ∃ v : Module.Basis (Fin (n + 1)) K (Fin (n + 1) → K),
       v 0 = x ∧ B.IsOrthoᵢ v := by
   classical
-  letI : Invertible (2 : K) := invertibleOfNonzero (Ring.two_ne_zero hchar)
+  let : Invertible (2 : K) := invertibleOfNonzero (Ring.two_ne_zero hchar)
   let W := (K ∙ x).orthogonalBilin B
   have hx0 : x ≠ 0 := LinearMap.BilinForm.ne_zero_of_not_isOrtho_self x hx
   have hdim : Module.finrank K W = n := by
@@ -632,7 +630,7 @@ theorem exists_orthogonal_basis_with_head
       intro y
       refine ⟨-B x y / B x x, fun z hz => ?_⟩
       obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hz
-      rw [LinearMap.IsOrtho, map_smul, LinearMap.smul_apply, map_add, map_smul,
+      rw [map_smul, LinearMap.smul_apply, map_add, map_smul,
         smul_eq_mul, smul_eq_mul, div_mul_cancel₀ _ hx, add_neg_cancel,
         mul_zero])
   refine ⟨v, ?_, ?_⟩
@@ -644,7 +642,7 @@ theorem exists_orthogonal_basis_with_head
       simp only [Function.onFun, Fin.cons_zero, Fin.cons_succ,
         Function.comp_apply]
     · exact (hij rfl).elim
-    · rw [LinearMap.IsOrtho, ← hB.eq]
+    · rw [← hB.eq]
       exact (u j).prop _ (Submodule.mem_span_singleton_self x)
     · exact (u i).prop _ (Submodule.mem_span_singleton_self x)
     · exact hu (ne_of_apply_ne _ hij)
@@ -678,7 +676,7 @@ theorem exists_gramMatrix_congr_diagonal
         (↑P : Matrix (Fin n) (Fin n) K)ᵀ * A *
           (↑P : Matrix (Fin n) (Fin n) K) = Matrix.diagonal d := by
   classical
-  letI : Invertible (2 : K) := invertibleOfNonzero (Ring.two_ne_zero hchar)
+  let : Invertible (2 : K) := invertibleOfNonzero (Ring.two_ne_zero hchar)
   let b := Pi.basisFun K (Fin n)
   let B : LinearMap.BilinForm K (Fin n → K) := Matrix.toBilin' A
   have hB_symm : LinearMap.IsSymm B := by
@@ -705,7 +703,7 @@ theorem exists_gramMatrix_congr_diagonal
     exact hv0 (e.symm.injective.ne hij)
   let d : Fin n → K := fun i ↦ B (v i) (v i)
   let P0 : Matrix (Fin n) (Fin n) K := b.toMatrix v
-  letI : Invertible P0 := Module.Basis.invertibleToMatrix b v
+  let : Invertible P0 := Module.Basis.invertibleToMatrix b v
   let P : Matrix.GeneralLinearGroup (Fin n) K :=
     Matrix.GeneralLinearGroup.mk'' P0
       ((Matrix.isUnit_iff_isUnit_det P0).mp (isUnit_of_invertible P0))
@@ -715,7 +713,7 @@ theorem exists_gramMatrix_congr_diagonal
       exact (Matrix.nondegenerate_iff_det_ne_zero.mpr hA_det).toBilin'
     have hnot := LinearMap.BilinForm.iIsOrtho.not_isOrtho_basis_self_of_nondegenerate
       hv hB_non i
-    simpa [LinearMap.IsOrtho] using hnot
+    simpa using hnot
   · have hP0 : P0ᵀ * A * P0 = Matrix.diagonal d := by
       dsimp only [P0]
       calc
@@ -772,15 +770,15 @@ theorem exists_gramMatrix_congr_diagonal_with_head
   have hBx : B x x = gramQuadraticValue A x := by
     simp [B, Matrix.toBilin'_apply, gramQuadraticValue, Matrix.mulVec,
       dotProduct, Finset.mul_sum, mul_assoc]
-  have hxB : ¬ B.IsOrtho x x := by
+  have hxB : B x x ≠ 0 := by
     intro h
     apply hx
-    simpa [hBx] using LinearMap.BilinForm.isOrtho_def.mp h
+    simpa [hBx] using h
   obtain ⟨v, hv0, hv⟩ :=
     exists_orthogonal_basis_with_head hchar B hB_symm x hxB
   let d : Fin (n + 1) → K := fun i => B (v i) (v i)
   let P0 : Matrix (Fin (n + 1)) (Fin (n + 1)) K := b.toMatrix v
-  letI : Invertible P0 := Module.Basis.invertibleToMatrix b v
+  let : Invertible P0 := Module.Basis.invertibleToMatrix b v
   let P : Matrix.GeneralLinearGroup (Fin (n + 1)) K :=
     Matrix.GeneralLinearGroup.mk'' P0
       ((Matrix.isUnit_iff_isUnit_det P0).mp (isUnit_of_invertible P0))
@@ -791,7 +789,7 @@ theorem exists_gramMatrix_congr_diagonal_with_head
       exact (Matrix.nondegenerate_iff_det_ne_zero.mpr hA_det).toBilin'
     have hnot := LinearMap.BilinForm.iIsOrtho.not_isOrtho_basis_self_of_nondegenerate
       hv hB_non i
-    simpa [d, LinearMap.IsOrtho] using hnot
+    simpa [d] using hnot
   · change Matrix.mulVec P0 finSuccHeadVector = x
     rw [basisFun_toMatrix_mulVec_head v, hv0]
   · have hP0 : P0ᵀ * A * P0 = Matrix.diagonal d := by

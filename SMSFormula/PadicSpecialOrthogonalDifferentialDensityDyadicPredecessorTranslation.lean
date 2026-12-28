@@ -16,6 +16,8 @@ the predecessor form-coordinate ball.  No finite fiber count, quotient, or
 gauge value is asserted here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -119,8 +121,12 @@ theorem
     have h :=
       L.add_mem_dyadicDensityCongruenceSourceAmbientSet_of_mem_formElementaryBall_pred_residueLevel
         (X + Y) (-Y) hXY (by
-          simpa only [mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper,
-            Submodule.coe_neg, Matrix.mul_neg, Matrix.neg_apply, norm_neg] using hY)
+          have hY' := (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper 2 _
+            L.rationalFormMatrix (L.form_symm.map _) L.rationalFormMatrix_det_ne_zero Y).mp hY
+          refine (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper 2 _
+            L.rationalFormMatrix (L.form_symm.map _) L.rationalFormMatrix_det_ne_zero
+              (-Y)).mpr fun q ↦ ?_
+          simpa only [Submodule.coe_neg, Matrix.mul_neg, Matrix.neg_apply, norm_neg] using hY' q)
     simpa [add_assoc] using h
   · intro hX
     exact

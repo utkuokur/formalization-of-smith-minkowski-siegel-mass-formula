@@ -23,6 +23,9 @@ change the square modulo `8`. -/
 def zmodFourLiftToZModEight (a : ZMod 4) : ZMod 8 :=
   (a.val : ZMod 8)
 
+private theorem zmodFourLiftToZModEight_one : zmodFourLiftToZModEight 1 = 1 := by
+  decide
+
 /-- Squaring makes the canonical `ZMod 4`-to-`ZMod 8` lift independent of the
 choice of integral representative. -/
 theorem zmodFourLiftToZModEight_sq_intCast (a : ℤ) :
@@ -282,7 +285,7 @@ theorem identityQuadraticIsometryModFour_column_norm {n : ℕ}
     · intro hj
       simp at hj
   rw [hvec] at h
-  simpa [identityQuadraticModEight_single] using h
+  simpa [identityQuadraticModEight_single, zmodFourLiftToZModEight_one] using h
 
 /-- Distinct columns of a diagonal Type I mod-`4` quadratic isometry have
 cross term killed after multiplying by `2` modulo `8`.  This is the off-diagonal
@@ -473,7 +476,7 @@ theorem identityQuadraticShellModEight_natCard_zero (r : ZMod 8) :
     change Fintype.card {v : Fin 0 → ZMod 4 //
       identityQuadraticModEight v = (0 : ZMod 8)} = 1
     simp [identityQuadraticModEight]
-  · rw [if_neg hr]
+  · rw [ite_eq_right hr]
     rw [Nat.card_eq_fintype_card]
     change Fintype.card {v : Fin 0 → ZMod 4 // identityQuadraticModEight v = r} = 0
     rw [Fintype.card_eq_zero_iff]
@@ -546,42 +549,49 @@ theorem identityQuadraticShellPhase_one (a b : ℤ) :
     identityQuadraticShellPhase a b (1 : ZMod 8) = b := by
   rw [identityQuadraticShellPhase]
   rw [show ZMod.val (1 : ZMod 8) = 1 by rfl]
+  rfl
 
 /-- The phase table at residue `2`. -/
 theorem identityQuadraticShellPhase_two (a b : ℤ) :
     identityQuadraticShellPhase a b (2 : ZMod 8) = -a := by
   rw [identityQuadraticShellPhase]
   rw [show ZMod.val (2 : ZMod 8) = 2 by rfl]
+  rfl
 
 /-- The phase table at residue `3`. -/
 theorem identityQuadraticShellPhase_three (a b : ℤ) :
     identityQuadraticShellPhase a b (3 : ZMod 8) = -b := by
   rw [identityQuadraticShellPhase]
   rw [show ZMod.val (3 : ZMod 8) = 3 by rfl]
+  rfl
 
 /-- The phase table at residue `4`. -/
 theorem identityQuadraticShellPhase_four (a b : ℤ) :
     identityQuadraticShellPhase a b (4 : ZMod 8) = a := by
   rw [identityQuadraticShellPhase]
   rw [show ZMod.val (4 : ZMod 8) = 4 by rfl]
+  rfl
 
 /-- The phase table at residue `5`. -/
 theorem identityQuadraticShellPhase_five (a b : ℤ) :
     identityQuadraticShellPhase a b (5 : ZMod 8) = b := by
   rw [identityQuadraticShellPhase]
   rw [show ZMod.val (5 : ZMod 8) = 5 by rfl]
+  rfl
 
 /-- The phase table at residue `6`. -/
 theorem identityQuadraticShellPhase_six (a b : ℤ) :
     identityQuadraticShellPhase a b (6 : ZMod 8) = -a := by
   rw [identityQuadraticShellPhase]
   rw [show ZMod.val (6 : ZMod 8) = 6 by rfl]
+  rfl
 
 /-- The phase table at residue `7`. -/
 theorem identityQuadraticShellPhase_seven (a b : ℤ) :
     identityQuadraticShellPhase a b (7 : ZMod 8) = -b := by
   rw [identityQuadraticShellPhase]
   rw [show ZMod.val (7 : ZMod 8) = 7 by rfl]
+  rfl
 
 /-- The phase table at residue `-1`. -/
 theorem identityQuadraticShellPhase_neg_one (a b : ℤ) :
@@ -1066,8 +1076,9 @@ theorem identityQuadraticUnitVectorsModFour_natCard_eq_shellCount (n : ℕ) :
 /-- There are no norm-one vectors in dimension zero. -/
 theorem identityQuadraticUnitVectorsModFour_natCard_zero :
     Nat.card (identityQuadraticUnitVectorsModFour 0) = 0 := by
-  simpa [identityQuadraticUnitVectorsModFour] using
-    identityQuadraticShellModEight_natCard_zero (1 : ZMod 8)
+  have h := identityQuadraticShellModEight_natCard_zero (1 : ZMod 8)
+  rw [ite_eq_right (by decide)] at h
+  exact h
 
 /-- One-dimensional Type I diagonal modulo-`8` shell counts. -/
 theorem identityQuadraticShellModEight_natCard_one (r : ZMod 8) :
@@ -1307,7 +1318,8 @@ theorem zmodFourLiftToZModEight_sq_castHom (a : ZMod 4) :
 the original element. -/
 theorem zmodFourLiftToZModEight_cast (a : ZMod 4) :
     (zmodFourLiftToZModEight a).cast = a := by
-  fin_cases a <;> decide
+  revert a
+  decide
 
 /-- Reducing the diagonal Type I norm modulo `8` to modulo `4` gives the
 self-bilinear value. -/
@@ -1585,7 +1597,7 @@ theorem identityQuadraticOrdinaryReflectionMatrix_preserves {n : ℕ}
         fin_cases t <;> decide
       exact hcase b
     · have hQw2 : identityQuadraticModEight w = 6 := by
-        simpa [h2] using hQw
+        simpa [h2, show (2 : ZMod 4) ≠ 0 by decide] using hQw
       have ha : a = 3 * b := by
         simp [a, h2]
         have hcase : ∀ t : ZMod 4, ((1 - 2 : ZMod 4) * t) = 3 * t := by
@@ -2037,7 +2049,7 @@ theorem identityQuadraticCharacteristicUnitVectorsModFour_natCard (n : ℕ) :
   by_cases h : (n : ZMod 8) = 1
   · rw [identityQuadraticCharacteristicUnitVectorsModFour_natCard_of_rank_mod_eq_one n h]
     simp [h]
-  · haveI := identityQuadraticCharacteristicUnitVectorsModFour_isEmpty_of_rank_mod_ne_one n h
+  · have := identityQuadraticCharacteristicUnitVectorsModFour_isEmpty_of_rank_mod_ne_one n h
     have hzero : Nat.card (identityQuadraticCharacteristicUnitVectorsModFour n) = 0 :=
       Nat.card_eq_zero.mpr (Or.inl inferInstance)
     rw [hzero]
@@ -2237,7 +2249,7 @@ theorem identityQuadraticIsometryModFourFirstColumnStabilizer_topTail_bilinear_e
   have h1 : zmodFourLiftToZModEight (1 + a) ^ 2 + q' = 1 + q := by
     have h := identityQuadraticIsometryModFourFirstColumnStabilizer_block_preserves X
       (1 : ZMod 4) w
-    simpa [a, q, q'] using h
+    simpa [a, q, q', zmodFourLiftToZModEight_one] using h
   exact zmodFour_eq_zero_of_lift_sq_block a q q' h0 h1
 
 /-- The top-row tail of a fixed-first-column stabilizer is zero. -/
@@ -2445,7 +2457,7 @@ theorem identityQuadraticIsometryModFourFirstColumnFiber_natCard_eq_zero_of_allO
     (hn : 1 ≤ n) (v : identityQuadraticUnitVectorsModFour (n + 1))
     (hodd : identityQuadraticAllOddModFour v.1) :
     Nat.card (identityQuadraticIsometryModFourFirstColumnFiber n v) = 0 := by
-  haveI := identityQuadraticIsometryModFourFirstColumnFiber_isEmpty_of_allOdd hn v hodd
+  have := identityQuadraticIsometryModFourFirstColumnFiber_isEmpty_of_allOdd hn v hodd
   exact Nat.card_eq_zero.mpr (Or.inl inferInstance)
 
 /-- The ordinary norm-one first-column target: norm-one columns with at least
@@ -2659,7 +2671,7 @@ def identityQuadraticIsometryModFourFirstOrdinaryColumnMap (n : ℕ) (hn : 1 ≤
     ⟨v, by
       rw [identityQuadraticHasEvenCoordinateModFour_iff_not_allOdd]
       intro hodd
-      haveI := identityQuadraticIsometryModFourFirstColumnFiber_isEmpty_of_allOdd hn v hodd
+      have := identityQuadraticIsometryModFourFirstColumnFiber_isEmpty_of_allOdd hn v hodd
       exact isEmptyElim (⟨X, rfl⟩ : identityQuadraticIsometryModFourFirstColumnFiber n v)⟩
 
 /-- The fiber of the corrected first-column projection over an ordinary
@@ -2956,7 +2968,6 @@ instance (n : ℕ) : Fintype (identityLatticeDepthThreeCoordinateSolutionMatrix 
   unfold identityLatticeDepthThreeCoordinateSolutionMatrix
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A depth-three coordinate solution for the diagonal Type I seed preserves the
 mod-`8` diagonal quadratic form on `ZMod 4` coordinates. -/
 theorem identityLatticeDepthThreeCoordinateSolutionMatrix_to_quadraticIsometryModFour_mem
@@ -3004,11 +3015,12 @@ theorem identityLatticeDepthThreeCoordinateSolutionMatrix_to_quadraticIsometryMo
             rw [hxv]
   have hsum :
       ((∑ i, y i ^ 2 : ℤ) : ZMod 8) = ((∑ i, x i ^ 2 : ℤ) : ZMod 8) := by
-    simpa [primePowModulus, identityLattice_quadForm_eq_sum_sq] using hquad
+    rw [identityLattice_quadForm_eq_sum_sq, identityLattice_quadForm_eq_sum_sq] at hquad
+    exact hquad
   calc
     identityQuadraticModEight (X.1.mulVec v)
-        = identityQuadraticModEight (fun i : Fin n => (y i : ZMod 4)) := by
-            rw [← hvec]
+        = identityQuadraticModEight (fun i : Fin n => (y i : ZMod 4)) :=
+            congrArg identityQuadraticModEight hvec.symm
     _ = ((∑ i, y i ^ 2 : ℤ) : ZMod 8) := identityQuadraticModEight_intCast y
     _ = ((∑ i, x i ^ 2 : ℤ) : ZMod 8) := hsum
     _ = identityQuadraticModEight (fun i : Fin n => (x i : ZMod 4)) :=
@@ -3022,7 +3034,6 @@ def identityLatticeDepthThreeCoordinateSolutionMatrixToQuadraticIsometryModFour
     identityQuadraticIsometryModFour n :=
   ⟨X.1, identityLatticeDepthThreeCoordinateSolutionMatrix_to_quadraticIsometryModFour_mem X⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Conversely, a matrix preserving the diagonal Type I quadratic form modulo
 `8` is a depth-three coordinate solution for the diagonal identity lattice. -/
 theorem identityQuadraticIsometryModFour_to_depthThreeCoordinateSolutionMatrix_mem
@@ -3044,7 +3055,7 @@ theorem identityQuadraticIsometryModFour_to_depthThreeCoordinateSolutionMatrix_m
     have hm : localDualQuotientFamilyMatrix (n := n) 2 2 Y = X.1 := by
       exact localDualQuotientFamilyMatrix_liftFamily (n := n) 2 2 X.1
     calc
-      (fun i : Fin n => (y i : ZMod 4)) =
+      (fun i : Fin n => (y i : ZMod (primePowModulus 2 2 : ℕ))) =
           primePowQuotientVector (n := n) 2 2 (D.mkQ y) := by
             exact (primePowQuotientVector_mkQ (n := n) 2 2 y).symm
       _ = primePowQuotientVector (n := n) 2 2
@@ -3053,7 +3064,8 @@ theorem identityQuadraticIsometryModFour_to_depthThreeCoordinateSolutionMatrix_m
       _ = (localDualQuotientFamilyMatrix (n := n) 2 2 Y).mulVec
             (fun j : Fin n => (x j : ZMod 4)) := by
             exact hmat.symm
-      _ = X.1.mulVec (fun j : Fin n => (x j : ZMod 4)) := by
+      _ = Matrix.mulVec (α := ZMod (primePowModulus 2 2 : ℕ)) X.1
+            (fun j : Fin n => (x j : ZMod 4)) := by
             rw [hm]
   have hsum :
       ((∑ i, y i ^ 2 : ℤ) : ZMod 8) = ((∑ i, x i ^ 2 : ℤ) : ZMod 8) := by
@@ -3065,7 +3077,8 @@ theorem identityQuadraticIsometryModFour_to_depthThreeCoordinateSolutionMatrix_m
             rw [hvec]
       _ = identityQuadraticModEight (fun j : Fin n => (x j : ZMod 4)) := X.2 _
       _ = ((∑ i, x i ^ 2 : ℤ) : ZMod 8) := identityQuadraticModEight_intCast x
-  simpa [primePowModulus, identityLattice_quadForm_eq_sum_sq] using hsum
+  rw [identityLattice_quadForm_eq_sum_sq, identityLattice_quadForm_eq_sum_sq]
+  exact hsum
 
 /-- The diagonal Type I `ZMod 4` quadratic-isometry target maps back to the
 native depth-three coordinate-solution subtype. -/
@@ -3583,7 +3596,13 @@ def identityQuadraticShellModEightEvenCorrectionClosed (m : ℕ) (r : ZMod 8) : 
   else
     if r = 0 ∨ r = 3 ∨ r = 4 ∨ r = 7 then oddMag else -oddMag
 
-set_option backward.isDefEq.respectTransparency false in
+/-- Case split on `ZMod 8` by its numerals (unlike `fin_cases`, the cases are `ZMod 8` literals, so
+the `ZMod 8` simp lemmas and hypotheses apply). -/
+private theorem zmodEight_cases (r : ZMod 8) :
+    r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 ∨ r = 7 := by
+  revert r
+  decide
+
 /-- In ranks `2 mod 8`, the closed phase part of the shell model is exactly
 the even-frequency correction in the all-residue integer shell target. -/
 theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_two
@@ -3613,14 +3632,13 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_two
   have h7 : ¬((6 : ZMod 8) = 1 ∨ (6 : ZMod 8) = 5) := by decide
   have h8 : ¬((6 : ZMod 8) = 3 ∨ (6 : ZMod 8) = 7) := by decide
   have h9 : ¬((7 : ZMod 8) = 1 ∨ (7 : ZMod 8) = 5) := by decide
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,
       identityQuadraticShellPhase_six, identityQuadraticShellPhase_seven,
       identityQuadraticShellModEightEvenCorrectionClosed, hmod, hdiv, hpow, hscale, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9] <;> ring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In ranks `3 mod 8`, the closed phase part of the shell model is exactly
 the even-frequency correction in the all-residue integer shell target. -/
 theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_three
@@ -3652,7 +3670,7 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_three
     rw [← pow_add]
     congr 1
     omega
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,
@@ -3660,7 +3678,6 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_three
       identityQuadraticShellModEightEvenCorrectionClosed, hmod, hpow, h0, h3, h4, h7,
       h16, h8] <;> ring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In ranks `4 mod 8`, the closed phase part of the shell model is exactly
 the even-frequency correction in the all-residue integer shell target. -/
 theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_four
@@ -3690,14 +3707,13 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_four
   have h7 : ¬((5 : ZMod 8) = 0 ∨ (5 : ZMod 8) = 4) := by decide
   have h8 : ¬((7 : ZMod 8) = 2 ∨ (7 : ZMod 8) = 6) := by decide
   have h9 : ¬((7 : ZMod 8) = 0 ∨ (7 : ZMod 8) = 4) := by decide
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,
       identityQuadraticShellPhase_six, identityQuadraticShellPhase_seven,
       identityQuadraticShellModEightEvenCorrectionClosed, hmod, hdiv, hpow, hscale, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9] <;> ring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In ranks `5 mod 8`, the closed phase part of the shell model is exactly
 the even-frequency correction in the all-residue integer shell target. -/
 theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_five
@@ -3720,14 +3736,13 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_five
   have h1 : ¬((1 : ZMod 8) = 2 ∨ (1 : ZMod 8) = 3 ∨ (1 : ZMod 8) = 6 ∨ (1 : ZMod 8) = 7) := by decide
   have h2 : ¬((4 : ZMod 8) = 2 ∨ (4 : ZMod 8) = 3 ∨ (4 : ZMod 8) = 6 ∨ (4 : ZMod 8) = 7) := by decide
   have h3 : ¬((5 : ZMod 8) = 2 ∨ (5 : ZMod 8) = 3 ∨ (5 : ZMod 8) = 6 ∨ (5 : ZMod 8) = 7) := by decide
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,
       identityQuadraticShellPhase_six, identityQuadraticShellPhase_seven,
       identityQuadraticShellModEightEvenCorrectionClosed, hmod, hpow, hscale, h0, h1, h2, h3] <;> ring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In ranks `6 mod 8`, the closed phase part of the shell model is exactly
 the even-frequency correction in the all-residue integer shell target. -/
 theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_six
@@ -3757,14 +3772,13 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_six
   have h7 : ¬((5 : ZMod 8) = 3 ∨ (5 : ZMod 8) = 7) := by decide
   have h8 : ¬((6 : ZMod 8) = 3 ∨ (6 : ZMod 8) = 7) := by decide
   have h9 : ¬((6 : ZMod 8) = 1 ∨ (6 : ZMod 8) = 5) := by decide
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,
       identityQuadraticShellPhase_six, identityQuadraticShellPhase_seven,
       identityQuadraticShellModEightEvenCorrectionClosed, hmod, hdiv, hpow, hscale, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9] <;> ring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In ranks `7 mod 8`, the closed phase part of the shell model is exactly
 the even-frequency correction in the all-residue integer shell target. -/
 theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_seven
@@ -3787,14 +3801,13 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_seven
   have h1 : ¬((2 : ZMod 8) = 0 ∨ (2 : ZMod 8) = 3 ∨ (2 : ZMod 8) = 4 ∨ (2 : ZMod 8) = 7) := by decide
   have h2 : ¬((5 : ZMod 8) = 0 ∨ (5 : ZMod 8) = 3 ∨ (5 : ZMod 8) = 4 ∨ (5 : ZMod 8) = 7) := by decide
   have h3 : ¬((6 : ZMod 8) = 0 ∨ (6 : ZMod 8) = 3 ∨ (6 : ZMod 8) = 4 ∨ (6 : ZMod 8) = 7) := by decide
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,
       identityQuadraticShellPhase_six, identityQuadraticShellPhase_seven,
       identityQuadraticShellModEightEvenCorrectionClosed, hmod, hpow, hscale, h0, h1, h2, h3] <;> ring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In positive ranks `0 mod 8`, written as `8 * q + 8`, the closed phase
 part of the shell model is exactly the even-frequency correction in the
 all-residue integer shell target. -/
@@ -3825,14 +3838,13 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_eight
   have h7 : ¬((6 : ZMod 8) = 0 ∨ (6 : ZMod 8) = 4) := by decide
   have h8 : ¬((7 : ZMod 8) = 0 ∨ (7 : ZMod 8) = 4) := by decide
   have h9 : ¬((7 : ZMod 8) = 2 ∨ (7 : ZMod 8) = 6) := by decide
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,
       identityQuadraticShellPhase_six, identityQuadraticShellPhase_seven,
       identityQuadraticShellModEightEvenCorrectionClosed, hmod, hdiv, hpow, hscale, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9] <;> ring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In positive ranks `1 mod 8`, written as `8 * q + 9`, the closed phase
 part of the shell model is exactly the even-frequency correction in the
 all-residue integer shell target. -/
@@ -3858,7 +3870,7 @@ theorem identityQuadraticShellModelPhase_evenCorrection_eight_mul_add_nine
   have h1 : ¬((3 : ZMod 8) = 0 ∨ (3 : ZMod 8) = 1 ∨ (3 : ZMod 8) = 4 ∨ (3 : ZMod 8) = 5) := by decide
   have h2 : ¬((6 : ZMod 8) = 0 ∨ (6 : ZMod 8) = 1 ∨ (6 : ZMod 8) = 4 ∨ (6 : ZMod 8) = 5) := by decide
   have h3 : ¬((7 : ZMod 8) = 0 ∨ (7 : ZMod 8) = 1 ∨ (7 : ZMod 8) = 4 ∨ (7 : ZMod 8) = 5) := by decide
-  fin_cases r <;>
+  rcases zmodEight_cases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [identityQuadraticShellPhase_zero, identityQuadraticShellPhase_one,
       identityQuadraticShellPhase_two, identityQuadraticShellPhase_three,
       identityQuadraticShellPhase_four, identityQuadraticShellPhase_five,

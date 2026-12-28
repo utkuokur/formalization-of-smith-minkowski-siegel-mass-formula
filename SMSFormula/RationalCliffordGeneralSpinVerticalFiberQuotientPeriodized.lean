@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 /-- The class-Haar bind of translated raw Spin fibers is nonzero.  The unit
 logarithmic cutoff has positive finite idele-class integral, while the raw

@@ -249,7 +249,7 @@ theorem concreteSpecialOrthogonalTheta_polarGaussianDual_ne_top
         rationalAdeleVectorPolarGaussianLatticeTestENNReal L (a / (N : ℝ) ^ 2)
           ((g⁻¹).1.1.1.mulVec (rationalAdeleVectorDiagonal n y)))
     rw [← hre]
-    exact ENNReal.tsum_le_tsum fun x ↦
+    exact tsum_le_tsum fun x ↦
       L.rationalAdeleVectorPolarGaussianDualTestENNReal_le_natAbsDisc_scaled a g x
   exact (lt_of_le_of_lt hbound
     (lt_top_iff_ne_top.2

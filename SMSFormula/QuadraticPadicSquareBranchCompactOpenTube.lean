@@ -118,13 +118,13 @@ theorem exists_isOpen_padicSquareBranchAtlasGlue_compactOpen_mul
     simp [h] at this
   have htube : T' ∩ form ⁻¹' B = T ∩ form ⁻¹' B := by
     ext v
-    simp only [hT', Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [hT', Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_preimage]
     exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, hne _ h.2⟩, h.2⟩⟩
   have hslice : ∀ t, t ≠ 0 →
       (Subtype.val ⁻¹' T' : Set {vector : E // form vector = t}) = Subtype.val ⁻¹' T := by
     intro t ht
     ext x
-    simp only [hT', Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, x.property]
+    simp only [hT', Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, x.property]
     exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, ht⟩⟩
   rw [← htube, ← hslice value hvalue]
   refine form.padicSquareBranchAtlasGlue_measure_inter_preimage_eq_mul prime point hpoint
@@ -144,7 +144,7 @@ theorem exists_isOpen_padicSquareBranchAtlasGlue_compactOpen_mul
     intro h; rw [h, norm_zero] at hu1; exact zero_ne_one hu1
   have hstable : ∀ vector, u • vector ∈ T' ↔ vector ∈ T' := by
     intro vector
-    simp only [hT', Set.mem_inter_iff, Set.mem_setOf_eq, QuadraticMap.map_smul, smul_eq_mul,
+    simp only [hT', Set.mem_inter_iff, Set.mem_ofPred_eq, QuadraticMap.map_smul, smul_eq_mul,
       ne_eq, mul_eq_zero, hu0, false_or,
       hst u hwN vector]
   have ht' : t = u ^ 2 * value := by rw [hsq, hwv, div_mul_cancel₀ t hvalue]

@@ -152,7 +152,7 @@ theorem rationalIdeleClassHaar_lintegral_two_log_add
   have hleft : Measurable leftMul := by
     simpa [leftMul] using
       ((continuous_const : Continuous
-          (fun _ : RationalIdeleClassGroup => d)).mul
+          (fun _ : RationalIdeleClassGroup => d)).fun_mul
         (continuous_id : Continuous
           (fun c : RationalIdeleClassGroup => c))).measurable
   have hlog : Measurable rationalIdeleClassLogModule :=

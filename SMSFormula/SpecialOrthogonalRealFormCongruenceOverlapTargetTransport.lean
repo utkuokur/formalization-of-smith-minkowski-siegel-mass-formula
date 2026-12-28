@@ -8,6 +8,8 @@ explicit tangent equivalence.  The reciprocal rational-basis determinant
 enters only through the coordinate-measure transport theorem.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

@@ -28,8 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 local instance mixedPrincipalBlockCylinderTransitionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -247,20 +245,18 @@ theorem
             (fun v : {v // v ∈ T} =>
               V.HeightOnePadicSpecialOrthogonalGroup v.1)
             p) =
-        V.finiteAdelicSpecialOrthogonalExceptionalTransitionHomeomorph
-          S T hST := by
+        ⇑(V.finiteAdelicSpecialOrthogonalExceptionalTransitionHomeomorph
+          S T hST) := by
     funext g
     apply Prod.ext
     · funext v
       rfl
     · funext v
       rfl
-  simpa only [
-    finiteAdelicSpecialOrthogonalExceptionalProductMeasure,
-    finiteAdelicSpecialOrthogonalNewExceptionalProductMeasure,
-    hfun] using hCombined.map_eq
+  exact (congrArg (fun f => Measure.map f
+      (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure T)) hfun).symm.trans
+    hCombined.map_eq
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The normalized integral tail at `S` splits into the normalized finite
 product on the new coordinates `T \ S` and the normalized common tail outside
 `T`. -/
@@ -276,18 +272,26 @@ theorem
       (V.finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
         S T).prod
         (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       IsProbabilityMeasure
         (V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v) :=
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isProbability
       V v
   let p : {v // v ∉ S} → Prop := fun v => v.1 ∈ T
-  let newReindex :=
+  let newReindex :
+      ((v : {v : {v // v ∉ S} // p v}) →
+          V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1.1) ≃ᵐ
+        ((v : {v // v ∈ T \ S}) →
+          V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     MeasurableEquiv.piCongrLeft
       (fun v : {v // v ∈ T \ S} =>
         V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1)
       (tailNewIndexEquiv S T).symm
-  let commonReindex :=
+  let commonReindex :
+      ((v : {v : {v // v ∉ S} // ¬ p v}) →
+          V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1.1) ≃ᵐ
+        ((v : {v // v ∉ T}) →
+          V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) :=
     MeasurableEquiv.piCongrLeft
       (fun v : {v // v ∉ T} =>
         V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1)
@@ -306,13 +310,13 @@ theorem
         (V.finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
           S T) := by
     refine ⟨newReindex.measurable, ?_⟩
-    simpa only [
-      finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure,
-      Measure.infinitePi_eq_pi] using
-        (Measure.infinitePi_map_piCongrLeft
-          (fun v : {v // v ∈ T \ S} =>
-            V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1)
-          (tailNewIndexEquiv S T).symm)
+    have h :=
+      Measure.infinitePi_map_piCongrLeft
+        (fun v : {v // v ∈ T \ S} =>
+          V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1)
+        (tailNewIndexEquiv S T).symm
+    exact h.trans (Measure.infinitePi_eq_pi (fun v : {v // v ∈ T \ S} =>
+      V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1))
   have hCommon :
       MeasurePreserving commonReindex
         (Measure.infinitePi fun
@@ -321,12 +325,18 @@ theorem
               v.1.1)
         (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) := by
     refine ⟨commonReindex.measurable, ?_⟩
-    simpa only [
-      finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure] using
-        (Measure.infinitePi_map_piCongrLeft
-          (fun v : {v // v ∉ T} =>
-            V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1)
-          (tailCommonIndexEquiv S T hST).symm)
+    have h :=
+      Measure.infinitePi_map_piCongrLeft
+        (fun v : {v // v ∉ T} =>
+          V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1)
+        (tailCommonIndexEquiv S T hST).symm
+    exact h
+  have : SFinite (Measure.infinitePi fun v : {v : {v // v ∉ S} // p v} =>
+      V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1.1) :=
+    @instSFiniteOfSigmaFinite _ _ _ (IsFiniteMeasure.toSigmaFinite _)
+  have : SFinite (Measure.infinitePi fun v : {v : {v // v ∉ S} // ¬ p v} =>
+      V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1.1) :=
+    @instSFiniteOfSigmaFinite _ _ _ (IsFiniteMeasure.toSigmaFinite _)
   have hCombined := (hNew.prod hCommon).comp hPart
   have hfun :
       (Prod.map newReindex commonReindex) ∘
@@ -334,17 +344,17 @@ theorem
             (fun v : {v // v ∉ S} =>
               V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1)
             p) =
-        V.finiteAdelicSpecialOrthogonalIntegralTailTransitionHomeomorph
-          S T hST := by
+        ⇑(V.finiteAdelicSpecialOrthogonalIntegralTailTransitionHomeomorph
+          S T hST) := by
     funext g
     apply Prod.ext
     · funext v
       rfl
     · funext v
       rfl
-  simpa only [
-    finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure,
-    hfun] using hCombined.map_eq
+  exact (congrArg (fun f => Measure.map f
+      (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S)) hfun).symm.trans
+    hCombined.map_eq
 
 /-! ## Nested transition coordinates -/
 
@@ -428,23 +438,23 @@ theorem
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S).prod
         ((V.finiteAdelicSpecialOrthogonalNewExceptionalProductMeasure S T).prod
           (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure T) :=
     finiteAdelicSpecialOrthogonalExceptionalProductMeasure_isSigmaFinite V T
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure T) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) :=
     finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure_isProbability
       V T
-  letI : IsZeroOrProbabilityMeasure
+  let : IsZeroOrProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) := by
     infer_instance
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) :=
     IsZeroOrProbabilityMeasure.toIsFiniteMeasure _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T) :=
     IsFiniteMeasure.toSigmaFinite _
   have hidTail :
@@ -483,14 +493,12 @@ theorem
         ((V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure T).prod
           (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T)) =
       _
-  rw [
-    ← Measure.map_map,
-    ← Measure.map_prod_map,
-    V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure_map_transition
-      S T hST,
-    hidTail,
-    hAssoc]
-  all_goals fun_prop
+  refine (Measure.map_map (by fun_prop) (by fun_prop)).symm.trans ?_
+  refine (congrArg (Measure.map _)
+    (Measure.map_prod_map _ _ (by fun_prop) (by fun_prop)).symm).trans ?_
+  exact (congrArg (Measure.map _) (congrArg₂ Measure.prod
+    (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure_map_transition
+      S T hST) hidTail)).trans hAssoc
 
 /-- The `S` exceptional/tail source measure becomes the literal nested product
 of the old exceptional, new normalized integral, and common-tail measures. -/
@@ -508,23 +516,23 @@ theorem
         ((V.finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
           S T).prod
           (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S) :=
     finiteAdelicSpecialOrthogonalExceptionalProductMeasure_isSigmaFinite V S
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) :=
     finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure_isProbability
       V S
-  letI : IsZeroOrProbabilityMeasure
+  let : IsZeroOrProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) := by
     infer_instance
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) :=
     IsZeroOrProbabilityMeasure.toIsFiniteMeasure _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   have hid :
@@ -537,13 +545,12 @@ theorem
   unfold
     finiteAdelicSpecialOrthogonalSmallerTransitionSourceHomeomorph
     finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-  rw [
-    Homeomorph.coe_prodCongr,
-    ← Measure.map_prod_map,
-    hid,
-    V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure_map_transition
-      S T hST]
-  all_goals fun_prop
+  refine (congrArg (fun f => Measure.map f _)
+    (Homeomorph.coe_prodCongr _ _)).trans ?_
+  exact (Measure.map_prod_map _ _ (by fun_prop) (by fun_prop)).symm.trans
+    (congrArg₂ Measure.prod hid
+      (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure_map_transition
+        S T hST))
 
 /-- The conjugated exceptional/tail coordinate embedding is measurably
 embedded; this follows directly by conjugating the genuine mixed-block
@@ -556,10 +563,7 @@ theorem
     MeasurableEmbedding
       (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockTransitionCoordinateHom
         S T hST) := by
-  simpa only [
-    finiteAdelicSpecialOrthogonalMixedPrincipalBlockTransitionCoordinateHom,
-    MonoidHom.coe_comp,
-    Function.comp_def] using
+  exact
       ((V.finiteAdelicSpecialOrthogonalExceptionalTailMixedHomeomorph T).symm
         |>.measurableEmbedding.comp
           ((V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockTransitionEmbedding_measurableEmbedding
@@ -605,10 +609,7 @@ theorem
     have hNewTail :=
       (V.finiteAdelicSpecialOrthogonalNewIntegralExceptionalInclusion_measurableEmbedding
         S T).prodMap hIdTail
-    simpa only [
-      inclusion,
-      finiteAdelicSpecialOrthogonalTransitionSourceInclusion] using
-        hIdOld.prodMap hNewTail
+    exact hIdOld.prodMap hNewTail
   have hfun : larger ∘ coordinate = inclusion ∘ smaller := by
     funext g
     exact
@@ -619,56 +620,61 @@ theorem
         T).comap coordinate =
         ((Measure.map larger
           (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-            T)).comap larger).comap coordinate := by
-          rw [larger.measurableEmbedding.comap_map]
+            T)).comap larger).comap coordinate :=
+          (congrArg (Measure.comap coordinate)
+            (larger.measurableEmbedding.comap_map _)).symm
     _ = (Measure.map larger
           (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-            T)).comap (larger ∘ coordinate) := by
-          rw [Measure.comap_comap
+            T)).comap (larger ∘ coordinate) :=
+          Measure.comap_comap
             hCoordinate.measurableSet_image'
             larger.injective
-            larger.measurableEmbedding.measurableSet_image']
+            larger.measurableEmbedding.measurableSet_image' _
     _ = (Measure.map larger
           (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-            T)).comap (inclusion ∘ smaller) := by rw [hfun]
+            T)).comap (inclusion ∘ smaller) :=
+          congrArg (fun f => Measure.comap f (Measure.map larger
+            (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
+              T))) hfun
     _ = ((Measure.map larger
           (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-            T)).comap inclusion).comap smaller := by
-          rw [Measure.comap_comap
+            T)).comap inclusion).comap smaller :=
+          (Measure.comap_comap
             smaller.measurableEmbedding.measurableSet_image'
             hInclusion.injective
-            hInclusion.measurableSet_image']
+            hInclusion.measurableSet_image' _).symm
     _ = (((V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S).prod
             ((V.finiteAdelicSpecialOrthogonalNewExceptionalProductMeasure
               S T).prod
               (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure
-                T))).comap inclusion).comap smaller := by
-          rw [
-            V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure_map_largerTransition
-              S T hST]
+                T))).comap inclusion).comap smaller :=
+          congrArg (fun m => (m.comap inclusion).comap smaller)
+            (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure_map_largerTransition
+              S T hST)
     _ = (V.finiteAdelicSpecialOrthogonalTransitionVolume S T •
           ((V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S).prod
             ((V.finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
               S T).prod
               (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure
-                T)))).comap smaller := by
-          rw [
-            V.finiteAdelicSpecialOrthogonalTransitionSourceProduct_comap_eq_volume_smul
-              S T]
+                T)))).comap smaller :=
+          congrArg (Measure.comap smaller)
+            (V.finiteAdelicSpecialOrthogonalTransitionSourceProduct_comap_eq_volume_smul
+              S T)
     _ = V.finiteAdelicSpecialOrthogonalTransitionVolume S T •
           (((V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S).prod
             ((V.finiteAdelicSpecialOrthogonalNewNormalizedIntegralProductMeasure
               S T).prod
               (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure
-                T))).comap smaller) := by
-          rw [Measure.comap_smul]
+                T))).comap smaller) :=
+          Measure.comap_smul _
     _ = V.finiteAdelicSpecialOrthogonalTransitionVolume S T •
         V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-          S := by
-          rw [
-            ← V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure_map_smallerTransition
-              S T hST,
-            smaller.measurableEmbedding.comap_map]
+          S :=
+          congrArg (V.finiteAdelicSpecialOrthogonalTransitionVolume S T • ·)
+            ((congrArg (Measure.comap smaller)
+              (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure_map_smallerTransition
+                S T hST).symm).trans
+              (smaller.measurableEmbedding.comap_map _))
 
 /-! ## Exact mixed-cylinder transition -/
 
@@ -717,47 +723,51 @@ theorem
         Measure.map sourceToMixedS
           (((Measure.map sourceToMixedT
               (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-                T)).comap embedding).comap sourceToMixedS) := by
-          rw [
-            sourceToMixedS.measurableEmbedding.map_comap,
-            sourceToMixedS.surjective.range_eq,
-            Measure.restrict_univ]
+                T)).comap embedding).comap sourceToMixedS) :=
+          ((sourceToMixedS.measurableEmbedding.map_comap _).trans
+            ((congrArg (Measure.restrict _) sourceToMixedS.surjective.range_eq).trans
+              Measure.restrict_univ)).symm
     _ = Measure.map sourceToMixedS
           ((Measure.map sourceToMixedT
             (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-              T)).comap (embedding ∘ sourceToMixedS)) := by
-          rw [Measure.comap_comap
+              T)).comap (embedding ∘ sourceToMixedS)) :=
+          congrArg (Measure.map sourceToMixedS) (Measure.comap_comap
             sourceToMixedS.measurableEmbedding.measurableSet_image'
             hEmbedding.injective
-            hEmbedding.measurableSet_image']
+            hEmbedding.measurableSet_image' _)
     _ = Measure.map sourceToMixedS
           ((Measure.map sourceToMixedT
             (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-              T)).comap (sourceToMixedT ∘ coordinate)) := by
-          rw [hfun]
+              T)).comap (sourceToMixedT ∘ coordinate)) :=
+          congrArg (fun f => Measure.map sourceToMixedS (Measure.comap f
+            (Measure.map sourceToMixedT
+              (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
+                T)))) hfun
     _ = Measure.map sourceToMixedS
           (((Measure.map sourceToMixedT
             (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-              T)).comap sourceToMixedT).comap coordinate) := by
-          rw [Measure.comap_comap
+              T)).comap sourceToMixedT).comap coordinate) :=
+          congrArg (Measure.map sourceToMixedS) (Measure.comap_comap
             hCoordinate.measurableSet_image'
             sourceToMixedT.injective
-            sourceToMixedT.measurableEmbedding.measurableSet_image']
+            sourceToMixedT.measurableEmbedding.measurableSet_image' _).symm
     _ = Measure.map sourceToMixedS
           ((V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-            T).comap coordinate) := by
-          rw [sourceToMixedT.measurableEmbedding.comap_map]
+            T).comap coordinate) :=
+          congrArg (fun m => Measure.map sourceToMixedS (m.comap coordinate))
+            (sourceToMixedT.measurableEmbedding.comap_map _)
     _ = Measure.map sourceToMixedS
           (V.finiteAdelicSpecialOrthogonalTransitionVolume S T •
             V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-              S) := by
-          rw [
-            V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure_comap_transition
-              S T hST]
+              S) :=
+          congrArg (Measure.map sourceToMixedS)
+            (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure_comap_transition
+              S T hST)
     _ = V.finiteAdelicSpecialOrthogonalTransitionVolume S T •
           Measure.map sourceToMixedS
             (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
-              S) := by
-          rw [Measure.map_smul]
+              S) :=
+          Measure.map_smul _
+            sourceToMixedS.measurableEmbedding.measurable.aemeasurable
 
 end RationalQuadraticSpaceMatrix

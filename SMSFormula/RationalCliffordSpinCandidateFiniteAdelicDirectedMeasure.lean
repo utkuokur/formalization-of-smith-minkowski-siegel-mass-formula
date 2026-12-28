@@ -23,8 +23,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1200000
 
 local instance finiteAdelicSpinDirectedMeasureDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -307,13 +305,13 @@ theorem
           S Set.univ ≠ 0 := by
     rw [
       V.finiteAdelicCliffordSpinCandidateCoherentGenuineAdmissiblePrincipalBlockMeasure_eq_weight_smul,
-      Measure.smul_apply,
+      smul_apply,
       V.finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockMeasure_univ]
     apply mul_ne_zero
     · exact
         V.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight_ne_zero S
     · exact Finset.prod_ne_zero_iff.mpr fun v _ => by
-        letI : Measure.IsHaarMeasure
+        let : Measure.IsHaarMeasure
             (V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1) :=
           V.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isHaarMeasure
             v.1

@@ -33,9 +33,9 @@ def binaryFieldEulerFactor (K : PositiveDefiniteIntegralLattice 2) (p : {p : ℕ
 /-- Every field factor is positive, including the original bad primes. -/
 theorem binaryFieldEulerFactor_pos (K : PositiveDefiniteIntegralLattice 2) (p : {p : ℕ // p.Prime}) :
     0<K.binaryFieldEulerFactor p := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : Fact p.val.Prime := ⟨p.prop⟩
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : Fact p.val.Prime := ⟨p.prop⟩
   have hp : (1 : ℝ)<p.val := by exact_mod_cast p.prop.one_lt
   have hpos : (0 : ℝ)<p.val := by positivity
   unfold binaryFieldEulerFactor
@@ -51,8 +51,8 @@ theorem binaryFieldEulerFactor_pos (K : PositiveDefiniteIntegralLattice 2) (p : 
 theorem massLocalFactorAtPrime_eq_binaryFieldEulerFactor_of_good
     (K : PositiveDefiniteIntegralLattice 2) (p : {p : ℕ // p.Prime}) (hp : p ∉ massBadPrimeSet K) :
     massLocalFactorAtPrime K p=K.binaryFieldEulerFactor p := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   rw [massLocalFactorAtPrime_eq_goodPrimeEvenEulerFactor K p hp 1 (by norm_num) (by norm_num)]
   simp only [goodPrimeEvenEulerFactor,goodPrimeEulerCore,Nat.sub_self,Finset.Icc_eq_empty_of_lt
     (show 0<1 by norm_num),Finset.prod_empty,one_mul,Nat.cast_one,Real.rpow_neg_one]
@@ -90,8 +90,8 @@ theorem binaryMassLocalFactor_eq_dualCount (K : PositiveDefiniteIntegralLattice 
   push_cast
   by_cases hp : p=2
   all_goals norm_num [dualCountNormalizationFactor,twoPadicNormInvPow,hp]
-  all_goals ring
-  all_goals simp
+  ring_nf
+  simp
 
 /-- Exact finite product comparison. No bad-prime density is evaluated. -/
 theorem massFinitePrimeInverseProduct_eq_binaryField_mul_bad
@@ -105,8 +105,8 @@ theorem massFinitePrimeInverseProduct_eq_binaryField_mul_bad
   apply Finset.prod_congr rfl
   intro p _
   by_cases hp : p ∈ massBadPrimeSet K
-  · rw [if_pos hp,← mul_assoc,inv_mul_cancel₀ (K.binaryFieldEulerFactor_pos p).ne',one_mul]
-  · rw [if_neg hp,mul_one,massLocalInverseFactorAtPrime,
+  · rw [ite_eq_left hp,← mul_assoc,inv_mul_cancel₀ (K.binaryFieldEulerFactor_pos p).ne',one_mul]
+  · rw [ite_eq_right hp,mul_one,massLocalInverseFactorAtPrime,
       massLocalFactorAtPrime_eq_binaryFieldEulerFactor_of_good K p hp]
 
 /-- The increasing-prime field inverse product converges to the same
@@ -117,9 +117,9 @@ theorem binaryFieldInverseProduct_tendsto_residue (K : PositiveDefiniteIntegralL
     Tendsto (fun N : ℕ => ∏ p ∈ rationalPrimesUpTo N, (K.binaryFieldEulerFactor p)⁻¹)
       atTop (𝓝 (NumberField.dedekindZeta_residue
         (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)))) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : NeZero (goodPrimeEvenDirichletModulus K 1) :=
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : NeZero (goodPrimeEvenDirichletModulus K 1) :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos K 1)⟩
   have h := K.binaryFieldInverseEulerProduct_tendsto_correctedLFunction
   dsimp only at h
@@ -127,7 +127,7 @@ theorem binaryFieldInverseProduct_tendsto_residue (K : PositiveDefiniteIntegralL
   have hr := Complex.continuous_re.tendsto _ |>.comp h
   simpa only [binaryFieldEulerFactor,← Complex.ofReal_natCast,← Complex.ofReal_intCast,
     ← Complex.ofReal_one,← Complex.ofReal_inv,← Complex.ofReal_mul,← Complex.ofReal_sub,
-    ← Complex.ofReal_prod,Complex.ofReal_re,div_eq_mul_inv] using hr
+    ← Complex.ofReal_prod,Complex.ofReal_re,div_eq_mul_inv,Function.comp_def] using hr
 
 /-- The actual ordered density product now has a canonical value with
 no L-function or uncomputed infinite product in its expression. -/
@@ -140,8 +140,8 @@ theorem massLocalInverseProductTendsTo_binaryResidue_mul_badDensity
         (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))*
           K.binaryBadDensityCorrection) := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have he : ∀ᶠ N : ℕ in atTop,
       (rationalPrimesUpTo N).filter (fun p => p ∈ massBadPrimeSet K)=massBadPrimeSet K := by
     filter_upwards [eventually_ge_atTop ((massBadPrimeSet K).sup fun p => p.val)] with N hN
@@ -167,8 +167,8 @@ theorem massLocalInverseProductTendsTo_iff_binaryResidue_mul_badDensity
       P=NumberField.dedekindZeta_residue
         (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))*
           K.binaryBadDensityCorrection := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   constructor
   · intro h
     exact tendsto_nhds_unique h K.massLocalInverseProductTendsTo_binaryResidue_mul_badDensity
@@ -190,9 +190,9 @@ theorem binaryMassFormula_iff_finite_badDensity_identity (K : PositiveDefiniteIn
         Real.sqrt |(K.binaryPrimitiveDiscriminant : ℝ)| *
           ∏ p ∈ K.binaryOrderIndex.primeFactors,
             (1-(conductorPrimeSign (NumberField.discr E) p : ℝ)/(p : ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI := K.finite_binaryClassGroup
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let := K.finite_binaryClassGroup
   let O := DiscriminantOrder K.binaryPrimitiveDiscriminant
   let E := FractionRing O
   let t : ℝ := Nat.card (powMonoidHom 2 : ClassGroup O →* ClassGroup O).ker

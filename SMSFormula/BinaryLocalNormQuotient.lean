@@ -28,7 +28,7 @@ def normResidueHom (p : ℕ) [Fact p.Prime] : ℤ_[p] →+* ZMod (normResidueMod
     subst p
     exact PadicInt.toZModPow 3
   else
-    (ZMod.ringEquivCongr (show normResidueModulus p=p from if_neg hp)).symm.toRingHom.comp
+    (ZMod.ringEquivCongr (show normResidueModulus p=p from ite_eq_right hp)).symm.toRingHom.comp
       (PadicInt.toZMod (p := p))
 
 def normResidueUnits (p : ℕ) [Fact p.Prime] :
@@ -74,13 +74,13 @@ theorem isSquare_of_normResidueUnits_eq_one (p : ℕ) [Fact p.Prime]
   by_cases hp : p=2
   · subst p
     have hr : PadicInt.toZModPow 3 (u : ℤ_[2])=1 := by
-      simpa [normResidueHom] using h
+      simpa [normResidueHom] using! h
     exact (PadicInt.isSquare_coe_iff_isSquare_of_isUnit u.isUnit).mp
       ((PadicInt.isSquare_coe_iff_toZModPow_three_eq_one_of_isUnit u.isUnit).mpr hr)
-  · have hm : normResidueModulus p=p := if_neg hp
+  · have hm : normResidueModulus p=p := ite_eq_right hp
     have hr : PadicInt.toZMod (u : ℤ_[p])=1 := by
       apply (ZMod.ringEquivCongr hm).symm.injective
-      simpa only [normResidueHom, dif_neg hp, RingHom.comp_apply,
+      simpa only [normResidueHom, dite_eq_right hp, RingHom.comp_apply,
         RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, map_one] using h
     apply (PadicInt.isSquare_iff_isSquare_toZMod_of_isUnit hp u.isUnit).mpr
     rw [hr]
@@ -129,7 +129,7 @@ theorem finite_orderUnitNormQuotient (p : ℕ) [Fact p.Prime] (D : ℤ) :
 
 theorem card_orderUnitNormQuotient_pos (p : ℕ) [Fact p.Prime] (D : ℤ) :
     0<Nat.card (OrderUnitNormQuotient ℤ_[p] D) := by
-  letI := finite_orderUnitNormQuotient p D
+  let := finite_orderUnitNormQuotient p D
   exact Nat.card_pos
 
 theorem card_orderUnitNormQuotient_eq_residue (p : ℕ) [Fact p.Prime] (D : ℤ) :

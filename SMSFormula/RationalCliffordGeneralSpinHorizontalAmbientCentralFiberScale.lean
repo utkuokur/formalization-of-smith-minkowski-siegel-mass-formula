@@ -79,7 +79,7 @@ theorem fullAdelicDifferentialCentralFiberBoundMeasure_eq_stabilizerVolume_smul
   rw [
     L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_eq_stabilizerVolume_smul_general
       hP,
-    Measure.bind_smul]
+    Measure.bind_smul _ _ L.fullAdelicDifferentialCentralFiberKernelAtSO.measurable.aemeasurable]
 
 /-! ## Invariance at the normalized scale -/
 
@@ -138,7 +138,7 @@ theorem map_mul_left_fullAdelicInvariantDifferentialCentralFiberBoundMeasure
         L.fullAdelicDifferentialCentralFiberKernelAtSO h s) :=
     L.fullAdelicDifferentialCentralFiberKernelAtSO.measurable_coe hs
   rw [← lintegral_map' hmeas.aemeasurable hB.aemeasurable]
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       V.fullAdelicInvariantDifferentialGroupMeasure :=
     V.fullAdelicInvariantDifferentialGroupMeasure_isMulLeftInvariant
   rw [Measure.IsMulLeftInvariant.map_mul_left_eq_self]

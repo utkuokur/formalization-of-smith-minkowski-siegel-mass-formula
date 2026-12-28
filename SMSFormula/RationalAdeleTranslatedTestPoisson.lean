@@ -43,7 +43,7 @@ theorem tsum_polarGaussianTensor_unitPreimageCarrier_poisson_weyl
               (rationalAdeleVectorFinitePart n x))
           (rationalAdeleVectorDiagonal n y) := by
   obtain ⟨N, hN, hlow, hhigh⟩ := exists_natScale_translatedCarrier_sandwich M
-  haveI : NeZero (N * N) := ⟨Nat.mul_ne_zero hN hN⟩
+  have : NeZero (N * N) := ⟨Nat.mul_ne_zero hN hN⟩
   exact RationalQuadraticSpaceMatrix.tsum_polarGaussianTensor_wideSandwichCarrier_poisson_weyl
     L hb hN (fun {x y} hx hy ↦ add_mem_translatedCarrier M.1 hx hy)
     (fun {x} hx ↦ neg_mem_translatedCarrier M.1 hx) hlow hhigh

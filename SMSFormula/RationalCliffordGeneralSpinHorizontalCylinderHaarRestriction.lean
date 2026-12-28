@@ -79,8 +79,6 @@ local instance horizontalCylinderHaarRestrictionTailBorelSpace
     BorelSpace (V.CliffordGeneralSpinHorizontalIntegralTail S) :=
   Pi.borelSpace
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 /-! ## Finite-adelic carrier -/
 
@@ -162,7 +160,8 @@ theorem finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_restrict_identityC
       cliffordGeneralSpinHorizontalCoherentRestrictedPrincipalBlockMeasure
       cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure
       cliffordGeneralSpinHorizontalIdentityChartSourceToAmbient
-    simp_rw [Measure.map_smul]
+    rw [Measure.map_smul _ he.aemeasurable, Measure.map_smul _ hi.aemeasurable,
+      Measure.map_smul _ (hi.comp (he.comp hh)).aemeasurable]
     congr 1
     rw [Measure.map_map hi he, Measure.map_map (hi.comp he) hh]
     simp only [Function.comp_def]
@@ -208,7 +207,8 @@ theorem finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_restrict_identityC
         cliffordGeneralSpinHorizontalCoherentIdentityChartRestrictedPrincipalBlockMeasure
         cliffordGeneralSpinHorizontalIdentityChartRestrictedPrincipalBlockMeasure
         cliffordGeneralSpinHorizontalIdentityChartSourceToAmbient
-      simp_rw [Measure.map_smul]
+      rw [Measure.map_smul _ he.aemeasurable, Measure.map_smul _ hi.aemeasurable,
+        Measure.map_smul _ (hi.comp (he.comp hh)).aemeasurable]
       congr 1
       rw [Measure.map_map hi he, Measure.map_map (hi.comp he) hh]
       simp only [Function.comp_def]
@@ -235,10 +235,10 @@ theorem realFiniteCliffordGeneralSpinHorizontalGroupMeasure_restrict_identityCha
     V.realFiniteCliffordGeneralSpinHorizontalGroupMeasure.restrict
         (V.cliffordGeneralSpinHorizontalIdentityChartRealFiniteCarrier S) =
       V.cliffordGeneralSpinHorizontalCoherentIdentityChartRealFiniteMeasure S := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
-  letI : SigmaFinite
+  let : SigmaFinite
       V.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     Measure.IsHaarMeasure.sigmaFinite _
   unfold realFiniteCliffordGeneralSpinHorizontalGroupMeasure

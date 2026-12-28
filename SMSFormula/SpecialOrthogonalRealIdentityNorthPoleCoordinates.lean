@@ -14,8 +14,6 @@ open Metric Set
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 /-- Drop the final coordinate from the ambient Euclidean space. -/
 def identitySpecialOrthogonalNorthPoleCoordinateLinearMap (n : ℕ) :

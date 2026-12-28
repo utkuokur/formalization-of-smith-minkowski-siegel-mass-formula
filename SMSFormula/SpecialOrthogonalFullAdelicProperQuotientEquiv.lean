@@ -18,8 +18,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- The unique rational diagonal element moving an adelic `SO` point into
 the proper fundamental domain. -/

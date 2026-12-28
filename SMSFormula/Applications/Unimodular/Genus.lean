@@ -46,7 +46,7 @@ theorem identityLattice_zero_genus_subsingleton :
 /-- The rank-zero identity seed has one ordinary genus class. -/
 theorem identityLattice_zero_genus_card :
     Fintype.card (identityLattice 0).genus = 1 := by
-  haveI := identityLattice_zero_genus_subsingleton
+  have := identityLattice_zero_genus_subsingleton
   rw [Fintype.card_eq_one_iff]
   exact ⟨⟨(identityLattice 0).globalIsometryClass, mem_genus_self _⟩,
     fun C => Subsingleton.elim C _⟩
@@ -79,7 +79,7 @@ theorem identityLattice_one_genus_subsingleton :
 /-- The rank-one identity seed has one ordinary genus class. -/
 theorem identityLattice_one_genus_card :
     Fintype.card (identityLattice 1).genus = 1 := by
-  haveI := identityLattice_one_genus_subsingleton
+  have := identityLattice_one_genus_subsingleton
   rw [Fintype.card_eq_one_iff]
   exact ⟨⟨(identityLattice 1).globalIsometryClass, mem_genus_self _⟩,
     fun C => Subsingleton.elim C _⟩
@@ -112,7 +112,7 @@ one ordinary class in the rank-two identity genus. -/
 theorem identityLattice_two_genus_card_of_rank_two_unimodular_classification
     (hclass : ∀ L : PositiveDefiniteIntegralLattice 2, L.IsUnimodular → L.IsGlobalIsometry (identityLattice 2)) :
     Fintype.card (identityLattice 2).genus = 1 := by
-  haveI := identityLattice_two_genus_subsingleton_of_rank_two_unimodular_classification hclass
+  have := identityLattice_two_genus_subsingleton_of_rank_two_unimodular_classification hclass
   rw [Fintype.card_eq_one_iff]
   exact ⟨⟨(identityLattice 2).globalIsometryClass, mem_genus_self _⟩,
     fun C => Subsingleton.elim C _⟩

@@ -22,8 +22,6 @@ open scoped ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedRealExceptionalBaseDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -58,7 +56,8 @@ theorem map_realUnitSquareIdentityChartAmbientSourceMeasure_sq :
   have hc0 : c ≠ 0 := by simp [c]
   have hct : c ≠ ⊤ := by simp [c]
   have hbranch : realUnitSquareIdentityChartSourceMeasure = c • μ := by
-    simpa only [c, μ] using realUnitSquareBranchChangeOfVariables
+    simpa only [c, μ, RealUnitSquareBranchChangeOfVariables, ENNReal.smul_def] using
+      realUnitSquareBranchChangeOfVariables
   have hmap : ν = c • Measure.map chart.toHomeomorphSourceTarget μ := by
     calc
       ν = Measure.map chart.toHomeomorphSourceTarget
@@ -67,6 +66,7 @@ theorem map_realUnitSquareIdentityChartAmbientSourceMeasure_sq :
       _ = Measure.map chart.toHomeomorphSourceTarget (c • μ) := by rw [hbranch]
       _ = c • Measure.map chart.toHomeomorphSourceTarget μ := by
         rw [Measure.map_smul]
+        exact chart.toHomeomorphSourceTarget.measurable.aemeasurable
   apply smul_measure_injective_of_ne_zero_ne_top hc0 hct
   calc
     c • Measure.map chart.toHomeomorphSourceTarget μ = ν := hmap.symm
@@ -123,7 +123,8 @@ theorem map_padicUnitSquareIdentityChartAmbientSourceMeasure_sq
   have hkt : k ≠ ⊤ := by
     exact ENNReal.coe_ne_top
   have hbranch : padicUnitSquareIdentityChartSourceMeasure p = c • μMath := by
-    simpa only [c, μMath, rationalIdeleFinitePlaceSquareModulus] using
+    simpa only [c, μMath, rationalIdeleFinitePlaceSquareModulus,
+      PadicUnitSquareBranchChangeOfVariables, ENNReal.smul_def] using
       (padicUnitSquareBranchChangeOfVariables p)
   have hmapMath : Measure.map chart.toHomeomorphSourceTarget μMath = c⁻¹ • νMath := by
     have hmap : νMath = c • Measure.map chart.toHomeomorphSourceTarget μMath := by
@@ -134,6 +135,7 @@ theorem map_padicUnitSquareIdentityChartAmbientSourceMeasure_sq
         _ = Measure.map chart.toHomeomorphSourceTarget (c • μMath) := by rw [hbranch]
         _ = c • Measure.map chart.toHomeomorphSourceTarget μMath := by
           rw [Measure.map_smul]
+          exact chart.toHomeomorphSourceTarget.measurable.aemeasurable
     apply smul_measure_injective_of_ne_zero_ne_top hc0 hct
     calc
       c • Measure.map chart.toHomeomorphSourceTarget μMath = νMath := hmap.symm
@@ -156,6 +158,7 @@ theorem map_padicUnitSquareIdentityChartAmbientSourceMeasure_sq
     k • Measure.map chart.toHomeomorphSourceTarget μ =
         Measure.map chart.toHomeomorphSourceTarget μMath := by
       rw [hsource, Measure.map_smul]
+      exact chart.toHomeomorphSourceTarget.measurable.aemeasurable
     _ = c⁻¹ • νMath := hmapMath
     _ = k • (c⁻¹ • ν) := by rw [htarget, smul_smul, smul_smul, mul_comm k]
 
@@ -187,7 +190,7 @@ def rationalIdeleDifferentialExceptionalSquareChartToTarget
 theorem measurable_rationalIdeleDifferentialExceptionalSquareChartToTarget
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (rationalIdeleDifferentialExceptionalSquareChartToTarget S) :=
-  measurable_pi_lambda _ fun v =>
+  Measurable.of_eval fun v =>
     (Rat.unitSquareIdentityChart
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).toHomeomorphSourceTarget.measurable.comp
         (measurable_pi_apply v)
@@ -212,15 +215,15 @@ theorem map_rationalIdeleDifferentialExceptionalSquareChartToTarget
       Measure.map (f v) (μ v) =
         ((rationalIdeleFinitePlaceSquareModulus v.1 : ℝ≥0∞)⁻¹) • ν v :=
     map_padicUnitSquareIdentityChartAmbientSourceMeasure_sq v.1
-  letI (v : {v // v ∈ S}) : SigmaFinite (ν v) := by
+  let (v : {v // v ∈ S}) : SigmaFinite (ν v) := by
     unfold ν padicUnitSquareIdentityChartDifferentialTargetMeasure
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [map_comap_subtype_coe
       (Rat.unitSquareIdentityChart
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).open_target.measurableSet]
     infer_instance
-  letI (v : {v // v ∈ S}) : SigmaFinite (Measure.map (f v) (μ v)) := by
-    letI : SigmaFinite (μ v) := by
+  let (v : {v // v ∈ S}) : SigmaFinite (Measure.map (f v) (μ v)) := by
+    let : SigmaFinite (μ v) := by
       unfold μ padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
       rw [map_comap_subtype_coe
@@ -241,9 +244,9 @@ theorem map_rationalIdeleDifferentialExceptionalSquareChartToTarget
   rw [hpi]
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.smul_apply, Measure.pi_pi _ s]
+  rw [smul_apply, Measure.pi_pi _ s]
   simp_rw [hlocal]
-  simp only [Measure.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   rw [show
     (rationalIdeleFiniteExceptionalSquareModulus S : ℝ≥0∞)⁻¹ =
         ∏ v : {v // v ∈ S},
@@ -261,7 +264,7 @@ theorem map_rationalIdeleDifferentialExceptionalSquareChartToTarget
             rationalIdeleFinitePlaceSquareModulus]
         _ = ∏ v : {v // v ∈ S},
               (rationalIdeleFinitePlaceSquareModulus v.1 : ℝ≥0∞)⁻¹ := by
-          rw [ENNReal.coe_finset_prod]
+          rw [ENNReal.ofNNReal_finsetProd]
           apply Finset.prod_congr rfl
           intro v hv
           exact ENNReal.coe_inv
@@ -315,24 +318,24 @@ theorem map_retainedRealExceptionalSquareChartToTarget
         _ = 1 := hcprod
         _ = cR⁻¹ * cR := (ENNReal.inv_mul_cancel hcR0 hcRtop).symm
     rw [hcE, inv_inv, ENNReal.inv_mul_cancel hcR0 hcRtop]
-  letI : SigmaFinite μR := by
+  let : SigmaFinite μR := by
     unfold μR realUnitSquareIdentityChartAmbientSourceMeasure
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [map_comap_subtype_coe
       (Rat.unitSquareIdentityChart ℝ).open_source.measurableSet]
     infer_instance
-  letI : SigmaFinite μE := by
+  let : SigmaFinite μE := by
     unfold μE
     infer_instance
-  letI : SigmaFinite νR := by
+  let : SigmaFinite νR := by
     unfold νR realUnitSquareIdentityChartTargetMeasure
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [map_comap_subtype_coe
       (Rat.unitSquareIdentityChart ℝ).open_target.measurableSet]
     infer_instance
-  letI : SigmaFinite νE := by
+  let : SigmaFinite νE := by
     unfold νE rationalIdeleDifferentialExceptionalSquareChartTargetMeasure
-    letI (v : {v // v ∈ S}) : SigmaFinite
+    let (v : {v // v ∈ S}) : SigmaFinite
         (padicUnitSquareIdentityChartDifferentialTargetMeasure v.1) := by
       unfold padicUnitSquareIdentityChartDifferentialTargetMeasure
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable

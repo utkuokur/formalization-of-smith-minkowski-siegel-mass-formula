@@ -29,8 +29,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance horizontalIntegralLocalPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -209,7 +207,7 @@ theorem padicCliffordGeneralSpinHorizontalIntegralVolume_lt_top
     V.padicCliffordGeneralSpinHorizontalIntegralVolume v < ⊤ := by
   let μ := V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure
     (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
       (Rat.HeightOneSpectrum.primesEquiv v).1
   exact (V.isCompact_padicCliffordGeneralSpinIsIntegral
@@ -221,7 +219,7 @@ theorem padicCliffordGeneralSpinHorizontalIntegralVolume_pos
     0 < V.padicCliffordGeneralSpinHorizontalIntegralVolume v.1 := by
   let μ := V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure
     (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
   exact (V.isOpen_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
@@ -277,7 +275,7 @@ theorem padicCliffordGeneralSpinHorizontalIntegralFactorMeasure_univ
         (Rat.HeightOneSpectrum.primesEquiv v.1).1)
         {g | V.PadicCliffordGeneralSpinIsIntegral
           (Rat.HeightOneSpectrum.primesEquiv v.1).1 g}
-  simpa using subgroup_comap_measure_univ_eq_of_subtype_mspace
+  simpa using! subgroup_comap_measure_univ_eq_of_subtype_mspace
     (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
     (V.padicCliffordGeneralSpinHorizontalIntegralFactorMeasurableSpace_eq S v)
     (V.isOpen_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v).measurableSet
@@ -297,7 +295,7 @@ instance
     (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
     Measure.IsMulLeftInvariant
       (V.padicCliffordGeneralSpinHorizontalIntegralFactorMeasure S v) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
     (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
@@ -324,7 +322,7 @@ theorem
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
         S v Set.univ = 1 := by
   rw [padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure,
-    Measure.smul_apply,
+    smul_apply,
     V.padicCliffordGeneralSpinHorizontalIntegralFactorMeasure_univ S v]
   exact ENNReal.inv_mul_cancel
     (V.padicCliffordGeneralSpinHorizontalIntegralVolume_ne_zero S v)
@@ -364,10 +362,11 @@ theorem map_padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure
               (Rat.HeightOneSpectrum.primesEquiv v.1).1 g} := by
   rw [padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure,
     Measure.map_smul]
-  congr 1
-  exact subgroup_comap_measure_map_eq_restrict_of_subtype_mspace
-    (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
-    (V.padicCliffordGeneralSpinHorizontalIntegralFactorMeasurableSpace_eq S v)
-    (V.isOpen_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v).measurableSet
+  · congr 1
+    exact subgroup_comap_measure_map_eq_restrict_of_subtype_mspace
+      (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
+      (V.padicCliffordGeneralSpinHorizontalIntegralFactorMeasurableSpace_eq S v)
+      (V.isOpen_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v).measurableSet
+  · exact measurable_subtype_coe.aemeasurable
 
 end RationalQuadraticSpaceMatrix

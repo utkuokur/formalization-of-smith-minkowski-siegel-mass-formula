@@ -261,8 +261,8 @@ def binaryNormIdealCoordinates (K : PositiveDefiniteIntegralLattice 2) :
 theorem norm_binaryNormIdealCoordinates (K : PositiveDefiniteIntegralLattice 2) (x : Fin 2 → ℤ) :
     (K.binaryNormIdealCoordinates x).val.norm =
       (K.pairingMatrix 0 0 / (K.binaryContent : ℤ)) * K.binaryPrimitivePolynomial x := by
-  simpa only [binaryPrimitivePolynomial_apply] using
-    BinaryNormIdeal.norm_coordinates _ _ _ (ne_of_gt K.binaryPrimitivePolynomial_leading_pos) x
+  rw [binaryPrimitivePolynomial_apply]
+  exact BinaryNormIdeal.norm_coordinates _ _ _ (ne_of_gt K.binaryPrimitivePolynomial_leading_pos) x
 
 /-- The actual primitive coefficients give I conjugate(I)=(A), over every
 discriminant and content allowed by the original lattice model. -/
@@ -295,7 +295,7 @@ noncomputable def binaryNormOneUnitToProperIsometry (K : PositiveDefiniteIntegra
     rw [u.prop, one_mul] at h
     exact h
   have hm := (binaryPrimitivePolynomialOver_matrix_congruence_iff K K rfl U).mpr hp
-  simpa only [Int.cast_id, Matrix.map_id] using hm
+  exact hm
 
 /-- Distinct norm-one order units act by distinct original proper matrices. -/
 theorem binaryNormOneUnitToProperIsometry_injective (K : PositiveDefiniteIntegralLattice 2) :

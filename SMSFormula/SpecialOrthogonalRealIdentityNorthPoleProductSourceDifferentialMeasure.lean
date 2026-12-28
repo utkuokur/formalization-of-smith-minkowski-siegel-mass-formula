@@ -158,12 +158,12 @@ theorem
       identityRationalForm_det_ne_zero
   let ν := identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure n
   let Φ := identitySpecialOrthogonalMeasurableIdentityChartCoordinate n
-  letI : SigmaFinite μ :=
+  let : SigmaFinite μ :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       (1 : Matrix (Fin n) (Fin n) ℚ)
       identityRationalForm_isSymm
       identityRationalForm_det_ne_zero
-  letI : IsFiniteMeasure ν :=
+  let : IsFiniteMeasure ν :=
     ⟨identitySpecialOrthogonalNorthPoleCoordinateSphereMeasure_univ_lt_top n⟩
   rw [
     identitySpecialOrthogonalNorthPoleProductLowerDifferentialSphereMeasure,

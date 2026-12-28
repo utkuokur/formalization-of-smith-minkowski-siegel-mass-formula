@@ -79,18 +79,18 @@ noncomputable instance padicSquareClassDiscreteTopology
 /-- The real square-class group is countable. -/
 noncomputable instance realSquareClassCountable : Countable (SquareClass ℝ) :=
   by
-    letI : SecondCountableTopology ℝˣ :=
+    let : SecondCountableTopology ℝˣ :=
       Units.isEmbedding_val₀.secondCountableTopology
-    letI : SecondCountableTopology (SquareClass ℝ) := inferInstance
+    let : SecondCountableTopology (SquareClass ℝ) := inferInstance
     exact countable_of_Lindelof_of_discrete
 
 /-- Every p-adic square-class group is countable. -/
 noncomputable instance padicSquareClassCountable
     (p : ℕ) [Fact (Nat.Prime p)] : Countable (SquareClass ℚ_[p]) :=
   by
-    letI : SecondCountableTopology ℚ_[p]ˣ :=
+    let : SecondCountableTopology ℚ_[p]ˣ :=
       Units.isEmbedding_val₀.secondCountableTopology
-    letI : SecondCountableTopology (SquareClass ℚ_[p]) := inferInstance
+    let : SecondCountableTopology (SquareClass ℚ_[p]) := inferInstance
     exact countable_of_Lindelof_of_discrete
 
 end Rat

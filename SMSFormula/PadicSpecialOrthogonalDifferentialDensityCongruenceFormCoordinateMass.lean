@@ -13,6 +13,8 @@ No residue-image cardinality is compared with a stabilizer-reduction or
 associated-bilinear carrier in this module.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -75,7 +77,7 @@ theorem
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
     fun y ↦ -x + y
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     skewAdjointFormElementaryPadicCoordinateMeasure_isAddHaarMeasure
       p F hF hdet
   have htranslation : Measurable translation :=
@@ -174,8 +176,10 @@ theorem
           L.rationalFormMatrix_det_ne_zero
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueCenter
           p a) =
-      a.1 :=
-  (Classical.choose_spec a.2).2
+      a.1 := by
+  have h := (Classical.choose_spec a.2).2
+  convert h using 2
+  rfl
 
 /-- The translated level-`r` form-coordinate ball attached to one attained
 residue. -/
@@ -390,7 +394,7 @@ theorem
             Module.finrank ℚ
               (skewAdjointMatricesLieSubalgebra
                 L.rationalFormMatrix)))⁻¹ := by
-  letI : Fintype
+  let : Fintype
       (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueIndex
         p) :=
     (L.finite_localPadicSpecialOrthogonalDifferentialDensityCongruenceFormCoordinateResidueImage

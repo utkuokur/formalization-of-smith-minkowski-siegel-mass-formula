@@ -24,8 +24,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 local instance rationalIdeleDifferentialSquareChartDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -78,11 +76,11 @@ instance rationalIdeleDifferentialExceptionalSquareChartSourceMeasure_sigmaFinit
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite
       (rationalIdeleDifferentialExceptionalSquareChartSourceMeasure S) := by
-  letI (v : {v // v ∈ S}) : SigmaFinite
+  let (v : {v // v ∈ S}) : SigmaFinite
       (padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure v.1) := by
     let chart := Rat.unitSquareIdentityChart
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]
-    letI : SigmaFinite (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
+    let : SigmaFinite (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
       Measure.IsHaarMeasure.sigmaFinite _
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure,
@@ -149,7 +147,7 @@ theorem map_rationalIdeleDifferentialExceptionalSquareChartToProduct
       (μ := rationalPadicIdeleDifferentialHaarMeasure v.1)
       (Rat.unitSquareIdentityChart
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).open_source.measurableSet
-  letI (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
+  let (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
     rw [hlocal]
     infer_instance
   have hpi :
@@ -161,7 +159,7 @@ theorem map_rationalIdeleDifferentialExceptionalSquareChartToProduct
     rationalIdeleDifferentialExceptionalSquareChartSourceMeasure,
     rationalIdeleDifferentialExceptionalProductMeasure,
     rationalIdeleDifferentialExceptionalSquareChartCarrier,
-    Measure.restrict_pi_pi, f, μ] using hpi
+    Measure.restrict_pi_pi, f, μ] using! hpi
 
 /-! ## Finite-idele square chart -/
 
@@ -217,7 +215,7 @@ def rationalFiniteIdeleDifferentialSquareChartSourceMeasure
 instance rationalFiniteIdeleDifferentialSquareChartSourceMeasure_sigmaFinite
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite (rationalFiniteIdeleDifferentialSquareChartSourceMeasure S) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   unfold rationalFiniteIdeleDifferentialSquareChartSourceMeasure
@@ -314,10 +312,10 @@ theorem rationalFiniteIdeleDifferentialHaarMeasure_restrict_squareChart
   have hf_sub : Set.range f ⊆ B := by
     rintro _ ⟨x, rfl⟩
     exact ⟨_, rfl⟩
-  letI : SigmaFinite μchart := by
+  let : SigmaFinite μchart := by
     unfold μchart
     infer_instance
-  letI : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
+  let : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
   have hprod :
       (Measure.map chart μchart).prod μT =
         Measure.map (Prod.map chart id) (μchart.prod μT) := by
@@ -459,16 +457,16 @@ theorem rationalIdeleDifferentialHaarMeasure_restrict_squareChart
         Measure.map finiteMap
           (rationalFiniteIdeleDifferentialSquareChartSourceMeasure S) :=
     rationalFiniteIdeleDifferentialHaarMeasure_restrict_squareChart S
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) :=
     Measure.IsHaarMeasure.sigmaFinite _
-  letI : SigmaFinite rationalFiniteIdeleDifferentialHaarMeasure := by
+  let : SigmaFinite rationalFiniteIdeleDifferentialHaarMeasure := by
     rw [← rationalFiniteIdeleDifferentialDirectedMeasure_eq_haar]
     infer_instance
-  letI : SFinite
+  let : SFinite
       (Measure.map finiteMap
         (rationalFiniteIdeleDifferentialSquareChartSourceMeasure S)) :=
     inferInstance
-  letI : SigmaFinite realUnitSquareIdentityChartAmbientSourceMeasure := by
+  let : SigmaFinite realUnitSquareIdentityChartAmbientSourceMeasure := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [hrealMeasure]
     infer_instance

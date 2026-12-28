@@ -38,13 +38,13 @@ theorem exists_periodizedVerticalSpinFiberHaarBoundMeasure_eq_smul_inv_horizonta
   let V := L.rationalQuadraticSpaceMatrix
   let μ := V.fullAdelicCliffordGeneralSpinPeriodizedQuotientLift
     (D.verticalSpinFiberHaarBoundMeasure L hn hsurj)
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
-  letI : SigmaFinite μ :=
+  let : SigmaFinite μ :=
     D.periodizedVerticalSpinFiberHaarBoundMeasure_sigmaFinite L hn hsurj
-  letI : Measure.IsMulRightInvariant μ := ⟨fun x =>
+  let : Measure.IsMulRightInvariant μ := ⟨fun x =>
     D.map_periodizedVerticalSpinFiberHaarBoundMeasure_rightMul L hn hsurj x⟩
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   exact Measure.eq_smul_inv_of_sigmaFinite_rightInvariant
@@ -140,8 +140,9 @@ theorem verticalSpinFiberHaarBoundMeasure_eq_smul_horizontalQuotientMeasure
   have hmap := congrArg
     (Measure.map V.fullAdelicCliffordGeneralSpinLeftQuotientMap) hrestrict
   rw [V.map_fullAdelicCliffordGeneralSpinLeftQuotientMap_fundamentalSectionLift μ,
-    Measure.map_smul] at hmap
+    Measure.map_smul _ V.fullAdelicCliffordGeneralSpinLeftQuotientMap_measurable.aemeasurable]
+    at hmap
   rw [V.fullAdelicCliffordGeneralSpinHorizontalMeasurableWeilData_quotientMeasure_eq_fundamentalDomain]
-  simpa only [V, μ, c, leftQuotientFundamentalDomainMeasure_eq_map_restrict] using hmap
+  simpa only [V, μ, c, leftQuotientFundamentalDomainMeasure_eq_map_restrict] using! hmap
 
 end RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData

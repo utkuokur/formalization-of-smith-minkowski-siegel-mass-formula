@@ -15,6 +15,8 @@ Hence every measurable set `N` of coordinates in a fixed neighbourhood of `0` ha
 Nothing is chosen: the neighbourhood is existential and the formula involves only data.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Topology PositiveDefiniteIntegralLattice Set
@@ -86,11 +88,10 @@ theorem exists_nhds_padicSpinChart_mass :
       Subtype.val ⁻¹' T := by
     ext y
     simp only [Set.mem_preimage, Set.mem_image]
-    change (∃ x, x ∈ T ∧ χ.symm x = ((χ.toHomeomorphSourceTarget.symm y : χ.source) : _)) ↔ _
     rw [OpenPartialHomeomorph.toHomeomorphSourceTarget_symm_apply_coe]
     constructor
     · rintro ⟨x, hx, hxy⟩
-      rwa [χ.symm.injOn (by simpa using (hTsub hx).1) (by simpa using y.2) hxy] at hx
+      rwa [χ.symm.injOn (by simpa using (hTsub hx).1) (by simp) hxy] at hx
     · intro hy
       exact ⟨y, hy, rfl⟩
   rw [hpre, padicCliffordSpinCandidateSkewAdjointIdentityChartTargetMeasure,

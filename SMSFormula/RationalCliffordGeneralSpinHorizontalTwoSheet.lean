@@ -41,8 +41,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 300000
-set_option maxHeartbeats 1200000
 
 noncomputable local instance twoSheetPadicUnitMeasurableSpace (p : ℕ) [Fact (Nat.Prime p)] :
     MeasurableSpace ℚ_[p]ˣ := borel _

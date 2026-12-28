@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 1600000
 
 local instance finiteAdelicSpinUnimodularPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -155,7 +153,7 @@ instance
     Measure.IsInvInvariant
       (V.finiteAdelicCliffordSpinCandidateAdmissibleIntegralLocalFactorMeasure
         S v) := by
-  letI : Measure.IsInvInvariant
+  let : Measure.IsInvInvariant
       (V.padicCliffordSpinCandidateChartGluedMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isInvInvariant
@@ -192,13 +190,13 @@ instance
     Measure.IsInvInvariant
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       IsProbabilityMeasure
         (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
       S v
-  letI (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
+  let (v : V.CliffordSpinCandidateAdmissibleIntegralPlace S) :
       Measure.IsInvInvariant
         (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
           S v) :=
@@ -231,23 +229,23 @@ instance
     Measure.IsInvInvariant
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
         S) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite
       S
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure
         S) := by infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability
       S
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by infer_instance
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure
         S) := by infer_instance
   unfold
@@ -343,7 +341,7 @@ theorem finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulRightInvarian
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsMulRightInvariant
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   exact Measure.isMulRightInvariant_of_isInvInvariant

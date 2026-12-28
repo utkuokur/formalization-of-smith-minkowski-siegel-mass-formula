@@ -18,6 +18,8 @@ formula, for every measurable value set `B` in an open neighbourhood of `a`,
 i.e. `λ(X_a(ℤ_p)) = d_p(a)` is the value-density quotient. The good-place
 conditions and the atlas are supplied; no chart, section, cutoff or Haar
 normalization is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -72,7 +74,6 @@ theorem padicSquareBranchAtlasGlue_apply_eq_of_cover (form : QuadraticForm ℚ_[
   have h := congrArg (fun m : Measure {vector : space // form vector = value} ↦ m (P j))
     (form.padicSquareBranchAtlasGlue_restrict_of_point prime point hpoint transverseHaar
       scalarHaar vectorHaar value (point' j) (hpoint' j) (transverseHaar' j))
-  dsimp only at h
   rw [Measure.restrict_apply (hP j), Measure.restrict_apply (hP j),
     Set.inter_eq_left.mpr hsub] at h
   rw [h, form.padicSquareBranchAtlasGlue_apply_of_subset prime point' hpoint' transverseHaar'
@@ -152,7 +153,7 @@ theorem lastCayleyProduct_measure_padicIntegral_eq_integralPoints
   have hKo := isOpen_padicIntegralSpecialSubgroup ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p]))
   obtain ⟨pts, -, hpts⟩ := W.exists_lastFiberOrbit_branchCover p a ha _ hKc
   let tH' : ∀ i, Measure (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).anisotropicOrthogonal (pts i).1) := fun _ ↦ Measure.addHaar
-  haveI : ∀ i, (tH' i).IsAddHaarMeasure := fun _ ↦ by simp only [tH']; infer_instance
+  have : ∀ i, (tH' i).IsAddHaarMeasure := fun _ ↦ by simp only [tH']; infer_instance
   have hmain := W.lastCayleyProduct_measure_compactOpen_eq_atlasGlue p a ha S dS z hSs hSO Y hY
     X hX hproduct v hs hv ν hbase _ hKc hKo pts tH' hpts
   have horbit := W.range_smul_lastFiberBasePoint_padicIntegral p a ha hp hn hint hdet ha1
@@ -202,7 +203,7 @@ theorem lastCayleyProduct_measure_padicIntegral_mul_eq_tube
     rw [hQdef, W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha⟩
   obtain ⟨point, hpoint, hcover⟩ := Q.exists_padicSquareBranchAtlas_cover p hQ
   let tH : ∀ i, Measure (Q.anisotropicOrthogonal (point i)) := fun _ ↦ Measure.addHaar
-  haveI : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
+  have : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
   have hval : algebraMap ℚ ℚ_[p] a ≠ 0 := (map_ne_zero _).mpr ha
   obtain ⟨B₀, hB₀o, hB₀a, hB₀⟩ := Q.exists_isOpen_padicSquareBranchAtlasGlue_integralPoints_mul p
     point hpoint tH ν (Padic.unitHaar p (Fin (n+1))) hcover

@@ -342,7 +342,6 @@ theorem fullAdelicFormMatrix_map_snd
       (algebraMap ℚ RationalFiniteAdele))
     (V.pairingMatrix i j)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Projection of a full-adelic special-orthogonal matrix to its infinite and
 finite components. -/
 def fullAdelicSpecialOrthogonalToProdHom
@@ -419,7 +418,6 @@ def fullAdelicSpecialOrthogonalToProdHom
     · exact Matrix.GeneralLinearGroup.map_mul
         (RingHom.snd RationalInfiniteAdele RationalFiniteAdele) g.1.1 h.1.1
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The infinite/finite component projection is bijective. -/
 theorem fullAdelicSpecialOrthogonalToProdHom_bijective
     (V : RationalQuadraticSpaceMatrix n) :

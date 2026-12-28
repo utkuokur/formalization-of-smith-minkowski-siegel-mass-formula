@@ -18,6 +18,8 @@ Haar measure at the scale fixed by the rational invariant differential.  No
 Haar uniqueness scalar or stabilizer volume is evaluated here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -52,7 +54,7 @@ theorem
       (skewAdjointPadicCayleySourceDifferentialSubtypeMeasure p n F) := by
   let μ := skewAdjointPadicCayleySourceCoordinateSubtypeMeasure p n F
   let f := skewAdjointPadicCayleySourceDifferentialDensityENNReal p n F
-  letI : Measure.IsOpenPosMeasure μ :=
+  let : Measure.IsOpenPosMeasure μ :=
     skewAdjointPadicCayleySourceCoordinateSubtypeMeasure_isOpenPosMeasure
       p n F
   have hf : AEMeasurable f μ :=
@@ -71,7 +73,7 @@ end Matrix
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 
@@ -115,7 +117,7 @@ theorem
         p n F hF c) := by
   let μ :=
     Matrix.skewAdjointPadicCayleySourceDifferentialSubtypeMeasure p n F
-  letI : Measure.IsOpenPosMeasure μ :=
+  let : Measure.IsOpenPosMeasure μ :=
     Matrix.skewAdjointPadicCayleySourceDifferentialSubtypeMeasure_isOpenPosMeasure
       p n F
   rw [padicCayleySpecialOrthogonalTranslatedTargetDifferentialMeasure]
@@ -148,18 +150,17 @@ theorem
     (hF : F.det ≠ 0) :
     IsFiniteMeasureOnCompacts
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) := by
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℚ_[p]))) :=
     padicCayleySpecialOrthogonalGroup_locallyCompact p n F hF
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isLocallyFinite
       p n F hFsymm hF
-  set_option synthInstance.maxHeartbeats 200000 in
-    infer_instance
+  infer_instance
 
-instance padicCayleySpecialOrthogonalDifferentialMeasure_instFiniteOnCompacts
+theorem padicCayleySpecialOrthogonalDifferentialMeasure_instFiniteOnCompacts
     (F : Matrix (Fin n) (Fin n) ℚ) (hFsymm : F.IsSymm)
     (hF : F.det ≠ 0) :
     IsFiniteMeasureOnCompacts
@@ -167,7 +168,7 @@ instance padicCayleySpecialOrthogonalDifferentialMeasure_instFiniteOnCompacts
   padicCayleySpecialOrthogonalDifferentialMeasure_isFiniteOnCompacts
     p n F hFsymm hF
 
-instance padicCayleySpecialOrthogonalDifferentialMeasure_instOpenPosMeasure
+theorem padicCayleySpecialOrthogonalDifferentialMeasure_instOpenPosMeasure
     (F : Matrix (Fin n) (Fin n) ℚ) (hFsymm : F.IsSymm)
     (hF : F.det ≠ 0) :
     Measure.IsOpenPosMeasure
@@ -192,7 +193,7 @@ theorem padicCayleySpecialOrthogonalDifferentialMeasure_isHaarMeasure
     padicCayleySpecialOrthogonalDifferentialMeasure_isOpenPosMeasure
       p n F hFsymm hF
 
-instance padicCayleySpecialOrthogonalDifferentialMeasure_instHaarMeasure
+theorem padicCayleySpecialOrthogonalDifferentialMeasure_instHaarMeasure
     (F : Matrix (Fin n) (Fin n) ℚ) (hFsymm : F.IsSymm)
     (hF : F.det ≠ 0) :
     Measure.IsHaarMeasure
@@ -206,15 +207,15 @@ theorem padicCayleySpecialOrthogonalDifferentialMeasure_regular
     (hF : F.det ≠ 0) :
     Measure.Regular
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) := by
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℚ_[p]))) :=
     padicCayleySpecialOrthogonalGroup_locallyCompact p n F hF
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (specialFormPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℚ_[p]))) :=
     padicCayleySpecialOrthogonalGroup_secondCountable F p
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isLocallyFinite
       p n F hFsymm hF

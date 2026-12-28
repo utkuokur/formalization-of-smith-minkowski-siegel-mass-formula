@@ -127,10 +127,11 @@ theorem cliffordSpinCandidatePointCoordinateMap_mul_fst
     (fun d : V.CliffordSpinCandidatePointData A =>
       (V.cliffordCoordinateBaseChangeBasis A).repr d.clifford u)
     (map_mul (V.cliffordSpinCandidateCoordinateAlgHomMulEquivPointData A) x y)
-  simpa only [V.cliffordSpinCandidateCoordinateAlgHomMulEquivPointData_apply,
+  simp only [V.cliffordSpinCandidateCoordinateAlgHomMulEquivPointData_apply,
     V.cliffordSpinCandidatePointDataOfCoordinateAlgHom_clifford_repr,
     CliffordSpinCandidatePointData.mul_clifford,
-    V.cliffordCoordinateBaseChangeBasis_repr_mul] using h
+    V.cliffordCoordinateBaseChangeBasis_repr_mul] at h
+  exact h
 
 /-- Matrix coordinates of a product are the usual finite matrix-product
 expressions. -/
@@ -144,10 +145,11 @@ theorem cliffordSpinCandidatePointCoordinateMap_mul_snd
   have h := congrArg
     (fun d : V.CliffordSpinCandidatePointData A => d.matrixPoint.1 i j)
     (map_mul (V.cliffordSpinCandidateCoordinateAlgHomMulEquivPointData A) x y)
-  simpa only [V.cliffordSpinCandidateCoordinateAlgHomMulEquivPointData_apply,
+  simp only [V.cliffordSpinCandidateCoordinateAlgHomMulEquivPointData_apply,
     V.cliffordSpinCandidatePointDataOfCoordinateAlgHom_matrix_apply,
     CliffordSpinCandidatePointData.mul_matrixPoint,
-    V.cliffordSpinCandidateMatrixPointMul_apply] using h
+    V.cliffordSpinCandidateMatrixPointMul_apply] at h
+  exact h
 
 /-- Multiplication is continuous for the induced finite-coordinate
 topology. -/
@@ -164,9 +166,9 @@ theorem continuous_mul_cliffordSpinCandidateGroup
       V.CliffordSpinCandidateGroup A =>
         (V.cliffordSpinCandidatePointCoordinateMap A (z.1 * z.2)).1 u)
     simp_rw [V.cliffordSpinCandidatePointCoordinateMap_mul_fst A]
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro s _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro t _
     exact (((V.continuous_cliffordSpinCandidateCliffordCoordinate A s).comp
       continuous_fst).mul
@@ -180,7 +182,7 @@ theorem continuous_mul_cliffordSpinCandidateGroup
       V.CliffordSpinCandidateGroup A =>
         (V.cliffordSpinCandidatePointCoordinateMap A (z.1 * z.2)).2 i j)
     simp_rw [V.cliffordSpinCandidatePointCoordinateMap_mul_snd A]
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
     exact ((V.continuous_cliffordSpinCandidateMatrixCoordinate A i k).comp
       continuous_fst).mul

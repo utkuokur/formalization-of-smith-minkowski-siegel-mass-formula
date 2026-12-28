@@ -15,6 +15,8 @@ nonzero rational number. Its scalar extension gives the exact coordinate-Haar
 comparison with the single canonical rational differential.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator
 
 noncomputable section
@@ -171,7 +173,7 @@ theorem identitySpecialOrthogonalFixedRealBasis_det_elementary
       (identitySpecialOrthogonalElementaryRealFinBasis_apply n j).symm
   rw [hv] at h
   simpa only [Matrix.skewAdjointScalarExtensionFinBasis,
-    identitySpecialOrthogonalFixedElementaryDetScalar] using h
+    identitySpecialOrthogonalFixedElementaryDetScalar, eq_ratCast] using h
 
 local instance identityElementaryTangentMeasurableSpace (n : ℕ) :
     MeasurableSpace
@@ -256,8 +258,7 @@ theorem identitySpecialOrthogonalElementaryTangentCoordinateMeasure_eq_smul_fixe
         (identityElementaryTangentBorelSpace n)
         (skewAdjointScalarExtensionFinBasis (K := ℝ)
           (1 : Matrix (Fin n) (Fin n) ℚ)))) hdet
-  simpa [identitySpecialOrthogonalElementaryTangentCoordinateMeasure,
-    Matrix.skewAdjointRealCoordinateDetMeasure_eq_addHaar,
-    Matrix.skewAdjointRealBasisHaarMeasure] using h.trans scaledDet
+  rw [Matrix.skewAdjointRealCoordinateDetMeasure_eq_addHaar]
+  exact h.trans scaledDet
 
 end PositiveDefiniteIntegralLattice

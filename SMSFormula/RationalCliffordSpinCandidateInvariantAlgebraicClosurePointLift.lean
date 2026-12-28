@@ -18,8 +18,6 @@ noncomputable section
 
 open TensorProduct
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 namespace RationalQuadraticSpaceMatrix
 
@@ -40,7 +38,6 @@ local instance pointLiftSourceTensorCommRing : CommRing (V.A ⊗[ℚ] Qbar) :=
 local instance pointLiftSourceTensorCommSemiring : CommSemiring (V.A ⊗[ℚ] Qbar) :=
   (pointLiftSourceTensorCommRing V).toCommSemiring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Every algebraic-closure-valued point of the base-changed `SO` carrier
 lifts compatibly to the base-changed literal invariant quotient. -/
 theorem exists_negOneInvariant_algebraicClosure_point_lift
@@ -49,18 +46,18 @@ theorem exists_negOneInvariant_algebraicClosure_point_lift
       φC.comp V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom = φA := by
   let φA₀ : V.A →ₐ[ℚ] Qbar :=
     algebraicClosureRightTensorPointCoordinateAlgHom φA
-  letI : Algebra.IsAlgebraic ℚ Qbar := AlgebraicClosure.isAlgebraic ℚ
-  letI : Algebra.IsIntegral ℚ Qbar := Algebra.IsAlgebraic.isIntegral
+  let : Algebra.IsAlgebraic ℚ Qbar := AlgebraicClosure.isAlgebraic ℚ
+  let : Algebra.IsIntegral ℚ Qbar := Algebra.IsAlgebraic.isIntegral
   have hmax : (RingHom.ker φA₀.toRingHom).IsMaximal :=
     Algebra.AlgHom.ker_isMaximal_of_isIntegral φA₀
-  letI : Algebra.FiniteType V.A V.B := by
+  let : Algebra.FiniteType V.A V.B := by
     rw [← RingHom.finiteType_algebraMap]
     exact RingHom.FiniteType.of_finitePresentation
       V.specialOrthogonalToCliffordSpinCandidateCoordinateRingHom_finitePresentation
   obtain ⟨ψB, hψB⟩ := Algebra.exists_algHom_comp_eq_of_comap_surjective
     V.specialOrthogonalToCliffordSpinCandidateCoordinateRingHom_comap_surjective
     φA₀ hmax
-  letI : IsScalarTower ℚ V.A V.C :=
+  let : IsScalarTower ℚ V.A V.C :=
     IsScalarTower.of_algebraMap_eq' (R := ℚ) (S := V.A) (A := V.C) rfl
   let ψC₀ : V.C →ₐ[ℚ] Qbar :=
     ψB.comp (V.negOneInvariantSubalgebra.val.restrictScalars ℚ)
@@ -70,12 +67,11 @@ theorem exists_negOneInvariant_algebraicClosure_point_lift
     change ψB (algebraMap V.A V.B a) = φA₀ a
     exact DFunLike.congr_fun hψB a
   let φC : V.C ⊗[ℚ] Qbar →ₐ[Qbar] Qbar :=
-    Algebra.TensorProduct.rightTensorPoint ψC₀
+    Algebra.TensorProduct.rightTensorPoint (R := ℚ) (D := V.C) (K := Qbar) ψC₀
   refine ⟨φC, ?_⟩
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a k =>
       simp only [AlgHom.comp_apply,
@@ -106,13 +102,12 @@ comparison. -/
 theorem rightTensorPoint_comp_invariantComparison
     (pA : V.A →ₐ[ℚ] Qbar) (pC : V.C →ₐ[ℚ] Qbar)
     (hp : pC.comp V.specialOrthogonalToNegOneInvariantRatAlgHom = pA) :
-    (Algebra.TensorProduct.rightTensorPoint pC).comp
+    (Algebra.TensorProduct.rightTensorPoint (R := ℚ) (D := V.C) (K := Qbar) pC).comp
         V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom =
       Algebra.TensorProduct.rightTensorPoint pA := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a k =>
       simp only [AlgHom.comp_apply,
@@ -149,17 +144,17 @@ theorem exists_negOneInvariant_algebraicClosure_translated_patch_containing
             0 := by
   obtain ⟨φC, hφ⟩ := V.exists_negOneInvariant_algebraicClosure_point_lift φA
   let p₀A := algebraicClosureRightTensorPointCoordinateAlgHom φ₀A
-  let p₀C := algebraicClosureRightTensorPointCoordinateAlgHom φ₀C
+  let p₀C := algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φ₀C
   let pA := algebraicClosureRightTensorPointCoordinateAlgHom φA
-  let pC := algebraicClosureRightTensorPointCoordinateAlgHom φC
-  letI := V.specialOrthogonalAffinePointGroupData.pointGroup Qbar
-  letI := V.negOneInvariantAffinePointGroupData.pointGroup Qbar
+  let pC := algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φC
+  let := V.specialOrthogonalAffinePointGroupData.pointGroup Qbar
+  let := V.negOneInvariantAffinePointGroupData.pointGroup Qbar
   let gA : V.A →ₐ[ℚ] Qbar := pA * p₀A⁻¹
   let gC : V.C →ₐ[ℚ] Qbar := pC * p₀C⁻¹
   let φgA : V.A ⊗[ℚ] Qbar →ₐ[Qbar] Qbar :=
     Algebra.TensorProduct.rightTensorPoint gA
   let φgC : V.C ⊗[ℚ] Qbar →ₐ[Qbar] Qbar :=
-    Algebra.TensorProduct.rightTensorPoint gC
+    Algebra.TensorProduct.rightTensorPoint (R := ℚ) (D := V.C) (K := Qbar) gC
   have hp₀ : p₀C.comp V.specialOrthogonalToNegOneInvariantRatAlgHom = p₀A :=
     V.algebraicClosureRightTensorPointCoordinateAlgHom_comp_invariantComparison
       φ₀A φ₀C hφ₀

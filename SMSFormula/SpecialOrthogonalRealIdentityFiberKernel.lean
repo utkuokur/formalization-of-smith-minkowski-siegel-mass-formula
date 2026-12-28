@@ -14,8 +14,6 @@ open MeasureTheory
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 local instance identitySpecialOrthogonalGroupMeasurableSpace_fiberKernel
     (n : ℕ) :
@@ -30,7 +28,7 @@ local instance identitySpecialOrthogonalGroupBorelSpace_fiberKernel
 local instance identitySpecialOrthogonalGroupSecondCountableTopology_fiberKernel
     (n : ℕ) :
     SecondCountableTopology (identitySpecialOrthogonalGroup n) := by
-  letI : SecondCountableTopology (Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :=
+  let : SecondCountableTopology (Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :=
     inferInstanceAs (SecondCountableTopology (Fin (n + 1) → Fin (n + 1) → ℝ))
   let e :=
     specialOrthogonalMatrixSetHomeomorphSpecialSubgroup
@@ -40,9 +38,9 @@ local instance identitySpecialOrthogonalGroupSecondCountableTopology_fiberKernel
 local instance identitySpecialOrthogonalGroupPolishSpace_fiberKernel
     (n : ℕ) :
     PolishSpace (identitySpecialOrthogonalGroup n) := by
-  letI : PolishSpace (Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :=
+  let : PolishSpace (Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :=
     inferInstanceAs (PolishSpace (Fin (n + 1) → Fin (n + 1) → ℝ))
-  letI : PolishSpace
+  let : PolishSpace
       (Matrix.specialOrthogonalMatrixSet
         (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)) :=
     (isClosed_identitySpecialOrthogonalMatrixSet n).polishSpace
@@ -146,7 +144,7 @@ theorem measurable_identitySpecialOrthogonalLastColumnQuotientFiberProbabilityMe
     Measurable
       (identitySpecialOrthogonalLastColumnQuotientFiberProbabilityMeasure n) := by
   rw [QuotientGroup.measurable_from_quotient]
-  simpa only [Function.comp_apply,
+  simpa only [Function.comp_def,
     identitySpecialOrthogonalLastColumnQuotientFiberProbabilityMeasure_mk] using
       measurable_identitySpecialOrthogonalLastColumnFiberProbabilityMeasure n
 

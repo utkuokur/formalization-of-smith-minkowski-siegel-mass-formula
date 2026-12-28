@@ -26,8 +26,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2400000
 
 local instance rationalIdeleTransitionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -52,10 +50,10 @@ local instance rationalIdeleTransitionLocalSecondCountable
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] ×
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ) :=
     inferInstance
@@ -145,10 +143,10 @@ def rationalIdeleDifferentialExceptionalTransitionHomeomorph
     apply continuous_pi
     intro v
     by_cases hv : v.1 ∈ S
-    · simpa [rationalIdeleDifferentialExceptionalTransitionAssemble, hv]
+    · simpa [rationalIdeleDifferentialExceptionalTransitionAssemble, hv, Function.comp_def]
         using (continuous_apply (⟨v.1, hv⟩ : {v // v ∈ S}))
           |>.comp continuous_fst
-    · simpa [rationalIdeleDifferentialExceptionalTransitionAssemble, hv]
+    · simpa [rationalIdeleDifferentialExceptionalTransitionAssemble, hv, Function.comp_def]
         using (continuous_apply
           (⟨v.1, Finset.mem_sdiff.mpr ⟨v.2, hv⟩⟩ : {v // v ∈ T \ S}))
           |>.comp continuous_snd
@@ -219,11 +217,11 @@ def rationalIdeleDifferentialIntegralTailTransitionHomeomorph
     apply continuous_pi
     intro v
     by_cases hv : v.1 ∈ T
-    · simpa [rationalIdeleDifferentialIntegralTailTransitionAssemble, hv]
+    · simpa [rationalIdeleDifferentialIntegralTailTransitionAssemble, hv, Function.comp_def]
         using (continuous_apply
           (⟨v.1, Finset.mem_sdiff.mpr ⟨hv, v.2⟩⟩ : {v // v ∈ T \ S}))
           |>.comp continuous_fst
-    · simpa [rationalIdeleDifferentialIntegralTailTransitionAssemble, hv]
+    · simpa [rationalIdeleDifferentialIntegralTailTransitionAssemble, hv, Function.comp_def]
         using (continuous_apply (⟨v.1, hv⟩ : {v // v ∉ T}))
           |>.comp continuous_snd
 
@@ -254,7 +252,7 @@ noncomputable instance
     (S T : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     IsProbabilityMeasure
       (rationalIdeleDifferentialNewIntegralProductMeasure S T) := by
-  letI (v : {v // v ∈ T \ S}) :
+  let (v : {v // v ∈ T \ S}) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
   unfold rationalIdeleDifferentialNewIntegralProductMeasure
@@ -287,7 +285,7 @@ theorem rationalIdeleDifferentialNewExceptionalProductMeasure_comap_inclusion
     (rationalIdeleDifferentialNewExceptionalProductMeasure S T).comap
         (rationalIdeleDifferentialNewIntegralExceptionalInclusion S T) =
       rationalIdeleDifferentialNewIntegralProductMeasure S T := by
-  letI (v : {v // v ∈ T \ S}) :
+  let (v : {v // v ∈ T \ S}) :
       SigmaFinite (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     IsFiniteMeasure.toSigmaFinite _
   rw [rationalIdeleDifferentialNewExceptionalProductMeasure,
@@ -374,9 +372,8 @@ theorem rationalIdeleDifferentialExceptionalProductMeasure_map_transition
         rationalIdeleDifferentialExceptionalTransitionHomeomorph S T hST := by
     funext z
     apply Prod.ext <;> funext v <;> rfl
-  simpa only [rationalIdeleDifferentialExceptionalProductMeasure,
-    rationalIdeleDifferentialNewExceptionalProductMeasure, hfun] using
-      hCombined.map_eq
+  rw [← hfun]
+  exact hCombined.map_eq
 
 theorem rationalIdeleDifferentialNormalizedIntegralTailMeasure_map_transition
     (S T : Finset (IsDedekindDomain.HeightOneSpectrum ℤ))
@@ -386,10 +383,10 @@ theorem rationalIdeleDifferentialNormalizedIntegralTailMeasure_map_transition
         (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) =
       (rationalIdeleDifferentialNewIntegralProductMeasure S T).prod
         (rationalIdeleDifferentialNormalizedIntegralTailMeasure T) := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
-  letI (v : {v // v ∉ T}) :
+  let (v : {v // v ∉ T}) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
   let p : {v // v ∉ S} → Prop := fun v ↦ v.1 ∈ T
@@ -412,9 +409,8 @@ theorem rationalIdeleDifferentialNormalizedIntegralTailMeasure_map_transition
           rationalPadicIdeleIntegralFactorMeasure v.1.1)
         (rationalIdeleDifferentialNewIntegralProductMeasure S T) := by
     refine ⟨newReindex.measurable, ?_⟩
-    simpa only [rationalIdeleDifferentialNewIntegralProductMeasure,
-      Measure.infinitePi_eq_pi] using
-        (Measure.infinitePi_map_piCongrLeft
+    rw [rationalIdeleDifferentialNewIntegralProductMeasure, ← Measure.infinitePi_eq_pi]
+    exact (Measure.infinitePi_map_piCongrLeft
           (fun v : {v // v ∈ T \ S} ↦
             rationalPadicIdeleIntegralFactorMeasure v.1)
           (rationalIdeleTailNewIndexEquiv S T).symm)
@@ -424,20 +420,18 @@ theorem rationalIdeleDifferentialNormalizedIntegralTailMeasure_map_transition
           rationalPadicIdeleIntegralFactorMeasure v.1.1)
         (rationalIdeleDifferentialNormalizedIntegralTailMeasure T) := by
     refine ⟨commonReindex.measurable, ?_⟩
-    simpa only [rationalIdeleDifferentialNormalizedIntegralTailMeasure,
-      commonReindex] using
-        (Measure.infinitePi_map_piCongrLeft
+    exact (Measure.infinitePi_map_piCongrLeft
           (fun v : {v // v ∉ T} ↦
             rationalPadicIdeleIntegralFactorMeasure v.1)
           (rationalIdeleTailCommonIndexEquiv S T hST).symm)
   have hTailSFinite (q : {v // v ∉ S} → Prop) :
       SFinite (Measure.infinitePi fun v : Subtype q ↦
         rationalPadicIdeleIntegralFactorMeasure v.1.1) := by
-    letI (v : Subtype q) : IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1.1) :=
+    let (v : Subtype q) : IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1.1) :=
       rationalPadicIdeleIntegralFactorMeasure_isProbability v.1.1
     infer_instance
-  letI := hTailSFinite p
-  letI := hTailSFinite (fun v ↦ ¬ p v)
+  let := hTailSFinite p
+  let := hTailSFinite (fun v ↦ ¬ p v)
   have hCombined := (MeasurePreserving.prod
     (μa := Measure.infinitePi fun v : {v : {v // v ∉ S} // p v} ↦
       rationalPadicIdeleIntegralFactorMeasure v.1.1)
@@ -453,8 +447,8 @@ theorem rationalIdeleDifferentialNormalizedIntegralTailMeasure_map_transition
         rationalIdeleDifferentialIntegralTailTransitionHomeomorph S T hST := by
     funext z
     apply Prod.ext <;> funext v <;> rfl
-  simpa only [rationalIdeleDifferentialNormalizedIntegralTailMeasure, hfun]
-    using hCombined.map_eq
+  rw [← hfun]
+  exact hCombined.map_eq
 
 /-! ## Direct source transition and exact coherence -/
 
@@ -535,9 +529,9 @@ theorem rationalIdeleDifferentialExceptionalTailSourceMeasure_map_largerTransiti
       (rationalIdeleDifferentialExceptionalProductMeasure S).prod
         ((rationalIdeleDifferentialNewExceptionalProductMeasure S T).prod
           (rationalIdeleDifferentialNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialExceptionalProductMeasure T) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure T) :=
     IsFiniteMeasure.toSigmaFinite _
   have hidTail :
@@ -578,9 +572,9 @@ theorem rationalIdeleDifferentialExceptionalTailSourceMeasure_map_smallerTransit
       (rationalIdeleDifferentialExceptionalProductMeasure S).prod
         ((rationalIdeleDifferentialNewIntegralProductMeasure S T).prod
           (rationalIdeleDifferentialNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialExceptionalProductMeasure S) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   have hid :
@@ -604,17 +598,17 @@ theorem rationalIdeleDifferentialTransitionSourceProduct_comap
       (rationalIdeleDifferentialExceptionalProductMeasure S).prod
         ((rationalIdeleDifferentialNewIntegralProductMeasure S T).prod
           (rationalIdeleDifferentialNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialExceptionalProductMeasure S) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNewExceptionalProductMeasure S T) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure T) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNewIntegralProductMeasure S T) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       ((rationalIdeleDifferentialNewExceptionalProductMeasure S T).comap
         (rationalIdeleDifferentialNewIntegralExceptionalInclusion S T)) := by
     rw [rationalIdeleDifferentialNewExceptionalProductMeasure_comap_inclusion S T]

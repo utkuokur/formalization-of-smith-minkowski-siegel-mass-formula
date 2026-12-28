@@ -32,8 +32,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicMixedPrincipalBlockDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=

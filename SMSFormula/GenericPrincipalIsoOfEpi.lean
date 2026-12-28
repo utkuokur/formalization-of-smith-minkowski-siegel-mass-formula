@@ -51,10 +51,10 @@ field. -/
 theorem isField_of_mem_minimalPrimes (p : Ideal R) (hp : p ∈ minimalPrimes R)
     (Rₚ : Type u) [CommRing Rₚ] [Algebra R Rₚ]
     [IsLocalization.AtPrime Rₚ p (hp := hp.1.1)] : IsField Rₚ := by
-  letI : p.IsPrime := hp.1.1
-  letI : IsReduced Rₚ := isReduced_localizationPreserves p.primeCompl Rₚ inferInstance
-  letI : Ring.KrullDimLE 0 Rₚ := Ring.KrullDimLE.of_isLocalization p hp Rₚ
-  letI : IsLocalRing Rₚ := IsLocalization.AtPrime.isLocalRing Rₚ p
+  let : p.IsPrime := hp.1.1
+  let : IsReduced Rₚ := isReduced_localizationPreserves p.primeCompl Rₚ inferInstance
+  let : Ring.KrullDimLE 0 Rₚ := Ring.KrullDimLE.of_isLocalization p hp Rₚ
+  let : IsLocalRing Rₚ := IsLocalization.AtPrime.isLocalRing Rₚ p
   exact Ring.KrullDimLE.isField_of_isReduced
 
 end IsLocalization
@@ -80,7 +80,7 @@ theorem IsEpi.localization (M : Submonoid R) [Algebra.IsEpi R S]
     CommRingCat.ofHom (f.hom.comp (algebraMap S _))
   let gS : CommRingCat.of S ⟶ T :=
     CommRingCat.ofHom (g.hom.comp (algebraMap S _))
-  haveI : Epi (CommRingCat.ofHom (algebraMap R S)) :=
+  have : Epi (CommRingCat.ofHom (algebraMap R S)) :=
     CommRingCat.epi_iff_epi.mpr inferInstance
   have hfg : fS = gS := by
     apply (cancel_epi (CommRingCat.ofHom (algebraMap R S))).mp
@@ -131,23 +131,23 @@ theorem bijective_atMinimalPrime [IsReduced R] [Algebra.IsEpi R S]
     let Sₚ := Localization (Algebra.algebraMapSubmonoid S p.primeCompl)
     Function.Bijective (algebraMap Rₚ Sₚ) := by
   dsimp only
-  letI : p.IsPrime := hp.1.1
-  letI : Algebra (Localization.AtPrime p)
+  let : p.IsPrime := hp.1.1
+  let : Algebra (Localization.AtPrime p)
       (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) :=
     localizationAlgebra p.primeCompl S
-  letI : IsScalarTower R (Localization.AtPrime p)
+  let : IsScalarTower R (Localization.AtPrime p)
       (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) := inferInstance
   have hfield := IsLocalization.isField_of_mem_minimalPrimes p hp (Localization.AtPrime p)
-  letI : Field (Localization.AtPrime p) := hfield.toField
+  let : Field (Localization.AtPrime p) := hfield.toField
   have hinj' : Injective (algebraMap (Localization.AtPrime p)
       (Localization (Algebra.algebraMapSubmonoid S p.primeCompl))) :=
     localizationAlgebra_injective
       (M := p.primeCompl) (S := S)
       (Rₘ := Localization.AtPrime p)
       (Sₘ := Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) hinj
-  letI : Nontrivial (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) :=
+  let : Nontrivial (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) :=
     hinj'.nontrivial
-  letI : Algebra.IsEpi (Localization.AtPrime p)
+  let : Algebra.IsEpi (Localization.AtPrime p)
       (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) :=
     Algebra.IsEpi.localization (R := R) (S := S) p.primeCompl
       (Localization.AtPrime p)
@@ -164,7 +164,7 @@ theorem exists_awayMap_bijective_of_mem_minimalPrimes
     ∃ d : R, d ∉ p ∧
       Function.Bijective (Localization.awayMap (algebraMap R S) d) := by
   classical
-  letI : p.IsPrime := hp.1.1
+  let : p.IsPrime := hp.1.1
   let Rₚ := Localization.AtPrime p
   let Sₚ := Localization (Algebra.algebraMapSubmonoid S p.primeCompl)
   have hlocal : Function.Bijective (algebraMap Rₚ Sₚ) :=

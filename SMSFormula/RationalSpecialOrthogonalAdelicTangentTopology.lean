@@ -16,6 +16,8 @@ the ambient Borel structure.  No measure on the adelic special orthogonal group 
 Tamagawa-number theorem is introduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Set
@@ -41,7 +43,7 @@ theorem skewAdjointTangent_isCompl_complement
 noncomputable def skewAdjointTangentProjection
     (V : RationalQuadraticSpaceMatrix n) :
     Matrix (Fin n) (Fin n) ℚ →ₗ[ℚ] V.skewAdjointTangent :=
-  V.skewAdjointTangent.toSubmodule.linearProjOfIsCompl
+  V.skewAdjointTangent.toSubmodule.projectionOnto
     V.skewAdjointTangentComplement
     V.skewAdjointTangent_isCompl_complement
 
@@ -49,7 +51,7 @@ noncomputable def skewAdjointTangentProjection
 theorem skewAdjointTangentProjection_apply_tangent
     (V : RationalQuadraticSpaceMatrix n) (X : V.skewAdjointTangent) :
     V.skewAdjointTangentProjection X = X :=
-  Submodule.linearProjOfIsCompl_apply_left
+  Submodule.projectionOnto_apply_left
     V.skewAdjointTangent_isCompl_complement X
 
 /-- Rational coordinates obtained by projecting an ambient matrix onto the
@@ -117,9 +119,9 @@ theorem continuous_fullAdelicSkewAdjointAmbientCoordinateLinearMap
           V.skewAdjointAmbientCoordinateCoefficient i j k) := by
     rw [continuous_pi_iff]
     intro k
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro i _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro j _
     have hij : Continuous
         (fun X : Matrix (Fin n) (Fin n) PositiveDefiniteIntegralLattice.RationalAdele =>
@@ -128,7 +130,6 @@ theorem continuous_fullAdelicSkewAdjointAmbientCoordinateLinearMap
     exact hij.mul continuous_const
   exact hcontinuous
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The explicit ambient extractor commutes with mapping rational matrices
 entrywise to the rational adeles. -/
 theorem fullAdelicSkewAdjointAmbientCoordinateLinearMap_map
@@ -140,13 +141,12 @@ theorem fullAdelicSkewAdjointAmbientCoordinateLinearMap_map
         algebraMap ℚ PositiveDefiniteIntegralLattice.RationalAdele
           (V.skewAdjointAmbientCoordinateLinearMap X k) := by
   have hX :
-      X = ∑ i, ∑ j, X i j •
-        (Pi.single i (Pi.single j (1 : ℚ)) :
-          Matrix (Fin n) (Fin n) ℚ) := by
+      X = ∑ i, ∑ j, X i j • Matrix.of (Pi.single i (Pi.single j (1 : ℚ))) := by
     ext i j
-    simp only [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul]
+    simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.of_apply, Pi.single_apply,
+      smul_eq_mul]
     rw [Finset.sum_eq_single i]
-    · simp only [if_pos]
+    · simp only [ite_eq_left]
       rw [Finset.sum_eq_single j]
       · simp
       · intro b _ hb
@@ -160,8 +160,7 @@ theorem fullAdelicSkewAdjointAmbientCoordinateLinearMap_map
       V.skewAdjointAmbientCoordinateLinearMap X k =
         ∑ i, ∑ j, X i j *
           V.skewAdjointAmbientCoordinateLinearMap
-            (Pi.single i (Pi.single j (1 : ℚ)) :
-              Matrix (Fin n) (Fin n) ℚ) k := by
+            (Matrix.of (Pi.single i (Pi.single j (1 : ℚ)))) k := by
     conv_lhs => rw [hX]
     simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply,
       smul_eq_mul]
@@ -170,8 +169,7 @@ theorem fullAdelicSkewAdjointAmbientCoordinateLinearMap_map
       algebraMap ℚ PositiveDefiniteIntegralLattice.RationalAdele (X i j) *
         algebraMap ℚ PositiveDefiniteIntegralLattice.RationalAdele
           (V.skewAdjointAmbientCoordinateLinearMap
-            (Pi.single i (Pi.single j (1 : ℚ)) :
-              Matrix (Fin n) (Fin n) ℚ) k)) =
+            (Matrix.of (Pi.single i (Pi.single j (1 : ℚ)))) k)) =
       algebraMap ℚ PositiveDefiniteIntegralLattice.RationalAdele
         (V.skewAdjointAmbientCoordinateLinearMap X k)
   rw [hcoordinate, map_sum]

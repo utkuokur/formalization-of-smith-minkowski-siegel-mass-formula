@@ -18,8 +18,6 @@ open Metric Set
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 /-- The ambient domain of the north-pole radial cone. -/
 def identitySpecialOrthogonalNorthPoleConeDomainSet (n : ℕ) :
@@ -85,10 +83,9 @@ theorem
       HasFDerivAt
         (fun w : EuclideanSpace ℝ (Fin n) => 1 - ‖w‖ ^ 2)
         (-(2 : ℝ) • innerSL ℝ v) v := by
-    convert
-      (hasFDerivAt_const
-        (x := v) (c := (1 : ℝ))).sub
-        (hasFDerivAt_id (x := v)).norm_sq using 1
+    refine ((hasFDerivAt_const
+        (x := v) (c := (1 : ℝ))).fun_sub
+        (hasFDerivAt_id (x := v)).norm_sq).congr_fderiv ?_
     ext h
     simp
   have harg_pos : 0 < 1 - ‖v‖ ^ 2 := by
@@ -102,7 +99,7 @@ theorem
           (-(2 : ℝ) • innerSL ℝ v)) =
         identitySpecialOrthogonalNorthPoleFinalCoordinateDerivative v := by
     ext h
-    simp only [ContinuousLinearMap.smul_apply,
+    simp only [smul_apply,
       innerSL_apply_apply, smul_eq_mul]
     rw [identitySpecialOrthogonalNorthPoleFinalCoordinateDerivative_apply]
     rw [identitySpecialOrthogonalNorthPoleFinalCoordinate]
@@ -114,7 +111,7 @@ theorem
           EuclideanSpace ℝ (Fin n) → ℝ)
         (identitySpecialOrthogonalNorthPoleFinalCoordinateDerivative v) v := by
     rw [hderiv] at hsqrt
-    simpa only [identitySpecialOrthogonalNorthPoleFinalCoordinate] using hsqrt
+    exact hsqrt
   exact hsqrt'.hasFDerivWithinAt
 
 /-- The explicit differential of the square-root lift. -/
@@ -368,7 +365,6 @@ theorem hasFDerivWithinAt_identitySpecialOrthogonalNorthPoleCone
         (identitySpecialOrthogonalNorthPoleConeDomainSet n) p :=
     (ContinuousLinearMap.snd ℝ
       (EuclideanSpace ℝ (Fin n)) ℝ).hasFDerivAt.hasFDerivWithinAt
-  simpa [identitySpecialOrthogonalNorthPoleCone,
-    identitySpecialOrthogonalNorthPoleConeDerivative] using hr.smul hlift
+  exact hr.fun_smul hlift
 
 end PositiveDefiniteIntegralLattice

@@ -94,7 +94,6 @@ theorem tendsto_insert_zero_divisors_factorial_div (L : PositiveDefiniteIntegral
   filter_upwards [(eventually_all_finset s).2 hq] with j hj
   exact fun q hqs ↦ hj q hqs
 
-set_option maxHeartbeats 1600000 in
 /-- The class tube limit is the coset singular series (rank four):
 `T_{j!}(1_{U_u})(q(adj(S)u) + d²λ) → d²/d⁴ · ∏'_p δ^{cos}_p(u, λ)`. -/
 theorem tendsto_finiteTubeMass_adjugateClass (L : PositiveDefiniteIntegralLattice 4) (u : Fin 4 → ℤ) (lam : ℤ)
@@ -152,7 +151,7 @@ theorem finiteTubeMass_residueRestricted_eq_ofReal_le (L : PositiveDefiniteInteg
     ∃ r s : ℝ, 0 ≤ r ∧ r ≤ s ∧ L.finiteTubeMass (residueRestrictedIndicator n N₀ R) w M = r ∧
       L.finiteTubeMass rationalFiniteAdeleVectorIntegralIndicator w M = s := by
   classical
-  haveI : NeZero w := ⟨hw⟩
+  have : NeZero w := ⟨hw⟩
   have hR := L.finiteTubeMass_residueRestrictedIndicator_eq hw hdvd R M
   have hU := L.finiteTubeMass_residueRestrictedIndicator_eq hw hdvd Set.univ M
   rw [residueRestrictedIndicator_univ] at hU
@@ -161,7 +160,12 @@ theorem finiteTubeMass_residueRestricted_eq_ofReal_le (L : PositiveDefiniteInteg
   set c₂ := Nat.card {z : Fin n → ZMod w // L.zmodQuadForm w z = ((M : ℤ) : ZMod w) ∧
     (fun i ↦ ZMod.castHom hdvd (ZMod N₀) (z i)) ∈ (Set.univ : Set (Fin n → ZMod N₀))}
   have hle : c₁ ≤ c₂ := by
-    refine Nat.card_mono (Set.toFinite _) fun z hz ↦ ⟨hz.1, Set.mem_univ _⟩
+    refine Nat.card_mono
+      (s := {z : Fin n → ZMod w | L.zmodQuadForm w z = ((M : ℤ) : ZMod w) ∧
+        (fun i ↦ ZMod.castHom hdvd (ZMod N₀) (z i)) ∈ R})
+      (t := {z : Fin n → ZMod w | L.zmodQuadForm w z = ((M : ℤ) : ZMod w) ∧
+        (fun i ↦ ZMod.castHom hdvd (ZMod N₀) (z i)) ∈ (Set.univ : Set (Fin n → ZMod N₀))})
+      (Set.toFinite _) fun z hz ↦ ⟨hz.1, Set.mem_univ _⟩
   refine ⟨(w : ℝ) * ((w : ℝ) ^ n)⁻¹ * c₁, (w : ℝ) * ((w : ℝ) ^ n)⁻¹ * c₂, by positivity,
     mul_le_mul_of_nonneg_left (by exact_mod_cast hle) (by positivity), ?_, ?_⟩
   · rw [hR]; push_cast; ring

@@ -17,8 +17,6 @@ open MeasureTheory Topology
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -129,9 +127,9 @@ theorem exists_subset_ambientPresentationOverlap_measure_ne_zero_ne_top
   obtain ⟨y, hyA⟩ :=
     P.ambientFiniteAdelicPresentationOverlapCylinderCarrier_nonempty hx S
   let μ := V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure
-  letI : IsLocallyFiniteMeasure μ :=
+  let : IsLocallyFiniteMeasure μ :=
     V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isLocallyFinite
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   obtain ⟨U, hyU, hUopen, hUfinite⟩ := μ.exists_isOpen_measure_lt_top y
   let K := U ∩ A

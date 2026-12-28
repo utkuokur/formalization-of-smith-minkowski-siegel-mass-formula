@@ -17,6 +17,8 @@ The fiber measure carries the isometry transport already proved for the
 square branch, which is the invariance input for the orbit counting. No chart,
 section, square root or baseline is chosen: the unit-square branch and its
 chart are the ones. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -125,7 +127,7 @@ theorem lintegral_lastSquareBranchFiberMeasure_lower (value : ℚ_[p])
   let e := W.lastOrthogonalLowerEquiv a ha p
   have hlowerm : Measurable (fun y : {vector : Fin (n+1) → ℚ_[p] // q vector = value} ↦
       f (fun i ↦ y.1 i.castSucc)) :=
-    hf.comp (measurable_pi_lambda _ fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe)
+    hf.comp (Measurable.of_eval fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe)
   rw [QuadraticMap.lintegral_padicSquareBranchFiberMeasure p _ _ _ _ _ _ hlowerm]
   have hdom : MeasurableSet (q.padicSquareBranchFiberDomain p lastCoordinateVector value) :=
     (q.isOpen_padicSquareBranchFiberDomain p lastCoordinateVector value).measurableSet
@@ -240,7 +242,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
     (hv : (Pi.basisFun ℚ_[p] (Fin n)).det
       (fun i j ↦ (dS (v i) *ᵥ lastCoordinateVector) j.castSucc) ≠ 0)
 
-set_option maxHeartbeats 1600000 in
 include hSs hSO hproduct hs hv in
 /-- The local Leray measure is the square-branch fiber measure: when the base
 orbit point's last coordinate lies in the unit-square source, on every
@@ -356,7 +357,7 @@ theorem lastCayleyProduct_exists_forall_leray_eq_fiberMeasure
     unfold padicSquareBranchFiberJacobianInverse
     rw [hparam, hinv, W.nonisotropicLastExtension_quadratic_last]
     have hnn : ‖2 * algebraMap ℚ ℚ_[p] a * y (Fin.last n)‖₊ = ‖2 * algebraMap ℚ ℚ_[p] a * s‖₊ := by
-      rw [nnnorm_mul, nnnorm_mul (2 * algebraMap ℚ ℚ_[p] a) s]
+      rw [nnNorm_mul, nnNorm_mul (2 * algebraMap ℚ ℚ_[p] a) s]
       congr 1
       exact Subtype.ext hnorm
     rw [hnn]
@@ -375,8 +376,8 @@ theorem lastCayleyProduct_exists_forall_leray_eq_fiberMeasure
       ((W.nonisotropicLastExtension a ha).cayleyOrbitVectorEquiv p X hX
         lastCoordinateVector) (Fin.last n)))‖₊ : ℝ≥0∞) =
       (‖2 * algebraMap ℚ ℚ_[p] a * s‖₊ : ℝ≥0∞)⁻¹ := by
-    rw [← hsdef, nnnorm_div, nnnorm_pow, nnnorm_neg, nnnorm_one, one_pow, one_div]
-    exact ENNReal.coe_inv (nnnorm_ne_zero_iff.mpr
+    rw [← hsdef, nnNorm_div, nnNorm_pow, nnNorm_neg, nnNorm_one, one_pow, one_div]
+    exact ENNReal.coe_inv (nnNorm_ne_zero_iff.mpr
       (mul_ne_zero (mul_ne_zero two_ne_zero ha') hs))
   rw [lintegral_congr hind]
   rw [setLIntegral_indicator hDm, Set.inter_eq_left.mpr hDdom,
@@ -387,7 +388,6 @@ theorem lastCayleyProduct_exists_forall_leray_eq_fiberMeasure
     lintegral_const_mul _ hg, hL]
 
 
-set_option maxHeartbeats 1600000 in
 include hSs hSO hY hproduct hs hv in
 /-- Local orbit identity against the square-branch fiber measure: when the
 base orbit point's last coordinate lies in the unit-square source, on every

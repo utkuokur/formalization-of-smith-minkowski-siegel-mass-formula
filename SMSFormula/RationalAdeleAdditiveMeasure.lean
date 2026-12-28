@@ -79,7 +79,7 @@ noncomputable instance rationalAdeleSecondCountableTopology :
 
 /-- The everywhere-integral finite adeles, regarded as the positive compact
 that fixes the finite additive Haar scale. -/
-def integralFiniteAdelePositiveCompacts :
+noncomputable def integralFiniteAdelePositiveCompacts :
     PositiveCompacts RationalFiniteAdele where
   carrier := integralFiniteAdeleSubring
   isCompact' := isCompact_integralFiniteAdeleSubring
@@ -171,7 +171,7 @@ theorem rationalInfiniteAdeleAddHaarMeasure_map_eq_volume :
 
 /-- The pullback of the standard real unit interval to the infinite adele
 factor. -/
-def rationalInfiniteAdeleUnitInterval :
+noncomputable def rationalInfiniteAdeleUnitInterval :
     Set RationalInfiniteAdele :=
   rationalInfiniteAdeleContinuousAddEquivReal ⁻¹' Icc (0 : ℝ) 1
 
@@ -221,14 +221,12 @@ theorem coe_rationalInfiniteAdeleUnitIntervalPositiveCompacts :
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [rationalInfiniteAdeleUnitInterval] using hy
+    simpa [rationalInfiniteAdeleUnitInterval, PositiveCompacts.Icc01] using hy
   · intro hx
     refine
       ⟨rationalInfiniteAdeleContinuousAddEquivReal x, ?_, ?_⟩
-    · simpa [rationalInfiniteAdeleUnitInterval] using hx
-    · change rationalInfiniteAdeleContinuousAddEquivReal.symm
-        (rationalInfiniteAdeleContinuousAddEquivReal x) = x
-      exact rationalInfiniteAdeleContinuousAddEquivReal.symm_apply_apply x
+    · simpa [rationalInfiniteAdeleUnitInterval, PositiveCompacts.Icc01] using hx
+    · exact rationalInfiniteAdeleContinuousAddEquivReal.symm_apply_apply x
 
 /-- The standard positive compact in the full rational adeles: the real unit
 interval times the integral finite adeles. -/
@@ -293,7 +291,6 @@ theorem rationalAdeleAddHaarMeasure_standardBlock :
     rationalAdeleAddHaarMeasure rationalAdeleStandardBlock = 1 := by
   exact Measure.addHaarMeasure_self
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The directly normalized measure on the full rational adeles is literally
 the product of the fixed Lebesgue measure at infinity and the finite Haar
 measure for which the everywhere-integral adeles have volume one. -/
@@ -301,11 +298,11 @@ theorem rationalAdeleAddHaarMeasure_eq_prod :
     rationalAdeleAddHaarMeasure =
       rationalInfiniteAdeleAddHaarMeasure.prod
         rationalFiniteAdeleAddHaarMeasure := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalInfiniteAdeleAddHaarMeasure.prod
         rationalFiniteAdeleAddHaarMeasure) :=
     Measure.prod.instSigmaFinite
-  letI : (rationalInfiniteAdeleAddHaarMeasure.prod
+  let : (rationalInfiniteAdeleAddHaarMeasure.prod
       rationalFiniteAdeleAddHaarMeasure).IsAddLeftInvariant :=
     Measure.prod.instIsAddLeftInvariant
   apply (Measure.addHaarMeasure_eq_iff

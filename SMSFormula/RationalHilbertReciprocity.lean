@@ -52,11 +52,11 @@ def hilbertSquareRootPart (n : ℕ) : ℕ :=
 private lemma pow_eq_parityKernel_mul_sq (a e : ℕ) :
     a ^ e = (if Odd e then a else 1) * (a ^ (e / 2)) ^ 2 := by
   by_cases hodd : Odd e
-  · simp only [hodd, if_true]
+  · simp only [hodd, ite_true]
     have hmod : e % 2 = 1 := Nat.odd_iff.mp hodd
     nth_rewrite 1 [← Nat.mod_add_div e 2]
     rw [hmod, pow_add, pow_one, mul_comm 2, pow_mul]
-  · simp only [hodd, if_false, one_mul]
+  · simp only [hodd, ite_false, one_mul]
     have hmod : e % 2 = 0 := by
       rcases Nat.mod_two_eq_zero_or_one e with h | h
       · exact h
@@ -87,7 +87,7 @@ theorem eq_hilbertSquarefreeKernel_mul_squareRootPart_sq
   calc
     n = ∏ p ∈ n.primeFactors, p ^ n.factorization p := by
       rw [← Nat.prod_factorization_eq_prod_primeFactors]
-      exact (Nat.factorization_prod_pow_eq_self hn).symm
+      exact (Nat.prod_factorization_pow_eq_self hn).symm
     _ = ∏ p ∈ n.primeFactors,
           ((if Odd (n.factorization p) then p else 1) *
             (p ^ (n.factorization p / 2)) ^ 2) := by
@@ -368,7 +368,7 @@ lemma valuationParity_eq_zero_of_not_mem_hilbertBadPrimeSet
     {d c : ℚ} (hd : d ≠ 0) (hc : c ≠ 0)
     (p : {p : ℕ // p.Prime}) (hp : p ∉ hilbertBadPrimeSet d c) :
     valuationParity p.1 d = 0 ∧ valuationParity p.1 c = 0 := by
-  letI : Fact p.1.Prime := ⟨p.2⟩
+  let : Fact p.1.Prime := ⟨p.2⟩
   have hpndvd : ¬p.1 ∣ hilbertSupportNat d c := by
     intro hpdvd
     exact hp ((mem_hilbertBadPrimeSet_iff hd hc p).2 (Or.inr hpdvd))
@@ -414,7 +414,7 @@ lemma finiteHilbertFactor_squareClassInteger_left
   unfold finiteHilbertFactor
   split
   · exact dyadicHilbertSymbol_squareClassInteger_left q b hq
-  · letI : Fact p.1.Prime := ⟨p.2⟩
+  · let : Fact p.1.Prime := ⟨p.2⟩
     exact oddPrimeHilbertSymbol_squareClassInteger_left p.1 _ q b hq
 
 lemma finiteHilbertFactor_squareClassInteger_right
@@ -424,7 +424,7 @@ lemma finiteHilbertFactor_squareClassInteger_right
   unfold finiteHilbertFactor
   split
   · exact dyadicHilbertSymbol_squareClassInteger_right a q hq
-  · letI : Fact p.1.Prime := ⟨p.2⟩
+  · let : Fact p.1.Prime := ⟨p.2⟩
     exact oddPrimeHilbertSymbol_squareClassInteger_right p.1 _ a q hq
 
 lemma finiteHilbertFactor_mul_sq_left
@@ -434,7 +434,7 @@ lemma finiteHilbertFactor_mul_sq_left
   unfold finiteHilbertFactor
   split
   · exact dyadicHilbertSymbol_mul_sq_left a b x ha hx
-  · letI : Fact p.1.Prime := ⟨p.2⟩
+  · let : Fact p.1.Prime := ⟨p.2⟩
     exact oddPrimeHilbertSymbol_mul_sq_left p.1 _ a b x ha hx
 
 lemma finiteHilbertFactor_mul_sq_right
@@ -444,7 +444,7 @@ lemma finiteHilbertFactor_mul_sq_right
   unfold finiteHilbertFactor
   split
   · exact dyadicHilbertSymbol_mul_sq_right a b y hb hy
-  · letI : Fact p.1.Prime := ⟨p.2⟩
+  · let : Fact p.1.Prime := ⟨p.2⟩
     exact oddPrimeHilbertSymbol_mul_sq_right p.1 _ a b y hb hy
 
 /-- Every finite-prime Hilbert factor outside the explicit bad-prime set is
@@ -456,10 +456,10 @@ theorem finiteHilbertFactor_eq_one_of_not_mem_hilbertBadPrimeSet
   have hpodd : p.1 ≠ 2 := by
     intro hp2
     exact hp ((mem_hilbertBadPrimeSet_iff hd hc p).2 (Or.inl hp2))
-  letI : Fact p.1.Prime := ⟨p.2⟩
+  let : Fact p.1.Prime := ⟨p.2⟩
   obtain ⟨hdpar, hcpar⟩ :=
     valuationParity_eq_zero_of_not_mem_hilbertBadPrimeSet hd hc p hp
-  rw [finiteHilbertFactor, dif_neg hpodd]
+  rw [finiteHilbertFactor, dite_eq_right hpodd]
   exact oddPrimeHilbertSymbol_eq_one_of_valuationParity_eq_zero
     p.1 d c hpodd hdpar hcpar
 
@@ -774,7 +774,6 @@ theorem hilbertOddKernelFactors_pairwise_coprime (d c : ℚ) :
       (hilbertSquareClassOddKernel c) := by
     exact Nat.coprime_div_gcd_of_squarefree
       (hilbertSquareClassOddKernel_squarefree d)
-      (hilbertSquareClassOddKernel_ne_zero c)
   exact ⟨hga, hgb,
     hakc.of_dvd_right (hilbertRightOddKernelRemainder_dvd d c)⟩
 
@@ -787,9 +786,8 @@ def legendrePrimeFactorProduct (n : ℕ) (z : ℤ) : ℤ :=
 
 private lemma prod_primeFactorsAsPrimes (n : ℕ) :
     ∏ p ∈ primeFactorsAsPrimes n, p.1 = ∏ p ∈ n.primeFactors, p := by
-  simp only [primeFactorsAsPrimes, Finset.prod_map,
-    Function.Embedding.coeFn_mk]
-  simpa using (Finset.prod_attach n.primeFactors (fun p => p))
+  simp only [primeFactorsAsPrimes, Finset.prod_map]
+  exact Finset.prod_attach n.primeFactors (fun p => p)
 
 private lemma jacobiSym_prod_prime_right (z : ℤ)
     (S : Finset {p : ℕ // p.Prime}) :
@@ -813,7 +811,7 @@ theorem legendrePrimeFactorProduct_eq_jacobiSym
       unfold legendrePrimeFactorProduct
       apply Finset.prod_congr rfl
       intro p _hp
-      letI : Fact p.1.Prime := ⟨p.2⟩
+      let : Fact p.1.Prime := ⟨p.2⟩
       exact jacobiSym.legendreSym.to_jacobiSym p.1 z
     _ = jacobiSym z (∏ p ∈ primeFactorsAsPrimes n, p.1) :=
       (jacobiSym_prod_prime_right z _).symm
@@ -858,7 +856,7 @@ lemma oddPrimeUnitCharacter_intCast_of_not_dvd
   rw [hbase]
   by_cases hneg : z < 0
   · have hzEq : z = -(n : ℤ) := by dsimp [n]; omega
-    rw [if_pos hneg]
+    rw [ite_eq_left hneg]
     calc
       legendreSym p (-1) * legendreSym p n =
           legendreSym p ((-1) * (n : ℤ)) :=
@@ -866,13 +864,13 @@ lemma oddPrimeUnitCharacter_intCast_of_not_dvd
       _ = legendreSym p z := by rw [hzEq]; congr 1; ring
   · have hzEq : z = (n : ℤ) := by
       simp [n, Int.natAbs_of_nonneg (not_lt.mp hneg)]
-    rw [if_neg hneg, one_mul, hzEq]
+    rw [ite_eq_right hneg, one_mul, hzEq]
 
 lemma valuationParity_intCast_eq_zero_of_not_dvd
     (p : ℕ) [Fact p.Prime] (z : ℤ) (hpz : ¬p ∣ z.natAbs) :
     valuationParity p (z : ℚ) = 0 := by
   have hval : padicValInt p z = 0 :=
-    padicValNat.eq_zero_of_not_dvd hpz
+    multiplicity_eq_zero_of_not_dvd hpz
   simp [valuationParity, padicValRat.of_int, hval]
 
 lemma hilbertSignedSquarefreeInteger_natAbs {q : ℚ} (hq : q ≠ 0) :
@@ -907,8 +905,8 @@ lemma valuationParity_intCast_eq_one_of_squarefree_dvd
   have hfac : z.natAbs.factorization p = 1 :=
     Nat.factorization_eq_one_of_squarefree hsq Fact.out hpz
   have hval : padicValInt p z = 1 := by
-    rw [padicValInt, padicValNat_def' (Fact.out : p.Prime).ne_one hnat,
-      Nat.multiplicity_eq_factorization Fact.out hnat, hfac]
+    rw [padicValInt,
+      Nat.multiplicity_eq_factorization Fact.out, hfac]
   simp [valuationParity, padicValRat.of_int, hval]
 
 theorem hilbertLeftOddKernelRemainder_coprime_rightOddKernel (d c : ℚ) :
@@ -916,7 +914,6 @@ theorem hilbertLeftOddKernelRemainder_coprime_rightOddKernel (d c : ℚ) :
       (hilbertSquareClassOddKernel c) :=
   Nat.coprime_div_gcd_of_squarefree
     (hilbertSquareClassOddKernel_squarefree d)
-    (hilbertSquareClassOddKernel_ne_zero c)
 
 lemma prime_ne_two_of_dvd_hilbertLeftOddKernelRemainder
     {d c : ℚ} (hd : d ≠ 0) {p : ℕ}
@@ -1011,12 +1008,12 @@ theorem signedSquarefreeLeftRemainderHilbertProduct_eq_jacobiSym
       unfold legendrePrimeFactorProduct
       apply Finset.prod_congr rfl
       intro p hpMem
-      letI : Fact p.1.Prime := ⟨p.2⟩
+      let : Fact p.1.Prime := ⟨p.2⟩
       have hp : p.1 ∣ hilbertLeftOddKernelRemainder d c :=
         dvd_of_mem_primeFactorsAsPrimes hpMem
       have hpodd : p.1 ≠ 2 :=
         prime_ne_two_of_dvd_hilbertLeftOddKernelRemainder hd hp
-      rw [finiteHilbertFactor, dif_neg hpodd]
+      rw [finiteHilbertFactor, dite_eq_right hpodd]
       exact oddPrimeHilbertSymbol_signedSquarefree_leftRemainder hd hc p.1 hp
     _ = jacobiSym (hilbertSignedSquarefreeInteger c)
         (hilbertLeftOddKernelRemainder d c) :=
@@ -1085,12 +1082,12 @@ theorem signedSquarefreeRightRemainderHilbertProduct_eq_jacobiSym
       unfold legendrePrimeFactorProduct
       apply Finset.prod_congr rfl
       intro p hpMem
-      letI : Fact p.1.Prime := ⟨p.2⟩
+      let : Fact p.1.Prime := ⟨p.2⟩
       have hp : p.1 ∣ hilbertRightOddKernelRemainder d c :=
         dvd_of_mem_primeFactorsAsPrimes hpMem
       have hpodd : p.1 ≠ 2 :=
         prime_ne_two_of_dvd_hilbertRightOddKernelRemainder hc hp
-      rw [finiteHilbertFactor, dif_neg hpodd]
+      rw [finiteHilbertFactor, dite_eq_right hpodd]
       exact oddPrimeHilbertSymbol_signedSquarefree_rightRemainder hd hc p.1 hp
     _ = jacobiSym (hilbertSignedSquarefreeInteger d)
         (hilbertRightOddKernelRemainder d c) :=
@@ -1158,11 +1155,11 @@ lemma oddPrimeUnitCharacter_intCast_of_squarefree_dvd
   rw [hbase]
   by_cases hneg : z < 0
   · have hsign : z.sign = -1 := Int.sign_eq_neg_one_of_neg hneg
-    rw [if_pos hneg, signedPrimeQuotient, hsign]
+    rw [ite_eq_left hneg, signedPrimeQuotient, hsign]
     exact (legendreSym.mul p (-1) (z.natAbs / p)).symm
   · have hzpos : 0 < z := lt_of_le_of_ne (not_lt.mp hneg) (Ne.symm hz)
     have hsign : z.sign = 1 := Int.sign_eq_one_of_pos hzpos
-    rw [if_neg hneg, one_mul, signedPrimeQuotient, hsign]
+    rw [ite_eq_right hneg, one_mul, signedPrimeQuotient, hsign]
     rw [one_mul]
 
 lemma prime_ne_two_of_dvd_hilbertCommonOddKernel
@@ -1386,12 +1383,12 @@ theorem signedSquarefreeCommonKernelHilbertProduct_eq_jacobiSyms
                     (hilbertRightOddKernelRemainder d c : ℤ)) := by
           apply Finset.prod_congr rfl
           intro p hpMem
-          letI : Fact p.1.Prime := ⟨p.2⟩
+          let : Fact p.1.Prime := ⟨p.2⟩
           have hp : p.1 ∣ hilbertCommonOddKernel d c :=
             dvd_of_mem_primeFactorsAsPrimes hpMem
           have hpodd : p.1 ≠ 2 :=
             prime_ne_two_of_dvd_hilbertCommonOddKernel hd hp
-          rw [finiteHilbertFactor, dif_neg hpodd,
+          rw [finiteHilbertFactor, dite_eq_right hpodd,
             oddPrimeHilbertSymbol_signedSquarefree_commonKernel_simplified
               hd hc p.1 hp,
             neg_one_pow_half_eq_legendreSym p.1 hpodd]
@@ -1733,7 +1730,7 @@ private lemma neg_one_pow_dyadic_exponent_period_eight
 lemma chi8_eq_neg_one_pow_of_odd {n : ℕ} (hn : Odd n) :
     ZMod.χ₈ n = (-1 : ℤ) ^ ((n ^ 2 - 1) / 8) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       by_cases hlt : n < 8
       · have hcases : n = 1 ∨ n = 3 ∨ n = 5 ∨ n = 7 := by
           rw [Nat.odd_iff] at hn
@@ -1908,10 +1905,10 @@ private lemma dyadicUnitRepresentative_intCast
   simp only [pFreeNatPart]
   norm_num
   by_cases hneg : z < 0
-  · rw [if_pos (by exact_mod_cast hneg), Int.sign_eq_neg_one_of_neg hneg]
+  · rw [ite_eq_left (by exact_mod_cast hneg), Int.sign_eq_neg_one_of_neg hneg]
     ring
   · have hpos : 0 < z := lt_of_le_of_ne (not_lt.mp hneg) (Ne.symm hz)
-    rw [if_neg (by exact_mod_cast hneg), Int.sign_eq_one_of_pos hpos]
+    rw [ite_eq_right (by exact_mod_cast hneg), Int.sign_eq_one_of_pos hpos]
     simp
 
 lemma hilbertSignedSquarefreeInteger_sign

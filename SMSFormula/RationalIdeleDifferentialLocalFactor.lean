@@ -26,8 +26,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance rationalIdeleDifferentialLocalPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -48,10 +46,10 @@ local instance rationalIdeleDifferentialLocalSecondCountableTopology
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] ×
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ) :=
     inferInstance
@@ -98,7 +96,7 @@ noncomputable instance rationalPadicIdeleDifferentialHaarMeasure_isHaarMeasure
 noncomputable instance rationalPadicIdeleDifferentialHaarMeasure_isSigmaFinite
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SigmaFinite (rationalPadicIdeleDifferentialHaarMeasure v) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (rationalPadicIdeleDifferentialHaarMeasure v) :=
     rationalPadicIdeleDifferentialHaarMeasure_isHaarMeasure v
   infer_instance
@@ -156,7 +154,7 @@ noncomputable instance rationalPadicIdeleIntegralFactorMeasure_isMulLeftInvarian
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Measure.IsMulLeftInvariant
       (rationalPadicIdeleIntegralFactorMeasure v) := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (rationalPadicIdeleDifferentialHaarMeasure v) :=
     (rationalPadicIdeleDifferentialHaarMeasure_isHaarMeasure v)
       |>.toIsMulLeftInvariant
@@ -203,7 +201,7 @@ noncomputable def rationalIdeleNormalizedIntegralTailMeasure :
 
 noncomputable instance rationalIdeleNormalizedIntegralTailMeasure_isProbability :
     IsProbabilityMeasure rationalIdeleNormalizedIntegralTailMeasure := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v
   unfold rationalIdeleNormalizedIntegralTailMeasure
@@ -216,7 +214,7 @@ theorem rationalIdeleNormalizedIntegralTailMeasure_map_restrict
     rationalIdeleNormalizedIntegralTailMeasure.map T.restrict =
       Measure.pi fun v : {v // v ∈ T} ↦
         rationalPadicIdeleIntegralFactorMeasure v.1 := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v
   simpa only [rationalIdeleNormalizedIntegralTailMeasure] using
@@ -230,10 +228,10 @@ multiplication. -/
 noncomputable instance
     rationalIdeleNormalizedIntegralTailMeasure_isMulLeftInvariant :
     Measure.IsMulLeftInvariant rationalIdeleNormalizedIntegralTailMeasure := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Measure.IsMulLeftInvariant
         (rationalPadicIdeleIntegralFactorMeasure v) :=
     rationalPadicIdeleIntegralFactorMeasure_isMulLeftInvariant v

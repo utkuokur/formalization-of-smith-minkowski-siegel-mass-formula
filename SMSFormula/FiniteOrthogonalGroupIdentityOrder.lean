@@ -34,7 +34,7 @@ theorem natCard_oddIdentityOrthogonalGroup_eq_closedExpression
     · subst s
       have hrpos : 0 < r := by omega
       obtain ⟨u, rfl⟩ := Nat.exists_eq_add_one.mpr hrpos
-      simpa only [show 2 * (u + 1) = 2 * u + 2 by omega] using
+      exact
         (natCard_identityOrthogonalGroups_eq_closedExpressions_of_neg_one_nonsquare
           hchar hq hneg u).2.2.2
     · subst s

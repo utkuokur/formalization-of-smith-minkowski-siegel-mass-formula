@@ -46,7 +46,7 @@ theorem isHaarMeasure_inv_of_sigmaFinite_rightInvariant
     by_contra hK_top
     have hexists : ∃ m : ℕ, mu.inv (spanningSets mu.inv m) ≠ 0 := by
       by_contra h
-      push_neg at h
+      push Not at h
       apply hinv_ne
       apply Measure.measure_univ_eq_zero.mp
       have hunion : ⋃ m : ℕ, spanningSets mu.inv m = Set.univ :=
@@ -59,7 +59,7 @@ theorem isHaarMeasure_inv_of_sigmaFinite_rightInvariant
         (fun m' : Measure G => m' (spanningSets mu.inv m)) heq
       change mu.inv (spanningSets mu.inv m) =
         (mu.inv K • haarMeasure K) (spanningSets mu.inv m) at hmeasure
-      rw [Measure.smul_apply, hK_top] at hmeasure
+      rw [smul_apply, hK_top] at hmeasure
       have hhaar_ne : haarMeasure K (spanningSets mu.inv m) ≠ 0 := by
         intro hhaar
         apply hm_ne
@@ -80,7 +80,7 @@ theorem eq_smul_inv_of_sigmaFinite_rightInvariant
     (mu nu : Measure G) [SigmaFinite mu] [IsMulRightInvariant mu]
     [IsHaarMeasure nu] (hmu : mu ≠ 0) :
     ∃ c : ℝ≥0∞, c ≠ 0 ∧ c ≠ ∞ ∧ mu = c • nu.inv := by
-  letI : IsHaarMeasure mu.inv :=
+  let : IsHaarMeasure mu.inv :=
     isHaarMeasure_inv_of_sigmaFinite_rightInvariant mu hmu
   let c : ℝ≥0∞ := haarScalarFactor mu.inv nu
   have hc_pos : 0 < c := by
@@ -96,9 +96,9 @@ theorem eq_smul_inv_of_sigmaFinite_rightInvariant
     mu = Measure.inv (Measure.inv mu) := (Measure.inv_inv mu).symm
     _ = Measure.inv (c • nu) := by
       apply congrArg Measure.inv
-      simpa only [c] using hinv
+      exact hinv
     _ = c • Measure.inv nu := by
-      simp only [Measure.inv_def, Measure.map_smul]
+      simp only [Measure.inv_def, Measure.map_smul c measurable_inv.aemeasurable]
 
 /-- A left-invariant inversion-invariant measure is right invariant. -/
 theorem isMulRightInvariant_of_isInvInvariant
@@ -121,7 +121,7 @@ theorem modularCharacterFun_eq_one_iff_isMulRightInvariant
     exact ⟨fun g => by
       simpa [h g] using map_right_mul_eq_modularCharacterFun_smul mu g⟩
   · intro h
-    letI : IsMulRightInvariant mu := h
+    let : IsMulRightInvariant mu := h
     intro g
     simpa only [MeasureTheory.map_mul_right_eq_self,
       haarScalarFactor_self] using
@@ -137,7 +137,7 @@ private theorem isInvInvariant_of_inv_eq_smul
     IsInvInvariant mu := by
   constructor
   have hdouble : map Inv.inv (map Inv.inv mu) = c ^ 2 • mu := by
-    rw [← inv_def mu, hc, Measure.map_smul, ← inv_def mu, hc,
+    rw [← inv_def mu, hc, Measure.map_smul c measurable_inv.aemeasurable, ← inv_def mu, hc,
       smul_smul, pow_two]
   have mueq : mu = c ^ 2 • mu := by
     rw [map_map continuous_inv.measurable continuous_inv.measurable] at hdouble
@@ -183,7 +183,7 @@ theorem isInvInvariant_of_modularCharacterFun_eq_one
     (mu : Measure G) [IsHaarMeasure mu] [Regular mu] [InnerRegular mu]
     (h : ∀ g : G, modularCharacterFun g = 1) :
     IsInvInvariant mu := by
-  letI : IsMulRightInvariant mu :=
+  let : IsMulRightInvariant mu :=
     (modularCharacterFun_eq_one_iff_isMulRightInvariant mu).1 h
   exact isInvInvariant_of_isMulRightInvariant_of_regular mu
 

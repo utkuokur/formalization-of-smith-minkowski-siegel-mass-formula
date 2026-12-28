@@ -144,7 +144,10 @@ theorem a4Five_native_working_gram
   have h := associatedBilinearDualQuotientSolutionFamilyRepresentativeMatrixZMod_gram_congruence
     a4FiveDiagonalLattice 5 2 Y
   have hG : matrixMod a4FiveDiagonalLattice.polarGramMatrix (primePowModulus 5 2) =
-      (2 : ZMod 25) • a4FiveWorkingGram := by decide
+      (2 : ZMod 25) • a4FiveWorkingGram := by
+    have h25 : a4FiveDiagonalLattice.polarGramMatrix.map (Int.cast : ℤ → ZMod 25) =
+        (2 : ZMod 25) • a4FiveWorkingGram := by decide
+    exact h25
   rw [hG] at h
   let X := a4FiveNativeMatrix Y
   have h' : X.transpose*((2 : ZMod 25) • a4FiveWorkingGram)*X =

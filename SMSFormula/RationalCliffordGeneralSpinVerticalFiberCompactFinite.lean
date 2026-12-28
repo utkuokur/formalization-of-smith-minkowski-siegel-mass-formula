@@ -146,8 +146,6 @@ namespace RationalQuadraticSpaceMatrix.CliffordSpinCandidateRawOnoTamagawaData
 
 variable {n : ℕ} {V : RationalQuadraticSpaceMatrix n}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 /-- The raw differential Spin quotient measure is finite on every compact
 set.  Compact lifting and the exact measurable Weil identity replace any
@@ -159,14 +157,14 @@ theorem spinData_quotientMeasure_measure_lt_top_of_isCompact
     D.spinData.quotientMeasure K < ∞ := by
   let Gamma := V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup
   let q := V.fullAdelicCliffordSpinCandidateLeftQuotientMap
-  letI : Countable Gamma :=
+  let : Countable Gamma :=
     V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup_countable
-  letI : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
+  let : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
     rw [D.spinRaw.adelicMeasure_eq]
     exact
       V.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
         D.spinFiniteScale D.spinRaw.volumeProductCertificate
-  letI : IsFiniteMeasureOnCompacts D.spinData.adelicMeasure := by
+  let : IsFiniteMeasureOnCompacts D.spinData.adelicMeasure := by
     infer_instance
   obtain ⟨C, hCcompact, hKC⟩ :=
     Topology.exists_compact_image_superset_of_isOpenMap_surjective q
@@ -197,7 +195,9 @@ theorem spinData_quotientMeasure_measure_lt_top_of_isCompact
                 simp [f, gamma, mul_assoc, hcC]
           _ ≤ ∑' delta : Gamma,
               f ((delta : V.FullAdelicCliffordSpinCandidateGroup) * x) :=
-            ENNReal.le_tsum gamma
+            le_tsum
+              (f := fun delta : Gamma => f ((delta : V.FullAdelicCliffordSpinCandidateGroup) * x))
+              gamma
     · simp [hzK]
   calc
     D.spinData.quotientMeasure K =
@@ -254,9 +254,9 @@ theorem spinGeneralSpinQuotientPushforwardMeasure_isFiniteMeasureOnCompacts_of_p
     (hproper : HasProperSpinQuotientEmbedding V) :
     IsFiniteMeasureOnCompacts
       (spinGeneralSpinQuotientPushforwardMeasure V D) := by
-  letI : T2Space V.FullAdelicCliffordGeneralSpinLeftQuotient :=
+  let : T2Space V.FullAdelicCliffordGeneralSpinLeftQuotient :=
     V.fullAdelicCliffordGeneralSpinLeftQuotientT2SpaceForVerticalUniformSigmaFinite
-  letI : IsFiniteMeasureOnCompacts D.spinData.quotientMeasure :=
+  let : IsFiniteMeasureOnCompacts D.spinData.quotientMeasure :=
     D.spinData_quotientMeasure_isFiniteMeasureOnCompacts
   unfold spinGeneralSpinQuotientPushforwardMeasure
     fullAdelicCliffordSpinCandidateLeftQuotientToGeneralSpinPushforward
@@ -275,9 +275,9 @@ theorem verticalSpinFiberMeasure_isFiniteMeasureOnCompacts_of_proper
       V.fullAdelicCliffordGeneralSpinLeftQuotientToIdeleClass)
     (c : RationalIdeleClassGroup) :
     IsFiniteMeasureOnCompacts (D.verticalSpinFiberMeasure V hsurj c) := by
-  letI : T2Space V.FullAdelicCliffordGeneralSpinLeftQuotient :=
+  let : T2Space V.FullAdelicCliffordGeneralSpinLeftQuotient :=
     V.fullAdelicCliffordGeneralSpinLeftQuotientT2SpaceForVerticalUniformSigmaFinite
-  letI : IsFiniteMeasureOnCompacts
+  let : IsFiniteMeasureOnCompacts
       (spinGeneralSpinQuotientPushforwardMeasure V D) :=
     D.spinGeneralSpinQuotientPushforwardMeasure_isFiniteMeasureOnCompacts_of_proper
       hproper

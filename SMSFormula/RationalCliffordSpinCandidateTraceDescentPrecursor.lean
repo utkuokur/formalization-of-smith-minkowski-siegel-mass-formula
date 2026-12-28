@@ -16,8 +16,6 @@ consequence of scheme surjectivity or the split torsor canonical map.
 -/
 noncomputable section
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 open RationalTamagawa
 
@@ -44,11 +42,11 @@ theorem negOneCoordinateEnd_cliffordCoordinate (s : Finset (Fin n)) :
     V.cliffordSpinCandidateNegOneCoordinateEnd
         (V.cliffordSpinCandidateCliffordCoordinate s) =
       -V.cliffordSpinCandidateCliffordCoordinate s := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
       V.cliffordSpinCandidateCoordinateRing) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup
       V.cliffordSpinCandidateCoordinateRing
-  letI : Monoid (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
+  let : Monoid (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
       V.cliffordSpinCandidateCoordinateRing) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup
       V.cliffordSpinCandidateCoordinateRing).toMonoid
@@ -103,11 +101,11 @@ theorem negOneCoordinateEnd_matrixCoordinate (i j : Fin n) :
     V.cliffordSpinCandidateNegOneCoordinateEnd
         (V.cliffordSpinCandidateMatrixCoordinate i j) =
       V.cliffordSpinCandidateMatrixCoordinate i j := by
-  letI : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
+  let : Group (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
       V.cliffordSpinCandidateCoordinateRing) :=
     V.cliffordSpinCandidateCoordinateAlgHomGroup
       V.cliffordSpinCandidateCoordinateRing
-  letI : Monoid (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
+  let : Monoid (V.cliffordSpinCandidateCoordinateRing →ₐ[ℚ]
       V.cliffordSpinCandidateCoordinateRing) :=
     (V.cliffordSpinCandidateCoordinateAlgHomGroup
       V.cliffordSpinCandidateCoordinateRing).toMonoid

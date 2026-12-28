@@ -65,8 +65,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 local instance cylPadicCompactDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -91,7 +89,7 @@ theorem isCompact_preimage_centralFiberGroupHom_padic (V : RationalQuadraticSpac
     (p : ℕ) [Fact (Nat.Prime p)] {C : Set (ℚ_[p]ˣ × V.specialOrthogonalMatrixGroup ℚ_[p])}
     (hC : IsCompact C) :
     IsCompact (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p] ⁻¹' C) := by
-  letI : LocallyCompactSpace (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
+  let : LocallyCompactSpace (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
     V.padicCliffordGeneralSpinGroupLocallyCompactSpace p
   refine MonoidHom.isCompact_preimage_of_image_mem_nhds_one_of_finite_ker _
     (V.continuous_centralFiberGroupHom_padic p) ?_ ?_ hC

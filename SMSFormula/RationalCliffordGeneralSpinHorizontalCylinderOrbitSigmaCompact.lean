@@ -20,8 +20,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance cylSigARestrictedDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -335,7 +333,8 @@ theorem fullAdelicNonisotropicLastShellMeasure_cylinderOrbit_badPlaces_top
   have h := W.fullAdelicNonisotropicLastShellMeasure_cylinderOrbit_badPlaces a ha hT hneg hT0 hTtop
     ⊤ (by rw [Subgroup.coe_top]; exact MeasurableSet.univ)
     (by rw [Subgroup.coe_top, Set.preimage_univ]; exact MeasurableSet.univ) hSB t ht htW hOm
-  rwa [Subgroup.coe_top, Set.preimage_univ] at h
+  rw [Subgroup.coe_top] at h
+  exact h
 
 /-- The source cylinder over compact local sets is compact: a continuous image of a finite
 product of compact sets times the compact integral tail. -/
@@ -345,10 +344,10 @@ theorem isCompact_cliffordGeneralSpinHorizontalSourceCylinder (V : RationalQuadr
       Set (V.HeightOnePadicCliffordGeneralSpinGroup v.1))
     (hs : ∀ v, IsCompact (s v)) :
     IsCompact (V.cliffordGeneralSpinHorizontalSourceCylinder S s) := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       CompactSpace (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v) :=
     isCompact_iff_compactSpace.mp (V.isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
-  letI : CompactSpace (V.CliffordGeneralSpinHorizontalIntegralTail S) := by infer_instance
+  let : CompactSpace (V.CliffordGeneralSpinHorizontalIntegralTail S) := by infer_instance
   unfold cliffordGeneralSpinHorizontalSourceCylinder
   have h1 : IsCompact (Set.pi Set.univ s ×ˢ (Set.univ : Set (V.CliffordGeneralSpinHorizontalIntegralTail S))) :=
     (isCompact_univ_pi hs).prod isCompact_univ
@@ -373,8 +372,8 @@ theorem isCompact_integralCompletedCylinder (W : RationalQuadraticSpaceMatrix n)
     fun v ↦ ?_
   unfold integralCompletedLocalSubgroups
   by_cases h : v.1 ∈ W.lastExtensionHorizontalBadPlaces a ha
-  · rw [dif_pos h]; exact ht ⟨v.1, h⟩
-  · rw [dif_neg h]
+  · rw [dite_eq_left h]; exact ht ⟨v.1, h⟩
+  · rw [dite_eq_right h]
     exact (W.nonisotropicLastExtension a ha).isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup
       ∅ _
 

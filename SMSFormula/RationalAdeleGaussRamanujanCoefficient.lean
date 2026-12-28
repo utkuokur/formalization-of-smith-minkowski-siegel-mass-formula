@@ -149,7 +149,6 @@ theorem rationalFiniteAdeleIntegralQuadraticPhase_integerVector (L : PositiveDef
   rw [hcoe, L.finiteAdelicQuadraticFormValue_intVector z, ← map_mul,
     rationalFiniteAdeleFourierChar_algebraMap]
 
-set_option maxHeartbeats 2000000 in
 /-- The Gauss integral at `j/N` as a level-`N` character sum:
 `G(j/N) = N^{-n} Σ_{z mod N} e(-j Q(z)/N)`. -/
 theorem rationalFiniteAdeleQuadraticGaussIntegral_intDiv_eq_levelSum (L : PositiveDefiniteIntegralLattice n)
@@ -216,7 +215,7 @@ coefficients are the normalized residue counts,
 theorem sum_divisors_gaussRamanujanCoefficient (L : PositiveDefiniteIntegralLattice (n + 1)) {N : ℕ} (hN : N ≠ 0)
     (M : ℤ) :
     ∑ q ∈ N.divisors, L.gaussRamanujanCoefficient q M = (L.normalizedResidueCount M N : ℂ) := by
-  haveI : NeZero N := ⟨hN⟩
+  have : NeZero N := ⟨hN⟩
   classical
   unfold gaussRamanujanCoefficient
   rw [← sum_range_div_eq_sum_divisors N (L.gaussRamanujanTerm M)]
@@ -238,8 +237,8 @@ theorem sum_divisors_gaussRamanujanCoefficient (L : PositiveDefiniteIntegralLatt
     intro z
     rw [AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar N), ZMod.card]
     by_cases h : L.zmodQuadForm N z = (M : ZMod N)
-    · rw [if_pos (by rw [h, sub_self]), if_pos h]
-    · rw [if_neg (fun h' ↦ h (sub_eq_zero.1 h').symm), if_neg h, Nat.cast_zero]
+    · rw [ite_eq_left (by rw [h, sub_self]), ite_eq_left h]
+    · rw [ite_eq_right (fun h' ↦ h (sub_eq_zero.1 h').symm), ite_eq_right h, Nat.cast_zero]
   rw [Finset.sum_congr rfl fun z _ ↦ horth z, Finset.sum_ite, Finset.sum_const_zero, add_zero,
     Finset.sum_const, nsmul_eq_mul]
   unfold normalizedResidueCount
@@ -318,7 +317,7 @@ theorem isMultiplicative_normalizedResidueCountArith (L : PositiveDefiniteIntegr
     · simp [h₁]
     by_cases h₂ : m₂ = 0
     · simp [h₂]
-    rw [if_neg (by simp [h₁, h₂]), if_neg h₁, if_neg h₂,
+    rw [ite_eq_right (by simp [h₁, h₂]), ite_eq_right h₁, ite_eq_right h₂,
       L.normalizedResidueCount_mul_of_coprime h M, Complex.ofReal_mul]
 
 /-- (3.7) as a Dirichlet convolution: `A * ζ = r`. -/
@@ -329,7 +328,7 @@ theorem gaussRamanujanArith_mul_zeta (L : PositiveDefiniteIntegralLattice (n + 1
   rcases N.eq_zero_or_pos with rfl | hN
   · simp
   simp only [gaussRamanujanArith_apply, normalizedResidueCountArith, ArithmeticFunction.coe_mk,
-    if_neg hN.ne']
+    ite_eq_right hN.ne']
   exact L.sum_divisors_gaussRamanujanCoefficient hN.ne' M
 
 /-- MÖBIUS inversion: `A = r * μ`. -/

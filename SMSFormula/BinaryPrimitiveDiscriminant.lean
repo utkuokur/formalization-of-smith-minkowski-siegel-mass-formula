@@ -177,8 +177,12 @@ theorem binaryLatticeOfCoefficients_primitive_apply (g : ℕ) (hg : 0 < g) (a b 
   have hq := quadForm_eq_binaryContent_mul_binaryPrimitivePolynomial
     (binaryLatticeOfCoefficients g hg a b c ha hD heven) x
   rw [quadForm_eq_dotProduct, binaryLatticeOfCoefficients_content g hg a b c ha hD heven hprim] at hq
+  have hmap : (binaryReconstructionMatrix g a b c).map (Int.cast : ℤ → ℤ) =
+      binaryReconstructionMatrix g a b c := by
+    ext i j
+    simp
   have hn' : dotProduct x ((binaryReconstructionMatrix g a b c).mulVec x) =
-      (g : ℤ) * (a * x 0 ^ 2 + b * x 0 * x 1 + c * x 1 ^ 2) := by simpa using hn
+      (g : ℤ) * (a * x 0 ^ 2 + b * x 0 * x 1 + c * x 1 ^ 2) := by simpa [hmap] using hn
   exact mul_left_cancel₀ hgne (hq.symm.trans hn')
 
 /-- Reconstruction recovers all three divided coefficients exactly. -/

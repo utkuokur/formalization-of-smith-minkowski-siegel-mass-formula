@@ -17,6 +17,8 @@ equality is reduced to the finite cardinality identity and proved from that
 identity.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

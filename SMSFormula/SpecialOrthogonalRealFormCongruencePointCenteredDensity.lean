@@ -8,6 +8,8 @@ point-centered derivative certificate as the source density, target density,
 and explicit-real cross-transition Jacobian.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -76,15 +78,15 @@ theorem specialFormPreservingSmoothRealFormCongruenceTargetPointTransitionDeriva
   rw [
     specialFormPreservingSmoothRealFormCongruenceTargetPointTransitionDerivativeAt,
     ← ContinuousLinearMap.comp_assoc]
-  simpa only [ContinuousLinearMap.comp_assoc] using
-    LinearMap.det_conj
+  refine Eq.trans (congrArg LinearMap.det (LinearMap.ext fun v => rfl))
+    (LinearMap.det_conj
       (fderiv ℝ
         (specialFormPreservingSmoothRealSkewAdjointTransition
           F' hF' hdet' 1
           (specialFormPreservingSmoothRealFormCongruenceTargetPointAt
             F F' hF hdet hF' hdet' c x))
         (c.tangentEquiv y)).toLinearMap
-      c.tangentEquiv.symm.toLinearEquiv
+      c.tangentEquiv.symm.toLinearEquiv)
 
 /-- The target moving-transition determinant is the independently chosen
 target identity-chart coordinate density. -/

@@ -45,7 +45,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 8000000 in
 /-- The explicit shell weight with its archimedean factor rational. -/
 theorem exists_representedNormTheta_mul_rationalWeight_eq_core
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -148,9 +147,9 @@ theorem exists_representedNormTheta_mul_rationalWeight_eq_core
           {w | ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v).1]) w ≠ 0} ⊆ ⋃ i, ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v).1]).padicSquareBranchAtlasRegion (primesEquiv v).1 point₁ hpoint₁ i →
           D v = (‖P.lowerSpace.lastOrbitGaugeRatio (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[(primesEquiv v).1]‖₊ : ℝ≥0∞) * ((Measure.addHaar : Measure ℚ_[(primesEquiv v).1]) (Metric.closedBall 0 1) * ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v).1]).padicSquareBranchAtlasGlue (primesEquiv v).1 point₁ hpoint₁ (fun _ ↦ Measure.addHaar) Measure.addHaar (Padic.unitHaar (primesEquiv v).1 (Fin ((s + 2) + 1))) (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) (Subtype.val ⁻¹' ((P.blockToAmbientPadicContinuousLinearEquiv hx (primesEquiv v).1) ⁻¹' Metric.closedBall 0 1)))) ∧
       let a := algebraMap ℚ RationalAdele (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)
-      let σ := gaussianFiberMeasure L hn hb a
-      let Mn := nativeShellMeasureOnValueFiber L P hx
-      let U := (fun g ↦ g • x₀) ''
+      let _σ := gaussianFiberMeasure L hn hb a
+      let _Mn := nativeShellMeasureOnValueFiber L P hx
+      let _U := (fun g ↦ g • x₀) ''
         (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)
       L.probabilityNormalizedFullAdelicCliffordGeneralSpinRepresentedNormTheta
           (by omega : 1 ≤ s + 1) instA hPA0 hA an (fun y ↦ ENNReal.ofReal (ψ.val y)) f *
@@ -174,7 +173,7 @@ theorem exists_representedNormTheta_mul_rationalWeight_eq_core
           (cliffordSpinCandidateRawOnoTamagawaDataOfLattice LW (by omega) instL hPL0 hL).spinTamagawaNumberENNReal *
           ENNReal.ofReal (L.rationalQuadraticSpaceMatrix.realValueDensity ψ.val a) *
           ∏ q ∈ E, L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q := by
-  haveI : NeZero (s + 2) := ⟨by omega⟩
+  have : NeZero (s + 2) := ⟨by omega⟩
   obtain ⟨e, R, gF, gR, D, h1, h2, h3, h4⟩ :=
     exists_representedNormTheta_mul_weight_eq_core L P hx hn hb x₀ K hc ho M hM S hodd haunit hden hT hneg hT0 hTtop hSB Uv hU hUc Kv hK hKc hlift c hloc hW ha0 hc0 hct hKlat hxint hgp LW hs instA instL an hxa eIso hP hLocal f hf hcutoffMass_ne_zero hcutoffMass_ne_top SA SL hPA0 hPL0 hA hL E hE ψ hψ hψm
   refine ⟨e, R, gF, gR, D, h1, h2, h3, ?_⟩

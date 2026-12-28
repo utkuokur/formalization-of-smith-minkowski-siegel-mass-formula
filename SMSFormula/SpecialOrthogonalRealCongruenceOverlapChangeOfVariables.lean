@@ -4,6 +4,8 @@ import SMSFormula.SpecialOrthogonalRealCongruenceOverlapDifferential
 # Change of variables on ambient real congruence chart overlaps
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

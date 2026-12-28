@@ -111,7 +111,9 @@ theorem
     rw [
       identitySpecialOrthogonalNorthPoleProductLowerGroupMeasure,
       identitySpecialOrthogonalNorthPoleProductScaledHigherDifferentialMeasure,
-      Measure.map_smul]
+      Measure.map_smul _
+        (measurable_identitySpecialOrthogonalNorthPoleProductMeasurableHigherChartCoordinate
+          n).aemeasurable]
     exact
       map_higherCoordinate_map_identitySpecialOrthogonalNorthPoleProductLowerGroup_eq_smul_map_restrict_higherDifferential
         n

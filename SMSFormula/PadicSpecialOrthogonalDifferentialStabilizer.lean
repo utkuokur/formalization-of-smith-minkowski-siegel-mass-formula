@@ -229,7 +229,7 @@ theorem localPadicSpecialOrthogonalDifferentialStabilizerVolume_lt_top
   have hF : F.det ≠ 0 := L.rationalFormMatrix_det_ne_zero
   let μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure p n F hF
-  letI : IsFiniteMeasureOnCompacts μ :=
+  let : IsFiniteMeasureOnCompacts μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isFiniteOnCompacts
       p n F hFsymm hF
   exact
@@ -246,7 +246,7 @@ theorem localPadicSpecialOrthogonalDifferentialStabilizerVolume_pos
   have hF : F.det ≠ 0 := L.rationalFormMatrix_det_ne_zero
   let μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure p n F hF
-  letI : Measure.IsOpenPosMeasure μ :=
+  let : Measure.IsOpenPosMeasure μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isOpenPosMeasure
       p n F hFsymm hF
   exact

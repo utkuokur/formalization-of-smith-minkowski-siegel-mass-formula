@@ -65,9 +65,10 @@ theorem cliffordSpinCandidateToCliffordGeneralSpinHom_naturality
       (V.cliffordSpinCandidateCoordinateAlgHomMulEquivIntrinsicPoint A x).1 =
     (V.cliffordSpinCandidateCoordinateAlgHomMulEquivIntrinsicPoint B
       (V.cliffordSpinCandidateGroupMap f x)).1
-  simpa only [V.cliffordSpinIntrinsicPointMap_coe] using
-    congrArg (fun y : V.CliffordSpinIntrinsicPoint B => y.1)
-      (V.cliffordSpinCandidateIntrinsicRecognition_naturality f x).symm
+  have h := congrArg (fun y : V.CliffordSpinIntrinsicPoint B => y.1)
+    (V.cliffordSpinCandidateIntrinsicRecognition_naturality f x).symm
+  simp only [V.cliffordSpinIntrinsicPointMap_coe] at h
+  exact h
 
 /-- Naturality as an equality of group homomorphisms. -/
 theorem cliffordSpinCandidateToCliffordGeneralSpinHom_naturality_hom

@@ -13,6 +13,8 @@ value is constant.
 No principal-congruence depth or stabilizer measure is used here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator NNReal ENNReal Topology

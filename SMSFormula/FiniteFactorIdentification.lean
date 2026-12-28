@@ -31,7 +31,7 @@ about this one.
 
 namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
-open MeasureTheory SMSFormula.QuadraticPhaseDescent Matrix RationalQuadraticSpaceMatrix
+open MeasureTheory SMSFormula.QuadraticPhaseDescent _root_.PositiveDefiniteIntegralLattice.Matrix RationalQuadraticSpaceMatrix
 open scoped ENNReal
 
 variable {n : ℕ}
@@ -93,7 +93,7 @@ theorem measurePreserving_coordCoe (n : ℕ) :
       (integralFiniteAdeleCoordinateAddHaarMeasure n)
       ((rationalFiniteAdeleCoordinateAddHaarMeasure n).restrict
         (Set.univ.pi fun _ : Fin n ↦ (integralFiniteAdeleSubring : Set RationalFiniteAdele))) :=
-  ⟨measurable_pi_lambda _ fun i ↦ (measurable_pi_apply i).subtype_val,
+  ⟨Measurable.of_eval fun i ↦ (measurable_pi_apply i).subtype_val,
     map_coordCoe_integralCoordinateHaar n⟩
 
 /-! ## The weighted ambient integral is the restricted one -/
@@ -112,7 +112,7 @@ theorem vectorIntegralIndicator_eq_indicator (F : (Fin n → RationalFiniteAdele
   · rw [Set.indicator_of_notMem hx]
     have hi : ∃ i : Fin n, x i ∉ (integralFiniteAdeleSubring : Set RationalFiniteAdele) := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       exact hx fun i _ ↦ hcon i
     obtain ⟨i, hi⟩ := hi
     rw [rationalFiniteAdeleVectorIntegralIndicator, Finset.prod_eq_zero (Finset.mem_univ i)
@@ -130,7 +130,7 @@ theorem integral_ambient_weighted_eq_local (F : (Fin n → RationalFiniteAdele) 
         ∂(integralFiniteAdeleCoordinateAddHaarMeasure n) := by
   have hmeas : Measurable (fun (x : Fin n → IntegralFiniteAdele) i ↦
       (x i : RationalFiniteAdele)) :=
-    measurable_pi_lambda _ fun i ↦ (measurable_pi_apply i).subtype_val
+    Measurable.of_eval fun i ↦ (measurable_pi_apply i).subtype_val
   rw [show (∫ x : Fin n → IntegralFiniteAdele, F (fun i ↦ (x i : RationalFiniteAdele))
         ∂(integralFiniteAdeleCoordinateAddHaarMeasure n)) =
       ∫ y, F y ∂(Measure.map (fun (x : Fin n → IntegralFiniteAdele) i ↦

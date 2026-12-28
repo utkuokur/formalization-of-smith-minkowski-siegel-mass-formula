@@ -75,15 +75,16 @@ theorem diagonalBlockSpinMulEquiv_ternaryPoint_matrixPoint {c c' : Fin 4 → A}
     (T.diagonalBlockSpinMulEquiv hT hδ A
         (T.diagonalBlockTernaryPoint hT hδ A hc, T.diagonalBlockTernaryPoint hT hδ A hc')).matrixPoint.1 =
       diagonalBlockConjMatrix f A c c' := by
-  have h := CliffordSpinIntrinsicPoint.matrixPoint_eq _ A
-    (T.diagonalBlockSpinMulEquiv hT hδ A
-      (T.diagonalBlockTernaryPoint hT hδ A hc, T.diagonalBlockTernaryPoint hT hδ A hc'))
-    ⟨diagonalBlockConjMatrix f A c c', T.diagonalBlockConjMatrix_mem hT hδ A hc hc'⟩ (by
-      intro i
-      rw [diagonalBlockSpinMulEquiv_apply_coe, commutativeTensorCliffordEquiv_diagonalBlockTernaryPoint,
-        commutativeTensorCliffordEquiv_diagonalBlockTernaryPoint]
-      exact T.diagonalBlock_vectorGraph hT hδ A c c' i)
-  rw [h]
+  let w := T.diagonalBlockSpinMulEquiv hT hδ A
+    (T.diagonalBlockTernaryPoint hT hδ A hc, T.diagonalBlockTernaryPoint hT hδ A hc')
+  have hw : w.1 = T.diagonalBlockPointClifford hδ A (OrthogonalTriple.evenElem QT (stdVec 3 A) c)
+      (OrthogonalTriple.evenElem QT (stdVec 3 A) c') := by
+    rw [diagonalBlockSpinMulEquiv_apply_coe, commutativeTensorCliffordEquiv_diagonalBlockTernaryPoint,
+      commutativeTensorCliffordEquiv_diagonalBlockTernaryPoint]
+  have hgraph := T.diagonalBlock_vectorGraph hT hδ A c c'
+  rw [← hw] at hgraph
+  exact congrArg Subtype.val (CliffordSpinIntrinsicPoint.matrixPoint_eq _ A w
+    ⟨diagonalBlockConjMatrix f A c c', T.diagonalBlockConjMatrix_mem hT hδ A hc hc'⟩ hgraph)
 
 /-- The ternary point has the upper-left block of `M(c, c)` as matrix. -/
 theorem diagonalBlockTernaryPoint_matrixPoint {c : Fin 4 → A} (hc : diagonalBlockNorm f A c = 1) :
@@ -174,6 +175,7 @@ theorem diagonalBlockConjMatrix_cayley_mul {u v : Fin 3 → K} (hu : 1 + blockPu
   rw [hconj]
   exact BlockConjugationCoordinates.conjMatrix_cayleyCoords_mul _ _ _ h0 h1 h2 hu hv huv
 
+omit [Algebra ℚ K] in
 /-- A matrix Cayley identity determines the inverse Cayley value when `M + 1` is invertible. -/
 theorem cayleyInverse_eq_of_mul' {m : ℕ} {M X : Matrix (Fin m) (Fin m) K} (h : M * (1 - X) = 1 + X)
     (hM : IsUnit (M + 1).det) : (M + 1)⁻¹ * (M - 1) = X := by

@@ -81,7 +81,6 @@ def dualShellDensity (L : PositiveDefiniteIntegralLattice 4) (α : ℝ) (b : ℚ
         (∑ a, L.dualClassTubeLimit a ((L.polarGramMatrix.det.natAbs : ℚ) ^ 2 * b).num).re)
   else 0
 
-set_option maxHeartbeats 2000000 in
 /-- `D⁴` of the dilated dual test: at an integral point `z` of norm `(k₀ d)² b`, `D⁴_z(Ψ_α(·/k₀d)) = ρ_Ψ(b)`. -/
 theorem rankFourDensityAt_dilatedDualTest (L : PositiveDefiniteIntegralLattice 4) {α : ℝ} (hα : 0 < α) {k₀ : ℕ}
     (hk₀ : k₀ ≠ 0) (z : Fin 4 → ℤ) (hz : L.quadForm z ≠ 0) {b : ℚ}
@@ -139,7 +138,7 @@ theorem rankFourDensityAt_dilatedDualTest (L : PositiveDefiniteIntegralLattice 4
     isStandardPeriodic_realDilatedPolarDualIndicator L
   unfold dualShellDensity
   by_cases hden : ((d : ℚ) ^ 2 * b).den = 1
-  · rw [if_pos hden]
+  · rw [ite_eq_left hden]
     set M₀ : ℤ := ((d : ℚ) ^ 2 * b).num with hM₀def
     have hM₀ : (M₀ : ℚ) = (d : ℚ) ^ 2 * b := by
       have := Rat.num_div_den ((d : ℚ) ^ 2 * b)
@@ -175,7 +174,7 @@ theorem rankFourDensityAt_dilatedDualTest (L : PositiveDefiniteIntegralLattice 4
     push_cast
     field_simp
     ring
-  · rw [if_neg hden]
+  · rw [ite_eq_right hden]
     have hbint : (d : ℚ) ^ 2 * b ∉ (algebraMap ℤ ℚ).range := by
       rintro ⟨m, hm⟩
       apply hden
@@ -235,7 +234,7 @@ theorem exists_complement_representedNormTheta_dualTest_mul_spinTamagawa_eq_rank
     exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_rankFour (s := 1) L le_rfl
       instA hPA0 hA hw' (RepresentedNonzeroRationalNorm.dilate _ b hkq) z hzb
       (realGaussianCoreDilate L hk (polarGaussianDualCore L α))
-      (fun y ↦ polarGaussianDualCore_nonneg L α _)
+      (fun y ↦ polarGaussianDualCore_nonneg L α (rationalAdeleVectorRationalDilation ((k : ℚ))⁻¹ y))
   refine ⟨fun i ↦ (z i : ℚ), by rw [hzb]; exact (RepresentedNonzeroRationalNorm.dilate _ b hkq).2.1,
     LW, eW, instL, PL, hPL0, hL, ?_⟩
   have htheta : L.probabilityNormalizedFullAdelicCliffordGeneralSpinRepresentedNormTheta

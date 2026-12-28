@@ -22,8 +22,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 2400000
 
 local instance horizontalAdelicHaarDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -143,7 +141,7 @@ theorem cliffordGeneralSpinHorizontalExceptionalProductMeasure_isHaarMeasure
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := by
-  letI (v : {v // v ∈ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces}) :
+  let (v : {v // v ∈ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces}) :
       Measure.IsHaarMeasure
         (V.heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure v.1) :=
     V.heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure_isHaarMeasure v.1
@@ -156,14 +154,14 @@ theorem cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isHaarMeasure
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       CompactSpace
         (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v) :=
     isCompact_iff_compactSpace.mp
       (V.isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
-  letI : CompactSpace (V.CliffordGeneralSpinHorizontalIntegralTail S) := by
+  let : CompactSpace (V.CliffordGeneralSpinHorizontalIntegralTail S) := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isMulLeftInvariant S
   apply Measure.isHaarMeasure_of_isCompact_nonempty_interior
@@ -181,25 +179,25 @@ theorem cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_isHaarMeasure
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) :=
     V.cliffordGeneralSpinHorizontalExceptionalProductMeasure_isHaarMeasure S
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isHaarMeasure S
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) :=
     V.cliffordGeneralSpinHorizontalExceptionalProductMeasure_isSigmaFinite S
-  letI : SFinite
+  let : SFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isProbability S
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) := by
     infer_instance
   unfold cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure
@@ -213,7 +211,7 @@ theorem cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure_isHaarMeasu
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure S) :=
     V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_isHaarMeasure S
   unfold cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure
@@ -234,7 +232,7 @@ theorem
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalCoherentRestrictedPrincipalBlockMeasure S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure S) :=
     V.cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure_isHaarMeasure S
   unfold cliffordGeneralSpinHorizontalCoherentRestrictedPrincipalBlockMeasure
@@ -249,7 +247,7 @@ theorem
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalCoherentGenuinePrincipalBlockMeasure S) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.cliffordGeneralSpinHorizontalCoherentRestrictedPrincipalBlockMeasure S) :=
     V.cliffordGeneralSpinHorizontalCoherentRestrictedPrincipalBlockMeasure_isHaarMeasure S
   unfold cliffordGeneralSpinHorizontalCoherentGenuinePrincipalBlockMeasure

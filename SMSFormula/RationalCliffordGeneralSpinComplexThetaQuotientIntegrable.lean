@@ -163,7 +163,7 @@ theorem integrable_fullAdelicCliffordGeneralSpinComplexThetaOnLeftQuotient
       (L.rationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinComplexThetaOnLeftQuotient Phi)
       (L.rationalQuadraticSpaceMatrix.fullAdelicCliffordGeneralSpinCutoffQuotientMeasure
         RationalQuadraticSpaceMatrix.rationalIdeleClassUnitLogCutoff) := by
-  haveI := L.isFiniteMeasure_fullAdelicCliffordGeneralSpinCutoffQuotientMeasure_unit
+  have := L.isFiniteMeasure_fullAdelicCliffordGeneralSpinCutoffQuotientMeasure_unit
     hr inst hP hconv
   have hquot := RationalQuadraticSpaceMatrix.measurable_fullAdelicCliffordGeneralSpinComplexThetaOnLeftQuotient L.rationalQuadraticSpaceMatrix hmeas
   refine Integrable.mono' (integrable_const

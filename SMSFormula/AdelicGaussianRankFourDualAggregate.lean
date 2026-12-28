@@ -171,7 +171,7 @@ theorem hasSum_rowLimitTerm_level (u : Fin 4 → ℤ) {α : ℝ} (hα : 0 < α) 
           L.cosetGRCoeff u lam (c + 1) := by
       intro c
       simp only [rowLimitTerm]
-      rw [← hmdef, if_pos hm, show m = (lam : ℝ) + L.polarDualNorm u from hmdef,
+      rw [← hmdef, ite_eq_left hm, show m = (lam : ℝ) + L.polarDualNorm u from hmdef,
         L.gaussRowCoefficient_eq_cosetGRCoeff (c + 1) u lam, ← hmdef, exp_two_pi_I_mul_I]
       push_cast
       ring
@@ -189,7 +189,7 @@ theorem hasSum_rowLimitTerm_level (u : Fin 4 → ℤ) {α : ℝ} (hα : 0 < α) 
     exact (hS1.mul_left _).congr_fun fun c ↦ hterm c
   · have h0 : ∀ c : ℕ, L.rowLimitTerm u ((α : ℂ) * I) (c, lam) = 0 := fun c ↦ by
       simp only [rowLimitTerm]
-      rw [if_neg hm]
+      rw [ite_eq_right hm]
     rw [L.fourier_polarArchimedeanBruhatFactor_of_nonpos hα (by norm_num) (not_lt.1 hm), zero_mul]
     simp_rw [h0]
     exact hasSum_zero
@@ -230,7 +230,6 @@ theorem cosetStandardTarget_div_sq (u : Fin 4 → ℤ) (lam : ℤ) :
   field_simp
   ring
 
-set_option maxHeartbeats 800000 in
 /-- The class part of the dual shell density is the row expansion: `Σ_m G_a(m) = Re(E_row(iα)_a − e₀ a)`, and
 `E_row(iα)_a − e₀ a` is real. -/
 theorem hasSum_dualClassShellPart {α : ℝ} (hα : 0 < α) (a : L.PolarDiscriminantGroup) :
@@ -297,7 +296,7 @@ theorem dualShellDensity_eq_sum (α : ℝ) (m : ℤ) :
   have hq : (L.polarGramMatrix.det.natAbs : ℚ) ^ 2 * ((m : ℚ) / (L.polarGramMatrix.det.natAbs : ℚ) ^ 2) = m := by
     field_simp
   unfold dualShellDensity dualClassShellPart
-  rw [hq, if_pos (Rat.den_intCast m), Rat.num_intCast, re_sum, Finset.mul_sum, Finset.mul_sum]
+  rw [hq, ite_eq_left (Rat.den_intCast m), Rat.num_intCast, re_sum, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   push_cast
   ring
@@ -318,7 +317,6 @@ theorem support_dualShellDensity_subset_div (α : ℝ) :
     field_simp
   · exact absurd rfl hb
 
-set_option maxHeartbeats 800000 in
 /-- The dual-side aggregate (rank four): `ρ_Ψ ≥ 0`, `ρ_Ψ` summable over the represented norms, and
 `1 + Σ_b ρ_Ψ(b) = Σ_ν E_row(i/a)_ν`. -/
 theorem dualShellDensity_aggregate {a : ℝ} (ha : 0 < a) :
@@ -340,7 +338,7 @@ theorem dualShellDensity_aggregate {a : ℝ} (ha : 0 < a) :
   -- reindex `ℤ → ℚ`, `m ↦ m / d²`
   have hdivinj : Function.Injective (fun m : ℤ ↦ (m : ℚ) / (L.polarGramMatrix.det.natAbs : ℚ) ^ 2) := by
     intro m₁ m₂ h
-    have : (m₁ : ℚ) = m₂ := (div_left_inj' (pow_ne_zero 2 hd0)).1 h
+    have : (m₁ : ℚ) = m₂ := (div_left_inj₀ (pow_ne_zero 2 hd0)).1 h
     exact_mod_cast this
   have hQ : HasSum (dualShellDensity L a⁻¹)
       (∑ ν, (L.boundaryRowLimit (((a⁻¹ : ℝ) : ℂ) * I) ν - L.gaussE0 ν).re) := by

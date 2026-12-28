@@ -136,7 +136,7 @@ theorem ENNReal.orbitRatio_eq_of_local_places
   rw [hsW, hsV]
   refine ENNReal.orbitRatio_eq_of_local hBT (fun v ↦ gF (primesEquiv v : ℕ))
     (fun v ↦ gR (primesEquiv v : ℕ)) c' D sV sW hρ (fun v hv ↦ ?_) hrest hgF0 hgFt hD0 hDt
-    (fun v hv ↦ by simp only [c', dif_pos hv]; exact hc0 _)
-    (fun v hv ↦ by simp only [c', dif_pos hv]; exact hct _) hsV0 hsVt hsW0 hsWt hV0 hVt hW0 hWt
-  simp only [c', dif_pos hv]
+    (fun v hv ↦ by simp only [c', dite_eq_left hv]; exact hc0 _)
+    (fun v hv ↦ by simp only [c', dite_eq_left hv]; exact hct _) hsV0 hsVt hsW0 hsWt hV0 hVt hW0 hWt
+  simp only [c', dite_eq_left hv]
   exact hB v hv

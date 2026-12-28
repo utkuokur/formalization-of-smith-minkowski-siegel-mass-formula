@@ -92,7 +92,7 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_sigmaFinite
   apply Measure.sigmaFinite_of_countable hS ?_ ?_
   · intro A hA
     rcases hA with ⟨C, rfl⟩
-    letI : IsFiniteMeasure
+    let : IsFiniteMeasure
         (L.fullAdelicRealFiniteAmbientCosetDifferentialMeasure P C) :=
       L.fullAdelicRealFiniteAmbientCosetDifferentialMeasure_isFinite hP C
     calc
@@ -106,8 +106,7 @@ theorem fullAdelicSpecialOrthogonalDifferentialMeasure_sigmaFinite
             Set.univ := by
         rw [L.restrict_fullAdelicSpecialOrthogonalDifferentialMeasure_coset P C]
       _ < ∞ := IsFiniteMeasure.measure_univ_lt_top
-  · change ⋃₀ S = Set.univ
-    change
+  · change
       ⋃₀ (Set.range
         (fun C : L.FullAdelicRealFiniteLatticeStabilizerCosetIndex =>
           L.fullAdelicRealFiniteLatticeStabilizerCoset C)) = Set.univ

@@ -133,7 +133,8 @@ theorem
   change (2 : ℤ_[2]) ^ (k - v - 1) ∣
     L.localPadicLatticeStabilizerIntegralGL 2 g.1 i j -
       (1 : Matrix (Fin n) (Fin n) ℤ_[2]) i j
-  simpa only [show k - v - 2 + 1 = k - v - 1 by omega] using hdiv
+  rw [show k - v - 2 + 1 = k - v - 1 by omega, Nat.cast_ofNat] at hdiv
+  exact hdiv
 
 /-- The exact dyadic half-difference factorization for `g : H₂`.  The common
 factor two can be cancelled integrally and the residual denominator is a
@@ -169,9 +170,10 @@ theorem
         (fun i ↦ D i j) (by simpa [hsucc] using hcols j)
   let E : Matrix (Fin n) (Fin n) ℤ_[2] := fun i j ↦ e j i
   have htwoE : (2 : ℤ_[2]) • E = D := by
-    ext i j
+    ext i j : 1
     have hij := congr_fun (htwo j) i
-    simpa only [E, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul] using hij
+    simp only [Pi.smul_apply, smul_eq_mul, Nat.cast_ofNat] at hij
+    exact hij
   have hEcols : ∀ j : Fin n, (fun i ↦ E i j) ∈
       localDualPadicDenominator L 2 (k - 2) := by
     intro j

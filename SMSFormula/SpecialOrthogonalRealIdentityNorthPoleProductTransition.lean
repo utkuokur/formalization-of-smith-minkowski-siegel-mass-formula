@@ -14,6 +14,8 @@ The exact source neighborhood is the part of the product domain whose
 group-valued product lies in the higher identity chart.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator ContDiff
 
 noncomputable section
@@ -40,9 +42,9 @@ noncomputable def
   let literalScalar : ContinuousSMul ℝ (identitySpecialOrthogonalTangent n) :=
     IsBoundedSMul.continuousSMul
   let mappedGroup : IsTopologicalAddGroup (identitySpecialOrthogonalMappedTangent n) :=
-    IsUniformAddGroup.to_topologicalAddGroup
+    IsUniformAddGroup.isTopologicalAddGroup
   let literalGroup : IsTopologicalAddGroup (identitySpecialOrthogonalTangent n) :=
-    IsUniformAddGroup.to_topologicalAddGroup
+    IsUniformAddGroup.isTopologicalAddGroup
   exact @LinearEquiv.toContinuousLinearEquiv ℝ _
     (identitySpecialOrthogonalMappedTangent n) _ _ _ mappedGroup mappedScalar
     (identitySpecialOrthogonalTangent n) _ _ _ literalGroup literalScalar _ _ _ _
@@ -148,6 +150,7 @@ theorem
   simp [identitySpecialOrthogonalNorthPoleProductTransitionSourceBasis,
     identitySpecialOrthogonalNorthPoleProductTransitionLinearEquiv,
     identitySpecialOrthogonalNorthPoleProductSourceContinuousLinearEquiv]
+  rfl
 
 theorem identitySpecialOrthogonalNorthPoleProductTransitionDetScalar_eq (n : ℕ) :
     identitySpecialOrthogonalNorthPoleProductTransitionDetScalar n =

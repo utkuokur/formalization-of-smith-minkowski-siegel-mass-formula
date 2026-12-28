@@ -150,7 +150,7 @@ theorem tsum_anisotropicRationalVector_eq_representedNorm_fibers
       exact (e.symm.tsum_eq F).symm
     _ = ∑' a : V.RepresentedNonzeroRationalNorm,
         ∑' x : a.rationalVectorFiber V, F (e.symm ⟨a, x⟩) := by
-      exact ENNReal.tsum_sigma' (fun p ↦ F (e.symm p))
+      exact tsum_sigma' (fun p ↦ F (e.symm p))
 
 namespace AnisotropicComplementPresentation
 

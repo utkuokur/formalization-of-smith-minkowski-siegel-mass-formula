@@ -50,7 +50,8 @@ theorem exists_unit_polynomial_root_of_unit_root_mod_eight
       _ < 1 := by norm_num
   have hzNorm : ‖z‖ = 1 := by
     have hcast : ‖(z : ℚ_[2]) - (a : ℚ_[2])‖ < ‖(a : ℚ_[2])‖ := by
-      simpa [haNorm] using hzaOne
+      rw [← PadicInt.coe_sub, ← PadicInt.norm_def, ← PadicInt.norm_def, haNorm]
+      exact hzaOne
     simpa [haNorm] using Padic.norm_eq_of_norm_sub_lt_right hcast
   exact ⟨z, isUnit_iff.mpr hzNorm, hz⟩
 
@@ -72,8 +73,7 @@ private theorem exists_modFour_quinary_zero_selection :
         (∃ i, IsUnit (c i) ∧ b i = true) ∧
         (∃ j, IsUnit (c j) ∧ b j = false) ∧
           (∑ i, if b i then c i else 0) = 0 := by
-  set_option maxRecDepth 5000 in
-    decide
+  decide +kernel
 
 private def reduceModFour : ZMod 8 →+* ZMod 4 :=
   ZMod.castHom (by norm_num) (ZMod 4)
@@ -307,12 +307,12 @@ theorem quinaryDiagonal_gramIsotropic_dyadic_of_integral_normalized
   · simp only [gramQuadraticValue, Matrix.mulVec_diagonal, dotProduct]
     have hiMem : i ∈ (Finset.univ : Finset (Fin 5)) := Finset.mem_univ i
     have hsum : ∑ r, C r * y r ^ 2 = F.eval z := by
-      rw [Finset.sum_eq_add_sum_diff_singleton_of_mem hiMem]
+      rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem hiMem]
       have hrest :
           ∑ r ∈ (Finset.univ : Finset (Fin 5)) \ {i}, C r * y r ^ 2 =
             S - C i * x i ^ 2 := by
         rw [show S = ∑ r, C r * x r ^ 2 by rfl]
-        rw [Finset.sum_eq_add_sum_diff_singleton_of_mem hiMem]
+        rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem hiMem]
         simp only [add_sub_cancel_left]
         apply Finset.sum_congr rfl
         intro r hr
@@ -356,7 +356,7 @@ private theorem quinaryDiagonal_gramIsotropic_dyadic_of_three_even
             intro r _
             have hcast : (C r : ℚ_[2]) =
                 (d r : ℚ_[2]) * (s r : ℚ_[2]) ^ 2 := by
-              simpa only [map_mul, map_pow] using hCcast r
+              simpa only [Rat.cast_mul, Rat.cast_pow] using hCcast r
             rw [hcast]
             simp [y]
             ring

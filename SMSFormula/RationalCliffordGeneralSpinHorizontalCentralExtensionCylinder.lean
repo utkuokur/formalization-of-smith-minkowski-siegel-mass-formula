@@ -99,8 +99,6 @@ local instance horizontalCentralExtensionCylinderFullGSpinBorelSpace
       L.rationalQuadraticSpaceMatrix.FullAdelicCliffordGeneralSpinGroup :=
   ⟨rfl⟩
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-! ## The canonical retained carrier -/
 
@@ -177,9 +175,15 @@ instance cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel_isMarkov
     ProbabilityTheory.IsMarkovKernel
       (L.cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel S) := by
   unfold cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel
+  have :=
+    L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_isMarkov
+      (L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces S)
+      (L.cliffordGeneralSpinHorizontalCentralFiberExceptionalPlaces_good_admissible
+        (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S))
+      (L.cliffordGeneralSpinHorizontalCentralFiberExceptionalPlaces_good_odd
+        (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S))
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The normalized exceptional/real/good-tail central-extension cylinder
 identity.  The two chart factors are preserved literally; only the certified
 good-tail kernel is averaged. -/
@@ -206,36 +210,30 @@ theorem cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel_comp_baseMea
       (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S))
     (L.cliffordGeneralSpinHorizontalCentralFiberExceptionalPlaces_good_odd
       (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S))
-  letI : SigmaFinite muB := by
+  let : SigmaFinite muB := by
     let base := fun
         v : {v // v ∈ E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces} ↦
       (RationalQuadraticSpaceMatrix.padicUnitSquareIdentityChartAmbientSourceMeasure
           (Rat.HeightOneSpectrum.primesEquiv v.1).1).prod
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
           (Rat.HeightOneSpectrum.primesEquiv v.1).1)
-    letI (v : {v // v ∈ E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces}) :
+    let (v : {v // v ∈ E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces}) :
         SigmaFinite (base v) := by
       let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
       let squareChart := Rat.unitSquareIdentityChart ℚ_[p]
       let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-      letI : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
+      let : SigmaFinite (Measure.haar : Measure ℚ_[p]ˣ) :=
         Measure.IsHaarMeasure.sigmaFinite (Measure.haar : Measure ℚ_[p]ˣ)
-      letI : SigmaFinite
+      let : SigmaFinite
           (RationalQuadraticSpaceMatrix.padicUnitSquareIdentityChartAmbientSourceMeasure p) := by
         apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
         rw [RationalQuadraticSpaceMatrix.padicUnitSquareIdentityChartAmbientSourceMeasure,
           map_comap_subtype_coe squareChart.open_source.measurableSet]
         infer_instance
-      letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-        PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-          p (r + 2) V.pairingMatrix V.form_symm V.form_det_ne_zero
-      letI : SigmaFinite
-          (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-        apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-        rw [RationalQuadraticSpaceMatrix.padicCliffordSpinCandidateIdentityChartTargetMeasure,
-          map_comap_subtype_coe spinChart.open_target.measurableSet]
-        infer_instance
-      letI : SigmaFinite
+      let : SigmaFinite
+          (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+        V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+      let : SigmaFinite
           (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
         rw [RationalQuadraticSpaceMatrix.padicCliffordSpinCandidateIdentityChartSourceMeasure]
         exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -243,8 +241,8 @@ theorem cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel_comp_baseMea
     unfold muB
       RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalExceptionalChartAmbientSplitMeasure
     infer_instance
-  letI : SigmaFinite muSO := IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite (muB.prod muSO) := by infer_instance
+  let : SigmaFinite muSO := IsFiniteMeasure.toSigmaFinite _
+  let : SigmaFinite (muB.prod muSO) := by infer_instance
   have htail : kappa ∘ₘ muSO = muG := by
     exact
       L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_comp_normalizedSO_canonical
@@ -254,7 +252,22 @@ theorem cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel_comp_baseMea
         (ProbabilityTheory.Kernel.id ∥ₖ kappa)) ∘ₘ
         (muA.prod (muB.prod muSO)) =
       muA.prod (muB.prod muG)
-  rw [← Measure.prod_comp_right, ← Measure.prod_comp_right, htail]
+  -- the kernel instances are stated with the measurable spaces of `kappa`'s own type and
+  -- passed explicitly (instance search does not match them with those of `muSO`)
+  have : ProbabilityTheory.IsMarkovKernel kappa :=
+    L.cliffordGeneralSpinHorizontalIntegralCentralFiberTailKernelAtSO_isMarkov E _ _
+  have hkappa : ProbabilityTheory.IsSFiniteKernel kappa := inferInstance
+  have hidkappa : ProbabilityTheory.IsSFiniteKernel
+      ((ProbabilityTheory.Kernel.id :
+          ProbabilityTheory.Kernel
+            (V.CliffordGeneralSpinHorizontalExceptionalChartSplitSource
+              (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)) _) ∥ₖ kappa) :=
+    inferInstance
+  refine (@Measure.prod_comp_right _ _ _ _ _ _ muA (muB.prod muSO) _ _
+    hidkappa).symm.trans ?_
+  refine congrArg muA.prod
+    ((@Measure.prod_comp_right _ _ _ _ _ _ muB muSO _ _ hkappa).symm.trans ?_)
+  exact congrArg muB.prod htail
 
 /-- The block weight is external to the compact central extension and passes
 through the kernel unchanged. -/
@@ -306,10 +319,12 @@ theorem map_cliffordGeneralSpinHorizontalCoherentIdentityChartFullAdelicMeasure_
   have hreconstructed : Measurable reconstructedCoordinate :=
     V.measurable_cliffordGeneralSpinHorizontalFullAdelicCoordinate.comp
       (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E)
-  rw [V.map_cliffordGeneralSpinHorizontalCoherentIdentityChartFullAdelicMeasure_coordinate_of_dyadic
-      E hdyadic]
-  rw [← L.cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel_comp_weightedBaseMeasure
-    S]
-  exact Measure.map_comp _ _ hreconstructed
+  exact
+    (V.map_cliffordGeneralSpinHorizontalCoherentIdentityChartFullAdelicMeasure_coordinate_of_dyadic
+        E hdyadic).trans
+      ((congrArg (Measure.map reconstructedCoordinate)
+          (L.cliffordGeneralSpinHorizontalCentralExtensionCylinderKernel_comp_weightedBaseMeasure
+            S).symm).trans
+        (Measure.map_comp _ _ hreconstructed))
 
 end PositiveDefiniteIntegralLattice

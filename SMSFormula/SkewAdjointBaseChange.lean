@@ -1,4 +1,5 @@
 import SMSFormula.SkewAdjointAlgebraicBaseChange
+import SMSFormula.MatrixOperatorNormMatrixTopology
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -11,6 +12,8 @@ The algebraic results are available through this module. The continuous
 and coordinate determinant forms use the transported basis.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix TensorProduct
@@ -19,7 +22,7 @@ namespace Matrix
 
 variable {R Q K ι : Type*} [Fintype ι] [DecidableEq ι]
 
-open scoped Matrix.Norms.Operator
+open scoped Matrix.Norms.OperatorMatrixTopology
 
 /-- The scalar-extended skew-adjoint determinant form as a continuous
 alternating map over a complete nontrivially normed field. -/
@@ -43,10 +46,8 @@ def skewAdjointScalarExtensionContinuousDetForm
     intro i
     apply continuous_pi
     intro j
-    simpa only [Module.Basis.toMatrix_apply] using
-      (b.coord i).continuous_of_finiteDimensional.comp (continuous_apply j)
-  simpa only [skewAdjointScalarExtensionDetForm, Module.Basis.det_apply, b] using
-    hmatrix.matrix_det
+    exact (b.coord i).continuous_of_finiteDimensional.comp (continuous_apply j)
+  exact hmatrix.matrix_det
 
 @[simp]
 theorem skewAdjointScalarExtensionContinuousDetForm_toAlternatingMap
@@ -76,7 +77,6 @@ theorem skewAdjointScalarExtensionCoordinateDetForm_apply
       skewAdjointScalarExtensionContinuousDetForm (K := K) F :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem contDiff_skewAdjointScalarExtensionCoordinateDetForm
     [Field Q] [NontriviallyNormedField K] [CompleteSpace K] [Algebra Q K]
     (F : Matrix ι ι Q) :
@@ -95,11 +95,8 @@ theorem skewAdjointScalarExtensionCoordinateDetForm_apply_finBasis
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap Q K))).toSubmodule :=
     skewAdjointScalarExtensionFinBasis (K := K) F
-  simpa only [skewAdjointScalarExtensionCoordinateDetForm,
-    skewAdjointScalarExtensionContinuousDetForm,
-    skewAdjointScalarExtensionDetForm, b] using b.det_self
+  exact b.det_self
 
-set_option backward.isDefEq.respectTransparency false in
 theorem extDeriv_skewAdjointScalarExtensionCoordinateDetForm
     [Field Q] [NontriviallyNormedField K] [CompleteSpace K] [Algebra Q K]
     (F : Matrix ι ι Q) :

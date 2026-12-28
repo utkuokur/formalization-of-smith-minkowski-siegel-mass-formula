@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 local instance horizontalDifferentialHaarConversionPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -48,9 +46,9 @@ local instance horizontalDifferentialHaarConversionUnitSecondCountable
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 noncomputable local instance horizontalDifferentialHaarConversionPadicSOMeasurableSpace
@@ -81,7 +79,6 @@ def cliffordGeneralSpinHorizontalExceptionalChartDifferentialAmbientSplitMeasure
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1)
 
-set_option backward.isDefEq.respectTransparency false in
 instance cliffordGeneralSpinHorizontalExceptionalChartDifferentialAmbientSplitMeasure_sigmaFinite
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite
@@ -90,29 +87,23 @@ instance cliffordGeneralSpinHorizontalExceptionalChartDifferentialAmbientSplitMe
     (padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure v.1).prod
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1)
-  letI (v : {v // v ∈ S}) : SigmaFinite (base v) := by
+  let (v : {v // v ∈ S}) : SigmaFinite (base v) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let squareChart := Rat.unitSquareIdentityChart ℚ_[p]
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
+    let : SigmaFinite (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
       Measure.IsHaarMeasure.sigmaFinite
         (rationalPadicIdeleDifferentialHaarMeasure v.1)
-    letI : SigmaFinite
+    let : SigmaFinite
         (padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure v.1) := by
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
       rw [padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure,
         map_comap_subtype_coe squareChart.open_source.measurableSet]
       infer_instance
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
-    letI : SigmaFinite
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+    let : SigmaFinite
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
       rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
       exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -120,7 +111,6 @@ instance cliffordGeneralSpinHorizontalExceptionalChartDifferentialAmbientSplitMe
   unfold cliffordGeneralSpinHorizontalExceptionalChartDifferentialAmbientSplitMeasure
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The exceptional scalar/Spin chart measure is the differential measure
 scaled by exactly the finite product of local Mathlib-to-differential Haar
 conversion scalars. -/
@@ -138,45 +128,33 @@ theorem cliffordGeneralSpinHorizontalExceptionalChartAmbientSplitMeasure_eq_smul
     (padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure v.1).prod
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1)
-  letI (v : {v // v ∈ S}) : SigmaFinite
+  let (v : {v // v ∈ S}) : SigmaFinite
       (V.padicCliffordSpinCandidateIdentityChartSourceMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
     rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
     exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
-  letI (v : {v // v ∈ S}) : SigmaFinite (rhs v) := by
+  let (v : {v // v ∈ S}) : SigmaFinite (rhs v) := by
     let p := (Rat.HeightOneSpectrum.primesEquiv v.1).1
     let squareChart := Rat.unitSquareIdentityChart ℚ_[p]
     let spinChart := V.padicCliffordSpinCandidateIdentityChart p
-    letI : SigmaFinite (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
+    let : SigmaFinite (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
       Measure.IsHaarMeasure.sigmaFinite
         (rationalPadicIdeleDifferentialHaarMeasure v.1)
-    letI : SigmaFinite
+    let : SigmaFinite
         (padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure v.1) := by
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
       rw [padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure,
         map_comap_subtype_coe squareChart.open_source.measurableSet]
       infer_instance
-    letI : SigmaFinite (V.padicInvariantDifferentialGroupMeasure p) :=
-      PositiveDefiniteIntegralLattice.padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-        p n V.pairingMatrix V.form_symm V.form_det_ne_zero
-    letI : SigmaFinite
-        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) := by
-      apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-      rw [padicCliffordSpinCandidateIdentityChartTargetMeasure,
-        map_comap_subtype_coe spinChart.open_target.measurableSet]
-      infer_instance
-    letI : SigmaFinite
+    let : SigmaFinite
+        (V.padicCliffordSpinCandidateIdentityChartTargetMeasure p) :=
+      V.padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite p
+    let : SigmaFinite
         (V.padicCliffordSpinCandidateIdentityChartSourceMeasure p) := by
       rw [padicCliffordSpinCandidateIdentityChartSourceMeasure]
       exact spinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -196,7 +174,7 @@ theorem cliffordGeneralSpinHorizontalExceptionalChartAmbientSplitMeasure_eq_smul
         (Rat.HeightOneSpectrum.primesEquiv v.1).1)
       (μ := padicUnitSquareIdentityChartDifferentialAmbientSourceMeasure v.1)
       (rationalPadicMathlibHaarToDifferentialScalar v.1 : ℝ≥0∞)
-  letI (v : {v // v ∈ S}) : SigmaFinite (lhs v) := by
+  let (v : {v // v ∈ S}) : SigmaFinite (lhs v) := by
     rw [hlocal]
     infer_instance
   change Measure.pi lhs =
@@ -204,10 +182,10 @@ theorem cliffordGeneralSpinHorizontalExceptionalChartAmbientSplitMeasure_eq_smul
       Measure.pi rhs
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.smul_apply, Measure.pi_pi _ s]
-  simp_rw [hlocal, Measure.smul_apply]
-  simp only [ENNReal.smul_def, smul_eq_mul]
-  rw [ENNReal.coe_finset_prod, Finset.prod_mul_distrib]
+  rw [smul_apply, Measure.pi_pi _ s]
+  simp_rw [hlocal, smul_apply]
+  exact (congrArg (· * ∏ i, rhs i (s i)) (ENNReal.ofNNReal_finsetProd _ _)).trans
+    Finset.prod_mul_distrib.symm
 
 end RationalQuadraticSpaceMatrix
 
@@ -215,8 +193,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 local instance horizontalDifferentialCylinderDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -354,11 +330,11 @@ theorem cliffordGeneralSpinHorizontalCentralExtensionCylinderBaseMeasure_eq_smul
   let c : ℝ≥0∞ :=
     RationalQuadraticSpaceMatrix.rationalIdeleFiniteExceptionalMathlibHaarToDifferentialScalar
       (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)
-  letI : SigmaFinite muE := by
+  let : SigmaFinite muE := by
     unfold muE
     infer_instance
-  letI : SigmaFinite muSO := IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite (muE.prod muSO) := by infer_instance
+  let : SigmaFinite muSO := IsFiniteMeasure.toSigmaFinite _
+  let : SigmaFinite (muE.prod muSO) := by infer_instance
   change muR.prod
       ((V.cliffordGeneralSpinHorizontalExceptionalChartAmbientSplitMeasure
           (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)).prod muSO) =
@@ -368,7 +344,8 @@ theorem cliffordGeneralSpinHorizontalCentralExtensionCylinderBaseMeasure_eq_smul
     exact V.cliffordGeneralSpinHorizontalExceptionalChartAmbientSplitMeasure_eq_smul_differential
       (E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces)]
   change muR.prod ((c • muE).prod muSO) = c • muR.prod (muE.prod muSO)
-  rw [Measure.prod_smul_left, Measure.prod_smul_right]
+  exact (congrArg (fun ν => muR.prod ν) (Measure.prod_smul_left (μ := muE) (ν := muSO) c)).trans
+    (Measure.prod_smul_right (μ := muR) (ν := muE.prod muSO) c)
 
 /-- The complete finite cylinder coefficient is the product of the existing
 baseline-relative block weight and the exceptional Haar conversion. -/

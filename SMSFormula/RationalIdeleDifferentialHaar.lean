@@ -48,9 +48,9 @@ local instance rationalIdeleDifferentialFiniteUnitsBorelSpace :
 
 local instance rationalIdeleDifferentialFiniteUnitsSecondCountableTopology :
     SecondCountableTopology RationalFiniteAdeleˣ := by
-  letI : SecondCountableTopology RationalFiniteAdeleᵐᵒᵖ :=
+  let : SecondCountableTopology RationalFiniteAdeleᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (RationalFiniteAdele × RationalFiniteAdeleᵐᵒᵖ) :=
     inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
@@ -59,7 +59,7 @@ local instance : MulAction RationalAdeleˣ RationalAdeleˣ :=
   Monoid.toMulAction RationalAdeleˣ
 
 local instance : MulAction rationalIdeleDiagonalSubgroup RationalAdeleˣ :=
-  Subgroup.instMulAction
+  inferInstance
 
 local instance rationalIdeleDifferentialDiagonalCountable :
     Countable rationalIdeleDiagonalSubgroup :=
@@ -113,17 +113,17 @@ noncomputable def rationalIdeleRealFiniteDifferentialHaarMeasure :
 
 theorem rationalIdeleRealFiniteDifferentialHaarMeasure_isHaarMeasure :
     Measure.IsHaarMeasure rationalIdeleRealFiniteDifferentialHaarMeasure := by
-  letI : Measure.IsHaarMeasure (Measure.haar : Measure ℝˣ) := inferInstance
-  letI : Measure.IsHaarMeasure rationalFiniteIdeleDifferentialHaarMeasure :=
+  let : Measure.IsHaarMeasure (Measure.haar : Measure ℝˣ) := inferInstance
+  let : Measure.IsHaarMeasure rationalFiniteIdeleDifferentialHaarMeasure :=
     rationalFiniteIdeleDifferentialHaarMeasure_isHaarMeasure
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) := by
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) := by
     unfold Measure.haar
     infer_instance
-  letI : SigmaFinite rationalFiniteIdeleDifferentialHaarMeasure := by
+  let : SigmaFinite rationalFiniteIdeleDifferentialHaarMeasure := by
     unfold rationalFiniteIdeleDifferentialHaarMeasure
     infer_instance
-  letI : SFinite (Measure.haar : Measure ℝˣ) := by infer_instance
-  letI : SFinite rationalFiniteIdeleDifferentialHaarMeasure := by infer_instance
+  let : SFinite (Measure.haar : Measure ℝˣ) := by infer_instance
+  let : SFinite rationalFiniteIdeleDifferentialHaarMeasure := by infer_instance
   unfold rationalIdeleRealFiniteDifferentialHaarMeasure
   exact Measure.prod.instIsHaarMeasure
     (Measure.haar : Measure ℝˣ) rationalFiniteIdeleDifferentialHaarMeasure
@@ -150,7 +150,7 @@ theorem map_rationalIdeleDifferentialHaarMeasure_realFinite :
 fixed real factor and finite integral-volume-one scale. -/
 noncomputable instance rationalIdeleDifferentialHaarMeasure_isHaarMeasure :
     Measure.IsHaarMeasure rationalIdeleDifferentialHaarMeasure := by
-  letI : Measure.IsHaarMeasure rationalIdeleRealFiniteDifferentialHaarMeasure :=
+  let : Measure.IsHaarMeasure rationalIdeleRealFiniteDifferentialHaarMeasure :=
     rationalIdeleRealFiniteDifferentialHaarMeasure_isHaarMeasure
   unfold rationalIdeleDifferentialHaarMeasure
   exact
@@ -161,7 +161,7 @@ noncomputable instance rationalIdeleDifferentialHaarMeasure_isHaarMeasure :
 
 noncomputable instance rationalIdeleDifferentialHaarMeasure_sigmaFinite :
     SigmaFinite rationalIdeleDifferentialHaarMeasure := by
-  letI : Measure.IsHaarMeasure rationalIdeleDifferentialHaarMeasure :=
+  let : Measure.IsHaarMeasure rationalIdeleDifferentialHaarMeasure :=
     rationalIdeleDifferentialHaarMeasure_isHaarMeasure
   infer_instance
 
@@ -184,11 +184,11 @@ theorem rationalIdeleDifferentialHaarMeasure_eq_smul_referenceHaar :
     rationalIdeleDifferentialHaarMeasure =
       rationalIdeleDifferentialToReferenceHaarScalar •
         rationalIdeleReferenceHaarMeasure := by
-  letI : Measure.IsHaarMeasure rationalIdeleDifferentialHaarMeasure :=
+  let : Measure.IsHaarMeasure rationalIdeleDifferentialHaarMeasure :=
     rationalIdeleDifferentialHaarMeasure_isHaarMeasure
-  letI : IsFiniteMeasureOnCompacts rationalIdeleDifferentialHaarMeasure := by
+  let : IsFiniteMeasureOnCompacts rationalIdeleDifferentialHaarMeasure := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant rationalIdeleDifferentialHaarMeasure := by
+  let : Measure.IsMulLeftInvariant rationalIdeleDifferentialHaarMeasure := by
     infer_instance
   exact Measure.isMulLeftInvariant_eq_smul
     rationalIdeleDifferentialHaarMeasure rationalIdeleReferenceHaarMeasure
@@ -224,14 +224,14 @@ theorem rationalIdeleDifferentialHaar_isFundamentalDomain_op :
       let gammaOp : rationalIdeleDiagonalSubgroup.op :=
         ⟨MulOpposite.op (gamma : RationalAdeleˣ), gamma.2⟩
       refine ⟨gammaOp, ?_, ?_⟩
-      · simpa [gammaOp, mul_comm] using hgamma
+      · simpa [gammaOp, mul_comm, Subgroup.smul_def] using hgamma
       · intro delta hdelta
         let deltaUnop : rationalIdeleDiagonalSubgroup :=
           ⟨MulOpposite.unop (delta : RationalAdeleˣᵐᵒᵖ), delta.2⟩
         have hdu :
             (deltaUnop : RationalAdeleˣ) * x ∈
               rationalIdeleMeasurableFundamentalDomain := by
-          simpa [deltaUnop, mul_comm] using hdelta
+          simpa [deltaUnop, mul_comm, Subgroup.smul_def] using hdelta
         have heq : deltaUnop = gamma := hunique deltaUnop hdu
         apply Subtype.ext
         exact congrArg (fun z : rationalIdeleDiagonalSubgroup ↦
@@ -281,6 +281,7 @@ theorem rationalIdeleClassDifferentialWeilQuotientMeasure_eq_smul_reference :
   unfold rationalIdeleClassDifferentialWeilQuotientMeasure
     rationalIdeleClassReferenceWeilQuotientMeasure
   rw [rationalIdeleDifferentialHaarMeasure_eq_smul_referenceHaar,
-    Measure.restrict_smul, Measure.map_smul]
+    Measure.restrict_smul, Measure.map_smul _
+      rationalIdeleClassQuotientMap_isCoveringMap.continuous.measurable.aemeasurable]
 
 end RationalQuadraticSpaceMatrix

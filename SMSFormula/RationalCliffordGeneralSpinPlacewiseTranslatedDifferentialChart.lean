@@ -30,7 +30,6 @@ open MeasureTheory.TranslatedHomChart
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 200000
 
 /-! ## Borel structures -/
 
@@ -42,7 +41,7 @@ noncomputable instance realCliffordGeneralSpinHorizontalUnitBorelSpace :
 
 noncomputable instance realCliffordGeneralSpinHorizontalUnitSecondCountableTopology :
     SecondCountableTopology ℝˣ := by
-  letI : SecondCountableTopology ℝᵐᵒᵖ :=
+  let : SecondCountableTopology ℝᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
@@ -54,7 +53,7 @@ noncomputable instance padicCliffordGeneralSpinHorizontalUnitBorelSpace
 
 noncomputable instance padicCliffordGeneralSpinHorizontalUnitSecondCountableTopology
     (p : ℕ) [Fact (Nat.Prime p)] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
@@ -154,7 +153,6 @@ theorem cliffordGeneralSpinCentralFiberLocalChart_apply
 
 /-! ## Real translated charts -/
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real identity chart for the combined homomorphism `(nu, pi)`. -/
 noncomputable def realCliffordGeneralSpinCentralFiberIdentityChart :
     OpenPartialHomeomorph
@@ -178,44 +176,36 @@ theorem one_mem_realCliffordGeneralSpinCentralFiberIdentityChart_source :
     (1 : V.CliffordGeneralSpinIntrinsicPoint ℝ) ∈
       V.realCliffordGeneralSpinCentralFiberIdentityChart.source := by
   simpa [V.realCliffordGeneralSpinCentralSpinIdentityChart_apply,
-    cliffordGeneralSpinCentralSpinMultiplication] using
+    cliffordGeneralSpinCentralSpinMultiplication] using!
       V.realCliffordGeneralSpinCentralSpinIdentityChart.map_source
         V.one_mem_realCliffordGeneralSpinHorizontalProductIdentityChart_source
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The generic identity-source measure is exactly the normalized intrinsic
 real chart measure. -/
 theorem realCliffordGeneralSpinCentralFiberIdentitySourceMeasure_eq :
     identitySourceMeasure V.realCliffordGeneralSpinCentralFiberIdentityChart
         V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure =
-      V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure := by
-  rw [identitySourceMeasure, identityTargetMeasure,
-    realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure,
-    realCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure,
-    realCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure]
-  rw [Measure.map_map
+      V.realCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure :=
+  (Measure.map_map
     (μ := Measure.comap Subtype.val
       V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure)
     V.realCliffordGeneralSpinCentralSpinIdentityChart.toHomeomorphSourceTarget.measurable
-    V.realCliffordGeneralSpinHorizontalProductIdentityChart.toHomeomorphSourceTarget.symm.measurable]
-  congr 1
+    V.realCliffordGeneralSpinHorizontalProductIdentityChart.toHomeomorphSourceTarget.symm.measurable).symm
 
 abbrev RealCliffordGeneralSpinTranslatedDifferentialChartSource
     (g : V.CliffordGeneralSpinIntrinsicPoint ℝ) :=
   source V.realCliffordGeneralSpinCentralFiberIdentityChart g
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable def realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure
     (g : V.CliffordGeneralSpinIntrinsicPoint ℝ) :
     Measure (V.RealCliffordGeneralSpinTranslatedDifferentialChartSource g) :=
   sourceMeasure
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart g
     V.realCliffordGeneralSpinHorizontalDifferentialProductMeasure
 
-set_option backward.isDefEq.respectTransparency false in
 theorem
     comap_realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure_overlap
     (g h : V.CliffordGeneralSpinIntrinsicPoint ℝ) :
@@ -229,7 +219,7 @@ theorem
         (V.realCliffordGeneralSpinTranslatedDifferentialChartSourceMeasure h) :=
   comap_sourceMeasure_overlap
     (G := V.CliffordGeneralSpinIntrinsicPoint ℝ)
-    (H := ℝˣ × V.specialOrthogonalMatrixGroup ℝ)
+    (H := ℝˣ × V.RealSpecialOrthogonalGroup)
     (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ)
     V.realCliffordGeneralSpinCentralFiberIdentityChart
     V.realCliffordGeneralSpinCentralFiberIdentityChart_coe g h
@@ -265,28 +255,22 @@ theorem one_mem_padicCliffordGeneralSpinCentralFiberIdentityChart_source
     (1 : V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) ∈
       (V.padicCliffordGeneralSpinCentralFiberIdentityChart p).source := by
   simpa [V.padicCliffordGeneralSpinCentralSpinIdentityChart_apply,
-    cliffordGeneralSpinCentralSpinMultiplication] using
+    cliffordGeneralSpinCentralSpinMultiplication] using!
       (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).map_source
         (V.one_mem_padicCliffordGeneralSpinHorizontalProductIdentityChart_source p)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The generic identity-source measure is exactly the normalized intrinsic
 p-adic chart measure. -/
 theorem padicCliffordGeneralSpinCentralFiberIdentitySourceMeasure_eq
     (p : ℕ) [Fact (Nat.Prime p)] :
     identitySourceMeasure (V.padicCliffordGeneralSpinCentralFiberIdentityChart p)
         (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p) =
-      V.padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p := by
-  rw [identitySourceMeasure, identityTargetMeasure,
-    padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure,
-    padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure,
-    padicCliffordGeneralSpinHorizontalProductIdentityChartTargetMeasure]
-  rw [Measure.map_map
+      V.padicCliffordGeneralSpinCentralSpinIdentityChartTargetMeasure p :=
+  (Measure.map_map
     (μ := Measure.comap Subtype.val
       (V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p))
     (V.padicCliffordGeneralSpinCentralSpinIdentityChart p).toHomeomorphSourceTarget.measurable
-    (V.padicCliffordGeneralSpinHorizontalProductIdentityChart p).toHomeomorphSourceTarget.symm.measurable]
-  congr 1
+    (V.padicCliffordGeneralSpinHorizontalProductIdentityChart p).toHomeomorphSourceTarget.symm.measurable).symm
 
 abbrev PadicCliffordGeneralSpinTranslatedDifferentialChartSource
     (p : ℕ) [Fact (Nat.Prime p)]

@@ -68,7 +68,7 @@ theorem extendToAll_nonneg [CompactSpace X] {V : Submodule ℝ C(X, ℝ)} (lam :
     (hf : ∀ x, 0 ≤ f x) : 0 ≤ extendToAll lam hpos u hu f := by
   set Λ := extendToAll lam hpos u hu with hΛ
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   have hlamu : 0 ≤ lam u := hpos u fun x ↦ le_trans zero_le_one (hu x)
   set C : ℝ := lam u + ‖Λ‖ + 1 with hC
   have hCpos : 0 < C := by

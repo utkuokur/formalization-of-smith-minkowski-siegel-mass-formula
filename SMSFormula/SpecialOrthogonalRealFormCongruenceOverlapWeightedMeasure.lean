@@ -9,6 +9,8 @@ Jacobian pushforward.  The tangent basis comparison scalar does not enter this
 fixed-carrier change-of-variables step.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -81,7 +83,7 @@ theorem measurable_specialFormPreservingSmoothRealFormCongruenceAmbientMeasurabl
     Measurable
       (specialFormPreservingSmoothRealFormCongruenceAmbientMeasurableTransition
         F F' hF hdet hF' hdet' c) := by
-  letI : OpensMeasurableSpace
+  let : OpensMeasurableSpace
       (specialFormPreservingSmoothRealFormCongruenceAmbientSourceOverlapSet
         F F' hF hdet hF' hdet' c) :=
     @Subtype.opensMeasurableSpace
@@ -104,7 +106,7 @@ theorem measurable_specialFormPreservingSmoothRealFormCongruenceAmbientMeasurabl
         specialFormPreservingSmoothRealFormCongruenceAmbientTransition
           F F' hF hdet hF' hdet' c x.1) :=
     (contDiffOn_specialFormPreservingSmoothRealFormCongruenceAmbientTransition
-      F F' hF hdet hF' hdet' c).continuousOn.restrict
+      F F' hF hdet hF' hdet' c).continuousOn.domRestrict
   exact hcontinuous.measurable
 
 /-- The absolute Frechet Jacobian is continuous on the exact ambient source. -/

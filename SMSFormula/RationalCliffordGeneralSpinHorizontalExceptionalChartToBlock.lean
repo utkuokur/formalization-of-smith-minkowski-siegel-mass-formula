@@ -24,8 +24,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 2400000
 
 local instance horizontalExceptionalChartToBlockPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -46,9 +44,9 @@ noncomputable local instance horizontalExceptionalChartToBlockPadicUnitBorelSpac
 noncomputable local instance
     horizontalExceptionalChartToBlockPadicUnitSecondCountable
     (p : ℕ) [Fact (Nat.Prime p)] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 noncomputable local instance horizontalExceptionalChartToBlockPadicSOMeasurableSpace
@@ -146,16 +144,16 @@ theorem map_cliffordGeneralSpinHorizontalExceptionalChartToBlock
       v : {v // v ∈ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces} ↦
     V.padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI (v : {v // v ∈
+  let (v : {v // v ∈
       S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces}) :
       SigmaFinite ((μ v).map (f v)) := by
     rw [V.map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_centralSpin_eq_restrict]
-    letI : Measure.IsHaarMeasure
+    let : Measure.IsHaarMeasure
         (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure
           (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
       V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
         (Rat.HeightOneSpectrum.primesEquiv v.1).1
-    letI : SigmaFinite
+    let : SigmaFinite
         (V.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure
           (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
       Measure.IsHaarMeasure.sigmaFinite _
@@ -172,7 +170,7 @@ theorem map_cliffordGeneralSpinHorizontalExceptionalChartToBlock
     cliffordGeneralSpinHorizontalExceptionalIdentityChartRestrictedMeasure,
     heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure, f, μ,
     V.map_padicCliffordGeneralSpinHorizontalProductIdentityChartSourceMeasure_centralSpin_eq_restrict]
-    using hpi
+    using! hpi
 
 /-- The literal identity-chart carrier inside the established exceptional
 product. -/

@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
 /-!

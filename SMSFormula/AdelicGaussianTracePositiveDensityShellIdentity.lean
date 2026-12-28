@@ -75,7 +75,7 @@ theorem fiberMeasure_localRestriction (hb : 0 < b) {M : ℤ} (hD : D.HasLocalRes
     D.fiberMeasure hb (fiberResidueRestrictedSet L a (localRestrictionLevel Pr e)
         (localRestrictionSet Pr e R)) =
       ((∏ p ∈ Pr, gR p) / ∏ p ∈ Pr, gF p) * D.fiberMeasure hb (fiberDividedCarrier L a 1) := by
-  haveI : NeZero (localRestrictionLevel Pr e) :=
+  have : NeZero (localRestrictionLevel Pr e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hPr p hp).1⟩
   have hgRt : ∀ p ∈ Pr, gR p ≠ ⊤ := fun p hp ↦ ne_top_of_eventually_count_mul_eq (hgFt p hp)
     (hloc p hp) (hFne p hp)
@@ -101,7 +101,6 @@ theorem realValueTracePositiveDensity_hasLocalRestrictionLaw (L : PositiveDefini
 local instance tpsDecidableEq : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option maxHeartbeats 1600000 in
 /-- The shell identity for a supplied trace-positive invariant core density, rank at least four:
 `Θ_b(ψ) · τ_L = τ_{L_W} · ofReal(D(ψ))` for every nonnegative core test `ψ`. -/
 theorem exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_of_density
@@ -137,7 +136,7 @@ theorem exists_complement_representedNormTheta_mul_spinTamagawa_eq_of_integral_o
         (cliffordSpinCandidateRawOnoTamagawaDataOfLattice L (by omega) instA hPA0 hA).spinTamagawaNumberENNReal =
       (cliffordSpinCandidateRawOnoTamagawaDataOfLattice LW (by omega) instL hPL0 hL).spinTamagawaNumberENNReal *
         ENNReal.ofReal (D.toLinearMap ψ) := by
-  haveI := D.smulInvariantMeasure_fiberMeasure hw hDinv
+  have := D.smulInvariantMeasure_fiberMeasure hw hDinv
   have hcar : D.fiberMeasure hw (fiberDividedCarrier L (algebraMap ℚ RationalAdele
       (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm (fun i ↦ (z i : ℚ)))) 1) =
       ENNReal.ofReal ((L.rationalQuadraticSpaceMatrix.realLocalValueDensity

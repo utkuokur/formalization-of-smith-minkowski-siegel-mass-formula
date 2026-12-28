@@ -76,7 +76,7 @@ theorem fullAdelicOrthogonal_fourierIntegral_comp (V : RationalQuadraticSpaceMat
         show rationalAdeleCoordinateFourierChar n (-(x * w)) • Phi (g.1.1.mulVec x) =
           rationalAdeleCoordinateFourierChar n
               (-((g.1.1.mulVec x) * (((g.1⁻¹).1)ᵀ.mulVec w))) • Phi (g.1.1.mulVec x)
-        congr 1
+        refine congrArg (fun c : Circle => c • Phi (g.1.1.mulVec x)) ?_
         rw [rationalAdeleCoordinateFourierChar_neg_mul,
           rationalAdeleCoordinateFourierChar_neg_mul,
           dotProduct_fullAdelicUnit_inverseTranspose]

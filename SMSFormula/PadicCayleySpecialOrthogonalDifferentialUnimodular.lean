@@ -18,7 +18,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 
@@ -44,24 +44,24 @@ theorem padicCayleySpecialOrthogonalDifferentialMeasure_isInvInvariant
     Measure.IsInvInvariant
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) := by
   let μ := padicCayleySpecialOrthogonalDifferentialMeasure p n F hF
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℚ_[p]))) :=
     padicCayleySpecialOrthogonalGroup_locallyCompact p n F hF
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isHaarMeasure
       p n F hFsymm hF
-  letI : Measure.IsMulRightInvariant μ :=
+  let : Measure.IsMulRightInvariant μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isMulRightInvariant
       p n F hFsymm hF
-  letI : Measure.Regular μ :=
+  let : Measure.Regular μ :=
     padicCayleySpecialOrthogonalDifferentialMeasure_regular
       p n F hFsymm hF
   exact Measure.isInvInvariant_of_isMulRightInvariant_of_regular μ
 
 /-- Inversion invariance is installed at the actual corrected differential
 scale for subsequent quotient-convention transport. -/
-instance padicCayleySpecialOrthogonalDifferentialMeasure_instInvInvariant
+theorem padicCayleySpecialOrthogonalDifferentialMeasure_instInvInvariant
     (F : Matrix (Fin n) (Fin n) ℚ) (hFsymm : F.IsSymm)
     (hF : F.det ≠ 0) :
     Measure.IsInvInvariant

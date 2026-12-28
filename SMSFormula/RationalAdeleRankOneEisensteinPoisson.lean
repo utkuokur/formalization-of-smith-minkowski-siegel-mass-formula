@@ -232,11 +232,8 @@ theorem complexValueFourierDensity_polarGaussianLattice_intCast_eq (L : Positive
     L.integral_finiteLocal_eq_tsum_of_int hrank ⟨-k, by push_cast; rfl⟩,
     integral_archimedeanLocal_eq_real, fourier_polarArchimedeanBruhatFactor_eq_integral]
   congr 1
-  · refine integral_congr_ae (Filter.Eventually.of_forall fun v ↦ ?_)
-    push_cast
-    rfl
-  · refine tsum_congr fun r ↦ ?_
-    rw [fourier_coe_eq_fourierChar_inv]
+  refine tsum_congr fun r ↦ ?_
+  rw [fourier_coe_eq_fourierChar_inv]
 
 /-- The value density vanishes at every non-integral rational frequency. -/
 theorem complexValueFourierDensity_polarGaussianLattice_eq_zero_of_not_int
@@ -248,7 +245,6 @@ theorem complexValueFourierDensity_polarGaussianLattice_eq_zero_of_not_int
     L.integral_scaledChar_mul_adelicBruhat_eq_real_mul_finite (by simpa using hc) (-b),
     L.integral_finiteLocal_eq_zero_of_not_int hb, mul_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- Rank-one adelic Poisson summation for the Bruhat family:
 `∑_{t ∈ ℚ} B_Φ(t) = ∑_{k ∈ ℤ} d_Φ(k)`, absolutely convergent on the right. -/
 theorem tsum_bruhat_polarGaussianLattice_eq_tsum_int_density (L : PositiveDefiniteIntegralLattice n) {c : ℝ}
@@ -285,9 +281,8 @@ theorem tsum_bruhat_polarGaussianLattice_eq_tsum_int_density (L : PositiveDefini
       intro m
       rw [hB]
       congr 1
-      · push_cast; rfl
-      · exact RationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticGaussIntegral_add_intCast
-          L r.1 m
+      exact RationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticGaussIntegral_add_intCast
+        L r.1 m
     simp_rw [hper]
     rw [tsum_mul_right, L.tsum_polarArchimedeanBruhatFactor_add_int hc hn3, tsum_mul_right]
   rw [hsplit, tsum_congr hinner]

@@ -38,41 +38,34 @@ local instance rationalIdeleNormOneDecidableEq :
 private theorem padicValRat_prime_zpow
     (p : {p : ℕ // p.Prime}) (k : ℤ) :
     padicValRat p.1 ((p.1 : ℚ) ^ k) = k := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   cases k with
   | ofNat m =>
       change padicValRat p.1 ((p.1 : ℚ) ^ m) = (m : ℤ)
-      rw [padicValRat.pow]
-      · rw [padicValRat.of_nat, padicValNat.self p.2.one_lt]
-        simp
-      · exact_mod_cast p.2.ne_zero
+      rw [padicValRat.pow, padicValRat.of_nat, Nat.multiplicity_self p.2.one_lt]
+      simp
   | negSucc m =>
       change padicValRat p.1 ((p.1 : ℚ) ^ (Int.negSucc m)) = -(m + 1 : ℕ)
-      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow]
-      · rw [padicValRat.of_nat, padicValNat.self p.2.one_lt]
-        simp
-      · exact_mod_cast p.2.ne_zero
+      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow, padicValRat.of_nat,
+        Nat.multiplicity_self p.2.one_lt]
+      simp
 
 private theorem padicValRat_other_prime_zpow
     (p q : {p : ℕ // p.Prime}) (hpq : p ≠ q) (k : ℤ) :
     padicValRat p.1 ((q.1 : ℚ) ^ k) = 0 := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
-  have hpq' : padicValNat p.1 q.1 = 0 :=
-    padicValNat_primes (fun h => hpq (Subtype.ext h))
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  have hpq' : multiplicity p.1 q.1 = 0 :=
+    multiplicity_primes (fun h => hpq (Subtype.ext h))
   cases k with
   | ofNat m =>
       change padicValRat p.1 ((q.1 : ℚ) ^ m) = 0
-      rw [padicValRat.pow]
-      · rw [padicValRat.of_nat, hpq']
-        simp
-      · exact_mod_cast q.2.ne_zero
+      rw [padicValRat.pow, padicValRat.of_nat, hpq']
+      simp
   | negSucc m =>
       change padicValRat p.1 ((q.1 : ℚ) ^ (Int.negSucc m)) = 0
-      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow]
-      · rw [padicValRat.of_nat, hpq']
-        simp
-      · exact_mod_cast q.2.ne_zero
+      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow, padicValRat.of_nat, hpq']
+      simp
 
 /-- The rational scalar whose valuation cancels every nonintegral valuation
 of a finite idele. -/
@@ -128,14 +121,14 @@ theorem padicValRat_finiteIdeleValuationNormalizer
       ∏ w ∈ finiteIdeleNormSupport a, f w by rfl,
     hprod]
   by_cases hv : v ∈ finiteIdeleNormSupport a
-  · rw [if_pos hv, Finset.sum_eq_single v]
+  · rw [ite_eq_left hv, Finset.sum_eq_single v]
     · exact padicValRat_prime_zpow p _
     · intro w hw hwv
       exact padicValRat_other_prime_zpow p
         (Rat.HeightOneSpectrum.primesEquiv w)
         (fun h => hwv (Rat.HeightOneSpectrum.primesEquiv.injective h.symm)) _
     · exact fun h => False.elim (h hv)
-  · rw [if_neg hv]
+  · rw [ite_eq_right hv]
     apply Finset.sum_eq_zero
     intro w hw
     exact padicValRat_other_prime_zpow p
@@ -159,7 +152,7 @@ theorem valuation_normalized_finiteIdele_component
         (finiteIdeleValuationNormalizerUnit a) * a) :
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1])).valuation = 0 := by
   let p := Rat.HeightOneSpectrum.primesEquiv v
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   have ha0 : (finiteAdelicUnitHeightOneComponentHom v a : ℚ_[p.1]) ≠ 0 :=
     by exact Units.ne_zero _
   have hdiag : ((finiteAdelicUnitHeightOneComponentHom v
@@ -181,9 +174,9 @@ theorem valuation_normalized_finiteIdele_component
       Padic.valuation_ratCast,
       padicValRat_finiteIdeleValuationNormalizer]
   by_cases hv : v ∈ finiteIdeleNormSupport a
-  · rw [if_pos hv]
+  · rw [ite_eq_left hv]
     omega
-  · rw [if_neg hv, zero_add]
+  · rw [ite_eq_right hv, zero_add]
     have hvInt := (not_mem_finiteIdeleNormSupport_iff a v).1 hv
     have hnorm : ‖(finiteAdelicUnitHeightOneComponentHom v a : ℚ_[p.1])‖ = 1 := by
       have hxle := (mem_adicCompletionIntegers_iff_padic v _).1 hvInt.1

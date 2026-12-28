@@ -51,7 +51,7 @@ integrals are unchanged by a homeomorphism is invariant under it. -/
 theorem map_eq_self_of_integral_comp_eq {μ : Measure X} [μ.Regular] (T : X ≃ₜ X)
     (h : ∀ f : C_c(X, ℝ), ∫ x, f (T x) ∂μ = ∫ x, f x ∂μ) :
     Measure.map T μ = μ := by
-  haveI : (Measure.map T μ).Regular := Measure.Regular.map T
+  have : (Measure.map T μ).Regular := Measure.Regular.map T
   refine Measure.ext_of_integral_eq_on_compactlySupported fun f ↦ ?_
   have hmap : ∫ x, f x ∂(Measure.map T μ) = ∫ x, f (T x) ∂μ :=
     integral_map T.continuous.aemeasurable f.continuous.aestronglyMeasurable
@@ -80,12 +80,12 @@ theorem eq_rieszMeasure_of_integral_eq (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ) {μ : 
   Measure.ext_of_integral_eq_on_compactlySupported fun f ↦ by
     rw [h f, RealRMK.integral_rieszMeasure]
 
-omit [T2Space X] [BorelSpace X] [LocallyCompactSpace X] in
+omit [T2Space X] [LocallyCompactSpace X] in
 /-- The scalar is not determined by invariance.  Every nonnegative multiple of an invariant measure
 is invariant, so invariance -- and uniqueness up to it -- can never determine the normalisation. -/
 theorem map_smul_eq_smul_of_map_eq {μ : Measure X} (T : X ≃ₜ X) (h : Measure.map T μ = μ)
     (c : ENNReal) : Measure.map T (c • μ) = c • μ := by
-  rw [Measure.map_smul, h]
+  rw [Measure.map_smul c T.measurable.aemeasurable, h]
 
 
 section Support
@@ -154,7 +154,7 @@ be circumvented. -/
 theorem rieszMeasure_ne_zero_iff (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ) :
     RealRMK.rieszMeasure Λ ≠ 0 ↔ ∃ f : C_c(X, ℝ), (∀ x, 0 ≤ f x) ∧ Λ f ≠ 0 := by
   rw [ne_eq, rieszMeasure_eq_zero_iff]
-  push_neg
+  push Not
   rfl
 
 end Support

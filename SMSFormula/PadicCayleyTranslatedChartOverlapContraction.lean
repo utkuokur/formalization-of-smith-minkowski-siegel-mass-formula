@@ -20,13 +20,15 @@ No exact ball-image statement, fixed-point argument, scaled isometry, Haar
 scaling, measure pushforward, or change-of-variables theorem is proved here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 

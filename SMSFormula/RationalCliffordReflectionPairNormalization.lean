@@ -63,7 +63,7 @@ theorem det_toMatrix'_reflection_of_apply_eq_two
   rw [map_sub, LinearMap.toMatrix'_id, hrank,
     Matrix.det_one_sub_mul_comm, Matrix.det_unique]
   simp only [Matrix.sub_apply, Matrix.one_apply, Matrix.mul_apply,
-    Matrix.replicateRow_apply, Matrix.replicateCol_apply, if_true]
+    Matrix.replicateRow_apply, Matrix.replicateCol_apply, ite_true]
   rw [hrow, hf]
   ring
 
@@ -250,16 +250,9 @@ theorem reflectionPairVector_eq_reflections
   have hv : ⅟(Q v) * Q v = 1 := invOf_mul_self (Q v)
   have hw : ⅟(Q w) * Q w = 1 := invOf_mul_self (Q w)
   match_scalars
-  · simp only [mul_one]
-    linear_combination -(⅟(Q v) * QuadraticMap.polar Q v m) * hw
-  · simp only [mul_one]
-    linear_combination -(⅟(Q w) * QuadraticMap.polar Q w m) * hv
-  · simp only [mul_one]
-    ring_nf
-    calc
-      ⅟(Q v) * ⅟(Q w) * Q v * Q w =
-          (⅟(Q v) * Q v) * (⅟(Q w) * Q w) := by ring
-      _ = 1 := by rw [hv, hw, one_mul]
+  · linear_combination -(⅟(Q v) * QuadraticMap.polar Q v m) * hw
+  · linear_combination -(⅟(Q w) * QuadraticMap.polar Q w m) * hv
+  · linear_combination (⅟(Q w) * Q w) * hv + hw
 
 section RootCover
 
@@ -277,6 +270,7 @@ def reflectionPairBaseVector (m : M) :
     ReflectionPairRootAlgebra Q v w ⊗[R] M :=
   1 ⊗ₜ[R] m
 
+@[instance_reducible]
 def reflectionPairBaseVectorInvertible (m : M) [Invertible (Q m)] :
     Invertible
       ((Q.baseChange (ReflectionPairRootAlgebra Q v w))
@@ -310,7 +304,7 @@ theorem quadraticReflection_baseChange_reflectionPairBaseVector
       reflectionPairBaseVector Q v w (quadraticReflection Q m₁ m₂) := by
   rw [quadraticReflection_apply, quadraticReflection_apply]
   rw [polar_baseChange_reflectionPairBaseVector]
-  letI : Invertible
+  let : Invertible
       (algebraMap R (ReflectionPairRootAlgebra Q v w) (Q m₁)) :=
     Invertible.map
       (algebraMap R (ReflectionPairRootAlgebra Q v w)) (Q m₁)

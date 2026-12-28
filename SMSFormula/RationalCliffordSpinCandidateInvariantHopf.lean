@@ -16,10 +16,10 @@ No quotient effectivity, flatness over `O(SO)`, or rational-point
 surjectivity is inferred.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
-set_option maxHeartbeats 3000000
-set_option synthInstance.maxHeartbeats 800000
 
 open RationalTamagawa
 
@@ -84,7 +84,17 @@ them. The second line keeps the instances that the searches already return on te
 polynomial rings and `ℚ`, so every constant of this module keeps its elaborated type and value.
 The abbreviations and local instances above are elaborated without these priorities. -/
 attribute [local instance 2000] Algebra.toModule
-attribute [local instance 3000] TensorProduct.instModule AddMonoidAlgebra.module Semiring.toModule
+attribute [local instance 3000] TensorProduct.instModule AddMonoidAlgebra.instModule Semiring.toModule
+
+/- `map_add` for rational algebra maps and equivalences between the tensor powers below: the
+default `AddHomClass` searches time out on these types; for variable types they are immediate. -/
+local instance (priority := high) invariantHopfRatAlgHomAddHomClass {X Y : Type*} [Semiring X]
+    [Semiring Y] [Algebra ℚ X] [Algebra ℚ Y] : AddHomClass (X →ₐ[ℚ] Y) X Y :=
+  inferInstance
+
+local instance (priority := high) invariantHopfRatAlgEquivAddHomClass {X Y : Type*} [Semiring X]
+    [Semiring Y] [Algebra ℚ X] [Algebra ℚ Y] : AddHomClass (X ≃ₐ[ℚ] Y) X Y :=
+  inferInstance
 
 /-- Fixed-ring inclusion is the subtype coercion on elements. -/
 @[simp] theorem negOneInvariantInclusionAlgHom_apply (c : V.C) :
@@ -120,8 +130,7 @@ def negOneReynoldsTripleTensorLinearMap : V.BBB →ₗ[ℚ] V.CCC :=
 /-- Triple Reynolds averaging retracts the triple fixed-tensor inclusion. -/
 theorem negOneReynoldsTripleTensorLinearMap_inclusion (z : V.CCC) :
     V.negOneReynoldsTripleTensorLinearMap (V.negOneInvariantTripleTensorInclusion z) = z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       change V.negOneReynoldsLinearMap x.1 ⊗ₜ[ℚ]
@@ -147,8 +156,7 @@ theorem negOneInvariantTripleTensorInclusion_assoc_tmul (z : V.CC) (c : V.C) :
       (Algebra.TensorProduct.assoc ℚ ℚ ℚ V.B V.B V.B)
         (V.negOneInvariantTensorInclusion z ⊗ₜ[ℚ]
           V.negOneInvariantInclusionAlgHom c) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
   | tmul x y =>
       simp [negOneInvariantTripleTensorInclusion,
@@ -167,8 +175,7 @@ theorem negOneInvariantAssocNaturality :
             V.negOneInvariantTensorInclusion) := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul,
@@ -201,8 +208,7 @@ theorem negOneInvariantRightNaturality :
           V.negOneInvariantTensorInclusion := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul,
@@ -274,8 +280,7 @@ theorem negOneInvariantLidCounitNaturality :
             V.negOneInvariantTensorInclusion) := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp [negOneInvariantCounit,
@@ -293,8 +298,7 @@ theorem negOneInvariantRidCounitNaturality :
             V.negOneInvariantTensorInclusion) := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp [negOneInvariantCounit,
@@ -305,7 +309,7 @@ counit law. -/
 theorem negOneInvariantComul_rTensor_counit :
     (Algebra.TensorProduct.map V.negOneInvariantCounit
       (AlgHom.id ℚ V.C)).comp V.negOneInvariantComul =
-        (Algebra.TensorProduct.lid ℚ V.C).symm := by
+        (Algebra.TensorProduct.lid ℚ V.C).symm.toAlgHom := by
   ext c
   apply (Algebra.TensorProduct.lid ℚ V.C).injective
   apply Subtype.ext
@@ -351,7 +355,7 @@ counit law. -/
 theorem negOneInvariantComul_lTensor_counit :
     (Algebra.TensorProduct.map (AlgHom.id ℚ V.C)
       V.negOneInvariantCounit).comp V.negOneInvariantComul =
-        (Algebra.TensorProduct.rid ℚ ℚ V.C).symm := by
+        (Algebra.TensorProduct.rid ℚ ℚ V.C).symm.toAlgHom := by
   ext c
   apply (Algebra.TensorProduct.rid ℚ ℚ V.C).injective
   apply Subtype.ext
@@ -416,8 +420,7 @@ theorem negOneInvariantAntipodeRightNaturality :
           V.negOneInvariantTensorInclusion := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul,
@@ -437,8 +440,7 @@ theorem negOneInvariantAntipodeLeftNaturality :
           V.negOneInvariantTensorInclusion := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul,
@@ -455,8 +457,7 @@ theorem negOneInvariantMulNaturality :
         V.negOneInvariantTensorInclusion := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp [AffinePointGroupData.mulAlgHom,
@@ -594,14 +595,12 @@ noncomputable instance negOneInvariantHopfAlgebra : HopfAlgebra ℚ V.C := by
     intro c
     have h := congrArg (fun F : V.C →ₐ[ℚ] V.C => F c)
       V.negOneInvariantAntipode_rTensor
-    simpa [AffinePointGroupData.mulAlgHom,
-      AffinePointGroupData.unitAlgHom] using h
+    exact h
   · apply LinearMap.ext
     intro c
     have h := congrArg (fun F : V.C →ₐ[ℚ] V.C => F c)
       V.negOneInvariantAntipode_lTensor
-    simpa [AffinePointGroupData.mulAlgHom,
-      AffinePointGroupData.unitAlgHom] using h
+    exact h
 
 /-- The rational algebra map from the implemented `SO` coordinate ring to the
 literal invariant coordinate ring. -/
@@ -625,8 +624,7 @@ theorem negOneInvariantTensor_baseNaturality :
         V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y =>
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul,

@@ -51,7 +51,7 @@ theorem
     (PiLp.volume_preserving_toLp (ι := Fin (n + 1))).comp
       (measurePreserving_identitySpecialOrthogonalNorthPoleConeSourceCoordinateLinearEquiv
         n)
-  convert h using 1
+  exact h
 
 theorem identitySpecialOrthogonalNorthPoleConePulledBackVolume_eq_volume
     (n : ℕ) :

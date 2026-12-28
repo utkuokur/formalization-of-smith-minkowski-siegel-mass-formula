@@ -42,7 +42,7 @@ noncomputable def
 theorem fullAdelicCliffordGeneralSpinHorizontalToReferenceHaarScalar_pos
     (V : RationalQuadraticSpaceMatrix n) :
     0 < V.fullAdelicCliffordGeneralSpinHorizontalToReferenceHaarScalar := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   unfold fullAdelicCliffordGeneralSpinHorizontalToReferenceHaarScalar
@@ -55,15 +55,15 @@ theorem fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_eq_smul_referenceHaa
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure =
       V.fullAdelicCliffordGeneralSpinHorizontalToReferenceHaarScalar •
         V.fullAdelicCliffordGeneralSpinReferenceHaarMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
-  letI : IsFiniteMeasureOnCompacts
+  let : IsFiniteMeasureOnCompacts
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure := by
     infer_instance
   exact Measure.isMulLeftInvariant_eq_smul

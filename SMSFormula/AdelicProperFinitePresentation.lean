@@ -20,6 +20,8 @@ special-orthogonal groups, and its left-invariant tangent data, are in the optio
 `SMSFormula.AdelicProperFinitePresentationContDiff`; no production result uses them.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 namespace PositiveDefiniteIntegralLattice
@@ -287,7 +289,6 @@ end IdentityChartBridge
 
 section RCLikeIdentityChartBridge
 
-set_option backward.isDefEq.respectTransparency false
 
 open scoped Matrix.Norms.Operator Topology ContDiff
 
@@ -683,6 +684,18 @@ theorem specialFormPreservingSmoothChartedSpace_atlas
             F hF hdet hchar g :=
   rfl
 
+/-- An explicit charted space on the special subgroup, read with the operator-norm topology of
+the skew-adjoint model space (the topology of `modelWithCornersSelf`).  The two topologies agree
+by definition, but instance search does not unfold the matrix topology. -/
+local instance specialFormPreservingSmoothChartedSpace_normedModel
+    (F : Matrix (Fin n) (Fin n) K)
+    [h : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+      (specialFormPreservingMatrixSubgroup F)] :
+    @ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+      (@NormedAddCommGroup.toSeminormedAddCommGroup _ _).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      (specialFormPreservingMatrixSubgroup F) _ :=
+  h
+
 /-- A common smooth translated chart is the identity chart after translating
 its argument back to the identity. -/
 theorem
@@ -842,7 +855,7 @@ theorem contDiffOn_infty_specialFormPreservingSmoothSkewAdjointTransition
     exact e.contDiff.comp (contDiff_snd.comp hchart)
   have hcomp : ContDiffOn K (∞ : WithTop ℕ∞)
       (fun y ↦ forwardCoord (c * invCoord y)) s := by
-    simpa only [Function.comp_apply] using hfwd.comp_contDiffOn hshift
+    exact hfwd.comp_contDiffOn hshift
   apply hcomp.congr
   intro y hy
   change y ∈ (specialFormPreservingSmoothSkewAdjointTransition
@@ -908,13 +921,12 @@ theorem specialFormPreservingSmoothSkewAdjointTransition_mem_contDiffGroupoid
       contDiffGroupoid (∞ : WithTop ℕ∞)
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra F).toSubmodule) := by
-  rw [contDiffGroupoid, mem_groupoid_of_pregroupoid]
-  constructor
-  · simpa [contDiffPregroupoid] using
+  refine mem_groupoid_of_pregroupoid.2 ⟨?_, ?_⟩
+  · simpa [contDiffPregroupoid] using!
       contDiffOn_infty_specialFormPreservingSmoothSkewAdjointTransition
         F hF hdet hchar g h
   · simpa [contDiffPregroupoid,
-      specialFormPreservingSmoothSkewAdjointTransition] using
+      specialFormPreservingSmoothSkewAdjointTransition] using!
       contDiffOn_infty_specialFormPreservingSmoothSkewAdjointTransition
         F hF hdet hchar h g
 
@@ -946,8 +958,7 @@ theorem specialFormPreservingSmoothChartedSpace_compatible
 
 /-- The explicit common smooth charted space carries the maximal-order smooth
 structure groupoid. This is a parameterized value, not a registered instance. -/
-@[implicit_reducible]
-noncomputable def specialFormPreservingSmoothHasGroupoid
+theorem specialFormPreservingSmoothHasGroupoid
     (F : Matrix (Fin n) (Fin n) K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) :
     @HasGroupoid
@@ -957,7 +968,7 @@ noncomputable def specialFormPreservingSmoothHasGroupoid
       (contDiffGroupoid (∞ : WithTop ℕ∞)
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra F).toSubmodule)) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingSmoothChartedSpace F hF hdet hchar
   refine { compatible := ?_ }
@@ -967,8 +978,7 @@ noncomputable def specialFormPreservingSmoothHasGroupoid
 
 /-- The explicit common smooth chart and groupoid values define a smooth
 real/complex manifold value. This is not a registered instance. -/
-@[implicit_reducible]
-noncomputable def specialFormPreservingSmoothIsManifold
+theorem specialFormPreservingSmoothIsManifold
     (F : Matrix (Fin n) (Fin n) K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) :
     @IsManifold K _
@@ -978,7 +988,7 @@ noncomputable def specialFormPreservingSmoothIsManifold
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup F) _
       (specialFormPreservingSmoothChartedSpace F hF hdet hchar) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingSmoothChartedSpace F hF hdet hchar
   let gr := specialFormPreservingSmoothHasGroupoid F hF hdet hchar
@@ -1040,10 +1050,10 @@ theorem contMDiffAt_specialFormPreservingSmooth_left_mul
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       (∞ : WithTop ℕ∞) (fun y ↦ a * y) x := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingSmoothChartedSpace F hF hdet hchar
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup F) :=
@@ -1062,13 +1072,14 @@ theorem contMDiffAt_specialFormPreservingSmooth_left_mul
   have hsource_ax : a * x ∈ (A (a * x)).source :=
     self_mem_specialFormPreservingSmoothTranslatedSkewAdjointOpenPartialHomeomorph_source
       F hF hdet hchar (a * x)
-  rw [contMDiffAt_iff_of_mem_source hsource_x hsource_ax]
-  constructor
+  refine (contMDiffAt_iff_of_mem_source
+    (I := modelWithCornersSelf K (skewAdjointMatricesLieSubalgebra F).toSubmodule)
+    (I' := modelWithCornersSelf K (skewAdjointMatricesLieSubalgebra F).toSubmodule)
+    (n := ∞) hsource_x hsource_ax).2 ⟨?_, ?_⟩
   · fun_prop
   · rw [extChartAt_coe, extChartAt_coe_symm]
     simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
       Set.range_id]
-    simp only [specialFormPreservingSmoothChartedSpace_chartAt]
     apply contDiffAt_id.contDiffWithinAt.congr_of_eventuallyEq
     · rw [nhdsWithin_univ]
       filter_upwards [(A x).open_target.mem_nhds ((A x).map_source hsource_x)]
@@ -1098,10 +1109,10 @@ theorem contMDiff_specialFormPreservingSmooth_left_mul
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       (∞ : WithTop ℕ∞) (fun y ↦ a * y) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingSmoothChartedSpace F hF hdet hchar
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup F) :=
@@ -1150,8 +1161,7 @@ noncomputable def specialFormPreservingSmoothLeftMulDiffeomorph
 
 /-- The maximal-order common smooth manifold value, restricted to first
 order. This remains a parameterized value, not a registered instance. -/
-@[implicit_reducible]
-noncomputable def specialFormPreservingSmoothIsManifoldOne
+theorem specialFormPreservingSmoothIsManifoldOne
     (F : Matrix (Fin n) (Fin n) K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) :
     @IsManifold K _
@@ -1161,10 +1171,10 @@ noncomputable def specialFormPreservingSmoothIsManifoldOne
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       1 (specialFormPreservingMatrixSubgroup F) _
       (specialFormPreservingSmoothChartedSpace F hF hdet hchar) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingSmoothChartedSpace F hF hdet hchar
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup F) :=
@@ -1248,7 +1258,7 @@ theorem mem_rationalSpecialOrthogonalMatrixSubgroup_iff
 def rationalSpecialOrthogonalDiagonalHom (L : PositiveDefiniteIntegralLattice n) :
     L.rationalSpecialOrthogonalMatrixSubgroup →*
       L.ConcreteFiniteAdelicSpecialOrthogonalGroup :=
-  (L.rationalOrthogonalDiagonalHom.restrict
+  (L.rationalOrthogonalDiagonalHom.domRestrict
       L.rationalSpecialOrthogonalMatrixSubgroup).codRestrict
     L.finiteAdelicSpecialOrthogonalMatrixSubgroup (by
       intro g
@@ -1304,7 +1314,7 @@ theorem isClosed_finiteAdelicSpecialOrthogonalMatrixSubgroup
     ext g
     exact L.mem_finiteAdelicSpecialOrthogonalMatrixSubgroup_iff g
   rw [hset]
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
   exact isClosed_eq
     ((Units.continuous_val.comp continuous_subtype_val).matrix_det)
     continuous_const
@@ -1466,7 +1476,7 @@ measurable space, is standard Borel. -/
 noncomputable instance concreteFiniteSpecialOrthogonalLatticeStabilizerStandardBorelSpace
     (L : PositiveDefiniteIntegralLattice n) :
     StandardBorelSpace L.finiteSpecialOrthogonalLatticeStabilizerSubgroup := by
-  letI : StandardBorelSpace L.ConcreteFiniteAdelicSpecialOrthogonalGroup :=
+  let : StandardBorelSpace L.ConcreteFiniteAdelicSpecialOrthogonalGroup :=
     L.concreteFiniteAdelicSpecialOrthogonalGroupStandardBorelSpace
   exact L.measurableSet_finiteSpecialOrthogonalLatticeStabilizerSubgroup.standardBorel
 
@@ -1558,7 +1568,7 @@ theorem concreteFiniteAdelicRepresentativeOfRationalComparison_det_eq_one
     (L.concreteFiniteAdelicRepresentativeOfRationalComparison
       M P hP U hU).1.1.det = 1 := by
   rw [L.concreteFiniteAdelicRepresentativeOfRationalComparison_matrix]
-  ext v
+  ext v : 1
   let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
     RestrictedProduct.evalRingHom
       (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦ w.adicCompletion ℚ) v
@@ -1569,8 +1579,8 @@ theorem concreteFiniteAdelicRepresentativeOfRationalComparison_det_eq_one
       (v.adicCompletionIntegers ℚ).subtype (U v)
   have hPmap :
       (P.1.map (algebraMap ℚ RationalFiniteAdele)).map ev = Pv.1 := by
-    ext i j
-    simp [ev, Pv]
+    ext i j : 1
+    simp [Pv]
   have hUmap : (localIntegralMatrixUnitsFiniteAdeleGL U).1.map ev = Uv.1 := by
     have hmap := localIntegralMatrixUnitsFiniteAdeleGL_map_eval U v
     exact congrArg Units.val hmap
@@ -1726,10 +1736,10 @@ lemma concreteAttachedRationalLatticeBasisMatrixRat_mul_orientationCorrection_de
   rw [Matrix.det_mul, ← Int.cast_det,
     L.concreteAttachedOrientationCorrectionMatrix_det]
   by_cases hB_pos : 0 < B.det
-  · rw [if_pos hB_pos]
+  · rw [ite_eq_left hB_pos]
     norm_num
     exact hB_pos
-  · rw [if_neg hB_pos]
+  · rw [ite_eq_right hB_pos]
     norm_num
     exact lt_of_le_of_ne (le_of_not_gt hB_pos) hB_ne
 
@@ -1816,8 +1826,8 @@ theorem concreteOrientedAttachedIntegralLattice_rationalSpecial_mul_stabilizer_i
         A.map (Int.castRingHom ℚ)) hCself
     have hCselfQ' :
         C.map (Int.cast : ℤ → ℚ) * C.map (Int.cast : ℤ → ℚ) = 1 := by
-      simpa only [Matrix.map_mul, Matrix.map_one, map_zero, map_one] using
-        hCselfQ
+      simp only [Matrix.map_mul, Matrix.map_one, map_zero, map_one] at hCselfQ
+      exact hCselfQ
     dsimp [U]
     change q.1.1.1 *
           (L.concreteAttachedRationalLatticeBasisMatrixRat g.1 *
@@ -2895,10 +2905,10 @@ theorem concreteProperLocalRightStabilizerEmbeddingRealSlice_measurableSet
     (L : PositiveDefiniteIntegralLattice n) [Nonempty (Fin n)]
     (g : L.ConcreteFiniteAdelicSpecialOrthogonalGroup) :
     MeasurableSet (L.concreteProperLocalRightStabilizerEmbeddingRealSlice g) := by
-  letI : Finite
+  let : Finite
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g) :=
     L.finite_concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g
-  letI : Fintype
+  let : Fintype
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g) :=
     Fintype.ofFinite _
   exact finiteSubgroupEmbeddingRealSlice_measurableSet
@@ -2914,10 +2924,10 @@ theorem concreteProperLocalRightStabilizerEmbeddingRealSlice_isLeftCosetTransver
     IsLeftCosetTransversal
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g)
       (L.concreteProperLocalRightStabilizerEmbeddingRealSlice g) := by
-  letI : Finite
+  let : Finite
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g) :=
     L.finite_concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g
-  letI : Fintype
+  let : Fintype
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g) :=
     Fintype.ofFinite _
   exact finiteSubgroupEmbeddingRealSlice_isLeftCosetTransversal
@@ -2934,13 +2944,13 @@ theorem concreteProperLocalRightStabilizerEmbeddingRealSlice_measure_eq_inv_natC
         (1 / (Nat.card
           (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g) :
             ℝ)) := by
-  letI : Finite
+  let : Finite
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g) :=
     L.finite_concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g
-  letI : Fintype
+  let : Fintype
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer g) :=
     Fintype.ofFinite _
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       L.concreteFiniteSpecialOrthogonalLatticeStabilizerHaarMeasure :=
     concreteFiniteSpecialOrthogonalLatticeStabilizerHaarMeasure_isMulLeftInvariant L
   have hμ_univ :
@@ -2988,7 +2998,7 @@ theorem concreteProperFiniteTransversalFundamentalDomain_measurableSet
     (L : PositiveDefiniteIntegralLattice n) [Nonempty (Fin n)]
     (inst : Fintype L.ConcreteProperRationalDoubleCosetSet) :
     MeasurableSet L.concreteProperFiniteTransversalFundamentalDomain := by
-  letI : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
   have hsub_comap := subgroup_comap_mspace_of_subtype_mspace
     L.finiteSpecialOrthogonalLatticeStabilizerSubgroup
     L.concreteFiniteSpecialOrthogonalLatticeStabilizerMeasurableSpace_eq
@@ -3017,7 +3027,7 @@ theorem concreteProperFiniteTransversalFundamentalDomain_measure_eq_sum
           (1 / (Nat.card
             (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
               (Quot.out C)) : ℝ))) := by
-  letI : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
   let slice : L.ConcreteProperRationalDoubleCosetSet →
       Set L.finiteSpecialOrthogonalLatticeStabilizerSubgroup := fun C =>
     L.concreteProperLocalRightStabilizerEmbeddingRealSlice (Quot.out C)
@@ -3066,7 +3076,7 @@ theorem concreteProperFiniteTransversalFundamentalDomain_volume_eq_sum
           1 / (Nat.card
             (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
               (Quot.out C)) : ℝ)) := by
-  letI : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
   let v : L.ConcreteProperRationalDoubleCosetSet → ℝ := fun C =>
     1 / (Nat.card
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer

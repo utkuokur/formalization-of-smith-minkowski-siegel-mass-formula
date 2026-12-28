@@ -311,7 +311,7 @@ theorem isCompact_localPadicSpecialOrthogonalDifferentialPrincipalCongruenceSubg
     IsCompact (Subtype.val ''
       (L.localPadicSpecialOrthogonalDifferentialPrincipalCongruenceSubgroup p k :
         Set (L.localPadicSpecialOrthogonalDifferentialStabilizerSubgroup p))) := by
-  letI : CompactSpace (L.localPadicSpecialOrthogonalDifferentialStabilizerSubgroup p) :=
+  let : CompactSpace (L.localPadicSpecialOrthogonalDifferentialStabilizerSubgroup p) :=
     isCompact_iff_compactSpace.mp
       (L.isCompact_localPadicSpecialOrthogonalDifferentialStabilizerSubgroup p)
   let K := L.localPadicSpecialOrthogonalDifferentialPrincipalCongruenceSubgroup p k
@@ -405,7 +405,7 @@ instance
   let F := L.rationalFormMatrix
   have hFsymm : F.IsSymm := L.form_symm.map _
   have hF : F.det ≠ 0 := L.rationalFormMatrix_det_ne_zero
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isMulLeftInvariant
       p n F hFsymm hF
@@ -434,7 +434,7 @@ theorem
             (L.localPadicSpecialOrthogonalDifferentialStabilizerSubgroup p)) =
       L.localPadicSpecialOrthogonalDifferentialStabilizerVolume p *
         (Nat.card f.range : ℝ≥0∞)⁻¹ := by
-  letI : f.ker.FiniteIndex := inferInstance
+  let : f.ker.FiniteIndex := inferInstance
   have hindex := Subgroup.index_mul_measure f.ker hker
     (L.localPadicSpecialOrthogonalDifferentialStabilizerMeasure p)
   rw [Subgroup.index_ker,

@@ -67,7 +67,7 @@ theorem cpow_half_div_sq_ofReal {b : ℂ} (hb : 0 < b.re) {c : ℝ} (hc : 0 < c)
     exact div_pos hb hc2
   have hpow : ∀ x : ℂ, (x ^ (1/2 : ℂ)) ^ (2 : ℕ) = x := by
     intro x
-    simpa [one_div] using Complex.cpow_nat_inv_pow x (n := 2) two_ne_zero
+    simp [one_div]
   have h1 : ((b / ((c : ℂ)) ^ 2) ^ (1/2 : ℂ)) ^ (2 : ℕ) = b / ((c : ℂ)) ^ 2 := hpow _
   have h2 : (b ^ (1/2 : ℂ) / (c : ℂ)) ^ (2 : ℕ) = b / ((c : ℂ)) ^ 2 := by
     rw [div_pow, hpow]

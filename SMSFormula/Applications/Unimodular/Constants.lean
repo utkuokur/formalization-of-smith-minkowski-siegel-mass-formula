@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Data.Rat.Star
+import Mathlib.Algebra.Order.Star.Rat
 import Mathlib.NumberTheory.Bernoulli
 import Mathlib.Tactic.NormNum.BigOperators
 import Mathlib.Tactic.NormNum.NatFactorial

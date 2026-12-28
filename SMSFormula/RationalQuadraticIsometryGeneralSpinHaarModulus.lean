@@ -20,6 +20,8 @@ local group measure is yet identified with the corresponding absolute-value
 factor; that is the remaining differential/cylinder compatibility theorem.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open PositiveDefiniteIntegralLattice

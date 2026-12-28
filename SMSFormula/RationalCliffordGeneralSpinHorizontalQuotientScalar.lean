@@ -79,7 +79,7 @@ theorem
   have hclass : ν = a •
       L.horizontalDifferentialWeilSOFiberBoundMeasure inst
         D.specialOrthogonalData.quotientMeasure := by
-    simpa only [D, ν, a] using
+    simpa only [D, ν, a, ENNReal.smul_def] using
       L.horizontalRawSOFiberHaarBoundMeasure_eq_smul_differentialWeil inst D
   have hdiff :
       L.horizontalDifferentialWeilSOFiberBoundMeasure inst
@@ -92,7 +92,7 @@ theorem
   have hambient :
       (L.fullAdelicDifferentialCentralFiberMeasurableWeilData hP S
         ).quotientMeasure = t • (b • μ) := by
-    simpa only [V, μ, t, b] using
+    simpa only [V, μ, t, b, ENNReal.smul_def] using
       L.fullAdelicDifferentialCentralFiberMeasurableWeilData_quotientMeasure hP S
   have hscaled : c • μ = (a * t * b) • μ := by
     calc
@@ -109,7 +109,7 @@ theorem
   obtain ⟨m, hm⟩ : ∃ m : ℕ,
       ν (L.horizontalRawSOFiberHaarBoundSpanningSet m) ≠ 0 := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     apply hνzero
     rw [← Measure.measure_univ_eq_zero,
       ← L.iUnion_horizontalRawSOFiberHaarBoundSpanningSet]
@@ -123,7 +123,7 @@ theorem
   have hperiodA : ν A = c * μ A := by
     have := congrArg (fun ρ : Measure V.FullAdelicCliffordGeneralSpinLeftQuotient =>
       ρ A) hperiod
-    simpa only [Measure.smul_apply, smul_eq_mul, hA] using this
+    simpa only [smul_apply, smul_eq_mul, hA] using this
   have hc0 : c ≠ 0 := by
     exact L.periodizedHorizontalRawSOFiberHaarBoundRightHaarScalar_ne_zero
       hn inst hP hconv
@@ -138,7 +138,7 @@ theorem
   have hscaledA := congrArg
     (fun ρ : Measure V.FullAdelicCliffordGeneralSpinLeftQuotient => ρ A) hscaled
   have hmul : μ A * c = μ A * (a * t * b) := by
-    simpa only [Measure.smul_apply, smul_eq_mul, hA, mul_comm] using hscaledA
+    simpa only [smul_apply, smul_eq_mul, hA, mul_comm] using hscaledA
   exact (ENNReal.mul_right_inj hμ0 hμtop).mp hmul
 
 end PositiveDefiniteIntegralLattice

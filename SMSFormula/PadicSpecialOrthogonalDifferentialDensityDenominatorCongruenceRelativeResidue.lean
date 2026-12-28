@@ -21,7 +21,6 @@ open scoped Matrix Matrix.Norms.Operator
 
 namespace Matrix
 
-set_option maxHeartbeats 3000000
 
 variable {n : ℕ} {R : Type*} [CommRing R]
 
@@ -134,7 +133,7 @@ end Matrix
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -209,8 +208,11 @@ theorem
   obtain ⟨hYsource, hHforward⟩ :=
     L.denominatorCongruenceInverseCayleyIntegral_source_and_forward p hp2 h
   have hRmatrix : R.1 = G.1 * (H⁻¹).1 := by
-    simpa only [R, G, H, div_eq_mul_inv, Units.val_mul] using
-      congrArg Units.val ((L.localPadicLatticeStabilizerIntegralGLHom p).map_div g.1 h.1)
+    have h' : ((L.localPadicLatticeStabilizerIntegralGLHom p) (g.1 * (h.1)⁻¹)).1 =
+        ((L.localPadicLatticeStabilizerIntegralGLHom p) g.1).1 *
+          ((L.localPadicLatticeStabilizerIntegralGLHom p) h.1)⁻¹.1 := by
+      rw [map_mul, map_inv, Units.val_mul]
+    exact h'
   have hrelative : R.1 - 1 = (G.1 - H.1) * (H⁻¹).1 := by
     rw [hRmatrix]
     have hHmul : H.1 * (H⁻¹).1 = 1 := H.val_inv
@@ -452,8 +454,11 @@ theorem
             padicValInt p L.pairingDeterminant)
           L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero (x - y)) = 0
-  rw [Matrix.skewAdjointFormElementaryPadicCoordinateResidueRestriction_reduction,
-    map_sub, hxzero, hyzero, sub_zero]
+  refine (Matrix.skewAdjointFormElementaryPadicCoordinateResidueRestriction_reduction
+      p (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth p)
+      (padicValInt p L.pairingDeterminant) L.rationalFormMatrix (L.form_symm.map _)
+      L.rationalFormMatrix_det_ne_zero (x - y)).trans ?_
+  rw [map_sub, hxzero, hyzero, sub_zero]
 
 /-- The difference residue packaged in the selected determinant-loss
 carrier. -/

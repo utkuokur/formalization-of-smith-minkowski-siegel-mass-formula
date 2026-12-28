@@ -74,10 +74,10 @@ noncomputable instance rationalFiniteAdeleSecondCountableTopology :
     simp [S]
   let U : Finset ι → Set RationalFiniteAdele := fun T =>
     Set.range (RestrictedProduct.inclusion R A (hS T))
-  letI (T : Finset ι) :
+  let (T : Finset ι) :
       SecondCountableTopology (Πʳ v, [R v, A v]_[Filter.principal (S T)]) :=
     RestrictedProduct.isEmbedding_coe_of_principal.secondCountableTopology
-  letI (T : Finset ι) : SecondCountableTopology (U T) :=
+  let (T : Finset ι) : SecondCountableTopology (U T) :=
     (RestrictedProduct.isEmbedding_inclusion_principal (R := R) (A := A)
       (hS T)).toHomeomorph.symm.isEmbedding.secondCountableTopology
   apply TopologicalSpace.secondCountableTopology_of_countable_cover (U := U)
@@ -87,7 +87,7 @@ noncomputable instance rationalFiniteAdeleSecondCountableTopology :
   · apply Set.eq_univ_of_forall
     intro x
     have hfinite : {v : ι | x v ∉ A v}.Finite := by
-      simpa only [Set.compl_setOf] using
+      simpa only [Set.compl_ofPred] using
         (show {v : ι | x v ∈ A v}ᶜ.Finite from Filter.mem_cofinite.mp x.2)
     let T : Finset ι := hfinite.toFinset
     apply Set.mem_iUnion.2
@@ -123,19 +123,19 @@ abbrev ConcreteFiniteAdelicOrthogonalGroup (L : PositiveDefiniteIntegralLattice 
 noncomputable instance concreteFiniteAdelicOrthogonalGroupSecondCountableTopology
     (L : PositiveDefiniteIntegralLattice n) :
     SecondCountableTopology L.ConcreteFiniteAdelicOrthogonalGroup := by
-  letI : SecondCountableTopology (Fin n → RationalFiniteAdele) :=
+  let : SecondCountableTopology (Fin n → RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele)ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele ×
         (Matrix (Fin n) (Fin n) RationalFiniteAdele)ᵐᵒᵖ) :=
     inferInstance
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
   exact TopologicalSpace.secondCountableTopology_induced
@@ -170,7 +170,7 @@ theorem isClosed_finiteAdelicOrthogonalMatrixSubgroup
     (L : PositiveDefiniteIntegralLattice n) :
     IsClosed (L.finiteAdelicOrthogonalMatrixSubgroup :
       Set (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ) := by
-  letI : T1Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
+  let : T1Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
     inferInstanceAs (T1Space (Fin n → Fin n → RationalFiniteAdele))
   change IsClosed
     {g : (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ |
@@ -223,7 +223,10 @@ theorem exists_rationalComparison_of_isSameGenus
         (M.pairingMatrix_padic p).IsCongruent (L.pairingMatrix_padic p) := by
       refine ⟨hUunit.unit, ?_⟩
       simpa [IsUnit.unit_spec] using hU
-    simpa [pairingMatrix_padic, rationalFormMatrix] using
+    have hc : (⇑(PadicInt.Coe.ringHom (p := p)) ∘ (Int.cast : ℤ → ℤ_[p])) =
+        (Int.cast : ℤ → ℚ_[p]) := by
+      funext z; simp
+    simpa [pairingMatrix_padic, rationalFormMatrix, hc] using
       (hcong.map PadicInt.Coe.ringHom)
 
 /-- The rational orthogonal matrix group attached to `L`. -/
@@ -289,7 +292,7 @@ def rationalOrthogonalDiagonalSubgroup (L : PositiveDefiniteIntegralLattice n) :
 
 noncomputable instance rationalMatrixCountable :
     Countable (Matrix (Fin n) (Fin n) ℚ) := by
-  letI : Countable (Fin n → ℚ) := by
+  let : Countable (Fin n → ℚ) := by
     rw [← Set.countable_univ_iff]
     simpa using Set.countable_univ_pi
       (α := Fin n) (π := fun _ => ℚ) (s := fun _ => Set.univ)
@@ -391,7 +394,7 @@ def finiteAdeleNonintegralPlaces (a : RationalFiniteAdele) :
   (show Set.Finite
       {v : IsDedekindDomain.HeightOneSpectrum ℤ |
         a v ∉ v.adicCompletionIntegers ℚ} by
-    simpa only [Filter.eventually_cofinite] using a.2).toFinset
+    exact a.2).toFinset
 
 @[simp]
 theorem mem_finiteAdeleNonintegralPlaces_iff (a : RationalFiniteAdele)
@@ -537,10 +540,10 @@ theorem isOpen_integralFiniteAdeleSubring :
 adele ring. -/
 theorem isCompact_integralFiniteAdeleSubring :
     IsCompact (integralFiniteAdeleSubring : Set RationalFiniteAdele) := by
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       Algebra ℤ (v.adicCompletionIntegers ℚ) :=
     Ring.toIntAlgebra (v.adicCompletionIntegers ℚ)
-  letI (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
+  let (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
       CompactSpace (v.adicCompletionIntegers ℚ) :=
     (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).toHomeomorph.symm.compactSpace
   have hcompact : IsCompact (Set.univ : Set
@@ -617,7 +620,7 @@ finite-adelic general linear group. -/
 theorem isCompact_integralFiniteAdeleMatrixUnits :
     IsCompact (matrixUnitsOverSubring (n := n) integralFiniteAdeleSubring :
       Set (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ) := by
-  letI : T1Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
+  let : T1Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) :=
     inferInstanceAs (T1Space (Fin n → Fin n → RationalFiniteAdele))
   have hsubmonoid : IsCompact
       ((Subring.matrix (n := Fin n) integralFiniteAdeleSubring).toSubmonoid :
@@ -643,7 +646,7 @@ noncomputable def localIntegralMatrixUnitsFiniteAdeleGL
       (fun v ↦ (v.adicCompletionIntegers ℚ : Set (v.adicCompletion ℚ)))
       Filter.cofinite (fun v ↦ (U v).inv i j)
   refine ⟨A, B, ?_, ?_⟩
-  · ext i j v
+  · ext i j v : 2
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
         (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦ w.adicCompletion ℚ) v
@@ -666,7 +669,7 @@ noncomputable def localIntegralMatrixUnitsFiniteAdeleGL
     · subst j
       simpa [Matrix.one_apply] using hij
     · simpa [Matrix.one_apply, h] using hij
-  · ext i j v
+  · ext i j v : 2
     let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
       RestrictedProduct.evalRingHom
         (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦ w.adicCompletion ℚ) v
@@ -705,9 +708,7 @@ theorem localIntegralMatrixUnitsFiniteAdeleGL_map_eval
         (v.adicCompletionIntegers ℚ).subtype (U v) := by
   dsimp only
   apply Units.ext
-  ext i j
-  rw [Matrix.GeneralLinearGroup.map_apply,
-    Matrix.GeneralLinearGroup.map_apply]
+  ext i j : 1
   change
     (RestrictedProduct.structureMap
       (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦ w.adicCompletion ℚ)
@@ -733,7 +734,7 @@ theorem localIntegralMatrixUnitsFiniteAdeleGL_form_eq
       F'.map (algebraMap ℤ RationalFiniteAdele) := by
   dsimp only
   let Uf := localIntegralMatrixUnitsFiniteAdeleGL U
-  ext i j v
+  ext i j v : 2
   let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
     RestrictedProduct.evalRingHom
       (fun w : IsDedekindDomain.HeightOneSpectrum ℤ ↦ w.adicCompletion ℚ) v
@@ -751,8 +752,9 @@ theorem localIntegralMatrixUnitsFiniteAdeleGL_form_eq
   have hright :
       (F'.map (algebraMap ℤ RationalFiniteAdele)).map ev =
         F'.map (algebraMap ℤ (v.adicCompletion ℚ)) := by
-    ext a b
-    simp [ev]
+    ext a b : 1
+    simp only [Matrix.map_apply, eq_intCast]
+    exact map_intCast ev _
   have hlocal := hU v
   have hmatrix :
       (Uf.1ᵀ * F.map (algebraMap ℤ RationalFiniteAdele) * Uf.1).map ev =
@@ -800,7 +802,7 @@ theorem exists_heightOneLocalIntegralMatrixUnits_of_isSameGenus
   refine ⟨U, ?_⟩
   intro v
   let p := (Rat.HeightOneSpectrum.primesEquiv v : ℕ)
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).property⟩
   let A := Classical.choose (h.1 p)
   have hAunit : IsUnit A := (Classical.choose_spec (h.1 p)).1
@@ -1073,7 +1075,7 @@ theorem concreteIdentityArithmeticStabilizerToFormPreservingMatrix_injective
 theorem finite_concreteIdentityArithmeticStabilizerSubgroup
     (L : PositiveDefiniteIntegralLattice n) :
     Finite L.concreteIdentityArithmeticStabilizerSubgroup := by
-  letI : Fintype {U : Matrix (Fin n) (Fin n) ℤ //
+  let : Fintype {U : Matrix (Fin n) (Fin n) ℤ //
       U.transpose * L.pairingMatrix * U = L.pairingMatrix} :=
     (finite_form_preserving_matrices L).fintype
   exact Finite.of_injective
@@ -1338,7 +1340,7 @@ theorem concreteLocalRightStabilizerToScaledFormMatrix_injective
 theorem finite_concreteLocalRightStabilizerSubgroup
     (L : PositiveDefiniteIntegralLattice n) (g : L.ConcreteFiniteAdelicOrthogonalGroup) :
     Finite (L.concreteLocalRightStabilizerSubgroup g) := by
-  letI : Fintype {U : Matrix (Fin n) (Fin n) ℤ //
+  let : Fintype {U : Matrix (Fin n) (Fin n) ℤ //
       U.transpose * L.pairingMatrix * U =
         (L.concreteConjugationDenominator g ^ 2) • L.pairingMatrix} :=
     (finite_matrices_preserving_form_to_fixed_target L
@@ -1381,7 +1383,7 @@ theorem finite_concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer
     (g : L.ConcreteFiniteAdelicOrthogonalGroup) :
     Finite
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) := by
-  letI : Finite (L.concreteLocalRightStabilizerSubgroup g) :=
+  let : Finite (L.concreteLocalRightStabilizerSubgroup g) :=
     L.finite_concreteLocalRightStabilizerSubgroup g
   exact Finite.of_injective
     (fun h : L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g =>
@@ -1451,26 +1453,26 @@ We use its right uniformity, which is complete by local compactness. -/
 noncomputable instance concreteFiniteAdelicOrthogonalGroupPolishSpace
     (L : PositiveDefiniteIntegralLattice n) :
     PolishSpace L.ConcreteFiniteAdelicOrthogonalGroup := by
-  letI : UniformSpace L.ConcreteFiniteAdelicOrthogonalGroup :=
+  let : UniformSpace L.ConcreteFiniteAdelicOrthogonalGroup :=
     IsTopologicalGroup.rightUniformSpace _
-  letI : IsRightUniformGroup L.ConcreteFiniteAdelicOrthogonalGroup := ⟨rfl⟩
-  letI : FirstCountableTopology L.ConcreteFiniteAdelicOrthogonalGroup :=
+  let : IsRightUniformGroup L.ConcreteFiniteAdelicOrthogonalGroup := ⟨rfl⟩
+  let : FirstCountableTopology L.ConcreteFiniteAdelicOrthogonalGroup :=
     TopologicalSpace.SecondCountableTopology.to_firstCountableTopology _
-  letI : CompleteSpace L.ConcreteFiniteAdelicOrthogonalGroup :=
-    IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
-  haveI : (𝓤 L.ConcreteFiniteAdelicOrthogonalGroup).IsCountablyGenerated := by
+  let : CompleteSpace L.ConcreteFiniteAdelicOrthogonalGroup :=
+    IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace _
+  have : (𝓤 L.ConcreteFiniteAdelicOrthogonalGroup).IsCountablyGenerated := by
     rw [uniformity_eq_comap_nhds_one' L.ConcreteFiniteAdelicOrthogonalGroup]
     exact Filter.comap.isCountablyGenerated _ _
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
-  letI : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ :=
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
+  let : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele)ˣ :=
     Units.isEmbedding_embedProduct.t2Space
-  letI : T2Space L.ConcreteFiniteAdelicOrthogonalGroup :=
+  let : T2Space L.ConcreteFiniteAdelicOrthogonalGroup :=
     L.isClosed_finiteAdelicOrthogonalMatrixSubgroup
       |>.isClosedEmbedding_subtypeVal.isEmbedding.t2Space
-  letI : T1Space L.ConcreteFiniteAdelicOrthogonalGroup := T2Space.t1Space
-  letI : T0Space L.ConcreteFiniteAdelicOrthogonalGroup := T1Space.t0Space
-  letI : TopologicalSpace.IsCompletelyMetrizableSpace
+  let : T1Space L.ConcreteFiniteAdelicOrthogonalGroup := T2Space.t1Space
+  let : T0Space L.ConcreteFiniteAdelicOrthogonalGroup := T1Space.t0Space
+  let : TopologicalSpace.IsCompletelyMetrizableSpace
       L.ConcreteFiniteAdelicOrthogonalGroup :=
     TopologicalSpace.IsCompletelyMetrizableSpace.of_completeSpace_metrizable
   exact {}
@@ -1490,7 +1492,7 @@ space, is standard Borel. -/
 noncomputable instance concreteFiniteLocalLatticeStabilizerStandardBorelSpace
     (L : PositiveDefiniteIntegralLattice n) :
     StandardBorelSpace L.finiteLocalLatticeStabilizerSubgroup := by
-  letI : StandardBorelSpace L.ConcreteFiniteAdelicOrthogonalGroup :=
+  let : StandardBorelSpace L.ConcreteFiniteAdelicOrthogonalGroup :=
     L.concreteFiniteAdelicOrthogonalGroupStandardBorelSpace
   exact L.measurableSet_finiteLocalLatticeStabilizerSubgroup.standardBorel
 
@@ -1601,10 +1603,10 @@ theorem concreteLocalRightStabilizerEmbeddingRealSlice_measurableSet
     (L : PositiveDefiniteIntegralLattice n)
     (g : L.ConcreteFiniteAdelicOrthogonalGroup) :
     MeasurableSet (L.concreteLocalRightStabilizerEmbeddingRealSlice g) := by
-  letI : Finite
+  let : Finite
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     L.finite_concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g
-  letI : Fintype
+  let : Fintype
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     Fintype.ofFinite _
   exact finiteSubgroupEmbeddingRealSlice_measurableSet
@@ -1620,10 +1622,10 @@ theorem concreteLocalRightStabilizerEmbeddingRealSlice_isLeftCosetTransversal
     IsLeftCosetTransversal
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g)
       (L.concreteLocalRightStabilizerEmbeddingRealSlice g) := by
-  letI : Finite
+  let : Finite
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     L.finite_concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g
-  letI : Fintype
+  let : Fintype
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     Fintype.ofFinite _
   exact finiteSubgroupEmbeddingRealSlice_isLeftCosetTransversal
@@ -1639,13 +1641,13 @@ theorem concreteLocalRightStabilizerEmbeddingRealSlice_measure_eq_inv_natCard
       ENNReal.ofReal
         (1 / (Nat.card
           (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) : ℝ)) := by
-  letI : Finite
+  let : Finite
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     L.finite_concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g
-  letI : Fintype
+  let : Fintype
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     Fintype.ofFinite _
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       L.concreteFiniteLocalLatticeStabilizerHaarMeasure :=
     concreteFiniteLocalLatticeStabilizerHaarMeasure_isMulLeftInvariant L
   have hμ_univ :
@@ -1795,7 +1797,7 @@ theorem isOpen_rationalOrthogonal_doubleCoset
         (gamma : L.ConcreteFiniteAdelicOrthogonalGroup)) _ hslice
   convert hsat using 1
   ext y
-  simp only [leftSubgroupSaturation, rightTranslateSliceSet, Set.mem_setOf_eq,
+  simp only [leftSubgroupSaturation, rightTranslateSliceSet, Set.mem_ofPred_eq,
     Set.mem_univ, true_and]
   constructor
   · rintro ⟨gamma, h, rfl⟩
@@ -1916,7 +1918,7 @@ theorem concreteRationalDoubleCosetPieceQuotientMeasure_map_eq_restrict
       L.concreteRationalLeftQuotientToDoubleCoset X = C)
     rfl (L.measurableSet_concreteRationalDoubleCosetPiece C)
   simpa [concreteRationalDoubleCosetPieceQuotientMeasure,
-    leftRightDoubleCosetPieceSet, subtype_val_range] using hmap
+    leftRightDoubleCosetPieceSet, subtype_val_range] using! hmap
 
 /-- The total selected-fiber mass is the rational quotient measure of the
 corresponding double-coset fiber. -/
@@ -1934,7 +1936,7 @@ theorem concreteRationalDoubleCosetPieceQuotientMeasure_univ
       L.concreteRationalLeftQuotientToDoubleCoset X = C)
     rfl (L.measurableSet_concreteRationalDoubleCosetPiece C)
   simpa [concreteRationalDoubleCosetPieceQuotientMeasure,
-    leftRightDoubleCosetPieceSet, subtype_val_range] using hrange.symm
+    leftRightDoubleCosetPieceSet, subtype_val_range] using! hrange.symm
 
 /-! ## Concrete rational quotient real volumes -/
 
@@ -2011,7 +2013,7 @@ theorem concreteFiniteAdelicQuotientVolume_eq_doubleCosetPieceQuotientVolumeSum
         (@Finset.univ L.ConcreteRationalDoubleCosetSet inst)
         (fun C =>
           L.concreteDoubleCosetPieceQuotientVolume F (Quot.out C)) := by
-  letI : Fintype L.ConcreteRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteRationalDoubleCosetSet := inst
   exact leftRightDoubleCosetPieceSet_measure_univ_toReal_eq_sum
     L.rationalOrthogonalDiagonalSubgroup
     L.finiteLocalLatticeStabilizerSubgroup
@@ -2050,14 +2052,13 @@ theorem concreteLocalRightStabilizer_conjugates
   rw [hq]
   simp [mul_assoc]
 
-set_option synthInstance.maxHeartbeats 100000 in
 theorem concreteFiniteTransversalFundamentalDomain_isFundamentalDomain
     (L : PositiveDefiniteIntegralLattice n)
     (inst : Fintype L.ConcreteRationalDoubleCosetSet) :
     IsFundamentalDomain L.rationalOrthogonalDiagonalSubgroup
       L.concreteFiniteTransversalFundamentalDomain
       L.concreteFiniteAdelicOrthogonalHaarMeasure := by
-  letI : Fintype L.ConcreteRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteRationalDoubleCosetSet := inst
   let slice : L.ConcreteRationalDoubleCosetSet →
       Set L.finiteLocalLatticeStabilizerSubgroup := fun C =>
     L.concreteLocalRightStabilizerEmbeddingRealSlice (Quot.out C)
@@ -2139,7 +2140,7 @@ theorem concreteFiniteTransversalFundamentalDomain_measure_eq_sum
           (1 / (Nat.card
             (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer
               (Quot.out C)) : ℝ))) := by
-  letI : Fintype L.ConcreteRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteRationalDoubleCosetSet := inst
   let slice : L.ConcreteRationalDoubleCosetSet →
       Set L.finiteLocalLatticeStabilizerSubgroup := fun C =>
     L.concreteLocalRightStabilizerEmbeddingRealSlice (Quot.out C)
@@ -2194,7 +2195,7 @@ theorem concreteFiniteTransversalFundamentalDomain_volume_eq_sum
           1 / (Nat.card
             (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer
               (Quot.out C)) : ℝ)) := by
-  letI : Fintype L.ConcreteRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteRationalDoubleCosetSet := inst
   let v : L.ConcreteRationalDoubleCosetSet → ℝ := fun C =>
     1 / (Nat.card
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer
@@ -2334,7 +2335,7 @@ theorem finite_concreteRationalElementsSendingRightTranslate
           (gamma : L.ConcreteFiniteAdelicOrthogonalGroup) * g *
               (h₀ : L.ConcreteFiniteAdelicOrthogonalGroup) =
             g * (h : L.ConcreteFiniteAdelicOrthogonalGroup) } := by
-  letI : Finite
+  let : Finite
       (L.concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     L.finite_concreteLocalRightStabilizerInFiniteLocalLatticeStabilizer g
   exact Finite.of_equiv
@@ -2369,7 +2370,7 @@ theorem concreteDoubleCosetPieceTranslatedSlicePeriodize_eq_representativeSlice_
         ((rightOrbitToLeftRightDoubleCosetPiece
           L.rationalOrthogonalDiagonalSubgroup
           L.finiteLocalLatticeStabilizerSubgroup C) ⁻¹' B) := by
-  simpa [concreteDoubleCosetPieceTranslatedSlicePeriodize] using
+  exact
     leftSetPeriodize_rightTranslateSliceSet_orbitPreimage_eq_representativeCore
       L.rationalOrthogonalDiagonalSubgroup
       L.finiteLocalLatticeStabilizerSubgroup C B
@@ -2403,7 +2404,6 @@ theorem concreteDoubleCosetPieceTranslatedSlicePeriodize_ae_eq_representativeSli
       (L.concreteDoubleCosetPieceTranslatedSlicePeriodize_eq_representativeSlice_orbitPreimage
         C B) X
 
-set_option synthInstance.maxHeartbeats 100000 in
 /-- On orbit-map preimages, the concrete translated-slice periodization
 integrates over the selected quotient piece to the normalized subgroup Haar
 measure of the preimage. -/
@@ -2424,20 +2424,20 @@ theorem concreteDoubleCosetPieceTranslatedSlicePeriodize_lintegral_eq_orbitPreim
         ((rightOrbitToLeftRightDoubleCosetPiece
           L.rationalOrthogonalDiagonalSubgroup
           L.finiteLocalLatticeStabilizerSubgroup C) ⁻¹' B) := by
-  letI : Fintype L.ConcreteRationalDoubleCosetSet := inst
-  letI : MulAction L.ConcreteFiniteAdelicOrthogonalGroup
+  let : Fintype L.ConcreteRationalDoubleCosetSet := inst
+  let : MulAction L.ConcreteFiniteAdelicOrthogonalGroup
       L.ConcreteFiniteAdelicOrthogonalGroup :=
     Monoid.toMulAction L.ConcreteFiniteAdelicOrthogonalGroup
-  letI : MulAction L.rationalOrthogonalDiagonalSubgroup
+  let : MulAction L.rationalOrthogonalDiagonalSubgroup
       L.ConcreteFiniteAdelicOrthogonalGroup :=
-    Subgroup.instMulAction
-  letI : MeasurableConstSMul L.rationalOrthogonalDiagonalSubgroup
+    inferInstance
+  let : MeasurableConstSMul L.rationalOrthogonalDiagonalSubgroup
       L.ConcreteFiniteAdelicOrthogonalGroup :=
     ⟨fun c => by
       change Measurable (fun x : L.ConcreteFiniteAdelicOrthogonalGroup =>
         (c : L.ConcreteFiniteAdelicOrthogonalGroup) * x)
       exact measurable_const_mul _⟩
-  letI : SMulInvariantMeasure L.rationalOrthogonalDiagonalSubgroup
+  let : SMulInvariantMeasure L.rationalOrthogonalDiagonalSubgroup
       L.ConcreteFiniteAdelicOrthogonalGroup
       L.concreteFiniteAdelicOrthogonalHaarMeasure := by
     constructor
@@ -2448,7 +2448,8 @@ theorem concreteDoubleCosetPieceTranslatedSlicePeriodize_lintegral_eq_orbitPreim
       L.concreteFiniteAdelicOrthogonalHaarMeasure s
     exact Measure.measure_preimage_of_map_eq_self
       (map_mul_left_eq_self L.concreteFiniteAdelicOrthogonalHaarMeasure
-        (c : L.ConcreteFiniteAdelicOrthogonalGroup)) hs.nullMeasurableSet
+        (c : L.ConcreteFiniteAdelicOrthogonalGroup))
+      (measurable_const_mul _).aemeasurable hs.nullMeasurableSet
   let orbit := rightOrbitToLeftRightDoubleCosetPiece
     L.rationalOrthogonalDiagonalSubgroup
     L.finiteLocalLatticeStabilizerSubgroup C
@@ -2491,12 +2492,14 @@ theorem concreteDoubleCosetPieceTranslatedSlicePeriodize_lintegral_eq_orbitPreim
         L.concreteFiniteAdelicOrthogonalHaarMeasure
           (rightTranslateSliceSet L.finiteLocalLatticeStabilizerSubgroup
             (Quot.out C) A) := by
-    simpa [concreteRationalLeftQuotientMeasure, Quot.out_eq C] using
+    have h :=
       (lintegral_indicator_leftSetPeriodize_rightTranslateSliceSet_eq_of_map_restrict_fundamentalDomain_countable
         L.concreteRationalLeftQuotientMeasurableSpace_eq_map hSmeas hstrict)
+    rw [Quot.out_eq C] at h
+    exact h
   have hpiece_embedding : MeasurableEmbedding
       (fun X : L.ConcreteRationalDoubleCosetQuotientPiece C => X.1) := by
-    simpa [leftRightDoubleCosetPieceSet] using
+    exact
       (MeasurableEmbedding.subtype_coe
         (L.measurableSet_concreteRationalDoubleCosetPiece C))
   have hpiece :
@@ -3451,8 +3454,8 @@ theorem concreteAttachedLocalComparisonMatrix_map_subtype_eq
         fun i j => (g.1⁻¹).1 i j v) *
         (L.concreteAttachedRationalLatticeBasisMatrixRat g).map
           (algebraMap ℚ (v.adicCompletion ℚ)) := by
-  ext i j
-  simp only [Matrix.map_apply, Matrix.mul_apply]
+  ext i j : 1
+  simp only [Matrix.map_apply]
   change (L.concreteAttachedLocalComparisonMatrix g v i j :
     v.adicCompletion ℚ) = _
   rw [L.concreteAttachedLocalComparisonMatrix_apply_coe]
@@ -3468,7 +3471,7 @@ theorem concreteAttachedLocalComparisonMatrix_map_subtype_eq
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro k _hk
-  simp only [map_mul, ev]
+  simp only [ev]
   change (g.1⁻¹).1 i k v *
       algebraMap ℚ (v.adicCompletion ℚ)
         ((L.concreteAttachedRationalLatticeBasis g j).1 k) = _
@@ -3502,7 +3505,7 @@ theorem concreteAttachedLocalComparisonMatrix_form_eq
   have hU :
       (L.concreteAttachedLocalComparisonMatrix g v).map
           (v.adicCompletionIntegers ℚ).subtype = Ginv * P := by
-    simpa [Ginv, P, ev] using
+    exact
       L.concreteAttachedLocalComparisonMatrix_map_subtype_eq g v
   have hFmap : L.finiteAdelicFormMatrix.map ev = F := by
     ext i j
@@ -3587,7 +3590,7 @@ private theorem concreteAttachedLocalComparisonMatrix_nonunit_kernel
     ∃ z : Fin n → ZMod p, z ≠ 0 ∧ B.mulVec z = 0 := by
   dsimp only
   let p := (Rat.HeightOneSpectrum.primesEquiv v : ℕ)
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).property⟩
   let e := Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v
   let U := L.concreteAttachedLocalComparisonMatrix g v
@@ -3629,7 +3632,7 @@ private theorem concreteAttachedLocalComparisonMatrix_nonunit_integerKernel
           (p : ℤ_[p]) * y := by
   dsimp only
   let p := (Rat.HeightOneSpectrum.primesEquiv v : ℕ)
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).property⟩
   let e := Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v
   let U := L.concreteAttachedLocalComparisonMatrix g v
@@ -3639,11 +3642,11 @@ private theorem concreteAttachedLocalComparisonMatrix_nonunit_integerKernel
     L.concreteAttachedLocalComparisonMatrix_nonunit_kernel g v hU
   let c : Fin n → ℤ := fun i => (z i).val
   have hc_mod (i : Fin n) : (c i : ZMod p) = z i := by
-    simpa [c] using ZMod.natCast_zmod_val (z i)
+    simp [c]
   have hc_not : ∃ i, ¬ (p : ℤ) ∣ c i := by
     have hz_some : ∃ i, z i ≠ 0 := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hz_ne (funext h)
     obtain ⟨i, hi⟩ := hz_some
     refine ⟨i, ?_⟩
@@ -3684,15 +3687,21 @@ private theorem inv_mulVec_attachedBasisMatrix_apply
       ((L.concreteAttachedLocalComparisonMatrix g w).map
           (w.adicCompletionIntegers ℚ).subtype).mulVec
         (fun j => algebraMap ℚ (w.adicCompletion ℚ) (a j)) i := by
-  rw [← rationalMatrix_map_mulVec_rationalVectorFiniteAdele]
-  rw [Matrix.mulVec_mulVec]
-  rw [L.concreteAttachedLocalComparisonMatrix_map_subtype_eq]
-  rw [← Matrix.mulVec_mulVec]
-  simp only [Matrix.mulVec, Matrix.mul_apply, dotProduct,
-    rationalVectorFiniteAdele]
   let ev : RationalFiniteAdele →+* w.adicCompletion ℚ :=
     RestrictedProduct.evalRingHom
       (fun u : IsDedekindDomain.HeightOneSpectrum ℤ => u.adicCompletion ℚ) w
+  have hU : (L.concreteAttachedLocalComparisonMatrix g w).map
+        (w.adicCompletionIntegers ℚ).subtype =
+      (g.1⁻¹).1.map ev *
+        (L.concreteAttachedRationalLatticeBasisMatrixRat g).map
+          (algebraMap ℚ (w.adicCompletion ℚ)) :=
+    L.concreteAttachedLocalComparisonMatrix_map_subtype_eq g w
+  rw [← rationalMatrix_map_mulVec_rationalVectorFiniteAdele]
+  rw [Matrix.mulVec_mulVec]
+  rw [hU]
+  rw [← Matrix.mulVec_mulVec]
+  simp only [Matrix.mulVec, Matrix.mul_apply, dotProduct,
+    rationalVectorFiniteAdele, Matrix.map_apply]
   change ev (∑ x, (g.1⁻¹).1 i x *
       ∑ y, algebraMap ℚ RationalFiniteAdele
         (L.concreteAttachedRationalLatticeBasisMatrixRat g x y) *
@@ -3704,9 +3713,8 @@ private theorem inv_mulVec_attachedBasisMatrix_apply
   have hev (z : ℚ) :
       ev (algebraMap ℚ RationalFiniteAdele z) =
         algebraMap ℚ (w.adicCompletion ℚ) z := rfl
-  simp only [hev, Matrix.map_apply]
+  simp only [hev]
   rw [Finset.sum_comm]
-  rfl
 
 private theorem inv_heightOnePrime_mem_adicCompletionIntegers
     (v w : IsDedekindDomain.HeightOneSpectrum ℤ) (hvw : w ≠ v) :
@@ -3749,7 +3757,7 @@ private theorem concreteAttachedLocalComparisonMatrix_nonunit_dividedBasis_mem
         L.concreteAttachedRationalLatticeSubmodule g := by
   dsimp only
   let p := (Rat.HeightOneSpectrum.primesEquiv v : ℕ)
-  letI : Fact (Nat.Prime p) :=
+  let : Fact (Nat.Prime p) :=
     ⟨(Rat.HeightOneSpectrum.primesEquiv v).property⟩
   obtain ⟨c, hc_not, hc_div⟩ :=
     L.concreteAttachedLocalComparisonMatrix_nonunit_integerKernel g v hU
@@ -3793,7 +3801,7 @@ private theorem concreteAttachedLocalComparisonMatrix_nonunit_dividedBasis_mem
         Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
             (uw : v.adicCompletion ℚ) =
           (p : ℚ_[p]) * (y : ℚ_[p]) := by
-      simpa [uw, Uw] using congrArg (fun z : ℤ_[p] => (z : ℚ_[p])) hy
+      exact congrArg (fun z : ℤ_[p] => (z : ℚ_[p])) hy
     change Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
       (algebraMap ℚ (v.adicCompletion ℚ) ((p : ℚ)⁻¹) *
         (uw : v.adicCompletion ℚ)) ∈ PadicInt.subring p
@@ -3875,7 +3883,7 @@ theorem concreteAttachedLocalComparisonMatrix_form_eq_integral
       (algebraMap ℤ (v.adicCompletionIntegers ℚ))
     U.transpose * F * U = Fg := by
   dsimp only
-  ext i j
+  ext i j : 2
   have h := congr_fun (congr_fun
     (L.concreteAttachedLocalComparisonMatrix_form_eq g v) i) j
   simpa [Matrix.mul_apply] using h
@@ -3893,7 +3901,7 @@ theorem concreteAttachedIntegralLattice_isSameGenus
     let v : IsDedekindDomain.HeightOneSpectrum ℤ :=
       Rat.HeightOneSpectrum.primesEquiv.symm q
     let pv := (Rat.HeightOneSpectrum.primesEquiv v : ℕ)
-    letI : Fact (Nat.Prime pv) :=
+    let : Fact (Nat.Prime pv) :=
       ⟨(Rat.HeightOneSpectrum.primesEquiv v).property⟩
     let e : v.adicCompletionIntegers ℚ ≃+* ℤ_[pv] := by
       letI : Algebra ℤ (v.adicCompletionIntegers ℚ) :=
@@ -3910,7 +3918,6 @@ theorem concreteAttachedIntegralLattice_isSameGenus
         exact hunit.map er.mapMatrix
       · have hv := L.concreteAttachedLocalComparisonMatrix_form_eq_integral g v
         have hmap := congrArg (fun M => M.map er) hv
-        dsimp only at hmap
         rw [Matrix.map_mul, Matrix.map_mul, Matrix.transpose_map] at hmap
         have hmap_int (A : Matrix (Fin n) (Fin n) ℤ) :
             (A.map (algebraMap ℤ (v.adicCompletionIntegers ℚ))).map er =
@@ -3923,7 +3930,16 @@ theorem concreteAttachedIntegralLattice_isSameGenus
         rw [← hmap_int L.pairingMatrix,
           ← hmap_int (L.concreteAttachedIntegralLattice g).pairingMatrix]
         simpa [U, Uv] using hmap
-    simpa [pv, v, q] using hlocal
+    have hpv : pv = p := by
+      change ((Rat.HeightOneSpectrum.primesEquiv
+        (Rat.HeightOneSpectrum.primesEquiv.symm q) : Nat.Primes) : ℕ) = p
+      rw [Equiv.apply_symm_apply]
+    have key : ∀ (r : ℕ) [Fact (Nat.Prime r)], r = p →
+        (L.concreteAttachedIntegralLattice g).IsLocallyIsometricAt L r →
+          (L.concreteAttachedIntegralLattice g).IsLocallyIsometricAt L p := by
+      rintro r _ rfl h
+      exact h
+    exact key pv hpv hlocal
   · let Pℚ := L.concreteAttachedRationalLatticeBasisMatrixRat g
     let Pℝ : Matrix (Fin n) (Fin n) ℝ := Pℚ.map (Rat.castHom ℝ)
     have hdetℚ : Pℚ.det ≠ 0 := by
@@ -4035,14 +4051,14 @@ theorem exists_concreteAttachedIntegralLattice_representativeOfRationalCompariso
     simp [Matrix.mulVec, dotProduct, Pi.basisFun_apply, Pi.single_apply]
   let T : Matrix (Fin n) (Fin n) ℤ := bP.toMatrix b
   have hTunit : IsUnit T := by
-    letI : Invertible T := bP.invertibleToMatrix b
+    let : Invertible T := bP.invertibleToMatrix b
     exact isUnit_of_invertible T
   let Tq := T.map (Int.castRingHom ℚ)
   let B := L.concreteAttachedRationalLatticeBasisMatrixRat g
   have hchange : P.1 * Tq = B := by
     ext i j
     have hsum : (∑ k, T k j • (bP k : S)) = b j := by
-      simpa [T, Module.Basis.toMatrix_apply] using bP.sum_repr (b j)
+      simp [T, Module.Basis.toMatrix_apply]
     calc
       (P.1 * Tq) i j = ∑ k, P.1 i k * (T k j : ℚ) := by
         rw [Matrix.mul_apply]
@@ -4199,7 +4215,7 @@ theorem exists_concreteAttachedIntegralLattice_rational_mul_stabilizer_basisChan
     rfl
   let T : Matrix (Fin n) (Fin n) ℤ := bq.toMatrix b'
   have hTunit : IsUnit T := by
-    letI : Invertible T := bq.invertibleToMatrix b'
+    let : Invertible T := bq.invertibleToMatrix b'
     exact isUnit_of_invertible T
   let Tq := T.map (Int.castRingHom ℚ)
   let B := L.concreteAttachedRationalLatticeBasisMatrixRat g
@@ -4213,7 +4229,7 @@ theorem exists_concreteAttachedIntegralLattice_rational_mul_stabilizer_basisChan
   have hchange : q.1.1 * B * Tq = B' := by
     ext i j
     have hsum : (∑ k, T k j • (bq k : S')) = b' j := by
-      simpa [T, Module.Basis.toMatrix_apply] using bq.sum_repr (b' j)
+      simp [T, Module.Basis.toMatrix_apply]
     calc
       (q.1.1 * B * Tq) i j =
           ∑ k, (q.1.1 * B) i k * (T k j : ℚ) := by
@@ -4455,7 +4471,7 @@ theorem exists_rationalOrthogonal_of_attached_isometryMatrix
     change (P' * Uq * P⁻¹) * P = P' * Uq
     rw [Matrix.mul_assoc, Matrix.nonsing_inv_mul P
       ((Matrix.isUnit_iff_isUnit_det P).mp hP), Matrix.mul_one]
-  simpa [q, qGL] using hQP
+  exact hQP
 
 /-- A global integral isometry between two attached Gram matrices determines
 a rational orthogonal change of ambient coordinates carrying the chosen basis
@@ -4520,16 +4536,13 @@ theorem concreteAttachedBasisComparisonGL_map_eval
       Matrix.GeneralLinearGroup.map
         (v.adicCompletionIntegers ℚ).subtype
           (L.concreteAttachedLocalComparisonMatrix_isUnit g v).unit := by
-  dsimp only
+  intro ev
   apply Units.ext
-  ext i j
+  ext i j : 1
   rw [Matrix.GeneralLinearGroup.map_apply,
     Matrix.GeneralLinearGroup.map_apply]
   rw [IsUnit.unit_spec]
   simp only [concreteAttachedBasisComparisonGL, Units.val_mul]
-  let ev : RationalFiniteAdele →+* v.adicCompletion ℚ :=
-    RestrictedProduct.evalRingHom
-      (fun w : IsDedekindDomain.HeightOneSpectrum ℤ => w.adicCompletion ℚ) v
   calc
     ev (((g.1⁻¹).1 *
         (Matrix.GeneralLinearGroup.map
@@ -4538,12 +4551,12 @@ theorem concreteAttachedBasisComparisonGL_map_eval
         (((g.1⁻¹).1.map ev) *
           (L.concreteAttachedRationalLatticeBasisMatrixRat g).map
             (algebraMap ℚ (v.adicCompletion ℚ))) i j := by
-      simp [Matrix.mul_apply, ev]
+      rw [Matrix.mul_apply, Matrix.mul_apply, map_sum]; rfl
     _ = (v.adicCompletionIntegers ℚ).subtype
         (L.concreteAttachedLocalComparisonMatrix g v i j) := by
       have h := congr_fun (congr_fun
         (L.concreteAttachedLocalComparisonMatrix_map_subtype_eq g v) i) j
-      simpa [ev, Matrix.map_apply] using h.symm
+      exact h.symm
 
 /-- Both the attached-basis comparison and its inverse are everywhere
 integral finite-adelic matrices. -/
@@ -4585,7 +4598,7 @@ theorem concreteAttachedBasisComparisonGL_mem_matrixUnitsOverSubring
         ev (((L.concreteAttachedBasisComparisonGL g)⁻¹).1 i j) =
           (v.adicCompletionIntegers ℚ).subtype
             ((((L.concreteAttachedLocalComparisonMatrix_isUnit g v).unit)⁻¹).1 i j) := by
-      simpa only [map_inv, Matrix.GeneralLinearGroup.map_apply] using hentry
+      exact hentry
     rw [hentry']
     exact
       (((L.concreteAttachedLocalComparisonMatrix_isUnit g v).unit)⁻¹.1 i j).property
@@ -4850,7 +4863,7 @@ theorem concreteRationalArithmeticStabilizerActionMatrix_isUnit
   let b := L.concreteAttachedRationalLatticeBasis g
   let bq := b.map (L.concreteRationalArithmeticStabilizerLinearEquiv g q)
   let T := b.toMatrix bq
-  letI : Invertible T := b.invertibleToMatrix bq
+  let : Invertible T := b.invertibleToMatrix bq
   exact isUnit_of_invertible T
 
 theorem concreteRationalArithmeticStabilizer_basis_mul_actionMatrix
@@ -4880,7 +4893,7 @@ theorem concreteRationalArithmeticStabilizer_basis_mul_actionMatrix
   change B * Tq = q.1.1.1 * B
   ext i j
   have hsum : (∑ k, T k j • (b k : S)) = bq j := by
-    simpa [T, Module.Basis.toMatrix_apply] using b.sum_repr (bq j)
+    simp [T, Module.Basis.toMatrix_apply]
   calc
     (B * Tq) i j = ∑ k, B i k * (T k j : ℚ) := by
       rw [Matrix.mul_apply]
@@ -5076,7 +5089,7 @@ theorem concreteRationalArithmeticStabilizerToIsometryGroup_surjective
       _ = Uq := by
         rw [← Matrix.mul_assoc, Matrix.nonsing_inv_mul B hBdetUnit,
           Matrix.one_mul]
-  simpa [Tq, Uq, T] using hTU
+  exact hTU
 
 /-- The rational arithmetic stabilizer is equivalent to the isometry group of
 the attached integral lattice. -/
@@ -5566,7 +5579,7 @@ theorem doubleCosetQuotientPiece_range_measure_univ_eq_sum
     μ Set.univ =
       ∑ C : Gf.doubleCosetSet,
         μ (Set.range (fun X : Gf.doubleCosetQuotientPiece C => X.1)) := by
-  letI : MeasurableSpace Gf.rationalLeftCosetSet := mX
+  let : MeasurableSpace Gf.rationalLeftCosetSet := mX
   exact
     measure_univ_eq_sum_of_fintype_iUnion_disjoint μ
       (fun C : Gf.doubleCosetSet =>
@@ -5754,6 +5767,7 @@ theorem finiteAdelicQuotientVolume_eq_doubleCosetPieceQuotientVolumeSum_of_ambie
 
 /-- The finite type structure on the abstract double-coset set induced by an
 adelic genus parametrization. -/
+@[instance_reducible]
 noncomputable def doubleCosetFintype {L : PositiveDefiniteIntegralLattice n}
     (Gf : FiniteAdelicOrthogonalGroup.{u} L)
     (param : L.genus ≃ Gf.doubleCosetSet) :
@@ -5834,7 +5848,7 @@ theorem finiteTransversalFundamentalDomain_measure_eq_sum_subgroupHaar
     μG (Gf.finiteTransversalFundamentalDomain slice) =
       ∑ C : Gf.doubleCosetSet,
         Gf.finiteLocalLatticeStabilizerHaarMeasure (slice C) := by
-  letI : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
+  let : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
     Gf.finiteLocalLatticeStabilizerMeasurableSpace
   exact
     finiteRightTransversalFundamentalDomain_measure_eq_sum_subgroupHaar
@@ -5884,7 +5898,7 @@ theorem finiteTransversalFundamentalDomain_isFundamentalDomain_of_cover_unique_w
       gamma₁ = gamma₂) :
     IsFundamentalDomain Gf.rationalOrthogonal
       (Gf.finiteTransversalFundamentalDomain slice) μG := by
-  letI : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
+  let : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
     Gf.finiteLocalLatticeStabilizerMeasurableSpace
   exact
     finiteRightTransversalFundamentalDomain_isFundamentalDomain_of_cover_unique_witness
@@ -6128,6 +6142,7 @@ def localRightStabilizerInFiniteLocalLatticeStabilizer {L : PositiveDefiniteInte
 
 /-- The ordinary finite selected local stabilizer gives the `Fintype` instance
 needed by finite-subgroup selector constructions for a fixed adelic point. -/
+@[instance_reducible]
 noncomputable def localRightStabilizerInFiniteLocalLatticeStabilizerFintype
     {L : PositiveDefiniteIntegralLattice n} (Gf : FiniteAdelicOrthogonalGroup.{u} L)
     (g : Gf.carrier)
@@ -6138,6 +6153,7 @@ noncomputable def localRightStabilizerInFiniteLocalLatticeStabilizerFintype
 
 /-- The ordinary finite selected local-stabilizer family supplies the
 `Fintype` family needed by finite-subgroup selector constructions. -/
+@[instance_reducible]
 noncomputable def localRightStabilizerInFiniteLocalLatticeStabilizerFintypeFamily
     {L : PositiveDefiniteIntegralLattice n} (Gf : FiniteAdelicOrthogonalGroup.{u} L)
     (hfinite : ∀ C : Gf.doubleCosetSet,
@@ -6343,7 +6359,7 @@ theorem localRightStabilizerTransversalSlice_measurableSet_of_countable
     @MeasurableSet Gf.finiteLocalLatticeStabilizer
       Gf.finiteLocalLatticeStabilizerMeasurableSpace
       (Gf.localRightStabilizerTransversalSlice g) := by
-  letI : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
+  let : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
     Gf.finiteLocalLatticeStabilizerMeasurableSpace
   exact
     leftCosetRepresentativeSlice_measurableSet_of_countable
@@ -6384,13 +6400,13 @@ theorem localRightStabilizerTransversalSlice_measure_eq_inv_natCard_of_normalize
         (1 /
           (Nat.card (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :
             ℝ)) := by
-  letI : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
+  let : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
     Gf.finiteLocalLatticeStabilizerMeasurableSpace
-  letI : MeasurableMul Gf.finiteLocalLatticeStabilizer := hmul
-  letI :
+  let : MeasurableMul Gf.finiteLocalLatticeStabilizer := hmul
+  let :
       Measure.IsMulLeftInvariant Gf.finiteLocalLatticeStabilizerHaarMeasure :=
     hleft
-  letI : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
+  let : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     Gf.localRightStabilizerInFiniteLocalLatticeStabilizerFintype g
   simpa [FiniteAdelicOrthogonalGroup.localRightStabilizerTransversalSlice] using
     leftCosetRepresentativeSlice_measure_eq_inv_natCard
@@ -6427,10 +6443,10 @@ theorem localRightStabilizerEmbeddingRealSlice_measurableSet
     @MeasurableSet Gf.finiteLocalLatticeStabilizer
       Gf.finiteLocalLatticeStabilizerMeasurableSpace
       (Gf.localRightStabilizerEmbeddingRealSlice g) := by
-  letI : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
+  let : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
     Gf.finiteLocalLatticeStabilizerMeasurableSpace
-  letI : MeasurableMul Gf.finiteLocalLatticeStabilizer := hmul
-  letI : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
+  let : MeasurableMul Gf.finiteLocalLatticeStabilizer := hmul
+  let : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     Gf.localRightStabilizerInFiniteLocalLatticeStabilizerFintype g
   simpa [FiniteAdelicOrthogonalGroup.localRightStabilizerEmbeddingRealSlice] using
     finiteSubgroupEmbeddingRealSlice_measurableSet
@@ -6449,9 +6465,9 @@ theorem localRightStabilizerEmbeddingRealSlice_isLeftCosetTransversal
     IsLeftCosetTransversal
       (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g)
       (Gf.localRightStabilizerEmbeddingRealSlice g) := by
-  letI : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
+  let : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
     Gf.finiteLocalLatticeStabilizerMeasurableSpace
-  letI : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
+  let : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     Gf.localRightStabilizerInFiniteLocalLatticeStabilizerFintype g
   simpa [FiniteAdelicOrthogonalGroup.localRightStabilizerEmbeddingRealSlice] using
     finiteSubgroupEmbeddingRealSlice_isLeftCosetTransversal
@@ -6503,13 +6519,13 @@ theorem localRightStabilizerEmbeddingRealSlice_measure_eq_inv_natCard_of_normali
         (1 /
           (Nat.card (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :
             ℝ)) := by
-  letI : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
+  let : MeasurableSpace Gf.finiteLocalLatticeStabilizer :=
     Gf.finiteLocalLatticeStabilizerMeasurableSpace
-  letI : MeasurableMul Gf.finiteLocalLatticeStabilizer := hmul
-  letI :
+  let : MeasurableMul Gf.finiteLocalLatticeStabilizer := hmul
+  let :
       Measure.IsMulLeftInvariant Gf.finiteLocalLatticeStabilizerHaarMeasure :=
     hleft
-  letI : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
+  let : Fintype (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) :=
     Gf.localRightStabilizerInFiniteLocalLatticeStabilizerFintype g
   simpa [FiniteAdelicOrthogonalGroup.localRightStabilizerEmbeddingRealSlice] using
     finiteSubgroupEmbeddingRealSlice_measure_eq_inv_natCard
@@ -6537,7 +6553,7 @@ theorem localRightStabilizerEmbeddingRealSlice_measurableSet_representatives
         (Gf.localRightStabilizerEmbeddingRealSlice
           (Gf.doubleCosetRepresentative C)) := by
   intro C
-  haveI : Finite
+  have : Finite
       (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer
         (Gf.doubleCosetRepresentative C)) := hfinite C
   exact
@@ -6569,7 +6585,7 @@ theorem localRightStabilizerEmbeddingRealSlice_measurableSet_and_isLeftCosetTran
           (Gf.localRightStabilizerEmbeddingRealSlice
             (Gf.doubleCosetRepresentative C)) := by
   intro C
-  haveI : Finite
+  have : Finite
       (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer
         (Gf.doubleCosetRepresentative C)) := hfinite C
   exact
@@ -6607,7 +6623,7 @@ theorem localRightStabilizerEmbeddingRealSlice_measure_eq_inv_natCard_representa
               (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer
                 (Gf.doubleCosetRepresentative C)) : ℝ)) := by
   intro C
-  haveI : Finite
+  have : Finite
       (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer
         (Gf.doubleCosetRepresentative C)) := hfinite C
   exact
@@ -6858,7 +6874,7 @@ theorem localRightStabilizerTransversalSlice_measurableSet_of_countable_represen
         (Gf.localRightStabilizerTransversalSlice
           (Gf.doubleCosetRepresentative C)) := by
   intro C
-  haveI :
+  have :
       Countable
         (leftCosetSet
           (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer
@@ -7006,7 +7022,7 @@ theorem finiteTransversalFundamentalDomain_isFundamentalDomain_of_countable_loca
         (fun C : Gf.doubleCosetSet =>
           Gf.localRightStabilizerTransversalSlice
             (Gf.doubleCosetRepresentative C))) μG := by
-  letI : @MeasurableSingletonClass Gf.finiteLocalLatticeStabilizer
+  let : @MeasurableSingletonClass Gf.finiteLocalLatticeStabilizer
       Gf.finiteLocalLatticeStabilizerMeasurableSpace :=
     @subgroup_measurableSingletonClass_of_comap
       Gf.carrier _ mG inferInstance Gf.finiteLocalLatticeStabilizer
@@ -7129,7 +7145,7 @@ theorem localRightStabilizerInFiniteLocalLatticeStabilizer_nat_card_pos_of_finit
     (g : Gf.carrier)
     [Finite (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g)] :
     0 < Nat.card (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) := by
-  haveI : Nonempty (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) := ⟨1⟩
+  have : Nonempty (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer g) := ⟨1⟩
   exact Nat.card_pos
 
 /-- The canonical measurable structure on a selected double-coset piece
@@ -7139,6 +7155,7 @@ This is the direct selected-piece analogue of the quotient-map-induced
 measurable structure on `(H_f ∩ g⁻¹Γg) \ H_f`: if a concrete Weil quotient
 presentation chooses this measurable structure, measurability of the orbit map
 is automatic and need not be supplied separately. -/
+@[instance_reducible]
 def doubleCosetQuotientPieceOrbitMeasurableSpace {L : PositiveDefiniteIntegralLattice n}
     (Gf : FiniteAdelicOrthogonalGroup.{u} L) (C : Gf.doubleCosetSet)
     (mH : MeasurableSpace Gf.finiteLocalLatticeStabilizer) :
@@ -7205,8 +7222,8 @@ theorem doubleCosetPieceOrbitScaledMeasure_slice_eq
         (Gf.doubleCosetRepresentative C)) : ℝ≥0∞) *
       (Gf.doubleCosetPieceOrbitScaledMeasure C mH μH) B =
         μH ((Gf.rightStabilizerOrbitToDoubleCosetQuotientPiece C) ⁻¹' B) := by
-  letI := mH
-  letI := Gf.doubleCosetQuotientPieceOrbitMeasurableSpace C mH
+  let := mH
+  let := Gf.doubleCosetQuotientPieceOrbitMeasurableSpace C mH
   let c : ℝ≥0∞ :=
     (Nat.card
       (Gf.localRightStabilizerInFiniteLocalLatticeStabilizer
@@ -7535,7 +7552,6 @@ theorem doubleCosetPieceTranslatedSlicePeriodize_lintegral_eq_preimage_measure
     Gf.doubleCosetPieceTranslatedSlicePeriodize_lintegral_eq_orbitPreimage
       C hB
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Derived indicator-form periodization field.
 
 The finite-adelic presentation now stores the sharper comparison with the
@@ -7618,7 +7634,8 @@ theorem doubleCosetPieceTranslatedSlicePeriodize_eq_indicator
             (Gf.localRightStabilizerInFiniteLocalLatticeStabilizerEquivSliceSubtype
               (Quot.out C))
     by_cases hX : X ∈ B
-    · rw [Set.indicator_of_mem hX, Set.indicator_of_mem hX]
+    · refine (Set.indicator_of_mem hX _).trans
+        (Eq.trans ?_ (Set.indicator_of_mem hX _).symm)
       change
         (Nat.card
             { gamma : Gf.rationalOrthogonal //
@@ -7635,7 +7652,7 @@ theorem doubleCosetPieceTranslatedSlicePeriodize_eq_indicator
                   (Quot.out C)⁻¹ * (gamma : Gf.carrier) * Quot.out C } :
             ℝ≥0∞)
       exact_mod_cast hcount
-    · simp [hX])
+    · exact (Set.indicator_of_notMem hX _).trans (Set.indicator_of_notMem hX _).symm)
 
 end FiniteAdelicOrthogonalGroup
 

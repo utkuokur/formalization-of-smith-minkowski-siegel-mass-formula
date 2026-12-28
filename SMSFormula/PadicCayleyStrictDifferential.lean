@@ -13,6 +13,8 @@ theorem consumes over a complete nontrivially normed field. No chart, section,
 inverse or measure is constructed here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology
@@ -32,15 +34,13 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem analyticAt_padicMatrixInv
     (p : ℕ) [Fact (Nat.Prime p)] (A : Matrix ι ι ℚ_[p]) (hA : IsUnit A) :
     AnalyticAt ℚ_[p] (fun B : Matrix ι ι ℚ_[p] ↦ B⁻¹) A := by
-  letI : CompleteSpace (Matrix ι ι ℚ_[p]) := FiniteDimensional.complete ℚ_[p] _
+  have : CompleteSpace (Matrix ι ι ℚ_[p]) := FiniteDimensional.completeSpace ℚ_[p] _
   simpa only [nonsing_inv_eq_ringInverse, hA.unit_spec] using
     (analyticAt_inverse (𝕜 := ℚ_[p]) hA.unit)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The forward Cayley formula is analytic throughout its source. -/
 theorem analyticAt_padicCayleyForwardMatrix
     (p : ℕ) [Fact (Nat.Prime p)] (X : Matrix ι ι ℚ_[p])
@@ -52,7 +52,6 @@ theorem analyticAt_padicCayleyForwardMatrix
   exact (analyticAt_const.add analyticAt_id).mul
     ((analyticAt_padicMatrixInv p (1 - X) hX).comp hden)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The inverse Cayley formula is analytic throughout its domain. -/
 theorem analyticAt_padicCayleyInverseMatrix
     (p : ℕ) [Fact (Nat.Prime p)] (g : Matrix ι ι ℚ_[p])
@@ -94,6 +93,6 @@ theorem hasStrictFDerivAt_skewAdjointPadicCayleyForwardMatrix
       (skewAdjointPadicCayleyForwardDerivative F p X) X := by
   have hcomp := (hasStrictFDerivAt_padicCayleyForwardMatrix p
     (X : Matrix ι ι ℚ_[p]) hX).comp X (skewAdjointPadicAmbientInclusion F p).hasStrictFDerivAt
-  convert hcomp using 1
+  exact hcomp
 
 end Matrix

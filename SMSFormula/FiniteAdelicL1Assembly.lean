@@ -28,7 +28,7 @@ rational quadratic space's form matrix need not be the diagonal image of an inte
 
 namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
-open MeasureTheory SMSFormula.QuadraticPhaseDescent SMSFormula.FiniteQuadraticSum Matrix
+open MeasureTheory SMSFormula.QuadraticPhaseDescent SMSFormula.FiniteQuadraticSum _root_.PositiveDefiniteIntegralLattice.Matrix
   RationalQuadraticSpaceMatrix
 open scoped ENNReal
 
@@ -120,7 +120,7 @@ theorem lintegral_norm_gaussIntegralAt_lt_top (L : PositiveDefiniteIntegralLatti
       t * ((k + 1 : ℕ) : RationalFiniteAdele) ∈ integralFiniteAdeleSubring ∧
         HasExactConductor t (k + 1)} with hS
   have hmeas : ∀ k : ℕ, MeasurableSet (S k) := fun k ↦ by
-    haveI : NeZero (k + 1) := ⟨by omega⟩
+    have : NeZero (k + 1) := ⟨by omega⟩
     exact measurableSet_exactConductor (k + 1)
   have hsplit : ∫⁻ t, ENNReal.ofReal ‖V.rationalFiniteAdeleQuadraticGaussIntegralAt t‖
         ∂rationalFiniteAdeleAddHaarMeasure =
@@ -134,7 +134,7 @@ theorem lintegral_norm_gaussIntegralAt_lt_top (L : PositiveDefiniteIntegralLatti
       ∂rationalFiniteAdeleAddHaarMeasure) ≤
       ENNReal.ofReal ((Nat.totient (k + 1) : ℝ) * B (k + 1)) := by
     intro k
-    haveI : NeZero (k + 1) := ⟨by omega⟩
+    have : NeZero (k + 1) := ⟨by omega⟩
     calc (∫⁻ t in S k, ENNReal.ofReal
           ‖V.rationalFiniteAdeleQuadraticGaussIntegralAt t‖
           ∂rationalFiniteAdeleAddHaarMeasure)
@@ -160,7 +160,7 @@ theorem lintegral_norm_gaussIntegralAt_lt_top (L : PositiveDefiniteIntegralLatti
           ‖V.rationalFiniteAdeleQuadraticGaussIntegralAt t‖
           ∂rationalFiniteAdeleAddHaarMeasure := hsplit
     _ ≤ ∑' k : ℕ, ENNReal.ofReal ((Nat.totient (k + 1) : ℝ) * B (k + 1)) :=
-        ENNReal.tsum_le_tsum hterm
+        tsum_le_tsum hterm
     _ = ENNReal.ofReal (∑' k : ℕ, (Nat.totient (k + 1) : ℝ) * B (k + 1)) :=
         (ENNReal.ofReal_tsum_of_nonneg hnonneg hsummable).symm
     _ < ⊤ := ENNReal.ofReal_lt_top

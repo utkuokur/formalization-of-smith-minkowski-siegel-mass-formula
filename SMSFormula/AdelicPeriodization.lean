@@ -92,7 +92,7 @@ theorem leftPreperiodize_measurable_of_countable {G : Type u} [Group G]
     {f : G → ℝ≥0∞} (hf : Measurable f) :
     Measurable (leftPreperiodize Gamma f) := by
   unfold leftPreperiodize
-  exact Measurable.ennreal_tsum fun gamma =>
+  exact Measurable.tsum fun gamma =>
     hf.comp (measurable_const_mul (gamma : G))
 
 /-- Indicator specialization of
@@ -198,9 +198,9 @@ theorem leftSetPeriodize_leftCosetMap_eq_nat_card_of_finite
               right_inv := by
                 intro gamma
                 rfl }
-          haveI : Finite T :=
+          have : Finite T :=
             Finite.of_equiv { gamma : Gamma // (gamma : G) * y ∈ S } e.symm
-          letI : Fintype T := Fintype.ofFinite T
+          let : Fintype T := Fintype.ofFinite T
           rw [tsum_fintype]
           simp [Nat.card_eq_fintype_card]
 
@@ -221,7 +221,7 @@ theorem lintegral_restrict_leftSetPeriodize_eq_lintegral_nat_card_of_ae_finite
           ∂μG.restrict F := by
   apply lintegral_congr_ae
   filter_upwards [hfinite] with y hy
-  haveI : Finite { gamma : Gamma // (gamma : G) * y ∈ S } := hy
+  have : Finite { gamma : Gamma // (gamma : G) * y ∈ S } := hy
   exact leftSetPeriodize_leftCosetMap_eq_nat_card_of_finite Gamma S y
 
 /-- Fundamental-domain unfolding for measurable nonnegative periodizations.
@@ -252,7 +252,7 @@ theorem lintegral_restrict_leftPeriodize_eq_lintegral_of_isFundamentalDomain
           ∫⁻ y, f ((gamma : G) * y) ∂μG.restrict F := by
           rw [lintegral_tsum hterm]
     _ = ∫⁻ y, f y ∂μG := by
-          simpa using (hF.lintegral_eq_tsum'' f).symm
+          exact (hF.lintegral_eq_tsum'' f).symm
 
 /-- Fundamental-domain unfolding for indicator periodizations.
 
@@ -296,7 +296,7 @@ theorem leftSetPeriodize_eq_zero_of_not_mem {G : Type u} [Group G]
       change leftCosetMap Gamma y ∉ Y at hX
       change leftSetPeriodize Gamma S (leftCosetMap Gamma y) = 0
       rw [leftSetPeriodize_leftCosetMap]
-      rw [ENNReal.tsum_eq_zero]
+      rw [tsum_eq_zero_iff]
       intro gamma
       by_cases hmem : (gamma : G) * y ∈ S
       · have hmap : leftCosetMap Gamma ((gamma : G) * y) ∈ Y := hS hmem

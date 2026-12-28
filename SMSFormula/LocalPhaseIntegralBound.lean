@@ -124,8 +124,8 @@ theorem summable_totient_mul_norm_integral_scaledPhase (L : PositiveDefiniteInte
           ∂(integralFiniteAdeleCoordinateAddHaarMeasure n)‖) := by
   refine summable_totient_mul_norm_of_det_bound hn L.polarDeterminant.natAbs _ ?_
   intro m hm
-  rw [if_neg hm]
-  haveI : NeZero m := ⟨hm⟩
+  rw [ite_eq_right hm]
+  have : NeZero m := ⟨hm⟩
   have := norm_sq_integral_scaledPhase_le L m (htm m hm) (hinj m hm)
   convert this using 3
 

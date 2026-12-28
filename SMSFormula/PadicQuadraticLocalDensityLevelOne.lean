@@ -35,7 +35,7 @@ theorem pow_mul_measure_closedBall (ν : Measure ℚ_[p]) [ν.IsAddHaarMeasure] 
     (p ^ k : ℝ≥0∞) * ν (closedBall a ((p : ℝ) ^ (-(k : ℤ)))) = ν (closedBall 0 1) := by
   have hemb := measurableEmbedding_coe (p := p)
   set μ₀ := Measure.comap (fun z : ℤ_[p] ↦ (z : ℚ_[p])) ν with hμ₀
-  haveI : μ₀.IsAddLeftInvariant := by
+  have : μ₀.IsAddLeftInvariant := by
     refine ⟨fun y ↦ Measure.ext fun s hs ↦ ?_⟩
     rw [Measure.map_apply (measurable_const_add y) hs, hμ₀, hemb.comap_apply, hemb.comap_apply]
     have himage : (fun z : ℤ_[p] ↦ (z : ℚ_[p])) '' ((fun h ↦ y + h) ⁻¹' s) =
@@ -56,21 +56,20 @@ theorem pow_mul_measure_closedBall (ν : Measure ℚ_[p]) [ν.IsAddHaarMeasure] 
     rw [mem_closedBall, dist_zero_right]
     constructor
     · rintro ⟨z, hz, rfl⟩
-      rw [PadicInt.padic_norm_e_of_padicInt, ← toZModPow_eq_zero_iff]
+      rw [PadicInt.norm_coe, ← toZModPow_eq_zero_iff]
       exact hz
     · intro hv
       have hv1 : ‖v‖ ≤ 1 := hv.trans (zpow_le_one_of_nonpos₀
         (by exact_mod_cast (Fact.out : p.Prime).one_lt.le) (by simp))
       refine ⟨⟨v, hv1⟩, ?_, rfl⟩
       change toZModPow k ⟨v, hv1⟩ = 0
-      rw [toZModPow_eq_zero_iff]
-      exact hv
+      exact (toZModPow_eq_zero_iff ⟨v, hv1⟩ k).mpr hv
   have hunivImage : (fun z : ℤ_[p] ↦ (z : ℚ_[p])) '' univ = closedBall (0 : ℚ_[p]) 1 := by
     ext v
     rw [mem_closedBall, dist_zero_right]
     constructor
     · rintro ⟨z, -, rfl⟩
-      rw [PadicInt.padic_norm_e_of_padicInt]; exact PadicInt.norm_le_one z
+      rw [PadicInt.norm_coe]; exact PadicInt.norm_le_one z
     · intro hv; exact ⟨⟨v, hv⟩, trivial, rfl⟩
   have hKm : MeasurableSet (K : Set ℤ_[p]) := by
     have : (K : Set ℤ_[p]) = (fun z : ℤ_[p] ↦ (z : ℚ_[p])) ⁻¹'
@@ -82,7 +81,7 @@ theorem pow_mul_measure_closedBall (ν : Measure ℚ_[p]) [ν.IsAddHaarMeasure] 
     rw [hK, AddSubgroup.index_ker, AddMonoidHom.range_eq_top.mpr
       (ZMod.ringHom_surjective (toZModPow (p := p) k)), AddSubgroup.card_top,
       Nat.card_eq_fintype_card, ZMod.card]
-  haveI : K.FiniteIndex := ⟨by rw [hindex]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
+  have : K.FiniteIndex := ⟨by rw [hindex]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   have h := AddSubgroup.index_mul_measure K hKm μ₀
   rw [hindex, hμ₀, hemb.comap_apply, hemb.comap_apply, hKimage, hunivImage] at h
   have htrans : ν (closedBall a ((p : ℝ) ^ (-(k : ℤ)))) =
@@ -138,22 +137,22 @@ theorem exists_unit_sq_mul_of_mem_closedBall (hp : p ≠ 2) {a : ℚ_[p]} (ha : 
 every `k ≥ 1` (no Hensel threshold). -/
 theorem card_eq_localDensity_of_one_le (hp : p ≠ 2) (F : Matrix (Fin N) (Fin N) ℤ_[p])
     (a : ℤ_[p]) (ha : ‖(a : ℚ_[p])‖ = 1) (point : ℕ → Fin N → ℚ_[p])
-    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin N → ℚ_[p])) [νv.IsAddHaarMeasure]
-    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' v ≠ 0} ⊆
-      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' v ≠ 0} ⊆
+      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
         p point hpoint i)
     {k : ℕ} (hk : 1 ≤ k) :
     ((p ^ k) ^ N : ℝ≥0∞) *
-        (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (a : ℚ_[p]) {x | ‖x.1‖ ≤ 1} *
           νs (closedBall (a : ℚ_[p]) ((p : ℝ) ^ (-(k : ℤ))))) =
       (Finset.univ.filter (fun r : Fin N → ZMod (p ^ k) ↦
         r ⬝ᵥ (F.map (toZModPow k)) *ᵥ r = toZModPow k a)).card * νv (closedBall 0 1) := by
   have ha0 : (a : ℚ_[p]) ≠ 0 := by intro h; rw [h, norm_zero] at ha; exact zero_ne_one ha
-  rw [← ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue_integralPoints_mul
+  rw [← ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue_integralPoints_mul
     p point hpoint tH νs νv hcover (a : ℚ_[p]) ha0 isClosed_closedBall.measurableSet
     (fun t ht ↦ exists_unit_sq_mul_of_mem_closedBall hp ha hk ht)]
   exact card_mul_measure_integralPoints_closedBall νv F a k
@@ -163,17 +162,17 @@ theorem card_eq_localDensity_of_one_le (hp : p ≠ 2) (F : Matrix (Fin N) (Fin N
 theorem card_eq_pow_mul_localDensity (hp : p ≠ 2) {n : ℕ}
     (F : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ_[p])
     (a : ℤ_[p]) (ha : ‖(a : ℚ_[p])‖ = 1) (point : ℕ → Fin (n + 1) → ℚ_[p])
-    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin (n + 1) → ℚ_[p]))
     [νv.IsAddHaarMeasure]
-    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' v ≠ 0} ⊆
-      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' v ≠ 0} ⊆
+      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
         p point hpoint i)
     {k : ℕ} (hk : 1 ≤ k) :
     ((p ^ k) ^ n : ℝ≥0∞) *
-        ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (a : ℚ_[p]) {x | ‖x.1‖ ≤ 1} *
           νs (closedBall 0 1) =
       (Finset.univ.filter (fun r : Fin (n + 1) → ZMod (p ^ k) ↦
@@ -186,16 +185,16 @@ theorem card_eq_pow_mul_localDensity (hp : p ≠ 2) {n : ℕ}
 theorem card_levelOne_eq_localDensity (hp : p ≠ 2) {n : ℕ}
     (F : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ_[p])
     (a : ℤ_[p]) (ha : ‖(a : ℚ_[p])‖ = 1) (point : ℕ → Fin (n + 1) → ℚ_[p])
-    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point i)))
+    (hpoint : ∀ i, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure (((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin (n + 1) → ℚ_[p]))
     [νv.IsAddHaarMeasure]
-    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' v ≠ 0} ⊆
-      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+    (hcover : {v | (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' v ≠ 0} ⊆
+      ⋃ i, ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
         p point hpoint i) :
     (p ^ n : ℝ≥0∞) *
-        ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue
+        ((F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue
             p point hpoint tH νs νv (a : ℚ_[p]) {x | ‖x.1‖ ≤ 1} *
           νs (closedBall 0 1) =
       (Finset.univ.filter (fun r : Fin (n + 1) → ZMod (p ^ 1) ↦

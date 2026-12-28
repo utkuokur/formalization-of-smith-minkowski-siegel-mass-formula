@@ -3,6 +3,8 @@ import SMSFormula.QuadraticPadicCayleyValueBranchComparison
 /-! The full density law on arbitrary transverse derivatives. Only the
 vertical frame is prescribed. No transverse lifting operator is imposed on a
 supplied nonlinear map, and no product chart or integration theorem is asserted. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice QuadraticMap
 open scoped ENNReal NNReal Matrix.Norms.Operator
@@ -33,8 +35,6 @@ theorem lastCayley_group_stabilizer_arbitrary
         (W.nonisotropicLastExtension a ha).cayleyOrbitRelativeTopForm p X hX
           lastCoordinateVector
           (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha) H := by
-  rw [← W.lastOrbitGroupForm_cayley_apply a ha p X hX,
-    (W.nonisotropicLastExtension a ha).cayleyOrbitRelativeTopForm_apply]
   have he : (fun i ↦ skewAdjointPadicCayleyLeftTrivializedEndomorphism
       (W.nonisotropicLastExtension a ha).pairingMatrix p X hX
       (Sum.elim (fun i ↦ skewAdjointPadicCayleyLeftTrivializedInverse
@@ -50,8 +50,13 @@ theorem lastCayley_group_stabilizer_arbitrary
         (W.nonisotropicLastExtension a ha).pairingMatrix p
         (W.nonisotropicLastExtension a ha).form_det_ne_zero X _ hX
     | inr j => rfl
-  rw [he]
-  exact W.lastOrbitGroupForm_eq_ratio_mul_orbitRelative a ha ℚ_[p] u _
+  exact (W.lastOrbitGroupForm_cayley_apply a ha p X hX _).symm.trans
+    ((congrArg (W.lastOrbitGroupForm a ha ℚ_[p]) he).trans
+      ((W.lastOrbitGroupForm_eq_ratio_mul_orbitRelative a ha ℚ_[p] u _).trans
+        (congrArg (fun t ↦ W.lastOrbitGaugeRatio a ha ℚ_[p] *
+            skewAdjointScalarExtensionDetForm (K := ℚ_[p]) W.pairingMatrix u * t)
+          ((W.nonisotropicLastExtension a ha).cayleyOrbitRelativeTopForm_apply p X hX
+            lastCoordinateVector _ H).symm)))
 
 /-- Both full chart densities on arbitrary transverse columns. The higher
 frame determinant remains; this is not an integrated change of variables. -/
@@ -88,7 +93,7 @@ theorem lastCayley_density_lower_chart_arbitrary
     (fun i ↦ skewAdjointPadicCayleyLeftTrivializedEndomorphism W.pairingMatrix p Y hY
       (skewAdjointScalarExtensionFinBasis (K := ℚ_[p]) W.pairingMatrix i)) H
   rw [hf] at h
-  simpa only [nnnorm_mul, ENNReal.coe_mul] using
+  simpa only [nnNorm_mul, ENNReal.coe_mul] using
     congrArg (fun z : ℚ_[p] ↦ (‖z‖₊ : ℝ≥0∞)) h
 
 end RationalQuadraticSpaceMatrix

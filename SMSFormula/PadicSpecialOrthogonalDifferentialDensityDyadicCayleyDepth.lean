@@ -66,7 +66,7 @@ theorem exists_padicIntMatrix_half_mem_span_pow_pred
   let E : Matrix (Fin n) (Fin n) ℤ_[2] :=
     fun i j ↦ (2 : ℤ_[2]) ^ (k - 1) * z i j
   refine ⟨E, ?_, ?_⟩
-  · ext i j
+  · ext i j : 1
     change (2 : ℤ_[2]) * ((2 : ℤ_[2]) ^ (k - 1) * z i j) = D i j
     rw [hz i j]
     rw [← mul_assoc, mul_comm (2 : ℤ_[2]), ← pow_succ]
@@ -96,7 +96,7 @@ theorem norm_integralMatrix_mul_dyadicIntegralCayleyInverse_le_pow_pred
       dsimp [D]
       rw [map_sub, hG]
       by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
-    simpa only [PadicInt.ker_toZModPow] using hz
+    simpa only [PadicInt.ker_toZModPow, Nat.cast_ofNat] using hz
   obtain ⟨E, htwoE, hE⟩ :=
     exists_padicIntMatrix_half_mem_span_pow_pred k (by omega) D hD
   have hkpred : 1 ≤ k - 1 := by omega
@@ -241,7 +241,7 @@ theorem
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1)
         L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   intro X hX
   apply
     (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper
@@ -274,7 +274,8 @@ theorem
   rw [hGmap] at hbound
   rw [hformula]
   simpa only [
-    L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField 2] using hbound
+    L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField 2,
+    pairingMatrix_padicField, Nat.cast_ofNat] using hbound
 
 /-- The exact selected dyadic source sandwich: the general determinant-loss
 inner ball remains valid at two, while the inverse-Cayley outer ball loses one
@@ -297,7 +298,7 @@ theorem
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth 2 - 1)
         L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact
     ⟨L.skewAdjointFormElementaryPadicUniformCoordinateBall_add_pairingDeterminantVal_subset_densityCongruenceSourceAmbientSet
         2,

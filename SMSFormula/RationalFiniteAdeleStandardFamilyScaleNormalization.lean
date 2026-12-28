@@ -129,7 +129,6 @@ private theorem standardDividedLattice_one_eq_integral :
     x ∈ integralFiniteAdeleVectors n
   rw [one_smul]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pushing forward by `c` restores the carrier scale. -/
 theorem IsStandardCarried.scalePushforward {c : ℕ}
     {f : (Fin n → RationalFiniteAdele) → ℂ} (hf : IsStandardCarried 1 f) :

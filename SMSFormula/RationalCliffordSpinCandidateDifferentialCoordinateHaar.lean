@@ -22,6 +22,8 @@ the result is not a point-carrier Frechet derivative or an independent
 analytic change-of-variables theorem for the chosen Spin top form.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -85,7 +87,7 @@ private theorem measurableEmbedding_openSetInclusion
   have hi : MeasurableEmbedding (Subtype.val : u → t) :=
     MeasurableEmbedding.subtype_coe hu.measurableSet
   have he : MeasurableEmbedding e := e.toMeasurableEquiv.measurableEmbedding
-  simpa [openSetInclusion, e, toU, fromU, u, Function.comp_def] using hi.comp he
+  exact hi.comp he
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
@@ -122,7 +124,6 @@ private theorem realCompositeTarget_subset_soTarget :
     (V.realCliffordSpinCandidateIdentityChart.trans
       (specialFormPreservingSmoothRealIdentityChart
         V.pairingMatrix V.form_symm V.form_det_ne_zero)).target at hy
-  rw [OpenPartialHomeomorph.trans_target] at hy
   exact hy.1
 
 private def realCompositeTargetToSOTarget :
@@ -242,7 +243,6 @@ private theorem realCompositeSourceMeasure_eq_comap_pointMap :
     V.pairingMatrix V.form_symm V.form_det_ne_zero
   have hx : x.1 ∈
       (V.realCliffordSpinCandidateIdentityChart.trans B).source := x.2
-  rw [OpenPartialHomeomorph.trans_source] at hx
   let z : B.source :=
     ⟨V.realCliffordSpinCandidateIdentityChart x.1, hx.2⟩
   have hy :
@@ -353,7 +353,6 @@ private theorem realCompositeSource_subset_pointSource :
     (V.realCliffordSpinCandidateIdentityChart.trans
       (specialFormPreservingSmoothRealIdentityChart
         V.pairingMatrix V.form_symm V.form_det_ne_zero)).source at hx
-  rw [OpenPartialHomeomorph.trans_source] at hx
   exact hx.1
 
 private def realCompositeSourceToPointSource :
@@ -367,7 +366,6 @@ private theorem measurableEmbedding_realCompositeSourceToPointSource :
     V.realCompositeSource_subset_pointSource
     V.realCliffordSpinCandidateSkewAdjointIdentityChart.open_source
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Restricting the full glued real Spin Haar measure to the exact composite
 coordinate source recovers the nonlinear source measure constructed from the
 real `SO` Jacobian density. -/
@@ -411,13 +409,12 @@ theorem comap_realCliffordSpinCandidateChartGluedMeasure_skewAdjointIdentityChar
               |>.toMeasurableEquiv.measurableEmbedding)
         simpa [Function.comp_def,
           ← congrFun V.realCliffordSpinCandidateIdentityChart_coe] using hcomp
-      rw [Measure.comap_comap
+      exact Measure.comap_comap
         (fun s hs ↦
           V.measurableEmbedding_realCompositeSourceToPointSource.measurableSet_image.2 hs)
         hf.injective
         (fun s hs ↦ hf.measurableSet_image.2 hs)
-        V.realInvariantDifferentialGroupMeasure]
-      rfl
+        V.realInvariantDifferentialGroupMeasure
     _ = V.realCliffordSpinCandidateSkewAdjointIdentityChartSourceMeasure := by
       exact V.realCompositeSourceMeasure_eq_comap_pointMap.symm
 
@@ -632,8 +629,7 @@ private theorem padicCompositeSourceMeasure_eq_comap_pointMap
               (V.padicSkewAdjointCayleySourceInclusion p))).source at hB
       rw [OpenPartialHomeomorph.trans_source] at hB
       exact hB.1
-    have hr := eT.right_inv hmem
-    simpa [eT, padicSpecialOrthogonalCayleyTargetInclusion] using hr
+    exact eT.right_inv hmem
   change (H
     (V.padicCompositeTargetToCayleySource p
       ((V.padicCliffordSpinCandidateSkewAdjointIdentityChart p)
@@ -778,7 +774,6 @@ private theorem measurableEmbedding_padicCompositeSourceToPointSource
     (V.padicCompositeSource_subset_pointSource p)
     (V.padicCliffordSpinCandidateSkewAdjointIdentityChart p).open_source
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Restricting the full glued p-adic Spin Haar measure to the exact composite
 coordinate source recovers the inverse-Cayley source measure. -/
 theorem comap_padicCliffordSpinCandidateChartGluedMeasure_skewAdjointIdentityChartSource
@@ -825,13 +820,12 @@ theorem comap_padicCliffordSpinCandidateChartGluedMeasure_skewAdjointIdentityCha
               |>.toMeasurableEquiv.measurableEmbedding)
         simpa [Function.comp_def,
           ← congrFun (V.padicCliffordSpinCandidateIdentityChart_coe p)] using hcomp
-      rw [Measure.comap_comap
+      exact Measure.comap_comap
         (fun s hs ↦
           (V.measurableEmbedding_padicCompositeSourceToPointSource p)
             |>.measurableSet_image.2 hs)
         hf.injective (fun s hs ↦ hf.measurableSet_image.2 hs)
-        (V.padicInvariantDifferentialGroupMeasure p)]
-      rfl
+        (V.padicInvariantDifferentialGroupMeasure p)
     _ = V.padicCliffordSpinCandidateSkewAdjointIdentityChartSourceMeasure p :=
       (V.padicCompositeSourceMeasure_eq_comap_pointMap p).symm
 

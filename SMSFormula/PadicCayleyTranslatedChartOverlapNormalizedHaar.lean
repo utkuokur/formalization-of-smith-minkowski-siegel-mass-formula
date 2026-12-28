@@ -13,6 +13,8 @@ This module does not compose with the affine tangent map, insert the constant
 reciprocal Jacobian density, or assert the raw nonlinear overlap pushforward.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -20,7 +22,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -95,9 +97,9 @@ theorem
       F p hF c d X
   let B := Matrix.skewAdjointPadicTranslatedUniformCoordinateBall F p k x
   let μ := Matrix.skewAdjointPadicCoordinateMeasure F p
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     Matrix.skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
-  letI : IsFiniteMeasureOnCompacts (μ.restrict B) :=
+  let : IsFiniteMeasureOnCompacts (μ.restrict B) :=
     ⟨fun K hK =>
       (Measure.restrict_le_self K).trans_lt hK.measure_lt_top⟩
   have hNmeas : Measurable N :=

@@ -21,8 +21,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance latticeGoodIntegralPointMapHeightDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) := Classical.decEq _

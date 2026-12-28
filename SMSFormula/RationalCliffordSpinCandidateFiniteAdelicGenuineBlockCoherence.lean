@@ -29,8 +29,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2000000
 
 local instance finiteAdelicSpinGenuineCoherencePrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -177,7 +175,9 @@ theorem
     finiteAdelicCliffordSpinCandidateCoherentGenuineAdmissiblePrincipalBlockMeasure
     finiteAdelicCliffordSpinCandidateAdmissibleCoherentMixedPrincipalBlockCylinderMeasure
     finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockMeasure
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _
+    (V.finiteAdelicCliffordSpinCandidateGenuineAdmissibleBlockHomeomorph
+      S).symm.measurable.aemeasurable]
 
 /-- The coherent empty-block transport is the already constructed raw
 empty-block measure.  No mass-one statement is made. -/
@@ -205,7 +205,7 @@ instance
     V.finiteAdelicCliffordSpinCandidateCoherentGenuineAdmissiblePrincipalBlockMeasure_eq_weight_smul]
   constructor
   intro g
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ (measurable_const_mul g).aemeasurable]
   rw [Measure.IsMulLeftInvariant.map_mul_left_eq_self g]
 
 /-! ## Literal genuine-block transitions -/
@@ -450,7 +450,9 @@ theorem
     finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockAmbientMeasure
   rw [
     V.finiteAdelicCliffordSpinCandidateCoherentGenuineAdmissiblePrincipalBlockMeasure_eq_weight_smul,
-    Measure.map_smul]
+    Measure.map_smul _
+      (V.finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockInclusion_measurableEmbedding
+        S).measurable.aemeasurable]
 
 /-- Comapping the larger coherent ambient cylinder to the smaller genuine
 block recovers the smaller coherent genuine-block measure. -/

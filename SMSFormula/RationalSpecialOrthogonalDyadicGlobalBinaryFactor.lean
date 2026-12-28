@@ -15,6 +15,8 @@ Thus the rank-`d` layer exposed by the finite dyadic correspondence is not
 already contained in the rank-`n` real/dyadic coefficient cancellation.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

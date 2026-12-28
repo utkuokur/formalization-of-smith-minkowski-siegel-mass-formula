@@ -15,8 +15,8 @@ open Module
 coprime. The integral norm excludes a nontrivial common integer divisor. -/
 theorem gcd_basis_one {B : Type*} [CommRing B] [Nontrivial B]
     (e : Basis (Fin 2) ℤ B) : Int.gcd (e.repr 1 0) (e.repr 1 1) = 1 := by
-  letI := Module.Free.of_basis e
-  letI := Module.Finite.of_basis e
+  let := Module.Free.of_basis e
+  let := Module.Finite.of_basis e
   let d := Int.gcd (e.repr 1 0) (e.repr 1 1)
   obtain ⟨x,hx⟩ := Int.gcd_dvd_left (e.repr 1 0) (e.repr 1 1)
   obtain ⟨y,hy⟩ := Int.gcd_dvd_right (e.repr 1 0) (e.repr 1 1)
@@ -59,8 +59,8 @@ theorem mem_iff_index_dvd_coordinate {B : Type*} [CommRing B]
     (e : Basis (Fin 2) ℤ B) (he : e 0 = 1)
     (N : Submodule ℤ B) (f : Basis (Fin 2) ℤ N) (hf : (f 0 : B) = 1) (z : B) :
     z ∈ N ↔ (Nat.card (B ⧸ N) : ℤ) ∣ e.repr z 1 := by
-  letI := Module.Free.of_basis e
-  letI := Module.Finite.of_basis e
+  let := Module.Free.of_basis e
+  let := Module.Finite.of_basis e
   let s := e.repr (f 1 : B) 1
   have hrepr : e.repr (f 0 : B) = Finsupp.single 0 1 := by rw [hf,← he]; simp
   have hdet : e.det (fun i => (f i : B)) = s := by
@@ -181,13 +181,12 @@ theorem mem_orderImage_iff_index_dvd (hD : b^2-4*a*c < 0)
     (z : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) :
     z ∈ orderImage a b c ↔
       (orderIndex a b c : ℤ) ∣ (maximalOrderBasisOne a b c hD).repr z 1 := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply mem_iff_index_dvd_coordinate _ (maximalOrderBasisOne_zero a b c hD)
     _ (orderImageBasis a b c)
   rw [orderImageBasis_coe]
   convert (orderToRingOfIntegers a b c).map_one using 2
   simp [QuadraticAlgebra.basis,QuadraticAlgebra.linearEquivTuple,QuadraticAlgebra.equivProd]
-  rfl
 
 /-- The original order is exactly Z plus its already defined positive
 quotient index times the same maximal order. -/
@@ -196,13 +195,12 @@ theorem mem_orderImage_iff_int_add_index_mul (hD : b^2-4*a*c < 0)
     z ∈ orderImage a b c ↔ ∃ m : ℤ, ∃ w,
       z = (m : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) +
         (orderIndex a b c : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) * w := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply mem_iff_int_add_index_mul _ (maximalOrderBasisOne_zero a b c hD)
     _ (orderImageBasis a b c)
   rw [orderImageBasis_coe]
   convert (orderToRingOfIntegers a b c).map_one using 2
   simp [QuadraticAlgebra.basis,QuadraticAlgebra.linearEquivTuple,QuadraticAlgebra.equivProd]
-  rfl
 
 /-- The actual conductor of the original image in the same maximal order. -/
 noncomputable def orderConductor : Ideal (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) :=
@@ -213,13 +211,12 @@ quotient index, including dyadic and nonmaximal orders. -/
 theorem orderConductor_eq_span_index (hD : b^2-4*a*c < 0) :
     orderConductor a b c =
       Ideal.span {(orderIndex a b c : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))} := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply conductorOfSubmodule_eq_span_index _ (maximalOrderBasisOne_zero a b c hD)
     _ (orderImageBasis a b c)
   rw [orderImageBasis_coe]
   convert (orderToRingOfIntegers a b c).map_one using 2
   simp [QuadraticAlgebra.basis,QuadraticAlgebra.linearEquivTuple,QuadraticAlgebra.equivProd]
-  rfl
 
 end BinaryNormIdeal
 
@@ -240,7 +237,7 @@ theorem binaryOrderConductor_eq_span_index (K : PositiveDefiniteIntegralLattice 
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryOrderConductor = Ideal.span {(K.binaryOrderIndex :
       NumberField.RingOfIntegers (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)))} := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact orderConductor_eq_span_index _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 /-- Original content does not change the discriminant order. Its actual
@@ -251,7 +248,7 @@ theorem mem_binaryOrderImage_iff_int_add_index_mul (K : PositiveDefiniteIntegral
       z ∈ orderImage 1 (K.binaryPrimitiveDiscriminant%2)
         (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4) ↔
       ∃ m : ℤ, ∃ w, z = (m : _) + (K.binaryOrderIndex : _) * w := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact mem_orderImage_iff_int_add_index_mul _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 end PositiveDefiniteIntegralLattice

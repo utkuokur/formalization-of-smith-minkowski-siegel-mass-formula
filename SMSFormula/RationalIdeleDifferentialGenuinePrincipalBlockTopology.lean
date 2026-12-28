@@ -23,8 +23,6 @@ open scoped RestrictedProduct
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2400000
 
 local instance rationalIdeleGenuineBlockDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -180,7 +178,7 @@ noncomputable def rationalIdeleDifferentialExceptionalTailToFiniteIdele
       RationalIdeleDifferentialIntegralTail S) : RationalFiniteAdeleˣ := by
   refine ⟨rationalIdeleDifferentialSourceValueAdele S z,
     rationalIdeleDifferentialSourceInverseAdele S z, ?_, ?_⟩
-  · ext v
+  · ext v : 1
     simp only [rationalIdeleDifferentialSourceValueAdele,
       rationalIdeleDifferentialSourceInverseAdele,
       rationalIdeleDifferentialSourceValuePrincipalAdele,
@@ -195,7 +193,7 @@ noncomputable def rationalIdeleDifferentialExceptionalTailToFiniteIdele
               ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]) = 1
     rw [← map_mul]
     simp
-  · ext v
+  · ext v : 1
     simp only [rationalIdeleDifferentialSourceValueAdele,
       rationalIdeleDifferentialSourceInverseAdele,
       rationalIdeleDifferentialSourceValuePrincipalAdele,
@@ -283,7 +281,7 @@ noncomputable def rationalIdeleDifferentialExceptionalTailGenuinePrincipalBlockE
     intro a
     apply Subtype.ext
     apply Units.ext
-    ext v
+    ext v : 1
     apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
     have hcomponent :=
       exceptionalTailToGenuinePrincipalBlock_component S
@@ -317,11 +315,11 @@ private theorem continuous_rationalIdeleDifferentialExceptionalTailLocalUnit
       RationalIdeleDifferentialIntegralTail S ↦
         rationalIdeleDifferentialExceptionalTailLocalUnit S z v) := by
   by_cases hv : v ∈ S
-  · simpa [rationalIdeleDifferentialExceptionalTailLocalUnit, hv] using
-      (continuous_apply (⟨v, hv⟩ : {v // v ∈ S})).comp continuous_fst
-  · simpa [rationalIdeleDifferentialExceptionalTailLocalUnit, hv] using
-      continuous_subtype_val.comp
-        ((continuous_apply (⟨v, hv⟩ : {v // v ∉ S})).comp continuous_snd)
+  · simp [rationalIdeleDifferentialExceptionalTailLocalUnit, hv]
+    exact (continuous_apply (⟨v, hv⟩ : {v // v ∈ S})).comp continuous_fst
+  · simp [rationalIdeleDifferentialExceptionalTailLocalUnit, hv]
+    exact continuous_subtype_val.comp
+      ((continuous_apply (⟨v, hv⟩ : {v // v ∉ S})).comp continuous_snd)
 
 private theorem continuous_rationalIdeleDifferentialSourceValuePrincipalAdele
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :

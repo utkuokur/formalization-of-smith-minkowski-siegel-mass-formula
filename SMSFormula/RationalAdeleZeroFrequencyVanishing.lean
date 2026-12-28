@@ -187,7 +187,6 @@ theorem tendsto_zeroFrequencyBound (hn : 3 ≤ n) :
   refine hlim.congr fun k => ?_
   exact (hrw (1 / ((k : ℝ) + 1)) (by positivity)).symm
 
-set_option maxHeartbeats 1000000 in
 /-- The zero-parameter archimedean local integral vanishes for rank at least three. -/
 theorem integral_archimedeanBruhatFactor_zero_eq_zero (L : PositiveDefiniteIntegralLattice n) {c : ℝ}
     (hc : 0 < c) (hn : 3 ≤ n) :

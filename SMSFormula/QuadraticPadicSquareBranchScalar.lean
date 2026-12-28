@@ -81,7 +81,7 @@ theorem padicSquareBranchJacobian_scalar (form : QuadraticForm ℚ_[prime] space
     rw [QuadraticMap.map_smul]
     simp only [smul_eq_mul]
     ring
-  rw [halgebra, nnnorm_mul, ENNReal.coe_mul]
+  rw [halgebra, nnNorm_mul, ENNReal.coe_mul]
 
 omit [MeasurableSpace space] [BorelSpace space] [SecondCountableTopology space] in
 theorem padicSquareBranchFiberJacobianInverse_scalar (form : QuadraticForm ℚ_[prime] space)

@@ -25,7 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real component of a full-adelic orthogonal action on a rational
 diagonal vector is the corresponding real matrix action. -/
 theorem rationalAdeleVectorRealPart_fullAdelicSpecialOrthogonal_mulVec_rationalDiagonal
@@ -66,7 +65,7 @@ theorem rationalAdeleVectorFinitePart_fullAdelicSpecialOrthogonal_mulVec_rationa
         (h.1.1.1.mulVec (rationalAdeleVectorDiagonal n x)) =
       ((V.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv h).2.1.1.1).mulVec
         (rationalVectorFiniteAdele x) := by
-  ext i v
+  ext i v : 2
   rw [V.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv_apply_finite_matrix]
   simp only [rationalAdeleVectorFinitePart, Matrix.mulVec, dotProduct,
     rationalAdeleVectorDiagonal, rationalVectorFiniteAdele]
@@ -186,7 +185,8 @@ theorem concreteAttachedIntegralLattice_realPolarMatrix_eq_conj
     change ((L.concreteAttachedRationalLatticeFormMatrix g i j : ℤ) : ℝ) = _
     have hij := congr_fun (congr_fun hq i) j
     have hijR := congrArg (fun q : ℚ ↦ (q : ℝ)) hij
-    simpa [Matrix.mul_apply] using hijR
+    simpa [Matrix.mul_apply, RationalQuadraticSpaceMatrix.realFormMatrix,
+      PositiveDefiniteIntegralLattice.rationalFormMatrix] using hijR
   rw [hr']
   simp only [Matrix.mul_smul, Matrix.smul_mul]
 

@@ -16,6 +16,8 @@ equivalent to its ambient restricted-Haar form.
 No nonlinear change-of-variables theorem is asserted here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

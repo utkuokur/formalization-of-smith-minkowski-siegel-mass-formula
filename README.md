@@ -1,5 +1,12 @@
 # Formalization of the Smith–Minkowski–Siegel mass formula
 
+> This fork ports the library of
+> [chlee-0/formalization-of-smith-minkowski-siegel-mass-formula](https://github.com/chlee-0/formalization-of-smith-minkowski-siegel-mass-formula)
+> (commit `68f9dd1`, Lean 4.30) to Lean 4.36.0 and Mathlib v4.36.0: no
+> compatibility layer, no `set_option` lines, and `lake build Solution` without
+> warnings. The changes, and the Mathlib changes behind them, are listed in
+> [`PORT_NOTES.md`](PORT_NOTES.md).
+
 A Lean 4 / Mathlib formalization of the Smith–Minkowski–Siegel mass formula for
 positive-definite integral quadratic forms in every positive rank, mainly
 developed with Codex and Claude Code.
@@ -133,7 +140,7 @@ and, with the same formulas, in `SMSFormula/Statements.lean`.
 Mathlib. Its definitions (lattices given by Gram matrices, integral isometry,
 genus, $|O(L)|$, mass and the Bernoulli constants) are in
 [`SMSFormula/Statements.lean`](SMSFormula/Statements.lean), which imports only
-Mathlib, and the lattices are Mathlib's `CartanMatrix.A` and `CartanMatrix.E₈`.
+Mathlib, and the lattices are Mathlib's `CartanMatrix.A` and `CartanMatrix.E 8`.
 [`Solution.lean`](Solution.lean) proves them from the library.
 
 ## Where things are
@@ -155,8 +162,8 @@ the Gram matrix $F$ of an integral lattice with norm $x^{T} F x$.
 
 ## Building and using
 
-The project uses Lean 4.30.0 and Mathlib
-`c5ea00351c28e24afc9f0f84379aa41082b1188f`; the full dependency list is in
+The project uses Lean 4.36.0 and Mathlib v4.36.0
+(`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`); the full dependency list is in
 `lake-manifest.json`.
 
 ```

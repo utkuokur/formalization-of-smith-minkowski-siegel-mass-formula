@@ -372,7 +372,7 @@ theorem goodPrimeEvenCharacterDirichletTailFactor_eq_of_chiMinusFourTendsTo_isUn
     (hL : L.IsUnimodular) {m : ℕ} (hm_one : 1 < m) (hm_odd : Odd m) (hn : n = 2 * m)
     {Pχ : ℝ} (hχ4 : chiMinusFourGoodPrimeInverseProductTendsTo 2 m Pχ) :
     goodPrimeEvenCharacterDirichletTailFactor L 2 m = Pχ := by
-  rw [goodPrimeEvenCharacterDirichletTailFactor, if_neg (Nat.ne_of_gt hm_one)]
+  rw [goodPrimeEvenCharacterDirichletTailFactor, ite_eq_right (Nat.ne_of_gt hm_one)]
   exact goodPrimeEvenDirichletTailFactorOfCharacter_eq_of_chiMinusFourTendsTo_isUnimodular_odd_halfRank
     (L := L) hL hm_one hm_odd hn hχ4
 
@@ -518,7 +518,7 @@ theorem goodPrimeEvenCharacterDirichletTailFactor_eq_zetaTail_of_isUnimodular_ev
     (hL : L.IsUnimodular) {m : ℕ} (hm_one : 1 < m) (hm_even : Even m) (hn : n = 2 * m) :
     goodPrimeEvenCharacterDirichletTailFactor L 2 m =
       goodPrimeEulerCoreZetaTailFactor 2 (m / 2) := by
-  rw [goodPrimeEvenCharacterDirichletTailFactor, if_neg (Nat.ne_of_gt hm_one)]
+  rw [goodPrimeEvenCharacterDirichletTailFactor, ite_eq_right (Nat.ne_of_gt hm_one)]
   exact goodPrimeEvenDirichletTailFactorOfCharacter_eq_zetaTail_of_isUnimodular_even_halfRank
     (L := L) hL hm_one hm_even hn
 

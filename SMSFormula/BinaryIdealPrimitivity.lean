@@ -79,7 +79,7 @@ theorem common_divisor_dvd_one_of_isUnit_map_normIdeal
   have hi := congrArg QuadraticAlgebra.im hh
   simp only [QuadraticAlgebra.im_mul,QuadraticAlgebra.re_intCast,
     QuadraticAlgebra.im_intCast,Int.cast_id,zero_mul,mul_zero,add_zero,
-    QuadraticAlgebra.omega_im] at hi
+    QuadraticAlgebra.im_omega] at hi
   exact ⟨(E.symm r).im,hi.symm⟩
 
 /-- The coefficient gcd is one for an invertible actual mapped norm ideal. -/
@@ -124,7 +124,7 @@ theorem exists_primitive_normalized_class_representative (a b c : ℤ) (hD : b^2
             (normIdeal A (b+2*t) ((⟨t,1⟩ : CoefficientOrder a b c).norm/A)) :
               FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) ∧
         ClassGroup.mk (FractionRing (CoefficientOrder a b c)) u = xi := by
-  letI := coefficientOrder_isDomain a b c hD
+  let := coefficientOrder_isDomain a b c hD
   obtain ⟨A,t,hdiv,hA,u,hu,hclass⟩ := exists_normalized_class_representative a b c hD xi
   have hunit : IsUnit ((Ideal.map (normalizedCoefficientOrderEquiv a b c A t hdiv).toRingHom
       (normIdeal A (b+2*t) ((⟨t,1⟩ : CoefficientOrder a b c).norm/A))) :
@@ -161,7 +161,7 @@ theorem exists_lattice_of_binaryIdealClass (K : PositiveDefiniteIntegralLattice 
     ∃ L : PositiveDefiniteIntegralLattice 2, L.binaryContent = K.binaryContent ∧
       ∃ hD : L.binaryPrimitiveDiscriminant = K.binaryPrimitiveDiscriminant,
         binaryIdealClassAt L K.binaryPrimitiveDiscriminant hD = xi := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   let D := K.binaryPrimitiveDiscriminant
   let r := D%2
   let c := (r^2-D)/4

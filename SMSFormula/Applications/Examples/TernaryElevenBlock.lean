@@ -124,11 +124,13 @@ theorem ternaryElevenReducedGram_cross_zero (M : Matrix (Fin 3) (Fin 3) (ZMod 11
   have hc : (C : TernaryElevenMatrix).mulVec ![M 0 2, M 1 2] = 0 := by
     ext i
     fin_cases i
-    · simpa [C, ternaryElevenDerivativeCoefficient_coe, A, ternaryElevenTopBlock,
+    · simp only [C, ternaryElevenDerivativeCoefficient_coe]
+      simpa [A, ternaryElevenTopBlock,
         ternaryElevenBinaryGram, ternaryElevenReducedGram,
         Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
         mul_assoc, mul_left_comm, mul_comm] using ternaryElevenReducedGram_entry M hM 0 2
-    · simpa [C, ternaryElevenDerivativeCoefficient_coe, A, ternaryElevenTopBlock,
+    · simp only [C, ternaryElevenDerivativeCoefficient_coe]
+      simpa [A, ternaryElevenTopBlock,
         ternaryElevenBinaryGram, ternaryElevenReducedGram,
         Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
         mul_assoc, mul_left_comm, mul_comm] using ternaryElevenReducedGram_entry M hM 1 2
@@ -162,7 +164,9 @@ theorem ternaryEleven_native_working_gram
   have h := associatedBilinearDualQuotientSolutionFamilyRepresentativeMatrixZMod_gram_congruence
     ternaryLattice 11 2 Y
   have hG : matrixMod ternaryLattice.polarGramMatrix (primePowModulus 11 2) =
-      (2 : ZMod 121) • ternaryElevenWorkingGram := by decide
+      (2 : ZMod 121) • ternaryElevenWorkingGram := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
   rw [hG] at h
   let X := ternaryElevenNativeMatrix Y
   have h' : X.transpose * ((2 : ZMod 121) • ternaryElevenWorkingGram) * X =

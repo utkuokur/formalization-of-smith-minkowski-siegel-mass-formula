@@ -10,6 +10,8 @@ only for generic `Measure.map` algebra; it agrees with the transition on the
 restricted source.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

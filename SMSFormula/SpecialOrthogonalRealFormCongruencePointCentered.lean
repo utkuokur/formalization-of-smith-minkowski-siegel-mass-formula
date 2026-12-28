@@ -11,6 +11,8 @@ eventual equality.  Derivative composition is treated
 separately.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator
@@ -23,8 +25,8 @@ variable {n : ℕ}
 def specialFormPreservingSmoothRealFormCongruenceSourcePointAt
     (F F' : Matrix (Fin n) (Fin n) ℚ)
     (hF : F.IsSymm) (hdet : F.det ≠ 0)
-    (hF' : F'.IsSymm) (hdet' : F'.det ≠ 0)
-    (c : SpecialOrthogonalRealFormCongruenceData F F')
+    (_hF' : F'.IsSymm) (_hdet' : F'.det ≠ 0)
+    (_c : SpecialOrthogonalRealFormCongruenceData F F')
     (x : (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℝ))).toSubmodule) :
     specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ)) :=
@@ -306,7 +308,7 @@ theorem specialFormPreservingSmoothRealFormCongruenceAmbientTransition_eq_identi
     (c : SpecialOrthogonalRealFormCongruenceData F F')
     (y : (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℝ))).toSubmodule)
-    (hcong :
+    (_hcong :
       c.groupEquiv
           ((specialFormPreservingSmoothRealIdentityChart F hF hdet).symm y) ∈
         (specialFormPreservingSmoothRealIdentityChart F' hF' hdet').source) :
@@ -423,7 +425,7 @@ theorem isOpen_specialFormPreservingSmoothRealFormCongruencePointCenteredCommuta
     simp only [
       specialFormPreservingSmoothRealFormCongruencePointCenteredCommutationSet,
       C, I, J, p, q, S, K, g, shift, gS, A1, A2, A3, A4,
-      Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+      Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq]
     tauto
   rw [hset]
   exact hfinal
@@ -486,9 +488,7 @@ theorem specialFormPreservingSmoothRealFormCongruencePointCentered_square
       rw [J.left_inv hycong]
       exact hycongPoint
   have hSformula : S y = I (p⁻¹ * I.symm y) := by
-    simpa only [S, I, p,
-      specialFormPreservingSmoothRealFormCongruenceSourcePointTransitionAt]
-      using
+    exact
         specialFormPreservingSmoothRealSkewAdjointTransition_apply
           F hF hdet 1 p y hyS
   have hTformula :
@@ -505,7 +505,7 @@ theorem specialFormPreservingSmoothRealFormCongruencePointCentered_square
   rw [specialFormPreservingSmoothRealFormCongruenceTargetPointTransitionAt]
   apply e.injective
   rw [e.apply_symm_apply, hTformula, hCrossS, hCross]
-  congr 1
+  refine congrArg (⇑J) ?_
   rw [J.left_inv hycong]
   have hIshift : I.symm (S y) = p⁻¹ * I.symm y := by
     rw [hSformula, I.left_inv hyshift]

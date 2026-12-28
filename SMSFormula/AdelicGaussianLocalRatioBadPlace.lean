@@ -35,21 +35,21 @@ local instance lrbpPadicBorelSpace (p : ℕ) [Fact p.Prime] : BorelSpace ℚ_[p]
 positive and finite. -/
 theorem padicSquareBranchAtlasGlue_integral_ne_zero_ne_top {N : ℕ} {p : ℕ} [Fact p.Prime]
     (G : Matrix (Fin N) (Fin N) ℚ_[p]) (point : ℕ → Fin N → ℚ_[p])
-    (hpoint : ∀ i, G.toQuadraticMap' (point i) ≠ 0)
-    (tH : ∀ i, Measure ((G.toQuadraticMap').anisotropicOrthogonal (point i)))
+    (hpoint : ∀ i, G.toQuadraticForm' (point i) ≠ 0)
+    (tH : ∀ i, Measure ((G.toQuadraticForm').anisotropicOrthogonal (point i)))
     [∀ i, (tH i).IsAddHaarMeasure]
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure] (νv : Measure (Fin N → ℚ_[p]))
     [νv.IsAddHaarMeasure]
-    (hcover : {w | G.toQuadraticMap' w ≠ 0} ⊆
-      ⋃ i, (G.toQuadraticMap').padicSquareBranchAtlasRegion p point hpoint i)
+    (hcover : {w | G.toQuadraticForm' w ≠ 0} ⊆
+      ⋃ i, (G.toQuadraticForm').padicSquareBranchAtlasRegion p point hpoint i)
     {value : ℚ_[p]} (hv0 : value ≠ 0) {u : Fin N → ℚ_[p]} (hu1 : ‖u‖ ≤ 1)
-    (hu : G.toQuadraticMap' u = value) :
-    (G.toQuadraticMap').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
+    (hu : G.toQuadraticForm' u = value) :
+    (G.toQuadraticForm').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
         {x | ‖x.val‖ ≤ 1} ≠ 0 ∧
-      (G.toQuadraticMap').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
+      (G.toQuadraticForm').padicSquareBranchAtlasGlue p point hpoint tH νs νv value
         {x | ‖x.val‖ ≤ 1} ≠ ⊤ := by
   obtain ⟨B₀, hB₀o, hMB₀, hB₀⟩ :=
-    (G.toQuadraticMap').exists_isOpen_padicSquareBranchAtlasGlue_integralPoints_mul p
+    (G.toQuadraticForm').exists_isOpen_padicSquareBranchAtlasGlue_integralPoints_mul p
       point hpoint tH νs νv hcover value hv0
   set B := B₀ ∩ ball value 1
   have hBo : IsOpen B := hB₀o.inter isOpen_ball
@@ -57,14 +57,14 @@ theorem padicSquareBranchAtlasGlue_integral_ne_zero_ne_top {N : ℕ} {p : ℕ} [
   have hνB0 : νs B ≠ 0 := hBo.measure_ne_zero νs ⟨value, hMB₀, mem_ball_self one_pos⟩
   have hball : {vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} = closedBall 0 1 := by
     ext w; simp [mem_closedBall, dist_zero_right]
-  have hopen : IsOpen ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticMap' ⁻¹' B) := by
+  have hopen : IsOpen ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticForm' ⁻¹' B) := by
     rw [hball]
     exact (IsUltrametricDist.isOpen_closedBall _ one_ne_zero).inter
       (hBo.preimage (continuous_toQuadraticMap'_padic G))
-  have hL0 : νv ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticMap' ⁻¹' B) ≠ 0 :=
-    hopen.measure_ne_zero νv ⟨u, hu1, show G.toQuadraticMap' u ∈ B from by
+  have hL0 : νv ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticForm' ⁻¹' B) ≠ 0 :=
+    hopen.measure_ne_zero νv ⟨u, hu1, show G.toQuadraticForm' u ∈ B from by
       rw [hu]; exact ⟨hMB₀, mem_ball_self one_pos⟩⟩
-  have hLt : νv ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticMap' ⁻¹' B) ≠ ⊤ := by
+  have hLt : νv ({vector : Fin N → ℚ_[p] | ‖vector‖ ≤ 1} ∩ G.toQuadraticForm' ⁻¹' B) ≠ ⊤ := by
     refine ((measure_mono inter_subset_left).trans_lt ?_).ne
     rw [hball]
     exact (isCompact_closedBall 0 1).measure_lt_top
@@ -81,7 +81,7 @@ theorem inter_latticeShell_eq_image_of_carry (p : ℕ) [Fact p.Prime]
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[p],
       P.blockToAmbientBaseChangeIsometryEquiv hx ℚ_[p] z.1 ∈ T ↔ z ∈ O') :
     T ∩ {w | (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') w = algebraMap ℚ ℚ_[p]
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') w = algebraMap ℚ ℚ_[p]
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)} =
       (P.blockToAmbientPadicContinuousLinearEquiv hx p) '' (Subtype.val '' O') := by
   ext w
@@ -99,7 +99,7 @@ theorem inter_latticeShell_eq_image_of_carry (p : ℕ) [Fact p.Prime]
   · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩
     refine ⟨(hcarry z).mpr hz, ?_⟩
     change (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') ((P.blockToAmbientPadicContinuousLinearEquiv hx p) z.1) = _
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') ((P.blockToAmbientPadicContinuousLinearEquiv hx p) z.1) = _
     rw [latticeGram_blockToAmbient L P hx p]
     exact z.2
 
@@ -109,19 +109,19 @@ theorem localScale_ne_zero_ne_top (p : ℕ) [Fact p.Prime]
     (tH₁ : ∀ i, Measure (((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).anisotropicOrthogonal (point₁ i))) [∀ i, (tH₁ i).IsAddHaarMeasure]
     (hcover₁ : {w | ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]) w ≠ 0} ⊆ ⋃ i, ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchAtlasRegion p point₁ hpoint₁ i)
     (point₂ : ℕ → Fin n → ℚ_[p]) (hpoint₂ : ∀ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') (point₂ i) ≠ 0)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') (point₂ i) ≠ 0)
     (tH₂ : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point₂ i))) [∀ i, (tH₂ i).IsAddHaarMeasure]
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point₂ i))) [∀ i, (tH₂ i).IsAddHaarMeasure]
     (hcover₂ : {w | (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') w ≠ 0} ⊆ ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion p point₂ hpoint₂ i)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') w ≠ 0} ⊆ ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion p point₂ hpoint₂ i)
     (νs : Measure ℚ_[p]) [νs.IsAddHaarMeasure]
     (μ₁ : Measure (Fin (m + 1) → ℚ_[p])) (μ₂ : Measure (Fin n → ℚ_[p]))
     [μ₁.IsAddHaarMeasure] [μ₂.IsAddHaarMeasure] {value : ℚ_[p]} (hvalue : value ≠ 0)
     (hG0 : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂ value {x | ‖x.1‖ ≤ 1} ≠ 0)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂ value {x | ‖x.1‖ ≤ 1} ≠ 0)
     (hGt : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂ value {x | ‖x.1‖ ≤ 1} ≠ ⊤)
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasGlue p point₂ hpoint₂ tH₂ νs μ₂ value {x | ‖x.1‖ ≤ 1} ≠ ⊤)
     {r : ℝ≥0∞} (hr0 : r ≠ 0) (hrt : r ≠ ⊤) :
     r * (νs (closedBall 0 1) * ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchAtlasGlue p point₁ hpoint₁ tH₁ νs μ₁ value
         (Subtype.val ⁻¹' ((P.blockToAmbientPadicContinuousLinearEquiv hx p) ⁻¹' closedBall 0 1))) ≠ 0 ∧
@@ -139,7 +139,7 @@ theorem localScale_ne_zero_ne_top (p : ℕ) [Fact p.Prime]
   rw [Set.image_preimage_eq _ (P.blockToAmbientPadicContinuousLinearEquiv hx p).surjective] at htr
   have hball : (Subtype.val ⁻¹' closedBall (0 : Fin n → ℚ_[p]) 1 :
       Set {w : Fin n → ℚ_[p] // (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') w = value}) = {x | ‖x.1‖ ≤ 1} := by
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') w = value}) = {x | ‖x.1‖ ≤ 1} := by
     ext w; simp [mem_closedBall, dist_zero_right]
   rw [hball] at htr
   have hν0 : νs (closedBall (0 : ℚ_[p]) 1) ≠ 0 :=
@@ -162,14 +162,14 @@ theorem localMass_mul_stabilizerScale_eq_of_carry (M : ℤ) (Pr : Finset ℕ) (e
     (hM : (((M : ℤ) : ℤ_[p]) : ℚ_[p]) ≠ 0)
     (point₂ : ℕ → Fin n → ℚ_[p])
     (hpoint₂ : ∀ i, ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' (point₂ i) ≠ 0)
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' (point₂ i) ≠ 0)
     (tH₂ : ∀ i, Measure ((((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').anisotropicOrthogonal (point₂ i)))
+      (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').anisotropicOrthogonal (point₂ i)))
     [∀ i, (tH₂ i).IsAddHaarMeasure]
     (hcover₂ : {w | ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w ≠ 0} ⊆
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w ≠ 0} ⊆
       ⋃ i, (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').padicSquareBranchAtlasRegion
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').padicSquareBranchAtlasRegion
           p point₂ hpoint₂ i)
     (point₁ : ℕ → Fin (m + 1) → ℚ_[p])
     (hpoint₁ : ∀ i, (P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p] (point₁ i) ≠ 0)
@@ -188,7 +188,7 @@ theorem localMass_mul_stabilizerScale_eq_of_carry (M : ℤ) (Pr : Finset ℕ) (e
       P.blockToAmbientBaseChangeIsometryEquiv hx ℚ_[p] z.1 ∈ PadicInt.restrictedIntegralVectors (e p) (R p) ↔ z ∈ O')
     (hMx : algebraMap ℚ ℚ_[p] (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) = (((M : ℤ) : ℤ_[p]) : ℚ_[p]))
     {u : Fin n → ℚ_[p]} (hu1 : ‖u‖ ≤ 1) (hu : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]))
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]))
     {volV volW c r : ℝ≥0∞} (hdens : volV = volW * c)
     (hstab : ∀ T : Set (Fin (m + 1) → ℚ_[p]), MeasurableSet T →
       T ∩ {z | ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[p]) z = (((M : ℤ) : ℤ_[p]) : ℚ_[p])} = Subtype.val '' O' →

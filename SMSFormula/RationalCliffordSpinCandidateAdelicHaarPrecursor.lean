@@ -34,9 +34,9 @@ coordinate embedding. -/
 noncomputable instance
     fullAdelicCliffordSpinCandidateGroupSecondCountableTopology :
     SecondCountableTopology V.FullAdelicCliffordSpinCandidateGroup := by
-  letI : SecondCountableTopology (Finset (Fin n) → RationalAdele) :=
+  let : SecondCountableTopology (Finset (Fin n) → RationalAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) RationalAdele) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact
@@ -203,7 +203,7 @@ noncomputable def ofFundamentalDomain
   quotientMeasure :=
     V.fullAdelicCliffordSpinCandidateReferenceFundamentalDomainQuotientMeasure F
   isMeasurableWeilQuotientMeasure := by
-    letI : Countable
+    let : Countable
         V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
       V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup_countable
     constructor

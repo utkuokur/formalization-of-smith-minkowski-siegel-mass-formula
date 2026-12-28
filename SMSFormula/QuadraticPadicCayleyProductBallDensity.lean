@@ -6,6 +6,8 @@ derivative, and that determinant is the group determinant form on the
 actual frame columns, i.e. the quantity in the closed full density law. The
 source and target coordinate Haar measures are matched only through the
 index concatenation; no Haar normalization, chart or baseline is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric
 open scoped Matrix.Norms.Operator Topology ENNReal NNReal
@@ -44,7 +46,7 @@ theorem addHaarScalarFactor_map_symm_eq_nnnorm_det
   have hinv : L = (A.trans R.symm).symm := by ext; rfl
   rw [hinv]
   change ‖LinearMap.det ((A.trans R.symm).toLinearEquiv.symm : (ι → ℚ_[p]) →ₗ[ℚ_[p]] _)‖₊⁻¹ = _
-  rw [LinearEquiv.det_coe_symm, nnnorm_inv, inv_inv]
+  rw [LinearEquiv.det_coe_symm, nnNorm_inv, inv_inv]
 
 end Padic
 
@@ -76,7 +78,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
       skewAdjointPadicCayleyForwardMatrix (W.nonisotropicLastExtension a ha).pairingMatrix p X)
     (v : Fin n → E)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The frame map on the product basis is exactly the actual frame columns. -/
 theorem lastCayleyProductFrameMap_prodBasis
     (i : Fin (Module.finrank ℚ (skewAdjointMatricesLieSubalgebra W.pairingMatrix)) ⊕ Fin n) :
@@ -89,16 +90,27 @@ theorem lastCayleyProductFrameMap_prodBasis
         (fun j ↦ W.lastCayleyProductIntrinsicDerivative a ha p S dS z hS hSO Y hY X hX hproduct
           (0, v j)) i := by
   classical
-  rw [W.lastCayleyProductFrameMap_apply]
+  refine (W.lastCayleyProductFrameMap_apply a ha p S dS z hS hSO Y hY X hX hproduct v _).trans ?_
   cases i with
   | inl i =>
-    rw [Module.Basis.prod_apply_inl_fst, Module.Basis.prod_apply_inl_snd]
-    simp
+    refine congrArg (W.lastCayleyProductIntrinsicDerivative a ha p S dS z hS hSO Y hY X hX hproduct)
+      (Prod.ext ?_ ?_)
+    · exact Module.Basis.prod_apply_inl_fst (skewAdjointScalarExtensionFinBasis (K := ℚ_[p])
+        W.pairingMatrix) (Pi.basisFun ℚ_[p] (Fin n)) i
+    · change ∑ k, (((skewAdjointScalarExtensionFinBasis (K := ℚ_[p]) W.pairingMatrix).prod
+        (Pi.basisFun ℚ_[p] (Fin n))) (Sum.inl i)).2 k • v k = 0
+      rw [Module.Basis.prod_apply_inl_snd]
+      simp
   | inr j =>
-    rw [Module.Basis.prod_apply_inr_fst, Module.Basis.prod_apply_inr_snd]
-    simp [Pi.basisFun_apply, Pi.single_apply] <;> rfl
+    refine congrArg (W.lastCayleyProductIntrinsicDerivative a ha p S dS z hS hSO Y hY X hX hproduct)
+      (Prod.ext ?_ ?_)
+    · exact Module.Basis.prod_apply_inr_fst (skewAdjointScalarExtensionFinBasis (K := ℚ_[p])
+        W.pairingMatrix) (Pi.basisFun ℚ_[p] (Fin n)) j
+    · change ∑ k, (((skewAdjointScalarExtensionFinBasis (K := ℚ_[p]) W.pairingMatrix).prod
+        (Pi.basisFun ℚ_[p] (Fin n))) (Sum.inr j)).2 k • v k = v j
+      rw [Module.Basis.prod_apply_inr_snd]
+      simp [Pi.basisFun_apply, Pi.single_apply]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The determinant of a linear map read in source/target coordinates,
 matched by the index concatenation, is the group determinant form on the
 images of the source basis. -/
@@ -131,7 +143,11 @@ theorem lastCayleyProduct_coordinate_det_eq_groupForm
     change (W.lastCayleyProductIndexCoordinates a ha p).symm
       (W.lastCayleyProductTargetCoordinates a ha p
         (T ((W.lastCayleyProductSourceCoordinates p).symm (Pi.basisFun ℚ_[p] _ i)))) j = _
-    rw [h1, Module.Basis.equivFun_apply, Module.Basis.repr_reindex_apply]
+    rw [h1]
+    refine Eq.trans ?_ (congrFun (Module.Basis.equivFun_apply
+      (c.reindex (W.lastOrbitIndexEquiv a ha)) (T (B i))) j).symm
+    refine Eq.trans ?_ (Module.Basis.repr_reindex_apply (b := c)
+      (e := W.lastOrbitIndexEquiv a ha) (x := T (B i)) j).symm
     rfl
   have hdet : LinearMap.det L = (Pi.basisFun ℚ_[p] _).det (fun i ↦ L (Pi.basisFun ℚ_[p] _ i)) := by
     rw [show (fun i ↦ L (Pi.basisFun ℚ_[p] _ i)) = L ∘ (Pi.basisFun ℚ_[p] _) from rfl,
@@ -146,8 +162,9 @@ theorem lastCayleyProduct_coordinate_det_eq_groupForm
       (c.reindex (W.lastOrbitIndexEquiv a ha)).repr (T (B j)) i
     exact congrFun
       (Module.Basis.equivFun_apply (c.reindex (W.lastOrbitIndexEquiv a ha)) (T (B j))) i
-  rw [hmat, ← Module.Basis.det_apply, Module.Basis.det_reindex]
-  rfl
+  rw [hmat]
+  exact (Module.Basis.det_apply (c.reindex (W.lastOrbitIndexEquiv a ha)) (fun i ↦ T (B i))).symm.trans
+    (Module.Basis.det_reindex c (fun i ↦ T (B i)) (W.lastOrbitIndexEquiv a ha))
 
 section Capstone
 

@@ -8,6 +8,8 @@ ordinary overlap subtypes and maps them to the same exact group-overlap
 subtype.  No nested target-side coordinate homeomorphism is constructed.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -288,7 +290,7 @@ theorem map_specialFormPreservingSmoothRealFormCongruenceAmbientSourceToStandard
       rw [
         map_specialFormPreservingSmoothRealFormCongruenceAmbientStandardTargetOverlapMeasure]
     _ = Measure.map Subtype.val (q • μt) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ measurable_subtype_coe.aemeasurable]
 
 /-- The local common-group measure induced by transported source
 coordinates. -/
@@ -353,7 +355,7 @@ theorem specialFormPreservingSmoothRealFormCongruenceTransportedGroupOverlapMeas
   change Measure.map S μs = q • Measure.map R μt
   apply map_left_eq_smul_map_right_of_map_trans_symm_explicitRealForm
     S.toMeasurableEquiv R.toMeasurableEquiv μs μt q
-  simpa only [S, R, K] using
+  exact
     map_specialFormPreservingSmoothRealFormCongruenceAmbientSourceToStandardTarget
       F F' hF hdet hF' hdet' c
 

@@ -34,8 +34,6 @@ local instance centralFactorPrimeFact (v : IsDedekindDomain.HeightOneSpectrum �
 local instance centralFactorDecidableEq : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 noncomputable local instance centralFactorPadicUnitMeasurableSpace (p : ℕ) [Fact (Nat.Prime p)] :
     MeasurableSpace ℚ_[p]ˣ := borel _
@@ -88,7 +86,97 @@ theorem haar_padicIntegralUnits_eq_two_mul (p : ℕ) [Fact p.Prime] (hp : p ≠ 
 def padicIntegralUnitsHaarMass (p : ℕ) [Fact p.Prime] : ℝ≥0∞ :=
   (Measure.haar : Measure ℚ_[p]ˣ) (padicIntegralUnitsSubgroup p : Set ℚ_[p]ˣ)
 
-set_option backward.isDefEq.respectTransparency false in
+/-- Slices of the integral part of a central-fiber image, in an abstract group setting: over a
+point `g ∈ T` with a lift `y`, the slice is the translate `fν(y) · (U ∩ squares)`. -/
+private theorem preimage_prodMk_inter_range_eq {G K H : Type*} [Group G] [CommGroup K] [Group H]
+    (fν : G →* K) (fπ : G →* H) (s : K →* G) (hs : ∀ a, fν (s a) = a ^ 2)
+    (hker : s.range = fπ.ker) (U : Subgroup K) (T : Subgroup H) {g : H} (hg : g ∈ T) {y : G}
+    (hyU : fν y ∈ U) (hyg : fπ y = g) :
+    (fun t ↦ (t, g)) ⁻¹' (((U : Set K) ×ˢ (T : Set H)) ∩ Set.range (fν.prod fπ)) =
+      (fun t ↦ (fν y)⁻¹ * t) ⁻¹' ((U ⊓ Subgroup.square K : Subgroup K) : Set K) := by
+  ext t
+  simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_prod, SetLike.mem_coe, Set.mem_range,
+    Subgroup.mem_inf, Subgroup.mem_square, MonoidHom.prod_apply, Prod.mk.injEq]
+  constructor
+  · rintro ⟨⟨ht, -⟩, x, hxν, hxπ⟩
+    have hk : x * y⁻¹ ∈ s.range := by
+      rw [hker, MonoidHom.mem_ker, map_mul, map_inv, hxπ, hyg, mul_inv_cancel]
+    obtain ⟨a, ha⟩ := hk
+    refine ⟨U.mul_mem (U.inv_mem hyU) ht, a, ?_⟩
+    rw [← hxν, ← inv_mul_cancel_right x y, ← ha, map_mul, hs, pow_two, mul_comm (a * a),
+      inv_mul_cancel_left]
+  · rintro ⟨hmem, b, hb⟩
+    have hsb : fπ (s b) = 1 := by
+      rw [← MonoidHom.mem_ker, ← hker]
+      exact ⟨b, rfl⟩
+    refine ⟨⟨?_, hg⟩, s b * y, ?_, ?_⟩
+    · simpa using U.mul_mem hyU hmem
+    · rw [map_mul, hs, pow_two, ← hb, mul_comm, mul_inv_cancel_left]
+    · rw [map_mul, hsb, one_mul, hyg]
+
+/-- The product measure of the integral part of a central-fiber image, in an abstract
+group setting: `(μ × ν)((U × T) ∩ range (fν, fπ)) = μ(U ∩ squares) · ν(T)`. -/
+private theorem prod_inter_range_eq_mul {G K H : Type*} [Group G] [CommGroup K] [Group H]
+    {mK : MeasurableSpace K} {mH : MeasurableSpace H} (μ : Measure K) (ν : Measure H) [SFinite μ]
+    (hν : SFinite ν) (hμ : ∀ (c : K) (B : Set K), μ ((fun t ↦ c * t) ⁻¹' B) = μ B)
+    (fν : G →* K) (fπ : G →* H) (s : K →* G) (hs : ∀ a, fν (s a) = a ^ 2)
+    (hker : s.range = fπ.ker) (U : Subgroup K) (T : Subgroup H) (hT : MeasurableSet (T : Set H))
+    (hA : MeasurableSet (((U : Set K) ×ˢ (T : Set H)) ∩ Set.range (fν.prod fπ)))
+    (hlift : ∀ g ∈ T, ∃ y, fν y ∈ U ∧ fπ y = g) :
+    (μ.prod ν) (((U : Set K) ×ˢ (T : Set H)) ∩ Set.range (fν.prod fπ)) =
+      μ ((U ⊓ Subgroup.square K : Subgroup K) : Set K) * ν T := by
+  have hslice : ∀ g, μ ((fun t ↦ (t, g)) ⁻¹' (((U : Set K) ×ˢ (T : Set H)) ∩
+      Set.range (fν.prod fπ))) =
+        (T : Set H).indicator (fun _ ↦ μ ((U ⊓ Subgroup.square K : Subgroup K) : Set K)) g := by
+    intro g
+    by_cases hg : g ∈ T
+    · obtain ⟨y, hyU, hyg⟩ := hlift g hg
+      rw [Set.indicator_of_mem hg, preimage_prodMk_inter_range_eq fν fπ s hs hker U T hg hyU hyg,
+        hμ]
+    · rw [Set.indicator_of_notMem hg]
+      exact measure_mono_null (fun t ht ↦ (hg ht.1.2).elim) measure_empty
+  rw [Measure.prod_apply_symm hA, lintegral_congr hslice, lintegral_indicator_const hT]
+
+/-- The central factor of the product measure at an odd prime, given integral lifts:
+`2 · (Haar × vol_SO)((ℤ_p^× × SO_int) ∩ range φ) = Haar(ℤ_p^×) · vol_SO(SO_int)`. -/
+private theorem two_mul_differentialProductMeasure_eq_haar_mul (p : ℕ) [Fact p.Prime] (hp : p ≠ 2)
+    (hlift : ∀ g ∈ V.padicSpecialOrthogonalIntegralSubgroup p,
+      ∃ y : V.CliffordGeneralSpinIntrinsicPoint ℚ_[p],
+        CliffordGeneralSpinIntrinsicPoint.similitudeGroupHom V ℚ_[p] y ∈
+            padicIntegralUnitsSubgroup p ∧
+          CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom V ℚ_[p] y = g) :
+    2 * V.padicCliffordGeneralSpinHorizontalDifferentialProductMeasure p
+        (((padicIntegralUnitsSubgroup p : Set ℚ_[p]ˣ) ×ˢ
+            (V.padicSpecialOrthogonalIntegralSubgroup p :
+              Set (V.specialOrthogonalMatrixGroup ℚ_[p]))) ∩
+          Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p])) =
+      padicIntegralUnitsHaarMass p *
+        V.padicInvariantDifferentialGroupMeasure p
+          (V.padicSpecialOrthogonalIntegralSubgroup p :
+            Set (V.specialOrthogonalMatrixGroup ℚ_[p])) := by
+  have hsf := @instSFiniteOfSigmaFinite _ _ _
+    (padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite p n V.pairingMatrix V.form_symm
+      V.form_det_ne_zero)
+  have hGo := V.isOpen_padicSpecialOrthogonalIntegralSubgroup p
+  have hA : MeasurableSet
+      (((padicIntegralUnitsSubgroup p : Set ℚ_[p]ˣ) ×ˢ
+          (V.padicSpecialOrthogonalIntegralSubgroup p :
+            Set (V.specialOrthogonalMatrixGroup ℚ_[p]))) ∩
+        Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℚ_[p])) :=
+    (((isOpen_padicIntegralUnitsSubgroup p).prod hGo).inter
+      (V.isOpen_padicCliffordGeneralSpinCentralFiberImage p)).measurableSet
+  exact (congrArg (2 * ·) (prod_inter_range_eq_mul (Measure.haar : Measure ℚ_[p]ˣ)
+      (V.padicInvariantDifferentialGroupMeasure p) hsf (measure_preimage_mul _)
+      (CliffordGeneralSpinIntrinsicPoint.similitudeGroupHom V ℚ_[p])
+      (CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom V ℚ_[p])
+      (CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V ℚ_[p])
+      (CliffordGeneralSpinIntrinsicPoint.similitudeGroupHom_comp_scalarGroupHom V ℚ_[p])
+      (CliffordGeneralSpinIntrinsicPoint.range_scalarGroupHom_eq_ker_toSpecialOrthogonalGroupHom V
+        ℚ_[p])
+      (padicIntegralUnitsSubgroup p) (V.padicSpecialOrthogonalIntegralSubgroup p)
+      hGo.measurableSet hA hlift)).trans
+    ((mul_assoc _ _ _).symm.trans (congrArg (· * _) (haar_padicIntegralUnits_eq_two_mul p hp).symm))
+
 /-- Central factor: at an odd horizontal good place with integral lifts,
 `v^G_{V,p} = Haar(ℤ_p^×) · vol_SO(SO_int)`. -/
 theorem padicCliffordGeneralSpinHorizontalIntegralVolume_eq_haar_mul
@@ -104,107 +192,11 @@ theorem padicCliffordGeneralSpinHorizontalIntegralVolume_eq_haar_mul
       padicIntegralUnitsHaarMass (Rat.HeightOneSpectrum.primesEquiv v.1).1 *
         V.padicInvariantDifferentialGroupMeasure (Rat.HeightOneSpectrum.primesEquiv v.1).1
           (V.padicSpecialOrthogonalIntegralSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 :
-            Set (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1])) := by
-  rw [padicIntegralUnitsHaarMass]
-  haveI := padicCayleySpecialOrthogonalDifferentialMeasure_isHaarMeasure
-    (Rat.HeightOneSpectrum.primesEquiv v.1).1 n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  haveI : SigmaFinite (padicCayleySpecialOrthogonalDifferentialMeasure
-      (Rat.HeightOneSpectrum.primesEquiv v.1).1 n V.pairingMatrix V.form_det_ne_zero) :=
-    padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
-      (Rat.HeightOneSpectrum.primesEquiv v.1).1 n V.pairingMatrix V.form_symm V.form_det_ne_zero
-  have hUo := isOpen_padicIntegralUnitsSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  have hGo := V.isOpen_padicSpecialOrthogonalIntegralSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  have hRo := V.isOpen_padicCliffordGeneralSpinCentralFiberImage (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  rw [MonoidHom.coe_range] at hRo
-  have hA : MeasurableSet
-      (((padicIntegralUnitsSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 : Set _) ×ˢ
-          (V.padicSpecialOrthogonalIntegralSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 :
-            Set (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]))) ∩
-        Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V
-          ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1])) :=
-    ((hUo.prod hGo).inter hRo).measurableSet
-  set Q : Set ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]ˣ :=
-    ((padicIntegralUnitsSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 ⊓
-      Subgroup.square ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]ˣ :
-        Subgroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]ˣ) :
-      Set ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]ˣ) with hQ
-  -- the slices
-  have hslice : ∀ g : V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1],
-      (Measure.haar : Measure ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]ˣ)
-        ((fun t ↦ (t, g)) ⁻¹'
-          (((padicIntegralUnitsSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 : Set _) ×ˢ
-            (V.padicSpecialOrthogonalIntegralSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 :
-              Set (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]))) ∩
-          Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V
-            ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]))) =
-      (V.padicSpecialOrthogonalIntegralSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 :
-          Set (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1])).indicator
-        (fun _ ↦ (Measure.haar : Measure ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]ˣ) Q) g := by
-    intro g
-    by_cases hg : g ∈ V.padicSpecialOrthogonalIntegralSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1
-    · rw [Set.indicator_of_mem hg]
-      obtain ⟨y, hy, hyg⟩ := hlift g hg
-      have hy0 : y.similitude ∈ padicIntegralUnitsSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 :=
-        hy.2.2.1
-      have hsl : (fun t ↦ (t, g)) ⁻¹'
-          (((padicIntegralUnitsSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 : Set _) ×ˢ
-            (V.padicSpecialOrthogonalIntegralSubgroup (Rat.HeightOneSpectrum.primesEquiv v.1).1 :
-              Set (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]))) ∩
-          Set.range (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V
-            ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1])) =
-          (fun t ↦ y.similitude⁻¹ * t) ⁻¹' Q := by
-        ext t
-        simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_prod, SetLike.mem_coe, Set.mem_range,
-          hQ, Subgroup.mem_inf, Subgroup.mem_square]
-        constructor
-        · rintro ⟨⟨ht, -⟩, x, hx⟩
-          have hxν : x.similitude = t := congrArg Prod.fst hx
-          have hxπ : CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom V _ x = g :=
-            congrArg Prod.snd hx
-          have hker : x * y⁻¹ ∈
-              (CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom V _).ker := by
-            rw [MonoidHom.mem_ker, map_mul, map_inv, hxπ, hyg, mul_inv_cancel]
-          rw [← CliffordGeneralSpinIntrinsicPoint.range_scalarGroupHom_eq_ker_toSpecialOrthogonalGroupHom]
-            at hker
-          obtain ⟨a, ha⟩ := hker
-          have hxa : x = CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V _ a * y := by
-            rw [ha, inv_mul_cancel_right]
-          have htt : t = a ^ 2 * y.similitude := by
-            rw [← hxν, hxa, CliffordGeneralSpinIntrinsicPoint.mul_similitude]; rfl
-          refine ⟨(padicIntegralUnitsSubgroup _).mul_mem
-            ((padicIntegralUnitsSubgroup _).inv_mem hy0) ht, a, ?_⟩
-          rw [htt, pow_two, mul_comm, mul_inv_cancel_right]
-        · rintro ⟨hmem, b, hb⟩
-          have ht : t = y.similitude * (b * b) := by
-            rw [← hb, mul_inv_cancel_left]
-          refine ⟨⟨?_, hg⟩, CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V _ b * y, ?_⟩
-          · have := (padicIntegralUnitsSubgroup _).mul_mem hy0 hmem
-            rwa [mul_inv_cancel_left] at this
-          · refine Prod.ext ?_ ?_
-            · change (CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V _ b * y).similitude = t
-              rw [CliffordGeneralSpinIntrinsicPoint.mul_similitude, ht]
-              change b ^ 2 * y.similitude = _
-              rw [pow_two, mul_comm]
-            · change CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom V _
-                (CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V _ b * y) = g
-              rw [map_mul, hyg]
-              have : CliffordGeneralSpinIntrinsicPoint.scalarGroupHom V _ b ∈
-                  (CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom V _).ker := by
-                rw [← CliffordGeneralSpinIntrinsicPoint.range_scalarGroupHom_eq_ker_toSpecialOrthogonalGroupHom]
-                exact ⟨b, rfl⟩
-              rw [MonoidHom.mem_ker.mp this, one_mul]
-      rw [hsl, measure_preimage_mul]
-    · rw [Set.indicator_of_notMem hg]
-      exact measure_mono_null (fun t ht ↦ (hg ht.1.2).elim) measure_empty
-  rw [V.padicCliffordGeneralSpinHorizontalIntegralVolume_eq_two_mul S v hlift,
-    padicCliffordGeneralSpinHorizontalDifferentialProductMeasure, padicInvariantDifferentialGroupMeasure,
-    Measure.prod_apply_symm hA]
-  simp_rw [hslice]
-  rw [lintegral_indicator_const hGo.measurableSet, haar_padicIntegralUnits_eq_two_mul _ hp2, ← hQ,
-    ← mul_assoc]
-  rfl
+            Set (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1])) :=
+  (V.padicCliffordGeneralSpinHorizontalIntegralVolume_eq_two_mul S v hlift).trans
+    (V.two_mul_differentialProductMeasure_eq_haar_mul _ hp2
+      fun g hg ↦ (hlift g hg).imp fun _ hy ↦ ⟨hy.1.2.2.1, hy.2⟩)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The integral `SO` subgroup at `p` is the height-one integral local
 factor. -/
 theorem padicSpecialOrthogonalIntegralSubgroup_eq_heightOne (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -212,9 +204,7 @@ theorem padicSpecialOrthogonalIntegralSubgroup_eq_heightOne (v : IsDedekindDomai
       Set (V.specialOrthogonalMatrixGroup ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1])) =
       (V.heightOnePadicSpecialOrthogonalIntegralSubgroup v : Set (V.HeightOnePadicSpecialOrthogonalGroup v)) := by
   ext g
-  change g ∈ V.padicSpecialOrthogonalIntegralSubgroup _ ↔ g ∈ V.heightOnePadicSpecialOrthogonalIntegralSubgroup v
-  rw [V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic,
-    V.mem_padicSpecialOrthogonalIntegralSubgroup_iff]
+  exact (V.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic v g).symm
 
 /-- Central factor in the height-one volumes, for integral lattices at odd
 unimodular admissible horizontal good places:
@@ -245,7 +235,6 @@ theorem padicCliffordGeneralSpinHorizontalIntegralVolume_eq_haar_mul_heightOne {
     have hg' : g ∈ L.rationalQuadraticSpaceMatrix.heightOnePadicSpecialOrthogonalIntegralSubgroup v.1 := by
       have := congrArg (fun T ↦ g ∈ T)
         (L.rationalQuadraticSpaceMatrix.padicSpecialOrthogonalIntegralSubgroup_eq_heightOne v.1)
-      simp only at this
       exact this.mp hg
     obtain ⟨x, hx, hxg⟩ := L.exists_integral_padicCliffordGeneralSpin_toSpecialOrthogonal_eq
       ⟨v.1, hvAdmissible⟩ hvOdd

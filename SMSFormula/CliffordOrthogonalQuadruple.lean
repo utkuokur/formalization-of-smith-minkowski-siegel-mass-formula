@@ -19,7 +19,6 @@ Nothing is chosen.
 noncomputable section
 
 -- the Clifford normalizer uses one rewrite set for every monomial computation
-set_option linter.unusedSimpArgs false
 
 namespace CliffordAlgebra.OrthogonalQuadruple
 
@@ -78,7 +77,7 @@ theorem volume_mul_volume :
     𝔴 * 𝔴 = algebraMap R _ (Q (v 0) * Q (v 1) * Q (v 2) * Q (v 3)) := by
   unfold volume
   simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e30a Q v hv, e21a Q v hv, e31a Q v hv, e32a Q v hv,
-    e10 Q v hv, e20 Q v hv, e21 Q v hv, e31 Q v hv, e32 Q v hv, neg_mul, mul_neg, neg_neg, gen_sq_assoc,
+    mul_neg, neg_neg, gen_sq_assoc,
     gen_sq, mul_smul_comm, smul_neg, smul_smul]
   rw [Algebra.smul_def, ← map_mul]
   congr 1
@@ -89,9 +88,8 @@ theorem gen_mul_volume (i : Fin 4) : 𝔢 i * 𝔴 = -(𝔴 * 𝔢 i) := by
   unfold volume
   fin_cases i <;>
   · simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e30a Q v hv, e21a Q v hv, e31a Q v hv, e32a Q v hv,
-      e10 Q v hv, e20 Q v hv, e30 Q v hv, e21 Q v hv, e31 Q v hv, e32 Q v hv, neg_mul, mul_neg, neg_neg,
-      gen_sq_assoc, gen_sq, mul_smul_comm, smul_neg, smul_smul, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    try simp only [mul_comm, Algebra.smul_def]
+      e30 Q v hv, e31 Q v hv, e32 Q v hv, mul_neg, neg_neg,
+      gen_sq_assoc, gen_sq, mul_smul_comm, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
 
 omit hv in
 theorem involute_volume : involute 𝔴 = 𝔴 := by
@@ -101,8 +99,8 @@ theorem involute_volume : involute 𝔴 = 𝔴 := by
 theorem reverse_volume : reverse 𝔴 = 𝔴 := by
   unfold volume
   simp only [reverse.map_mul, reverse_ι]
-  simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e30a Q v hv, e21a Q v hv, e31a Q v hv, e32a Q v hv,
-    e10 Q v hv, e20 Q v hv, e30 Q v hv, e21 Q v hv, e31 Q v hv, e32 Q v hv, neg_mul, mul_neg, neg_neg]
+  simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, 
+    e30 Q v hv, e31 Q v hv, e32 Q v hv, neg_mul, mul_neg, neg_neg]
 
 /-- Every vector of the span of the `vᵢ` anticommutes with the volume element. -/
 theorem ι_mul_volume_of_mem_span {m : M} (hm : m ∈ Submodule.span R (Set.range v)) :
@@ -127,7 +125,7 @@ theorem even_mul_volume (hspan : ∀ m : M, m ∈ Submodule.span R (Set.range v)
     calc ι Q m₁ * ι Q m₂ * x * 𝔴 = ι Q m₁ * (ι Q m₂ * 𝔴) * x := by
           rw [mul_assoc (ι Q m₁ * ι Q m₂), hx, ← mul_assoc, mul_assoc (ι Q m₁)]
       _ = -((ι Q m₁ * 𝔴) * ι Q m₂ * x) := by rw [h2]; simp only [mul_neg, neg_mul, mul_assoc]
-      _ = 𝔴 * (ι Q m₁ * ι Q m₂ * x) := by rw [h1]; simp only [mul_neg, neg_mul, neg_neg, mul_assoc]
+      _ = 𝔴 * (ι Q m₁ * ι Q m₂ * x) := by rw [h1]; simp only [neg_mul, neg_neg, mul_assoc]
 
 /-! ## The normalized volume element and the central idempotents -/
 

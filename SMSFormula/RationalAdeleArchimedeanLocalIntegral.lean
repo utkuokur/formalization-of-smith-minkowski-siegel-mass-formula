@@ -116,7 +116,6 @@ theorem integral_infiniteAdele_eq_integral_real (F : RationalInfiniteAdele → �
   exact integral_map_equiv
     rationalInfiniteAdeleContinuousAddEquivReal.symm.toHomeomorph.toMeasurableEquiv F
 
-set_option maxHeartbeats 1000000 in
 /-- The archimedean local integral is bounded by one explicit constant for every frequency:
 the modulus of its integrand does not depend on the frequency at all. -/
 theorem norm_archimedean_local_integral_le (L : PositiveDefiniteIntegralLattice n) (c : ℝ) (t : ℚ) :

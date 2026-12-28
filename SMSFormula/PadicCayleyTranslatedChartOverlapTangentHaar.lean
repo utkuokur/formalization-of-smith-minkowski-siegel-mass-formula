@@ -14,6 +14,8 @@ coset gives the local affine pushforward needed before the nonlinear
 transition is reintroduced.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -21,7 +23,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -116,7 +118,7 @@ theorem
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
     fun y => t + y
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     Matrix.skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
   have hsourceMeasurable : Measurable sourceTranslation :=
     (continuous_const.add continuous_id).measurable
@@ -163,7 +165,7 @@ theorem
     _ =
         ‖LinearMap.det A.toLinearMap‖₊⁻¹ •
           Measure.map targetTranslation μ := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ htargetMeasurable.aemeasurable]
     _ = ‖LinearMap.det A.toLinearMap‖₊⁻¹ • μ := by
       rw [htargetMap]
 

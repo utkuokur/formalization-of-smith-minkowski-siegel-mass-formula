@@ -100,7 +100,6 @@ def tripleMoveInverse (G : M3) : M3 :=
   secondEliminationInverse (tripleAfterFirst G) *
     firstEliminationInverse (tripleMiddle G) * tripleStartInverse
 
-set_option maxHeartbeats 4000000 in
 /-- One odd line absorbs any regular even binary block. The resulting three
 coefficients are units; the inverse is supplied, not inferred from a count. -/
 theorem tripleMove_certificate (a b c u : Fin 4) :

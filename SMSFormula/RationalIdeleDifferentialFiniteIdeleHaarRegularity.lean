@@ -20,8 +20,6 @@ open PositiveDefiniteIntegralLattice MeasureTheory Topology
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 2400000
 
 local instance rationalIdeleFiniteRegularityAmbientMeasurableSpace :
     MeasurableSpace RationalFiniteAdeleˣ :=
@@ -63,10 +61,10 @@ local instance rationalIdeleFiniteRegularityLocalSecondCountable
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ˣ := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1] ×
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v).1]ᵐᵒᵖ) :=
     inferInstance
@@ -100,9 +98,9 @@ local instance rationalIdeleFiniteRegularityTailBorelSpace
 embedding into the finite adele ring and its multiplicative opposite. -/
 noncomputable instance rationalFiniteIdeleSecondCountableTopology_differential :
     SecondCountableTopology RationalFiniteAdeleˣ := by
-  letI : SecondCountableTopology RationalFiniteAdeleᵐᵒᵖ :=
+  let : SecondCountableTopology RationalFiniteAdeleᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (RationalFiniteAdele × RationalFiniteAdeleᵐᵒᵖ) :=
     inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
@@ -124,9 +122,9 @@ instance rationalFiniteIdeleDifferentialDirectedMeasure_isLocallyFinite :
     (isOpen_isRationalIdeleDifferentialGenuinePrincipalBlock)
     (exists_mem_rationalIdeleDifferentialGenuinePrincipalBlock) ?_
   intro S
-  letI : LocallyCompactSpace (RationalIdeleDifferentialGenuinePrincipalBlock S) :=
+  let : LocallyCompactSpace (RationalIdeleDifferentialGenuinePrincipalBlock S) :=
     (isOpen_isRationalIdeleDifferentialGenuinePrincipalBlock S).locallyCompactSpace
-  letI := haar_comap_genuineBlock S
+  let := haar_comap_genuineBlock S
   exact inferInstanceAs (IsLocallyFiniteMeasure (rationalFiniteIdeleDifferentialDirectedMeasure.comap
     (Subtype.val : RationalIdeleDifferentialGenuinePrincipalBlock S → _)))
 
@@ -143,7 +141,7 @@ theorem rationalFiniteIdeleDifferentialDirectedMeasure_isOpenPosMeasure :
 cylinder scale. -/
 theorem rationalFiniteIdeleDifferentialDirectedMeasure_isHaarMeasure :
     Measure.IsHaarMeasure rationalFiniteIdeleDifferentialDirectedMeasure := by
-  letI : IsLocallyFiniteMeasure rationalFiniteIdeleDifferentialDirectedMeasure :=
+  let : IsLocallyFiniteMeasure rationalFiniteIdeleDifferentialDirectedMeasure :=
     rationalFiniteIdeleDifferentialDirectedMeasure_isLocallyFinite
   refine
     { toIsMulLeftInvariant :=
@@ -194,10 +192,10 @@ noncomputable instance
     rationalIdeleDifferentialExceptionalTailSourceMeasure_empty_isProbability :
     IsProbabilityMeasure
       (rationalIdeleDifferentialExceptionalTailSourceMeasure ∅) := by
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure ∅) :=
     rationalIdeleDifferentialNormalizedIntegralTailMeasure_isProbability ∅
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (rationalIdeleDifferentialExceptionalProductMeasure ∅) := by
     constructor
     have h := rationalIdeleDifferentialExceptionalProductMeasure_pi
@@ -209,7 +207,7 @@ noncomputable instance
 /-- The coherent measure on the empty genuine block has total mass one. -/
 theorem rationalIdeleDifferentialGenuinePrincipalBlockMeasure_empty_univ :
     rationalIdeleDifferentialGenuinePrincipalBlockMeasure ∅ Set.univ = 1 := by
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (rationalIdeleDifferentialExceptionalTailSourceMeasure ∅) :=
     rationalIdeleDifferentialExceptionalTailSourceMeasure_empty_isProbability
   unfold rationalIdeleDifferentialGenuinePrincipalBlockMeasure
@@ -242,9 +240,9 @@ Haar measure.  In particular no Euler-product scalar survives the gluing. -/
 theorem rationalFiniteIdeleDifferentialDirectedMeasure_eq_haar :
     rationalFiniteIdeleDifferentialDirectedMeasure =
       rationalFiniteIdeleDifferentialHaarMeasure := by
-  letI : SigmaFinite rationalFiniteIdeleDifferentialDirectedMeasure :=
+  let : SigmaFinite rationalFiniteIdeleDifferentialDirectedMeasure :=
     rationalFiniteIdeleDifferentialDirectedMeasure_isSigmaFinite
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       rationalFiniteIdeleDifferentialDirectedMeasure :=
     rationalFiniteIdeleDifferentialDirectedMeasure_isMulLeftInvariant
   apply Eq.symm

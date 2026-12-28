@@ -29,8 +29,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance cofinalRawBlockScaleComparisonDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=

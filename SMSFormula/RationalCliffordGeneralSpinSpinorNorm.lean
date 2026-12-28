@@ -24,8 +24,6 @@ local notation "QK" => V.commutativeScalarExtensionQuadraticForm K
 
 namespace CliffordGeneralSpinIntrinsicPoint
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- An intrinsic general-Spin point differs from the chosen unnormalized
 reflection-pair lift of its orthogonal action by a central scalar. -/

@@ -90,7 +90,7 @@ theorem diagonalBlockLocalMeasureData (hTpos : (T.pairingMatrix.map (algebraMap 
     ⟨|((T.diagonalBlockLocalConstant hδ : ℚ) : ℝ)|, abs_nonneg _⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- nonvanishing
     intro v
-    rw [ne_eq, nnnorm_eq_zero, map_eq_zero]
+    rw [ne_eq, nnNorm_eq_zero, map_eq_zero]
     exact hκ
   · -- one off the exceptional set
     intro v hv
@@ -112,8 +112,9 @@ theorem diagonalBlockLocalMeasureData (hTpos : (T.pairingMatrix.map (algebraMap 
     · have := norm_eq_one_of_not_mem_rationalNonunitPlaces (two_ne_zero : (2 : ℚ) ≠ 0) hv2
       rwa [map_ofNat] at this
   · -- (hr)
-    rw [ENNReal.coe_nnreal_eq]
-    exact T.diagonalBlock_real_mass hT hδ hTpos hδpos hsT hsU
+    exact (T.diagonalBlock_real_mass hT hδ hTpos hδpos hsT hsU).trans
+      (congrArg (· * _) (ENNReal.coe_nnreal_eq
+        ⟨|((T.diagonalBlockLocalConstant hδ : ℚ) : ℝ)|, abs_nonneg _⟩).symm)
   · -- the real `U`-mass is nonzero
     have hUpos := T.posDef_nonisotropicLastExtension_map_real hTpos hδ hδpos
     rw [(UU).realCliffordSpinCandidateChartGluedMeasure_univ_eq_two_mul hsU]
@@ -128,9 +129,12 @@ theorem diagonalBlockLocalMeasureData (hTpos : (T.pairingMatrix.map (algebraMap 
       fun v hv ↦ Finset.mem_union_right _ hv
     have h := Rat.ofReal_abs_mul_prod_padicNormENNRealAtPrime_eq_one_of_subset hκ
       (padicNormPrimeSupport_subset_map_rationalNonunitPlaces _ hsub)
-    rw [Finset.prod_map] at h
-    rw [ENNReal.coe_nnreal_eq, ← h]
-    rfl
+    refine Eq.trans ?_ h
+    refine congrArg₂ (· * ·) (ENNReal.coe_nnreal_eq
+      ⟨|((T.diagonalBlockLocalConstant hδ : ℚ) : ℝ)|, abs_nonneg _⟩) ?_
+    exact (Finset.prod_map (T.diagonalBlockExceptionalPlaces hδ)
+      Rat.HeightOneSpectrum.primesEquiv.toEmbedding
+      (fun q ↦ (T.diagonalBlockLocalConstant hδ).padicNormENNRealAtPrime q)).symm
 
 end LocalData
 

@@ -12,6 +12,8 @@ coordinate balls.
 This module is purely topological and contains no Haar scaling.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology Pointwise

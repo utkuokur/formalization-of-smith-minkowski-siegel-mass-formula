@@ -44,10 +44,10 @@ theorem continuous_padicSquareBranchFiberJacobianInverse_on_domain (form : Quadr
   have hscalar := ((form.anisotropicOrthogonalDecompositionContinuousLinearEquiv point hpoint).symm.continuous.comp
     (continuous_subtype_val.comp (form.continuous_padicSquareBranchFiberMap prime point hpoint value))).snd
   have hcontinuous := (ENNReal.continuous_coe.comp
-    ((continuous_const (y := 2 * form point)).mul hscalar).nnnorm).inv
+    ((continuous_const (y := 2 * form point)).mul hscalar).nnNorm).inv
   convert hcontinuous using 1
   funext transverse
-  dsimp only [Function.comp_def, Pi.mul_apply]
+  dsimp only [Function.comp_def, Pi.mul_apply, Pi.inv_apply]
   rw [form.padicSquareBranchFiberMap_coordinates prime]
   rfl
 
@@ -60,7 +60,7 @@ theorem padicSquareBranchFiberJacobianInverse_ne_top_on_domain (form : Quadratic
   have hnonzero := Rat.padicUnitSquareScalarSource_ne_zero prime hsource
   unfold padicSquareBranchFiberJacobianInverse
   rw [Rat.padicUnitSquareTargetSupportedInverse_eq prime transverse.property]
-  exact ENNReal.inv_ne_top.mpr (ENNReal.coe_ne_zero.mpr (nnnorm_ne_zero_iff.mpr
+  exact ENNReal.inv_ne_top.mpr (ENNReal.coe_ne_zero.mpr (nnNorm_ne_zero_iff.mpr
     (mul_ne_zero (mul_ne_zero (by norm_num) hpoint) hnonzero)))
 
 variable [MeasurableSpace space] [BorelSpace space] [SecondCountableTopology space]
@@ -102,7 +102,7 @@ theorem padicSquareBranchFiberMeasure_finiteAt_nhds_of_mem_range [LocallyCompact
     (form.padicSquareBranchFiberMeasure prime point hpoint transverseMeasure value).FiniteAtFilter (𝓝 vector) := by
   have hform : Continuous form := continuous_iff_continuousAt.mpr
     (fun vector ↦ (form.hasStrictFDerivAt_valueDifferential vector).continuousAt)
-  letI : LocallyCompactSpace {vector : space // form vector = value} :=
+  let : LocallyCompactSpace {vector : space // form vector = value} :=
     (isClosed_eq hform continuous_const).isClosedEmbedding_subtypeVal.locallyCompactSpace
   have hopen : IsOpen (Set.range (form.padicSquareBranchFiberMap prime point hpoint value)) := by
     rw [form.range_padicSquareBranchFiberMap prime point hpoint value]

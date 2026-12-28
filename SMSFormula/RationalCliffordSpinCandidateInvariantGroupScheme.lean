@@ -2,7 +2,7 @@ import SMSFormula.HopfAlgebraAffinePointGroup
 import SMSFormula.RationalCliffordSpinCandidateInvariantHopf
 import SMSFormula.RationalCliffordSpinCandidateInvariantQuotient
 import Mathlib.Algebra.Category.Ring.Epi
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp_
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 /-!
 # The Spin invariant quotient as a group scheme
@@ -46,7 +46,6 @@ noncomputable instance negOneInvariantCoordinateAlgHomGroup
     Group (V.negOneInvariantSubalgebra →ₐ[ℚ] D) :=
   V.negOneInvariantAffinePointGroupData.pointGroup D
 
-set_option diagnostics true in
 def negOneInvariantCoordinateAlgHomToSpecialOrthogonal
     (D : Type) [CommRing D] [Algebra ℚ D] :
     (V.negOneInvariantSubalgebra →ₐ[ℚ] D) →*

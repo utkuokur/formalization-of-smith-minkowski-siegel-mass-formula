@@ -11,6 +11,8 @@ eventual equality at the represented coordinate. Derivative composition is
 done in a separate module.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -350,7 +352,7 @@ theorem isOpen_specialFormPreservingSmoothRealCongruencePointCenteredCommutation
     simp only [
       specialFormPreservingSmoothRealCongruencePointCenteredCommutationSet,
       C, I, J, p, q, S, K, g, shift, gS, A1, A2, A3, A4,
-      Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+      Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq]
     tauto
   rw [hset]
   exact hfinal
@@ -432,8 +434,7 @@ theorem specialFormPreservingSmoothRealCongruencePointCentered_square
       exact hxcongPoint
   have hSformula :
       S x = I (p⁻¹ * I.symm x) := by
-    simpa only [S, I, p,
-      specialFormPreservingSmoothRealCongruenceSourcePointTransitionAt] using
+    exact
       specialFormPreservingSmoothRealSkewAdjointTransition_apply
         F hF hdet 1 p x hxS
   have hTformula :
@@ -453,7 +454,7 @@ theorem specialFormPreservingSmoothRealCongruencePointCentered_square
   apply e.injective
   rw [e.apply_symm_apply]
   rw [hTformula, hPsiS, hPsi]
-  congr 1
+  refine congrArg J ?_
   rw [J.left_inv hxcong]
   have hIshift : I.symm (S x) = p⁻¹ * I.symm x := by
     rw [hSformula, I.left_inv hxshift]

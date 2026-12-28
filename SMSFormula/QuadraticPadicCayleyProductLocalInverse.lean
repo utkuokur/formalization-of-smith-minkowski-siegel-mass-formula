@@ -9,6 +9,8 @@ complete field Q_p gives an open partial homeomorphism. Only the germ at the bas
 point is meaningful: away from the eventual membership set the typed value is
 the junk value 0 and no statement is made there. No chart, section, baseline,
 Haar normalization or integrated change of variables is asserted. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice
 open scoped Matrix.Norms.Operator Topology
@@ -35,13 +37,13 @@ local instance lastInverseLowerSkewLiteralIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance lastInverseHigherSkewLiteralIsTopologicalAddGroup :
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         ((W.nonisotropicLastExtension a ha).specialOrthogonalMappedFormMatrix ℚ_[p])) :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance lastInverseLowerSkewLiteralIsUniformAddGroup :
     IsUniformAddGroup
@@ -86,12 +88,17 @@ theorem hasStrictFDerivAt_lastCayleyProductFrameAmbient :
       (x := ((Y, 0) : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) ×
         (Fin n → ℚ_[p])))).const_add
       ((0 : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])), z)
-    convert h using 1
-    funext q
-    rw [lastCayleyProductFrameSourceCLM_apply]
-    ext
-    · simp
-    · simp [add_comm]
+    have hfun : (fun q : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) ×
+        (Fin n → ℚ_[p]) ↦ (q.1, z + ∑ i, q.2 i • v i)) =
+        fun x ↦ ((0 : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])), z) +
+          lastCayleyProductFrameSourceCLM W p v x := by
+      funext q
+      rw [lastCayleyProductFrameSourceCLM_apply]
+      ext
+      · simp
+      · simp [add_comm]
+    rw [hfun]
+    exact h
   have hP := W.hasStrictFDerivAt_lastCayleyProduct a ha p S dS z hS Y hY X hX hproduct
   have e : ((Y, z + ∑ i, (0 : Fin n → ℚ_[p]) i • v i) :
       skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) × E) =
@@ -145,7 +152,7 @@ theorem lastCayleyProductFrameValue_eventually_eq :
         Matrix (Fin (n+1)) (Fin (n+1)) ℚ_[p]) = W.lastCayleyProductFrameAmbient p S z v q := by
   filter_upwards [W.lastCayleyProductFrameAmbient_eventually_mem a ha p S dS z hS hSO Y hY X hX
     hproduct v] with q hq
-  simp only [lastCayleyProductFrameValue, dif_pos hq]
+  simp only [lastCayleyProductFrameValue, dite_eq_left hq]
 
 /-- The closed frame bijection, as a continuous linear map into the Lie algebra. -/
 def lastCayleyProductFrameCLM :=
@@ -169,7 +176,6 @@ variable (hs : ((W.nonisotropicLastExtension a ha).cayleyOrbitVectorEquiv p X hX
     (hv : (Pi.basisFun ℚ_[p] (Fin n)).det
       (fun i j ↦ (dS (v i) *ᵥ lastCoordinateVector) j.castSucc) ≠ 0)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The closed frame bijection as a continuous linear equivalence. Continuity
 is automatic in finite dimension over the complete field Q_p. -/
 def lastCayleyProductFrameEquiv :
@@ -195,7 +201,6 @@ theorem hasStrictFDerivAt_lastCayleyProductFrameValue_equiv :
   rw [W.lastCayleyProductFrameEquiv_coe]
   exact W.hasStrictFDerivAt_lastCayleyProductFrameValue a ha p S dS z hS hSO Y hY X hX hproduct v
 
-set_option backward.isDefEq.respectTransparency false in
 include hs hv in
 /-- Nonlinear local inverse of the actual product, from mathlib's inverse function
 theorem over Q_p. The partial homeomorphism is the typed actual product on its
@@ -217,9 +222,9 @@ theorem lastCayleyProduct_exists_localInverse :
       HasStrictFDerivAt e.symm
         (((W.lastCayleyProductFrameEquiv a ha p S dS z hS hSO Y hY X hX hproduct v hs hv).symm :
           _ →L[ℚ_[p]] _)) X := by
-  haveI : CompleteSpace
+  have := FiniteDimensional.proper ℚ_[p]
       (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) ×
-        (Fin n → ℚ_[p])) := FiniteDimensional.complete ℚ_[p] _
+        (Fin n → ℚ_[p]))
   have hf := W.hasStrictFDerivAt_lastCayleyProductFrameValue_equiv a ha p S dS z hS hSO Y hY X hX
     hproduct v hs hv
   have hbase : W.lastCayleyProductFrameValue a ha p S z v (Y,0) = X := by

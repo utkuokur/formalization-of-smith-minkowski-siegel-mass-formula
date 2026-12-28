@@ -108,7 +108,7 @@ theorem concreteRealSpecialOrthogonalDifferentialMeasure_isHaarMeasure
     (L : PositiveDefiniteIntegralLattice n) :
     Measure.IsHaarMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (specialFormPreservingSmoothRealDifferentialMeasure
         L.rationalFormMatrix (L.form_symm.map _)
         L.rationalFormMatrix_det_ne_zero) :=
@@ -162,7 +162,7 @@ theorem concreteRealSpecialOrthogonalDifferentialMeasure_eq_haarScalarFactor_smu
           L.concreteRealSpecialOrthogonalDifferentialMeasure
           L.concreteRealSpecialOrthogonalNormalizedHaarMeasure •
         L.concreteRealSpecialOrthogonalNormalizedHaarMeasure := by
-  letI : SecondCountableTopology L.ConcreteRealSpecialOrthogonalGroup :=
+  let : SecondCountableTopology L.ConcreteRealSpecialOrthogonalGroup :=
     L.concreteRealSpecialOrthogonalGroup_secondCountable
   exact Measure.isMulLeftInvariant_eq_smul
     L.concreteRealSpecialOrthogonalDifferentialMeasure
@@ -179,7 +179,7 @@ theorem coe_haarScalarFactor_concreteRealSpecialOrthogonal_eq_differential_univ
   have h := congrArg
     (fun μ : Measure L.ConcreteRealSpecialOrthogonalGroup => μ Set.univ)
     L.concreteRealSpecialOrthogonalDifferentialMeasure_eq_haarScalarFactor_smul
-  simpa only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul,
+  simpa only [smul_apply, ENNReal.smul_def, smul_eq_mul,
     L.concreteRealSpecialOrthogonalNormalizedHaarMeasure_univ, mul_one] using h.symm
 
 end PositiveDefiniteIntegralLattice

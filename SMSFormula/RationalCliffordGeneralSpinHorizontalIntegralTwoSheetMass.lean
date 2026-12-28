@@ -25,8 +25,6 @@ local instance integralTwoSheetPrimeFact (v : IsDedekindDomain.HeightOneSpectrum
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 noncomputable local instance integralTwoSheetPadicUnitMeasurableSpace (p : ℕ) [Fact (Nat.Prime p)] :
     MeasurableSpace ℚ_[p]ˣ := borel _

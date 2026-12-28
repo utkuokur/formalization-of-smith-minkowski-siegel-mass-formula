@@ -80,8 +80,9 @@ theorem exists_positive_gramMatrix_congr_diagonal
         ((Matrix.diagonal d).map (algebraMap ℚ ℝ)).PosDef := by
       rw [hdiagReal]
       exact hcongrPos
-    simpa only [Matrix.diagonal_map
-      (show (algebraMap ℚ ℝ) 0 = 0 by simp)] using hdiagMapPos
+    rw [Matrix.diagonal_map
+      (show (algebraMap ℚ ℝ) 0 = 0 by simp)] at hdiagMapPos
+    exact hdiagMapPos
   intro i
   exact_mod_cast (Matrix.posDef_diagonal_iff.mp hdiagPos i)
 

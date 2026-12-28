@@ -50,7 +50,7 @@ theorem toZModPow_padicQuadratic (L : PositiveDefiniteIntegralLattice n) (p : �
 /-- A natural-number lift reduces to itself. -/
 theorem toZModPow_natCast_val (p : ℕ) [Fact p.Prime] (k : ℕ) (a : ZMod (p ^ k)) :
     PadicInt.toZModPow k ((a.val : ℕ) : ℤ_[p]) = a := by
-  haveI : NeZero (p ^ k) := ⟨pow_ne_zero k (Fact.out : p.Prime).ne_zero⟩
+  have : NeZero (p ^ k) := ⟨pow_ne_zero k (Fact.out : p.Prime).ne_zero⟩
   rw [map_natCast, ZMod.natCast_zmod_val]
 
 /-- Membership in the kernel of the reduction modulo `p^e`, as a norm bound. -/
@@ -116,7 +116,7 @@ theorem exists_padicInt_eq_and_reduction_of_frequently (L : PositiveDefiniteInte
     have hset : t i = {x | ‖x ⬝ᵥ F *ᵥ x - ((M : ℤ) : ℤ_[p])‖ ≤ (p : ℝ) ^ (-(i : ℤ))} ∩
         ⋂ j, {x : Fin n → ℤ_[p] | ‖x j - lift j‖ ≤ (p : ℝ) ^ (-(e : ℤ))} := by
       ext x
-      simp only [t, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+      simp only [t, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
     rw [hset]
     refine (isClosed_le (continuous_norm.comp hQ) continuous_const).inter ?_
     exact isClosed_iInter fun j ↦
@@ -138,7 +138,6 @@ theorem restrictedResidueCount_le_fullResidueCount (L : PositiveDefiniteIntegral
   Nat.card_le_card_of_injective (fun z ↦ ⟨z.1, z.2.1⟩) fun z w h ↦
     Subtype.ext (by simpa using congrArg Subtype.val h)
 
-set_option maxHeartbeats 1600000 in
 /-- No local solution in the class at `p ∈ P` ⇒ the restricted counts at every level with large
 `p`-adic valuation vanish (CRT through the product identity). -/
 theorem eventually_restrictedResidueCount_eq_zero_of_no_local_class_solution (L : PositiveDefiniteIntegralLattice n)
@@ -157,7 +156,7 @@ theorem eventually_restrictedResidueCount_eq_zero_of_no_local_class_solution (L 
         (fun j ↦ ZMod.castHom (pow_dvd_pow p hk) (ZMod (p ^ e p)) (z j)) =
           fun j ↦ ZMod.castHom (primePow_dvd_localRestrictionLevel hp) (ZMod (p ^ e p)) (ρ j) :=
     fun h ↦ hno (L.exists_padicInt_eq_and_reduction_of_frequently p M (e p) _ h)
-  push_neg at hloc
+  push Not at hloc
   obtain ⟨k₀, hk₀⟩ := hloc
   -- the local restricted counts vanish beyond `max k₀ (e p)`
   have hzero : ∀ k, max k₀ (e p) ≤ k →
@@ -173,7 +172,7 @@ theorem eventually_restrictedResidueCount_eq_zero_of_no_local_class_solution (L 
     have heq := hmem hp
     exact hk₀ k hk1 hk2 z hz heq
   filter_upwards [hv.eventually_ge_atTop (max k₀ (e p))] with k hk
-  haveI : NeZero (m k) := ⟨hm0 k⟩
+  have : NeZero (m k) := ⟨hm0 k⟩
   have hprod := L.restrictedResidueCount_mul_prod_eq M P e (localSingletonSets P e ρ) hP (hm0 k)
   have hP0 : (∏ q ∈ P, L.restrictedResidueCount M P e (localSingletonSets P e ρ)
       (q ^ (m k).factorization q)) = 0 := Finset.prod_eq_zero hp (hzero _ hk)
@@ -190,7 +189,6 @@ theorem eventually_restrictedResidueCount_eq_zero_of_no_local_class_solution (L 
       rw [hv0, pow_zero] at hq0
       exact absurd hq0 (by rw [fullResidueCount, L.card_residueSet_one M]; exact one_ne_zero)
 
-set_option maxHeartbeats 1600000 in
 /-- The tube masses of such a class vanish eventually along divisibility-cofinal widths. -/
 theorem eventually_residueTube_eq_zero_of_no_local_class_solution (L : PositiveDefiniteIntegralLattice n)
     (M : ℤ) (P : Finset ℕ) (e : ℕ → ℕ) (hP : ∀ p ∈ P, p.Prime ∧ 1 ≤ e p)
@@ -210,7 +208,7 @@ theorem eventually_residueTube_eq_zero_of_no_local_class_solution (L : PositiveD
                 (L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue x -
                   algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ)))
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure n = 0 := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hv := tendsto_factorization_of_eventually_dvd hm0 hdvd (hP p hp).1
   filter_upwards [L.eventually_restrictedResidueCount_eq_zero_of_no_local_class_solution M P e hP ρ
@@ -270,7 +268,7 @@ theorem finiteAdelicQuadraticFormValue_ofPadic (L : PositiveDefiniteIntegralLatt
         (fun i ↦ ((integralFiniteAdeleOfPadic fun v ↦ x v i : IntegralFiniteAdele) :
           RationalFiniteAdele)) =
       algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ) := by
-  ext v
+  ext v : 1
   suffices hv : (adicCompletion.padicEquiv v) (L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue
       (fun i ↦ ((integralFiniteAdeleOfPadic fun v ↦ x v i : IntegralFiniteAdele) :
         RationalFiniteAdele)) v) =
@@ -288,7 +286,7 @@ theorem finiteAdelicQuadraticFormValue_ofPadic (L : PositiveDefiniteIntegralLatt
       (((M : ℤ) : ℤ_[primesEquiv v]) : ℚ_[primesEquiv v]) := by
     change (adicCompletion.padicEquiv v) (algebraMap ℚ (v.adicCompletion ℚ) ((M : ℤ) : ℚ)) = _
     rw [map_intCast, map_intCast, PadicInt.coe_intCast]
-  rw [hrhs, ← hx v, Matrix.toQuadraticMap', Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
+  rw [hrhs, ← hx v, Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
     Matrix.toLinearMap₂'_apply']
   have hc : (fun i ↦ ((x v i : ℤ_[primesEquiv v]) : ℚ_[primesEquiv v])) =
       (PadicInt.Coe.ringHom : ℤ_[primesEquiv v] →+* ℚ_[primesEquiv v]) ∘ x v := rfl
@@ -310,7 +308,7 @@ theorem integralVectorResidue_ofPadic_eq (P : Finset ℕ) (e : ℕ → ℕ) (hP 
     haveI : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
     integralVectorResidue n (localRestrictionLevel P e)
       (fun i ↦ integralFiniteAdeleOfPadic fun v ↦ x v i) = ρ := by
-  haveI : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
+  have : NeZero (localRestrictionLevel P e) := ⟨localRestrictionLevel_ne_zero hP⟩
   have hmem : integralVectorResidue n (localRestrictionLevel P e)
       (fun i ↦ integralFiniteAdeleOfPadic fun v ↦ x v i) ∈
         localRestrictionSet P e (localSingletonSets P e ρ) := by
@@ -328,7 +326,6 @@ theorem integralVectorResidue_ofPadic_eq (P : Finset ℕ) (e : ℕ → ℕ) (hP 
 /-! ## The dichotomy -/
 
 open Rat.HeightOneSpectrum in
-set_option maxHeartbeats 1600000 in
 /-- A residue class either meets the finite fiber or has eventually vanishing tube masses along every
 divisibility-cofinal width sequence. -/
 theorem exists_fiberPoint_or_eventually_residueTube_eq_zero (L : PositiveDefiniteIntegralLattice n) (M : ℤ)
@@ -350,7 +347,7 @@ theorem exists_fiberPoint_or_eventually_residueTube_eq_zero (L : PositiveDefinit
                 (L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue x -
                   algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ)))
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure n = 0 := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   classical
   by_cases hall : ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ, ∃ x : Fin n → ℤ_[primesEquiv v],
@@ -366,9 +363,9 @@ theorem exists_fiberPoint_or_eventually_residueTube_eq_zero (L : PositiveDefinit
       integralVectorResidue_ofPadic_eq P e (fun p hp ↦ (hP p hp).1) ρ x hred,
       finiteAdelicQuadraticFormValue_ofPadic L M x hx⟩
   · right
-    push_neg at hall
+    push Not at hall
     obtain ⟨v, hv⟩ := hall
-    haveI : Fact ((primesEquiv v : ℕ)).Prime := ⟨(primesEquiv v).2⟩
+    have : Fact ((primesEquiv v : ℕ)).Prime := ⟨(primesEquiv v).2⟩
     by_cases hvP : (primesEquiv v : ℕ) ∈ P
     · refine L.eventually_residueTube_eq_zero_of_no_local_class_solution M P e hP ρ hvP ?_ hm0 hdvd
       rintro ⟨x, hx, hxr⟩

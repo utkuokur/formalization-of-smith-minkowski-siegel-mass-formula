@@ -81,7 +81,7 @@ theorem abs_mul_prod_padicNorm_eq_one_of_subset
       padicNorm (Rat.HeightOneSpectrum.primesEquiv v).1 value =
         ∏ p ∈ Rat.padicNormPrimeSupport value, padicNorm p.1 value := by
     unfold rationalPadicNormSupportPlaces
-    rw [Finset.prod_map]
+    refine (Finset.prod_map _ _ _).trans ?_
     refine Finset.prod_congr rfl ?_
     intro p _
     exact congrArg (fun q : {p : ℕ // Nat.Prime p} ↦ padicNorm q.1 value)
@@ -113,7 +113,7 @@ theorem abs_rpow_mul_prod_norm_rpow_eq_one_of_subset
     |(value : ℝ)| ^ exponent *
         ∏ v ∈ places,
           ‖algebraMap ℚ ℚ_[Rat.HeightOneSpectrum.primesEquiv v] value‖ ^ exponent = 1 := by
-  rw [Real.finset_prod_rpow places _ (fun v _ ↦ norm_nonneg _) exponent,
+  rw [Real.finsetProd_rpow places _ (fun v _ ↦ norm_nonneg _) exponent,
     ← Real.mul_rpow (abs_nonneg _) (Finset.prod_nonneg fun v _ ↦ norm_nonneg _),
     abs_mul_prod_norm_eq_one_of_subset hvalue places hsub, Real.one_rpow]
 

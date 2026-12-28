@@ -16,6 +16,8 @@ mass, and the finite-index stabilizer-volume identity.  It does not evaluate
 the coordinate mass of the source set.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

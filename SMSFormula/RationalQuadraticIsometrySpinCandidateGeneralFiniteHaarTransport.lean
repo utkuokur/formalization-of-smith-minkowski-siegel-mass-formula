@@ -17,8 +17,6 @@ open scoped BigOperators ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 200000
 
 variable {m : ℕ}
 variable (W Z : RationalQuadraticSpaceMatrix (m + 1))
@@ -220,7 +218,8 @@ theorem map_rationalIsometrySpinCandidateCoherentGenuineAdmissiblePrincipalBlock
       change Measure.map (Z.spinCandidateRawExceptionalTailToFiniteAdeles hZ)
           (c • (Z.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight S •
             Z.spinCandidateRawExceptionalTailSourceMeasure hZ)) = _
-      rw [Measure.map_smul,
+      rw [Measure.map_smul _
+          (Z.measurable_spinCandidateRawExceptionalTailToFiniteAdeles hZ).aemeasurable,
         Z.map_spinCandidateCoherentRawExceptionalTailToFiniteAdeles hZ]
     _ = _ := rfl
 
@@ -255,12 +254,13 @@ theorem map_rationalIsometrySpinCandidateCoherentGroupMeasure
   apply Measure.ext
   intro A hA
   have hpre : MeasurableSet (E ⁻¹' A) := hA.preimage hE
-  rw [Measure.map_apply hE hA, Measure.smul_apply]
+  rw [Measure.map_apply hE hA, smul_apply]
   change W.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure (E ⁻¹' A) =
     c * Z.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure A
   unfold finiteAdelicCliffordSpinCandidateCoherentGroupMeasure
-  rw [Measure.directedSup_apply _ _ hpre,
-    Measure.directedSup_apply _ _ hA]
+  refine (Measure.directedSup_apply _ _ hpre).trans ?_
+  refine Eq.trans ?_
+    (congrArg (fun t => c * t) (Measure.directedSup_apply _ _ hA)).symm
   change (⨆ T, μW T (E ⁻¹' A)) = c * ⨆ T, μZ T A
   apply le_antisymm
   · apply iSup_le
@@ -294,7 +294,7 @@ theorem map_rationalIsometrySpinCandidateCoherentGroupMeasure
       _ = Measure.map E (μW T) A := (Measure.map_apply hE hA).symm
       _ = (cT • μZ T) A := congrArg (fun ν : Measure _ ↦ ν A) hmapT
       _ = c * μZ T A := by
-        rw [Measure.smul_apply, hcT]
+        rw [smul_apply, hcT]
         rfl
       _ ≤ c * (⨆ R, μZ R A) := by
         gcongr
@@ -331,7 +331,7 @@ theorem map_rationalIsometrySpinCandidateCoherentGroupMeasure
             hUT A
         exact mul_le_mul le_rfl hmeasure bot_le bot_le
       _ = (cT • μZ T) A := by
-        rw [Measure.smul_apply, hcT]
+        rw [smul_apply, hcT]
         rfl
       _ = Measure.map E (μW T) A :=
         congrArg (fun ν : Measure _ ↦ ν A) hmapT.symm

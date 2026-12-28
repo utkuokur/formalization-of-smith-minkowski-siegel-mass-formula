@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicSpinAdmissibleBlockPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -254,7 +252,7 @@ private theorem isOpen_isFiniteAdelicCliffordSpinCandidateIntegralOutside
           finiteAdeleNonintegralPlaces
             (a (V.cliffordSpinCandidateCliffordCoordinate s)) ⊆ S} by
         ext a
-        simp only [Set.mem_setOf_eq, Set.mem_iInter]]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter]]
     apply isOpen_iInter_of_finite
     intro s
     exact (isOpen_finiteAdeleNonintegralPlaces_subset_spin S).preimage
@@ -268,7 +266,7 @@ private theorem isOpen_isFiniteAdelicCliffordSpinCandidateIntegralOutside
             finiteAdeleNonintegralPlaces
               (a (V.cliffordSpinCandidateMatrixCoordinate i j)) ⊆ S} by
           ext a
-          simp only [Set.mem_setOf_eq, Set.mem_iInter]]
+          simp only [Set.mem_ofPred_eq, Set.mem_iInter]]
       apply isOpen_iInter_of_finite
       intro i
       apply isOpen_iInter_of_finite
@@ -284,7 +282,7 @@ private theorem isOpen_isFiniteAdelicCliffordSpinCandidateIntegralOutside
               finiteAdeleNonintegralPlaces
                 (a⁻¹ (V.cliffordSpinCandidateCliffordCoordinate s)) ⊆ S} by
             ext a
-            simp only [Set.mem_setOf_eq, Set.mem_iInter]]
+            simp only [Set.mem_ofPred_eq, Set.mem_iInter]]
         apply isOpen_iInter_of_finite
         intro s
         exact (isOpen_finiteAdeleNonintegralPlaces_subset_spin S).preimage
@@ -298,7 +296,7 @@ private theorem isOpen_isFiniteAdelicCliffordSpinCandidateIntegralOutside
               finiteAdeleNonintegralPlaces
                 (a⁻¹ (V.cliffordSpinCandidateMatrixCoordinate i j)) ⊆ S} by
             ext a
-            simp only [Set.mem_setOf_eq, Set.mem_iInter]]
+            simp only [Set.mem_ofPred_eq, Set.mem_iInter]]
         apply isOpen_iInter_of_finite
         intro i
         apply isOpen_iInter_of_finite

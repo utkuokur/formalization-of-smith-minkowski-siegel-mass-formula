@@ -185,7 +185,8 @@ theorem specialFormPreservingSmoothRealFormCongruenceTransportedGroupOverlapMeas
       at hnatives
     rw [Measure.map_apply hjs hSB, Measure.restrict_apply hSB,
       Set.inter_eq_left.mpr hPB] at hnatives
-    simpa only [Set.preimage_preimage] using hnatives
+    simp only [Set.preimage_preimage] at hnatives
+    exact hnatives
   have hσs :
       σs ((Subtype.val :
           specialFormPreservingSmoothRealFormCongruenceChartSource

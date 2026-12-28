@@ -16,6 +16,8 @@ skew-adjoint matrix over the nonfield adele ring.  No measure on an adelic
 special orthogonal group is constructed here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory Set
@@ -47,13 +49,9 @@ theorem rationalAdeleTensorProductMatrixEquiv_tmul
       a • X.map (algebraMap ℚ PositiveDefiniteIntegralLattice.RationalAdele) := by
   ext i j
   change
-    (TensorProduct.piScalarRight ℚ PositiveDefiniteIntegralLattice.RationalAdele
-      PositiveDefiniteIntegralLattice.RationalAdele ι
-      ((TensorProduct.piRight ℚ PositiveDefiniteIntegralLattice.RationalAdele
-        PositiveDefiniteIntegralLattice.RationalAdele (fun _ : ι ↦ ι → ℚ)
-        (a ⊗ₜ[ℚ] X)) i)) j = _
-  rw [TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul,
-    TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul]
+    TensorProduct.piScalarRight ℚ PositiveDefiniteIntegralLattice.RationalAdele
+      PositiveDefiniteIntegralLattice.RationalAdele ι (a ⊗ₜ[ℚ] X i) j = _
+  rw [TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul]
   simp [Algebra.smul_def, mul_comm]
 
 /-- The skew-adjoint operator commutes with mapping rational matrix entries
@@ -120,7 +118,7 @@ theorem fullAdelicSkewAdjointCoordinateLinearMap_injective
       Function.Injective
         (V.skewAdjointTangent.toSubmodule.subtype.baseChange
           PositiveDefiniteIntegralLattice.RationalAdele) := by
-    simpa [LinearMap.baseChange_eq_ltensor] using
+    simpa [LinearMap.baseChange_eq_lTensor] using
       (Module.Flat.lTensor_preserves_injective_linearMap
         (M := PositiveDefiniteIntegralLattice.RationalAdele)
         V.skewAdjointTangent.toSubmodule.subtype hsubtype)
@@ -201,14 +199,10 @@ theorem coe_fullAdelicSkewAdjointCoordinateEquiv_apply
       V.fullAdelicSkewAdjointCoordinateLinearMap x :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem continuous_fullAdelicSkewAdjointCoordinateLinearMap
     (V : RationalQuadraticSpaceMatrix n) :
     Continuous V.fullAdelicSkewAdjointCoordinateLinearMap := by
-  rw [continuous_pi_iff]
-  intro i
-  rw [continuous_pi_iff]
-  intro j
+  refine continuous_pi fun i => continuous_pi fun j => ?_
   simp only [fullAdelicSkewAdjointCoordinateLinearMap_apply,
     Matrix.sum_apply, Matrix.smul_apply]
   fun_prop
@@ -240,7 +234,7 @@ theorem measurable_fullAdelicSkewAdjointCoordinateEquiv_symm
     (V.fullAdelicSkewAdjointCoordinateEquiv ⁻¹'
       (V.fullAdelicSkewAdjointCoordinateEquiv.symm ⁻¹' s))
   simpa only [Set.preimage_preimage, Function.comp_def,
-    LinearEquiv.symm_apply_apply] using hs
+    LinearEquiv.symm_apply_apply, Set.preimage_id'] using hs
 
 /-- The fixed coordinates as a measurable equivalence with their exact
 full-adelic matrix range. -/

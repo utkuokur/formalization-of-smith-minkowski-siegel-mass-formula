@@ -75,7 +75,7 @@ theorem
   let ν := identitySpecialOrthogonalProbabilityHaarMeasure (n + 1)
   let T :=
     identitySpecialOrthogonalNorthPoleProductLiteralHigherChartTargetSet n
-  letI : Measure.IsOpenPosMeasure ν := inferInstance
+  let : Measure.IsOpenPosMeasure ν := inferInstance
   change ν T ≠ 0
   exact
     ne_of_gt
@@ -133,7 +133,7 @@ theorem
       hmeasure
   simpa only [
     identitySpecialOrthogonalNorthPoleProductLiteralHigherChartProbabilityMass,
-    Measure.smul_apply,
+    smul_apply,
     Measure.restrict_apply_univ,
     ENNReal.smul_def,
     smul_eq_mul,

@@ -19,7 +19,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 
@@ -136,7 +136,7 @@ theorem map_padicCayleySpecialOrthogonalDifferentialMeasure_mul_right
 
 /-- The corrected p-adic differential is right invariant at its fixed
 invariant-differential scale. -/
-instance padicCayleySpecialOrthogonalDifferentialMeasure_isMulRightInvariant
+theorem padicCayleySpecialOrthogonalDifferentialMeasure_isMulRightInvariant
     (F : Matrix (Fin n) (Fin n) ℚ) (hFsymm : F.IsSymm)
     (hF : F.det ≠ 0) :
     Measure.IsMulRightInvariant

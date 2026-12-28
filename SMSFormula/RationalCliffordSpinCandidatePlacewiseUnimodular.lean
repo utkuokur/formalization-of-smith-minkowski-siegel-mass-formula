@@ -87,11 +87,8 @@ theorem eq_one_or_cliffordSpinCandidateNegOnePoint_of_pointMap_eq_one
       apply Subtype.ext
       apply Units.ext
       exact hz
-    have hx : x = 1 := by
-      calc
-        x = E z := (E.apply_symm_apply x).symm
-        _ = E 1 := congrArg E hz'
-        _ = 1 := map_one E
+    have hx : x = 1 :=
+      (E.apply_symm_apply x).symm.trans ((congrArg E hz').trans (map_one E))
     exact congrArg
       (fun y : (V.cliffordSpinCandidateGroupToSpecialOrthogonal K).ker => y.1) hx
   · right
@@ -99,10 +96,8 @@ theorem eq_one_or_cliffordSpinCandidateNegOnePoint_of_pointMap_eq_one
       apply Subtype.ext
       apply Units.ext
       simpa [negOneRootOfUnity] using hz
-    have hx : x = E (negOneRootOfUnity K) := by
-      calc
-        x = E z := (E.apply_symm_apply x).symm
-        _ = E (negOneRootOfUnity K) := congrArg E hz'
+    have hx : x = E (negOneRootOfUnity K) :=
+      (E.apply_symm_apply x).symm.trans (congrArg E hz')
     exact congrArg
       (fun y : (V.cliffordSpinCandidateGroupToSpecialOrthogonal K).ker => y.1) hx
 
@@ -125,7 +120,7 @@ def realCliffordSpinCandidateImageDifferentialMeasure :
 
 noncomputable instance realCliffordSpinCandidateImageDifferentialMeasure_isHaar :
     Measure.IsHaarMeasure V.realCliffordSpinCandidateImageDifferentialMeasure := by
-  letI : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
+  let : Measure.IsHaarMeasure V.realInvariantDifferentialGroupMeasure :=
     V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   unfold realCliffordSpinCandidateImageDifferentialMeasure
   exact Measure.IsHaarMeasure.comap
@@ -134,17 +129,15 @@ noncomputable instance realCliffordSpinCandidateImageDifferentialMeasure_isHaar 
     (mH := ContinuousMul.measurableMul)
     V.isOpen_realCliffordSpinCandidateImage.isOpenEmbedding_subtypeVal
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable instance
     realCliffordSpinCandidateImageDifferentialMeasure_isInvInvariant :
     Measure.IsInvInvariant V.realCliffordSpinCandidateImageDifferentialMeasure := by
-  letI : Measure.IsInvInvariant V.realInvariantDifferentialGroupMeasure :=
-    V.realInvariantDifferentialGroupMeasure_isInvInvariant
   unfold realCliffordSpinCandidateImageDifferentialMeasure
-  exact Measure.subgroup_comap_measure_isInvInvariant_of_subtype_mspace
-    (G := V.RealSpecialOrthogonalGroup)
-    (muG := V.realInvariantDifferentialGroupMeasure)
-    V.RealCliffordSpinCandidateImage rfl
+  exact @Measure.subgroup_comap_measure_isInvInvariant_of_subtype_mspace
+    V.RealSpecialOrthogonalGroup _ V.realSpecialOrthogonalGroupMeasurableSpace_spinorNorm
+    inferInstance V.RealCliffordSpinCandidateImage _ inferInstance
+    V.realInvariantDifferentialGroupMeasure
+    V.realInvariantDifferentialGroupMeasure_isInvInvariant rfl
     V.isOpen_realCliffordSpinCandidateImage.measurableSet
 
 /-- The pushforward of the real glued Spin Haar measure to its actual image
@@ -155,7 +148,7 @@ noncomputable instance
       (Measure.map
         V.realCliffordSpinCandidateToSpecialOrthogonalHom.rangeRestrict
         V.realCliffordSpinCandidateChartGluedMeasure) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
   exact
@@ -188,7 +181,7 @@ noncomputable instance
 /-- The actual real glued Spin measure is inversion invariant. -/
 noncomputable instance realCliffordSpinCandidateChartGluedMeasure_isInvInvariant :
     Measure.IsInvInvariant V.realCliffordSpinCandidateChartGluedMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
   have hf : Continuous
@@ -202,7 +195,7 @@ noncomputable instance realCliffordSpinCandidateChartGluedMeasure_isInvInvariant
 /-- The actual real glued Spin measure is right invariant at the same scale. -/
 noncomputable instance realCliffordSpinCandidateChartGluedMeasure_isMulRightInvariant :
     Measure.IsMulRightInvariant V.realCliffordSpinCandidateChartGluedMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
   exact Measure.isMulRightInvariant_of_isInvInvariant
@@ -232,7 +225,7 @@ noncomputable instance padicCliffordSpinCandidateImageDifferentialMeasure_isHaar
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsHaarMeasure
       (V.padicCliffordSpinCandidateImageDifferentialMeasure p) := by
-  letI : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
+  let : Measure.IsHaarMeasure (V.padicInvariantDifferentialGroupMeasure p) :=
     V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   unfold padicCliffordSpinCandidateImageDifferentialMeasure
   exact Measure.IsHaarMeasure.comap
@@ -241,19 +234,18 @@ noncomputable instance padicCliffordSpinCandidateImageDifferentialMeasure_isHaar
     (mH := ContinuousMul.measurableMul)
     (V.isOpen_padicCliffordSpinCandidateImage p).isOpenEmbedding_subtypeVal
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable instance
     padicCliffordSpinCandidateImageDifferentialMeasure_isInvInvariant
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsInvInvariant
       (V.padicCliffordSpinCandidateImageDifferentialMeasure p) := by
-  letI : Measure.IsInvInvariant (V.padicInvariantDifferentialGroupMeasure p) :=
-    V.padicInvariantDifferentialGroupMeasure_isInvInvariant p
   unfold padicCliffordSpinCandidateImageDifferentialMeasure
-  exact Measure.subgroup_comap_measure_isInvInvariant_of_subtype_mspace
-    (G := V.specialOrthogonalMatrixGroup ℚ_[p])
-    (muG := V.padicInvariantDifferentialGroupMeasure p)
-    (V.PadicCliffordSpinCandidateImage p) rfl
+  exact @Measure.subgroup_comap_measure_isInvInvariant_of_subtype_mspace
+    (V.specialOrthogonalMatrixGroup ℚ_[p]) _
+    (V.padicSpecialOrthogonalGroupMeasurableSpace_spinorNorm p)
+    inferInstance (V.PadicCliffordSpinCandidateImage p) _ inferInstance
+    (V.padicInvariantDifferentialGroupMeasure p)
+    (V.padicInvariantDifferentialGroupMeasure_isInvInvariant p) rfl
     (V.isOpen_padicCliffordSpinCandidateImage p).measurableSet
 
 /-- The pushforward of the p-adic glued Spin Haar measure to its actual image
@@ -265,7 +257,7 @@ noncomputable instance
       (Measure.map
         (V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]).rangeRestrict
         (V.padicCliffordSpinCandidateChartGluedMeasure p)) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordSpinCandidateChartGluedMeasure p) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
   exact
@@ -301,7 +293,7 @@ noncomputable instance padicCliffordSpinCandidateChartGluedMeasure_isInvInvarian
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsInvInvariant
       (V.padicCliffordSpinCandidateChartGluedMeasure p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordSpinCandidateChartGluedMeasure p) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
   have hf : Continuous
@@ -318,7 +310,7 @@ noncomputable instance padicCliffordSpinCandidateChartGluedMeasure_isMulRightInv
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsMulRightInvariant
       (V.padicCliffordSpinCandidateChartGluedMeasure p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (V.padicCliffordSpinCandidateChartGluedMeasure p) :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
   exact Measure.isMulRightInvariant_of_isInvInvariant

@@ -141,11 +141,7 @@ theorem piScalarRight_cliffordScalarConstraint_baseChange
     TensorProduct.piScalarRight ℚ A A (cliffordScalarConstraintIndex n)
         ((V.cliffordScalarConstraintLinearMap).baseChange A x) =
       V.cliffordScalarConstraintBaseChangeEvaluation A x := by
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      ext z
-      rcases z with u | ⟨i, u⟩ <;>
-        simp [cliffordScalarConstraintBaseChangeEvaluation]
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy =>
       rw [map_add, map_add, hx, hy]
       ext z
@@ -200,9 +196,7 @@ theorem exists_eq_algebraMap_of_baseChangeInvolute_eq_of_commute_vectors
   have hyScalar : ∃ r : A,
       LinearMap.lTensor A (LinearMap.ker f).subtype y =
         algebraMap A (V.cliffordCoordinateBaseChangeAlgebra A) r := by
-    induction y using TensorProduct.induction_on with
-    | zero =>
-        exact ⟨0, by simp⟩
+    induction y using TensorProduct.inductionOn with
     | add y z hy hz =>
         obtain ⟨r, hr⟩ := hy
         obtain ⟨s, hs⟩ := hz

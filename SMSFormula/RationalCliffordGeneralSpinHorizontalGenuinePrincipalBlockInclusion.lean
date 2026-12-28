@@ -17,12 +17,18 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 2400000
 
 local instance horizontalGenuineInclusionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
+
+private theorem cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph_apply
+    (V : RationalQuadraticSpaceMatrix n)
+    (S T : Finset (IsDedekindDomain.HeightOneSpectrum ℤ))
+    (hST : S ⊆ T) (g : V.CliffordGeneralSpinHorizontalIntegralTail S) :
+    V.cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph S T hST g =
+      V.cliffordGeneralSpinHorizontalIntegralTailTransitionSplit S T hST g :=
+  rfl
 
 /-- Splitting, including, and reassembling the horizontal source preserves
 every underlying local `GSpin` coordinate. -/
@@ -47,7 +53,7 @@ theorem cliffordGeneralSpinHorizontalTransitionSource_assemble_apply
       cliffordGeneralSpinHorizontalExceptionalTransitionHomeomorph,
       cliffordGeneralSpinHorizontalExceptionalTransitionAssemble,
       cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph,
-      cliffordGeneralSpinHorizontalIntegralTailTransitionSplit,
+      
       Homeomorph.prodAssoc, hvS, hvT]
   · by_cases hvT : v ∈ V.cliffordGeneralSpinHorizontalExceptionalPlaces T
     · simp [cliffordGeneralSpinHorizontalTransitionSource,
@@ -56,7 +62,7 @@ theorem cliffordGeneralSpinHorizontalTransitionSource_assemble_apply
         cliffordGeneralSpinHorizontalTransitionSourceInclusion,
         cliffordGeneralSpinHorizontalExceptionalTransitionHomeomorph,
         cliffordGeneralSpinHorizontalExceptionalTransitionAssemble,
-        cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph,
+        cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph_apply,
         cliffordGeneralSpinHorizontalIntegralTailTransitionSplit,
         cliffordGeneralSpinHorizontalNewIntegralExceptionalInclusion,
         Homeomorph.prodAssoc, hvS, hvT]
@@ -66,7 +72,7 @@ theorem cliffordGeneralSpinHorizontalTransitionSource_assemble_apply
         cliffordGeneralSpinHorizontalTransitionSourceInclusion,
         cliffordGeneralSpinHorizontalExceptionalTransitionHomeomorph,
         cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph,
-        cliffordGeneralSpinHorizontalIntegralTailTransitionSplit,
+        
         Homeomorph.prodAssoc, hvS, hvT]
       congr 1
 

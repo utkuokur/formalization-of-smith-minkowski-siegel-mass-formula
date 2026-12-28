@@ -94,8 +94,6 @@ theorem cliffordGeneralSpinHorizontalIdentityChartSourceToAmbient_component_of_n
 
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -137,9 +135,8 @@ theorem measurable_ambientFiniteExceptionalOverlapToExceptionalProduct
     {S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)}
     (hS : P.IsHorizontalIntegralTailPresentationSupport hx S) :
     Measurable (P.ambientFiniteExceptionalOverlapToExceptionalProduct hx hS) := by
-  exact measurable_pi_lambda _ fun v ↦
-    continuous_subtype_val.measurable.comp
-      (measurable_pi_apply (P.ambientExceptionalPlaceInSupport hx hS v))
+  exact Measurable.of_eval fun v ↦
+    (measurable_pi_apply (P.ambientExceptionalPlaceInSupport hx hS v)).subtype_val
 
 /-- Convert every common ambient source-overlap point back to the native block
 coordinate at the corresponding exceptional place. -/
@@ -159,11 +156,10 @@ theorem measurable_blockFiniteExceptionalOverlapToExceptionalProduct
     {S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)}
     (hS : P.IsHorizontalIntegralTailPresentationSupport hx S) :
     Measurable (P.blockFiniteExceptionalOverlapToExceptionalProduct hx hS) := by
-  exact measurable_pi_lambda _ fun v ↦
+  exact Measurable.of_eval fun v ↦
     (P.blockToAmbientGeneralSpinContinuousMulEquiv hx
       ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).symm.continuous.measurable.comp
-        (continuous_subtype_val.measurable.comp
-          (measurable_pi_apply (P.blockExceptionalPlaceInSupport hx hS v)))
+        (measurable_pi_apply (P.blockExceptionalPlaceInSupport hx hS v)).subtype_val
 
 /-- The common overlap coordinates together with the native block integral
 tail. -/
@@ -414,13 +410,13 @@ theorem map_transportedFiniteAdelicPresentationOverlapCylinderMeasure
     ambientFiniteAdelicPresentationOverlapCylinderMeasure
   calc
     Measure.map F (Measure.map f μ) = Measure.map (F ∘ f) μ := by
-      simpa only using Measure.map_map F.continuous.measurable hf
+      exact Measure.map_map F.continuous.measurable hf
     _ = Measure.map (g ∘ e) μ := by rw [hcomm]
     _ = Measure.map g (Measure.map e μ) := by
       simpa only using (Measure.map_map hg e.measurable).symm
     _ = Measure.map g (q • ν) := by
       rw [P.map_transportedFiniteAdelicPresentationOverlapCylinderSourceMeasure hx hS]
-    _ = q • Measure.map g ν := by rw [Measure.map_smul]
+    _ = q • Measure.map g ν := by rw [Measure.map_smul _ hg.aemeasurable]
 
 end AnisotropicComplementPresentation
 end RationalQuadraticSpaceMatrix

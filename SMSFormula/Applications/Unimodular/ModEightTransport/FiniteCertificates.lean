@@ -241,8 +241,6 @@ def inverseTable : Fin 64 → Matrix (Fin 2) (Fin 2) R :=
 def binaryChange (a b c : Fin 4) := changeTable (binaryIndex a b c)
 def binaryInverse (a b c : Fin 4) := inverseTable (binaryIndex a b c)
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 8000000 in
 /-- All 64 binary forms, with explicit two-sided inverse certificates. -/
 theorem all_binary_certificates :
     ∀ a b c : Fin 4,
@@ -328,8 +326,6 @@ def e8Change : Matrix (Fin 8) (Fin 8) R := !![3, 1, 7, 3, 6, 1, 7, 0; 6, 2, 6, 6
 def e8Inverse : Matrix (Fin 8) (Fin 8) R := !![0, 0, 3, 7, 7, 0, 0, 5; 0, 0, 2, 3, 6, 0, 0, 7; 0, 0, 0, 0, 0, 0, 1, 5; 0, 0, 0, 0, 0, 0, 0, 3; 7, 7, 1, 0, 3, 0, 7, 2; 1, 1, 7, 0, 1, 1, 3, 1; 2, 3, 0, 0, 6, 1, 4, 7; 7, 2, 7, 0, 6, 5, 4, 3]
 def H4 : Matrix (Fin 8) (Fin 8) R := !![0, 1, 0, 0, 0, 0, 0, 0; 1, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 1, 0, 0, 0, 0; 0, 0, 1, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 1, 0, 0; 0, 0, 0, 0, 1, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 1; 0, 0, 0, 0, 0, 0, 1, 0]
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 8000000 in
 /-- The actual stored E8 Cartan matrix, not an unrelated split model. -/
 theorem e8_certificate :
     e8Change.transpose *
@@ -569,13 +565,13 @@ def equivPermutationMatrix {ι : Type*} [DecidableEq ι] (e : ι ≃ ι) : Matri
   change (if j = e.symm i then 1 else 0) = if i = e j then 1 else 0
   by_cases h : i = e j
   · have h' : j = e.symm i := by rw [h]; simp
-    rw [if_pos h, if_pos h']
+    rw [ite_eq_left h, ite_eq_left h']
   · have h' : j ≠ e.symm i := by
       intro hij
       apply h
       rw [hij]
       simp
-    rw [if_neg h, if_neg h']
+    rw [ite_eq_right h, ite_eq_right h']
 
 @[simp] theorem equivPermutationMatrix_mul_symm {ι : Type*} [Fintype ι]
     [DecidableEq ι] (e : ι ≃ ι) :

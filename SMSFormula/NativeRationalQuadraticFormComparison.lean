@@ -14,7 +14,7 @@ theorem nativeRationalQuadraticForm_eq_gramQuadraticValue (L : PositiveDefiniteI
     L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x =
       gramQuadraticValue L.rationalQuadraticSpaceMatrix.pairingMatrix x := by
   simp [RationalQuadraticSpaceMatrix.nativeRationalQuadraticForm,
-    RationalQuadraticSpaceMatrix.quadraticForm, Matrix.toQuadraticMap', Matrix.toQuadraticForm',
+    RationalQuadraticSpaceMatrix.quadraticForm, Matrix.toQuadraticForm', Matrix.toQuadraticForm',
     LinearMap.BilinMap.toQuadraticMap_apply,
     Matrix.toLinearMap₂'_apply', gramQuadraticValue, Matrix.mulVec, dotProduct, Finset.mul_sum,
     mul_comm]

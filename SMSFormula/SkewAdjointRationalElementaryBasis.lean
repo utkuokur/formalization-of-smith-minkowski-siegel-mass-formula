@@ -13,6 +13,8 @@ The determinant comparing this elementary basis with the fixed basis
 `Matrix.skewAdjointFinBasis F` is kept as a symbolic nonzero rational scalar.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix
@@ -103,7 +105,7 @@ def skewAdjointRationalSkewSymmetricLinearEquiv
     skewAdjointMatricesLieSubalgebra F ≃ₗ[ℚ]
       skewSymmetricMatricesSubmodule (R := ℚ) (ι := Fin n) := by
   let hFunit : IsUnit F.det := isUnit_iff_ne_zero.mpr hdet
-  refine LinearEquiv.ofLinear
+  refine LinearEquiv.ofLinearMap
     (skewAdjointRationalToSkewSymmetricLinearMap F hF)
     (skewSymmetricRationalToSkewAdjointLinearMap F hF hdet) ?_ ?_
   · apply LinearMap.ext

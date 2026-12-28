@@ -25,8 +25,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2000000
 
 local instance verticalPositiveSpinWeilDiagonalImageNormal
     (L : PositiveDefiniteIntegralLattice n) :
@@ -158,16 +156,16 @@ theorem CliffordSpinCandidateRawOnoTamagawaData.lintegral_spinQuotient_GSpin_per
           verticalPositiveSpinWeilIntegrand L hn eta g f y
           ∂D.spinData.adelicMeasure := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI : Countable V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
+  let : Countable V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
     V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup_countable
-  letI : Countable positiveRationalUnitsSubgroup :=
+  let : Countable positiveRationalUnitsSubgroup :=
     Function.Injective.countable
       (f := fun q : positiveRationalUnitsSubgroup => ((q : ℚˣ) : ℚ)) (by
         intro q r hqr
         apply Subtype.ext
         apply Units.ext
         exact hqr)
-  letI : Countable positiveRationalIdeleDiagonalSubgroup :=
+  let : Countable positiveRationalIdeleDiagonalSubgroup :=
     Countable.of_equiv positiveRationalUnitsSubgroup
       positiveRationalUnitsEquivPositiveRationalIdeleDiagonal
   have hterm : ∀ eta : positiveRationalIdeleDiagonalSubgroup,

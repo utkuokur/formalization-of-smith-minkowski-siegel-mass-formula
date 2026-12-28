@@ -22,8 +22,6 @@ open Topology
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -154,26 +152,44 @@ theorem blockFiniteAdelicCliffordGeneralSpinHorizontalGroupMeasure_restrict_pres
         (W.cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockHomeomorph S) :=
       (W.cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockHomeomorph S)
         |>.measurable
-    dsimp only [f, w, μI]
-    unfold cliffordGeneralSpinHorizontalCoherentIdentityChartAmbientMeasure
-      cliffordGeneralSpinHorizontalCoherentIdentityChartGenuinePrincipalBlockMeasure
-      cliffordGeneralSpinHorizontalCoherentIdentityChartRestrictedPrincipalBlockMeasure
-      cliffordGeneralSpinHorizontalIdentityChartRestrictedPrincipalBlockMeasure
-      cliffordGeneralSpinHorizontalIdentityChartSourceToAmbient
-    simp_rw [Measure.map_smul]
-    congr 1
-    rw [Measure.map_map hi he, Measure.map_map (hi.comp he) hh]
-    rfl
+    have hmap : Measure.map
+          (W.cliffordGeneralSpinHorizontalGenuinePrincipalBlockAmbientInclusion S)
+          (Measure.map
+            (W.cliffordGeneralSpinHorizontalGenuineRestrictedPrincipalBlockHomeomorph S).symm
+            (Measure.map
+              (W.cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockHomeomorph S)
+              μI)) =
+        Measure.map f μI :=
+      (Measure.map_map hi he).trans (Measure.map_map (hi.comp he) hh)
+    have hsmul : Measure.map
+          (W.cliffordGeneralSpinHorizontalGenuinePrincipalBlockAmbientInclusion S)
+          (Measure.map
+            (W.cliffordGeneralSpinHorizontalGenuineRestrictedPrincipalBlockHomeomorph S).symm
+            (w • Measure.map
+              (W.cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockHomeomorph S)
+              μI)) =
+        w • Measure.map
+          (W.cliffordGeneralSpinHorizontalGenuinePrincipalBlockAmbientInclusion S)
+          (Measure.map
+            (W.cliffordGeneralSpinHorizontalGenuineRestrictedPrincipalBlockHomeomorph S).symm
+            (Measure.map
+              (W.cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockHomeomorph S)
+              μI)) :=
+      (congrArg (Measure.map
+          (W.cliffordGeneralSpinHorizontalGenuinePrincipalBlockAmbientInclusion S))
+          (Measure.map_smul w he.aemeasurable)).trans
+        (Measure.map_smul w hi.aemeasurable)
+    exact hsmul.trans ((congrArg (fun ρ => w • ρ) hmap).trans
+      (Measure.map_smul w hf.measurable.aemeasurable).symm)
   have hsource : (w • μI).restrict C = w • μ.restrict C := by
     rw [Measure.restrict_smul]
-    congr 1
+    refine congrArg (fun ρ => w • ρ) ?_
     change
       (W.cliffordGeneralSpinHorizontalExceptionalIdentityChartTailSourceMeasure S).restrict C =
         (W.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure S).restrict C
     rw [← W.restrict_cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_identityChart S]
     rw [Measure.restrict_restrict hC]
-    congr 1
-    exact Set.inter_eq_left.mpr hsub
+    exact congrArg (Measure.restrict _) (Set.inter_eq_left.mpr hsub)
   have hj : Measurable j :=
     P.measurable_blockFiniteAdelicPresentationOverlapCylinderToExceptionalTailSource hx hS
   have hjmap : Measure.map j ν = μ.restrict C :=
@@ -182,8 +198,7 @@ theorem blockFiniteAdelicCliffordGeneralSpinHorizontalGroupMeasure_restrict_pres
       P.transportedFiniteAdelicPresentationOverlapCylinderMeasure hx hS := by
     rw [← hjmap]
     rw [Measure.map_map hf.measurable hj]
-    unfold transportedFiniteAdelicPresentationOverlapCylinderMeasure
-    congr 1
+    rfl
   unfold blockFiniteAdelicPresentationOverlapCylinderCarrier
   change W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure.restrict (f '' C) = _
   calc
@@ -191,8 +206,7 @@ theorem blockFiniteAdelicCliffordGeneralSpinHorizontalGroupMeasure_restrict_pres
         (W.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure.restrict
           (f '' I)).restrict (f '' C) := by
       rw [Measure.restrict_restrict hFC]
-      congr 1
-      exact (Set.inter_eq_left.mpr hsubImage).symm
+      exact congrArg (Measure.restrict _) (Set.inter_eq_left.mpr hsubImage).symm
     _ = (W.cliffordGeneralSpinHorizontalCoherentIdentityChartAmbientMeasure S).restrict
           (f '' C) := by
       change
@@ -203,10 +217,11 @@ theorem blockFiniteAdelicCliffordGeneralSpinHorizontalGroupMeasure_restrict_pres
     _ = (Measure.map f (w • μI)).restrict (f '' C) := by rw [hcoherent]
     _ = Measure.map f ((w • μI).restrict C) := by
       rw [Measure.restrict_map hf.measurable hFC]
-      congr 2
-      exact Set.preimage_image_eq C hf.injective
+      exact congrArg (fun s => Measure.map f ((w • μI).restrict s))
+        (Set.preimage_image_eq C hf.injective)
     _ = Measure.map f (w • μ.restrict C) := by rw [hsource]
-    _ = w • Measure.map f (μ.restrict C) := by rw [Measure.map_smul]
+    _ = w • Measure.map f (μ.restrict C) :=
+      Measure.map_smul w hf.measurable.aemeasurable
     _ = w • P.transportedFiniteAdelicPresentationOverlapCylinderMeasure hx hS := by
       rw [hcylinder]
 

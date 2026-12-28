@@ -94,7 +94,7 @@ theorem realValueDensity_gaussianResidueRestrictedUnit_localRestriction (L : Pos
       ((∏ p ∈ P, gR p) / ∏ p ∈ P, gF p).toReal *
         L.rationalQuadraticSpaceMatrix.realValueDensity
           (gaussianResidueRestrictedUnit L b a (localRestrictionLevel P e) Set.univ).val a := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   change (L.rationalQuadraticSpaceMatrix.complexValueFourierDensity _ a).re =
     _ * (L.rationalQuadraticSpaceMatrix.complexValueFourierDensity _ a).re
@@ -109,12 +109,12 @@ theorem realValueDensity_gaussianResidueRestrictedUnit_localRestriction (L : Pos
 theorem fiberResidueRestrictedSet_univ (L : PositiveDefiniteIntegralLattice n) (a : RationalAdele) (N₀ : ℕ)
     [NeZero N₀] : fiberResidueRestrictedSet L a N₀ Set.univ = fiberDividedCarrier L a 1 := by
   ext x
-  simp only [fiberResidueRestrictedSet, fiberDividedCarrier, Set.mem_setOf_eq,
-    realResidueRestrictedIndicator, residueRestrictedIndicator, Set.mem_univ, if_true]
+  simp only [fiberResidueRestrictedSet, fiberDividedCarrier, Set.mem_ofPred_eq,
+    realResidueRestrictedIndicator, residueRestrictedIndicator, Set.mem_univ, ite_true]
   by_cases hx : rationalAdeleVectorFinitePart n x.val ∈ integralFiniteAdeleVectors n
-  · rw [dif_pos hx]
+  · rw [dite_eq_left hx]
     simpa [standardDividedLattice] using hx
-  · rw [dif_neg hx]
+  · rw [dite_eq_right hx]
     simpa [standardDividedLattice] using hx
 
 /-- The σ-mass of the carried fiber set through the replacement lemma:
@@ -134,7 +134,7 @@ theorem gaussianFiberMeasure_fiberResidueRestrictedSet_localRestriction (L : Pos
     gaussianFiberMeasure L hn hb a
         (fiberResidueRestrictedSet L a (localRestrictionLevel P e) (localRestrictionSet P e R)) =
       ((∏ p ∈ P, gR p) / ∏ p ∈ P, gF p) * gaussianFiberMeasure L hn hb a (fiberDividedCarrier L a 1) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hgRt : ∀ p ∈ P, gR p ≠ ⊤ := fun p hp ↦ ne_top_of_eventually_count_mul_eq (hgFt p hp)
     (hloc p hp) (hFne p hp)

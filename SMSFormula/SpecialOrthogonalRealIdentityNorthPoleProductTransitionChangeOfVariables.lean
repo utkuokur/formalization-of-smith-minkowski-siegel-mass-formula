@@ -334,10 +334,7 @@ theorem
           )⁻¹ •
         identitySpecialOrthogonalNorthPoleProductTransitionTargetCoordinateMeasure
           n := by
-  simpa only [
-    identitySpecialOrthogonalNorthPoleProductTransitionSourceCoordinateMeasure,
-    identitySpecialOrthogonalNorthPoleProductTransitionTargetCoordinateMeasure,
-    identitySpecialOrthogonalNorthPoleProductTransitionDetScalar] using
+  exact
       @Module.Basis.map_addHaar_eq_inv_abs_det_map_smul _
         (identitySpecialOrthogonalMappedTangent n × EuclideanSpace ℝ (Fin n))
         (identitySpecialOrthogonalMappedTangent (n + 1)) _ _ _ _ _ _ _
@@ -372,7 +369,7 @@ theorem
     identitySpecialOrthogonalNorthPoleProductHigherChartSourceSet n
   let f := identitySpecialOrthogonalNorthPoleProductTransitionSquareMap n
   let f' := identitySpecialOrthogonalNorthPoleProductTransitionSquareDerivative n
-  letI : μ.IsAddHaarMeasure := by
+  let : μ.IsAddHaarMeasure := by
     exact @isAddHaarMeasure_basis_addHaar _ _ _ _ _ _
       (identityNorthPoleTransitionProductBorelSpace n)
       (identitySpecialOrthogonalNorthPoleProductTransitionSourceBasis n)

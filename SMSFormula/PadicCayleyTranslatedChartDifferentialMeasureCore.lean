@@ -10,6 +10,8 @@ The reciprocal Cayley Jacobian density weights the source coordinate measure.
 The translated Cayley homeomorphism pushes this measure to the target chart.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

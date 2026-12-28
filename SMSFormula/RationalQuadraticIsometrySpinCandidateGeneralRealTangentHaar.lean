@@ -16,10 +16,12 @@ structure, raw normalization certificate, quotient measure, or Tamagawa value
 is selected.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open PositiveDefiniteIntegralLattice MeasureTheory Matrix
-open scoped Matrix Matrix.Norms.Operator ENNReal
+open scoped Matrix Matrix.Norms.OperatorMatrixTopology ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
@@ -126,7 +128,6 @@ theorem rationalIsometryRealSkewAdjointDet_apply :
   rw [rationalIsometryRealSkewAdjointSourceBasis_map, rationalIsometrySkewAdjointDetScalar]
   exact skewAdjointScalarExtensionBasis_det_basis (K := ℝ) _ _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The scalar-extended isometry transports the fixed additive real tangent
 Haar measure by the reciprocal archimedean norm of the rational modulus. -/
 theorem map_rationalIsometryRealSkewAdjointBasisHaarMeasure :
@@ -135,19 +136,19 @@ theorem map_rationalIsometryRealSkewAdjointBasisHaarMeasure :
       (Real.toNNReal
         |((rationalIsometrySkewAdjointDetScalar U V e : ℚ) : ℝ)|)⁻¹ •
         Matrix.skewAdjointRealBasisHaarMeasure V.pairingMatrix := by
-  letI : MeasurableSpace
+  let : MeasurableSpace
       (skewAdjointMatricesLieSubalgebra
         (U.pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     borel _
-  letI : BorelSpace
+  let : BorelSpace
       (skewAdjointMatricesLieSubalgebra
         (U.pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     ⟨rfl⟩
-  letI : MeasurableSpace
+  let : MeasurableSpace
       (skewAdjointMatricesLieSubalgebra
         (V.pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     borel _
-  letI : BorelSpace
+  let : BorelSpace
       (skewAdjointMatricesLieSubalgebra
         (V.pairingMatrix.map (algebraMap ℚ ℝ))).toSubmodule :=
     ⟨rfl⟩
@@ -160,6 +161,7 @@ theorem map_rationalIsometryRealSkewAdjointBasisHaarMeasure :
         (rationalIsometryRealSkewAdjointSourceBasis U V e).addHaar := by
           rw [rationalIsometryRealSkewAdjointSourceBasis,
             Module.Basis.addHaar_reindex]
+          rfl
     _ = _ := by
       have hmap :=
         Module.Basis.map_addHaar_eq_inv_abs_det_map_smul

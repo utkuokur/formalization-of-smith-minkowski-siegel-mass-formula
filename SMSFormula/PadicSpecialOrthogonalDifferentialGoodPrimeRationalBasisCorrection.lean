@@ -16,6 +16,8 @@ volume and the selected-depth alpha identity proves the exact good-prime
 rational-basis correction.  The rational scalar remains symbolic.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -42,7 +44,7 @@ theorem
       algebraMap ℚ ℚ_[p]
           (skewAdjointFixedFormElementaryDetScalar F hF hdet) =
         0 :=
-    nnnorm_eq_zero.mp hnorm
+    nnNorm_eq_zero.mp hnorm
   exact
     (algebraMap ℚ ℚ_[p]).injective.ne
       (skewAdjointFixedFormElementaryDetScalar_ne_zero F hF hdet)
@@ -146,7 +148,7 @@ theorem
       (cNN⁻¹ •
         skewAdjointPadicCoordinateMeasure L.rationalFormMatrix q.1) C
       at happly
-  rw [Measure.smul_apply] at happly
+  rw [_root_.smul_apply] at happly
   have hform :
       skewAdjointFormElementaryPadicCoordinateMeasure q.1
           L.rationalFormMatrix
@@ -192,7 +194,7 @@ theorem
             (L.form_symm.map (algebraMap ℤ ℚ))
             L.rationalFormMatrix_det_ne_zero)‖₊ : ℝ≥0∞) *
         ENNReal.ofReal (normalizedLocalDensity L q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   let s :=
     skewAdjointFixedFormElementaryDetScalar
       L.rationalFormMatrix

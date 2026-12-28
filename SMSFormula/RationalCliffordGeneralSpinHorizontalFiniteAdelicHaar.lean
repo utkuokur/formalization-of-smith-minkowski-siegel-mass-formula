@@ -117,7 +117,7 @@ private theorem cliffordGeneralSpinHorizontalRestrictedPrincipalBlock_mul_apply
   let e :=
     V.cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockContinuousMulEquiv S
   have hmul' : e (e.symm g * e.symm h) = g * h := by
-    simpa using e.map_mul (e.symm g) (e.symm h)
+    simp
   calc
     (g * h).1.1 v = (e (e.symm g * e.symm h)).1.1 v :=
       congrArg (fun z ↦ z.1.1 v) hmul'.symm
@@ -181,15 +181,14 @@ theorem exists_mem_cliffordGeneralSpinHorizontalGenuinePrincipalBlock
     {v | ¬ V.PadicCliffordGeneralSpinIsIntegral
       (Rat.HeightOneSpectrum.primesEquiv v).1
       (V.finiteAdelicCliffordGeneralSpinHeightOneComponentHom v g)}
-  have hbad : bad.Finite := by
-    simpa only [bad, Filter.eventually_cofinite] using
+  have hbad : bad.Finite :=
+    Filter.eventually_cofinite.mp
       (V.finiteAdelicCliffordGeneralSpinRestrictedFamilyMap g).2
   let S := hbad.toFinset
   refine ⟨S, ?_⟩
   intro v hv
   by_contra hnot
-  have hvS : v ∈ S := by
-    simpa [S, bad] using hnot
+  have hvS : v ∈ S := hbad.mem_toFinset.mpr hnot
   exact hv (Finset.mem_union_left _ hvS)
 
 /-- Left translation of one ambient block cylinder is dominated by a block

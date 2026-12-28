@@ -32,7 +32,7 @@ theorem padicCayleySpecialOrthogonalInverseSkewAdjoint_mem_source
   have hsource := padicCayleyInverseMatrix_mem_source p gm hg
   rw [coe_padicCayleySpecialOrthogonalInverseSkewAdjoint]
   change IsUnit (1 - (gm + 1)⁻¹ * (gm - 1))
-  simpa only [padicCayleySource, padicCayleyInverseMatrix] using hsource
+  exact hsource
 
 /-- The inverse Cayley formula, packaged in the explicit transported
 skew-adjoint forward source. -/

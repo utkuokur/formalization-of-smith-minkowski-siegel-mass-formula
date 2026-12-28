@@ -73,8 +73,7 @@ noncomputable instance awayTensorRightIsScalarTower (d : A) :
           (Algebra.TensorProduct.map
             (IsScalarTower.toAlgHom R A (Localization.Away d))
             (AlgHom.id R K)) x := by
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul x k =>
         simp [Algebra.smul_def]
     | add x y hx hy => simp [hx, hy]
@@ -177,7 +176,12 @@ noncomputable def awayMapRightScalarExtensionRingEquiv
           (awayTensorRightAmbientAlgEquiv
             (R := R) (K := K) (f d)).toRingEquiv
 
-set_option backward.isDefEq.respectTransparency false in
+private theorem awayMap_algebraMap {P P' : Type u} [CommRing P] [CommRing P']
+    (g : P →+* P') (r x : P) :
+    Localization.awayMap g r (algebraMap P (Localization.Away r) x) =
+      algebraMap P' (Localization.Away (g r)) (g x) :=
+  IsLocalization.map_eq _ x
+
 /-- The conjugated scalar-extension equivalence is literally the away map of
 the base-changed ambient homomorphism. -/
 theorem awayMapRightScalarExtensionRingEquiv_toRingHom
@@ -194,8 +198,7 @@ theorem awayMapRightScalarExtensionRingEquiv_toRingHom
         (R := R) (S := R) (A := A) (B := K) d))
   apply RingHom.ext
   intro x
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul a k =>
       change awayMapRightScalarExtensionRingEquiv (K := K) f d h
           (algebraMap (A ⊗[R] K)
@@ -230,7 +233,11 @@ theorem awayMapRightScalarExtensionRingEquiv_toRingHom
           IsLocalization.Away.map, IsLocalization.map_eq]]
       rw [← Algebra.TensorProduct.awayTensorRight_algebraMap_tmul]
       rw [awayTensorRightAmbientAlgEquiv_toRingEquiv_algebraMap]
-      simp [mapRightAlgHom, IsLocalization.Away.map]
+      refine Eq.trans ?_ (awayMap_algebraMap (mapRightAlgHom (K := K) f).toRingHom
+        (includeLeft (R := R) (S := R) (A := A) (B := K) d) (a ⊗ₜ[R] k)).symm
+      exact congrArg (algebraMap (B ⊗[R] K) (Localization.Away
+        (includeLeft (R := R) (S := R) (A := B) (B := K) (f d))))
+        (mapRightAlgHom_apply_tmul (K := K) f a k).symm
   | add x y hx hy =>
       simpa only [RingHom.comp_apply, map_add] using congrArg₂ (.+.) hx hy
 
@@ -274,7 +281,7 @@ theorem exists_prime_not_mem_includeLeft
   have hnil := includeLeft_not_isNilpotent_of_not_mem
     (R := R) (K := K) p d hd
   by_contra h
-  push_neg at h
+  push Not at h
   exact hnil (nilpotent_iff_mem_prime.mpr h)
 
 end Algebra.TensorProduct

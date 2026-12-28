@@ -54,7 +54,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 4000000 in
 /-- The orbit Riesz ratio with its Euler product cancelled against the finite stabilizer volumes. -/
 theorem exists_div_nativeShellMeasure_mul_prod_eq_eulerCancelled
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))

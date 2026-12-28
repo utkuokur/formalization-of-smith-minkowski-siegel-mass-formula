@@ -20,8 +20,6 @@ open scoped Matrix ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 500000
 
 private theorem nnreal_eq_of_smul_eq_smul_of_apply_ne_zero_ne_top
     {Y : Type*} [MeasurableSpace Y]
@@ -67,7 +65,6 @@ local instance realSchemeSOBorelSpace
     (W : RationalQuadraticSpaceMatrix n) :
     BorelSpace (W.specialOrthogonalMatrixGroup ℝ) := ⟨rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In equal native dimensions, arbitrary rational-isometry Spin transport
 has the reciprocal archimedean norm of the canonical rational tangent
 determinant. -/
@@ -78,13 +75,16 @@ theorem map_rationalIsometryRealCliffordSpinCandidateChartGluedMeasure_sameRank 
         |((rationalIsometrySkewAdjointDetScalar U V e : ℚ) : ℝ)|)⁻¹ •
         V.realCliffordSpinCandidateChartGluedMeasure := by
   let E := rationalIsometrySpinCandidateContinuousMulEquiv U V e ℝ
-  let F := (rationalIsometryRealFormCongruenceData U V e).groupEquiv
+  -- `F`, `nu1`, `nu2` are retyped to the `RealSpecialOrthogonalGroup` spelling of the
+  -- carriers used by `f`, `g`, `S1`, `S2`, so that all rewrites below see one spelling.
+  let F : U.RealSpecialOrthogonalGroup ≃ₜ* V.RealSpecialOrthogonalGroup :=
+    (rationalIsometryRealFormCongruenceData U V e).groupEquiv
   let f := U.realCliffordSpinCandidateToSpecialOrthogonalHom
   let g := V.realCliffordSpinCandidateToSpecialOrthogonalHom
   let mu1 := U.realCliffordSpinCandidateChartGluedMeasure
   let mu2 := V.realCliffordSpinCandidateChartGluedMeasure
-  let nu1 := U.realInvariantDifferentialGroupMeasure
-  let nu2 := V.realInvariantDifferentialGroupMeasure
+  let nu1 : Measure U.RealSpecialOrthogonalGroup := U.realInvariantDifferentialGroupMeasure
+  let nu2 : Measure V.RealSpecialOrthogonalGroup := V.realInvariantDifferentialGroupMeasure
   let S1 : Set U.RealSpecialOrthogonalGroup :=
     {q | ∃ z : U.CliffordSpinCandidateGroup ℝ, f z = q}
   let S2 : Set V.RealSpecialOrthogonalGroup :=
@@ -129,31 +129,33 @@ theorem map_rationalIsometryRealCliffordSpinCandidateChartGluedMeasure_sameRank 
       _ = Measure.map F ((2 : ENNReal) • nu1.restrict S1) := by rw [hmu1]
       _ = (2 : ENNReal) • Measure.map F (nu1.restrict S1) := by
         rw [Measure.map_smul]
+        exact F.measurable.aemeasurable
       _ = (2 : ENNReal) • ((c : ENNReal) • nu2.restrict S2) := by
         rw [hrestrict]
       _ = (c : ENNReal) • ((2 : ENNReal) • nu2.restrict S2) := by
         rw [smul_smul, smul_smul, mul_comm (2 : ENNReal) c]
       _ = (c : ENNReal) • Measure.map g mu2 := by rw [hmu2]
-  letI : Measure.IsHaarMeasure mu1 :=
+  let : Measure.IsHaarMeasure mu1 :=
     U.realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
-  letI : Measure.IsHaarMeasure mu2 :=
+  let : Measure.IsHaarMeasure mu2 :=
     V.realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
   have hmapHaar : Measure.IsHaarMeasure (Measure.map E mu1) :=
     E.toMulEquiv.isHaarMeasure_map mu1 E.continuous E.symm.continuous
-  letI : Measure.IsHaarMeasure (Measure.map E mu1) := hmapHaar
+  let : Measure.IsHaarMeasure (Measure.map E mu1) := hmapHaar
   let d : NNReal := Measure.haarScalarFactor (Measure.map E mu1) mu2
   have hglobal : Measure.map E mu1 = (d : ENNReal) • mu2 :=
     Measure.isMulLeftInvariant_eq_smul _ _
   have hpushD : Measure.map g (Measure.map E mu1) =
       (d : ENNReal) • Measure.map g mu2 := by
     rw [hglobal, Measure.map_smul]
+    exact (V.continuous_cliffordSpinCandidateGroupToSpecialOrthogonal ℝ).measurable.aemeasurable
   have hdcMeasure : (d : ENNReal) • Measure.map g mu2 =
       (c : ENNReal) • Measure.map g mu2 := hpushD.symm.trans hpushC
   have hS2open : IsOpen S2 := V.isOpen_realCliffordSpinCandidateImage
-  have hone : (1 : V.specialOrthogonalMatrixGroup ℝ) ∈ S2 := by
+  have hone : (1 : V.RealSpecialOrthogonalGroup) ∈ S2 := by
     exact ⟨1, map_one g⟩
   obtain ⟨K, hK, honeK, hKS2⟩ := exists_compact_subset hS2open hone
-  letI : Measure.IsHaarMeasure nu2 :=
+  let : Measure.IsHaarMeasure nu2 :=
     V.realInvariantDifferentialGroupMeasure_isHaarMeasure
   have hnu20 : nu2 K ≠ 0 :=
     (Measure.measure_pos_of_nonempty_interior nu2 ⟨1, honeK⟩).ne'

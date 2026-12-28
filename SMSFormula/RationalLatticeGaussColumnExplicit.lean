@@ -119,7 +119,7 @@ theorem intCast_polarGramMatrix_mulVec (m : ℕ) (z : Fin 4 → ℤ) :
       L.polarGramMatrix.map (Int.castRingHom (ZMod m)) *ᵥ (fun i ↦ ((z i : ℤ) : ZMod m)) := by
   have h := RingHom.map_mulVec (Int.castRingHom (ZMod m)) L.polarGramMatrix z
   funext i
-  simpa using h i
+  simpa [Function.comp_def] using h i
 
 theorem c_dvd_gaussColumnLevel (c : ℕ) : c ∣ L.gaussColumnLevel (c : ℤ) := by
   unfold gaussColumnLevel
@@ -150,7 +150,7 @@ theorem card_ker_mul_sum_gaussColumnWeight (c : ℕ) [NeZero c] (d : ℤ) (u : F
         (((univ.filter fun y ↦ zmodPiCast (k := 4) (L.c_dvd_gaussColumnLevel c) y = 0).card : ℂ) *
           L.cosetGaussSum u c d) := by
   have hc : (c : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne c
-  haveI : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
+  have : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
   set m := L.gaussColumnLevel (c : ℤ) with hm
   set ubar : Fin 4 → ZMod m := fun i ↦ ((u i : ℤ) : ZMod m) with hubar
   -- the class residues are `ū + S̄ y`
@@ -158,7 +158,7 @@ theorem card_ker_mul_sum_gaussColumnWeight (c : ℕ) [NeZero c] (d : ℤ) (u : F
       L.gaussColumnWeight (c : ℤ) d (u : L.PolarDiscriminantGroup) (ubar + r') = 0 := by
     intro r' hr'
     unfold gaussColumnWeight
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hcl
     apply hr'
     obtain ⟨y₀, hy₀⟩ := L.eq_add_gram_of_rel (QuotientAddGroup.eq.1 hcl.symm)
@@ -193,7 +193,7 @@ theorem card_ker_mul_sum_gaussColumnWeight (c : ℕ) [NeZero c] (d : ℤ) (u : F
         (u : L.PolarDiscriminantGroup) := by
       rw [QuotientAddGroup.mk_add, add_eq_left, QuotientAddGroup.eq_zero_iff]
       exact (L.mem_polarGramRange_iff _).2 ⟨_, rfl⟩
-    rw [hrep, L.gaussColumnWeight_intCast hc, if_pos hcl, L.polarDualPhase_add_gram_eq c,
+    rw [hrep, L.gaussColumnWeight_intCast hc, ite_eq_left hcl, L.polarDualPhase_add_gram_eq c,
       intCast_residueLift_eq_zmodPiCast]
   simp_rw [hw] at h1
   have h2 := sum_comp_eq_card_ker_smul (zmodPiCast (L.c_dvd_gaussColumnLevel c))
@@ -218,7 +218,7 @@ theorem card_ker_zmodGramHom_mul_classCount (c : ℕ) [NeZero c] (a : L.PolarDis
     ((univ.filter fun y ↦ L.zmodGramHom (L.gaussColumnLevel (c : ℤ)) y = 0).card : ℂ) *
         ∑ r, L.gaussColumnWeight (c : ℤ) 0 a r = ((L.gaussColumnLevel (c : ℤ) : ℕ) : ℂ) ^ 4 := by
   have hc : (c : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne c
-  haveI : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
+  have : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
   induction a using QuotientAddGroup.induction_on with
   | H u =>
   rw [L.card_ker_mul_sum_gaussColumnWeight c 0 u, L.polarDualPhase_zero, L.cosetGaussSum_zero, one_mul]
@@ -229,14 +229,14 @@ theorem sum_classes_gaussColumnWeight_zero (c : ℕ) [NeZero c] :
       ⟨L.gaussColumnLevel_ne_zero (by exact_mod_cast NeZero.ne c)⟩
     ∑ a : L.PolarDiscriminantGroup, ∑ r, L.gaussColumnWeight (c : ℤ) 0 a r =
       ((L.gaussColumnLevel (c : ℤ) : ℕ) : ℂ) ^ 4 := by
-  haveI : NeZero (L.gaussColumnLevel (c : ℤ)) :=
+  have : NeZero (L.gaussColumnLevel (c : ℤ)) :=
     ⟨L.gaussColumnLevel_ne_zero (by exact_mod_cast NeZero.ne c)⟩
   rw [Finset.sum_comm]
   have h : ∀ r : Fin 4 → ZMod (L.gaussColumnLevel (c : ℤ)),
       ∑ a : L.PolarDiscriminantGroup, L.gaussColumnWeight (c : ℤ) 0 a r = 1 := by
     intro r
     unfold gaussColumnWeight
-    rw [Finset.sum_ite_eq, if_pos (mem_univ _), L.polarDualPhase_zero]
+    rw [Finset.sum_ite_eq, ite_eq_left (mem_univ _), L.polarDualPhase_zero]
   simp only [h, Finset.sum_const, Finset.card_univ, Fintype.card_pi, ZMod.card, Finset.prod_const,
     Fintype.card_fin, nsmul_eq_mul, mul_one]
   push_cast
@@ -249,7 +249,7 @@ theorem card_ker_zmodGramHom (c : ℕ) [NeZero c] :
     ((univ.filter fun y ↦ L.zmodGramHom (L.gaussColumnLevel (c : ℤ)) y = 0).card : ℂ) =
       Fintype.card L.PolarDiscriminantGroup := by
   have hc : (c : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne c
-  haveI : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
+  have : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
   have hm : ((L.gaussColumnLevel (c : ℤ) : ℕ) : ℂ) ^ 4 ≠ 0 :=
     pow_ne_zero 4 (by exact_mod_cast L.gaussColumnLevel_ne_zero hc)
   have hsum := congrArg (fun x ↦ ((univ.filter fun y ↦
@@ -265,7 +265,7 @@ theorem gaussColumn_explicit (c : ℕ) [NeZero c] (d : ℤ) (u : Fin 4 → ℤ) 
       -(L.polarKappa : ℂ) * ((c : ℂ) ^ 2)⁻¹ * L.polarDualPhase (-(d : ℚ) / ((c : ℤ) : ℚ)) u *
         L.cosetGaussSum u c d := by
   have hc : (c : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne c
-  haveI : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
+  have : NeZero (L.gaussColumnLevel (c : ℤ)) := ⟨L.gaussColumnLevel_ne_zero hc⟩
   set m := L.gaussColumnLevel (c : ℤ) with hmdef
   set K₁ := (univ.filter fun y ↦ L.zmodGramHom m y = 0).card with hK₁
   set K₂ := (univ.filter fun y ↦ zmodPiCast (k := 4) (L.c_dvd_gaussColumnLevel c) y = 0).card with hK₂
@@ -289,7 +289,7 @@ theorem gaussColumn_explicit (c : ℕ) [NeZero c] (d : ℤ) (u : Fin 4 → ℤ) 
       _ = (L.polarKappa : ℂ) ^ 2 * ((K₁ : ℂ) * W) := by rw [hA]; ring
       _ = _ := by rw [hmain, hK']; ring
   have hm0' : ((L.gaussColumnLevel (c : ℤ) : ℕ) : ℂ) ≠ 0 := hm0
-  rw [gaussColumn, dif_neg hc, ← hW, hWexp]
+  rw [gaussColumn, dite_eq_right hc, ← hW, hWexp]
   push_cast
   field_simp
   ring

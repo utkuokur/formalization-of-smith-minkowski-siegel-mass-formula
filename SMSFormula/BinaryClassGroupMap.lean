@@ -1,6 +1,6 @@
 import SMSFormula.BinaryIdealClassCorrespondence
 import SMSFormula.BinaryUnitStabilizer
-import Mathlib.RingTheory.ClassGroup
+import Mathlib.RingTheory.ClassGroup.Basic
 
 /-!
 # The actual binary norm ideal in the canonical class group
@@ -127,7 +127,7 @@ theorem binaryIdealClassAt_eq_iff_isProperGlobalIsometry
     have hm := (binaryPrimitivePolynomialOver_matrix_congruence_iff K L hg U).mpr (by
       intro v
       simpa only [binaryPrimitivePolynomialOver_apply, Int.cast_id] using hpoly v)
-    simpa only [Int.cast_id, Matrix.map_id] using hm
+    exact hm
   · rintro ⟨U,hU,hd,hm⟩
     apply hp.mp
     refine ⟨U,hU,hd,?_⟩
@@ -152,7 +152,7 @@ theorem binaryProperGenusIdealClass_eq_of_representative (K : PositiveDefiniteIn
     letI := K.binaryDiscriminantOrder_isDomain
     binaryProperGenusIdealClass K C =
       binaryIdealClassAt L K.binaryPrimitiveDiscriminant hgen.binaryPrimitiveDiscriminant_eq.symm := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   let M := properGenusClassRepresentative K C
   have hM := properGenusClassRepresentative_isSameGenus K C
   have hp : M.IsProperGlobalIsometry L :=
@@ -167,7 +167,7 @@ theorem binaryProperGenusIdealClass_eq_of_representative (K : PositiveDefiniteIn
 This does not assert that its image is the whole group or a square coset. -/
 theorem binaryProperGenusIdealClass_injective (K : PositiveDefiniteIntegralLattice 2) :
     Function.Injective (binaryProperGenusIdealClass K) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   intro C C' hh
   let M := properGenusClassRepresentative K C
   let M' := properGenusClassRepresentative K C'

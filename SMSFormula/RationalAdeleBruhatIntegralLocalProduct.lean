@@ -70,7 +70,6 @@ theorem rationalAdeleScaledFourierChar_eq_real_mul_finite (t : ℚ) (u : Rationa
     rationalAdeleArchimedeanFourierChar_apply, hfst, hsnd, Circle.coe_mul]
   rfl
 
-set_option maxHeartbeats 1000000 in
 /-- The existing adelic Bruhat integral against the global character is the literal
 product of its archimedean and finite local integrals. -/
 theorem integral_scaledChar_mul_adelicBruhat_eq_real_mul_finite

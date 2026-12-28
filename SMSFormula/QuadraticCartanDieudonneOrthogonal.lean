@@ -30,13 +30,12 @@ def anisotropicOrthogonal (x : M) : Submodule K M :=
   LinearMap.BilinForm.orthogonal Q.associated (K ∙ x)
 
 theorem mem_anisotropicOrthogonal_iff {x y : M} :
-    y ∈ Q.anisotropicOrthogonal x ↔ Q.associated.IsOrtho x y := by
+    y ∈ Q.anisotropicOrthogonal x ↔ Q.associated x y = 0 := by
   constructor
   · intro hy
     exact hy x (Submodule.mem_span_singleton_self x)
   · intro hxy z hz
     obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hz
-    change Q.associated x y = 0 at hxy
     change Q.associated (a • x) y = 0
     rw [LinearMap.map_smul, LinearMap.smul_apply, hxy, smul_zero]
 
@@ -56,7 +55,7 @@ theorem associated_orthogonalRestriction (x : M) :
   rfl
 
 theorem not_associated_isOrtho_self (x : M) (hx : Q x ≠ 0) :
-    ¬Q.associated.IsOrtho x x := by
+    Q.associated x x ≠ 0 := by
   intro h
   apply hx
   rw [← Q.associated_eq_self_apply ℕ x]
@@ -116,8 +115,8 @@ theorem map_associated_self (g : Q.IsometryEquiv Q) (x y : M) :
 
 theorem map_associated_eq_zero_of_fixed
     (g : Q.IsometryEquiv Q) (x y : M) (hfix : g x = x)
-    (hy : Q.associated.IsOrtho x y) :
-    Q.associated.IsOrtho x (g y) := by
+    (hy : Q.associated x y = 0) :
+    Q.associated x (g y) = 0 := by
   calc
     Q.associated x (g y) = Q.associated (g x) (g y) := by rw [hfix]
     _ = Q.associated x y := g.map_associated_self Q x y

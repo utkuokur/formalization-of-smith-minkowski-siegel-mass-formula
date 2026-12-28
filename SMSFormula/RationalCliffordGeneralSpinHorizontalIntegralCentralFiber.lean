@@ -77,8 +77,6 @@ local instance horizontalIntegralCentralFiberMeasurableMul₂
       ((measurable_subtype_coe.comp measurable_fst).prodMk
         (measurable_subtype_coe.comp measurable_snd))⟩
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-- Integral p-adic scalar units included in the compact horizontal `GSpin`
 factor. -/
@@ -159,9 +157,7 @@ instance padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure_isProbabi
     IsProbabilityMeasure
       (V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure S v) := by
   unfold padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure
-  exact Measure.isProbabilityMeasure_map
-    (V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom S v
-      ).measurable.aemeasurable
+  exact inferInstance
 
 /-- Projection to integral `SO` collapses the normalized central-unit fiber
 to the identity atom. -/
@@ -357,14 +353,14 @@ theorem padicCliffordGeneralSpinHorizontalIntegralCentralFiberKernel_eq_of_sameS
   let μZ := V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure S v
   have hdker : w * g⁻¹ ∈ π.ker := by
     change π (w * g⁻¹) = 1
-    rw [map_mul, map_inv, hgw, mul_inv_cancel]
+    exact (π.map_mul w g⁻¹).trans ((congrArg (· * π g⁻¹) hgw).trans
+      ((π.map_mul g g⁻¹).symm.trans ((congrArg π (mul_inv_cancel g)).trans π.map_one)))
   have hdrange : w * g⁻¹ ∈ h.range := by
     rw [V.range_padicCliffordGeneralSpinHorizontalIntegralScalarHom_eq_ker_toSO S v]
     exact hdker
   obtain ⟨z, hz⟩ := hdrange
-  have hw : w = h z * g := by
-    rw [hz]
-    simp [mul_assoc]
+  have hw : w = h z * g :=
+    (inv_mul_cancel_right w g).symm.trans (congrArg (· * g) hz.symm)
   rw [V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberKernel_apply S v,
     V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberKernel_apply S v]
   apply Measure.ext_of_lintegral
@@ -387,23 +383,23 @@ theorem padicCliffordGeneralSpinHorizontalIntegralCentralFiberKernel_eq_of_sameS
 
 /-- A Polish structure on a local intrinsic `GSpin` group, obtained from its
 existing second-countable locally compact group topology. -/
-noncomputable def padicCliffordGeneralSpinHorizontalPolishSpace
+theorem padicCliffordGeneralSpinHorizontalPolishSpace
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     PolishSpace (V.HeightOnePadicCliffordGeneralSpinGroup v) := by
-  letI : UniformSpace (V.HeightOnePadicCliffordGeneralSpinGroup v) :=
+  let : UniformSpace (V.HeightOnePadicCliffordGeneralSpinGroup v) :=
     IsTopologicalGroup.rightUniformSpace _
-  letI : IsRightUniformGroup (V.HeightOnePadicCliffordGeneralSpinGroup v) := ⟨rfl⟩
-  letI : FirstCountableTopology (V.HeightOnePadicCliffordGeneralSpinGroup v) :=
+  let : IsRightUniformGroup (V.HeightOnePadicCliffordGeneralSpinGroup v) := ⟨rfl⟩
+  let : FirstCountableTopology (V.HeightOnePadicCliffordGeneralSpinGroup v) :=
     TopologicalSpace.SecondCountableTopology.to_firstCountableTopology _
-  letI : CompleteSpace (V.HeightOnePadicCliffordGeneralSpinGroup v) :=
-    IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
-  haveI : (𝓤 (V.HeightOnePadicCliffordGeneralSpinGroup v)).IsCountablyGenerated := by
+  let : CompleteSpace (V.HeightOnePadicCliffordGeneralSpinGroup v) :=
+    IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace _
+  have : (𝓤 (V.HeightOnePadicCliffordGeneralSpinGroup v)).IsCountablyGenerated := by
     rw [uniformity_eq_comap_nhds_one'
       (V.HeightOnePadicCliffordGeneralSpinGroup v)]
     exact Filter.comap.isCountablyGenerated _ _
-  letI : T1Space (V.HeightOnePadicCliffordGeneralSpinGroup v) := T2Space.t1Space
-  letI : T0Space (V.HeightOnePadicCliffordGeneralSpinGroup v) := T1Space.t0Space
-  letI : TopologicalSpace.IsCompletelyMetrizableSpace
+  let : T1Space (V.HeightOnePadicCliffordGeneralSpinGroup v) := T2Space.t1Space
+  let : T0Space (V.HeightOnePadicCliffordGeneralSpinGroup v) := T1Space.t0Space
+  let : TopologicalSpace.IsCompletelyMetrizableSpace
       (V.HeightOnePadicCliffordGeneralSpinGroup v) :=
     TopologicalSpace.IsCompletelyMetrizableSpace.of_completeSpace_metrizable
   exact {}
@@ -466,20 +462,20 @@ theorem measurable_padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasure
     Measurable
       (V.padicCliffordGeneralSpinHorizontalIntegralCentralFiberMeasureAtSO
         S v hsurj) := by
-  letI : PolishSpace (V.HeightOnePadicCliffordGeneralSpinGroup v.1) :=
+  let : PolishSpace (V.HeightOnePadicCliffordGeneralSpinGroup v.1) :=
     V.padicCliffordGeneralSpinHorizontalPolishSpace v.1
-  letI : PolishSpace
+  let : PolishSpace
       (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v) :=
     (V.isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v
       ).isClosed.polishSpace
-  letI : StandardBorelSpace
+  let : StandardBorelSpace
       (V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v) := by
     infer_instance
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (V.HeightOnePadicSpecialOrthogonalGroup v.1) :=
     V.padicSpecialOrthogonalGroupSecondCountable_spinorNorm
       (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI : CountablySeparated
+  let : CountablySeparated
       (V.HeightOnePadicSpecialOrthogonalIntegralGroup v.1) := by
     infer_instance
   apply
@@ -562,7 +558,6 @@ noncomputable local instance horizontalIntegralCentralFiberLatticeSOBorelSpace
   L.rationalQuadraticSpaceMatrix.padicSpecialOrthogonalGroupBorelSpace_spinorNorm
     (Rat.HeightOneSpectrum.primesEquiv v).1
 
-set_option maxHeartbeats 400000 in
 /-- The compact central-extension Weil identity at every good place
 of the lattice: normalized integral `GSpin` Haar is the bind of normalized
 integral `SO` Haar against the normalized central-unit fibers. -/

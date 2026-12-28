@@ -115,7 +115,7 @@ theorem cosetResidueCount_mul_of_coprime (L : PositiveDefiniteIntegralLattice (n
 theorem cosetResidueCount_one (L : PositiveDefiniteIntegralLattice (n + 1)) (u : Fin (n + 1) → ℤ) (lam : ℤ) :
     L.cosetResidueCount u lam 1 = 1 := by
   unfold cosetResidueCount
-  haveI : Unique {z : Fin (n + 1) → ZMod 1 // L.zmodCosetPoly u 1 z = ((lam : ℤ) : ZMod 1)} := by
+  have : Unique {z : Fin (n + 1) → ZMod 1 // L.zmodCosetPoly u 1 z = ((lam : ℤ) : ZMod 1)} := by
     refine ⟨⟨⟨fun _ => 0, Subsingleton.elim _ _⟩⟩, fun a => ?_⟩
     exact Subtype.ext (Subsingleton.elim _ _)
   simp

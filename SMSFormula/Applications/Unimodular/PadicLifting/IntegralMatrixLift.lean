@@ -19,7 +19,7 @@ theorem powDiv_iff_smul (precision : ℕ) (matrix : Mat p n) :
   constructor
   · intro hmatrix
     choose factor hfactor using hmatrix
-    exact ⟨factor, by ext row col; exact hfactor row col⟩
+    exact ⟨factor, by ext row col : 1; exact hfactor row col⟩
   · rintro ⟨factor, rfl⟩ row col
     exact ⟨factor row col, rfl⟩
 
@@ -146,7 +146,7 @@ theorem exists_unit_isometry_of_four_prime_dvd (gram target : Mat p n)
   choose factor hfactor using herror
   change Mat p n at factor
   have hmatrix : target - gram = (4 * (p : ℤ_[p])) • factor := by
-    ext row col
+    ext row col : 1
     exact hfactor row col
   have hnonzero : (4 * (p : ℤ_[p])) ≠ 0 :=
     mul_ne_zero (by norm_num) (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
@@ -156,7 +156,7 @@ theorem exists_unit_isometry_of_four_prime_dvd (gram target : Mat p n)
       hgramSymm.eq, htargetSymm.eq] at htranspose
     have heq := htranspose.symm.trans hmatrix
     change factor.transpose = factor
-    ext row col
+    ext row col : 1
     exact mul_left_cancel₀ hnonzero (congrFun (congrFun heq row) col)
   have hdet : IsUnit gram.det := (Matrix.isUnit_iff_isUnit_det gram).mp hgram
   apply exists_unit_isometry_of_selfAdjoint_factor gram target (gram⁻¹ * factor)

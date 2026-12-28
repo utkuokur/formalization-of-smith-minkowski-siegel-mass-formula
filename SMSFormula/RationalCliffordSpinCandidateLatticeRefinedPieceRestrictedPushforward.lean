@@ -10,8 +10,8 @@ import Mathlib.GroupTheory.GroupAction.CardCommute
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.ENNReal.Real
+import Mathlib.Basic.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.FieldSimp
 import SMSFormula.PadicSpecialOrthogonalDifferentialFiniteAdelicStabilizerCarrier
 import SMSFormula.SpecialOrthogonalFiniteAdelicDifferentialSelectorMass
@@ -71,8 +71,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance restrictedPushforwardRealSpinMeasurableSpace
     (L : PositiveDefiniteIntegralLattice n) :

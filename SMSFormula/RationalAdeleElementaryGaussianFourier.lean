@@ -119,7 +119,6 @@ theorem integrable_rationalAdeleGaussianIntegralTest
   exact (integrable_rationalInfiniteAdeleGaussian hb).mul_prod
     integrable_rationalFiniteAdeleIntegralIndicator
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The exact Fourier formula for the elementary Gaussian times finite-lattice
 indicator test. -/
 theorem rationalAdele_fourierIntegral_gaussianIntegralTest
@@ -172,14 +171,12 @@ that its value at zero differs from the Fourier-integral value at zero. -/
 def rationalAdeleSeparatingGaussianTest : RationalAdele → ℂ :=
   rationalAdeleGaussianIntegralTest 4
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem rationalAdeleSeparatingGaussianTest_zero :
     rationalAdeleSeparatingGaussianTest 0 = 1 := by
   simp [rationalAdeleSeparatingGaussianTest,
     rationalAdeleGaussianIntegralTest, rationalInfiniteAdeleGaussian]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem rationalAdele_fourierIntegral_separatingGaussianTest_zero :
     Fourier.fourierIntegral rationalAdeleFourierChar
@@ -191,7 +188,7 @@ theorem rationalAdele_fourierIntegral_separatingGaussianTest_zero :
       (b := (4 : ℂ)) (by norm_num)]
   have hhalfPower : (4 : ℂ) ^ (2⁻¹ : ℂ) = 2 := by
     convert Complex.sq_cpow_two_inv (x := (2 : ℂ)) (by norm_num) using 1
-    all_goals norm_num
+    norm_num
   simp [hhalfPower]
 
 /-- The scale-four test separates evaluation at zero from evaluation at zero

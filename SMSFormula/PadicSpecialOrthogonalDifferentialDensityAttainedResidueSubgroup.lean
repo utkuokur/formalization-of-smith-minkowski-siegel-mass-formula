@@ -19,7 +19,7 @@ open scoped Matrix Matrix.Norms.Operator
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -80,8 +80,10 @@ theorem
             padicValInt p L.pairingDeterminant)
           L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero x) = 0
-  rw [Matrix.skewAdjointFormElementaryPadicCoordinateResidueRestriction_reduction,
-    hxzero]
+  exact (Matrix.skewAdjointFormElementaryPadicCoordinateResidueRestriction_reduction
+    p (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth p)
+    (padicValInt p L.pairingDeterminant) L.rationalFormMatrix (L.form_symm.map _)
+      L.rationalFormMatrix_det_ne_zero x).trans hxzero
 
 /-- The absolute coordinate residue as an element of the determinant-loss
 zero fiber. -/
@@ -253,7 +255,7 @@ def
     have hm :=
       (L.mul_inv_mem_densityPrincipalKernel_iff_absoluteResidue_sub_mem_image
         p hp2 g g).1 hk
-    simpa only [hg, sub_self] using hm
+    simpa only [hg, sub_self, Set.mem_ofPred_eq] using hm
   add_mem' := by
     intro a b ha hb
     obtain ⟨g, hg⟩ := L.surjective_absoluteDeterminantLossResidue p hp2 a
@@ -262,11 +264,11 @@ def
     have hgk : g * h⁻¹ ∈
         L.localPadicSpecialOrthogonalDifferentialDensityPrincipalKernelInDenominatorCongruence p :=
       (L.mul_inv_mem_densityPrincipalKernel_iff_absoluteResidue_sub_mem_image
-        p hp2 g h).2 (by simpa only [hg, hh, sub_zero] using ha)
+        p hp2 g h).2 (by simpa only [hg, hh, sub_zero, Set.mem_ofPred_eq] using ha)
     have hhk : h * j⁻¹ ∈
         L.localPadicSpecialOrthogonalDifferentialDensityPrincipalKernelInDenominatorCongruence p :=
       (L.mul_inv_mem_densityPrincipalKernel_iff_absoluteResidue_sub_mem_image
-        p hp2 h j).2 (by simpa only [hh, hj, zero_sub, neg_neg] using hb)
+        p hp2 h j).2 (by simpa only [hh, hj, zero_sub, neg_neg, Set.mem_ofPred_eq] using hb)
     have hprod :=
       (L.localPadicSpecialOrthogonalDifferentialDensityPrincipalKernelInDenominatorCongruence p).mul_mem
         hgk hhk
@@ -278,7 +280,7 @@ def
     have hm :=
       (L.mul_inv_mem_densityPrincipalKernel_iff_absoluteResidue_sub_mem_image
         p hp2 g j).1 hgj
-    simpa only [hg, hj, sub_neg_eq_add] using hm
+    simpa only [hg, hj, sub_neg_eq_add, Set.mem_ofPred_eq] using hm
   neg_mem' := by
     intro a ha
     obtain ⟨g, hg⟩ := L.surjective_absoluteDeterminantLossResidue p hp2 a
@@ -286,7 +288,7 @@ def
     have hk : g * h⁻¹ ∈
         L.localPadicSpecialOrthogonalDifferentialDensityPrincipalKernelInDenominatorCongruence p :=
       (L.mul_inv_mem_densityPrincipalKernel_iff_absoluteResidue_sub_mem_image
-        p hp2 g h).2 (by simpa only [hg, hh, sub_zero] using ha)
+        p hp2 g h).2 (by simpa only [hg, hh, sub_zero, Set.mem_ofPred_eq] using ha)
     have hreverse : h * g⁻¹ ∈
         L.localPadicSpecialOrthogonalDifferentialDensityPrincipalKernelInDenominatorCongruence p := by
       change
@@ -300,7 +302,7 @@ def
     have hm :=
       (L.mul_inv_mem_densityPrincipalKernel_iff_absoluteResidue_sub_mem_image
         p hp2 h g).1 hreverse
-    simpa only [hh, hg, zero_sub] using hm
+    simpa only [hh, hg, zero_sub, Set.mem_ofPred_eq] using hm
 
 /-- The newly packaged subgroup has exactly the existing attained-residue
 subtype as its carrier. -/

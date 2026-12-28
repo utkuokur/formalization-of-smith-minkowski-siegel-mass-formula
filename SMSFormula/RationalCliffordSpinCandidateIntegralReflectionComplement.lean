@@ -332,7 +332,7 @@ theorem LocalPadicIntegralUnimodularForm.orthogonalGramMatrix_det_isUnit
       (Fin U.rank → ℤ_[p]) := bSplit.reindex e
   let bStd := Pi.basisFun ℤ_[p] (Fin U.rank)
   let P : Matrix (Fin U.rank) (Fin U.rank) ℤ_[p] := bStd.toMatrix bFin
-  letI : Invertible P := Module.Basis.invertibleToMatrix bStd bFin
+  let : Invertible P := Module.Basis.invertibleToMatrix bStd bFin
   have hPdet : IsUnit P.det :=
     (Matrix.isUnit_iff_isUnit_det P).mp (isUnit_of_invertible P)
   have hstd :
@@ -565,7 +565,10 @@ def LocalPadicIntegralUnimodularForm.orthogonalCoordinateRestriction
                 (U.orthogonalBasis x).equivFun)).toFun z) =
           U.orthogonalRestriction hpodd x g hfix
             ((U.orthogonalBasis x).equivFun.symm z) := by
-      simp
+      change (U.orthogonalBasis x).equivFun.symm ((U.orthogonalBasis x).equivFun
+          (U.orthogonalRestriction hpodd x g hfix
+            ((U.orthogonalBasis x).equivFun.symm z))) = _
+      exact (U.orthogonalBasis x).equivFun.symm_apply_apply _
     rw [U.orthogonalUnimodularForm_quadraticForm_apply,
       U.orthogonalUnimodularForm_quadraticForm_apply]
     exact (congrArg (fun vector : U.orthogonal x ↦ U.quadraticForm vector.1) hcoord).trans

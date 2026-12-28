@@ -26,14 +26,14 @@ def conditionalOriginalLeftFactor
     (P : PadicPivot p A) (U : GL (Fin d) ℤ_[p]) :
     GL (Fin (d + 1)) ℤ_[p] :=
   P.accumulatedLeftEliminationFactor⁻¹ *
-    GeneralLinearGroup.reindex (finZeroSuccEquiv d).symm
+    GeneralLinearGroup.reindex ℤ_[p] (finZeroSuccEquiv d).symm
       (GeneralLinearGroup.inrBlock U)
 
 /-- The conditional integral right factor for the original matrix. -/
 def conditionalOriginalRightFactor
     (P : PadicPivot p A) (V : GL (Fin d) ℤ_[p]) :
     GL (Fin (d + 1)) ℤ_[p] :=
-  GeneralLinearGroup.reindex (finZeroSuccEquiv d).symm
+  GeneralLinearGroup.reindex ℤ_[p] (finZeroSuccEquiv d).symm
       (GeneralLinearGroup.inrBlock V) *
     P.accumulatedRightEliminationFactor⁻¹
 
@@ -59,10 +59,10 @@ theorem matrix_eq_integralDiagonalIntegral_of_lower
   let L₀ := P.accumulatedLeftEliminationFactor
   let R₀ := P.accumulatedRightEliminationFactor
   let L₁ :=
-    GeneralLinearGroup.reindex (finZeroSuccEquiv d).symm
+    GeneralLinearGroup.reindex ℤ_[p] (finZeroSuccEquiv d).symm
       (GeneralLinearGroup.inrBlock U)
   let R₁ :=
-    GeneralLinearGroup.reindex (finZeroSuccEquiv d).symm
+    GeneralLinearGroup.reindex ℤ_[p] (finZeroSuccEquiv d).symm
       (GeneralLinearGroup.inrBlock V)
   let D := P.firstRowEliminatedOriginalIndexDiagonalBlock z
   have hEq :

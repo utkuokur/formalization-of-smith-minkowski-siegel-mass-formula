@@ -27,6 +27,7 @@ variable {G H : Type*}
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [MeasurableSpace H] [BorelSpace H]
 
+omit [IsTopologicalGroup H] in
 /-- Restrict a globally normalized two-sheet pushforward to the identity
 chart.  The full target preimage is the disjoint union of the chart source and
 its kernel translate, and left invariance gives the two sheets equal mass.
@@ -95,7 +96,7 @@ theorem two_smul_map_identityChart_comap_eq_smul_comap_of_rangeRestrict
           Measure.map f (μ.restrict e.source) := by rw [hmapTranslate]
       _ = (2 : NNReal) • Measure.map f (μ.restrict e.source) := by
         ext A hA
-        rw [Measure.add_apply, Measure.smul_apply]
+        rw [add_apply, smul_apply]
         change _ + _ = (2 : ENNReal) * _
         rw [two_mul]
   have htargetSubset : e.target ⊆ (f.range : Set H) := by
@@ -116,7 +117,9 @@ theorem two_smul_map_identityChart_comap_eq_smul_comap_of_rangeRestrict
       _ = Measure.map f.range.subtype
           (q • Measure.comap f.range.subtype ν) := congrArg _ hglobal
       _ = q • Measure.map f.range.subtype
-          (Measure.comap f.range.subtype ν) := by rw [Measure.map_smul]
+          (Measure.comap f.range.subtype ν) := by
+        exact Measure.map_smul _ (f := f.range.subtype)
+          continuous_subtype_val.measurable.aemeasurable
       _ = q • ν.restrict (f.range : Set H) := by
         congr 1
         exact map_comap_subtype_coe hrange.measurableSet ν
@@ -160,19 +163,19 @@ theorem two_smul_map_identityChart_comap_eq_smul_comap_of_rangeRestrict
         ((2 : NNReal) • Measure.map e.toHomeomorphSourceTarget
           (Measure.comap (Subtype.val : e.source → G) μ)) =
         (2 : NNReal) • Measure.map f (μ.restrict e.source) := by
-      rw [Measure.map_smul, Measure.map_map hj.measurable
+      rw [Measure.map_smul _ hj.measurable.aemeasurable,
+        Measure.map_map hj.measurable
         e.toHomeomorphSourceTarget.measurable, hsourcePush]
     _ = (Measure.map f μ).restrict e.target := htwoAmbient.symm
     _ = q • ν.restrict e.target := hrestricted
     _ = Measure.map j
         (q • Measure.comap (Subtype.val : e.target → H) ν) := by
-      rw [Measure.map_smul, htargetPush]
+      rw [Measure.map_smul _ hj.measurable.aemeasurable, htargetPush]
 
 end MeasureTheory.TranslatedHomChart
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 1600000
 
 noncomputable local instance padicSquareBranchMeasurableSpace
     (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p]ˣ := borel _
@@ -182,9 +185,9 @@ noncomputable local instance padicSquareBranchBorelSpace
 
 noncomputable local instance padicSquareBranchSecondCountable
     (p : ℕ) [Fact p.Prime] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 private theorem two_smul_measure_injective
@@ -193,7 +196,7 @@ private theorem two_smul_measure_injective
   ext A hA
   have h' := congrArg (fun m : Measure alpha => m A) h
   change ((2 : NNReal) • mu) A = ((2 : NNReal) • nu) A at h'
-  rw [Measure.smul_apply, Measure.smul_apply] at h'
+  rw [smul_apply, smul_apply] at h'
   apply (ENNReal.mul_left_inj (c := (2 : ENNReal)) (by norm_num) (by norm_num)).mp
   simpa [mul_comm] using h'
 
@@ -281,7 +284,8 @@ theorem padicUnitSquareBranchChangeOfVariables_two :
     rationalIdelePadicSquareModulus_two]
   apply chart.toHomeomorphSourceTarget.measurableEmbedding.map_injective
   dsimp only [chart]
-  rw [map_padicUnitSquareIdentityChartSourceMeasure, Measure.map_smul,
+  rw [map_padicUnitSquareIdentityChartSourceMeasure,
+    Measure.map_smul _ chart.toHomeomorphSourceTarget.measurable.aemeasurable,
     hbranch, smul_smul]
   norm_num
 

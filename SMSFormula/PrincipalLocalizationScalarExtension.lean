@@ -68,8 +68,8 @@ theorem awayMapScalarExtensionAlgEquiv_apply_tmul (f : A →ₐ[R] B) (d : A)
     (h : Function.Bijective (Localization.awayMap f.toRingHom d))
     (k : K) (x : Localization.Away d) :
     awayMapScalarExtensionAlgEquiv (K := K) f d h (k ⊗ₜ[R] x) =
-      k ⊗ₜ[R] Localization.awayMapₐ f d x := by
-  simp [awayMapScalarExtensionAlgEquiv]
+      k ⊗ₜ[R] Localization.awayMapₐ f d x :=
+  rfl
 
 end Localization
 
@@ -103,7 +103,7 @@ theorem exists_prime_not_mem_includeRight
   have hnil := includeRight_not_isNilpotent_of_not_mem
     (R := R) (K := K) p d hd
   by_contra h
-  push_neg at h
+  push Not at h
   exact hnil (nilpotent_iff_mem_prime.mpr h)
 
 end Algebra.TensorProduct

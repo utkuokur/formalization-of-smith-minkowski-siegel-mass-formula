@@ -57,9 +57,9 @@ noncomputable def normNonzeroPairsEquiv (A T : F) :
       rw [div_mul_cancel₀ _ hy]
   · rintro (x|⟨y,z⟩)
     · dsimp only
-      rw [dif_pos rfl]
+      rw [dite_eq_left rfl]
     · dsimp only
-      rw [dif_neg y.prop]
+      rw [dite_eq_right y.prop]
       congr 1
       apply Prod.ext
       · rfl
@@ -85,7 +85,7 @@ theorem card_quadraticRoots_odd (hp : p ≠ 2) (A T : ℤ) :
   have h := legendreSym.card_sqrts (p := p) hp (T^2+4*A)
   rw [Nat.card_congr (quadraticRootsEquivSqrts (A : ZMod p) (T : ZMod p) h2)]
   simpa only [Nat.card_eq_fintype_card,Set.toFinset_card,Int.cast_add,Int.cast_pow,
-    Int.cast_mul,Int.cast_ofNat] using h
+    Int.cast_mul,Int.cast_ofNat,Set.coe_ofPred] using h
 
 /-- The odd-prime norm-unit count on the literal coefficient algebra. -/
 theorem card_quadraticUnits_odd (hp : p ≠ 2) (A T : ℤ) :
@@ -129,7 +129,7 @@ theorem card_maximalOrderResidueUnits_odd_fieldDiscr (hD : b^2-4*a*c<0)
       Ideal.span {(p : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))})ˣ : ℤ) =
       ((p : ℤ)-1)*((p : ℤ)-legendreSym p
         (NumberField.discr (FractionRing (CoefficientOrder a b c)))) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [Nat.card_congr (Units.mapEquiv (maximalOrderResidueEquiv a b c hD p).toMulEquiv).toEquiv,
     card_quadraticUnits_odd p hp,maximalOrder_parameters_discriminant a b c hD]
 
@@ -141,7 +141,7 @@ theorem card_maximalOrderResidueUnits_odd_power (hD : b^2-4*a*c<0)
       Ideal.span {((p : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))^k)})ˣ : ℤ) =
       ((p : ℤ)-1)*((p : ℤ)-legendreSym p
         (NumberField.discr (FractionRing (CoefficientOrder a b c))))*(p : ℤ)^(2*(k-1)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   have h := card_maximalOrderResidueUnits_power a b c hD p k (Fact.out : p.Prime).ne_zero hk
   have hc := congrArg (fun n : ℕ => (n : ℤ)) h
   push_cast at hc
@@ -159,11 +159,11 @@ theorem card_maximalOrderResidueUnits_prime_power (hD : b^2-4*a*c<0)
         ZMod.χ₈ (NumberField.discr (FractionRing (CoefficientOrder a b c)) : ZMod 8)
         else legendreSym p (NumberField.discr (FractionRing (CoefficientOrder a b c))))) *
           (p : ℤ)^(2*(k-1)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   by_cases hp : p=2
   · subst p
     simpa using card_maximalOrderResidueUnits_two_power a b c hD k hk
-  · simpa only [if_neg hp] using card_maximalOrderResidueUnits_odd_power a b c hD p hp k hk
+  · simpa only [ite_eq_right hp] using card_maximalOrderResidueUnits_odd_power a b c hD p hp k hk
 
 end BinaryNormIdeal
 

@@ -7,6 +7,8 @@ intrinsic; here they are identified with literal shell tangents, and the
 transverse determinant is shown to be nonzero exactly when the supplied left
 factor is a submersion onto that tangent space. No chart, section, nonlinear
 inverse or integrated change of variables is asserted. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open Matrix PositiveDefiniteIntegralLattice QuadraticMap
 open scoped ENNReal NNReal Matrix.Norms.Operator Topology

@@ -17,7 +17,7 @@ noncomputable section
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable {n : ℕ}
 
@@ -85,7 +85,6 @@ stabilizer gives the original p-adic limit matrix literally. -/
     (L.localPadicLatticeStabilizerIntegralGL p C.padicLimitStabilizer).1 =
       C.padicLimit := by
   ext i j
-  apply PadicInt.ext
   change
     ((Matrix.GeneralLinearGroup.map PadicInt.Coe.ringHom
       C.padicLimitIntegralGL).1 i j) =

@@ -39,18 +39,19 @@ theorem padic_norm_dotProduct_mulVec_le_one {F : Matrix (Fin N) (Fin N) ℚ_[p]}
   simp only [dotProduct, Matrix.mulVec]
   refine padic_norm_sum_le_one _ _ fun i _ ↦ ?_
   rw [norm_mul]
-  refine mul_le_one₀ (hx i) (norm_nonneg _) (padic_norm_sum_le_one _ _ fun j _ ↦ ?_)
+  refine (mul_le_of_le_one_left (norm_nonneg _) (hx i)).trans
+    (padic_norm_sum_le_one _ _ fun j _ ↦ ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (hint i j) (norm_nonneg _) (hy j)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hint i j)).trans (hy j)
 
 theorem polar_toQuadraticMap'_apply (F : Matrix (Fin N) (Fin N) ℚ_[p]) (x y : Fin N → ℚ_[p]) :
-    polar (F.toQuadraticMap') x y = x ⬝ᵥ F *ᵥ y + y ⬝ᵥ F *ᵥ x := by
-  simp only [Matrix.toQuadraticMap', Matrix.toQuadraticForm', LinearMap.BilinMap.polar_toQuadraticMap,
+    polar (F.toQuadraticForm') x y = x ⬝ᵥ F *ᵥ y + y ⬝ᵥ F *ᵥ x := by
+  simp only [Matrix.toQuadraticForm', Matrix.toQuadraticForm', LinearMap.BilinMap.polar_toQuadraticMap,
     Matrix.toLinearMap₂'_apply']
 
 /-- Integral Gram entries give an integral polar form. -/
 theorem isPadicIntegralPolar_toQuadraticMap' {F : Matrix (Fin N) (Fin N) ℚ_[p]}
-    (hint : ∀ i j, ‖F i j‖ ≤ 1) : IsPadicIntegralPolar (p := p) (F.toQuadraticMap') := by
+    (hint : ∀ i j, ‖F i j‖ ≤ 1) : IsPadicIntegralPolar (p := p) (F.toQuadraticForm') := by
   intro x y hx hy
   rw [polar_toQuadraticMap'_apply]
   exact padic_norm_add_le_one (padic_norm_dotProduct_mulVec_le_one hint hx hy)
@@ -68,7 +69,7 @@ theorem padicVector_norm_single_le_one (j : Fin N) :
 form away from `2`. -/
 theorem isPadicUnimodularPolar_toQuadraticMap' (hp : p ≠ 2) {F : Matrix (Fin N) (Fin N) ℚ_[p]}
     (hF : F.IsSymm) (hint : ∀ i j, ‖F i j‖ ≤ 1) (hdet : ‖F.det‖ = 1) :
-    IsPadicUnimodularPolar (p := p) (F.toQuadraticMap') := by
+    IsPadicUnimodularPolar (p := p) (F.toQuadraticForm') := by
   intro x hx hsmall
   have hFx : ∀ j, ‖(F *ᵥ x) j‖ < 1 := by
     intro j
@@ -87,7 +88,7 @@ theorem isPadicUnimodularPolar_toQuadraticMap' (hp : p ≠ 2) {F : Matrix (Fin N
     intro i k
     rw [hFF', ← RingHom.map_adjugate]
     change ‖((F'.adjugate i k : ℤ_[p]) : ℚ_[p])‖ ≤ 1
-    rw [PadicInt.padic_norm_e_of_padicInt]
+    rw [PadicInt.norm_coe]
     exact PadicInt.norm_le_one _
   have hkey : F.det • x = F.adjugate *ᵥ (F *ᵥ x) := by
     rw [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec]
@@ -108,16 +109,16 @@ theorem isPadicUnimodularPolar_toQuadraticMap' (hp : p ≠ 2) {F : Matrix (Fin N
 special form-preserving group acting by matrix multiplication. -/
 theorem exists_specialFormPreserving_mulVec_eq {F : Matrix (Fin N) (Fin N) ℚ_[p]} (hF : F.IsSymm)
     (g : (Fin N → ℚ_[p]) ≃ₗ[ℚ_[p]] (Fin N → ℚ_[p]))
-    (hg : ∀ x, F.toQuadraticMap' (g x) = F.toQuadraticMap' x)
+    (hg : ∀ x, F.toQuadraticForm' (g x) = F.toQuadraticForm' x)
     (hdet : LinearMap.det (g : (Fin N → ℚ_[p]) →ₗ[ℚ_[p]] (Fin N → ℚ_[p])) = 1) :
     ∃ γ : specialFormPreservingMatrixSubgroup F,
       ∀ x, (γ.1.1.1 : Matrix (Fin N) (Fin N) ℚ_[p]) *ᵥ x = g x := by
-  letI : Invertible (2 : ℚ_[p]) := invertibleOfNonzero two_ne_zero
+  let : Invertible (2 : ℚ_[p]) := invertibleOfNonzero two_ne_zero
   set M := LinearMap.toMatrix' (g : (Fin N → ℚ_[p]) →ₗ[ℚ_[p]] (Fin N → ℚ_[p])) with hM
-  have hcomp : (F.toQuadraticMap').comp (g : (Fin N → ℚ_[p]) →ₗ[ℚ_[p]] (Fin N → ℚ_[p])) =
-      F.toQuadraticMap' := QuadraticMap.ext fun x ↦ hg x
+  have hcomp : (F.toQuadraticForm').comp (g : (Fin N → ℚ_[p]) →ₗ[ℚ_[p]] (Fin N → ℚ_[p])) =
+      F.toQuadraticForm' := QuadraticMap.ext fun x ↦ hg x
   have hform : Mᵀ * F * M = F := by
-    have h := QuadraticForm.toMatrix'_comp (F.toQuadraticMap')
+    have h := QuadraticForm.toMatrix'_comp (F.toQuadraticForm')
       (g : (Fin N → ℚ_[p]) →ₗ[ℚ_[p]] (Fin N → ℚ_[p]))
     rw [hcomp, Matrix.toMatrix'_toQuadraticMap'_of_isSymm _ hF] at h
     exact h.symm
@@ -182,7 +183,7 @@ theorem padic_matrix_entries_le_one_iff (M : Matrix (Fin N) (Fin N) ℚ_[p]) :
     intro i
     simp only [Matrix.mulVec, dotProduct]
     exact padic_norm_sum_le_one _ _ fun j _ ↦ by
-      rw [norm_mul]; exact mul_le_one₀ (h i j) (norm_nonneg _) (hx j)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (h i j)).trans (hx j)
   · intro h i j
     have := (norm_le_pi_norm (M *ᵥ Pi.single j 1) i).trans (h _ (padicVector_norm_single_le_one j))
     simpa [Matrix.mulVec_single] using this
@@ -213,7 +214,7 @@ theorem isOpen_padicIntegralSpecialSubgroup (F : Matrix (Fin N) (Fin N) ℚ_[p])
 
 theorem isCompact_padicIntegralSpecialSubgroup (F : Matrix (Fin N) (Fin N) ℚ_[p]) :
     IsCompact (padicIntegralSpecialSubgroup F : Set (specialFormPreservingMatrixSubgroup F)) := by
-  letI : T2Space (Matrix (Fin N) (Fin N) ℚ_[p]) :=
+  let : T2Space (Matrix (Fin N) (Fin N) ℚ_[p]) :=
     inferInstanceAs (T2Space (Fin N → Fin N → ℚ_[p]))
   have hclosed₁ : IsClosed (formPreservingMatrixSubgroup F : Set (Matrix (Fin N) (Fin N) ℚ_[p])ˣ) :=
     isClosed_eq ((Units.continuous_val.matrix_transpose.matrix_mul continuous_const).matrix_mul
@@ -252,19 +253,19 @@ theorem range_smul_lastFiberBasePoint_padicLattice (hp : p ≠ 2) (hn : 1 ≤ n)
   have hlast : ‖(lastCoordinateVector : Fin (n+1) → ℚ_[p])‖ ≤ 1 :=
     padicVector_norm_single_le_one (Fin.last n)
   ext y
-  simp only [mem_range, mem_setOf_eq]
+  simp only [mem_range, mem_ofPred_eq]
   constructor
   · rintro ⟨γ, rfl⟩
     exact (γ.2 _ hlast).1
   · intro hy
     have hQ : (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] =
-        F.toQuadraticMap' := rfl
-    have hv : F.toQuadraticMap' (lastCoordinateVector : Fin (n+1) → ℚ_[p]) = F.toQuadraticMap' y.1 := by
+        F.toQuadraticForm' := rfl
+    have hv : F.toQuadraticForm' (lastCoordinateVector : Fin (n+1) → ℚ_[p]) = F.toQuadraticForm' y.1 := by
       rw [← hQ, y.2]; exact W.nonisotropicLastExtension_quadratic_last a ha
-    have hQy : ‖(F.toQuadraticMap' y.1 : ℚ_[p])‖ = 1 := by
+    have hQy : ‖(F.toQuadraticForm' y.1 : ℚ_[p])‖ = 1 := by
       rw [← hQ, y.2]; exact ha1
     obtain ⟨g, hgQ, hgdet, hgL, hgL', hgv⟩ := exists_padicIntegral_isometry_det_one_apply_eq
-      (F.toQuadraticMap') hp (by omega) (isPadicIntegralPolar_toQuadraticMap' hint)
+      (F.toQuadraticForm') hp (by omega) (isPadicIntegralPolar_toQuadraticMap' hint)
       (isPadicUnimodularPolar_toQuadraticMap' hp hF hint hdet) hlast hy hv hQy
     obtain ⟨γ, hγ⟩ := exists_specialFormPreserving_mulVec_eq hF g hgQ hgdet
     refine ⟨⟨γ, mem_padicLatticeSpecialSubgroup_of_mulVec_eq γ g hγ hgL hgL'⟩, Subtype.ext ?_⟩

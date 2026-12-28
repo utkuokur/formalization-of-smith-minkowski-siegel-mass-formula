@@ -10,6 +10,8 @@ here unchanged, with the namespaces, sections, `variable`s, `open`s and options 
 `SMSFormula.SpecialOrthogonalLinearization`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix
 
 namespace Matrix
@@ -340,7 +342,7 @@ noncomputable def specialOrthogonalContDiffIdentityZeroFiberHomeomorph
       specialOrthogonalContDiffIdentityKernelNeighborhood
         F hF hdet hchar n :=
   ((symmetricFormPreservingContDiffDetOneIdentityChart F hF hdet hchar n)
-    |>.homeomorphOfImageSubsetSource (fun _ hg ↦ hg.1)
+    |>.homeomorphOfImageSubsetSource (fun _ hg ↦ by exact hg.1)
       (image_specialOrthogonalContDiffIdentityZeroFiber
         F hF hdet hchar n)).trans
     (specialOrthogonalContDiffIdentityProductZeroSliceHomeomorph

@@ -170,7 +170,7 @@ theorem commutativeReflectionPairRoot_quadraticReflection_map
           (V.commutativeReflectionPairRootAlgebra A v w)
           (V.commutativeReflectionPairRootVector A v w z) =
         f (V.commutativeScalarExtensionQuadraticForm A z) := by
-    simpa [f, commutativeReflectionPairRootVector] using
+    exact
       V.commutativeScalarExtensionQuadraticForm_map A f z
   have hpolar :
       QuadraticMap.polar
@@ -211,8 +211,8 @@ theorem commutativeReflectionPairRootMatrix_eq_map
         (CliffordAlgebra.quadraticReflectionPair
           (V.commutativeScalarExtensionQuadraticForm A) v w).toLinearMap).map
         (algebraMap A (V.commutativeReflectionPairRootAlgebra A v w)) := by
-  letI := V.commutativeReflectionPairRootVectorInvertible A v w v
-  letI := V.commutativeReflectionPairRootVectorInvertible A v w w
+  let := V.commutativeReflectionPairRootVectorInvertible A v w v
+  let := V.commutativeReflectionPairRootVectorInvertible A v w w
   ext i j
   simp only [commutativeReflectionPairRootMatrix, LinearMap.toMatrix'_apply,
     Matrix.map_apply]
@@ -301,10 +301,10 @@ theorem reflectionPairMatrixGroup_apply_matrix (p : V.ReflectionPair K) :
       LinearMap.toMatrix'
         (CliffordAlgebra.quadraticReflectionPair
           (V.commutativeScalarExtensionQuadraticForm K) p.2.1 p.1.1).toLinearMap := by
-  letI : Invertible
+  let : Invertible
       ((V.commutativeScalarExtensionQuadraticForm K) p.2.1) :=
     invertibleOfNonzero p.2.2
-  letI : Invertible
+  let : Invertible
       ((V.commutativeScalarExtensionQuadraticForm K) p.1.1) :=
     invertibleOfNonzero p.1.2
   exact V.commutativeReflectionPairSpecialOrthogonalMatrixGroup_apply_matrix
@@ -345,10 +345,10 @@ theorem reflectionPairsMatrixGroup_apply_matrix
         LinearEquiv.refl_toLinearMap, LinearMap.toMatrix'_id]
       rfl
   | cons p ps ih =>
-      letI : Invertible
+      let : Invertible
           ((V.commutativeScalarExtensionQuadraticForm K) p.2.1) :=
         invertibleOfNonzero p.2.2
-      letI : Invertible
+      let : Invertible
           ((V.commutativeScalarExtensionQuadraticForm K) p.1.1) :=
         invertibleOfNonzero p.1.2
       rw [V.reflectionPairsMatrixGroup_cons]
@@ -415,7 +415,6 @@ def nil : V.ReflectionPairFppfLift K [] where
     change 1 = V.specialOrthogonalMatrixGroupMap (AlgHom.id ℚ K) 1
     rw [map_one]
 
-set_option maxHeartbeats 800000 in
 /-- Extend an existing tail lift by adjoining the quadratic root normalizing
 one more reflection pair.  The pair is supplied to the Clifford constructor
 in reversed tuple order, so that its action agrees with `eval_pair_apply`. -/

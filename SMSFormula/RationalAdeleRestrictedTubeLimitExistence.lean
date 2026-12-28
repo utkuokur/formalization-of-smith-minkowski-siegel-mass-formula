@@ -36,7 +36,7 @@ theorem eventually_card_residueSet_primePow_eq_zero_of_not_represented (L : Posi
       L.zmodQuadForm (p ^ k) z = ((M : ℤ) : ZMod (p ^ k))} = 0 := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   apply hno
   set F := L.pairingMatrix.map (Int.castRingHom ℤ_[p]) with hFdef
   let t : ℕ → Set (Fin n → ℤ_[p]) := fun i ↦
@@ -78,7 +78,7 @@ theorem card_residueSet_eq_zero_of_primePow (L : PositiveDefiniteIntegralLattice
 
 theorem tendsto_factorization_factorial_atTop (p : ℕ) (hp : p.Prime) :
     Tendsto (fun k : ℕ ↦ (Nat.factorial k).factorization p) atTop atTop := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact tendsto_factorization_factorial p
 
 /-- No integral solution at some prime ⇒ the restricted `k!`-tube masses are eventually zero. -/
@@ -109,7 +109,7 @@ theorem eventually_restrictedTube_eq_zero_of_not_represented (L : PositiveDefini
   have hres : Nat.card {z : Fin n → ZMod (Nat.factorial k) //
       L.zmodQuadForm (Nat.factorial k) z = ((M : ℤ) : ZMod (Nat.factorial k)) ∧
       (fun i ↦ ZMod.castHom hdvd (ZMod N₀) (z i)) ∈ R} = 0 := by
-    haveI : NeZero (Nat.factorial k) := ⟨hk0⟩
+    have : NeZero (Nat.factorial k) := ⟨hk0⟩
     rw [Nat.card_eq_zero] at hfull ⊢
     rcases hfull with hfull | hfull
     · left
@@ -125,12 +125,12 @@ theorem exists_rep_of_padicInt (L : PositiveDefiniteIntegralLattice n) (p : ℕ)
       x ⬝ᵥ (L.pairingMatrix.map (Int.castRingHom ℤ_[p])) *ᵥ x = ((M : ℤ) : ℤ_[p])) :
     ∃ u : Fin n → ℚ_[p], ‖u‖ ≤ 1 ∧
       ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
   obtain ⟨x, hx⟩ := h
   refine ⟨fun i ↦ (x i : ℚ_[p]), ?_, ?_⟩
   · exact (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i ↦ by
-      rw [PadicInt.padic_norm_e_of_padicInt]; exact PadicInt.norm_le_one _
-  · rw [Matrix.toQuadraticMap', Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
+      rw [PadicInt.norm_coe]; exact PadicInt.norm_le_one _
+  · rw [Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
       Matrix.toLinearMap₂'_apply', ← hx]
     have hcomp : (fun i ↦ ((x i : ℤ_[p]) : ℚ_[p])) =
         (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p]) ∘ x := rfl
@@ -140,7 +140,6 @@ theorem exists_rep_of_padicInt (L : PositiveDefiniteIntegralLattice n) (p : ℕ)
     funext i
     exact (RingHom.map_mulVec _ _ _ i).symm
 
-set_option maxHeartbeats 2000000 in
 /-- The restricted tube limit exists at every `M ≠ 0` in rank at least four, for every CRT residue
 restriction: it is `(∏ gR/∏ gF) · ∏'_p δ_p(M)` when `M` is integrally represented at every prime of
 `P`, and `0` otherwise. -/
@@ -158,7 +157,7 @@ theorem exists_tendsto_factorial_mul_restrictedTube (L : PositiveDefiniteIntegra
                 (L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue x -
                   algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ)))
           ∂rationalFiniteAdeleCoordinateAddHaarMeasure (n + 1)) atTop (𝓝 D) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   classical
   by_cases hrep : ∀ p (hp : p ∈ P), haveI : Fact p.Prime := ⟨(hP p hp).1⟩;
@@ -166,12 +165,12 @@ theorem exists_tendsto_factorial_mul_restrictedTube (L : PositiveDefiniteIntegra
         x ⬝ᵥ (L.pairingMatrix.map (Int.castRingHom ℤ_[p])) *ᵥ x = ((M : ℤ) : ℤ_[p])
   · obtain ⟨gF, gR, -, -, -, -, h⟩ := L.exists_tendsto_factorial_mul_localRestrictionCongruenceIntegral
       hn hM P e R hP fun p hp ↦ by
-        haveI : Fact p.Prime := ⟨(hP p hp).1⟩
+        have : Fact p.Prime := ⟨(hP p hp).1⟩
         exact L.exists_rep_of_padicInt p M (hrep p hp)
     exact ⟨_, h⟩
-  · push_neg at hrep
+  · push Not at hrep
     obtain ⟨p, hp, hno⟩ := hrep
-    haveI : Fact p.Prime := ⟨(hP p hp).1⟩
+    have : Fact p.Prime := ⟨(hP p hp).1⟩
     refine ⟨0, tendsto_const_nhds.congr' ?_⟩
     filter_upwards [L.eventually_restrictedTube_eq_zero_of_not_represented
       (localRestrictionSet P e R) M p (fun ⟨x, hx⟩ ↦ hno x hx)] with k hk

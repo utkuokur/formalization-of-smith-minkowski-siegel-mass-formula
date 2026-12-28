@@ -27,11 +27,11 @@ theorem quadraticNormRepresents_finiteField_of_not_isSquare
     {K : Type*} [Field K] [Finite K]
     (d c : K) (hd : ¬ IsSquare d) :
     quadraticNormRepresents d c := by
-  letI : Fact (∀ r : K, r ^ 2 ≠ d + 0 * r) := ⟨by
+  let : Fact (∀ r : K, r ^ 2 ≠ d + 0 * r) := ⟨by
     intro r hr
     apply hd
     exact ⟨r, by simpa [pow_two] using hr.symm⟩⟩
-  letI : Finite (QuadraticAlgebra K d 0) :=
+  let : Finite (QuadraticAlgebra K d 0) :=
     Finite.of_injective (QuadraticAlgebra.equivProd d 0)
       (QuadraticAlgebra.equivProd d 0).injective
   obtain ⟨z, hz⟩ := FiniteField.norm_surjective K (QuadraticAlgebra K d 0) c

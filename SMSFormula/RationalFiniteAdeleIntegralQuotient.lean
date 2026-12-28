@@ -71,7 +71,8 @@ theorem rationalModIntegerToFiniteAdeleModIntegral_injective :
           have hdiag :
               algebraMap ℚ RationalFiniteAdele (-q + r) ∈
                 integralFiniteAdeleSubring := by
-            simpa only [map_add, map_neg] using htarget
+            rw [map_add, map_neg]
+            exact htarget
           exact
             (rational_mem_integralFiniteAdeleSubring_iff (-q + r)).mp hdiag
 
@@ -94,7 +95,8 @@ theorem rationalModIntegerToFiniteAdeleModIntegral_surjective_iff :
             -(algebraMap ℚ RationalFiniteAdele q) + a ∈
               integralFiniteAdeleAddSubgroup := by
           exact QuotientAddGroup.eq.mp hx
-        simpa only [sub_eq_add_neg, add_comm] using hmem
+        rw [sub_eq_add_neg, add_comm]
+        exact hmem
   · intro happ x
     induction x using Quotient.inductionOn with
     | h a =>
@@ -102,6 +104,11 @@ theorem rationalModIntegerToFiniteAdeleModIntegral_surjective_iff :
         refine
           ⟨QuotientAddGroup.mk' rationalIntegerAddSubgroup q, ?_⟩
         apply QuotientAddGroup.eq.mpr
-        simpa only [sub_eq_add_neg, add_comm] using hq
+        have hq' :
+            -(algebraMap ℚ RationalFiniteAdele q) + a ∈
+              integralFiniteAdeleSubring := by
+          rw [neg_add_eq_sub]
+          exact hq
+        exact hq'
 
 end PositiveDefiniteIntegralLattice

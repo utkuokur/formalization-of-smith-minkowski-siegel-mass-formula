@@ -39,7 +39,6 @@ def equivQuotientOutMul : Gamma ≃ (Gamma ⧸ K) × K where
     let xi := (QuotientGroup.mk gamma : Gamma ⧸ K)
     (xi, ⟨(Quotient.out xi)⁻¹ * gamma, by
       apply QuotientGroup.eq.mp
-      change QuotientGroup.mk (Quotient.out xi) = QuotientGroup.mk gamma
       rw [QuotientGroup.out_eq']⟩)
   invFun p := Quotient.out p.1 * p.2
   left_inv gamma := by
@@ -47,7 +46,6 @@ def equivQuotientOutMul : Gamma ≃ (Gamma ⧸ K) × K where
   right_inv p := by
     rcases p with ⟨xi, k⟩
     have hfirst : (QuotientGroup.mk (Quotient.out xi * (k : Gamma)) : Gamma ⧸ K) = xi := by
-      change QuotientGroup.mk (Quotient.out xi * (k : Gamma)) = xi
       rw [QuotientGroup.mk_mul_of_mem _ k.2, QuotientGroup.out_eq']
     apply Prod.ext
     · exact hfirst
@@ -69,7 +67,7 @@ theorem tsum_eq_tsum_quotient_out_mul (F : Gamma → ℝ≥0∞) :
   calc
     (∑' gamma, F gamma) = ∑' p, F (K.equivQuotientOutMul.symm p) :=
       (K.equivQuotientOutMul.symm.tsum_eq F).symm
-    _ = _ := ENNReal.tsum_prod'
+    _ = _ := tsum_prod'
 
 end Subgroup
 

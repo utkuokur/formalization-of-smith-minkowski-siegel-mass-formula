@@ -19,8 +19,6 @@ open scoped Matrix
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 500000
 
 variable {m : ℕ}
 variable (U V : RationalQuadraticSpaceMatrix (m + 1))
@@ -112,7 +110,6 @@ local instance targetPadicInvariantSOBorelSpace
     BorelSpace (PositiveDefiniteIntegralLattice.specialFormPreservingMatrixSubgroup
       (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) := ⟨rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The existing p-adic chart-glued Spin measures transform by the reciprocal
 local norm of the canonical arbitrary-isometry tangent modulus. -/
 theorem map_rationalIsometryPadicCliffordSpinCandidateChartGluedMeasure
@@ -130,8 +127,12 @@ theorem map_rationalIsometryPadicCliffordSpinCandidateChartGluedMeasure
   let g := V.cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]
   let μU := U.padicCliffordSpinCandidateChartGluedMeasure p
   let μV := V.padicCliffordSpinCandidateChartGluedMeasure p
-  let νU := U.padicInvariantDifferentialGroupMeasure p
-  let νV := V.padicInvariantDifferentialGroupMeasure p
+  -- `νU`, `νV` are retyped to the `specialOrthogonalMatrixGroup` spelling of the carriers
+  -- used by `F`, `f`, `g`, `SU`, `SV`, so that all rewrites below see one spelling.
+  let νU : Measure (U.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    U.padicInvariantDifferentialGroupMeasure p
+  let νV : Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) :=
+    V.padicInvariantDifferentialGroupMeasure p
   let SU := (f.range : Set (U.specialOrthogonalMatrixGroup ℚ_[p]))
   let SV := (g.range : Set (V.specialOrthogonalMatrixGroup ℚ_[p]))
   let c : NNReal := ‖algebraMap ℚ ℚ_[p]
@@ -174,30 +175,32 @@ theorem map_rationalIsometryPadicCliffordSpinCandidateChartGluedMeasure
       _ = Measure.map F ((2 : ENNReal) • νU.restrict SU) := by rw [hμU]
       _ = (2 : ENNReal) • Measure.map F (νU.restrict SU) := by
         rw [Measure.map_smul]
+        exact F.measurable.aemeasurable
       _ = (2 : ENNReal) • ((c : ENNReal) • νV.restrict SV) := by rw [hrestrict]
       _ = (c : ENNReal) • ((2 : ENNReal) • νV.restrict SV) := by
         rw [smul_smul, smul_smul, mul_comm (2 : ENNReal) c]
       _ = (c : ENNReal) • Measure.map g μV := by rw [hμV]
-  letI : Measure.IsHaarMeasure μU :=
+  let : Measure.IsHaarMeasure μU :=
     U.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
-  letI : Measure.IsHaarMeasure μV :=
+  let : Measure.IsHaarMeasure μV :=
     V.padicCliffordSpinCandidateChartGluedMeasure_isHaarMeasure p
   have hmapHaar : Measure.IsHaarMeasure (Measure.map E μU) :=
     E.toMulEquiv.isHaarMeasure_map μU E.continuous E.symm.continuous
-  letI : Measure.IsHaarMeasure (Measure.map E μU) := hmapHaar
+  let : Measure.IsHaarMeasure (Measure.map E μU) := hmapHaar
   let d : NNReal := Measure.haarScalarFactor (Measure.map E μU) μV
   have hglobal : Measure.map E μU = (d : ENNReal) • μV :=
     Measure.isMulLeftInvariant_eq_smul (Measure.map E μU) μV
   have hpushD : Measure.map g (Measure.map E μU) =
       (d : ENNReal) • Measure.map g μV := by
     rw [hglobal, Measure.map_smul]
+    exact (V.continuous_cliffordSpinCandidateGroupToSpecialOrthogonal ℚ_[p]).measurable.aemeasurable
   have hdcMeasure : (d : ENNReal) • Measure.map g μV =
       (c : ENNReal) • Measure.map g μV := hpushD.symm.trans hpushC
   have hSVopen : IsOpen SV := V.isOpen_padicCliffordSpinCandidateImage p
   have hone : (1 : V.specialOrthogonalMatrixGroup ℚ_[p]) ∈ SV := by
     exact ⟨1, map_one g⟩
   obtain ⟨K, hK, honeK, hKSV⟩ := exists_compact_subset hSVopen hone
-  letI : Measure.IsHaarMeasure νV :=
+  let : Measure.IsHaarMeasure νV :=
     V.padicInvariantDifferentialGroupMeasure_isHaarMeasure p
   have hνV0 : νV K ≠ 0 :=
     (Measure.measure_pos_of_nonempty_interior νV ⟨1, honeK⟩).ne'

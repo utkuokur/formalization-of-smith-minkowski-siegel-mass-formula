@@ -31,6 +31,7 @@ variable {n : ℕ}
 variable (V : RationalQuadraticSpaceMatrix n)
 variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
+@[instance_reducible]
 def rationalAlgebraInvertibleTwo : Invertible (2 : A) :=
   Invertible.copy
     (Invertible.map (algebraMap ℚ A) (2 : ℚ)) (2 : A)
@@ -46,7 +47,7 @@ theorem commutativeScalarExtensionFormMatrix_isSymm :
   exact V.form_symm.map (algebraMap ℚ A)
 
 def commutativeScalarExtensionQuadraticForm : QuadraticForm A (Fin n → A) :=
-  (V.commutativeScalarExtensionFormMatrix A).toQuadraticMap'
+  (V.commutativeScalarExtensionFormMatrix A).toQuadraticForm'
 
 @[simp]
 theorem commutativeScalarExtensionQuadraticForm_toMatrix' :
@@ -78,15 +79,13 @@ theorem commutativeScalarExtensionModuleEquiv_isometry :
         (V.quadraticForm.baseChange A).associated x y by
     exact hbilin z z
   intro x
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy =>
       intro z
       simp only [map_add, LinearMap.add_apply, hx z, hy z]
   | tmul a v =>
       intro y
-      induction y using TensorProduct.induction_on with
-      | zero => simp
+      induction y using TensorProduct.inductionOn with
       | add x y hx hy =>
           simp only [map_add, hx, hy]
       | tmul b w =>
@@ -304,7 +303,7 @@ theorem commutativeScalarExtensionQuadraticForm_map
     V.commutativeScalarExtensionQuadraticForm B (fun i => f (x i)) =
       f (V.commutativeScalarExtensionQuadraticForm A x) := by
   simp only [commutativeScalarExtensionQuadraticForm,
-    Matrix.toQuadraticMap', LinearMap.BilinMap.toQuadraticMap,
+    
     commutativeScalarExtensionFormMatrix]
   change (((Matrix.toLinearMap₂' B)
         (V.pairingMatrix.map (algebraMap ℚ B))) (fun i => f (x i)))
@@ -337,6 +336,7 @@ def commutativeReflectionPairRootVector (x : Fin n → A) :
     Fin n → V.commutativeReflectionPairRootAlgebra A v w :=
   fun i => algebraMap A (V.commutativeReflectionPairRootAlgebra A v w) (x i)
 
+@[instance_reducible]
 def commutativeReflectionPairRootVectorInvertible
     (x : Fin n → A)
     [Invertible (V.commutativeScalarExtensionQuadraticForm A x)] :
@@ -349,7 +349,7 @@ def commutativeReflectionPairRootVectorInvertible
       (algebraMap A (V.commutativeReflectionPairRootAlgebra A v w))
       (V.commutativeScalarExtensionQuadraticForm A x)) _
     (by
-      simpa [commutativeReflectionPairRootVector] using
+      exact
         V.commutativeScalarExtensionQuadraticForm_map A
           (IsScalarTower.toAlgHom ℚ A
             (V.commutativeReflectionPairRootAlgebra A v w)) x)
@@ -371,7 +371,7 @@ theorem commutativeReflectionPairRoot_normalizes :
           (V.commutativeReflectionPairRootAlgebra A v w)
           (V.commutativeReflectionPairRootVector A v w v) =
         f (V.commutativeScalarExtensionQuadraticForm A v) := by
-    simpa [f, commutativeReflectionPairRootVector] using
+    exact
       V.commutativeScalarExtensionQuadraticForm_map A
         (IsScalarTower.toAlgHom ℚ A
           (V.commutativeReflectionPairRootAlgebra A v w)) v
@@ -379,14 +379,14 @@ theorem commutativeReflectionPairRoot_normalizes :
           (V.commutativeReflectionPairRootAlgebra A v w)
           (V.commutativeReflectionPairRootVector A v w w) =
         f (V.commutativeScalarExtensionQuadraticForm A w) := by
-    simpa [f, commutativeReflectionPairRootVector] using
+    exact
       V.commutativeScalarExtensionQuadraticForm_map A
         (IsScalarTower.toAlgHom ℚ A
           (V.commutativeReflectionPairRootAlgebra A v w)) w
   rw [hv, hw]
-  letI : Invertible (f (V.commutativeScalarExtensionQuadraticForm A v)) :=
+  let : Invertible (f (V.commutativeScalarExtensionQuadraticForm A v)) :=
     Invertible.map f (V.commutativeScalarExtensionQuadraticForm A v)
-  letI : Invertible (f (V.commutativeScalarExtensionQuadraticForm A w)) :=
+  let : Invertible (f (V.commutativeScalarExtensionQuadraticForm A w)) :=
     Invertible.map f (V.commutativeScalarExtensionQuadraticForm A w)
   rw [map_mul, map_invOf, map_invOf]
   calc

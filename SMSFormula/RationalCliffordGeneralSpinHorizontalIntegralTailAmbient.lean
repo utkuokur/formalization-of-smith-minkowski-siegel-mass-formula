@@ -134,12 +134,12 @@ theorem exists_integralTail_image_mem_cliffordGeneralSpinHorizontalPrincipalBloc
         V.IsCliffordGeneralSpinHorizontalPrincipalRestrictedFamily T
           (V.finiteAdelicCliffordGeneralSpinRestrictedFamilyMap
             (f (U.cliffordGeneralSpinHorizontalIntegralTailAmbientMap S g))) := by
-  letI (v : U.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : U.CliffordGeneralSpinHorizontalIntegralPlace S) :
       CompactSpace
         (U.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v) :=
     isCompact_iff_compactSpace.mp
       (U.isCompact_padicCliffordGeneralSpinHorizontalIntegralSubgroup S v)
-  letI : CompactSpace (U.CliffordGeneralSpinHorizontalIntegralTail S) := by
+  let : CompactSpace (U.CliffordGeneralSpinHorizontalIntegralTail S) := by
     infer_instance
   let F := f ∘ U.cliffordGeneralSpinHorizontalIntegralTailAmbientMap S
   have hF : Continuous F :=

@@ -28,7 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option maxHeartbeats 600000
 
 local instance : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
@@ -152,7 +151,7 @@ theorem heightOnePadicSpecialOrthogonalIntegralVolume_eq_latticeAtPrime
         v =
       L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime
         (Rat.HeightOneSpectrum.primesEquiv v) := by
-  rw [← padicInvariantDifferentialIntegralVolumeAtPrime_eq_lattice]
+  refine Eq.trans ?_ (padicInvariantDifferentialIntegralVolumeAtPrime_eq_lattice L _)
   unfold heightOnePadicSpecialOrthogonalIntegralVolume
     padicInvariantDifferentialIntegralVolumeAtPrime
   rw [L.rationalQuadraticSpaceMatrix.heightOnePadicSpecialOrthogonalIntegralSubgroup_eq_comap]
@@ -179,8 +178,7 @@ theorem
   unfold cliffordSpinCandidateSpecialOrthogonalIntegralInverseVolumePartialProduct
     cliffordSpinCandidateRationalHeightOnePlacesUpTo
     localPadicSpecialOrthogonalDifferentialStabilizerInverseVolumePartialProduct
-  rw [Finset.prod_map]
-  simp only [Equiv.toEmbedding_apply]
+  refine (Finset.prod_map _ _ _).trans ?_
   calc
     (∏ q ∈ rationalPrimesUpTo N,
         (L.rationalQuadraticSpaceMatrix.heightOnePadicSpecialOrthogonalIntegralVolume
@@ -355,7 +353,7 @@ theorem
   let soLimit :=
     L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerInverseVolume P
   let spinLimit := correction * soLimit
-  haveI : NeZero (r + 2) := ⟨by omega⟩
+  have : NeZero (r + 2) := ⟨by omega⟩
   have hSO :=
     L.localPadicSpecialOrthogonalDifferentialStabilizerInverseVolumeProductTendsTo_finiteStabilizerInverseVolume_of_massLocalInverseProductTendsTo
       hP

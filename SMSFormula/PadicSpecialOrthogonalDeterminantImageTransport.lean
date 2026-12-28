@@ -14,6 +14,8 @@ integral determinant-character image.  That cardinal remains literal; it is
 not declared to be two.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix

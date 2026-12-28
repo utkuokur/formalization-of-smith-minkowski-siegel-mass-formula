@@ -54,11 +54,11 @@ theorem neg_inv_mem {z : ℂ} (hz : z ∈ upperHalfSet) : -z⁻¹ ∈ upperHalfS
 
 theorem add_one_mem {z : ℂ} (hz : z ∈ upperHalfSet) : z + 1 ∈ upperHalfSet := by
   change 0 < (z + 1).im
-  simpa using hz
+  simpa [upperHalfSet] using hz
 
 theorem add_real_mem {z : ℂ} (hz : z ∈ upperHalfSet) (t : ℝ) : z + t ∈ upperHalfSet := by
   change 0 < (z + t).im
-  simpa using hz
+  simpa [upperHalfSet] using hz
 
 /-- A function with zero derivative on `U` is constant there. -/
 theorem exists_const_of_hasDerivAt_zero {H : ℂ → ℂ}
@@ -76,9 +76,10 @@ theorem exists_period_S (hF : ∀ z ∈ upperHalfSet, HasDerivAt F (f z) z)
   obtain ⟨κ, hκ⟩ := exists_const_of_hasDerivAt_zero (H := fun z ↦ F (-z⁻¹) - F z) fun z hz ↦ by
     have hz0 := ne_zero_of_mem hz
     have hinv : HasDerivAt (fun w : ℂ ↦ -w⁻¹) ((z ^ 2)⁻¹) z := by
-      simpa using (hasDerivAt_inv hz0).neg
-    have hcomp := (hF _ (neg_inv_mem hz)).comp z hinv
-    have h := hcomp.sub (hF z hz)
+      simpa using (hasDerivAt_inv hz0).fun_neg
+    have hcomp := HasDerivAt.comp (𝕜 := ℂ) (𝕜' := ℂ) z (hF _ (neg_inv_mem hz)) hinv
+    have h : HasDerivAt (fun w ↦ F (-w⁻¹) - F w) (f (-z⁻¹) * (z ^ 2)⁻¹ - f z) z :=
+      hcomp.fun_sub (hF z hz)
     convert h using 1
     rw [hS z hz]
     field_simp
@@ -92,7 +93,8 @@ theorem exists_period_T (hF : ∀ z ∈ upperHalfSet, HasDerivAt F (f z) z)
   obtain ⟨c, hc⟩ := exists_const_of_hasDerivAt_zero (H := fun z ↦ F (z + 1) - F z) fun z hz ↦ by
     have hshift : HasDerivAt (fun w : ℂ ↦ w + 1) 1 z := (hasDerivAt_id z).add_const 1
     have hcomp := (hF _ (add_one_mem hz)).comp z hshift
-    have h := hcomp.sub (hF z hz)
+    have h : HasDerivAt (fun w ↦ F (w + 1) - F w) (f (z + 1) * 1 - f z) z :=
+      hcomp.fun_sub (hF z hz)
     convert h using 1
     rw [hT z hz]
     ring

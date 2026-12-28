@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- Right multiplication by an adelic `SO` point on its rational left
 quotient. -/
@@ -67,9 +65,9 @@ theorem measurable_fullAdelicSpecialOrthogonalLeftQuotientRightMul
       (fun y : V.FullAdelicSpecialOrthogonalGroup =>
         V.fullAdelicSpecialOrthogonalLeftQuotientMap (y * x)) :=
     V.fullAdelicSpecialOrthogonalLeftQuotientMap_measurable.comp
-      (continuous_mul_right x).measurable
-  simpa [fullAdelicSpecialOrthogonalLeftQuotientRightMul,
-    Function.comp_def] using measurable_iff_comap_le.mp hrep
+      (continuous_mul_const x).measurable
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hrep
 
 /-- The horizontal general-Spin quotient map commutes with right
 translation. -/

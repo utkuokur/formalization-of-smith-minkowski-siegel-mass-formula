@@ -24,8 +24,6 @@ open scoped BigOperators ENNReal NNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 700000
 
 variable {m : ℕ}
 variable (W Z : RationalQuadraticSpaceMatrix (m + 1))
@@ -150,10 +148,7 @@ theorem cliffordSpinCandidateAdmissibleExceptionalProductRaw_measurePreserving
       (Measure.pi μ)
       (Measure.pi fun w : SpinCandidateRawExceptionalPlace S ↦ μ (ι.symm w)) :=
     MeasurePreserving.symm reindex.symm hBack
-  simpa only [
-    cliffordSpinCandidateAdmissibleExceptionalProductRawMeasurableEquiv,
-    finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure,
-    spinCandidateRawExceptionalProductMeasure, ι, μ, reindex] using hForward
+  exact hForward
 
 /-- Product of the exact reciprocal p-adic tangent moduli over `S`. -/
 def rationalIsometrySpinCandidateFiniteExceptionalModulus
@@ -172,6 +167,30 @@ def rationalIsometrySpinCandidateRawExceptionalProductMeasurableEquiv
     (rationalIsometrySpinCandidateContinuousMulEquiv
       W Z e ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).toMeasurableEquiv
 
+/-- Abstract form of the fiberwise transport below: fiberwise measurable
+equivalences carrying each source factor to a scalar multiple of the target
+factor carry the finite product measure to the product of the scalars times
+the target product. -/
+private theorem map_piCongrRight_pi_eq_prod_smul_pi
+    {ι : Type*} [Fintype ι] {X Y : ι → Type*}
+    {mX : ∀ i, MeasurableSpace (X i)} {mY : ∀ i, MeasurableSpace (Y i)}
+    (μ : ∀ i, Measure (X i)) (ν : ∀ i, Measure (Y i))
+    (hν : ∀ i, SigmaFinite (ν i)) (f : ∀ i, X i ≃ᵐ Y i) (q : ι → ℝ≥0)
+    (h : ∀ i, Measure.map (f i) (μ i) = q i • ν i) :
+    Measure.map (MeasurableEquiv.piCongrRight f) (Measure.pi μ) =
+      ((∏ i, q i : ℝ≥0) : ℝ≥0∞) • Measure.pi ν := by
+  have hσ (i : ι) : SigmaFinite (Measure.map (f i) (μ i)) := by
+    rw [h i]
+    infer_instance
+  have hPiScalar : Measure.pi (fun i ↦ q i • ν i) =
+      ((∏ i, q i : ℝ≥0) : ℝ≥0∞) • Measure.pi ν := by
+    refine Measure.pi_eq fun s _ ↦ ?_
+    rw [smul_apply, Measure.pi_pi]
+    simp only [smul_apply, ENNReal.smul_def, smul_eq_mul]
+    rw [ENNReal.ofNNReal_finsetProd, Finset.prod_mul_distrib]
+  exact (Measure.pi_map_pi fun i ↦ (f i).measurable.aemeasurable).trans
+    ((congrArg Measure.pi (funext h)).trans hPiScalar)
+
 /-- The canonical raw exceptional Haar product transports by precisely the
 finite product of reciprocal local tangent moduli. -/
 theorem map_rationalIsometrySpinCandidateRawExceptionalProductMeasure
@@ -181,55 +200,23 @@ theorem map_rationalIsometrySpinCandidateRawExceptionalProductMeasure
           W Z e S)
         (W.spinCandidateRawExceptionalProductMeasure S) =
       (rationalIsometrySpinCandidateFiniteExceptionalModulus W Z e S : ℝ≥0∞) •
-        Z.spinCandidateRawExceptionalProductMeasure S := by
-  let μ := fun v : SpinCandidateRawExceptionalPlace S ↦
-    W.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1
-  let ν := fun v : SpinCandidateRawExceptionalPlace S ↦
-    Z.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1
-  let q := fun v : SpinCandidateRawExceptionalPlace S ↦
-    ‖algebraMap ℚ ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]
-      (rationalIsometrySkewAdjointDetScalar W Z e)‖₊⁻¹
-  let f := fun v : SpinCandidateRawExceptionalPlace S ↦
-    rationalIsometrySpinCandidateContinuousMulEquiv
-      W Z e ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]
-  let fiberMap := fun (v : SpinCandidateRawExceptionalPlace S)
-      (g : W.HeightOnePadicCliffordSpinCandidateGroup v.1) ↦ f v g
-  let fiber :=
-    rationalIsometrySpinCandidateRawExceptionalProductMeasurableEquiv W Z e S
-  have hLocal (v : SpinCandidateRawExceptionalPlace S) :
-      Measure.map (f v) (μ v) = q v • ν v := by
-    simpa only [μ, ν, q, f,
-      heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure] using
-      map_rationalIsometryPadicCliffordSpinCandidateChartGluedMeasure
-        W Z e (Rat.HeightOneSpectrum.primesEquiv v.1).1
-  letI (v : SpinCandidateRawExceptionalPlace S) :
-      SigmaFinite (Measure.map (f v) (μ v)) := by
-    rw [hLocal v]
-    infer_instance
-  letI (v : SpinCandidateRawExceptionalPlace S) :
-      SigmaFinite (Measure.map (fiberMap v) (μ v)) := by
-    change SigmaFinite (Measure.map (f v) (μ v))
-    infer_instance
-  have hFiber : Measure.map fiber (Measure.pi μ) =
-      Measure.pi fun v ↦ q v • ν v := by
-    calc
-      Measure.map fiber (Measure.pi μ) =
-          Measure.pi fun v ↦ Measure.map (fiberMap v) (μ v) := by
-        exact Measure.pi_map_pi fun v ↦ (f v).measurable.aemeasurable
-      _ = Measure.pi fun v ↦ q v • ν v := by
-        congr 1
-        funext v
-        exact hLocal v
-  have hPiScalar : Measure.pi (fun v ↦ q v • ν v) =
-      ((↑(∏ v, q v) : ℝ≥0∞) • Measure.pi ν) := by
-    apply Measure.pi_eq
-    intro s hs
-    rw [Measure.smul_apply, Measure.pi_pi]
-    simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
-    rw [ENNReal.coe_finset_prod, Finset.prod_mul_distrib]
-  change Measure.map fiber (Measure.pi μ) = _
-  rw [hFiber, hPiScalar]
-  rfl
+        Z.spinCandidateRawExceptionalProductMeasure S :=
+  map_piCongrRight_pi_eq_prod_smul_pi
+    (fun v : SpinCandidateRawExceptionalPlace S ↦
+      W.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1)
+    (fun v : SpinCandidateRawExceptionalPlace S ↦
+      Z.heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure v.1)
+    (fun v ↦
+      heightOnePadicCliffordSpinCandidateChartGluedGroupMeasure_isSigmaFinite
+        Z v.1)
+    (fun v : SpinCandidateRawExceptionalPlace S ↦
+      (rationalIsometrySpinCandidateContinuousMulEquiv
+        W Z e ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).toMeasurableEquiv)
+    (fun v : SpinCandidateRawExceptionalPlace S ↦
+      ‖algebraMap ℚ ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]
+        (rationalIsometrySkewAdjointDetScalar W Z e)‖₊⁻¹)
+    (fun v ↦ map_rationalIsometryPadicCliffordSpinCandidateChartGluedMeasure
+      W Z e (Rat.HeightOneSpectrum.primesEquiv v.1).1)
 
 /-- The exceptional Haar product times the normalized good-tail probability
 on the two canonical raw place indices. -/
@@ -256,6 +243,48 @@ def cliffordSpinCandidateAdmissibleExceptionalTailSourceRawMeasurableEquiv
     (V.cliffordSpinCandidateAdmissibleExceptionalProductRawMeasurableEquiv hV)
     (V.cliffordSpinCandidateAdmissibleIntegralTailRawGoodMeasurableEquiv hV)
 
+/-- A probability measure is s-finite.  Stated over an abstract space, so
+that no instance search runs on the large product carriers below. -/
+private theorem sFinite_of_isProbabilityMeasure {X : Type*}
+    {_ : MeasurableSpace X} (μ : Measure X) (h : IsProbabilityMeasure μ) :
+    SFinite μ :=
+  inferInstance
+
+/-- An infinite product of probability measures is s-finite (abstract form,
+see above). -/
+private theorem sFinite_infinitePi_of_isProbabilityMeasure {ι : Type*}
+    {X : ι → Type*} {mX : ∀ i, MeasurableSpace (X i)} (μ : ∀ i, Measure (X i))
+    (h : ∀ i, IsProbabilityMeasure (μ i)) :
+    SFinite (Measure.infinitePi μ) :=
+  inferInstance
+
+/-- Abstract product step: two measure-preserving equivalences give a
+measure-preserving product equivalence. -/
+private theorem measurePreserving_prodCongr_of_sFinite
+    {X₁ X₂ Y₁ Y₂ : Type*} {_ : MeasurableSpace X₁} {_ : MeasurableSpace X₂}
+    {_ : MeasurableSpace Y₁} {_ : MeasurableSpace Y₂}
+    {f : X₁ ≃ᵐ Y₁} {g : X₂ ≃ᵐ Y₂} {μ₁ : Measure X₁} {μ₂ : Measure X₂}
+    {ν₁ : Measure Y₁} {ν₂ : Measure Y₂} (h₂ : SFinite μ₂)
+    (hf : MeasurePreserving f μ₁ ν₁) (hg : MeasurePreserving g μ₂ ν₂) :
+    MeasurePreserving (MeasurableEquiv.prodCongr f g) (μ₁.prod μ₂)
+      (ν₁.prod ν₂) :=
+  ⟨(MeasurableEquiv.prodCongr f g).measurable,
+    (Measure.map_prod_map μ₁ μ₂ f.measurable g.measurable).symm.trans
+      (congrArg₂ Measure.prod hf.map_eq hg.map_eq)⟩
+
+/-- Abstract product step with a scalar on the first factor. -/
+private theorem map_prodCongr_prod_eq_smul_prod
+    {X₁ X₂ Y₁ Y₂ : Type*} {_ : MeasurableSpace X₁} {_ : MeasurableSpace X₂}
+    {_ : MeasurableSpace Y₁} {_ : MeasurableSpace Y₂}
+    {f : X₁ ≃ᵐ Y₁} {g : X₂ ≃ᵐ Y₂} {μ₁ : Measure X₁} {μ₂ : Measure X₂}
+    {ν₁ : Measure Y₁} {ν₂ : Measure Y₂} (h₂ : SFinite μ₂) (k₂ : SFinite ν₂)
+    {c : ℝ≥0∞} (hf : Measure.map f μ₁ = c • ν₁)
+    (hg : MeasurePreserving g μ₂ ν₂) :
+    Measure.map (MeasurableEquiv.prodCongr f g) (μ₁.prod μ₂) =
+      c • ν₁.prod ν₂ :=
+  (Measure.map_prod_map μ₁ μ₂ f.measurable g.measurable).symm.trans
+    ((congrArg₂ Measure.prod hf hg.map_eq).trans (Measure.prod_smul_left c))
+
 /-- Same-matrix passage from the native exceptional/tail source to the raw
 middle source preserves its product measure exactly. -/
 theorem
@@ -267,30 +296,13 @@ theorem
       (V.cliffordSpinCandidateAdmissibleExceptionalTailSourceRawMeasurableEquiv hV)
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
         S)
-      (V.spinCandidateRawExceptionalTailSourceMeasure hV) := by
-  let f :=
-    V.cliffordSpinCandidateAdmissibleExceptionalProductRawMeasurableEquiv hV
-  let g :=
-    V.cliffordSpinCandidateAdmissibleIntegralTailRawGoodMeasurableEquiv hV
-  let μE :=
-    V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure S
-  let μT :=
-    V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure S
-  let νE := V.spinCandidateRawExceptionalProductMeasure S
-  let νT := V.spinCandidateRawGoodNormalizedTailMeasure hV
-  letI : SigmaFinite μE :=
-    V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite
-      S
-  refine ⟨(MeasurableEquiv.prodCongr f g).measurable, ?_⟩
-  unfold
-    finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
-    spinCandidateRawExceptionalTailSourceMeasure
-  change Measure.map (Prod.map f g) (μE.prod μT) = νE.prod νT
-  rw [← Measure.map_prod_map μE μT f.measurable g.measurable,
-    (V.cliffordSpinCandidateAdmissibleExceptionalProductRaw_measurePreserving
-      hV).map_eq,
-    (V.cliffordSpinCandidateAdmissibleIntegralTailRawGood_measurePreserving
-      hV).map_eq]
+      (V.spinCandidateRawExceptionalTailSourceMeasure hV) :=
+  measurePreserving_prodCongr_of_sFinite
+    (sFinite_of_isProbabilityMeasure _
+      (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability
+        S))
+    (V.cliffordSpinCandidateAdmissibleExceptionalProductRaw_measurePreserving hV)
+    (V.cliffordSpinCandidateAdmissibleIntegralTailRawGood_measurePreserving hV)
 
 /-- The arbitrary isometry acts separately on the raw exceptional and raw
 good products. -/
@@ -318,52 +330,19 @@ theorem map_rationalIsometrySpinCandidateRawExceptionalTailSourceMeasure
         (W.spinCandidateRawExceptionalTailSourceMeasure hW) =
       (rationalIsometrySpinCandidateFiniteExceptionalModulus W Z e S : ℝ≥0∞) •
         Z.spinCandidateRawExceptionalTailSourceMeasure hZ := by
-  let f := rationalIsometrySpinCandidateRawExceptionalProductMeasurableEquiv
-    W Z e S
-  let g := rationalIsometrySpinCandidateRawGoodTailMeasurableEquiv
-    W Z e hS hW hZ
-  let μE := W.spinCandidateRawExceptionalProductMeasure S
-  let μT := W.spinCandidateRawGoodNormalizedTailMeasure hW
-  let νE := Z.spinCandidateRawExceptionalProductMeasure S
-  let νT := Z.spinCandidateRawGoodNormalizedTailMeasure hZ
-  letI : SigmaFinite μE := by
-    change SigmaFinite (W.spinCandidateRawExceptionalProductMeasure S)
-    unfold spinCandidateRawExceptionalProductMeasure
-    infer_instance
-  letI (v : SpinCandidateRawGoodPlace S) : IsProbabilityMeasure
-      (W.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
+  have hμT : SFinite (W.spinCandidateRawGoodNormalizedTailMeasure hW) :=
+    sFinite_infinitePi_of_isProbabilityMeasure _ fun v ↦
+      W.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
         S ⟨v.1,
-          spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces
-            W hW v⟩) :=
-    W.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
-      S ⟨v.1,
-        spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces W hW v⟩
-  letI : IsProbabilityMeasure μT := by
-    change IsProbabilityMeasure (W.spinCandidateRawGoodNormalizedTailMeasure hW)
-    unfold spinCandidateRawGoodNormalizedTailMeasure
-    infer_instance
-  letI (v : SpinCandidateRawGoodPlace S) : IsProbabilityMeasure
-      (Z.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure
+          spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces W hW v⟩
+  have hνT : SFinite (Z.spinCandidateRawGoodNormalizedTailMeasure hZ) :=
+    sFinite_infinitePi_of_isProbabilityMeasure _ fun v ↦
+      Z.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
         S ⟨v.1,
-          spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces
-            Z hZ v⟩) :=
-    Z.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralLocalFactorMeasure_isProbability
-      S ⟨v.1,
-        spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces Z hZ v⟩
-  letI : IsProbabilityMeasure νT := by
-    change IsProbabilityMeasure (Z.spinCandidateRawGoodNormalizedTailMeasure hZ)
-    unfold spinCandidateRawGoodNormalizedTailMeasure
-    infer_instance
-  unfold spinCandidateRawExceptionalTailSourceMeasure
-  change Measure.map (Prod.map f g) (μE.prod μT) = _
-  rw [← Measure.map_prod_map μE μT f.measurable g.measurable,
-    map_rationalIsometrySpinCandidateRawExceptionalProductMeasure W Z e S,
-    (rationalIsometrySpinCandidateRawGoodTail_measurePreserving
-      W Z e hS hW hZ).map_eq]
-  exact Measure.prod_smul_left
-    (ν := νT)
-    (((rationalIsometrySpinCandidateFiniteExceptionalModulus W Z e S : ℝ≥0) :
-      ℝ≥0∞))
+          spinCandidateRawGoodPlace_not_mem_admissibleExceptionalPlaces Z hZ v⟩
+  exact map_prodCongr_prod_eq_smul_prod hμT hνT
+    (map_rationalIsometrySpinCandidateRawExceptionalProductMeasure W Z e S)
+    (rationalIsometrySpinCandidateRawGoodTail_measurePreserving W Z e hS hW hZ)
 
 /-- On a support containing both native bad sets, the raw inverse-volume
 correction is exactly the ratio of the two coherent finite block weights. -/
@@ -424,7 +403,9 @@ theorem map_rationalIsometrySpinCandidateCoherentRawExceptionalTailSourceMeasure
             ℝ≥0∞)) •
         (Z.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight S •
           Z.spinCandidateRawExceptionalTailSourceMeasure hZ) := by
-  rw [Measure.map_smul,
+  rw [Measure.map_smul _
+      (rationalIsometrySpinCandidateRawExceptionalTailSourceMeasurableEquiv
+        W Z e hS hW hZ).measurable.aemeasurable,
     map_rationalIsometrySpinCandidateRawExceptionalTailSourceMeasure
       W Z e hS hW hZ]
   have hscalar :

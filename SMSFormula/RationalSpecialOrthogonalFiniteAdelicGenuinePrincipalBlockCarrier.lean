@@ -23,8 +23,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 1200000
 
 local instance genuinePrincipalBlockPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -146,6 +144,67 @@ theorem
 
 /-! ## Reverse assembly -/
 
+private theorem mixedToGenuinePrincipalBlock_mem
+    (V : RationalQuadraticSpaceMatrix n)
+    (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ))
+    (g : V.FiniteAdelicSpecialOrthogonalMixedPrincipalBlock S) :
+    V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+        (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom S g).1 ∈
+      V.finiteAdelicSpecialOrthogonalGenuinePrincipalBlockSubgroup S :=
+  Subgroup.mem_comap.mpr
+    ((congrArg
+        (· ∈ V.finiteAdelicSpecialOrthogonalRestrictedFamilyPrincipalBlockSubgroup S)
+        (V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.apply_symm_apply
+          (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+            S g).1)).mpr
+      (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+        S g).2)
+
+private theorem mixedToGenuinePrincipalBlock_one
+    (V : RationalQuadraticSpaceMatrix n)
+    (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
+    V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+        (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom S 1).1 =
+      1 :=
+  (congrArg
+      (fun x : V.FiniteAdelicSpecialOrthogonalRestrictedFamilyPrincipalBlock S =>
+        V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm x.1)
+      (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+        S).map_one).trans
+    ((congrArg V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+        (Subgroup.coe_one _)).trans
+      V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm.map_one)
+
+private theorem mixedToGenuinePrincipalBlock_mul
+    (V : RationalQuadraticSpaceMatrix n)
+    (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ))
+    (g h : V.FiniteAdelicSpecialOrthogonalMixedPrincipalBlock S) :
+    V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+        (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom S
+          (g * h)).1 =
+      V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+          (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+            S g).1 *
+        V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+          (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+            S h).1 :=
+  (congrArg
+      (fun x : V.FiniteAdelicSpecialOrthogonalRestrictedFamilyPrincipalBlock S =>
+        V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm x.1)
+      ((V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+        S).map_mul g h)).trans
+    ((congrArg V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+        (Subgroup.coe_mul _
+          (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+            S g)
+          (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+            S h))).trans
+      (V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm.map_mul
+        (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+          S g).1
+        (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom
+          S h).1))
+
 /-- Assemble a direct mixed principal-block family into the genuine
 finite-adelic principal block. -/
 def finiteAdelicSpecialOrthogonalMixedToGenuinePrincipalBlockHom
@@ -153,30 +212,12 @@ def finiteAdelicSpecialOrthogonalMixedToGenuinePrincipalBlockHom
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     V.FiniteAdelicSpecialOrthogonalMixedPrincipalBlock S →*
       V.FiniteAdelicSpecialOrthogonalGenuinePrincipalBlock S where
-  toFun g := by
-    let p :=
-      V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom S g
-    let e := V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv
-    refine ⟨e.symm p.1, ?_⟩
-    change e (e.symm p.1) ∈
-      V.finiteAdelicSpecialOrthogonalRestrictedFamilyPrincipalBlockSubgroup S
-    rw [e.apply_symm_apply]
-    exact p.2
-  map_one' := by
-    apply Subtype.ext
-    let p :=
-      V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom S
-    let e := V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv
-    change e.symm (p 1).1 = 1
-    rw [p.map_one, Subgroup.coe_one, e.symm.map_one]
-  map_mul' := by
-    intro g h
-    apply Subtype.ext
-    let p :=
-      V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom S
-    let e := V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv
-    change e.symm (p (g * h)).1 = e.symm (p g).1 * e.symm (p h).1
-    rw [p.map_mul, Subgroup.coe_mul, e.symm.map_mul]
+  toFun g :=
+    ⟨V.finiteAdelicSpecialOrthogonalRestrictedFamilyMulEquiv.symm
+        (V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockToPrincipalBlockHom S g).1,
+      V.mixedToGenuinePrincipalBlock_mem S g⟩
+  map_one' := Subtype.ext (V.mixedToGenuinePrincipalBlock_one S)
+  map_mul' g h := Subtype.ext (V.mixedToGenuinePrincipalBlock_mul S g h)
 
 @[simp]
 theorem

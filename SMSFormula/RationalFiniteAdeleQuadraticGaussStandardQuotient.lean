@@ -162,9 +162,14 @@ theorem rationalFiniteAdeleIntegralQuadraticPhase_add_denDilation
   have hq :
       L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue wa ∈
         integralFiniteAdeleSubring := by
-    simpa [finiteAdelicQuadraticFormValue] using
-      L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring
-        wa wa hwa hwa
+    have hmat : L.rationalQuadraticSpaceMatrix.finiteAdelicFormMatrix =
+        L.finiteAdelicFormMatrix := by
+      rw [RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
+        rationalQuadraticSpaceMatrix_pairingMatrix,
+        ← L.finiteAdelicFormMatrix_eq_map_rationalFormMatrix]
+    rw [finiteAdelicQuadraticFormValue, hmat]
+    exact L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring
+      wa wa hwa hwa
   have hphase :
       L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticPhase t
           (t.den • wa) = 1 := by

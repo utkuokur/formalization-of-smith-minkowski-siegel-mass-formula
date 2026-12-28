@@ -103,7 +103,7 @@ theorem norm_gaussRamanujanCoefficient_primePow_le (L : PositiveDefiniteIntegral
 theorem gaussRamanujanCoefficient_primePow_eq_zero (L : PositiveDefiniteIntegralLattice (n + 1)) {p : ℕ}
     (hp : p.Prime) (hp2 : p ≠ 2) {M : ℤ} (hM : ¬ (p : ℤ) ∣ M) {k : ℕ} (hk : 2 ≤ k) :
     L.gaussRamanujanCoefficient (p ^ k) M = 0 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 2 := ⟨k - 2, by omega⟩
   rw [show j + 2 = (j + 1) + 1 from rfl, L.gaussRamanujanCoefficient_primePow_succ hp M (j + 1),
     L.normalizedResidueCount_primePow_eq hp2 hM (by omega : 1 ≤ j + 1 + 1),
@@ -114,7 +114,7 @@ theorem norm_gaussRamanujanCoefficient_prime_le (L : PositiveDefiniteIntegralLat
     (hp : p.Prime) (hp2 : p ≠ 2) {M : ℤ} (hM : ¬ (p : ℤ) ∣ M)
     (hdet : ¬ (p : ℤ) ∣ L.pairingMatrix.det) :
     ‖L.gaussRamanujanCoefficient p M‖ ≤ 1 / (p : ℝ) ^ 2 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have h := L.gaussRamanujanCoefficient_primePow_succ hp M 0
   rw [zero_add, pow_one, pow_zero, L.normalizedResidueCount_one] at h
   rw [h, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
@@ -225,7 +225,7 @@ theorem prod_primesBelow_tsum_norm_gaussRamanujanCoefficient_le (L : PositiveDef
       have hpp : p.Prime := Nat.prime_of_mem_primesBelow (mem_filter.1 hp).1
       refine (L.tsum_norm_gaussRamanujanCoefficient_primePow_le hn hpp M).trans (hc.trans ?_)
       exact pow_le_pow_left₀ (by norm_num) (by exact_mod_cast hpp.two_le) c
-    refine (Finset.prod_le_prod (fun p _ ↦ hS0 p) hle).trans ?_
+    refine (Finset.prod_le_prod₀ (fun p _ ↦ hS0 p) hle).trans ?_
     rw [Finset.prod_pow]
     refine pow_le_pow_left₀ (Finset.prod_nonneg fun _ _ ↦ Nat.cast_nonneg _) ?_ c
     have hsub : N.primesBelow.filter (· ∣ X) ⊆ X.primeFactors := by
@@ -233,7 +233,7 @@ theorem prod_primesBelow_tsum_norm_gaussRamanujanCoefficient_le (L : PositiveDef
       obtain ⟨hp1, hp2⟩ := mem_filter.1 hp
       exact Nat.mem_primeFactors.2 ⟨Nat.prime_of_mem_primesBelow hp1, hp2, hX⟩
     have hprod : ∏ p ∈ N.primesBelow.filter (· ∣ X), p ≤ X :=
-      (Finset.prod_le_prod_of_subset_of_one_le' hsub fun p hp _ ↦
+      (Finset.prod_le_prod_of_subset_of_one_le hsub fun p hp _ ↦
         (Nat.prime_of_mem_primeFactors hp).one_lt.le).trans
         (Nat.le_of_dvd (Nat.pos_of_ne_zero hX) (Nat.prod_primeFactors_dvd X))
     have hcast := (Nat.cast_le (α := ℝ)).2 hprod
@@ -254,7 +254,7 @@ theorem prod_primesBelow_tsum_norm_gaussRamanujanCoefficient_le (L : PositiveDef
       refine (L.tsum_norm_gaussRamanujanCoefficient_primePow_le_good hn hpp hp2 hpM hpdet).trans ?_
       have := Real.add_one_le_exp (1 / (p : ℝ) ^ 2)
       linarith
-    refine (Finset.prod_le_prod (fun p _ ↦ hS0 p) hle).trans ?_
+    refine (Finset.prod_le_prod₀ (fun p _ ↦ hS0 p) hle).trans ?_
     rw [← Real.exp_sum]
     refine Real.exp_le_exp.2 ?_
     have hsub : N.primesBelow.filter (fun p ↦ ¬ p ∣ X) ⊆ Ioo 0 N := by

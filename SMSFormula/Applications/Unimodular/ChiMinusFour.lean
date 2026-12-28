@@ -26,7 +26,7 @@ Both use the negative convention for the first Bernoulli number. -/
 theorem bernoulliPolynomial_eq_eval (m : ℕ) (x : ℚ) :
     UnimodularMass.bernoulliPolynomial m x = (Polynomial.bernoulli m).eval x := by
   simp only [UnimodularMass.bernoulliPolynomial, Polynomial.bernoulli,
-    Polynomial.eval_finset_sum, Polynomial.eval_monomial]
+    Polynomial.eval_finsetSum, Polynomial.eval_monomial]
   apply Finset.sum_congr rfl
   intro a ha
   ring
@@ -70,7 +70,7 @@ theorem chiMinusFourBernoulli_even {m : ℕ} (hm : Even m) :
       _ = _ := by rw [neg_one_pow_even hm, one_mul]
   by_cases hm0 : m = 0
   · simp [hm0]
-  · rw [UnimodularMass.chiMinusFourBernoulli, if_neg hm0, h34]
+  · rw [UnimodularMass.chiMinusFourBernoulli, ite_eq_right hm0, h34]
     ring
 
 /-- The factor of two from reflection is essential in the odd branch. -/
@@ -87,7 +87,7 @@ theorem chiMinusFourBernoulli_eq_quarter {m : ℕ} (hm : Odd m) :
       _ = (-1 : ℚ) ^ m * UnimodularMass.bernoulliPolynomial m (1 / 4) :=
         bernoulliPolynomial_one_sub m (1 / 4)
       _ = _ := by rw [neg_one_pow_odd hm, neg_one_mul]
-  rw [UnimodularMass.chiMinusFourBernoulli, if_neg hm0, h34]
+  rw [UnimodularMass.chiMinusFourBernoulli, ite_eq_right hm0, h34]
   ring
 
 /-! ## Primitive mod-four coefficients, including the even inputs -/
@@ -156,7 +156,7 @@ theorem chi4DirichletCharacter_complexEulerProduct_tendsto_LSeries
     exact_mod_cast hm
   have h := (DirichletCharacter.LSeries_eulerProduct (χ := χ) hz).comp
     (Filter.tendsto_add_atTop_nat 1)
-  simpa [χ, z] using h
+  simpa [χ, z, Function.comp_def] using h
 
 /-- Each real `χ₋₄` Euler factor embeds as the corresponding complex
 Dirichlet-character Euler factor away from the conductor prime two. -/
@@ -169,7 +169,6 @@ theorem chiMinusFourGoodPrimeInverseFactor_ofReal
   congr 2
   rw [Complex.ofReal_cpow]
   · congr 1
-    norm_num
   · positivity
 
 /-- Finite products of the repository's real odd-prime `χ₋₄` factors embed as
@@ -203,6 +202,7 @@ theorem chiMinusFourGoodPrimeInverseProduct_tail_eq_complex_re_primesBelow_sdiff
         (1 - chi4DirichletCharacter p * (p : ℂ) ^ (-((m : ℕ) : ℂ)))⁻¹) := by
     rw [← PositiveDefiniteIntegralLattice.rationalPrimesUpTo_sdiff_map_val_eq_primesBelow_sdiff 2 M]
     simp [Finset.prod_map, PositiveDefiniteIntegralLattice.rationalPrimeValEmbedding]
+    rfl
   have hre := congrArg Complex.re hcast
   rw [Complex.ofReal_re] at hre
   exact hre.trans (congrArg Complex.re hmap)
@@ -266,7 +266,7 @@ private theorem sine_add_four (n : ℕ) :
 theorem sine_eq_chi4 (n : ℕ) :
     Real.sin (Real.pi * (n : ℝ) / 2) = chi4 n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       by_cases hn : n < 4
       · interval_cases n
         · norm_num [chi4]
@@ -332,8 +332,9 @@ theorem hasSum_sine_signed (k : ℕ) (hk : k ≠ 0) :
   have h := hasSum_one_div_nat_pow_mul_sin hk
     (x := (1 / 4 : ℝ)) (by constructor <;> norm_num)
   convert h using 1
-  funext n
-  exact congrArg (fun a : ℝ => 1 / (n : ℝ) ^ (2 * k + 1) * Real.sin a) (by ring)
+  · funext n
+    exact congrArg (fun a : ℝ => 1 / (n : ℝ) ^ (2 * k + 1) * Real.sin a) (by ring)
+  · rfl
 
 /-- The corresponding primitive-character Dirichlet series, not an Euler product. -/
 theorem hasSum_chi4_signed (k : ℕ) (hk : k ≠ 0) :
@@ -484,7 +485,7 @@ theorem lattice_character_tail_eq_absoluteValue_unconditional
     PositiveDefiniteIntegralLattice.goodPrimeEvenCharacterDirichletTailFactor
         L 2 (2 * k + 1) = absoluteValue (2 * k + 1) := by
   rw [PositiveDefiniteIntegralLattice.goodPrimeEvenCharacterDirichletTailFactor,
-    if_neg (Nat.ne_of_gt (by omega : 1 < 2 * k + 1))]
+    ite_eq_right (Nat.ne_of_gt (by omega : 1 < 2 * k + 1))]
   exact lattice_tail_eq_absoluteValue_unconditional L hL hk hn
 
 /-- The odd half-rank χ₋₄ π cancellation for the character Dirichlet-tail factor. -/

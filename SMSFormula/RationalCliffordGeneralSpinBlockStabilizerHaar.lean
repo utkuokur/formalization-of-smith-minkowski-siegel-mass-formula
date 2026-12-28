@@ -23,7 +23,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 300000
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
@@ -57,9 +56,9 @@ theorem continuous_nonisotropicLastComplementGeneralSpinPoint
         conv_lhs =>
           rw [← (W.cliffordCoordinateBaseChangeBasis A).sum_repr
             (x.cliffordUnit : W.cliffordCoordinateBaseChangeAlgebra A)]
-        simp only [map_sum, map_smul, Finsupp.coe_finset_sum,
+        simp only [map_sum, map_smul, Finsupp.coe_finsetSum,
           Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro s _
       exact (W.continuous_cliffordGeneralSpinCliffordCoordinate A s).mul
         continuous_const
@@ -151,7 +150,7 @@ theorem isClosed_nonisotropicLastComplementGeneralSpinStabilizerSubgroup
           {z | z.matrixPoint.1 j (Fin.last n) =
             (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) A) j (Fin.last n)} by
     ext z
-    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     change z ∈ W.nonisotropicLastComplementGeneralSpinStabilizerSubgroup a ha A ↔ _
     rw [W.mem_nonisotropicLastComplementGeneralSpinStabilizerSubgroup_iff]
     unfold IsNonisotropicLastBlockGeneralSpinFixedPoint
@@ -298,7 +297,7 @@ noncomputable instance realNonisotropicLastComplementGeneralSpinStabilizerRawMea
     (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0) :
     Measure.IsHaarMeasure
       (W.realNonisotropicLastComplementGeneralSpinStabilizerRawMeasure a ha) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       W.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure :=
     W.realCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure
   let e :=
@@ -315,7 +314,7 @@ noncomputable instance padicNonisotropicLastComplementGeneralSpinStabilizerRawMe
     (p : ℕ) [Fact (Nat.Prime p)] :
     Measure.IsHaarMeasure
       (W.padicNonisotropicLastComplementGeneralSpinStabilizerRawMeasure a ha p) := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (W.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure p) :=
     W.padicCliffordGeneralSpinHorizontalDifferentialHaarMeasure_isHaarMeasure p
   let e :=

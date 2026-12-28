@@ -22,8 +22,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 1200000
 
 local instance finiteAdelicSpinLocalCompactnessDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -34,7 +32,7 @@ local instance finiteAdelicSpinLocalCompactnessDecidableEq :
 /-- The mixed product of a fixed admissible principal block is locally
 compact: only the normalized finite exceptional set needs nontrivial compact
 neighborhoods, while the other factors may use their compact whole space. -/
-noncomputable def
+theorem
     finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockLocallyCompactSpace
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     LocallyCompactSpace
@@ -53,19 +51,19 @@ noncomputable def
   refine ⟨J.pi K, ?_, ?_, ?_⟩
   · exact (set_pi_mem_nhds_iff hJ t).2 fun v hv => by
       exact hKn v
-  · exact Set.Subset.trans
-      (fun x hx v hv => hKU v (hx v (Or.inl hv))) hIU
+  · refine Set.Subset.trans ?_ hIU
+    exact fun x hx v hv => hKU v (hx v (Or.inl hv))
   · rw [← Set.univ_pi_ite]
     refine isCompact_univ_pi fun v => ?_
     by_cases hv : v ∈ J
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       exact hKc v
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       have hvExceptional :
           v ∉ V.cliffordSpinCandidateAdmissibleExceptionalPlaces S := by
         intro hv'
         exact hv (Or.inr hv')
-      letI : CompactSpace
+      let : CompactSpace
           (V.FiniteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactor
             S v) :=
         V.finiteAdelicCliffordSpinCandidateAdmissiblePrincipalBlockLocalFactorCompactSpace
@@ -74,12 +72,12 @@ noncomputable def
 
 /-- The genuine finite-adelic fixed block inherits local compactness from its
 continuous equivalence with the mixed local product. -/
-noncomputable def
+theorem
     finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockLocallyCompactSpace
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     LocallyCompactSpace
       (V.FiniteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlock S) := by
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (V.FiniteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlock S) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleMixedPrincipalBlockLocallyCompactSpace S
   exact
@@ -96,7 +94,7 @@ noncomputable instance finiteAdelicCliffordSpinCandidateGroupLocallyCompactSpace
     LocallyCompactSpace V.FiniteAdelicCliffordSpinCandidateGroup := by
   let H :=
     V.finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockSubgroup ∅
-  letI : LocallyCompactSpace H :=
+  let : LocallyCompactSpace H :=
     V.finiteAdelicCliffordSpinCandidateGenuineAdmissiblePrincipalBlockLocallyCompactSpace
       ∅
   constructor
@@ -124,9 +122,9 @@ noncomputable instance finiteAdelicCliffordSpinCandidateGroupLocallyCompactSpace
 finite-coordinate realization. -/
 noncomputable instance realCliffordSpinCandidateGroupLocallyCompactSpace :
     LocallyCompactSpace V.RealCliffordSpinCandidateGroup := by
-  letI : LocallyCompactSpace (Finset (Fin n) → ℝ) :=
+  let : LocallyCompactSpace (Finset (Fin n) → ℝ) :=
     Pi.locallyCompactSpace_of_finite
-  letI : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℝ) :=
+  let : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℝ) :=
     Pi.locallyCompactSpace_of_finite
   change LocallyCompactSpace (V.CliffordSpinCandidateGroup ℝ)
   exact

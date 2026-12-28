@@ -8,8 +8,6 @@ open MeasureTheory
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 local instance identitySpecialOrthogonalGroupMeasurableSpace_fiberDifferential
     (n : ℕ) :
@@ -28,7 +26,7 @@ def fixedENNRealSmulKernel
     ProbabilityTheory.Kernel α β :=
   ⟨fun a => c • κ a, by
     refine Measure.measurable_of_measurable_coe _ fun A hA => ?_
-    simp_rw [Measure.smul_apply, smul_eq_mul]
+    simp_rw [smul_apply, smul_eq_mul]
     exact measurable_const.mul (κ.measurable_coe hA)⟩
 
 @[simp]
@@ -45,8 +43,8 @@ theorem fixedENNRealSmulKernel_comp
   ext A hA
   rw [Measure.bind_apply hA
       (fixedENNRealSmulKernel c κ).measurable.aemeasurable,
-    Measure.smul_apply, Measure.bind_apply hA κ.measurable.aemeasurable]
-  simp_rw [fixedENNRealSmulKernel_apply, Measure.smul_apply, smul_eq_mul]
+    smul_apply, Measure.bind_apply hA κ.measurable.aemeasurable]
+  simp_rw [fixedENNRealSmulKernel_apply, smul_apply, smul_eq_mul]
   rw [lintegral_const_mul c (κ.measurable_coe hA)]
 
 /-- A fixed finite scalar multiple of a Markov kernel is a finite kernel. -/
@@ -56,9 +54,9 @@ theorem fixedENNRealSmulKernel_isFinite
     [ProbabilityTheory.IsMarkovKernel κ] :
     ProbabilityTheory.IsFiniteKernel (fixedENNRealSmulKernel c κ) := by
   refine ⟨c, hc, fun a => ?_⟩
-  letI : IsProbabilityMeasure (κ a) :=
+  let : IsProbabilityMeasure (κ a) :=
     ProbabilityTheory.IsMarkovKernel.isProbabilityMeasure a
-  rw [fixedENNRealSmulKernel_apply, Measure.smul_apply, measure_univ]
+  rw [fixedENNRealSmulKernel_apply, smul_apply, measure_univ]
   simp
 
 /-- Lower-rank canonical differential Haar translated onto the last-column
@@ -89,7 +87,9 @@ theorem identitySpecialOrthogonalLastColumnFiberDifferentialMeasure_eq_univ_smul
     _ = identitySpecialOrthogonalDifferentialMeasure n Set.univ •
         Measure.map (identitySpecialOrthogonalLastColumnFiberParametrization n g)
           (identitySpecialOrthogonalProbabilityHaarMeasure n) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _
+        (continuous_identitySpecialOrthogonalLastColumnFiberParametrization n
+          g).measurable.aemeasurable]
     _ = identitySpecialOrthogonalDifferentialMeasure n Set.univ •
         identitySpecialOrthogonalLastColumnFiberProbabilityMeasure n g := rfl
 

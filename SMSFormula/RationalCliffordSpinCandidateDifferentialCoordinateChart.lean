@@ -7,7 +7,7 @@ import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import SMSFormula.RationalCliffordSpinCandidateCoordinateHopf
 import SMSFormula.RationalSpecialOrthogonalTamagawa
-import Mathlib.Data.Matrix.DualNumber
+import Mathlib.LinearAlgebra.Matrix.DualNumber
 import SMSFormula.RationalSpecialOrthogonalDifferentialNormalization
 import SMSFormula.SpecialOrthogonalRealChartMeasure
 import SMSFormula.PadicCayleyHomeomorph
@@ -41,6 +41,8 @@ point carrier into a normed manifold.  Accordingly this file makes no
 Frechet-derivative or change-of-variables assertion, and it does not identify
 the placewise Spin Haar measures with top-form measures.
 -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 noncomputable section
 
@@ -98,33 +100,32 @@ theorem realCliffordSpinCandidateSkewAdjointIdentityChart_apply
       specialFormPreservingSmoothRealIdentityChart
         V.pairingMatrix V.form_symm V.form_det_ne_zero
         (V.realCliffordSpinCandidateToSpecialOrthogonalHom x) := by
-  rw [realCliffordSpinCandidateSkewAdjointIdentityChart,
-    OpenPartialHomeomorph.trans_apply]
-  congr 1
-  exact congrFun V.realCliffordSpinCandidateIdentityChart_coe.symm x
+  exact congrArg
+    (specialFormPreservingSmoothRealIdentityChart
+      V.pairingMatrix V.form_symm V.form_det_ne_zero)
+    (congrFun V.realCliffordSpinCandidateIdentityChart_coe.symm x)
 
 @[simp]
 theorem one_mem_realCliffordSpinCandidateSkewAdjointIdentityChart_source :
     (1 : V.RealCliffordSpinCandidateGroup) ∈
       V.realCliffordSpinCandidateSkewAdjointIdentityChart.source := by
-  rw [realCliffordSpinCandidateSkewAdjointIdentityChart,
-    OpenPartialHomeomorph.trans_source]
   refine ⟨V.one_mem_realCliffordSpinCandidateIdentityChart_source, ?_⟩
+  have h1 : V.realCliffordSpinCandidateIdentityChart 1 =
+      (1 : V.RealSpecialOrthogonalGroup) :=
+    (congrFun V.realCliffordSpinCandidateIdentityChart_coe 1).symm.trans (map_one _)
   change V.realCliffordSpinCandidateIdentityChart 1 ∈
     (specialFormPreservingSmoothRealIdentityChart
       V.pairingMatrix V.form_symm V.form_det_ne_zero).source
-  rw [← congrFun V.realCliffordSpinCandidateIdentityChart_coe 1]
-  simpa using
+  exact Set.mem_of_eq_of_mem h1
     (self_mem_specialFormPreservingSmoothRealChart_source
       V.pairingMatrix V.form_symm V.form_det_ne_zero (1 : V.RealSpecialOrthogonalGroup))
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem realCliffordSpinCandidateSkewAdjointIdentityChart_one :
     V.realCliffordSpinCandidateSkewAdjointIdentityChart
         (1 : V.RealCliffordSpinCandidateGroup) = 0 := by
   rw [V.realCliffordSpinCandidateSkewAdjointIdentityChart_apply]
-  simpa only [map_one] using
+  simpa only [map_one] using!
     specialFormPreservingSmoothRealChart_center V.pairingMatrix V.form_symm
       V.form_det_ne_zero (1 : V.RealSpecialOrthogonalGroup)
 
@@ -181,7 +182,7 @@ theorem padicSpecialOrthogonalCayleyIdentityChart_source
   simp [padicSpecialOrthogonalCayleyIdentityChart,
     padicSpecialOrthogonalCayleyTargetInclusion,
     padicSkewAdjointCayleySourceInclusion]
-  exact Subtype.range_val
+  exact Set.image_univ.trans Subtype.range_val
 
 @[simp]
 theorem padicSpecialOrthogonalCayleyIdentityChart_target
@@ -191,6 +192,7 @@ theorem padicSpecialOrthogonalCayleyIdentityChart_target
   simp [padicSpecialOrthogonalCayleyIdentityChart,
     padicSpecialOrthogonalCayleyTargetInclusion,
     padicSkewAdjointCayleySourceInclusion]
+  exact fun _ _ => trivial
 
 @[simp]
 theorem one_mem_padicSpecialOrthogonalCayleyIdentityChart_source
@@ -221,16 +223,15 @@ theorem padicSpecialOrthogonalCayleyIdentityChart_apply_coe
     rw [padicSpecialOrthogonalCayleyIdentityChart,
       OpenPartialHomeomorph.trans_source] at h
     exact h.1
-  have hval : (eT.symm g).1 = g := by
-    have h := eT.right_inv hgT
-    simpa [eT, padicSpecialOrthogonalCayleyTargetInclusion] using h
+  have hval : (eT.symm g).1 = g := eT.right_inv hgT
+  have h1 : (1 : specialFormPreservingMatrixSubgroup
+      (V.pairingMatrix.map (algebraMap ℚ ℚ_[p])))⁻¹ * (eT.symm g).1 = g :=
+    (congrArg (· * (eT.symm g).1) inv_one).trans ((one_mul _).trans hval)
   change (((H.symm (eT.symm g)).1 :
       (skewAdjointMatricesLieSubalgebra
         (V.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule) :
         Matrix (Fin n) (Fin n) ℚ_[p]) = _
-  rw [coe_skewAdjointPadicCayleyTranslatedHomeomorph_symm_apply]
-  rw [hval]
-  simp
+  rw [coe_skewAdjointPadicCayleyTranslatedHomeomorph_symm_apply, h1]
 
 @[simp]
 theorem padicSpecialOrthogonalCayleyIdentityChart_one
@@ -294,7 +295,6 @@ noncomputable def realCliffordSpinCandidateSkewAdjointIdentityChartDensity
         (V.realCliffordSpinCandidateIdentityChart.trans
           (specialFormPreservingSmoothRealIdentityChart
             V.pairingMatrix V.form_symm V.form_det_ne_zero)).target at hy
-      rw [OpenPartialHomeomorph.trans_target] at hy
       exact hy.1⟩
 
 /-- In real skew-adjoint coordinates, the Spin chart measure is the

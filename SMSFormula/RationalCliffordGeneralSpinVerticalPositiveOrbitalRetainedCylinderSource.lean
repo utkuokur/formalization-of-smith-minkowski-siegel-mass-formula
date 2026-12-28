@@ -23,8 +23,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance retainedCylinderSourceDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -156,20 +154,11 @@ local instance retainedCylinderSourceRealInvariantSigmaFinite
     L.rationalQuadraticSpaceMatrix.form_symm
     L.rationalQuadraticSpaceMatrix.form_det_ne_zero
 
-set_option backward.isDefEq.respectTransparency false in
 local instance retainedCylinderSourceRealTargetSigmaFinite
     (L : PositiveDefiniteIntegralLattice (r + 2)) :
     SigmaFinite
-      L.rationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-  let V := L.rationalQuadraticSpaceMatrix
-  let chart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
-  apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-  rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-    map_comap_subtype_coe chart.open_target.measurableSet]
-  infer_instance
+      L.rationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+  L.rationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
 
 local instance retainedCylinderSourceRealSourceSigmaFinite
     (L : PositiveDefiniteIntegralLattice (r + 2)) :
@@ -243,7 +232,6 @@ theorem cliffordGeneralSpinVerticalRetainedCylinderSourceMeasure_eq_split
   rw [← Measure.prod_restrict (μ := μR) (ν := μE.prod μT), Measure.restrict_univ]
   rw [← Measure.prod_restrict (μ := μE) (ν := μT), Measure.restrict_univ]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pairing differential square Haar with raw Spin Haar restricted to the
 literal retained orbit carrier contributes exactly the already extracted raw
 finite block coefficient and no other scalar. -/
@@ -273,32 +261,26 @@ theorem rationalIdeleSquare_prod_rawSpinRestrict_comap_retainedSources
   let μR := V.realCliffordSpinCandidateIdentityChartSourceMeasure
   let μF :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure B
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure B) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalProductMeasure_isSigmaFinite B
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B) :=
     V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure_isProbability B
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B) := by
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicCliffordSpinCandidateAdmissibleNormalizedIntegralTailMeasure B) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite μF := by
+  let : SigmaFinite μF := by
     unfold μF
       RationalQuadraticSpaceMatrix.finiteAdelicCliffordSpinCandidateAdmissibleExceptionalTailCylinderSourceMeasure
     infer_instance
   let realSpinChart := V.realCliffordSpinCandidateIdentityChart
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
-    PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
-      V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure := by
-    apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
-    rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartTargetMeasure,
-      map_comap_subtype_coe realSpinChart.open_target.measurableSet]
-    infer_instance
-  letI : SigmaFinite μR := by
+  let : SigmaFinite V.realCliffordSpinCandidateIdentityChartTargetMeasure :=
+    V.realCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite
+  let : SigmaFinite μR := by
     unfold μR
     rw [RationalQuadraticSpaceMatrix.realCliffordSpinCandidateIdentityChartSourceMeasure]
     exact realSpinChart.toHomeomorphSourceTarget.symm.toMeasurableEquiv.sigmaFinite_map
@@ -306,7 +288,7 @@ theorem rationalIdeleSquare_prod_rawSpinRestrict_comap_retainedSources
       (V.FiniteAdelicCliffordSpinCandidateAdmissibleExceptionalProduct B ×
         V.FiniteAdelicCliffordSpinCandidateAdmissibleIntegralTail B)) :=
     Set.univ ×ˢ V.retainedSpinExceptionalTailIdentityCylinder B
-  letI : SigmaFinite ((μR.prod μF).restrict C) := by infer_instance
+  let : SigmaFinite ((μR.prod μF).restrict C) := by infer_instance
   rw [L.cliffordSpinCandidateRealFiniteRawMeasure_restrict_retainedOrbitPreimage_comap_sources
     D S x]
   rw [Measure.prod_smul_right, Measure.restrict_smul, Measure.prod_smul_right]

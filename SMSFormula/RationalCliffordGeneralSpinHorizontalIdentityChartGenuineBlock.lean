@@ -21,8 +21,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 local instance horizontalIdentityChartGenuineBlockPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :

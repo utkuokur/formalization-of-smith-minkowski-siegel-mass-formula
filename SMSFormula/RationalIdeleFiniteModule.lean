@@ -135,7 +135,7 @@ theorem finiteIdeleModuleNNReal_mul (a b : RationalFiniteAdeleˣ) :
       (finiteIdeleNormSupport_mul_subset a b),
     finiteIdeleModuleNNReal_eq_prod_of_subset a S (Finset.subset_union_left),
     finiteIdeleModuleNNReal_eq_prod_of_subset b S (Finset.subset_union_right)]
-  simp_rw [map_mul, Units.val_mul, nnnorm_mul]
+  simp_rw [map_mul, Units.val_mul, nnNorm_mul]
   exact Finset.prod_mul_distrib
 
 theorem finiteIdeleModuleNNReal_one : finiteIdeleModuleNNReal 1 = 1 := by
@@ -156,7 +156,7 @@ theorem finiteIdeleModuleNNReal_ne_zero (a : RationalFiniteAdeleˣ) :
   unfold finiteIdeleModuleNNReal
   apply Finset.prod_ne_zero_iff.mpr
   intro v hv
-  rw [ne_eq, nnnorm_eq_zero]
+  rw [ne_eq, nnNorm_eq_zero]
   exact Units.ne_zero _
 
 /-- The finite idelic module as a multiplicative homomorphism to positive
@@ -229,10 +229,10 @@ theorem coe_prod_inv_nnnorm_eq_prod_inv_padicNormENNRealAtPrime
         ∏ q ∈ Rat.padicNormPrimeSupport d,
           (rationalPadicNormNNRealAtPrime d q)⁻¹ := by
     unfold rationalPadicNormSupportPlaces
-    rw [Finset.prod_map]
+    refine (Finset.prod_map _ _ _).trans ?_
     apply Finset.prod_congr rfl
     intro q hq
-    letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+    let : Fact (Nat.Prime q.1) := ⟨q.2⟩
     have hpv : Rat.HeightOneSpectrum.primesEquiv (R := ℤ)
         ((Rat.HeightOneSpectrum.primesEquiv (R := ℤ)).symm q) = q :=
       (Rat.HeightOneSpectrum.primesEquiv (R := ℤ)).apply_symm_apply q
@@ -249,12 +249,12 @@ theorem coe_prod_inv_nnnorm_eq_prod_inv_padicNormENNRealAtPrime
         (rationalPadicNormNNRealAtPrime d q)⁻¹ := by
     rw [← Finset.prod_subtype S (fun _ ↦ Iff.rfl) f]
     exact hprod_places.symm.trans hprod_primes
-  rw [hnn, ENNReal.coe_finset_prod]
+  rw [hnn, ENNReal.ofNNReal_finsetProd]
   apply Finset.prod_congr rfl
   intro q hq
   have hnorm : rationalPadicNormNNRealAtPrime d q ≠ 0 := by
-    letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
-    rw [rationalPadicNormNNRealAtPrime, nnnorm_ne_zero_iff]
+    let : Fact (Nat.Prime q.1) := ⟨q.2⟩
+    rw [rationalPadicNormNNRealAtPrime, nnNorm_ne_zero_iff]
     exact (map_ne_zero (algebraMap ℚ ℚ_[q.1])).mpr hd
   rw [ENNReal.coe_inv hnorm]
   rfl
@@ -277,13 +277,13 @@ theorem coe_prod_inv_nnnorm_eq_ofReal_abs
       (Rat.padicNormENNRealAtPrime d q)⁻¹
   have hterm0 (q : {p : ℕ // Nat.Prime p}) :
       Rat.padicNormENNRealAtPrime d q ≠ 0 := by
-    letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+    let : Fact (Nat.Prime q.1) := ⟨q.2⟩
     rw [Rat.padicNormENNRealAtPrime, ENNReal.coe_ne_zero,
-      nnnorm_ne_zero_iff]
+      nnNorm_ne_zero_iff]
     exact (map_ne_zero (algebraMap ℚ ℚ_[q.1])).mpr hd
   have htermTop (q : {p : ℕ // Nat.Prime p}) :
       Rat.padicNormENNRealAtPrime d q ≠ ⊤ := by
-    letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+    let : Fact (Nat.Prime q.1) := ⟨q.2⟩
     exact ENNReal.coe_ne_top
   have hN0 : N ≠ 0 := by
     dsimp only [N]
@@ -327,7 +327,7 @@ theorem finiteIdeleModuleNNReal_rationalUnitDiagonal
     (rationalUnitFiniteAdelicDiagonalHom q)
     (rationalPadicNormSupportPlaces (q : ℚ))]
   · unfold rationalPadicNormSupportPlaces
-    rw [Finset.prod_map]
+    refine (Finset.prod_map _ _ _).trans ?_
     apply Finset.prod_congr rfl
     intro p hp
     rw [nnnorm_finiteAdelicUnitHeightOneComponent_rationalUnitDiagonal]
@@ -357,7 +357,7 @@ theorem rationalUnitDiagonal_finiteIdeleModule_productFormula
       (finiteIdeleModuleNNReal (rationalUnitFiniteAdelicDiagonalHom q) : ℝ≥0∞) = 1 := by
   rw [finiteIdeleModuleNNReal_rationalUnitDiagonal]
   simpa [Rat.padicNormENNRealAtPrime, rationalPadicNormNNRealAtPrime,
-    ENNReal.coe_finset_prod] using
+    ENNReal.ofNNReal_finsetProd] using
     Rat.ofReal_abs_mul_prod_padicNormENNRealAtPrime_eq_one
       (q : ℚ) q.ne_zero
 

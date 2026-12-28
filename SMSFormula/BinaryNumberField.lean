@@ -33,8 +33,8 @@ noncomputable def fractionRationalAlgEquiv (hD : b^2-4*a*c<0) :
 /-- The original fraction field is a number field, without replacing its carrier. -/
 theorem fractionNumberField (hD : b^2-4*a*c<0) :
     NumberField (FractionRing (CoefficientOrder a b c)) := by
-  letI := fractionField_charZero a b c hD
-  haveI : FiniteDimensional ℚ (FractionRing (CoefficientOrder a b c)) :=
+  let := fractionField_charZero a b c hD
+  have : FiniteDimensional ℚ (FractionRing (CoefficientOrder a b c)) :=
     FiniteDimensional.of_injective (fractionRationalAlgEquiv a b c hD).toLinearMap
       (fractionRationalAlgEquiv a b c hD).injective
   exact ⟨⟩
@@ -43,7 +43,7 @@ theorem fractionNumberField (hD : b^2-4*a*c<0) :
 theorem fractionField_finrank_two (hD : b^2-4*a*c<0) :
     letI := fractionField_charZero a b c hD
     Module.finrank ℚ (FractionRing (CoefficientOrder a b c))=2 := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   rw [(fractionRationalAlgEquiv a b c hD).toLinearEquiv.finrank_eq]
   exact QuadraticAlgebra.finrank_eq_two _ _
 
@@ -65,7 +65,7 @@ theorem algebraNorm_eq_fractionNorm (hD : b^2-4*a*c<0)
     (z : FractionRing (CoefficientOrder a b c)) :
     letI := fractionField_charZero a b c hD
     Algebra.norm ℚ z=fractionNorm a b c hD z := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   rw [← Algebra.norm_eq_of_algEquiv (fractionRationalAlgEquiv a b c hD) z,
     algebraNorm_eq_coefficientNorm]
   rfl
@@ -76,7 +76,7 @@ theorem algebraTrace_eq_fractionCoefficients (hD : b^2-4*a*c<0)
     letI := fractionField_charZero a b c hD
     Algebra.trace ℚ _ z=2*(fractionRationalMap a b c hD z).re+
       (b : ℚ)*(fractionRationalMap a b c hD z).im := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   rw [← Algebra.trace_eq_of_algEquiv (fractionRationalAlgEquiv a b c hD) z,
     algebraTrace_eq_coefficients]
   rfl
@@ -88,7 +88,7 @@ theorem isIntegral_order_fraction (z : CoefficientOrder a b c) :
     letI : Algebra ℤ (FractionRing (CoefficientOrder a b c)) := Ring.toIntAlgebra _
     IsIntegral ℤ (algebraMap (CoefficientOrder a b c)
       (FractionRing (CoefficientOrder a b c)) z) := by
-  letI : Algebra ℤ (FractionRing (CoefficientOrder a b c)) := Ring.toIntAlgebra _
+  let : Algebra ℤ (FractionRing (CoefficientOrder a b c)) := Ring.toIntAlgebra _
   exact map_isIntegral_int (algebraMap (CoefficientOrder a b c)
     (FractionRing (CoefficientOrder a b c))) (IsIntegral.of_finite ℤ z)
 
@@ -120,7 +120,7 @@ theorem orderToRingOfIntegers_injective : Function.Injective (orderToRingOfInteg
 theorem algebraNorm_order_fraction (hD : b^2-4*a*c<0) (z : CoefficientOrder a b c) :
     letI := fractionField_charZero a b c hD
     Algebra.norm ℚ (algebraMap _ (FractionRing (CoefficientOrder a b c)) z)=(z.norm : ℚ) := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   rw [algebraNorm_eq_fractionNorm a b c hD,fractionNorm_algebraMap]
 
 /-- The field trace of an original order element is the exact integer trace. -/
@@ -128,7 +128,7 @@ theorem algebraTrace_order_fraction (hD : b^2-4*a*c<0) (z : CoefficientOrder a b
     letI := fractionField_charZero a b c hD
     Algebra.trace ℚ _ (algebraMap _ (FractionRing (CoefficientOrder a b c)) z)=
       ((2*z.re+b*z.im : ℤ) : ℚ) := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   rw [algebraTrace_eq_fractionCoefficients a b c hD,fractionRationalMap_algebraMap]
   simp [rationalMap]
 
@@ -141,13 +141,13 @@ noncomputable def orderFractionTraceMatrix (hD : b^2-4*a*c<0) : Matrix (Fin 2) (
 
 theorem orderFractionTraceMatrix_eq (hD : b^2-4*a*c<0) :
     orderFractionTraceMatrix a b c hD=!![2,(b : ℚ);(b : ℚ),(b : ℚ)^2-2*(a : ℚ)*(c : ℚ)] := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   ext i j
   dsimp only [orderFractionTraceMatrix]
   rw [algebraTrace_order_fraction a b c hD]
   fin_cases i <;> fin_cases j <;>
     simp [QuadraticAlgebra.basis,QuadraticAlgebra.linearEquivTuple,QuadraticAlgebra.equivProd]
-  all_goals ring
+  ring
 
 /-- The original order-basis trace discriminant is b squared minus 4ac. -/
 theorem orderFractionTraceMatrix_det (hD : b^2-4*a*c<0) :
@@ -166,15 +166,15 @@ order is a number field, even when the order is nonmaximal. -/
 theorem binaryFractionNumberField (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     NumberField (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact fractionNumberField _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 theorem binaryFractionField_finrank_two (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     letI := K.binaryFractionNumberField
     Module.finrank ℚ (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))=2 := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   exact fractionField_finrank_two _ _ _ K.binaryDiscriminantOrder_discriminant_neg
 
 /-- The actual norm used by the kernel proof is the number-field algebra norm. -/
@@ -183,8 +183,8 @@ theorem binaryFractionNorm_eq_algebraNorm (K : PositiveDefiniteIntegralLattice 2
     letI := K.binaryDiscriminantOrder_isDomain
     letI := K.binaryFractionNumberField
     K.binaryFractionNorm z=Algebra.norm ℚ z := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   exact (algebraNorm_eq_fractionNorm _ _ _ K.binaryDiscriminantOrder_discriminant_neg z).symm
 
 /-- The original order embeds into the ring of integers of its same field.
@@ -199,7 +199,7 @@ noncomputable def binaryOrderToRingOfIntegers (K : PositiveDefiniteIntegralLatti
 theorem binaryOrderToRingOfIntegers_injective (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Function.Injective K.binaryOrderToRingOfIntegers := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact orderToRingOfIntegers_injective _ _ _
 
 /-- The trace discriminant of the original order basis is the actual
@@ -209,7 +209,7 @@ theorem binaryOrder_traceDiscriminant (K : PositiveDefiniteIntegralLattice 2) :
     (orderFractionTraceMatrix 1 (K.binaryPrimitiveDiscriminant%2)
       (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)
       K.binaryDiscriminantOrder_discriminant_neg).det=(K.binaryPrimitiveDiscriminant : ℚ) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [orderFractionTraceMatrix_det,discriminantOrder_coefficients _ K.binaryPrimitiveDiscriminant_mod_four]
 
 end PositiveDefiniteIntegralLattice

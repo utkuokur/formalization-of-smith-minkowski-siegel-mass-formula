@@ -135,7 +135,7 @@ theorem binaryGauss_eq_of_modFour_congruence {ι : Type*} [Fintype ι] [Decidabl
         rw [modTwo_bitLift]
         have hmap := congrFun (map_mulVec_modTwo change
           (fun index => bitLift (vector index))) index
-        simpa only [modTwo_bitLift] using hmap.symm
+        simpa only [modTwo_bitLift] using! hmap.symm
       _ = _ := by rw [matrixNorm_congr, hcongr]
   calc
     _ = ∑ vector : ι → R2,
@@ -154,7 +154,7 @@ theorem binaryMatrixGauss_eq_of_certificate {ι : Type*} [Fintype ι] [Decidable
   apply binaryGauss_eq_of_modFour_congruence _ _ hsymmFour
     (cert.changeMatrix.map modFour) (cert.inverseMatrix.map modFour)
   · have hcertificate := congrArg (fun gram => gram.map modFour) cert.congruence
-    simpa only [Matrix.map_mul] using hcertificate
+    simpa only [Matrix.map_mul, Matrix.transpose_map] using hcertificate
   · rw [← Matrix.map_mul, cert.inverse_mul]
     simp
   · rw [← Matrix.map_mul, cert.mul_inverse]

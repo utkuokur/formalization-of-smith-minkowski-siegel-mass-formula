@@ -90,18 +90,14 @@ private lemma padicValRat_prime_zpow
   cases k with
   | ofNat n =>
       change padicValRat p ((p : ℚ) ^ n) = (n : ℤ)
-      rw [padicValRat.pow]
-      · rw [padicValRat.of_nat,
-          padicValNat.self (Fact.out : p.Prime).one_lt]
-        simp
-      · exact_mod_cast (Fact.out : p.Prime).ne_zero
+      rw [padicValRat.pow, padicValRat.of_nat,
+        Nat.multiplicity_self (Fact.out : p.Prime).one_lt]
+      simp
   | negSucc n =>
       change padicValRat p ((p : ℚ) ^ (Int.negSucc n)) = -(n + 1 : ℕ)
-      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow]
-      · rw [padicValRat.of_nat,
-          padicValNat.self (Fact.out : p.Prime).one_lt]
-        simp
-      · exact_mod_cast (Fact.out : p.Prime).ne_zero
+      rw [zpow_negSucc, padicValRat.inv, padicValRat.pow, padicValRat.of_nat,
+        Nat.multiplicity_self (Fact.out : p.Prime).one_lt]
+      simp
 
 private lemma prime_not_dvd_num_den_of_padicValRat_eq_zero
     {p : ℕ} [Fact p.Prime] {q : ℚ} (hq : q ≠ 0)
@@ -154,12 +150,12 @@ private lemma oddPrimeUnitCharacter_eq_legendre_num_mul_den_of_valuation_eq_zero
         rcases Int.natAbs_eq q.num with h | h
         · omega
         · exact h
-      rw [if_pos hneg, hnum_eq]
+      rw [ite_eq_left hneg, hnum_eq]
       simpa using (legendreSym.mul p (-1) q.num.natAbs).symm
     · have hqpos : 0 < q :=
         lt_of_le_of_ne (not_lt.mp hneg) (Ne.symm hq)
       have hnumpos : 0 < q.num := Rat.num_pos.mpr hqpos
-      rw [if_neg hneg, one_mul]
+      rw [ite_eq_right hneg, one_mul]
       exact congrArg (legendreSym p) (Int.natAbs_of_nonneg hnumpos.le)
   change
     (if q < 0 then legendreSym p (-1) else 1) *
@@ -174,13 +170,13 @@ private lemma oddPrimeUnitCharacter_eq_legendre_residue_of_valuation_eq_zero
     (hv : padicValRat p q = 0) :
     let u : ℤ_[p] :=
       ⟨(q : ℚ_[p]), by
-        rw [Padic.norm_eq_zpow_neg_valuation]
+        rw [PadicInt.mem_subring_iff, Padic.norm_eq_zpow_neg_valuation]
         · simp [Padic.valuation_ratCast, hv]
         · exact_mod_cast hq⟩
     oddPrimeUnitCharacter p q = legendreSym p u.zmodRepr := by
   let u : ℤ_[p] :=
     ⟨(q : ℚ_[p]), by
-      rw [Padic.norm_eq_zpow_neg_valuation]
+      rw [PadicInt.mem_subring_iff, Padic.norm_eq_zpow_neg_valuation]
       · simp [Padic.valuation_ratCast, hv]
       · exact_mod_cast hq⟩
   dsimp only
@@ -240,13 +236,13 @@ private lemma isSquare_padic_iff_isSquare_padicInt_of_valuation_eq_zero
     (hv : padicValRat p q = 0) :
     let u : ℤ_[p] :=
       ⟨(q : ℚ_[p]), by
-        rw [Padic.norm_eq_zpow_neg_valuation]
+        rw [PadicInt.mem_subring_iff, Padic.norm_eq_zpow_neg_valuation]
         · simp [Padic.valuation_ratCast, hv]
         · exact_mod_cast hq⟩
     IsSquare (q : ℚ_[p]) ↔ IsSquare u := by
   let u : ℤ_[p] :=
     ⟨(q : ℚ_[p]), by
-      rw [Padic.norm_eq_zpow_neg_valuation]
+      rw [PadicInt.mem_subring_iff, Padic.norm_eq_zpow_neg_valuation]
       · simp [Padic.valuation_ratCast, hv]
       · exact_mod_cast hq⟩
   dsimp only
@@ -278,7 +274,7 @@ theorem isSquare_padic_iff_oddPrimeUnitCharacter_eq_one_of_valuation_eq_zero
     IsSquare (q : ℚ_[p]) ↔ oddPrimeUnitCharacter p q = 1 := by
   let u : ℤ_[p] :=
     ⟨(q : ℚ_[p]), by
-      rw [Padic.norm_eq_zpow_neg_valuation]
+      rw [PadicInt.mem_subring_iff, Padic.norm_eq_zpow_neg_valuation]
       · simp [Padic.valuation_ratCast, hv]
       · exact_mod_cast hq⟩
   have hnorm : ‖u‖ = 1 := by
@@ -337,7 +333,7 @@ theorem exists_square_normalization_of_valuationParity_eq_zero
   have hx : x ≠ 0 := zpow_ne_zero _ (by
     exact_mod_cast (Fact.out : p.Prime).ne_zero)
   refine ⟨x, hx, ?_⟩
-  rw [padicValRat.mul hq (pow_ne_zero 2 hx), padicValRat.pow hx]
+  rw [padicValRat.mul hq (pow_ne_zero 2 hx), padicValRat.pow x]
   change padicValRat p q + 2 * padicValRat p ((p : ℚ) ^ (-k : ℤ)) = 0
   rw [padicValRat_prime_zpow]
   omega
@@ -358,7 +354,7 @@ theorem exists_square_normalization_of_valuationParity_eq_one
   have hx : x ≠ 0 := zpow_ne_zero _ (by
     exact_mod_cast (Fact.out : p.Prime).ne_zero)
   refine ⟨x, hx, ?_⟩
-  rw [padicValRat.mul hq (pow_ne_zero 2 hx), padicValRat.pow hx]
+  rw [padicValRat.mul hq (pow_ne_zero 2 hx), padicValRat.pow x]
   change padicValRat p q + 2 * padicValRat p ((p : ℚ) ^ (-k : ℤ)) = 1
   rw [padicValRat_prime_zpow, hk]
   omega
@@ -382,7 +378,7 @@ theorem isSquare_padic_iff_valuationParity_and_oddPrimeUnitCharacter
     have hxsq : IsSquare ((x : ℚ_[p]) ^ 2) :=
       ⟨(x : ℚ_[p]), by simp [pow_two]⟩
     have hnormalized : IsSquare ((q * x ^ 2 : ℚ) : ℚ_[p]) := by
-      simpa only [map_mul, map_pow] using hsq.mul hxsq
+      simpa only [map_mul, map_pow, Rat.cast_mul, Rat.cast_pow] using hsq.mul hxsq
     have hchar :=
       (isSquare_padic_iff_oddPrimeUnitCharacter_eq_one_of_valuation_eq_zero
         hpodd (mul_ne_zero hq (pow_ne_zero 2 hx)) hv).mp hnormalized

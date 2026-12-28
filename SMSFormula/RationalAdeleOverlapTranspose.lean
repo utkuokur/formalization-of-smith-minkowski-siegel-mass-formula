@@ -215,7 +215,7 @@ theorem integrable_realCoordinateGaussianIntegralTest (d : ℕ) :
   refine ⟨(measurable_realCoordinateGaussianIntegralTest d).aestronglyMeasurable, ?_⟩
   refine lt_of_le_of_lt (le_of_eq ?_) hphi.hasFiniteIntegral
   refine lintegral_congr fun x ↦ ?_
-  rw [← ofReal_norm_eq_enorm, ← ofReal_norm_eq_enorm, Real.norm_eq_abs,
+  rw [← ofReal_norm, ← ofReal_norm, Real.norm_eq_abs,
     abs_of_nonneg (realCoordinateGaussianIntegralTest_nonneg d x),
     norm_rationalAdeleCoordinateGaussianIntegralTest_one]
 

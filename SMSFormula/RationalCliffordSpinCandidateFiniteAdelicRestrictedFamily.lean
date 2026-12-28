@@ -24,8 +24,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicSpinRestrictedFamilyPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -93,7 +91,7 @@ theorem finiteAdelicCliffordSpinCandidateRestrictedFamilyElement_repr
         (V.finiteAdelicCliffordSpinCandidateRestrictedFamilyElement g) u =
       V.finiteAdelicCliffordSpinCandidateRestrictedFamilyCliffordCoordinate g u := by
   rw [finiteAdelicCliffordSpinCandidateRestrictedFamilyElement, map_sum,
-    Finsupp.coe_finset_sum, Finset.sum_apply]
+    Finsupp.coe_finsetSum, Finset.sum_apply]
   rw [Finset.sum_eq_single u]
   · rw [map_smul, Module.Basis.repr_self]
     simp
@@ -173,7 +171,7 @@ theorem cliffordSpinCandidateRelationIdeal_le_restrictedFamilyEvaluation_ker
       (V.finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation g).toRingHom := by
   intro p hp
   change V.finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation g p = 0
-  ext v
+  ext v : 1
   let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
   apply e.injective
   change e
@@ -189,7 +187,7 @@ theorem cliffordSpinCandidateRelationIdeal_le_restrictedFamilyEvaluation_ker
       (finiteAdelicCliffordSpinCandidateHeightOneAlgHom v)
           (V.finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation g p) =
         (g.1 v) (Ideal.Quotient.mk V.cliffordSpinCandidateRelationIdeal p) := by
-    simpa only [AlgHom.comp_apply] using h
+    exact h
   rw [h']
   change (g.1 v) (Ideal.Quotient.mk V.cliffordSpinCandidateRelationIdeal p) = 0
   rw [Ideal.Quotient.eq_zero_iff_mem.2 hp, map_zero]
@@ -210,9 +208,11 @@ theorem finiteAdelicCliffordSpinCandidateRestrictedFamilyAssembly_cliffordCoordi
     V.finiteAdelicCliffordSpinCandidateRestrictedFamilyAssembly g
         (V.cliffordSpinCandidateCliffordCoordinate s) =
       V.finiteAdelicCliffordSpinCandidateRestrictedFamilyCliffordCoordinate g s := by
-  simp [finiteAdelicCliffordSpinCandidateRestrictedFamilyAssembly,
-    finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation,
-    cliffordSpinCandidateCliffordCoordinate]
+  change V.finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation g
+      (cliffordSpinVariable (n := n) s) = _
+  rw [finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation,
+    V.cliffordSpinCandidateBaseChangeEvaluation_cliffordVariable]
+  exact V.finiteAdelicCliffordSpinCandidateRestrictedFamilyElement_repr g s
 
 @[simp]
 theorem finiteAdelicCliffordSpinCandidateRestrictedFamilyAssembly_matrixCoordinate
@@ -221,10 +221,11 @@ theorem finiteAdelicCliffordSpinCandidateRestrictedFamilyAssembly_matrixCoordina
     V.finiteAdelicCliffordSpinCandidateRestrictedFamilyAssembly g
         (V.cliffordSpinCandidateMatrixCoordinate i j) =
       V.finiteAdelicCliffordSpinCandidateRestrictedFamilyMatrixCoordinate g i j := by
-  simp [finiteAdelicCliffordSpinCandidateRestrictedFamilyAssembly,
-    finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation,
-    finiteAdelicCliffordSpinCandidateRestrictedFamilyMatrix,
-    cliffordSpinCandidateMatrixCoordinate]
+  change V.finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation g
+      (cliffordSpinMatrixVariable (n := n) i j) = _
+  rw [finiteAdelicCliffordSpinCandidateRestrictedFamilyEvaluation,
+    V.cliffordSpinCandidateBaseChangeEvaluation_matrixVariable]
+  rfl
 
 /-! ## Both recovery laws -/
 

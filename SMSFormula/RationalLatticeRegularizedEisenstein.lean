@@ -117,7 +117,7 @@ theorem norm_regEisSummand_le {s : ℝ} (hs : 0 ≤ s) {z : ℂ} (hz : z ∈ upp
   have hy : 0 < z.im := hz
   have hb := EisensteinSeries.summand_bound (UpperHalfPlane.mk z hz) (k := 2 + 2 * s)
     (by positivity) p
-  rw [UpperHalfPlane.coe_mk] at hb
+  rw [UpperHalfPlane.coe_mk z hz] at hb
   unfold regEisSummand
   split_ifs with h
   · rw [norm_smul]
@@ -160,7 +160,7 @@ theorem regEisSummand_add_one (s : ℝ) (z : ℂ) (p : Fin 2 → ℤ) :
   simp only [eisShift, Equiv.coe_fn_mk, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   by_cases h : IsCoprime (p 0) (p 1)
-  · rw [if_pos h, if_pos (hcop.1 h), gaussT_smul]
+  · rw [ite_eq_left h, ite_eq_left (hcop.1 h), gaussT_smul]
     have hF : L.gaussColumn (p 0) (p 1) = L.gaussT (L.gaussColumn (p 0) (p 0 + p 1)) := by
       have := L.gaussColumn_sub_self (p 0) (p 0 + p 1)
       rwa [show p 0 + p 1 - p 0 = p 1 by ring] at this
@@ -168,7 +168,7 @@ theorem regEisSummand_add_one (s : ℝ) (z : ℂ) (p : Fin 2 → ℤ) :
     have hw : ((p 0 : ℂ) * (z + 1) + p 1) = (p 0 : ℂ) * z + ((p 0 + p 1 : ℤ) : ℂ) := by
       push_cast; ring
     rw [hw, add_im, one_im, add_zero]
-  · rw [if_neg h, if_neg (mt hcop.2 h), gaussT_zero]
+  · rw [ite_eq_right h, ite_eq_right (mt hcop.2 h), gaussT_zero]
 
 /-- The T law `E_s(z + 1) = T₀ E_s(z)`. -/
 theorem regEisenstein_add_one {s : ℝ} (hs : 0 < s) {z : ℂ} (hz : z ∈ upperHalfSet) :
@@ -199,7 +199,7 @@ theorem regEisSummand_neg_inv {z : ℂ} (hz : z ∈ upperHalfSet) (s : ℝ) (p :
   simp only [eisSwap, Equiv.coe_fn_mk, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   by_cases h : IsCoprime (p 0) (p 1)
-  · rw [if_pos h, if_pos (hcop.1 h), gaussU_smul, smul_smul]
+  · rw [ite_eq_left h, ite_eq_left (hcop.1 h), gaussU_smul, smul_smul]
     have hF : L.gaussColumn (p 0) (p 1) = L.gaussU (L.gaussColumn (p 1) (-p 0)) := by
       have := L.gaussColumn_neg_inv_of_isCoprime (c := p 1) (d := -p 0) (hcop.1 h)
       rwa [neg_neg] at this
@@ -216,7 +216,7 @@ theorem regEisSummand_neg_inv {z : ℂ} (hz : z ∈ upperHalfSet) (s : ℝ) (p :
       field_simp
     rw [hR, hw, div_pow, inv_div, div_eq_mul_inv]
     ring
-  · rw [if_neg h, if_neg (mt hcop.2 h), gaussU_zero, smul_zero]
+  · rw [ite_eq_right h, ite_eq_right (mt hcop.2 h), gaussU_zero, smul_zero]
 
 /-- The exact S law `E_s(-1/z) = z² U E_s(z)`. -/
 theorem regEisenstein_neg_inv {s : ℝ} (hs : 0 < s) {z : ℂ} (hz : z ∈ upperHalfSet) :

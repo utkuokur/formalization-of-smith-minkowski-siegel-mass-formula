@@ -35,7 +35,7 @@ bound, the integral model stays a hypothesis, and nothing evaluates a Gauss sum.
 
 namespace PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase
 
-open MeasureTheory Matrix RationalQuadraticSpaceMatrix
+open MeasureTheory _root_.PositiveDefiniteIntegralLattice.Matrix RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
@@ -58,7 +58,7 @@ theorem lintegral_lt_top_of_conductor_bound (hn : 4 < n) (d : ℕ) {K : ℝ} (hK
       t * ((k + 1 : ℕ) : RationalFiniteAdele) ∈ integralFiniteAdeleSubring ∧
         HasExactConductor t (k + 1)} with hS
   have hmeas : ∀ k : ℕ, MeasurableSet (S k) := fun k ↦ by
-    haveI : NeZero (k + 1) := ⟨by omega⟩
+    have : NeZero (k + 1) := ⟨by omega⟩
     exact measurableSet_exactConductor (k + 1)
   have hsplit : ∫⁻ t, ENNReal.ofReal ‖F t‖ ∂rationalFiniteAdeleAddHaarMeasure =
       ∑' k : ℕ, ∫⁻ t in S k, ENNReal.ofReal ‖F t‖ ∂rationalFiniteAdeleAddHaarMeasure := by
@@ -68,7 +68,7 @@ theorem lintegral_lt_top_of_conductor_bound (hn : 4 < n) (d : ℕ) {K : ℝ} (hK
       ∂rationalFiniteAdeleAddHaarMeasure) ≤
       ENNReal.ofReal ((Nat.totient (k + 1) : ℝ) * B (k + 1)) := by
     intro k
-    haveI : NeZero (k + 1) := ⟨by omega⟩
+    have : NeZero (k + 1) := ⟨by omega⟩
     calc (∫⁻ t in S k, ENNReal.ofReal ‖F t‖ ∂rationalFiniteAdeleAddHaarMeasure)
         ≤ ∫⁻ _ in S k, ENNReal.ofReal (B (k + 1))
           ∂rationalFiniteAdeleAddHaarMeasure := by
@@ -97,7 +97,7 @@ theorem lintegral_lt_top_of_conductor_bound (hn : 4 < n) (d : ℕ) {K : ℝ} (hK
       = ∑' k : ℕ, ∫⁻ t in S k, ENNReal.ofReal ‖F t‖
           ∂rationalFiniteAdeleAddHaarMeasure := hsplit
     _ ≤ ∑' k : ℕ, ENNReal.ofReal ((Nat.totient (k + 1) : ℝ) * B (k + 1)) :=
-        ENNReal.tsum_le_tsum hterm
+        tsum_le_tsum hterm
     _ = ENNReal.ofReal (∑' k : ℕ, (Nat.totient (k + 1) : ℝ) * B (k + 1)) :=
         (ENNReal.ofReal_tsum_of_nonneg hnonneg hsummable).symm
     _ < ⊤ := ENNReal.ofReal_lt_top
@@ -260,7 +260,7 @@ theorem norm_finiteFactor_le (L : PositiveDefiniteIntegralLattice n)
     rw [hg x, Finset.sum_mul]
     exact Finset.sum_congr rfl fun alpha _ ↦ by ring
   rw [integral_congr_ae (Filter.Eventually.of_forall hsum),
-    integral_finset_sum _ (fun alpha _ ↦
+    integral_finsetSum _ (fun alpha _ ↦
       ((integrable_standardCoset_phase hr alpha
         (integralModelMatrix L.pairingMatrix) t).const_mul _))]
   simp only [MeasureTheory.integral_const_mul]

@@ -115,7 +115,7 @@ lemma int_natAbs_eq_of_prime_pow_dvd_iff
   apply Nat.eq_of_factorization_eq (Int.natAbs_ne_zero.mpr ha) (Int.natAbs_ne_zero.mpr hb)
   intro p
   by_cases hp : Nat.Prime p
-  · haveI : Fact (Nat.Prime p) := ⟨hp⟩
+  · have : Fact (Nat.Prime p) := ⟨hp⟩
     apply le_antisymm
     · rw [← hp.pow_dvd_iff_le_factorization (Int.natAbs_ne_zero.mpr hb)]
       apply Int.natCast_dvd.mp

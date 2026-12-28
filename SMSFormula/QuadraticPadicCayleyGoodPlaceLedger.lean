@@ -87,7 +87,7 @@ theorem padicIntegral_lower_measure_pos_lt_top :
         (padicIntegralSpecialSubgroup (W.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) ∧
       padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix W.form_det_ne_zero
         (padicIntegralSpecialSubgroup (W.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) < ∞ := by
-  haveI := padicCayleySpecialOrthogonalDifferentialMeasure_isHaarMeasure p n W.pairingMatrix
+  have := padicCayleySpecialOrthogonalDifferentialMeasure_isHaarMeasure p n W.pairingMatrix
     W.form_symm W.form_det_ne_zero
   refine ⟨(isOpen_padicIntegralSpecialSubgroup _).measure_pos _
     ⟨1, (padicIntegralSpecialSubgroup _).one_mem⟩,

@@ -21,8 +21,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 local instance retainedOrbitCancellationDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -237,7 +235,7 @@ theorem finiteAdelicCliffordGeneralSpinHeightOneComponent_retainedOrbit_mem
     L.retainedFiniteSpinTranslation_component_mem S x v hv]
   unfold RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalFiniteCentralOrbitOrigin
   rw [V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
-  rw [dif_pos hB, map_mul, map_inv, mul_assoc]
+  rw [dite_eq_left hB, map_mul, map_inv, mul_assoc]
   let t : V.PadicCliffordGeneralSpinGroup
       (Rat.HeightOneSpectrum.primesEquiv v).1 :=
     V.cliffordSpinCandidateToCliffordGeneralSpinHom
@@ -312,7 +310,7 @@ theorem finiteAdelicCliffordGeneralSpinHeightOneComponent_retainedOrbit_notMem
     L.retainedFiniteSpinTranslation_component_notMem S x v hv]
   unfold RationalQuadraticSpaceMatrix.cliffordGeneralSpinHorizontalFiniteCentralOrbitOrigin
   rw [V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
-  rw [dif_neg hB]
+  rw [dite_eq_right hB]
   simp only [inv_one, mul_one]
   change
     V.cliffordSpinCandidateToCliffordGeneralSpinHom

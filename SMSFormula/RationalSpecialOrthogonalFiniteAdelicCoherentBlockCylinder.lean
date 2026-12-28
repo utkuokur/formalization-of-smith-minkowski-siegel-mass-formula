@@ -220,7 +220,7 @@ theorem
     V.finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure
         ∅ Set.univ = 1 := by
   rw [finiteAdelicSpecialOrthogonalCoherentMixedPrincipalBlockCylinderMeasure,
-    Measure.smul_apply,
+    smul_apply,
     V.finiteAdelicSpecialOrthogonalMixedPrincipalBlockCylinderMeasure_empty_univ]
   simp [finiteAdelicSpecialOrthogonalBlockWeight]
 

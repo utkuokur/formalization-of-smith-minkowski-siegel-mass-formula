@@ -48,7 +48,7 @@ theorem fieldSignLSeries_eulerProduct (d : ℤ) (s : ℂ) (hs : 1 < s.re) :
   funext N
   apply Finset.prod_congr rfl
   intro p hp
-  letI : Fact p.Prime := ⟨Nat.prime_of_mem_primesBelow hp⟩
+  let : Fact p.Prime := ⟨Nat.prime_of_mem_primesBelow hp⟩
   have he := fieldSignExtension_prime_pow d p 1
   simp only [pow_one] at he
   change _ = (1-fieldSignExtension d p*(p : ℂ)^(-s))⁻¹
@@ -57,7 +57,7 @@ theorem fieldSignLSeries_eulerProduct (d : ℤ) (s : ℂ) (hs : 1 < s.re) :
 /-- None of the finite field correction factors vanishes at one. -/
 theorem fieldPrime_eulerFactor_one_ne_zero (d : ℤ) (p : {p : ℕ // p.Prime}) :
     1-(conductorPrimeSign d p.val : ℂ)*(p.val : ℂ)^(-(1 : ℂ)) ≠ 0 := by
-  letI : Fact p.val.Prime := ⟨p.prop⟩
+  let : Fact p.val.Prime := ⟨p.prop⟩
   have hp : (p.val : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr p.prop.ne_zero
   rw [Complex.cpow_neg_one]
   intro h
@@ -86,9 +86,9 @@ theorem binaryFieldSignLSeries_eq_correctedLFunction (K : PositiveDefiniteIntegr
       DirichletCharacter.LFunction (goodPrimeEvenDirichletCharacter K 1) s *
         ∏ p ∈ massBadPrimeSet K, (1-(conductorPrimeSign d p.val : ℂ)*(p.val : ℂ)^(-s))⁻¹ := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : NeZero (goodPrimeEvenDirichletModulus K 1) :=
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : NeZero (goodPrimeEvenDirichletModulus K 1) :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos K 1)⟩
   let d := NumberField.discr (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))
   dsimp only
@@ -100,7 +100,7 @@ theorem binaryFieldSignLSeries_eq_correctedLFunction (K : PositiveDefiniteIntegr
     funext M
     dsimp only [Function.comp_apply]
     rw [← rationalPrimesUpTo_map_val_eq_primesBelow M]
-    simp only [Finset.prod_map,rationalPrimeValEmbedding,Function.Embedding.coeFn_mk]
+    simp only [Finset.prod_map,rationalPrimeValEmbedding_apply]
   have hc : Tendsto (fun M : ℕ => ∏ p ∈ rationalPrimesUpTo M,
       (1-goodPrimeEvenDirichletCharacter K 1 p.val*(p.val : ℂ)^(-s))⁻¹)
       atTop (𝓝 (DirichletCharacter.LFunction (goodPrimeEvenDirichletCharacter K 1) s)) := by
@@ -111,7 +111,7 @@ theorem binaryFieldSignLSeries_eq_correctedLFunction (K : PositiveDefiniteIntegr
     funext M
     dsimp only [Function.comp_apply]
     rw [← rationalPrimesUpTo_map_val_eq_primesBelow M]
-    simp only [Finset.prod_map,rationalPrimeValEmbedding,Function.Embedding.coeFn_mk]
+    simp only [Finset.prod_map,rationalPrimeValEmbedding_apply]
   have he : ∀ᶠ M : ℕ in atTop,
       (rationalPrimesUpTo M).filter (fun p => p ∈ massBadPrimeSet K)=massBadPrimeSet K := by
     filter_upwards [eventually_ge_atTop ((massBadPrimeSet K).sup fun p => p.val)] with M hM
@@ -141,9 +141,9 @@ theorem binaryDedekindZeta_eq_riemannZeta_mul_correctedLFunction (K : PositiveDe
       (DirichletCharacter.LFunction (goodPrimeEvenDirichletCharacter K 1) s *
         ∏ p ∈ massBadPrimeSet K,
           (1-(conductorPrimeSign (NumberField.discr E) p.val : ℂ)*(p.val : ℂ)^(-s))⁻¹) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : NeZero (goodPrimeEvenDirichletModulus K 1) :=
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : NeZero (goodPrimeEvenDirichletModulus K 1) :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos K 1)⟩
   dsimp only
   have h := dedekindZeta_eq_riemannZeta_mul_fieldSignLSeries 1 (K.binaryPrimitiveDiscriminant%2)
@@ -165,9 +165,9 @@ theorem binaryDedekindResidue_eq_correctedLFunction (K : PositiveDefiniteIntegra
         ∏ p ∈ massBadPrimeSet K,
           (1-(conductorPrimeSign (NumberField.discr E) p.val : ℂ)*(p.val : ℂ)⁻¹)⁻¹ := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : NeZero (goodPrimeEvenDirichletModulus K 1) :=
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : NeZero (goodPrimeEvenDirichletModulus K 1) :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos K 1)⟩
   let E := FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)
   let d := NumberField.discr E
@@ -212,7 +212,7 @@ theorem binaryDedekindResidue_eq_correctedLFunction (K : PositiveDefiniteIntegra
     filter_upwards [eventually_mem_nhdsWithin] with x hx
     dsimp only [Function.comp_apply,Pi.mul_apply,χ,d,E]
     rw [K.binaryDedekindZeta_eq_riemannZeta_mul_correctedLFunction (x : ℂ)
-      (by simpa only [Complex.ofReal_re] using hx)]
+      (by simpa only [Complex.ofReal_re, Set.mem_Ioi] using hx)]
     ring
   have he := tendsto_nhds_unique (NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT E) hlimit
   simpa only [Complex.cpow_neg_one] using he
@@ -234,9 +234,9 @@ theorem ordinaryGenusMass_eq_correctedLFunction (K : PositiveDefiniteIntegralLat
               (1-(conductorPrimeSign (NumberField.discr E) p.val : ℂ)*(p.val : ℂ)⁻¹)⁻¹).re *
             ∏ p ∈ K.binaryOrderIndex.primeFactors,
               (1-(conductorPrimeSign (NumberField.discr E) p : ℝ)/(p : ℝ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : NeZero (goodPrimeEvenDirichletModulus K 1) :=
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : NeZero (goodPrimeEvenDirichletModulus K 1) :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos K 1)⟩
   dsimp only
   have h := congrArg Complex.re K.binaryDedekindResidue_eq_correctedLFunction

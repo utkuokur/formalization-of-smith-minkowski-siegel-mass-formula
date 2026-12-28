@@ -151,7 +151,7 @@ theorem rationalAdeleRankOneEisensteinSiegelFunctional_unipotent_rational
   rw [V.rationalAdeleRankOneEisensteinSiegelFunctional_eq_infinity_add_tsum,
     V.rationalAdeleRankOneEisensteinSiegelFunctional_eq_infinity_add_tsum,
     V.rationalAdeleRankOneUnipotentOperator_zero_rational]
-  congr 1
+  refine congrArg (fun x => Phi 0 + x) ?_
   calc
     (∑' t : ℚ,
         V.rationalAdeleRankOneBruhatCoefficient

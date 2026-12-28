@@ -43,8 +43,6 @@ local instance horizontalAmbientCentralFiberBindFullSOBorelSpace :
     BorelSpace V.FullAdelicSpecialOrthogonalGroup :=
   ⟨rfl⟩
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-! ## Equivariance of the source-indexed fiber -/
 
@@ -111,8 +109,6 @@ local instance horizontalAmbientCentralFiberBindLatticeFullSOBorelSpace
       L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup :=
   ⟨rfl⟩
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-! ## The direct bind interface -/
 
@@ -251,7 +247,7 @@ theorem map_mul_left_fullAdelicDifferentialCentralFiberBoundMeasure
     L.fullAdelicDifferentialCentralFiberKernelAtSO.measurable_coe hs
   rw [← lintegral_map' hmeas.aemeasurable
     hB.aemeasurable]
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure P) :=
     L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_isMulLeftInvariant
       hP

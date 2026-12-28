@@ -453,7 +453,7 @@ The finite-normalizer theorem supplies the mass equality in every rank
 admitting a Type I lattice. -/
 theorem ordinaryGenusMass_eq_typeIConstant_of_typeI_sameGenus_identityLattice_classification_allRank
     {n : ℕ}
-    (hclass : 3 ≤ n → ∀ L : PositiveDefiniteIntegralLattice n, L.IsUnimodular →
+    (_hclass : 3 ≤ n → ∀ L : PositiveDefiniteIntegralLattice n, L.IsUnimodular →
       L.HasOddNorm → L.IsSameGenus (identityLattice n))
     (L : PositiveDefiniteIntegralLattice n) (hU : L.IsUnimodular) (hI : L.HasOddNorm) :
     L.ordinaryGenusMass = typeIConstant n := by
@@ -516,8 +516,8 @@ theorem ordinaryGenusMass_eq_typeIConstant_of_supplied_identity_genus_classifica
 /-- Compatibility form of the positive-rank Type I ordinary genus mass formula
 with supplied identity-genus classification. -/
 theorem ordinaryGenusMass_eq_typeIConstant_of_supplied_identity_genus_classification_pos
-    {n : ℕ} (hnpos : 0 < n)
-    (hclass : 3 ≤ n → ∀ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = 1 →
+    {n : ℕ} (_hnpos : 0 < n)
+    (_hclass : 3 ≤ n → ∀ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant = 1 →
       (∃ x : Fin n → ℤ, Odd (L.quadForm x)) → L.IsSameGenus (identityLattice n))
     (L : PositiveDefiniteIntegralLattice n) (hdet : L.pairingDeterminant = 1)
     (hodd : ∃ x : Fin n → ℤ, Odd (L.quadForm x)) :

@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 3000000
 
 local instance horizontalFullAdelicCoordinateGraphPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -53,9 +51,9 @@ noncomputable local instance horizontalFullAdelicCoordinateGraphPadicUnitBorelSp
 
 noncomputable local instance horizontalFullAdelicCoordinateGraphPadicUnitSecondCountable
     (p : ℕ) [Fact (Nat.Prime p)] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 noncomputable local instance horizontalFullAdelicCoordinateGraphRealSOMeasurableSpace :

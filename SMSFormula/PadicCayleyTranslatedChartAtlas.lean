@@ -45,21 +45,21 @@ theorem padicCayleySpecialOrthogonalGroup_secondCountable
     SecondCountableTopology
       (specialFormPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℚ_[p]))) := by
-  letI : SecondCountableTopology (Fin n → ℚ_[p]) :=
+  let : SecondCountableTopology (Fin n → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) ℚ_[p])ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) ℚ_[p] ×
         (Matrix (Fin n) (Fin n) ℚ_[p])ᵐᵒᵖ) :=
     inferInstance
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (Matrix (Fin n) (Fin n) ℚ_[p])ˣ :=
     Units.isEmbedding_embedProduct.secondCountableTopology
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (formPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℚ_[p]))) :=
     TopologicalSpace.secondCountableTopology_induced _ _
@@ -102,7 +102,7 @@ theorem iUnion_padicCayleySpecialOrthogonalChartCoverCenter_target
     (⋃ k, padicCayleySpecialOrthogonalTranslatedTarget F p
       (padicCayleySpecialOrthogonalChartCoverCenter F p k)) =
       Set.univ := by
-  letI := padicCayleySpecialOrthogonalGroup_secondCountable F p
+  let := padicCayleySpecialOrthogonalGroup_secondCountable F p
   have hcover := Classical.choose_spec
     (eq_open_union_nat
       (padicCayleySpecialOrthogonalTranslatedTarget F p)

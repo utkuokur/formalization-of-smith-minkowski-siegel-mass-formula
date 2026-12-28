@@ -42,7 +42,7 @@ theorem commutativeScalarExtensionQuadraticForm_padic_eq (p : ℕ) [Fact p.Prime
     (w : Fin n → ℚ_[p]) :
     L.rationalQuadraticSpaceMatrix.commutativeScalarExtensionQuadraticForm ℚ_[p] w =
       ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' w := by
+        (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' w := by
   rw [L.padicFormMatrix_eq_map_of_rationalFormMatrix_eq rfl p]
   rfl
 
@@ -144,7 +144,7 @@ theorem exists_div_nativeShellMeasure_eq_localRatio_integralCarrier
       haveI : Fact p.Prime := ⟨(he p hp).1⟩
       ∃ u : Fin n → ℚ_[p], ‖u‖ ≤ 1 ∧
         ((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map
-          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' u =
+          (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' u =
             (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
     intro p hp
     obtain ⟨v, hv, rfl⟩ := Finset.mem_image.1 hp

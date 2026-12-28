@@ -59,7 +59,6 @@ theorem summable_rationalAdeleModRationalCliffordGeneralSpinNormExtractionTerm_i
     apply Summable.of_norm
     simpa using h.norm
 
-set_option maxHeartbeats 800000 in
 /-- Absolute summability of the complex rational theta family is invariant
 under the rational diagonal and hence is meaningful on the left quotient. -/
 theorem summable_fullAdelicCliffordGeneralSpinComplexRationalVectorThetaSummand_rational_mul_iff
@@ -81,7 +80,7 @@ theorem summable_fullAdelicCliffordGeneralSpinComplexRationalVectorThetaSummand_
   unfold fullAdelicCliffordGeneralSpinComplexRationalVectorThetaSummand
   simp_rw [fullAdelicCliffordGeneralSpinRationalVectorAction_rationalDiagonal_mul]
   let e := V.specialOrthogonalMatrixGroupIsometryEquiv ℚ (d.matrixGroup⁻¹)
-  simpa only [Function.comp_apply] using
+  exact
     (e.toEquiv.summable_iff
       (f := fun x : Fin n → ℚ ↦
         Phi (V.fullAdelicCliffordGeneralSpinRationalVectorAction g x)))

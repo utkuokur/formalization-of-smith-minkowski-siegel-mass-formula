@@ -28,8 +28,6 @@ open scoped Matrix TensorProduct
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 800000
 
 variable {r s : ℕ}
 variable (U : RationalQuadraticSpaceMatrix r)
@@ -56,7 +54,7 @@ theorem rationalIsometryBaseChangeIsometryEquiv_rational
     rationalIsometryBaseChangeIsometryEquiv U V e A
         (fun i ↦ algebraMap ℚ A (y i)) =
       fun i ↦ algebraMap ℚ A (e y i) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   let eU := U.commutativeScalarExtensionQuadraticIsometryEquiv A
   let eV := V.commutativeScalarExtensionQuadraticIsometryEquiv A
   have hU :

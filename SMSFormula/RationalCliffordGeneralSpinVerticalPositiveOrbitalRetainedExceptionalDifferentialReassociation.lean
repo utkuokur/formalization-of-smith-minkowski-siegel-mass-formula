@@ -21,8 +21,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 900000
-set_option maxHeartbeats 3000000
 
 local instance retainedExceptionalDifferentialDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -55,7 +53,7 @@ theorem measurable_cliffordGeneralSpinVerticalRetainedExceptionalDifferentialPai
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measurable (L.cliffordGeneralSpinVerticalRetainedExceptionalDifferentialPairMap S) := by
   unfold cliffordGeneralSpinVerticalRetainedExceptionalDifferentialPairMap
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   exact ((measurable_pi_apply v).comp measurable_snd).prodMk
     ((measurable_pi_apply v).comp
@@ -117,7 +115,7 @@ theorem map_retainedExceptionalDifferentialPair_eq_kernel_comp_source
   have hpairAmbient : Measurable pairAmbient :=
     L.measurable_cliffordGeneralSpinVerticalRetainedExceptionalDifferentialPairMap S
   have hpairChart : Measurable pairChart := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro v
     exact ((measurable_pi_apply v).comp measurable_snd).prodMk
       ((measurable_pi_apply v).comp measurable_fst)

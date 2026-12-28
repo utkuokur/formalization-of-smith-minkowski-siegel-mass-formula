@@ -99,10 +99,10 @@ def weightedIdempotentsEquivAnnihilatorSum (D : R) (hD : D≠0)
     split_ifs <;> apply Subtype.ext <;> simp
   · intro x
     cases x with
-    | inl a => simp only [dif_pos a.prop]
+    | inl a => simp only [dite_eq_left a.prop]
     | inr a =>
       have hh := hdisj a.val a.prop
-      simp only [dif_neg hh]
+      simp only [dite_eq_right hh]
       congr 1
       apply Subtype.ext
       ring
@@ -153,7 +153,7 @@ theorem card_traceNormFiber_odd_discriminant (p : ℕ) [Fact p.Prime] (k : ℕ)
     (hk : 0<k) (D : ℤ) (hD : D%4=1) (hn : ¬ (p^k : ℕ) ∣ D.natAbs) :
     Nat.card (TraceNormFiber ((D%2 : ℤ) : ZMod (p^k))
       ((((D%2)^2-D)/4 : ℤ) : ZMod (p^k))) = 2*(p^k).gcd D.natAbs := by
-  letI : NeZero (p^k) := ⟨by
+  let : NeZero (p^k) := ⟨by
     obtain ⟨l,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk)
     exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   have hT : D%2=1 := by omega
@@ -181,11 +181,11 @@ theorem gcd_prime_power_eq_padicVal (p : ℕ) [Fact p.Prime]
   have hp : p.Prime := Fact.out
   obtain ⟨j,hjk,hj⟩ := (Nat.dvd_prime_pow hp).mp (Nat.gcd_dvd_left (p^k) a)
   have hja : p^j ∣ a := by rw [← hj]; exact Nat.gcd_dvd_right _ _
-  have hjv : j≤padicValNat p a := (padicValNat_dvd_iff_le ha).mp hja
+  have hjv : j≤padicValNat p a := ((multiplicity_dvd_iff_le ha).mp hja).trans_eq Nat.padicValNat_def.symm
   have hvj : padicValNat p a≤j := by
     apply (Nat.pow_dvd_pow_iff_le_right hp.one_lt).mp
     rw [← hj]
-    exact Nat.dvd_gcd (pow_dvd_pow p hk) pow_padicValNat_dvd
+    exact Nat.dvd_gcd (pow_dvd_pow p hk) (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd p a)
   have he : j=padicValNat p a := by omega
   rw [hj,he]
 
@@ -202,7 +202,7 @@ theorem card_traceNormFiber_odd_discriminant_of_depth (p : ℕ) [Fact p.Prime]
     norm_num at hD
   have hnot : ¬p^k ∣ D.natAbs := by
     intro hh
-    exact (not_le_of_gt hk) ((padicValNat_dvd_iff_le hn).mp hh)
+    exact (not_le_of_gt hk) (((multiplicity_dvd_iff_le hn).mp hh).trans_eq Nat.padicValNat_def.symm)
   rw [card_traceNormFiber_odd_discriminant p k (by omega) D hD hnot,
     gcd_prime_power_eq_padicVal p D.natAbs k hn (Nat.le_of_lt hk)]
 
@@ -253,7 +253,7 @@ theorem card_traceNormFiber_odd_prime (p : ℕ) [Fact p.Prime] (hp2 : p≠2)
     (hn : ¬ (p^k : ℕ) ∣ D.natAbs) :
     Nat.card (TraceNormFiber ((D%2 : ℤ) : ZMod (p^k))
       ((((D%2)^2-D)/4 : ℤ) : ZMod (p^k))) = 2*(p^k).gcd D.natAbs := by
-  letI : NeZero (p^k) := ⟨by
+  let : NeZero (p^k) := ⟨by
     obtain ⟨l,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk)
     exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   have hd := discriminantOrder_coefficients D hD
@@ -288,7 +288,7 @@ theorem card_traceNormFiber_odd_prime_of_depth (p : ℕ) [Fact p.Prime] (hp2 : p
   have hn : D.natAbs≠0 := Int.natAbs_ne_zero.mpr hD0
   have hnot : ¬p^k ∣ D.natAbs := by
     intro hh
-    exact (not_le_of_gt hk) ((padicValNat_dvd_iff_le hn).mp hh)
+    exact (not_le_of_gt hk) (((multiplicity_dvd_iff_le hn).mp hh).trans_eq Nat.padicValNat_def.symm)
   rw [card_traceNormFiber_odd_prime p hp2 k (by omega) D hD hnot,
     gcd_prime_power_eq_padicVal p D.natAbs k hn (Nat.le_of_lt hk)]
 
@@ -326,13 +326,13 @@ theorem dyadic_unit_eq_one_sub_two_mul (k : ℕ) (hk : 0<k)
     (y : ZMod (2^k)) (hy : IsUnit y) : ∃ t : ZMod (2^k), 1-2*t=y := by
   obtain ⟨a,ha⟩ := toZModPow_surjective 2 k y
   have hu : IsUnit a := isUnit_of_toZModPow_isUnit 2 k hk a (ha ▸ hy)
-  letI : Subsingleton (ZMod (2^1))ˣ := by
-    simpa only [pow_one] using (inferInstance : Subsingleton (ZMod 2)ˣ)
+  let : Subsingleton (ZMod (2^1))ˣ := by
+    exact (inferInstance : Subsingleton (ZMod 2)ˣ)
   have hmap : (Units.map (PadicInt.toZModPow (p := 2) 1).toMonoidHom) hu.unit=1 :=
     Subsingleton.elim _ _
   have hval : PadicInt.toZModPow 1 a=1 := by
     have h := congrArg Units.val hmap
-    simpa only [Units.coe_map,hu.unit_spec,Units.val_one] using h
+    simpa only [Units.coe_map,hu.unit_spec,Units.val_one] using! h
   have hd : (2 : ℤ_[2]) ∣ 1-a := by
     rw [← Ideal.mem_span_singleton]
     have hm : 1-a ∈ RingHom.ker (PadicInt.toZModPow (p := 2) 1) := by
@@ -429,7 +429,7 @@ theorem card_traceNormFiber_two_even_discriminant (k : ℕ) (hk : 2≤k)
     (D : ℤ) (hD : D%4=0) (hn : ¬ (2^k : ℕ) ∣ D.natAbs) :
     Nat.card (TraceNormFiber ((D%2 : ℤ) : ZMod (2^k))
       ((((D%2)^2-D)/4 : ℤ) : ZMod (2^k))) = 2*(2^k).gcd D.natAbs := by
-  letI : NeZero (2^k) := ⟨pow_ne_zero _ (by decide)⟩
+  let : NeZero (2^k) := ⟨pow_ne_zero _ (by decide)⟩
   have hT : D%2=0 := by omega
   have hd := discriminantOrder_coefficients D (Or.inl hD)
   rw [hT] at hd
@@ -474,7 +474,7 @@ theorem card_traceNormFiber_prime_power (p : ℕ) [Fact p.Prime] (k : ℕ)
     · have hn : D.natAbs≠0 := Int.natAbs_ne_zero.mpr hD0
       have hnot : ¬2^k ∣ D.natAbs := by
         intro hh
-        exact (not_le_of_gt hk) ((padicValNat_dvd_iff_le hn).mp hh)
+        exact (not_le_of_gt hk) (((multiplicity_dvd_iff_le hn).mp hh).trans_eq Nat.padicValNat_def.symm)
       rw [card_traceNormFiber_two_even_discriminant k (hk2 rfl) D hD hnot,
         gcd_prime_power_eq_padicVal 2 D.natAbs k hn (Nat.le_of_lt hk)]
     · exact card_traceNormFiber_odd_discriminant_of_depth 2 k D hD hk

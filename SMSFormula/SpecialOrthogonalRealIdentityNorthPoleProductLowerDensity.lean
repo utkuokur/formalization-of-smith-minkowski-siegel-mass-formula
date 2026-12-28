@@ -131,7 +131,7 @@ theorem
   have hinv :
       HasFDerivAt
         (identitySpecialOrthogonalLowerInverseCoordinateMatrix n) dQ X := by
-    simpa [identitySpecialOrthogonalLowerInverseCoordinateMatrix, dQ] using
+    exact
       hasFDerivAt_specialFormPreservingSmoothRealInverseCoordinateMatrix
         (1 : Matrix (Fin n) (Fin n) ℚ)
         identityRationalForm_isSymm identityRationalForm_det_ne_zero
@@ -143,11 +143,18 @@ theorem
         (fun Z => q⁻¹ *
           identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z)
         (identitySpecialOrthogonalLowerChartMovingDerivative n X) X := by
-    convert L.hasFDerivAt.comp X hinv using 1
-    · funext Z
-      change q⁻¹ * identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z =
-        (q⁻¹ * identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z) * 1
-      exact (mul_one _).symm
+    have h := L.hasFDerivAt.comp X hinv
+    have hfun :
+        (⇑L ∘ identitySpecialOrthogonalLowerInverseCoordinateMatrix n) =
+          fun Z => q⁻¹ *
+            identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z := by
+      funext Z
+      change
+        (q⁻¹ * identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z) * 1 =
+          q⁻¹ * identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z
+      exact mul_one _
+    rw [hfun] at h
+    exact h
   have hinnerAt :
       q⁻¹ * identitySpecialOrthogonalLowerInverseCoordinateMatrix n X = 1 := by
     change q⁻¹ * q = 1
@@ -185,8 +192,18 @@ theorem
   have hcomp :=
     hfwd.comp X hinner
   rw [hinnerAt] at hcomp
-  convert hcomp using 1
-  · funext Z
+  have hfun :
+      (fun Z =>
+        specialFormPreservingSmoothRealJointTransitionCoordinate
+          (1 : Matrix (Fin n) (Fin n) ℚ)
+          identityRationalForm_isSymm identityRationalForm_det_ne_zero
+          (X, Z)) =
+        specialFormPreservingSmoothRealForwardCoordinate
+            (1 : Matrix (Fin n) (Fin n) ℚ)
+            identityRationalForm_isSymm identityRationalForm_det_ne_zero ∘
+          fun Z => q⁻¹ *
+            identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z := by
+    funext Z
     change
       specialFormPreservingSmoothRealForwardCoordinate
           (1 : Matrix (Fin n) (Fin n) ℚ)
@@ -199,7 +216,8 @@ theorem
           (q⁻¹ *
             identitySpecialOrthogonalLowerInverseCoordinateMatrix n Z)
     rw [hqadj]
-  · exact hderiv.symm
+  rw [hfun]
+  exact hcomp.congr_fderiv hderiv
 
 /-- The diagonal partial derivative is the transported lower component. -/
 theorem

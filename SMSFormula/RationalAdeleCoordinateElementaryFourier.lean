@@ -28,10 +28,10 @@ of the fixed scalar rational-adelic Haar measures. -/
 theorem rationalAdeleCoordinateAddHaarMeasure_eq_pi (d : ℕ) :
     rationalAdeleCoordinateAddHaarMeasure d =
       Measure.pi (fun _ : Fin d => rationalAdeleAddHaarMeasure) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (Measure.pi (fun _ : Fin d => rationalAdeleAddHaarMeasure)) :=
     Measure.pi.sigmaFinite _
-  letI : (Measure.pi
+  let : (Measure.pi
       (fun _ : Fin d => rationalAdeleAddHaarMeasure)).IsAddHaarMeasure :=
     Measure.pi.isAddHaarMeasure _
   apply (Measure.addHaarMeasure_eq_iff
@@ -63,7 +63,7 @@ theorem rationalAdeleCoordinateFourierChar_apply
 theorem continuous_rationalAdeleCoordinateFourierChar (d : ℕ) :
     Continuous (rationalAdeleCoordinateFourierChar d) := by
   simpa [rationalAdeleCoordinateFourierChar] using
-    (continuous_finset_prod Finset.univ fun i _ =>
+    (continuous_finsetProd Finset.univ fun i _ =>
       continuous_rationalAdeleFourierChar.comp (continuous_apply i))
 
 /-- The coordinate additive character is literally trivial on every rational

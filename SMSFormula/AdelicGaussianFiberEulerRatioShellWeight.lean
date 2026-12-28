@@ -53,7 +53,6 @@ local instance fertWeightShellBorelSpace : BorelSpace (P.lowerSpace.nonisotropic
 
 variable {b : ℝ}
 
-set_option maxHeartbeats 8000000 in
 /-- Ratio-parametric form of `exists_representedNormTheta_mul_weight_eq_core` (any ratio `ρ` with `IsFiberEulerRatio`): the explicit theta shell weight of one represented shell. -/
 theorem exists_representedNormTheta_mul_weight_eq_core_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -213,7 +212,6 @@ local instance fertRationalWeightShellBorelSpace : BorelSpace (P.lowerSpace.noni
 variable {b : ℝ} (hb : 0 < b)
 include hb
 
-set_option maxHeartbeats 8000000 in
 /-- Ratio-parametric form of `exists_representedNormTheta_mul_rationalWeight_eq_core` (any ratio `ρ` with `IsFiberEulerRatio`): the explicit shell weight with its archimedean factor rational. -/
 theorem exists_representedNormTheta_mul_rationalWeight_eq_core_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -338,7 +336,7 @@ theorem exists_representedNormTheta_mul_rationalWeight_eq_core_of_ratio
           (cliffordSpinCandidateRawOnoTamagawaDataOfLattice LW (by omega) instL hPL0 hL).spinTamagawaNumberENNReal *
           (ρ * ∫⁻ y, φ y.val ∂Mn) *
           ∏ q ∈ E, L.localPadicSpecialOrthogonalDifferentialStabilizerVolumeAtPrime q := by
-  haveI : NeZero (s + 2) := ⟨by omega⟩
+  have : NeZero (s + 2) := ⟨by omega⟩
   obtain ⟨e, R, gF, gR, D, h1, h2, h3, h4⟩ :=
     exists_representedNormTheta_mul_weight_eq_core_of_ratio L P hx M hM hρ S hodd haunit hden hT hneg hT0 hTtop hSB Uv hU hUc Kv hK hKc hlift c hloc hW ha0 hc0 hct hKlat hxint hgp LW hs instA instL an hxa eIso hP hLocal f hf hcutoffMass_ne_zero hcutoffMass_ne_top SA SL hPA0 hPL0 hA hL E hE φ hφm
   refine ⟨e, R, gF, gR, D, h1, h2, h3, ?_⟩
@@ -398,7 +396,6 @@ local instance fertLocalDenominatorShellBorelSpace : BorelSpace (P.lowerSpace.no
 variable {b : ℝ} (hb : 0 < b)
 include hb
 
-set_option maxHeartbeats 8000000 in
 /-- Ratio-parametric form of `exists_representedNormTheta_mul_prod_localDenominator_eq_core` (any ratio `ρ` with `IsFiberEulerRatio`): the one-shell identity as a product of local terms. -/
 theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -518,7 +515,7 @@ theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core_of_ratio
             (Rat.HeightOneSpectrum.primesEquiv v) *
           (if v ∈ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx then D v
             else P.lowerSpace.cliffordGeneralSpinHorizontalBaselineScale v)) := by
-  haveI : NeZero (s + 2) := ⟨by omega⟩
+  have : NeZero (s + 2) := ⟨by omega⟩
   have hTsupp : P.IsHorizontalIntegralTailPresentationSupport hx T :=
     RationalQuadraticSpaceMatrix.AnisotropicComplementPresentation.IsHorizontalIntegralTailPresentationSupport.mono
       P hx hSp hST
@@ -560,7 +557,7 @@ theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core_of_ratio
   have hemb : ∀ f : {p : ℕ // Nat.Prime p} → ℝ≥0∞,
       ∏ q ∈ (T.map Rat.HeightOneSpectrum.primesEquiv.toEmbedding : Finset {p : ℕ // Nat.Prime p}), f q =
         ∏ v ∈ T, f (Rat.HeightOneSpectrum.primesEquiv v) := fun f ↦ by
-    rw [Finset.prod_map]; rfl
+    exact (Finset.prod_map _ _ _).trans rfl
   simp only [hemb,
     ← RationalQuadraticSpaceMatrix.heightOnePadicSpecialOrthogonalIntegralVolume_eq_latticeAtPrime,
     Finset.prod_coe_sort, hβW] at h4
@@ -581,9 +578,9 @@ theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core_of_ratio
       ENNReal.coe_ne_top⟩)
     (fun v _ ↦ ⟨?_, ?_⟩) (fun v _ ↦ ENNReal.ofReal_ne_top)
     (fun v hv ↦ ⟨(h3 v hv).1, (h3 v hv).2.1⟩) h4
-  · haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
+  · have : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
       ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-    simp only [Rat.padicNormENNRealAtPrime, ne_eq, ENNReal.coe_eq_zero, nnnorm_eq_zero,
+    simp only [Rat.padicNormENNRealAtPrime, ne_eq, ENNReal.coe_eq_zero, nnNorm_eq_zero,
       map_eq_zero]
     exact P.rationalShellFactor_ne_zero hx
   · simp only [Rat.padicNormENNRealAtPrime]
@@ -612,7 +609,6 @@ local instance fertCapstoneShellBorelSpace : BorelSpace (P.lowerSpace.nonisotrop
 variable {b : ℝ} (hb : 0 < b)
 include hb
 
-set_option maxHeartbeats 8000000 in
 /-- Ratio-parametric form of `representedNormTheta_mul_spinTamagawa_eq_core` (any ratio `ρ` with `IsFiberEulerRatio`): the shell weight of one represented shell: `Θ_a · τ(Spin_V) = τ(Spin_{W_a}) · d_Φ(a)`. -/
 theorem representedNormTheta_mul_spinTamagawa_eq_core_of_ratio
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -714,7 +710,7 @@ theorem representedNormTheta_mul_spinTamagawa_eq_core_of_ratio
       (cliffordSpinCandidateRawOnoTamagawaDataOfLattice L (by omega) instA hPA0 hA).spinTamagawaNumberENNReal =
     (cliffordSpinCandidateRawOnoTamagawaDataOfLattice LW (by omega) instL hPL0 hL).spinTamagawaNumberENNReal *
       (ρ * ∫⁻ y, φ y.val ∂nativeShellMeasureOnValueFiber L P hx) := by
-  haveI : NeZero (s + 2) := ⟨by omega⟩
+  have : NeZero (s + 2) := ⟨by omega⟩
   obtain ⟨e, R, gF, gR, D, h1, h2, h3, h4⟩ :=
     exists_representedNormTheta_mul_prod_localDenominator_eq_core_of_ratio L P hx hb M hM hρ S hodd haunit hden hT hneg hT0 hTtop hSB Uv hU hUc Kv hK hKc hlift c hloc hW ha0 hc0 hct hKlat hxint hgp LW hs instA instL an hxa eIso hP hLocal f hf hcutoffMass_ne_zero hcutoffMass_ne_top SA SL hPA0 hPL0 hA hL T hE Sp hSp hST h2T hOddA hOddW hBT hqT φ hφm
   simp only at h4
@@ -745,7 +741,7 @@ theorem representedNormTheta_mul_spinTamagawa_eq_core_of_ratio
     have hpos := norm_pos_iff.mpr hne
     refine le_antisymm hle ?_
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have : 1 < (‖algebraMap ℚ ℚ_[(primesEquiv v).1]
         (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)‖)⁻¹ := one_lt_inv₀ hpos |>.mpr hlt
     linarith

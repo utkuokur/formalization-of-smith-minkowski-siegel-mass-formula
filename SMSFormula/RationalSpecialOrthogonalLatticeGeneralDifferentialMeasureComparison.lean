@@ -23,8 +23,6 @@ open scoped ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
 
 
 variable {n : ℕ}
@@ -159,25 +157,13 @@ theorem rationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationSet_eq_ge
     apply (finite_component_mem_stabilizer_iff_emptyBlock L _).mp
     rw [L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalContinuousEquiv.apply_symm_apply]
     rw [mem_fullAdelicRealFiniteLatticeStabilizerIdentityCoset_iff] at hh
-    change
-      (L.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv h).1 ∈
-          (⊤ : OpenSubgroup L.ConcreteRealSpecialOrthogonalGroup) ∧
-        (L.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv h).2 ∈
-          L.finiteSpecialOrthogonalLatticeOpenSubgroup at hh
-    exact hh.2
+    exact (L.mem_fullAdelicRealFiniteLatticeStabilizerSubgroup_iff h).mp hh
   · intro hg
     simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, true_and] at hg
     refine ⟨L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalContinuousEquiv g, ?_, ?_⟩
     · rw [mem_fullAdelicRealFiniteLatticeStabilizerIdentityCoset_iff]
-      change
-        (L.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv
-            (L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalContinuousEquiv g)).1 ∈
-            (⊤ : OpenSubgroup L.ConcreteRealSpecialOrthogonalGroup) ∧
-          (L.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv
-            (L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalContinuousEquiv g)).2 ∈
-            L.finiteSpecialOrthogonalLatticeOpenSubgroup
-      exact ⟨by simp,
-        (finite_component_mem_stabilizer_iff_emptyBlock L g).mpr hg⟩
+      exact (L.mem_fullAdelicRealFiniteLatticeStabilizerSubgroup_iff _).mpr
+        ((finite_component_mem_stabilizer_iff_emptyBlock L g).mpr hg)
     · exact
         L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalContinuousEquiv.symm_apply_apply g
 
@@ -203,12 +189,12 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_normalizationSet
       Set V.FiniteAdelicSpecialOrthogonalGroup)
   have hKf : MeasurableSet Kf :=
     (V.isOpen_finiteAdelicSpecialOrthogonalGenuinePrincipalBlockSubgroup ∅).measurableSet
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
     V.finiteAdelicInvariantDifferentialGroupMeasure_isSigmaFinite
-  letI : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
+  let : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
     infer_instance
   rw [L.rationalQuadraticSpaceMatrixFullAdelicDifferentialNormalizationSet_eq_general]
   change
@@ -247,21 +233,21 @@ theorem rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_eq_stabilizerV
       L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P •
         L.rationalQuadraticSpaceMatrix.fullAdelicInvariantDifferentialGroupMeasure := by
   let V := L.rationalQuadraticSpaceMatrix
-  letI : LocallyCompactSpace V.RealSpecialOrthogonalGroup :=
+  let : LocallyCompactSpace V.RealSpecialOrthogonalGroup :=
     specialFormPreservingRealGroup_locallyCompact
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SecondCountableTopology V.RealSpecialOrthogonalGroup :=
+  let : SecondCountableTopology V.RealSpecialOrthogonalGroup :=
     specialFormPreservingRealGroup_secondCountable V.pairingMatrix
-  letI : LocallyCompactSpace V.FullAdelicSpecialOrthogonalGroup :=
+  let : LocallyCompactSpace V.FullAdelicSpecialOrthogonalGroup :=
     V.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv.toHomeomorph
       |>.locallyCompactSpace_iff.mpr inferInstance
-  letI : SecondCountableTopology V.FullAdelicSpecialOrthogonalGroup :=
+  let : SecondCountableTopology V.FullAdelicSpecialOrthogonalGroup :=
     V.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv.isEmbedding
       |>.secondCountableTopology
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure P) :=
     L.rationalQuadraticSpaceMatrixFullAdelicDifferentialMeasure_isHaarMeasure hP
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicInvariantDifferentialGroupMeasure :=
     V.fullAdelicInvariantDifferentialGroupMeasure_isHaarMeasure
   let c := Measure.haarScalarFactor

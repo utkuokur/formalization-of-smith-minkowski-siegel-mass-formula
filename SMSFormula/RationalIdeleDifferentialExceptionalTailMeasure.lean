@@ -19,8 +19,6 @@ open scoped ENNReal
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance rationalIdeleExceptionalTailDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -79,7 +77,7 @@ noncomputable instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     IsProbabilityMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
   unfold rationalIdeleDifferentialNormalizedIntegralTailMeasure
@@ -93,7 +91,7 @@ theorem rationalIdeleDifferentialNormalizedIntegralTailMeasure_map_restrict
     (rationalIdeleDifferentialNormalizedIntegralTailMeasure S).map T.restrict =
       Measure.pi fun v : {v // v ∈ T} ↦
         rationalPadicIdeleIntegralFactorMeasure v.1.1 := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
   simpa only [rationalIdeleDifferentialNormalizedIntegralTailMeasure] using
@@ -107,10 +105,10 @@ noncomputable instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsMulLeftInvariant
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       Measure.IsMulLeftInvariant
         (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isMulLeftInvariant v.1
@@ -159,7 +157,7 @@ theorem map_rationalIdeleDifferentialNormalizedIntegralTailMeasure
           (padicIntegralUnitsSubgroup
             (Rat.HeightOneSpectrum.primesEquiv v.1).1 :
             Set ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]ˣ) := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure (rationalPadicIdeleIntegralFactorMeasure v.1) :=
     rationalPadicIdeleIntegralFactorMeasure_isProbability v.1
   unfold rationalIdeleDifferentialIntegralTailInclusion
@@ -196,7 +194,7 @@ noncomputable instance
     rationalIdeleDifferentialExceptionalProductMeasure_isSigmaFinite
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite (rationalIdeleDifferentialExceptionalProductMeasure S) := by
-  letI (v : {v // v ∈ S}) :
+  let (v : {v // v ∈ S}) :
       Measure.IsHaarMeasure
         (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
     rationalPadicIdeleDifferentialHaarMeasure_isHaarMeasure v.1
@@ -208,7 +206,7 @@ noncomputable instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsMulLeftInvariant
       (rationalIdeleDifferentialExceptionalProductMeasure S) := by
-  letI (v : {v // v ∈ S}) :
+  let (v : {v // v ∈ S}) :
       Measure.IsMulLeftInvariant
         (rationalPadicIdeleDifferentialHaarMeasure v.1) :=
     (rationalPadicIdeleDifferentialHaarMeasure_isHaarMeasure v.1)
@@ -231,10 +229,10 @@ noncomputable instance
     rationalIdeleDifferentialExceptionalTailSourceMeasure_isSigmaFinite
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite (rationalIdeleDifferentialExceptionalTailSourceMeasure S) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialExceptionalProductMeasure S) :=
     rationalIdeleDifferentialExceptionalProductMeasure_isSigmaFinite S
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     rationalIdeleDifferentialNormalizedIntegralTailMeasure_isProbability S
   unfold rationalIdeleDifferentialExceptionalTailSourceMeasure
@@ -245,13 +243,13 @@ noncomputable instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsMulLeftInvariant
       (rationalIdeleDifferentialExceptionalTailSourceMeasure S) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialExceptionalProductMeasure S) :=
     rationalIdeleDifferentialExceptionalProductMeasure_isSigmaFinite S
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     rationalIdeleDifferentialNormalizedIntegralTailMeasure_isProbability S
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) := by
     infer_instance
   unfold rationalIdeleDifferentialExceptionalTailSourceMeasure

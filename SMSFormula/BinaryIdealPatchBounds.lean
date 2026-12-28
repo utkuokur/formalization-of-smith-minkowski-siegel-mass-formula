@@ -32,7 +32,7 @@ theorem exists_pos_pow_mul_mem_padicOrder (p : ℕ) [Fact (Nat.Prime p)]
     letI := padicOrderAlgebra p D
     ∃ n : ℕ, 0<n ∧ (p : DiscriminantAlgebra ℚ_[p] D)^n*z ∈
       (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)) := by
-  letI := padicOrderAlgebra p D
+  let := padicOrderAlgebra p D
   obtain ⟨n,u,hu⟩ := exists_pow_mul_padicInt p z.re
   obtain ⟨m,v,hv⟩ := exists_pow_mul_padicInt p z.im
   refine ⟨n+m+1,by omega,Submodule.mem_one.mpr ⟨⟨(p : ℤ_[p])^(m+1)*u,
@@ -64,7 +64,7 @@ lemma natCast_mul_mem_padicOrder (p : ℕ) [Fact (Nat.Prime p)] (D : ℤ)
     letI := padicOrderAlgebra p D
     (n : DiscriminantAlgebra ℚ_[p] D)*z ∈
       (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)) := by
-  letI := padicOrderAlgebra p D
+  let := padicOrderAlgebra p D
   simpa only [Algebra.smul_def,map_natCast] using
     (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)).smul_mem
       (n : DiscriminantAlgebra ℤ_[p] D) hz
@@ -79,7 +79,7 @@ theorem exists_pos_pow_mul_unit_and_inv_mem_padicOrder
         (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)) ∧
       (p : DiscriminantAlgebra ℚ_[p] D)^n*(y⁻¹).val ∈
         (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)) := by
-  letI := padicOrderAlgebra p D
+  let := padicOrderAlgebra p D
   obtain ⟨n,hn,hy⟩ := exists_pos_pow_mul_mem_padicOrder p D y.val
   obtain ⟨m,hm,hi⟩ := exists_pos_pow_mul_mem_padicOrder p D (y⁻¹).val
   refine ⟨n+m,by omega,?_,?_⟩
@@ -113,7 +113,7 @@ theorem exists_common_padicOrder_denominator (D : ℤ) (S : Finset ℕ)
             (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)) ∧
           (p : DiscriminantAlgebra ℚ_[p] D)^n*((y p)⁻¹).val ∈
             (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)) := by
-    letI : Fact (Nat.Prime p) := ⟨hS p hp⟩
+    let : Fact (Nat.Prime p) := ⟨hS p hp⟩
     exact exists_pos_pow_mul_unit_and_inv_mem_padicOrder p D (y p)
   choose n hnpos hn hninv using h
   let e (p : ℕ) : ℕ := if hp : p ∈ S then n p hp else 0
@@ -126,10 +126,10 @@ theorem exists_common_padicOrder_denominator (D : ℤ) (S : Finset ℕ)
       (hp.dvd_of_dvd_pow hqp)
     exact heq.symm ▸ hq
   · intro p hp
-    letI := padicOrderAlgebra p D
+    let := padicOrderAlgebra p D
     by_cases hmem : p ∈ S
     · have hdiv : p^(n p hmem) ∣ M := by
-        simpa only [e,dif_pos hmem] using (Finset.dvd_prod_of_mem (fun q => q^(e q)) hmem)
+        simpa only [e,dite_eq_left hmem] using (Finset.dvd_prod_of_mem (fun q => q^(e q)) hmem)
       obtain ⟨k,hk⟩ := hdiv
       have ha := natCast_mul_mem_padicOrder p D _ k (hn p hmem)
       have hb := natCast_mul_mem_padicOrder p D _ k (hninv p hmem)
@@ -155,7 +155,7 @@ lemma natCast_mem_padic_unit_span (p : ℕ) [Fact (Nat.Prime p)] (D : ℤ)
     letI := padicOrderAlgebra p D
     (M : DiscriminantAlgebra ℚ_[p] D) ∈
       Submodule.span (DiscriminantAlgebra ℤ_[p] D) {y.val} := by
-  letI := padicOrderAlgebra p D
+  let := padicOrderAlgebra p D
   obtain ⟨r,hr⟩ := Submodule.mem_one.mp h
   apply Submodule.mem_span_singleton.mpr
   refine ⟨r,?_⟩
@@ -174,7 +174,7 @@ lemma natCast_mul_padic_unit_span_mem_one (p : ℕ) [Fact (Nat.Prime p)] (D : �
     letI := padicOrderAlgebra p D
     (M : DiscriminantAlgebra ℚ_[p] D)*z ∈
       (1 : Submodule (DiscriminantAlgebra ℤ_[p] D) (DiscriminantAlgebra ℚ_[p] D)) := by
-  letI := padicOrderAlgebra p D
+  let := padicOrderAlgebra p D
   obtain ⟨r,hr⟩ := Submodule.mem_span_singleton.mp hz
   rw [← hr,Algebra.smul_def]
   convert (1 : Submodule (DiscriminantAlgebra ℤ_[p] D)
@@ -207,7 +207,7 @@ theorem exists_order_simultaneous_padic_residues (D : ℤ) (S : Finset ℕ)
   let wi := Nat.chineseRemainderOfFinset ai (fun p => p^(e p)) S hnz hcop
   refine ⟨⟨(wr.val : ℤ),(wi.val : ℤ)⟩,?_⟩
   intro p hp
-  letI : Fact (Nat.Prime p) := ⟨hS p hp⟩
+  let : Fact (Nat.Prime p) := ⟨hS p hp⟩
   have hcoord (x : ℤ_[p]) (v : ℕ)
       (hv : v ≡ x.appr (e p) [MOD p^(e p)]) :
       (p : ℤ_[p])^(e p) ∣ x-(v : ℤ_[p]) := by
@@ -217,8 +217,8 @@ theorem exists_order_simultaneous_padic_residues (D : ℤ) (S : Finset ℕ)
     have ha := Ideal.mem_span_singleton.mp (PadicInt.appr_spec (e p) x)
     convert dvd_add ha hd' using 1
     ring
-  have hr := hcoord (z p).re wr.val (by simpa only [ar,dif_pos hp] using wr.property p hp)
-  have hi := hcoord (z p).im wi.val (by simpa only [ai,dif_pos hp] using wi.property p hp)
+  have hr := hcoord (z p).re wr.val (by simpa only [ar,dite_eq_left hp] using wr.property p hp)
+  have hi := hcoord (z p).im wi.val (by simpa only [ai,dite_eq_left hp] using wi.property p hp)
   obtain ⟨r,hr⟩ := hr
   obtain ⟨t,ht⟩ := hi
   apply Ideal.mem_span_singleton.mpr
@@ -258,7 +258,7 @@ noncomputable def binaryIdealPatchSubmodule (K : PositiveDefiniteIntegralLattice
       exact Submodule.add_mem _ (hx p) (hz p)
     smul_mem' := by
       intro r z hz p hp
-      letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+      let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
       rw [Algebra.smul_def,map_mul,K.binaryPadicFractionMap_compatible]
       exact (Submodule.span (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant)
         {(y p).val}).smul_mem
@@ -277,7 +277,7 @@ theorem natCast_mem_binaryIdealPatchSubmodule (K : PositiveDefiniteIntegralLatti
           (DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant))) :
     (M : FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)) ∈
       K.binaryIdealPatchSubmodule y := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   intro p hp
   rw [map_natCast]
   exact natCast_mem_padic_unit_span p _ (y p) M (h p)
@@ -297,7 +297,7 @@ theorem natCast_mul_binaryIdealPatchSubmodule_mem_one (K : PositiveDefiniteInteg
     letI := K.binaryDiscriminantOrder_isDomain
     (M : FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))*z ∈
       (1 : K.BinaryDiscriminantFractionalIdeals) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   apply (K.binaryFraction_mem_one_iff_padic _).mpr
   intro p hp
   rw [map_mul,map_natCast]
@@ -316,7 +316,7 @@ theorem binaryIdealPatchSubmodule_isFractional (K : PositiveDefiniteIntegralLatt
           (DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant))) :
     IsFractional (DiscriminantOrder K.binaryPrimitiveDiscriminant)⁰
       (K.binaryIdealPatchSubmodule y) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   refine ⟨(M : DiscriminantOrder K.binaryPrimitiveDiscriminant),?_,?_⟩
   · apply mem_nonZeroDivisors_iff_ne_zero.mpr
     exact_mod_cast (ne_of_gt hM)
@@ -358,7 +358,7 @@ theorem exists_binaryIdealPatch_pair (K : PositiveDefiniteIntegralLattice 2) (S 
           (1 : K.BinaryDiscriminantFractionalIdeals)) ∧
         ((M : FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))^2 ∈ J*Jprime) := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   let T := S.filter Nat.Prime
   have hT (p : ℕ) (hp : p ∈ T) : p.Prime := (Finset.mem_filter.mp hp).2
   have hyT (p : ℕ) [hp : Fact (Nat.Prime p)] (hpT : p ∉ T) : y p=1 := by
@@ -400,8 +400,8 @@ theorem binaryPadicIdealExtension_le_patch_span (K : PositiveDefiniteIntegralLat
     letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
     K.binaryPadicIdealExtension p J ≤
       Submodule.span (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant) {(y p).val} := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   apply Submodule.span_le.mpr
   rintro _ ⟨z,hz,rfl⟩
   change z ∈ (J : Submodule (DiscriminantOrder K.binaryPrimitiveDiscriminant)
@@ -422,10 +422,10 @@ theorem binaryIdealPatch_product_le_one (K : PositiveDefiniteIntegralLattice 2)
         K.binaryIdealPatchSubmodule (fun p _ => (y p)⁻¹)) :
     letI := K.binaryDiscriminantOrder_isDomain
     J*Jprime ≤ (1 : K.BinaryDiscriminantFractionalIdeals) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   apply (K.binaryFractionalIdeal_le_unit_iff_padic (J*Jprime) 1).mpr
   intro p hp
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   rw [map_mul,Units.val_one,map_one]
   calc
     K.binaryPadicIdealExtension p J*K.binaryPadicIdealExtension p Jprime ≤
@@ -451,8 +451,8 @@ theorem binaryPadicIdealExtension_patch_eq_one_of_natCast_mem
     letI := K.binaryDiscriminantOrder_isDomain
     letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
     K.binaryPadicIdealExtension p J=1 := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
+  let := K.binaryDiscriminantOrder_isDomain
+  let := padicOrderAlgebra p K.binaryPrimitiveDiscriminant
   have hu : IsUnit (M : DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant) := by
     have h := (isUnit_padic_intCast_of_not_dvd (M : ℤ) p (by exact_mod_cast hM)).map
       (algebraMap ℤ_[p] (DiscriminantAlgebra ℤ_[p] K.binaryPrimitiveDiscriminant))

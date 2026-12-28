@@ -70,8 +70,7 @@ theorem nonisotropicLastComplementCoordinateCliffordMap_eq_baseChange
     W.nonisotropicLastComplementCoordinateCliffordMap a ha A x =
       LinearMap.baseChange A
         (CliffordAlgebra.map (W.nonisotropicLastComplementRationalIsometry a ha)).toLinearMap x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul r c =>
     rw [LinearMap.baseChange_tmul, show r ⊗ₜ[ℚ] c = r • ((1 : A) ⊗ₜ[ℚ] c) by
       rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one], map_smul,
@@ -112,13 +111,13 @@ theorem forall_mapDomain_mem_iff {A : Type*} [CommRing A] (R : Subring A)
   constructor
   · intro h s
     have := h (f s)
-    rwa [Finsupp.mapDomain_apply hf] at this
+    rwa [Finsupp.mapDomain_apply_of_injective hf] at this
   · intro h t
     by_cases ht : t ∈ Set.range f
     · obtain ⟨s, rfl⟩ := ht
-      rw [Finsupp.mapDomain_apply hf]
+      rw [Finsupp.mapDomain_apply_of_injective hf]
       exact h s
-    · rw [Finsupp.mapDomain_notin_range _ _ ht]
+    · rw [Finsupp.mapDomain_of_notMem_range _ _ ht]
       exact R.zero_mem
 
 /-- A fixed-last block matrix has entries in a subring exactly when its lower block does. -/

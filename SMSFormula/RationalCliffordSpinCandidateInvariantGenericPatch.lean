@@ -39,12 +39,12 @@ theorem exists_negOneInvariant_awayMap_bijective_of_mem_minimalPrimes
         (Localization.awayMap
           (algebraMap V.specialOrthogonalCoordinateRing
             V.negOneInvariantSubalgebra) d) := by
-  letI : IsReduced V.specialOrthogonalCoordinateRing :=
+  let : IsReduced V.specialOrthogonalCoordinateRing :=
     V.specialOrthogonalCoordinateRing_isReduced
-  letI : Algebra.IsEpi V.specialOrthogonalCoordinateRing
+  let : Algebra.IsEpi V.specialOrthogonalCoordinateRing
       V.negOneInvariantSubalgebra :=
     V.specialOrthogonalToNegOneInvariant_isEpi
-  letI : Algebra.FiniteType V.specialOrthogonalCoordinateRing
+  let : Algebra.FiniteType V.specialOrthogonalCoordinateRing
       V.negOneInvariantSubalgebra :=
     V.negOneInvariantSubalgebra_finiteType
   apply Algebra.exists_awayMap_bijective_of_mem_minimalPrimes

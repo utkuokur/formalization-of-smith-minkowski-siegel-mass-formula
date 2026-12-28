@@ -147,7 +147,7 @@ theorem finiteLocalValueDensity_localRestriction_eq_mul (L : PositiveDefiniteInt
         L.rationalQuadraticSpaceMatrix.finiteLocalValueDensity
           rationalFiniteAdeleVectorIntegralIndicator
           (algebraMap ℚ RationalFiniteAdele ((M : ℤ) : ℚ)) := by
-  haveI : NeZero (localRestrictionLevel P e) :=
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hPF0 : (∏ p ∈ P, gF p) ≠ 0 := Finset.prod_ne_zero_iff.2 hgF0
   have hPFt : (∏ p ∈ P, gF p) ≠ ⊤ := ENNReal.prod_ne_top hgFt

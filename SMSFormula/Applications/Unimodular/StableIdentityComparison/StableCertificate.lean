@@ -18,7 +18,6 @@ open Matrix PositiveDefiniteIntegralLattice UnimodularMass
 
 namespace StableIdentityComparisonStableCertificate
 
-set_option maxHeartbeats 4000000
 
 /-- A pointed stable-coordinate certificate for `typeIISeed k`.
 

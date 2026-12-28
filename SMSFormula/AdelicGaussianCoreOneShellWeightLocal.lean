@@ -45,7 +45,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 8000000 in
 /-- The one-shell identity as a product of local terms. -/
 theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -153,9 +152,9 @@ theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core
           {w | ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v).1]) w ≠ 0} ⊆ ⋃ i, ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v).1]).padicSquareBranchAtlasRegion (primesEquiv v).1 point₁ hpoint₁ i →
           D v = (‖P.lowerSpace.lastOrbitGaugeRatio (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[(primesEquiv v).1]‖₊ : ℝ≥0∞) * ((Measure.addHaar : Measure ℚ_[(primesEquiv v).1]) (Metric.closedBall 0 1) * ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v).1]).padicSquareBranchAtlasGlue (primesEquiv v).1 point₁ hpoint₁ (fun _ ↦ Measure.addHaar) Measure.addHaar (Padic.unitHaar (primesEquiv v).1 (Fin ((s + 2) + 1))) (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) (Subtype.val ⁻¹' ((P.blockToAmbientPadicContinuousLinearEquiv hx (primesEquiv v).1) ⁻¹' Metric.closedBall 0 1)))) ∧
       let a := algebraMap ℚ RationalAdele (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x)
-      let σ := gaussianFiberMeasure L hn hb a
-      let Mn := nativeShellMeasureOnValueFiber L P hx
-      let U := (fun g ↦ g • x₀) ''
+      let _σ := gaussianFiberMeasure L hn hb a
+      let _Mn := nativeShellMeasureOnValueFiber L P hx
+      let _U := (fun g ↦ g • x₀) ''
         (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)
       L.probabilityNormalizedFullAdelicCliffordGeneralSpinRepresentedNormTheta
           (by omega : 1 ≤ s + 1) instA hPA0 hA an (fun y ↦ ENNReal.ofReal (ψ.val y)) f *
@@ -169,7 +168,7 @@ theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core
             (Rat.HeightOneSpectrum.primesEquiv v) *
           (if v ∈ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx then D v
             else P.lowerSpace.cliffordGeneralSpinHorizontalBaselineScale v)) := by
-  haveI : NeZero (s + 2) := ⟨by omega⟩
+  have : NeZero (s + 2) := ⟨by omega⟩
   have hTsupp : P.IsHorizontalIntegralTailPresentationSupport hx T :=
     RationalQuadraticSpaceMatrix.AnisotropicComplementPresentation.IsHorizontalIntegralTailPresentationSupport.mono
       P hx hSp hST
@@ -211,7 +210,7 @@ theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core
   have hemb : ∀ f : {p : ℕ // Nat.Prime p} → ℝ≥0∞,
       ∏ q ∈ (T.map Rat.HeightOneSpectrum.primesEquiv.toEmbedding : Finset {p : ℕ // Nat.Prime p}), f q =
         ∏ v ∈ T, f (Rat.HeightOneSpectrum.primesEquiv v) := fun f ↦ by
-    rw [Finset.prod_map]; rfl
+    exact (Finset.prod_map _ _ _).trans rfl
   simp only [hemb,
     ← RationalQuadraticSpaceMatrix.heightOnePadicSpecialOrthogonalIntegralVolume_eq_latticeAtPrime,
     Finset.prod_coe_sort, hβW] at h4
@@ -232,9 +231,9 @@ theorem exists_representedNormTheta_mul_prod_localDenominator_eq_core
       ENNReal.coe_ne_top⟩)
     (fun v _ ↦ ⟨?_, ?_⟩) (fun v _ ↦ ENNReal.ofReal_ne_top)
     (fun v hv ↦ ⟨(h3 v hv).1, (h3 v hv).2.1⟩) h4
-  · haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
+  · have : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
       ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
-    simp only [Rat.padicNormENNRealAtPrime, ne_eq, ENNReal.coe_eq_zero, nnnorm_eq_zero,
+    simp only [Rat.padicNormENNRealAtPrime, ne_eq, ENNReal.coe_eq_zero, nnNorm_eq_zero,
       map_eq_zero]
     exact P.rationalShellFactor_ne_zero hx
   · simp only [Rat.padicNormENNRealAtPrime]

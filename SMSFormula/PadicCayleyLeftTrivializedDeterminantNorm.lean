@@ -8,6 +8,8 @@ product of the scalar tangent norm and the inverse denominator-determinant
 norm power.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology

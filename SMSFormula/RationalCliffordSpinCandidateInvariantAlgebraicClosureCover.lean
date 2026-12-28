@@ -15,8 +15,6 @@ noncomputable section
 
 open TensorProduct
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 400000
 
 namespace RationalQuadraticSpaceMatrix
 
@@ -42,15 +40,14 @@ local instance coverSourceTensorCommSemiring : CommSemiring (V.A ⊗[ℚ] Qbar) 
 local instance coverInvariantTensorCommSemiring : CommSemiring (V.C ⊗[ℚ] Qbar) :=
   (coverInvariantTensorCommRing V).toCommSemiring
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The invariant quotient comparison becomes bijective after scalar
 extension from `Q` to its algebraic closure. -/
 theorem specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom_bijective :
     Function.Bijective
       V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom := by
-  letI : Nontrivial V.A :=
+  let : Nontrivial V.A :=
     V.specialOrthogonalCoordinateCounit.toRingHom.domain_nontrivial
-  letI : Algebra.FiniteType Qbar (V.A ⊗[ℚ] Qbar) :=
+  let : Algebra.FiniteType Qbar (V.A ⊗[ℚ] Qbar) :=
     Algebra.FiniteType.of_surjective
       (Algebra.TensorProduct.commRight ℚ Qbar V.A).toAlgHom
       (Algebra.TensorProduct.commRight ℚ Qbar V.A).surjective

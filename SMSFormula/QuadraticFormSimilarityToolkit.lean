@@ -25,9 +25,11 @@ namespace QuadraticMap.IsometryEquiv
 variable {K M₁ M₂ : Type*} [Field K] [CharZero K] [AddCommGroup M₁] [Module K M₁]
   [AddCommGroup M₂] [Module K M₂] {Q₁ : QuadraticForm K M₁} {Q₂ : QuadraticForm K M₂}
 
+omit [CharZero K] in
 theorem apply_symm_apply' (e : Q₁.IsometryEquiv Q₂) (z : M₂) : e (e.symm z) = z :=
   e.toLinearEquiv.apply_symm_apply z
 
+omit [CharZero K] in
 theorem symm_apply_apply' (e : Q₁.IsometryEquiv Q₂) (z : M₁) : e.symm (e z) = z :=
   e.toLinearEquiv.symm_apply_apply z
 
@@ -40,11 +42,9 @@ theorem associated_map (e : Q₁.IsometryEquiv Q₂) (x y : M₁) :
 def orthogonalRestrictionMap (e : Q₁.IsometryEquiv Q₂) (x : M₁) :
     (Q₁.orthogonalRestriction x).IsometryEquiv (Q₂.orthogonalRestriction (e x)) where
   toFun y := ⟨e (y : M₁), Q₂.mem_anisotropicOrthogonal_iff.2 (by
-    change Q₂.associated (e x) (e (y : M₁)) = 0
     rw [e.associated_map]
     exact Q₁.mem_anisotropicOrthogonal_iff.1 y.2)⟩
   invFun y := ⟨e.symm (y : M₂), Q₁.mem_anisotropicOrthogonal_iff.2 (by
-    change Q₁.associated x (e.symm (y : M₂)) = 0
     rw [← e.associated_map, e.apply_symm_apply']
     exact Q₂.mem_anisotropicOrthogonal_iff.1 y.2)⟩
   left_inv y := Subtype.ext (e.symm_apply_apply' (y : M₁))

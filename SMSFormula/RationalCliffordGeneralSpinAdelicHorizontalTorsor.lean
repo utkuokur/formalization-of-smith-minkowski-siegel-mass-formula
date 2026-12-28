@@ -18,7 +18,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 300000
 
 /-- The central scalar inclusion in intrinsic general Spin is injective. -/
 theorem CliffordGeneralSpinIntrinsicPoint.scalarGroupHom_injective
@@ -31,10 +30,7 @@ theorem CliffordGeneralSpinIntrinsicPoint.scalarGroupHom_injective
   have h := congrArg
     (fun x : V.CliffordGeneralSpinIntrinsicPoint A =>
       (x.cliffordUnit : V.cliffordCoordinateBaseChangeAlgebra A)) hab
-  simpa only [CliffordGeneralSpinIntrinsicPoint.scalarGroupHom,
-    CliffordGeneralSpinIntrinsicPoint.scalarMonoidHom,
-    CliffordGeneralSpinIntrinsicPoint.ofScalar,
-    CliffordGeneralSpinIntrinsicPoint.coe_scalarCliffordUnit] using h
+  exact h
 
 /-- Equality in the rational adelic general-Spin left quotient is detected
 by the relative element lying in the rational diagonal subgroup. -/

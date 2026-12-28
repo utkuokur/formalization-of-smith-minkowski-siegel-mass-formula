@@ -93,7 +93,7 @@ theorem finiteAdelicCliffordGeneralSpinHeightOneComponentsHom_injective :
   apply CliffordGeneralSpinIntrinsicPoint.ext_cliffordUnit V RationalFiniteAdele
   apply Units.ext
   apply (V.cliffordCoordinateBaseChangeBasis RationalFiniteAdele).repr.injective
-  ext s v
+  ext s v : 2
   let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
   apply e.injective
   have hv := congrFun hxy v

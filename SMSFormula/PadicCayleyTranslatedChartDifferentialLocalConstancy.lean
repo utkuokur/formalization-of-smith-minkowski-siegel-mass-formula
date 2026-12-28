@@ -14,6 +14,8 @@ This module works directly on the exact source subtype.  It does not select
 coordinate balls.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
@@ -74,7 +76,7 @@ theorem
         ‖(2 : ℚ_[p])‖₊⁻¹ ^
             Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F) *
           r ^ (n - 1))
-  simpa only [skewAdjointPadicCayleyCoordinateJacobianDensity] using hformula
+  exact hformula
 
 /-- The correctly oriented `NNReal` Cayley source differential density is
 locally constant. -/
@@ -86,7 +88,7 @@ theorem
   have h :=
     (isLocallyConstant_skewAdjointPadicCayleyCoordinateJacobianDensity_source
       p n F).comp (fun r : NNReal => r⁻¹)
-  simpa only [skewAdjointPadicCayleySourceDifferentialDensityNNReal] using h
+  exact h
 
 /-- The correctly oriented `ENNReal` Cayley source differential density is
 locally constant. -/

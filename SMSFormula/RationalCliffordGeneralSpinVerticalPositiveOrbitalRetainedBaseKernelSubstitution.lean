@@ -22,8 +22,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedBaseKernelSubstitutionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -209,7 +207,7 @@ theorem lintegral_positiveSpinOrbitalKernelRestrictIdentityChart_retainedBasePoi
         (RationalQuadraticSpaceMatrix.rationalIdeleDifferentialFullSquareChartToAmbient B root)
     have hleft : Measurable (fun w : V.FullAdelicCliffordGeneralSpinGroup => c * w) :=
       (continuous_const.mul continuous_id).measurable
-    simpa only [Prod.fst, Prod.snd] using
+    exact
       hleft.comp
         (V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.symm.continuous.measurable.comp
           (L.measurable_retainedRealFiniteSpinSourceOrbit S x))

@@ -48,7 +48,7 @@ local instance rationalIdeleClassDifferentialComparisonAction :
 
 local instance rationalIdeleClassDifferentialComparisonDiagonalAction :
     MulAction rationalIdeleDiagonalSubgroup RationalAdeleˣ :=
-  Subgroup.instMulAction
+  inferInstance
 
 local instance rationalIdeleClassDifferentialComparisonDiagonalCountable :
     Countable rationalIdeleDiagonalSubgroup :=
@@ -148,8 +148,8 @@ noncomputable instance rationalIdeleClassDifferentialWeilQuotientMeasure_sigmaFi
     measurableSet_rationalIdeleMeasurableFundamentalDomain
   have hmapCoe : Measure.map ((↑) : F → RationalAdeleˣ) μF = μ.restrict F := by
     exact map_comap_subtype_coe hF μ
-  letI : SigmaFinite (μ.restrict F) := by infer_instance
-  letI : SigmaFinite μF := by
+  let : SigmaFinite (μ.restrict F) := by infer_instance
+  let : SigmaFinite μF := by
     apply SigmaFinite.of_map μF measurable_subtype_coe.aemeasurable
     rw [hmapCoe]
     infer_instance
@@ -168,7 +168,7 @@ nonzero mass. -/
 theorem rationalIdeleDifferentialHaarMeasure_fundamentalDomain_ne_zero :
     rationalIdeleDifferentialHaarMeasure
         rationalIdeleMeasurableFundamentalDomain ≠ 0 := by
-  letI : Measure.IsHaarMeasure rationalIdeleDifferentialHaarMeasure :=
+  let : Measure.IsHaarMeasure rationalIdeleDifferentialHaarMeasure :=
     rationalIdeleDifferentialHaarMeasure_isHaarMeasure
   have hμ : rationalIdeleDifferentialHaarMeasure ≠ 0 := by
     intro hzero
@@ -231,7 +231,7 @@ theorem rationalIdeleClassDifferentialWeilQuotientMeasure_preimage_smul
       q ⁻¹' ((fun c : RationalIdeleClassGroup ↦ g • c) ⁻¹' A) =
         (g * ·) ⁻¹' (q ⁻¹' A) := by
     ext x
-    simp [q, rationalIdeleClassQuotientMap, QuotientGroup.mk']
+    simp [q, rationalIdeleClassQuotientMap]
   rw [hpre]
   have hinter :
       rationalIdeleDifferentialHaarMeasure
@@ -283,7 +283,7 @@ noncomputable instance rationalIdeleClassDifferentialWeilQuotientMeasure_isHaarM
     by_contra hK_top
     have hexists : ∃ m : ℕ, μ (spanningSets μ m) ≠ 0 := by
       by_contra h
-      push_neg at h
+      push Not at h
       apply hμ
       apply Measure.measure_univ_eq_zero.mp
       rw [← iUnion_spanningSets μ]
@@ -293,7 +293,7 @@ noncomputable instance rationalIdeleClassDifferentialWeilQuotientMeasure_isHaarM
       (fun ν : Measure RationalIdeleClassGroup ↦ ν (spanningSets μ m)) heq
     change μ (spanningSets μ m) =
       (μ K • Measure.haarMeasure K) (spanningSets μ m) at hmeasure
-    rw [Measure.smul_apply, hK_top] at hmeasure
+    rw [smul_apply, hK_top] at hmeasure
     have hhaar_ne :
         Measure.haarMeasure K (spanningSets μ m) ≠ 0 := by
       intro hhaar

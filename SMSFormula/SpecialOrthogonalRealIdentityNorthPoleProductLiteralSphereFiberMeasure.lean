@@ -114,7 +114,9 @@ theorem
           (identitySpecialOrthogonalNorthPoleProductRestrictedLiteralLowerDifferentialNormalizedSphereHemisphereMeasure
             n) := by
   -- `2 • map G ν = map G (2 • ν) = map G (map P μ) = map (G ∘ P) μ = map F μ`.
-  rw [← Measure.map_smul,
+  rw [← Measure.map_smul _
+      (measurable_identitySpecialOrthogonalNorthPoleProductMeasurableMappedSphereFiberParametrization
+        n).aemeasurable,
     ← map_identitySpecialOrthogonalNorthPoleProductRestrictedLiteralLowerDifferentialNormalizedHemisphereMeasure_to_restrictedSphere,
     Measure.map_map
       (measurable_identitySpecialOrthogonalNorthPoleProductMeasurableMappedSphereFiberParametrization n)

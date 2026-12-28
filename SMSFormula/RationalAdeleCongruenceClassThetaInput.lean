@@ -43,7 +43,7 @@ theorem injective_integerCongruenceShift {N : ℕ} (hN : N ≠ 0) (m' : Fin n �
 
 theorem integerCongruenceIndicator_shift {N : ℕ} (m' k : Fin n → ℤ) :
     integerCongruenceIndicator n N m' (integerCongruenceShift N m' k) = 1 := by
-  rw [integerCongruenceIndicator, if_pos]
+  rw [integerCongruenceIndicator, ite_eq_left]
   intro i
   exact ⟨k i, by simp [integerCongruenceShift]⟩
 
@@ -63,7 +63,7 @@ theorem support_integerCongruenceIndicator_subset {N : ℕ} (m' : Fin n → ℤ)
     show m' i + (N : ℤ) * (hdvd i).choose = m i
     omega
   show G m * integerCongruenceIndicator n N m' m = 0
-  rw [integerCongruenceIndicator, if_neg hdvd, mul_zero]
+  rw [integerCongruenceIndicator, ite_eq_right hdvd, mul_zero]
 
 /-- The congruence-class sum is the literal shifted lattice sum. -/
 theorem tsum_integerCongruenceIndicator {N : ℕ} (hN : N ≠ 0) (m' : Fin n → ℤ)

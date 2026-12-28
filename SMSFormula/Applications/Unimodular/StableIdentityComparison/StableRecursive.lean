@@ -16,7 +16,6 @@ open Matrix PositiveDefiniteIntegralLattice UnimodularMass
 
 namespace StableIdentityComparisonStableRecursive
 
-set_option maxHeartbeats 5000000
 
 /-- Rank-nine stable matrix reduced modulo four. -/
 def stableNineModFour : Matrix (Fin 9) (Fin 9) (ZMod 4) :=
@@ -37,6 +36,16 @@ def stableNineInverseEntry (i j : ℕ) : ZMod 4 :=
   if hi : i < 9 then
     if hj : j < 9 then stableNineInverseModFour ⟨i, hi⟩ ⟨j, hj⟩ else 0
   else 0
+
+private theorem stableNineEntry_fin (r s : Fin 9) :
+    stableNineEntry r.val s.val = stableNineModFour r s := by
+  unfold stableNineEntry
+  rw [dite_eq_left r.is_lt, dite_eq_left s.is_lt]
+
+private theorem stableNineInverseEntry_fin (r s : Fin 9) :
+    stableNineInverseEntry r.val s.val = stableNineInverseModFour r s := by
+  unfold stableNineInverseEntry
+  rw [dite_eq_left r.is_lt, dite_eq_left s.is_lt]
 
 /-- The first column of the rank-nine stable matrix is the norm-one line. -/
 theorem stableNineEntry_col_zero (r : Fin 9) :
@@ -59,8 +68,15 @@ theorem stableNine_tail_right_inverse (r s : Fin 9) :
     (congr_fun StableIdentityComparisonCertificate.stableNine_right_inverse_four r) s
   rw [Matrix.mul_apply] at h
   rw [Fin.sum_univ_succ] at h
-  simpa [stableNineModFour, stableNineInverseModFour, stableNineEntry,
-    stableNineInverseEntry] using h
+  have e0 : stableNineEntry r.val 0 = stableNineModFour r 0 := stableNineEntry_fin r 0
+  have e1 : stableNineInverseEntry 0 s.val = stableNineInverseModFour 0 s :=
+    stableNineInverseEntry_fin 0 s
+  have ea : ∀ a : Fin 8, stableNineEntry r.val (a.val + 1) *
+      stableNineInverseEntry (a.val + 1) s.val =
+        stableNineModFour r a.succ * stableNineInverseModFour a.succ s := fun a =>
+    congrArg₂ (· * ·) (stableNineEntry_fin r a.succ) (stableNineInverseEntry_fin a.succ s)
+  rw [e0, e1, Finset.sum_congr rfl fun a _ => ea a]
+  exact h
 
 /-- A normalized tail form of the checked rank-nine right-inverse identity. -/
 theorem stableNine_tail_right_inverse_one_add (r s : Fin 9) :
@@ -80,8 +96,15 @@ theorem stableNine_tail_left_inverse (r s : Fin 9) :
     (congr_fun StableIdentityComparisonCertificate.stableNine_left_inverse_four r) s
   rw [Matrix.mul_apply] at h
   rw [Fin.sum_univ_succ] at h
-  simpa [stableNineModFour, stableNineInverseModFour, stableNineEntry,
-    stableNineInverseEntry] using h
+  have e0 : stableNineInverseEntry r.val 0 = stableNineInverseModFour r 0 :=
+    stableNineInverseEntry_fin r 0
+  have e1 : stableNineEntry 0 s.val = stableNineModFour 0 s := stableNineEntry_fin 0 s
+  have ea : ∀ a : Fin 8, stableNineInverseEntry r.val (a.val + 1) *
+      stableNineEntry (a.val + 1) s.val =
+        stableNineInverseModFour r a.succ * stableNineModFour a.succ s := fun a =>
+    congrArg₂ (· * ·) (stableNineInverseEntry_fin r a.succ) (stableNineEntry_fin a.succ s)
+  rw [e0, e1, Finset.sum_congr rfl fun a _ => ea a]
+  exact h
 
 /-- The zeroth row of the rank-nine left-inverse identity as a column-sum identity for the forward matrix. -/
 theorem stableNine_tail_left_inverse_row_zero (s : Fin 9) :
@@ -255,7 +278,7 @@ theorem one_newBlock_newBlock (k : ℕ) (a b : Fin 8) :
 /-- The forward recursive matrix restricts to the previous rank on old rows and columns. -/
 theorem stableRecursive_old_old (k : ℕ) (i j : Fin (8 * k + 1)) :
     stableRecursive (k + 1) (oldCoord k i) (oldCoord k j) = stableRecursive k i j := by
-  simp [stableRecursive, stableRecursiveEntry, oldCoord]
+  rfl
 
 /-- The old line row sees the new block through the rank-nine line row. -/
 theorem stableRecursive_line_newBlock (k : ℕ) (a : Fin 8) :
@@ -390,10 +413,11 @@ theorem seedNormModEight_succ_split (k : ℕ)
     oldTailPart newTailPart StableIdentityComparisonCertificate.e8Norm
   simp only [typeIISeed, e8Lattice, blockSumLattice_pairingMatrix, reindexLattice_pairingMatrix,
     Matrix.reindex_apply, finCongr_symm]
-  simpa [Matrix.mulVec, dotProduct] using
-    (blockSumMatrix_quadratic_split_zmodEight
-      (m := 8 * k) (n := 8) (typeIISeed k).pairingMatrix e8CartanMatrix
-      (fun i : Fin (8 * k + 8) => zmodFourLiftToZModEight (v (finCongr (by omega) i))))
+  have h := blockSumMatrix_quadratic_split_zmodEight
+    (m := 8 * k) (n := 8) (typeIISeed k).pairingMatrix e8CartanMatrix
+    (fun i : Fin (8 * k + 8) => zmodFourLiftToZModEight (v (finCongr (by omega) i)))
+  simp [Matrix.mulVec, dotProduct] at h ⊢
+  exact h
 
 /-- The diagonal modulo-eight quadratic form splits over old coordinates and the new E8 block. -/
 theorem identityQuadraticModEight_old_newBlock (k : ℕ)
@@ -466,7 +490,8 @@ theorem stableRecursive_quadratic_identity_succ_step (k : ℕ)
         zmodFourLiftToZModEight (x 0) ^ 2 +
           StableIdentityComparisonSeedNormAdapter.seedNormModEight k
             (oldTailPart k (fun i : Fin (8 * (k + 1)) => x i.succ)) := by
-    simpa [oldPart, oldTailPart, oldCoord, add_comm, add_left_comm, add_assoc] using hOldRaw
+    simp [oldPart, oldCoord, add_comm] at hOldRaw ⊢
+    exact hOldRaw
   unfold StableIdentityComparisonCertificate.onePlusE8NormModEight
   unfold StableIdentityFixedLine.lineNorm
   rw [seedNormModEight_succ_split]
@@ -479,7 +504,7 @@ theorem stableRecursive_quadratic_identity_succ_step (k : ℕ)
 theorem stableRecursiveInverse_old_old (k : ℕ) (i j : Fin (8 * k + 1)) :
     stableRecursiveInverse (k + 1) (oldCoord k i) (oldCoord k j) =
       stableRecursiveInverse k i j := by
-  simp [stableRecursiveInverse, stableRecursiveInverseEntry, oldCoord]
+  rfl
 
 /-- Old inverse rows see the new block as their old line column. -/
 theorem stableRecursiveInverse_old_newBlock (k : ℕ) (i : Fin (8 * k + 1)) (a : Fin 8) :

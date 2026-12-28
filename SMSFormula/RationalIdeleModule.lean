@@ -28,7 +28,7 @@ theorem rationalIdeleModuleNNReal_mul (a b : RationalAdeleˣ) :
     rationalIdeleModuleNNReal (a * b) =
       rationalIdeleModuleNNReal a * rationalIdeleModuleNNReal b := by
   simp only [rationalIdeleModuleNNReal, map_mul, Prod.fst_mul, Prod.snd_mul,
-    Units.val_mul, nnnorm_mul, finiteIdeleModuleNNReal_mul]
+    Units.val_mul, nnNorm_mul, finiteIdeleModuleNNReal_mul]
   ac_rfl
 
 theorem rationalIdeleModuleNNReal_one : rationalIdeleModuleNNReal 1 = 1 := by
@@ -37,7 +37,7 @@ theorem rationalIdeleModuleNNReal_one : rationalIdeleModuleNNReal 1 = 1 := by
 theorem rationalIdeleModuleNNReal_ne_zero (a : RationalAdeleˣ) :
     rationalIdeleModuleNNReal a ≠ 0 := by
   rw [rationalIdeleModuleNNReal]
-  exact mul_ne_zero (ne_of_gt (nnnorm_pos.mpr (Units.ne_zero _)))
+  exact mul_ne_zero (ne_of_gt (nnNorm_pos.mpr (Units.ne_zero _)))
     (finiteIdeleModuleNNReal_ne_zero _)
 
 /-- The rational idele module as a multiplicative homomorphism to positive

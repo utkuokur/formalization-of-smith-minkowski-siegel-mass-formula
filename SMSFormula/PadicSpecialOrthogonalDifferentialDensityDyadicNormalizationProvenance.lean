@@ -14,6 +14,8 @@ by the Cayley tangent norm and the selected Schulze--Pillot normalization.
 No dyadic gauge value or corrected normalization is asserted here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -73,7 +75,7 @@ theorem
             (skewAdjointMatricesLieSubalgebra
               L.rationalFormMatrix)))⁻¹ := by
   simpa only [
-    localPadicSpecialOrthogonalDifferentialDyadicPrime,
+    localPadicSpecialOrthogonalDifferentialDyadicPrime, Nat.cast_ofNat,
     L.localDensityDenominatorExponent_eq_mul_finrank_skewAdjoint_rationalFormMatrix] using
     L.localPadicSpecialOrthogonalDifferentialExplicitTwoGramGaugeFactorAtPrime_mul_selectedCoordinateNormalizationENNReal
       localPadicSpecialOrthogonalDifferentialDyadicPrime

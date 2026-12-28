@@ -21,8 +21,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance finiteAdelicGeneralSpinRestrictedFamilyPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -126,7 +124,7 @@ def finiteAdelicCliffordGeneralSpinRestrictedFamilySimilitudeUnit
     V.finiteAdelicCliffordGeneralSpinRestrictedFamilySimilitude g,
     V.finiteAdelicCliffordGeneralSpinRestrictedFamilyInverseSimilitude g,
     ?_, ?_⟩
-  · ext v
+  · ext v : 1
     apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
     calc
       (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v)
@@ -148,7 +146,7 @@ def finiteAdelicCliffordGeneralSpinRestrictedFamilySimilitudeUnit
         (map_one _).symm
       _ = (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v)
           ((1 : RationalFiniteAdele) v) := rfl
-  · ext v
+  · ext v : 1
     apply (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v).injective
     calc
       (Rat.HeightOneSpectrum.adicCompletion.padicEquiv v)
@@ -278,7 +276,7 @@ theorem cliffordCoordinateBaseChange_eq_of_heightOne_maps_eq
           (finiteAdelicCliffordGeneralSpinHeightOneAlgHom v) y) :
     x = y := by
   apply (V.cliffordCoordinateBaseChangeBasis RationalFiniteAdele).repr.injective
-  ext s v
+  ext s v : 2
   let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v
   apply e.injective
   have hs := congrArg (fun z =>

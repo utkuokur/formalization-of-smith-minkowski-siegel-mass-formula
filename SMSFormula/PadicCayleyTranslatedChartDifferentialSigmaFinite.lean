@@ -25,7 +25,7 @@ open scoped Matrix Matrix.Norms.Operator Topology NNReal ENNReal
 
 namespace PositiveDefiniteIntegralLattice
 
-open Matrix
+open _root_.PositiveDefiniteIntegralLattice.Matrix
 
 variable (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ)
 
@@ -66,11 +66,11 @@ theorem padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite
     (hF : F.det ≠ 0) :
     SigmaFinite
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) := by
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (specialFormPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℚ_[p]))) :=
     padicCayleySpecialOrthogonalGroup_secondCountable F p
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (padicCayleySpecialOrthogonalDifferentialMeasure p n F hF) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isLocallyFinite
       p n F hFsymm hF

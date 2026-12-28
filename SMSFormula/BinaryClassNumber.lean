@@ -24,7 +24,7 @@ theorem fixed_rank_pairingDeterminant_proper_isometry_classes_finite
   let S : Set (Set (PositiveDefiniteIntegralLattice n)) :=
     {C | ∃ L : PositiveDefiniteIntegralLattice n, L.pairingDeterminant=d ∧ C=L.globalIsometryClass}
   have hS : S.Finite := fixed_rank_pairingDeterminant_isometry_classes_finite d
-  letI : Fintype S := hS.fintype
+  let : Fintype S := hS.fintype
   let rep (C : S) : PositiveDefiniteIntegralLattice n := Classical.choose C.prop
   have hrep (C : S) : (rep C).pairingDeterminant=d ∧ C.val=(rep C).globalIsometryClass :=
     Classical.choose_spec C.prop
@@ -57,7 +57,7 @@ theorem binaryIdealClassLattice_properGlobalIsometryClass_injective
     letI := K.binaryDiscriminantOrder_isDomain
     Function.Injective (fun xi : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) =>
       (K.binaryIdealClassLattice xi).properGlobalIsometryClass) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   intro xi eta h
   have hproper := isProperGlobalIsometry_of_properGlobalIsometryClass_eq h
   have hg : (K.binaryIdealClassLattice xi).binaryContent=
@@ -74,12 +74,12 @@ finite, including nonmaximal orders. No Dedekind or analytic premise is used. -/
 theorem finite_binaryClassGroup (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Finite (ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   let S : Set (Set (PositiveDefiniteIntegralLattice 2)) :=
     {C | ∃ L : PositiveDefiniteIntegralLattice 2, L.pairingDeterminant=K.pairingDeterminant ∧
       C=L.properGlobalIsometryClass}
   have hS : S.Finite := fixed_rank_pairingDeterminant_proper_isometry_classes_finite _
-  letI : Fintype S := hS.fintype
+  let : Fintype S := hS.fintype
   let f : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) → S := fun xi =>
     ⟨(K.binaryIdealClassLattice xi).properGlobalIsometryClass,
       ⟨K.binaryIdealClassLattice xi,
@@ -93,8 +93,8 @@ theorem finite_binaryClassGroup (K : PositiveDefiniteIntegralLattice 2) :
 theorem binaryClassGroup_card_pos (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     0<Nat.card (ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.finite_binaryClassGroup
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.finite_binaryClassGroup
   exact Nat.card_pos
 
 /-- The actual finite square-class quotient classifies the original genus
@@ -107,7 +107,7 @@ theorem binaryClassSquareQuotient_eq_iff_isSameGenus (K L : PositiveDefiniteInte
       ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range
     QuotientGroup.mk' H (L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD)=
       QuotientGroup.mk' H (K.binaryIdealClassAt K.binaryPrimitiveDiscriminant rfl) ↔ K.IsSameGenus L := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   simp only [QuotientGroup.mk'_apply]
   rw [QuotientGroup.eq_iff_div_mem,div_eq_mul_inv,← K.binaryIdealLocalNormKernel_eq_squares]
   exact (K.isSameGenus_iff_binaryIdealLocalNormKernel_mem L hg hD).symm
@@ -125,7 +125,7 @@ theorem exists_lattice_of_binaryClassSquareQuotient (K : PositiveDefiniteIntegra
         QuotientGroup.mk' (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
           ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range
           (L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD)=q := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨xi,hxi⟩ := QuotientGroup.mk'_surjective
     (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
       ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range q
@@ -139,8 +139,8 @@ theorem finite_binaryClassSquareQuotient (K : PositiveDefiniteIntegralLattice 2)
     Finite (ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) ⧸
       (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.finite_binaryClassGroup
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.finite_binaryClassGroup
   infer_instance
 
 /-- The actual square-class quotient has a positive cardinality. -/
@@ -149,8 +149,8 @@ theorem binaryClassSquareQuotient_card_pos (K : PositiveDefiniteIntegralLattice 
     0<Nat.card (ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) ⧸
       (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range) := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.finite_binaryClassSquareQuotient
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.finite_binaryClassSquareQuotient
   exact Nat.card_pos
 
 /-- The class number is the actual genus-quotient count times the original
@@ -162,7 +162,7 @@ theorem binaryClassGroup_card_eq_genusQuotient_mul_properGenus (K : PositiveDefi
         (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
           ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range)*
         Fintype.card K.properGenus := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [← K.card_binaryIdealClassSquares]
   exact Subgroup.card_eq_card_quotient_mul_card_subgroup _
 
@@ -178,7 +178,7 @@ theorem ordinaryGenusMass_eq_classNumber_div_two_normOneUnits_genusQuotient
           (Nat.card (ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) ⧸
             (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
               ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range) : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   have hq : (Nat.card (ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) ⧸
       (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range) : ℚ) ≠ 0 := by
@@ -200,8 +200,8 @@ theorem binaryClassSquareQuotient_card_eq_twoTorsion (K : PositiveDefiniteIntegr
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range)=
       Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.finite_binaryClassGroup
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.finite_binaryClassGroup
   let G := ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)
   let f : G →* G := powMonoidHom 2
   have he : Nat.card (G ⧸ f.ker)=Nat.card f.range :=
@@ -226,7 +226,7 @@ theorem ordinaryGenusMass_eq_classNumber_div_two_normOneUnits_twoTorsion
         (2*(Nat.card (DiscriminantNormOneUnits K.binaryPrimitiveDiscriminant) : ℚ)*
           (Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
             ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.ordinaryGenusMass_eq_classNumber_div_two_normOneUnits_genusQuotient,
     K.binaryClassSquareQuotient_card_eq_twoTorsion]
 

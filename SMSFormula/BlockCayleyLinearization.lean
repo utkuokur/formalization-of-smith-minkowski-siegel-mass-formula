@@ -14,6 +14,8 @@ coordinates (strict-upper entries of `D · L`) are explicit matrices of determin
 `8 (f₀f₁f₂)²` and `−8 (f₀f₁f₂)⁵`.  Pure algebra over a field; nothing is chosen.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -128,7 +130,6 @@ theorem blockCayleyX_eq_linearMap (w : (Fin 3 → K) × (Fin 3 → K)) :
   simp only [blockCayleyX, BlockConjugationCoordinates.blockCayleyInverse, blockCayleyRescale,
     blockAdLeft_smul K h0 h1 h2, blockAdRight_smul K h0 h1 h2, smul_add, smul_smul]
 
-include hδ in
 theorem ternaryCayleyLinearMap_eq (u : Fin 3 → K) :
     ternaryCayleyLinearMap f K u = upperLeftBlock (blockCayleyLinearMap f K (u, u)) := by
   ext i j
@@ -139,19 +140,19 @@ include hδ in
 /-- The ternary Cayley coordinate is linear in the rescaled parameter. -/
 theorem ternaryCayleyX_eq_linearMap (u : Fin 3 → K) :
     ternaryCayleyX f K u = ternaryCayleyLinearMap f K (ternaryCayleyRescale f K u) := by
-  rw [ternaryCayleyLinearMap_eq hδ K, ← blockCayleyRescale_diag, ← blockCayleyX_eq_linearMap hδ K]
+  rw [ternaryCayleyLinearMap_eq K, ← blockCayleyRescale_diag, ← blockCayleyX_eq_linearMap hδ K]
 
 /-! ### Skewness -/
 
 theorem blockCayleyLinearMap_mem (w : (Fin 3 → K) × (Fin 3 → K)) :
     blockCayleyLinearMap f K w ∈
       skewAdjointMatricesLieSubalgebra ((diagonal (diagonalBlockWeights f)).map (algebraMap ℚ K)) := by
-  haveI := algebraRat.charZero K
+  have := algebraRat.charZero K
   rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule, Matrix.IsSkewAdjoint,
     Matrix.IsAdjointPair, diagonal_map (map_zero _)]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [blockCayleyLinearMap, diagonalBlockWeights, Matrix.mul_apply, Fin.sum_univ_four] <;> push_cast <;> ring
+    simp [blockCayleyLinearMap, diagonalBlockWeights, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
 
 theorem ternaryCayleyLinearMap_mem (u : Fin 3 → K) :
     ternaryCayleyLinearMap f K u ∈ skewAdjointMatricesLieSubalgebra ((diagonal f).map (algebraMap ℚ K)) := by
@@ -193,21 +194,19 @@ theorem blockElementary_coordinates (w : (Fin 3 → K) × (Fin 3 → K)) (k : Fi
 
 theorem det_ternaryElementaryMatrix :
     (ternaryElementaryMatrix f K).det = algebraMap ℚ K (8 * (f 0 * f 1 * f 2) ^ 2) := by
-  haveI := algebraRat.charZero K
+  have := algebraRat.charZero K
   simp [ternaryElementaryMatrix, det_diagonal, Fin.prod_univ_three]
-  push_cast
   ring
 
 theorem det_blockElementaryMatrix :
     (blockElementaryMatrix f K).det = algebraMap ℚ K (-(8 * (f 0 * f 1 * f 2) ^ 5)) := by
-  haveI := algebraRat.charZero K
+  have := algebraRat.charZero K
   rw [blockElementaryMatrix, det_mul, det_fromBlocks_zero₂₁, det_fromBlocks_one₁₁]
   simp [det_diagonal, Fin.prod_univ_three]
   have h2 : (1 : Matrix (Fin 3) (Fin 3) K) + 1 = diagonal fun _ ↦ 2 := by
     rw [← diagonal_one, diagonal_add]
     norm_num
   rw [h2, det_diagonal, Fin.prod_const]
-  push_cast
   ring
 
 end Linear

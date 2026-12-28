@@ -30,30 +30,30 @@ theorem regEisSummand_neg_neg (s : ℝ) (z : ℂ) (c d : ℤ) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   have hcop : IsCoprime (-c) (-d) ↔ IsCoprime c d := IsCoprime.neg_neg_iff c d
   by_cases h : IsCoprime c d
-  · rw [if_pos (hcop.2 h), if_pos h, L.gaussColumn_neg_neg]
+  · rw [ite_eq_left (hcop.2 h), ite_eq_left h, L.gaussColumn_neg_neg]
     have hw : ((-c : ℤ) : ℂ) * z + ((-d : ℤ) : ℂ) = -((c : ℂ) * z + d) := by push_cast; ring
     rw [hw, normSq_neg, neg_sq]
-  · rw [if_neg (mt hcop.1 h), if_neg h]
+  · rw [ite_eq_right (mt hcop.1 h), ite_eq_right h]
 
 theorem regEisSummand_zero_one (s : ℝ) (z : ℂ) :
     L.regEisSummand s z ![0, 1] = ((z.im ^ s : ℝ) : ℂ) • L.gaussE0 := by
   unfold regEisSummand eisRegularizer
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  rw [if_pos isCoprime_one_right, L.gaussColumn_zero]
+  rw [ite_eq_left isCoprime_one_right, L.gaussColumn_zero]
   simp
 
 theorem regEisSummand_zero_neg_one (s : ℝ) (z : ℂ) :
     L.regEisSummand s z ![0, -1] = ((z.im ^ s : ℝ) : ℂ) • L.gaussE0 := by
   unfold regEisSummand eisRegularizer
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  rw [if_pos (isCoprime_one_right.neg_right), L.gaussColumn_zero]
+  rw [ite_eq_left (isCoprime_one_right.neg_right), L.gaussColumn_zero]
   simp
 
 theorem regEisSummand_zero_of_ne (s : ℝ) (z : ℂ) {d : ℤ} (h1 : d ≠ 1) (h2 : d ≠ -1) :
     L.regEisSummand s z ![0, d] = 0 := by
   unfold regEisSummand
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  rw [if_neg]
+  rw [ite_eq_right]
   rw [isCoprime_zero_left, Int.isUnit_iff]
   tauto
 

@@ -23,8 +23,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 local instance horizontalAmbientCentralFiberSupportPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -240,7 +238,7 @@ theorem
     have h :=
       V.realCliffordSpinCandidateIdentityChart.toHomeomorphSourceTarget.apply_symm_apply
         realTarget
-    simpa only [V.realCliffordSpinCandidateIdentityChart_coe] using
+    simpa only [V.realCliffordSpinCandidateIdentityChart_coe] using!
       congrArg Subtype.val h
   let sFinite : V.CliffordGeneralSpinHorizontalExceptionalSOChartSource B :=
     fun v ↦
@@ -268,7 +266,7 @@ theorem
                 (Rat.HeightOneSpectrum.primesEquiv v.1).1).map_source
                   (hx.1 v (Set.mem_univ v))
             exact hm.2⟩
-    simpa only [V.padicCliffordSpinCandidateIdentityChart_coe] using
+    simpa only [V.padicCliffordSpinCandidateIdentityChart_coe] using!
       congrArg Subtype.val h
   let tFinite : V.FiniteAdelicSpecialOrthogonalIntegralTail B :=
     fun v ↦
@@ -323,10 +321,14 @@ theorem
       S x v]
     by_cases hv : v ∈ B
     · have hv' : v ∈ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces := hv
-      rw [dif_pos hv, dif_pos hv']
+      refine (dite_eq_left hv).trans (Eq.trans ?_ (congrArg
+        (V.padicCliffordGeneralSpinToSpecialOrthogonalHom (Rat.HeightOneSpectrum.primesEquiv v).1)
+        (dite_eq_left hv').symm))
       exact hsFinite ⟨v, hv⟩
     · have hv' : v ∉ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces := hv
-      rw [dif_neg hv, dif_neg hv']
+      refine (dite_eq_right hv).trans (Eq.trans ?_ (congrArg
+        (V.padicCliffordGeneralSpinToSpecialOrthogonalHom (Rat.HeightOneSpectrum.primesEquiv v).1)
+        (dite_eq_right hv').symm))
       rfl
 
 /-! ## Complementary-fiber vanishing -/
@@ -427,7 +429,7 @@ theorem measurableSet_cliffordGeneralSpinHorizontalFullSOChartCarrier
     have h := V.realCliffordSpinCandidateIdentityChart.open_target
       |>.isOpenEmbedding_subtypeVal.comp
         V.realCliffordSpinCandidateIdentityChart.toHomeomorphSourceTarget.isOpenEmbedding
-    simpa only [realMap, V.realCliffordSpinCandidateIdentityChart_coe] using
+    simpa only [realMap, V.realCliffordSpinCandidateIdentityChart_coe] using!
       h.measurableEmbedding
   have hfinite : MeasurableEmbedding finiteMap := by
     exact

@@ -196,7 +196,7 @@ theorem blockToAmbientSpecialOrthogonalGroupEquiv_map_mul
       _ = Matrix.mulVec (G.1 * H.1) b := by
         rw [Matrix.mulVec_mulVec]
   simpa [blockToAmbientSpecialOrthogonalGroupEquiv, G, H, GH,
-    Matrix.mulVec, dotProduct, b, Pi.single_apply] using congrFun hvec i
+    Matrix.mulVec, dotProduct, b, Pi.single_apply] using! congrFun hvec i
 
 /-- The special-orthogonal coordinate transport as a multiplicative
 equivalence. -/

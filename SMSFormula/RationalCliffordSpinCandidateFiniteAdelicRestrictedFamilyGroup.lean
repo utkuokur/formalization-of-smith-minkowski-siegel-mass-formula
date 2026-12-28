@@ -33,7 +33,8 @@ def finiteAdelicCliffordSpinCandidateRestrictedFamilySubgroup :
     have h :=
       V.finiteAdelicCliffordSpinCandidateHeightOneComponents_isRestrictedFamily
         (1 : V.FiniteAdelicCliffordSpinCandidateGroup)
-    simpa only [map_one] using h
+    simp only [map_one] at h
+    exact h
   mul_mem' := by
     intro g h hg hh
     let g' : V.FiniteAdelicCliffordSpinCandidateRestrictedFamily := ⟨g, hg⟩

@@ -81,7 +81,7 @@ def rationalIdeleClassLogSplitMulEquiv :
   left_inv c := by
     change rationalIdeleClassLogSection (rationalIdeleClassLogModule c) *
         (rationalIdeleClassLogSection (-rationalIdeleClassLogModule c) * c) = c
-    rw [← mul_assoc, ← rationalIdeleClassLogSection_add]
+    rw [← mul_assoc (G := RationalIdeleClassGroup), ← rationalIdeleClassLogSection_add]
     rw [add_neg_cancel, rationalIdeleClassLogSection_zero]
     change (1 : RationalIdeleClassGroup) * c = c
     exact one_mul c
@@ -98,7 +98,7 @@ def rationalIdeleClassLogSplitMulEquiv :
         exact congrArg Multiplicative.toAdd this
       simp [rationalIdeleClassLogModule_mul,
         rationalIdeleClassLogModule_logSection, hk]
-      rw [← mul_assoc, ← rationalIdeleClassLogSection_add]
+      rw [← mul_assoc (G := RationalIdeleClassGroup), ← rationalIdeleClassLogSection_add]
       rw [neg_add_cancel, rationalIdeleClassLogSection_zero]
       change (1 : RationalIdeleClassGroup) * (k : RationalIdeleClassGroup) = k
       exact one_mul (k : RationalIdeleClassGroup)

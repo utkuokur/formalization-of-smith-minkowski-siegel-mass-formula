@@ -25,8 +25,6 @@ local instance goodPlacePrimeFact (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 /-- The local integral lift: an integral block shell point at a good place is the orbit of an
 integral `GSpin` point. -/
@@ -84,7 +82,7 @@ theorem exists_integral_padic_nonisotropicLastShellOrbitMap_eq
       exact (finiteAdelicCliffordGeneralSpinHeightOneAlgHom v).commutes a |>.symm
     rw [hxa]
     exact Units.isUnit au
-  letI : NeZero (P.unimodularForm.orthogonalUnimodularForm xInt hxUnit).rank :=
+  let : NeZero (P.unimodularForm.orthogonalUnimodularForm xInt hxUnit).rank :=
     ⟨by
       have hr := P.unimodularForm.orthogonalUnimodularForm_rank_add_one
         xInt hxUnit
@@ -129,7 +127,6 @@ local instance goodPlacePrimeFact' (v : IsDedekindDomain.HeightOneSpectrum ℤ) 
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
 
-set_option maxHeartbeats 1600000 in
 /-- The good-orbit trace: off the bad places, at a place that is not odd-unimodular bad, where `a`
 is a unit and `p_v ∤ D_P`, the presentation image of the local integral orbit has the integral
 lattice shell as trace. -/
@@ -146,7 +143,7 @@ theorem goodOrbitTrace_of_goodPlace (M : ℤ)
           (Units.map (algebraMap ℚ RationalFiniteAdele).toMonoidHom (Units.mk0 (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx)) ∈
         padicIntegralUnitsSubgroup (primesEquiv v).1)
     (hvDen : ¬ (primesEquiv v : ℕ) ∣ P.presentationDenominator hx) :
-    ∀ w : Fin (n + 1) → ℚ_[(primesEquiv v).1], (((L.pairingMatrix.map (Int.castRingHom ℤ_[(primesEquiv v).1])).map (PadicInt.Coe.ringHom : ℤ_[(primesEquiv v).1] →+* ℚ_[(primesEquiv v).1])).toQuadraticMap') w = (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) →
+    ∀ w : Fin (n + 1) → ℚ_[(primesEquiv v).1], (((L.pairingMatrix.map (Int.castRingHom ℤ_[(primesEquiv v).1])).map (PadicInt.Coe.ringHom : ℤ_[(primesEquiv v).1] →+* ℚ_[(primesEquiv v).1])).toQuadraticForm') w = (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) →
       (w ∈ (P.blockToAmbientPadicContinuousLinearEquiv hx (primesEquiv v).1) '' (Subtype.val '' ((CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap
         P.lowerSpace (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[(primesEquiv v).1]) '' ((P.lowerSpace.integralCompletedLocalSubgroups (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx S
           (fun v ↦ (P.blockSpace hx).padicCentralCutoffSubgroup v.1 (Uv v) (Kv v))) ⟨v, h⟩ : Set _))) ↔ ‖w‖ ≤ 1) := by
@@ -156,7 +153,7 @@ theorem goodOrbitTrace_of_goodPlace (M : ℤ)
           (fun v ↦ (P.blockSpace hx).padicCentralCutoffSubgroup v.1 (Uv v) (Kv v))) ⟨v, h⟩ : Set ((P.blockSpace hx).HeightOnePadicCliffordGeneralSpinGroup v)) =
       {g | (P.blockSpace hx).PadicCliffordGeneralSpinIsIntegral (primesEquiv v).1 g} := by
     unfold integralCompletedLocalSubgroups
-    rw [dif_neg hvB]
+    rw [dite_eq_right hvB]
     rfl
   have hunimod := P.blockToAmbientBaseChangeIsometryEquiv_mem_subring_iff hx (primesEquiv v).1 hvDen
   have hMx : algebraMap ℚ ℚ_[(primesEquiv v).1] (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) = (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) := by
@@ -217,7 +214,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 4000000 in
 /-- The orbit Riesz ratio with the local densities cancelled, with the good-orbit traces
 discharged from local good-place conditions on `S \ B`. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct_of_goodPlaces

@@ -21,6 +21,8 @@ attained residue relation.  No additive closure, quotient, cardinality, or
 gauge value is asserted in this module.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -63,7 +65,7 @@ def localPadicSpecialOrthogonalDifferentialDyadicIntegralSkewAdjointToPadic
       L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField]
     rfl
   rw [← hmap, hXz]
-  simp
+  exact Matrix.map_zero _ (map_zero _)
 
 @[simp] theorem
     coe_localPadicSpecialOrthogonalDifferentialDyadicIntegralSkewAdjointToPadic
@@ -239,7 +241,7 @@ theorem
     have hker :
         (cayleyRingForwardMatrix V - 1) i j ∈
           RingHom.ker (PadicInt.toZModPow k) := by
-      simpa only [PadicInt.ker_toZModPow] using hij
+      simpa only [PadicInt.ker_toZModPow, Nat.cast_ofNat] using hij
     rw [RingHom.mem_ker] at hker
     change
       PadicInt.toZModPow k
@@ -258,7 +260,7 @@ theorem
       2
       (L.localPadicSpecialOrthogonalDifferentialDyadicIntegralSkewAdjointToPadic
         Vz)
-      Vz rfl (by simpa only [zero_add] using hVsource) hreduce
+      Vz rfl (by rw [zero_add] at hVsource; exact hVsource) hreduce
 
 /-- Complete-depth divisibility of a scaled-coordinate difference places its
 finite residue in the literal doubled original attained image. -/

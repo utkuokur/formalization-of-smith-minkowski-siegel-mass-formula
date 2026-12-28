@@ -78,7 +78,7 @@ theorem exactConductor_eq_iUnion (m : ℕ) [NeZero m] :
           s - primitiveFrequency (((a : ZMod m).val : ℕ) : ℤ) m ∈ integralFiniteAdeleSubring} := by
   have hm : m ≠ 0 := NeZero.ne m
   ext t
-  simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
   constructor
   · intro ht
     obtain ⟨z, hcop, hz⟩ := (hasExactConductor_iff_congr_primitiveFrequency t m hm).1 ht
@@ -109,7 +109,7 @@ theorem pairwiseDisjoint_unitClasses (m : ℕ) [NeZero m] :
   have hm : m ≠ 0 := NeZero.ne m
   intro a _ b _ hab
   refine Set.disjoint_left.2 fun s hs hs' ↦ hab ?_
-  simp only [Set.mem_setOf_eq] at hs hs'
+  simp only [Set.mem_ofPred_eq] at hs hs'
   have hdiff : primitiveFrequency (((a : ZMod m).val : ℕ) : ℤ) m -
       primitiveFrequency (((b : ZMod m).val : ℕ) : ℤ) m ∈ integralFiniteAdeleSubring := by
     have h := Subring.sub_mem _ hs' hs

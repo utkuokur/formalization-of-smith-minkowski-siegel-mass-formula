@@ -24,8 +24,9 @@ theorem map_real_coordinateHaar_of_det_eq_one {index : Type*} [Fintype index]
     (haar : Measure (index → ℝ)) [haar.IsAddHaarMeasure]
     (linear : (index → ℝ) ≃L[ℝ] (index → ℝ))
     (hdet : LinearMap.det linear.toLinearMap = 1) : Measure.map linear haar = haar := by
-  simpa only [hdet, inv_one, abs_one, ENNReal.ofReal_one, one_smul] using
-    map_linearMap_addHaar_pi_eq_smul_addHaar (hdet.trans_ne one_ne_zero) haar
+  have h := map_linearMap_addHaar_pi_eq_smul_addHaar (hdet.trans_ne one_ne_zero) haar
+  simp only [hdet, inv_one, abs_one, ENNReal.ofReal_one, one_smul] at h
+  exact h
 
 end MeasureTheory.Measure
 
@@ -38,7 +39,9 @@ theorem specialOrthogonalMatrixGroupIsometryEquiv_det_eq_one
     (element : space.specialOrthogonalMatrixGroup field) :
     LinearMap.det (space.specialOrthogonalMatrixGroupIsometryEquiv field element).toLinearEquiv.toLinearMap = 1 := by
   have hdet := (space.specialOrthogonalMatrixGroupDetOneIsometryHom field element).property
-  simpa only [LinearEquiv.coe_det, Units.val_one] using congrArg Units.val hdet
+  have h := congrArg Units.val hdet
+  simp only [LinearEquiv.coe_det, Units.val_one] at h
+  exact h
 
 theorem map_realSpecialOrthogonal_vectorHaar
     (element : space.specialOrthogonalMatrixGroup ℝ)

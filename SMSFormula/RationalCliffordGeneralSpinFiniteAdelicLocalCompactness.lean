@@ -19,8 +19,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance finiteAdelicGeneralSpinFiniteT2 : T2Space RationalFiniteAdele :=
   RestrictedProduct.instT2Space
@@ -53,7 +51,7 @@ noncomputable instance finiteAdelicCliffordGeneralSpinGroupLocallyCompactSpace :
   let hClosed : LocallyCompactSpace
       (V.CliffordGeneralSpinClosedCoordinateSpace RationalFiniteAdele) :=
     @Prod.locallyCompactSpace _ _ _ _ hCliffordUnits hSO
-  letI := hClosed
+  let := hClosed
   exact Topology.IsClosedEmbedding.locallyCompactSpace
     (Y := V.CliffordGeneralSpinClosedCoordinateSpace RationalFiniteAdele)
     (V.cliffordGeneralSpinClosedCoordinateMap_isClosedEmbedding
@@ -80,7 +78,7 @@ noncomputable instance fullAdelicCliffordGeneralSpinGroupLocallyCompactSpace :
   let hClosed : LocallyCompactSpace
       (V.CliffordGeneralSpinClosedCoordinateSpace RationalAdele) :=
     @Prod.locallyCompactSpace _ _ _ _ hCliffordUnits hSO
-  letI := hClosed
+  let := hClosed
   exact Topology.IsClosedEmbedding.locallyCompactSpace
     (Y := V.CliffordGeneralSpinClosedCoordinateSpace RationalAdele)
     (V.cliffordGeneralSpinClosedCoordinateMap_isClosedEmbedding RationalAdele)

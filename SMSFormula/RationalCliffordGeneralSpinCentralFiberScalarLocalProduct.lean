@@ -60,7 +60,7 @@ theorem centralFiberLocalTerm_eq_one (V : RationalQuadraticSpaceMatrix n) (hn : 
   have hx0 := V.heightOnePadicSpecialOrthogonalIntegralVolume_ne_zero v
   have hxt := V.heightOnePadicSpecialOrthogonalIntegralVolume_ne_top v
   unfold centralFiberLocalTerm cliffordGeneralSpinHorizontalBaselineScale
-  rw [if_neg hvG, hG, hm, ENNReal.mul_inv (Or.inl hH0) (Or.inl hHt), mul_comm _ (padicIntegralUnitsHaarMass _),
+  rw [ite_eq_right hvG, hG, hm, ENNReal.mul_inv (Or.inl hH0) (Or.inl hHt), mul_comm _ (padicIntegralUnitsHaarMass _),
     ← mul_assoc, ENNReal.mul_inv_cancel hH0 hHt, one_mul, inv_inv,
     ENNReal.inv_mul_cancel hx0 hxt]
 
@@ -97,10 +97,10 @@ theorem coe_fullAdelicInvariantDifferentialCentralFiberToHorizontalScalar_eq_pro
       · exact absurd h hvE
       · exact h
     unfold cliffordGeneralSpinHorizontalBaselineScale
-    rw [if_pos hvG]
+    rw [ite_eq_left hvG]
   have hm : ((∏ v : {v // v ∈ X}, rationalPadicMathlibHaarToDifferentialScalar v.1 : NNReal) : ℝ≥0∞) =
       ∏ v ∈ X, (rationalPadicMathlibHaarToDifferentialScalar v : ℝ≥0∞) := by
-    rw [ENNReal.coe_finset_prod]
+    rw [ENNReal.ofNNReal_finsetProd]
     exact Finset.prod_coe_sort X (fun v ↦ (rationalPadicMathlibHaarToDifferentialScalar v : ℝ≥0∞))
   rw [hs, hm, ← Finset.prod_mul_distrib]
   change (∏ v ∈ X, V.heightOnePadicSpecialOrthogonalIntegralVolume v)⁻¹ * _ = _
@@ -133,8 +133,8 @@ theorem coe_fullAdelicInvariantDifferentialCentralFiberToHorizontalScalar_eq_pro
     apply hv2
     apply Rat.HeightOneSpectrum.primesEquiv.injective
     change _ = Rat.HeightOneSpectrum.primesEquiv (Rat.HeightOneSpectrum.primesEquiv.symm _)
-    rw [Equiv.apply_symm_apply]
-    exact Subtype.ext hp
+    exact Subtype.ext (hp.trans (congrArg Subtype.val
+      (Rat.HeightOneSpectrum.primesEquiv.apply_symm_apply ⟨2, Nat.prime_two⟩)).symm)
   have hX2 : rationalIdeleDyadicPlace ∈ X :=
     Finset.mem_union_left _ (L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces_dyadic S)
   have hXOdd : V.cliffordSpinCandidateOddUnimodularBadPlaces ⊆ X := by

@@ -13,7 +13,6 @@ Nothing is chosen.
 
 noncomputable section
 
-set_option linter.unusedSimpArgs false
 
 namespace CliffordAlgebra.OrthogonalTriple
 
@@ -60,8 +59,8 @@ local notation "𝔫" => volume Q v
 /-- `ν² = −f₀f₁f₂`. -/
 theorem volume_mul_volume : 𝔫 * 𝔫 = -algebraMap R _ (Q (v 0) * Q (v 1) * Q (v 2)) := by
   unfold volume
-  simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, e10 Q v hv, e20 Q v hv, e21 Q v hv,
-    neg_mul, mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, smul_neg, smul_smul]
+  simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, 
+    mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, smul_smul]
   rw [Algebra.smul_def, ← map_mul]
   congr 2
   ring
@@ -70,8 +69,8 @@ theorem volume_mul_volume : 𝔫 * 𝔫 = -algebraMap R _ (Q (v 0) * Q (v 1) * Q
 theorem gen_mul_volume (i : Fin 3) : 𝔢 i * 𝔫 = 𝔫 * 𝔢 i := by
   unfold volume
   fin_cases i <;>
-  · simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, e10 Q v hv, e20 Q v hv, e21 Q v hv,
-      neg_mul, mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, smul_neg, smul_smul, Fin.zero_eta,
+  · simp only [mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, e20 Q v hv, e21 Q v hv,
+      mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, Fin.zero_eta,
       Fin.mk_one, Fin.reduceFinMk]
 
 /-! ## The even span -/
@@ -93,8 +92,8 @@ theorem gen_mul_gen_mul_mem_evenSpan (i j : Fin 3) {y : CliffordAlgebra Q} (hy :
     have hneg : ∀ z, z ∈ evenSpan Q v → -z ∈ evenSpan Q v := fun z hz ↦ Submodule.neg_mem _ hz
     have hsmul : ∀ (r : R) z, z ∈ evenSpan Q v → r • z ∈ evenSpan Q v := fun r z hz ↦ Submodule.smul_mem _ r hz
     rcases hx with rfl | rfl | rfl | rfl <;> fin_cases i <;> fin_cases j <;>
-    · simp only [mul_one, mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, e10 Q v hv, e20 Q v hv, e21 Q v hv,
-        neg_mul, mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, smul_mul_assoc, smul_neg, smul_smul,
+    · simp only [mul_one, e10a Q v hv, e20a Q v hv, e21a Q v hv, e10 Q v hv, e20 Q v hv, e21 Q v hv,
+        mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, smul_neg, smul_smul,
         Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Algebra.algebraMap_eq_smul_one]
       apply_rules [Submodule.smul_mem, Submodule.neg_mem]
   | zero => simp
@@ -154,13 +153,12 @@ omit hv in
 def evenNorm (h : Fin 4 → R) : R :=
   h 0 ^ 2 + Q (v 0) * Q (v 1) * h 1 ^ 2 + Q (v 0) * Q (v 2) * h 2 ^ 2 + Q (v 1) * Q (v 2) * h 3 ^ 2
 
-set_option maxHeartbeats 1600000 in
 theorem evenElem_mul_evenElem (h k : Fin 4 → R) :
     evenElem Q v h * evenElem Q v k = evenElem Q v (evenMul Q v h k) := by
   unfold evenElem evenMul
   simp only [add_mul, mul_add, Algebra.smul_def, mul_assoc, ← map_mul]
-  simp only [← Algebra.smul_def, Algebra.commutes, mul_smul_comm, smul_mul_assoc, smul_smul, e10a Q v hv,
-    e20a Q v hv, e21a Q v hv, e10 Q v hv, e20 Q v hv, e21 Q v hv, neg_mul, mul_neg, neg_neg, gen_sq_assoc,
+  simp only [mul_smul_comm, smul_mul_assoc, smul_smul, e10a Q v hv,
+    e20a Q v hv, e21a Q v hv, e10 Q v hv, e21 Q v hv, mul_neg, neg_neg, gen_sq_assoc,
     gen_sq, smul_neg, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
     Matrix.head_cons, Matrix.tail_cons, Algebra.algebraMap_eq_smul_one, mul_one, one_mul]
   module
@@ -184,8 +182,10 @@ theorem evenElem_mul_reverse (h : Fin 4 → R) :
   funext i
   fin_cases i <;> simp [evenMul, evenConj, evenNorm] <;> ring
 
+omit hv in
 /-- Every element of the even span has coordinates. -/
-theorem exists_evenElem_of_mem_evenSpan {x : CliffordAlgebra Q} (hx : x ∈ evenSpan Q v) :
+theorem exists_evenElem_of_mem_evenSpan (_hv : ∀ i j, i ≠ j → Q.IsOrtho (v i) (v j))
+    {x : CliffordAlgebra Q} (hx : x ∈ evenSpan Q v) :
     ∃ h : Fin 4 → R, x = evenElem Q v h := by
   induction hx using Submodule.span_induction with
   | mem x hx =>
@@ -213,8 +213,8 @@ theorem vector_mul_volume (c : Fin 3 → R) :
     (c 0 • 𝔢 0 + c 1 • 𝔢 1 + c 2 • 𝔢 2) * volume Q v =
       evenElem Q v ![0, Q (v 2) * c 2, -(Q (v 1) * c 1), Q (v 0) * c 0] := by
   unfold volume evenElem
-  simp only [add_mul, smul_mul_assoc, mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, e10 Q v hv,
-    e20 Q v hv, e21 Q v hv, neg_mul, mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, smul_neg,
+  simp only [add_mul, smul_mul_assoc, e10a Q v hv, e20a Q v hv, e21a Q v hv, 
+    mul_neg, neg_neg, gen_sq_assoc, gen_sq, mul_smul_comm, smul_neg,
     smul_smul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
     Matrix.head_cons, Matrix.tail_cons, map_zero, zero_add, Algebra.algebraMap_eq_smul_one, mul_one]
   module

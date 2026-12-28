@@ -134,14 +134,14 @@ theorem smul_measure_eq_of_compactOpen_subgroup {G X : Type*} [Group G] [Topolog
     (x₀ : X) (K : Subgroup G) (hKc : IsCompact (K : Set G)) (hKo : IsOpen (K : Set G)) :
     (nu ((fun g : G ↦ g • x₀) '' (K : Set G))) • μ =
       (μ ((fun g : G ↦ g • x₀) '' (K : Set G))) • nu := by
-  haveI : CompactSpace K := isCompact_iff_compactSpace.mp hKc
-  haveI : SecondCountableTopology K := inferInstanceAs (SecondCountableTopology ↥(K : Set G))
-  haveI : IsPretransitive G X := isPretransitive_of_isTransitiveAction htrans
-  haveI := smulInvariantMeasure_subgroup K μ
-  haveI := smulInvariantMeasure_subgroup K nu
+  have : CompactSpace K := isCompact_iff_compactSpace.mp hKc
+  have : SecondCountableTopology K := inferInstanceAs (SecondCountableTopology ↥(K : Set G))
+  have : IsPretransitive G X := isPretransitive_of_isTransitiveAction htrans
+  have := smulInvariantMeasure_subgroup K μ
+  have := smulInvariantMeasure_subgroup K nu
   obtain ⟨haar, hprob, hinv⟩ := exists_isProbabilityMeasure_isMulLeftInvariant K
-  haveI := hprob
-  haveI := hinv
+  have := hprob
+  have := hinv
   rw [← range_subtype_smul_eq_image]
   exact smul_measure_eq_of_compactOpen_orbit haar μ nu htrans x₀
     (isOpen_subgroupSmulOrbit K hKo x₀) (isCompact_subgroupSmulOrbit K hKc x₀)
@@ -158,7 +158,7 @@ theorem measure_pos_lt_top_of_compactOpen_subgroup {G X : Type*} [Group G] [Topo
     (hμ : μ ≠ 0) :
     0 < μ ((fun g : G ↦ g • x₀) '' (K : Set G)) ∧
       μ ((fun g : G ↦ g • x₀) '' (K : Set G)) < ⊤ := by
-  haveI : IsPretransitive G X := isPretransitive_of_isTransitiveAction htrans
+  have : IsPretransitive G X := isPretransitive_of_isTransitiveAction htrans
   exact measure_pos_lt_top_of_compactOpen_orbit μ htrans hKc hKo ⟨1, K.one_mem⟩
     (continuous_id.smul continuous_const) (isOpenMap_smul_of_sigmaCompact x₀) hμ
 

@@ -54,6 +54,7 @@ def cliffordSpinCandidateUniversalSpecialOrthogonalPoint :
       Matrix.transpose_apply]
     simp_rw [Finset.sum_mul]
     rw [Finset.sum_comm]
+    simp only [← MvPolynomial.algebraMap_eq, Ideal.Quotient.mk_algebraMap] at hzero
     simpa [cliffordSpinCandidateMatrixCoordinate] using hzero
   · have hmem : V.cliffordSpinSpecialOrthogonalDetRelation ∈
         V.cliffordSpinCandidateRelationIdeal := by
@@ -67,9 +68,7 @@ def cliffordSpinCandidateUniversalSpecialOrthogonalPoint :
     change (Ideal.Quotient.mk V.cliffordSpinCandidateRelationIdeal)
         (cliffordSpinUniversalMatrix (n := n)).det = 1 at hzero
     rw [RingHom.map_det] at hzero
-    simpa [cliffordSpinUniversalMatrix,
-      cliffordSpinCandidateUniversalMatrixInCoordinateRing,
-      cliffordSpinCandidateMatrixCoordinate] using hzero
+    exact hzero
 
 def specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom :
     V.specialOrthogonalCoordinateRing →ₐ[ℚ]

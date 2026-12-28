@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance cylNormARestrictedDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -240,7 +238,7 @@ theorem cliffordGeneralSpinHorizontalRestrictedBlockWeight_eq_prod_exceptional
     · exact absurd h hvS
     · exact h
   unfold cliffordGeneralSpinHorizontalBaselineScale
-  rw [if_pos hbad]
+  rw [ite_eq_left hbad]
 
 /-- The block weight times the exceptional local masses is the product of normalized masses. -/
 theorem cliffordGeneralSpinHorizontalRestrictedBlockWeight_mul_prod
@@ -260,7 +258,7 @@ theorem cliffordGeneralSpinHorizontalBaselineScale_mul_integralSubgroup
   have hbad : v.1 ∉ V.cliffordGeneralSpinHorizontalIntegralBadPlaces :=
     fun h ↦ v.2 (Finset.mem_union_right S h)
   unfold cliffordGeneralSpinHorizontalBaselineScale
-  rw [if_neg hbad]
+  rw [ite_eq_right hbad]
   change (V.padicCliffordGeneralSpinHorizontalIntegralVolume v.1)⁻¹ *
     V.padicCliffordGeneralSpinHorizontalIntegralVolume v.1 = 1
   exact ENNReal.inv_mul_cancel (V.padicCliffordGeneralSpinHorizontalIntegralVolume_ne_zero S v)

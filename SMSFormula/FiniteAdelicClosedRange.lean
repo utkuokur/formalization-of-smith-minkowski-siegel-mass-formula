@@ -62,7 +62,7 @@ theorem isClosed_range_nestedEntryPair {M : Type*} [Monoid M] [TopologicalSpace 
   have hsplit : {p : M × M | p.1 * p.2 = 1 ∧ p.2 * p.1 = 1 ∧ p.1 ∈ S} =
       {p : M × M | p.1 * p.2 = 1 ∧ p.2 * p.1 = 1} ∩ (Prod.fst ⁻¹' S) := by
     ext p
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, and_assoc]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, and_assoc]
   rw [hsplit]
   exact (isClosed_inverseGraph M).inter (hS.preimage continuous_fst)
 
@@ -99,8 +99,8 @@ def finiteAdelicSpecialOrthogonalMatrixSet (L : PositiveDefiniteIntegralLattice 
 only continuity of multiplication, transposition and the determinant. -/
 theorem isClosed_finiteAdelicSpecialOrthogonalMatrixSet (L : PositiveDefiniteIntegralLattice n) :
     IsClosed L.finiteAdelicSpecialOrthogonalMatrixSet := by
-  letI : T2Space RationalFiniteAdele := t2Space_rationalFiniteAdele
-  letI : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
+  let : T2Space RationalFiniteAdele := t2Space_rationalFiniteAdele
+  let : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
   have hform : IsClosed {A : Matrix (Fin n) (Fin n) RationalFiniteAdele |
       Aᵀ * L.finiteAdelicFormMatrix * A = L.finiteAdelicFormMatrix} :=
     isClosed_eq
@@ -133,8 +133,8 @@ theorem isClosed_range_finiteAdelicSpecialOrthogonalEntryPair (L : PositiveDefin
     IsClosed (Set.range fun g : L.ConcreteFiniteAdelicSpecialOrthogonalGroup ↦
       (L.finiteAdelicSpecialOrthogonalEntryHom g,
         L.finiteAdelicSpecialOrthogonalEntryHom g⁻¹)) := by
-  letI : T2Space RationalFiniteAdele := t2Space_rationalFiniteAdele
-  letI : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
+  let : T2Space RationalFiniteAdele := t2Space_rationalFiniteAdele
+  let : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
   exact isClosed_range_nestedEntryPair L.finiteAdelicSpecialOrthogonalMatrixSubgroup
     L.finiteAdelicSpecialOrthogonalMatrixSet
     L.isClosed_finiteAdelicSpecialOrthogonalMatrixSet
@@ -146,8 +146,8 @@ theorem exists_compactOpen_finiteAdelicSpecialOrthogonal (L : PositiveDefiniteIn
     ∃ K : Subgroup L.ConcreteFiniteAdelicSpecialOrthogonalGroup,
       IsCompact (K : Set L.ConcreteFiniteAdelicSpecialOrthogonalGroup) ∧
         IsOpen (K : Set L.ConcreteFiniteAdelicSpecialOrthogonalGroup) := by
-  letI : T2Space RationalFiniteAdele := t2Space_rationalFiniteAdele
-  letI : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
+  let : T2Space RationalFiniteAdele := t2Space_rationalFiniteAdele
+  let : T2Space (Matrix (Fin n) (Fin n) RationalFiniteAdele) := inferInstance
   refine ⟨integralSubgroup L.finiteAdelicSpecialOrthogonalEntryHom
     (matrixSubmonoid integralFiniteAdeleSubring), ?_⟩
   exact isCompact_isOpen_integralSubgroup_of_closedGraph
@@ -190,7 +190,7 @@ Second countability is a real hypothesis here and is not supplied by the subgrou
 theorem sigmaCompactSpace_of_compactOpen_subgroup {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [SecondCountableTopology G] {K : Subgroup G}
     (hcompact : IsCompact (K : Set G)) (hopen : IsOpen (K : Set G)) : SigmaCompactSpace G := by
-  letI : LocallyCompactSpace G := locallyCompactSpace_of_compactOpen_subgroup hcompact hopen
+  let : LocallyCompactSpace G := locallyCompactSpace_of_compactOpen_subgroup hcompact hopen
   infer_instance
 
 end SMSFormula.CompactOpenCriterion

@@ -15,6 +15,8 @@ quotient `[K : K'] / [K ∩ H : K' ∩ H] = [K : K'(K ∩ H)]` counts the `K'`-o
 `K · x_old` needs invariance of the orbit measure and is not asserted. No chart,
 section, baseline or Haar normalization is chosen; `K'` is obtained by
 existence. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -27,9 +29,9 @@ theorem MeasureTheory.measure_subgroup_eq_relIndex_mul {G : Type*} [Group G] [Me
     μ K = (K'.relIndex K : ℝ≥0∞) * μ K' := by
   classical
   set L := K'.subgroupOf K with hL
-  haveI : L.FiniteIndex := ⟨hfin⟩
-  haveI : Finite (K ⧸ L) := Subgroup.finite_quotient_of_finiteIndex
-  letI := Fintype.ofFinite (K ⧸ L)
+  have : L.FiniteIndex := ⟨hfin⟩
+  have : Finite (K ⧸ L) := Subgroup.finite_quotient_of_finiteIndex
+  let := Fintype.ofFinite (K ⧸ L)
   set S : K ⧸ L → Set G := fun q ↦ (fun g ↦ ((q.out : K) : G)⁻¹ * g) ⁻¹' (K' : Set G) with hS
   have hSK : ∀ q g, g ∈ S q → g ∈ K := by
     intro q g hg
@@ -73,8 +75,8 @@ theorem IsTopologicalGroup.exists_normal_relIndex_subgroup_subset {G T : Type*} 
     (hKc : IsCompact (K : Set G)) (hKo : IsOpen (K : Set G)) {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
     ∃ K' : Subgroup G, K' ≤ K ∧ IsCompact (K' : Set G) ∧ IsOpen (K' : Set G) ∧
       (K' : Set G) ⊆ U ∧ (K'.subgroupOf K).Normal ∧ K'.relIndex K ≠ 0 := by
-  haveI : CompactSpace K := isCompact_iff_compactSpace.mp hKc
-  haveI : TotallyDisconnectedSpace K := by
+  have : CompactSpace K := isCompact_iff_compactSpace.mp hKc
+  have : TotallyDisconnectedSpace K := by
     rw [totallyDisconnectedSpace_iff]
     exact isTotallyDisconnected_of_image (hf.comp continuous_subtype_val).continuousOn
       (hfi.comp Subtype.val_injective) (isTotallyDisconnected_of_totallyDisconnectedSpace _)
@@ -269,11 +271,11 @@ theorem lastCayleyProduct_exists_forall_measure_compactOpen_index
         (Matrix.ext fun i j ↦ congrFun (congrFun e i) j)) K hKc hKo hU
   have hfinL := Subgroup.relIndex_comap_ne_zero (W.lastFiberEmbedHom p a ha) hfin
   refine ⟨K', hle, hK'c, hK'o, hK'U, hnorm, hfin, hfinL, ?_⟩
-  haveI : Measure.IsMulLeftInvariant (padicCayleySpecialOrthogonalDifferentialMeasure p n
+  have : Measure.IsMulLeftInvariant (padicCayleySpecialOrthogonalDifferentialMeasure p n
       W.pairingMatrix W.form_det_ne_zero) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isMulLeftInvariant p n W.pairingMatrix W.form_symm
       W.form_det_ne_zero
-  haveI : Measure.IsMulLeftInvariant (padicCayleySpecialOrthogonalDifferentialMeasure p (n+1)
+  have : Measure.IsMulLeftInvariant (padicCayleySpecialOrthogonalDifferentialMeasure p (n+1)
       (W.nonisotropicLastExtension a ha).pairingMatrix
       (W.nonisotropicLastExtension a ha).form_det_ne_zero) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isMulLeftInvariant p (n+1)

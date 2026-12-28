@@ -23,8 +23,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} {V : RationalQuadraticSpaceMatrix n}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- Right multiplication by an adelic Spin point on the rational Spin left
 quotient. -/
@@ -37,9 +35,6 @@ def fullAdelicCliffordSpinCandidateLeftQuotientRightMul
     (fun y => V.fullAdelicCliffordSpinCandidateLeftQuotientMap (y * x)) (by
       intro y z hyz
       rcases hyz with ⟨gamma, rfl⟩
-      change V.fullAdelicCliffordSpinCandidateLeftQuotientMap (y * x) =
-        V.fullAdelicCliffordSpinCandidateLeftQuotientMap
-          (((gamma : V.FullAdelicCliffordSpinCandidateGroup) * y) * x)
       rw [mul_assoc]
       exact (leftCosetMap_gamma_mul
         V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup gamma
@@ -66,9 +61,9 @@ theorem measurable_fullAdelicCliffordSpinCandidateLeftQuotientRightMul
       (fun y : V.FullAdelicCliffordSpinCandidateGroup =>
         V.fullAdelicCliffordSpinCandidateLeftQuotientMap (y * x)) :=
     V.fullAdelicCliffordSpinCandidateLeftQuotientMap_measurable.comp
-      (continuous_mul_right x).measurable
-  simpa [fullAdelicCliffordSpinCandidateLeftQuotientRightMul,
-    Function.comp_def] using measurable_iff_comap_le.mp hrep
+      (continuous_mul_const x).measurable
+  rw [MeasurableSpace.comap_comp]
+  exact measurable_iff_comap_le.mp hrep
 
 namespace CliffordSpinCandidateRawOnoTamagawaData
 
@@ -80,17 +75,17 @@ theorem map_spin_quotientMeasure_rightMul
     Measure.map (V.fullAdelicCliffordSpinCandidateLeftQuotientRightMul x)
         D.spinData.quotientMeasure =
       D.spinData.quotientMeasure := by
-  letI : Countable V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
+  let : Countable V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
     V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup_countable
-  letI : Measure.IsInvInvariant D.spinData.adelicMeasure :=
+  let : Measure.IsInvInvariant D.spinData.adelicMeasure :=
     D.spinRaw.adelicMeasure_isInvInvariant
-  letI : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
+  let : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
     rw [D.spinRaw.adelicMeasure_eq]
     exact V.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
       D.spinFiniteScale D.spinRaw.volumeProductCertificate
-  letI : Measure.IsMulLeftInvariant D.spinData.adelicMeasure := by
+  let : Measure.IsMulLeftInvariant D.spinData.adelicMeasure := by
     infer_instance
-  letI : Measure.IsMulRightInvariant D.spinData.adelicMeasure :=
+  let : Measure.IsMulRightInvariant D.spinData.adelicMeasure :=
     Measure.isMulRightInvariant_of_isInvInvariant D.spinData.adelicMeasure
   let translated := Measure.map
     (V.fullAdelicCliffordSpinCandidateLeftQuotientRightMul x)
@@ -113,7 +108,7 @@ theorem map_spin_quotientMeasure_rightMul
     rw [lintegral_map' hperiod.aemeasurable
       (V.measurable_fullAdelicCliffordSpinCandidateLeftQuotientRightMul x).aemeasurable]
     let fx : V.FullAdelicCliffordSpinCandidateGroup → ℝ≥0∞ := fun y => f (y * x)
-    have hfx : Measurable fx := hf.comp (continuous_mul_right x).measurable
+    have hfx : Measurable fx := hf.comp (continuous_mul_const x).measurable
     have hperiodTranslate :
         (leftPeriodize
             V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup f) ∘
@@ -142,7 +137,7 @@ theorem map_spin_quotientMeasure_rightMul
       (∫⁻ y, fx y ∂D.spinData.adelicMeasure) =
           ∫⁻ y, f y ∂Measure.map (fun y => y * x) D.spinData.adelicMeasure := by
         rw [lintegral_map' hf.aemeasurable
-          (continuous_mul_right x).measurable.aemeasurable]
+          (continuous_mul_const x).measurable.aemeasurable]
       _ = ∫⁻ y, f y ∂D.spinData.adelicMeasure := by
         rw [MeasureTheory.map_mul_right_eq_self]
   have htranslatedEq := htranslated.eq_leftQuotientFundamentalDomainMeasure
@@ -155,7 +150,7 @@ theorem map_spin_quotientMeasure_rightMul
         V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup rfl
         V.measurableSet_fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain
         V.existsUnique_rationalDiagonal_smul_mem_measurableFundamentalDomain
-  simpa only [translated] using htranslatedEq.trans horiginalEq.symm
+  exact htranslatedEq.trans horiginalEq.symm
 
 end CliffordSpinCandidateRawOnoTamagawaData
 

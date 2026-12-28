@@ -109,8 +109,8 @@ theorem not_dvd_presentationDenominator_of_integral (L : PositiveDefiniteIntegra
     Finset.prod_eq_one fun i _ ↦ Finset.prod_eq_one fun j _ ↦ hden_E i j
   unfold presentationDenominator at hdvd
   rw [hprod1, one_mul] at hdvd
-  obtain ⟨i, -, hi⟩ := (Prime.dvd_finset_prod_iff hp.prime _).1 hdvd
-  obtain ⟨j, -, hj⟩ := (Prime.dvd_finset_prod_iff hp.prime _).1 hi
+  obtain ⟨i, -, hi⟩ := (Prime.dvd_finsetProd_iff hp.prime _).1 hdvd
+  obtain ⟨j, -, hj⟩ := (Prime.dvd_finsetProd_iff hp.prime _).1 hi
   have hpdz : ((Rat.HeightOneSpectrum.primesEquiv v : ℕ) : ℤ) ∣ Mz.det :=
     dvd_trans (Int.natCast_dvd_natCast.2 hj) (hden_inv i j)
   -- det F_block = (det E)² det F_V is an integer divisible by p

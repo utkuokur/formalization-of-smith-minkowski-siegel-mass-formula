@@ -71,7 +71,7 @@ theorem coe_polarGaussianLatticeCore (L : PositiveDefiniteIntegralLattice n) (b 
       realResidueRestrictedIndicator n 1 Set.univ (rationalAdeleVectorFinitePart n x) : ℝ) : ℂ) = _
   rw [Complex.ofReal_mul, coe_realResidueRestrictedIndicator, residueRestrictedIndicator_univ,
     rationalAdeleVectorPolarGaussianLatticeTest]
-  congr 1
+  refine congrArg₂ (· * ·) ?_ rfl
   simp only [realShiftedGaussian, sub_zero, polarRealGaussian_eq_quadraticShiftedGaussian,
     Complex.ofReal_re]
 
@@ -180,7 +180,6 @@ noncomputable local instance polarShellTargetBorelSpace
     BorelSpace (V.anisotropicRationalAmbientShell x RationalAdele) :=
   ⟨rfl⟩
 
-set_option maxHeartbeats 1600000 in
 /-- The one-shell comparison for the polar Gaussian test: for a represented nonzero norm `a`
 with supplied rational vector `x` and local complement-lattice witness `e`, the Riesz ratio times
 the normalized represented-norm theta contribution is

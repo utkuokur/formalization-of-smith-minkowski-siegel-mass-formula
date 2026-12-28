@@ -250,9 +250,9 @@ theorem hasDerivAt_polarPrimitiveSummand (c : L.PolarDiscriminantGroup → ℂ) 
     HasDerivAt (fun z ↦ L.polarPrimitiveSummand c z u) (L.polarPrimitiveDerivSummand c τ u) τ := by
   unfold polarPrimitiveSummand polarPrimitiveDerivSummand
   by_cases hu : u = 0
-  · simp only [hu, if_true]
+  · simp only [hu, ite_true]
     exact hasDerivAt_const _ _
-  simp only [hu, if_false]
+  simp only [hu, ite_false]
   have hN := L.polarDualNorm_ne_zero hu
   have hk : (2 * Real.pi * I * (L.polarDualNorm u : ℂ)) ≠ 0 := by
     have : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
@@ -264,8 +264,9 @@ theorem hasDerivAt_polarPrimitiveSummand (c : L.PolarDiscriminantGroup → ℂ) 
   have hexp := (hlin.cexp.const_mul (c (u : L.PolarDiscriminantGroup))).div_const
     (2 * Real.pi * I * (L.polarDualNorm u : ℂ))
   convert hexp using 1
-  unfold polarCombinationSummand
-  field_simp
+  · rfl
+  · unfold polarCombinationSummand
+    field_simp
 
 theorem norm_polarPrimitiveDerivSummand_le (c : L.PolarDiscriminantGroup → ℂ) (τ : ℂ)
     (u : Fin n → ℤ) :
@@ -333,7 +334,8 @@ theorem hasDerivAt_polarThetaPrimitive (c : L.PolarDiscriminantGroup → ℂ) {�
   have hy : 0 < τ.im / 2 := by linarith
   have htsum : HasDerivAt (fun z ↦ ∑' u, L.polarPrimitiveSummand c z u)
       (∑' u, L.polarPrimitiveDerivSummand c τ u) τ := by
-    refine hasDerivAt_tsum_of_isPreconnected
+    refine hasDerivAt_tsum_of_isPreconnected (𝕜 := ℂ) (F := ℂ) (t := t)
+      (g := fun u z ↦ L.polarPrimitiveSummand c z u) (g' := fun u z ↦ L.polarPrimitiveDerivSummand c z u)
       (u := fun u ↦ L.polarCoeffBound c * L.polarThetaMajorant (τ.im / 2) u)
       ((L.summable_polarThetaMajorant hy).mul_left _) (isOpen_imGt _) (isPreconnected_imGt _)
       (fun u z _ ↦ L.hasDerivAt_polarPrimitiveSummand c u z) (fun u z hz ↦ ?_) hτt ?_ hτt
@@ -343,9 +345,10 @@ theorem hasDerivAt_polarThetaPrimitive (c : L.PolarDiscriminantGroup → ℂ) {�
     · exact Summable.of_norm_bounded
         (((L.summable_polarThetaMajorant hτ').mul_left _).mul_left _)
         (L.norm_polarPrimitiveSummand_le c τ)
-  have h := ((hasDerivAt_id τ).const_mul (c 0)).add htsum
+  have h := ((hasDerivAt_id τ).const_mul (c 0)).fun_add htsum
   rw [L.polarThetaCombination_eq_tsum c hτ', L.tsum_polarCombinationSummand_eq c hτ']
-  simpa [polarThetaPrimitive] using h
+  simp only [id, mul_one] at h
+  exact h
 
 /-- The theta combination tends to `c(0)` uniformly as `Im τ → ∞`. -/
 theorem polarThetaCombination_tendsto (c : L.PolarDiscriminantGroup → ℂ) :

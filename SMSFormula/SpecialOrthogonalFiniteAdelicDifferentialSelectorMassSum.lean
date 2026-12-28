@@ -43,7 +43,7 @@ theorem concreteProperDifferentialSelectorMassSum_eq_volume_mul_sum
                 (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer
                   (Quot.out C)) :
                 ℝ))) := by
-  letI : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro C _
@@ -65,7 +65,7 @@ theorem concreteProperSelectorInverseCardinalityENNRealSum_eq_properClassGenusMa
                 (Quot.out C)) :
               ℝ))) =
       ENNReal.ofReal (((L.properClassGenusMass : ℚ) : ℝ)) := by
-  letI : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
+  let : Fintype L.ConcreteProperRationalDoubleCosetSet := inst
   let v : L.ConcreteProperRationalDoubleCosetSet → ℝ := fun C =>
     1 / (Nat.card
       (L.concreteProperLocalRightStabilizerInFiniteSpecialOrthogonalLatticeStabilizer

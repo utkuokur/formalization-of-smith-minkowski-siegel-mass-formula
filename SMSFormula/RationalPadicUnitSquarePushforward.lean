@@ -23,7 +23,6 @@ open scoped ENNReal
 
 namespace Rat
 
-set_option maxHeartbeats 1600000
 
 noncomputable local instance padicUnitSquarePushforwardMeasurableSpace
     (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p]ˣ := borel _
@@ -33,9 +32,9 @@ noncomputable local instance padicUnitSquarePushforwardBorelSpace
 
 noncomputable local instance padicUnitSquarePushforwardSecondCountable
     (p : ℕ) [Fact p.Prime] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 theorem unitSquareMonoidHom_range_eq_square
@@ -89,8 +88,10 @@ theorem preimage_padicUnitSquareRangeIntegralSubgroup
           Set (unitSquareMonoidHom ℚ_[p]).range) =
       (padicIntegralUnitsSubgroup p : Set ℚ_[p]ˣ) := by
   ext z
-  change z ^ 2 ∈ padicIntegralUnitsSubgroup p ↔
-    z ∈ padicIntegralUnitsSubgroup p
+  rw [Set.mem_preimage, SetLike.mem_coe, SetLike.mem_coe,
+    padicUnitSquareRangeIntegralSubgroup, Subgroup.mem_comap,
+    Subgroup.coe_subtype, MonoidHom.coe_rangeRestrict, unitSquareMonoidHom,
+    powMonoidHom_apply]
   constructor
   · exact mem_padicIntegralUnitsSubgroup_of_sq_mem p z
   · intro hz
@@ -163,19 +164,19 @@ theorem map_unitSquareMonoidHom_rangeRestrict_eq_smul_comap_of_integral_mass
   have hRopen : IsOpen (R : Set ℚ_[p]ˣ) := by
     simpa [R, f, unitSquareMonoidHom_range_eq_square p] using
       isOpen_square_padicUnitsSubgroup p
-  letI : LocallyCompactSpace U := hUopen.locallyCompactSpace
-  letI : LocallyCompactSpace R := hRopen.locallyCompactSpace
-  letI : SecondCountableTopology U :=
+  let : LocallyCompactSpace U := hUopen.locallyCompactSpace
+  let : LocallyCompactSpace R := hRopen.locallyCompactSpace
+  let : SecondCountableTopology U :=
     TopologicalSpace.Subtype.secondCountableTopology _
-  letI : SecondCountableTopology R :=
+  let : SecondCountableTopology R :=
     TopologicalSpace.Subtype.secondCountableTopology _
-  letI : Measure.IsHaarMeasure μU := by
+  let : Measure.IsHaarMeasure μU := by
     dsimp [μU, μ]
     exact Measure.IsHaarMeasure.comap
       (μ := (Measure.haar : Measure ℚ_[p]ˣ))
       (f := U.subtype) (mH := ContinuousMul.measurableMul)
       hUopen.isOpenEmbedding_subtypeVal
-  letI : Measure.IsHaarMeasure μR := by
+  let : Measure.IsHaarMeasure μR := by
     dsimp [μR, μ]
     exact Measure.IsHaarMeasure.comap
       (μ := (Measure.haar : Measure ℚ_[p]ˣ))
@@ -190,7 +191,7 @@ theorem map_unitSquareMonoidHom_rangeRestrict_eq_smul_comap_of_integral_mass
         (one_mem_unitSquareIdentityChart_source ℚ_[p]) hRopen
         (-1 : ℚ_[p]ˣ) (unitSquareMonoidHom_neg_one p)
         (eq_one_or_neg_one_of_unitSquareMonoidHom_eq_one p) μ
-  letI : Measure.IsHaarMeasure (Measure.map f.rangeRestrict μ) := hmapHaar
+  let : Measure.IsHaarMeasure (Measure.map f.rangeRestrict μ) := hmapHaar
   let c : NNReal := Measure.haarScalarFactor (Measure.map f.rangeRestrict μ) μR
   have hglobal : Measure.map f.rangeRestrict μ = c • μR :=
     Measure.isMulLeftInvariant_eq_smul _ _
@@ -239,7 +240,7 @@ theorem map_unitSquareMonoidHom_rangeRestrict_eq_smul_comap_of_integral_mass
         μ (f.rangeRestrict ⁻¹' (K : Set R)) :=
     Measure.map_apply (Measurable.subtype_mk hf.measurable)
       hKopen.measurableSet
-  rw [hmapEval, hpre, Measure.smul_apply, hKsquare] at heval
+  rw [hmapEval, hpre, smul_apply, hKsquare] at heval
   have hmass' :
       (q : ENNReal) * μU (Subgroup.square U : Set U) =
         μ (U : Set ℚ_[p]ˣ) := by
@@ -269,9 +270,9 @@ theorem map_unitSquareMonoidHom_rangeRestrict_eq_two_smul_comap_of_ne_two
         Measure.comap (unitSquareMonoidHom ℚ_[p]).range.subtype
           (Measure.haar : Measure ℚ_[p]ˣ) := by
   let U := padicIntegralUnitsSubgroup p
-  letI : LocallyCompactSpace U :=
+  let : LocallyCompactSpace U :=
     (isOpen_padicIntegralUnitsSubgroup p).locallyCompactSpace
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.comap U.subtype (Measure.haar : Measure ℚ_[p]ˣ)) := by
     exact Measure.IsHaarMeasure.comap
       (μ := (Measure.haar : Measure ℚ_[p]ˣ))
@@ -291,9 +292,9 @@ theorem map_unitSquareMonoidHom_rangeRestrict_two_eq_four_smul_comap :
         Measure.comap (unitSquareMonoidHom ℚ_[2]).range.subtype
           (Measure.haar : Measure ℚ_[2]ˣ) := by
   let U := padicIntegralUnitsSubgroup 2
-  letI : LocallyCompactSpace U :=
+  let : LocallyCompactSpace U :=
     (isOpen_padicIntegralUnitsSubgroup 2).locallyCompactSpace
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       (Measure.comap U.subtype (Measure.haar : Measure ℚ_[2]ˣ)) := by
     exact Measure.IsHaarMeasure.comap
       (μ := (Measure.haar : Measure ℚ_[2]ˣ))

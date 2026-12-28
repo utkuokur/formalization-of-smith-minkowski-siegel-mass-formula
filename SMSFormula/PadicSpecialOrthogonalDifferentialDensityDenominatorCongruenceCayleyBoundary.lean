@@ -15,6 +15,8 @@ chart-domain statement needed to compare `H_k / K_k` with the
 determinant-loss coordinate quotient.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -269,7 +271,7 @@ def
       L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField]
     rfl
   rw [← hmap, hXz]
-  simp
+  exact Matrix.map_zero _ (map_zero _)
 
 /-- The transported inverse-Cayley coordinate is literally the scalar
 extension of the integral inverse-Cayley matrix. -/

@@ -9,6 +9,8 @@ the countable-atlas uniqueness theorem to prove left invariance of the glued
 measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -143,8 +145,7 @@ theorem map_specialFormPreservingSmoothRealChartTargetCoordinateMeasure_center
     Subtype.val
   let X := (skewAdjointMatricesLieSubalgebra
     (F.map (algebraMap ℚ ℝ))).toSubmodule
-  simpa only [show ((MeasurableEquiv.refl X : X ≃ᵐ X) : X → X) = id from rfl,
-    Measure.map_id] using
+  have key :=
     map_comap_eq_comap_map_of_measurableEquiv e.toMeasurableEquiv
       (MeasurableEquiv.refl X) (i := iG) (j := iH)
       (MeasurableEmbedding.subtype_coe
@@ -155,6 +156,9 @@ theorem map_specialFormPreservingSmoothRealChartTargetCoordinateMeasure_center
         (coe_specialFormPreservingSmoothRealChartTargetCenterHomeomorph_apply
           F hF hdet g h y).symm)
       (Matrix.skewAdjointRealCoordinateDetMeasure F 0)
+  rw [show ((MeasurableEquiv.refl X : X ≃ᵐ X) : X → X) = id from rfl,
+    Measure.map_id] at key
+  exact key
 
 /-- The identity target-coordinate identification transports the differential
 density measure between any two centered target subtypes. -/

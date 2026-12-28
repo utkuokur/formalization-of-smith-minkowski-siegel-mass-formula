@@ -256,13 +256,13 @@ theorem cliffordSpinCandidateCoordinateComul_comp :
       V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom
       V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom).comp
         V.specialOrthogonalCoordinateComul := by
-  letI := V.cliffordSpinCandidateCoordinateAlgHomGroup
+  let := V.cliffordSpinCandidateCoordinateAlgHomGroup
     (V.cliffordSpinCandidateCoordinateRing ⊗[ℚ]
       V.cliffordSpinCandidateCoordinateRing)
-  letI := V.specialOrthogonalCoordinateAlgHomGroup
+  let := V.specialOrthogonalCoordinateAlgHomGroup
     (V.cliffordSpinCandidateCoordinateRing ⊗[ℚ]
       V.cliffordSpinCandidateCoordinateRing)
-  letI := V.specialOrthogonalCoordinateAlgHomGroup
+  let := V.specialOrthogonalCoordinateAlgHomGroup
     (V.specialOrthogonalCoordinateRing ⊗[ℚ]
       V.specialOrthogonalCoordinateRing)
   let f := V.specialOrthogonalToCliffordSpinCandidateCoordinateAlgHom

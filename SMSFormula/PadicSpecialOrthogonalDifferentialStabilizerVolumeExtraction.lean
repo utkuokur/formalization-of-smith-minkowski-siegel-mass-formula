@@ -16,6 +16,8 @@ while retaining both literal finite cardinalities.  No raw congruence-solution
 set or normalized reference Haar measure is used.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

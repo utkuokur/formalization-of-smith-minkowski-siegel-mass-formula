@@ -9,6 +9,8 @@ real nonlinear additive-Haar change-of-variables theorem.  The tangent basis
 comparison scalar does not enter this fixed-carrier Jacobian step.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -236,7 +238,7 @@ theorem map_withDensity_abs_det_fderiv_specialFormPreservingSmoothRealFormCongru
       (Matrix.skewAdjointRealCoordinateDetMeasure F 0).restrict
         (specialFormPreservingSmoothRealFormCongruenceAmbientTargetOverlapSet
           F F' hF hdet hF' hdet' c) := by
-  letI : BorelSpace
+  let : BorelSpace
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℝ))).toSubmodule :=
     realFormCongruenceOverlapAmbientMeasureBorelSpace F
@@ -250,7 +252,7 @@ theorem map_withDensity_abs_det_fderiv_specialFormPreservingSmoothRealFormCongru
   let Ψ :=
     specialFormPreservingSmoothRealFormCongruenceAmbientTransition
       F F' hF hdet hF' hdet' c
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     Matrix.skewAdjointRealCoordinateDetMeasure_isAddHaarMeasure F 0
   have hderiv : ∀ x ∈ U,
       HasFDerivWithinAt Ψ (fderiv ℝ Ψ x) U x := by
@@ -273,6 +275,7 @@ theorem map_withDensity_abs_det_fderiv_specialFormPreservingSmoothRealFormCongru
   have himage : Ψ '' U = V :=
     image_specialFormPreservingSmoothRealFormCongruenceAmbientSourceOverlapSet
       F F' hF hdet hF' hdet' c
-  simpa [μ, U, V, Ψ, himage] using hmap
+  rw [himage] at hmap
+  exact hmap
 
 end PositiveDefiniteIntegralLattice

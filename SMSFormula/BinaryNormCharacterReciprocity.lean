@@ -31,7 +31,7 @@ theorem binaryBadLocalNormImage_le_normCharacter_ker (K : PositiveDefiniteIntegr
     K.binaryBadLocalNormImage ≤
       MonoidHom.ker (G := K.BinaryBadNormProduct) K.binaryNormProductCharacter := by
   classical
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rintro x ⟨xi,rfl⟩
   obtain ⟨L,hg,hD,hclass⟩ := K.exists_lattice_of_binaryIdealClass xi
   obtain ⟨v,hpos,havoid⟩ := L.exists_pos_binaryPrimitivePolynomial_avoiding (massBadPrimeSet K)
@@ -66,7 +66,7 @@ theorem binaryBadLocalNormImage_le_normCharacter_ker (K : PositiveDefiniteIntegr
         orderUnitNormQuotientMap ℤ_[p.val.val] K.binaryPrimitiveDiscriminant u=
           K.binaryBadLocalNormHom xi p := by
     intro p
-    letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+    let : Fact p.val.val.Prime := ⟨p.val.prop⟩
     have hu : IsUnit (L.binaryPrimitivePolynomial v : ℤ_[p.val.val]) := by
       by_contra hn
       rw [PadicInt.not_isUnit_iff,PadicInt.norm_intCast_lt_one_iff] at hn
@@ -91,7 +91,7 @@ theorem binaryBadLocalNormImage_eq_normCharacter_ker (K : PositiveDefiniteIntegr
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryBadLocalNormImage=
       MonoidHom.ker (G := K.BinaryBadNormProduct) K.binaryNormProductCharacter := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact le_antisymm K.binaryBadLocalNormImage_le_normCharacter_ker
     K.binaryNormCharacter_ker_le_badLocalNormImage
 
@@ -100,7 +100,7 @@ or field certificate. -/
 theorem binaryBadLocalNormImage_index_two (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryBadLocalNormImage.index=2 := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.binaryBadLocalNormImage_eq_normCharacter_ker,K.binaryNormProductCharacter_ker_index]
 
 /-- Quantitative genus on the original Bad product and original class group. -/
@@ -109,7 +109,7 @@ theorem binaryLocalNormIndexProduct_eq_two_mul_twoTorsion (K : PositiveDefiniteI
     K.binaryLocalNormIndexProduct=2 *
       Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).ker := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.binaryLocalNormIndexProduct_eq_imageIndex_mul_twoTorsion,
     K.binaryBadLocalNormImage_index_two]
 

@@ -1,4 +1,5 @@
 import SMSFormula.RationalCliffordGeneralSpinAllRationalWeightedTheta
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # The ordinary all-rational theta function on the GSpin quotient
@@ -92,7 +93,7 @@ theorem measurable_fullAdelicCliffordGeneralSpinTheta
     (hPhi : Measurable Phi) :
     Measurable (V.fullAdelicCliffordGeneralSpinTheta Phi) := by
   unfold fullAdelicCliffordGeneralSpinTheta
-  exact Measurable.ennreal_tsum fun x ↦
+  exact Measurable.tsum fun x ↦
     V.measurable_fullAdelicCliffordGeneralSpinRationalVectorThetaSummand
       Phi hPhi x
 

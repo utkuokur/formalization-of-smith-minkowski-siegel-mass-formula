@@ -15,8 +15,6 @@ open TopologicalSpace
 
 namespace PositiveDefiniteIntegralLattice
 
-set_option maxHeartbeats 50000
-set_option synthInstance.maxHeartbeats 100000
 
 def identitySpecialOrthogonalLastColumnSphereActionHomeomorph
     (n : ℕ) (hn : 0 < n) (g : identitySpecialOrthogonalGroup n) :
@@ -39,7 +37,7 @@ def identitySpecialOrthogonalLastColumnSphereActionHomeomorph
     identitySpecialOrthogonalLastColumnSphereActionHomeomorph n hn g
         (identitySpecialOrthogonalLastColumn n h) =
       identitySpecialOrthogonalLastColumn n (g * h) := by
-  letI : MulAction (identitySpecialOrthogonalGroup n)
+  let : MulAction (identitySpecialOrthogonalGroup n)
       (identitySpecialOrthogonalLastColumnHomogeneousSpace n) :=
     MulAction.quotient (identitySpecialOrthogonalGroup n)
       (identitySpecialOrthogonalLastColumnStabilizerSubgroup n)
@@ -133,7 +131,7 @@ theorem identitySpecialOrthogonalDifferentialMeasure_isHaarMeasure
     specialFormPreservingSmoothRealDifferentialMeasure
       (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ)
       (by simp) (by simp)
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     specialFormPreservingSmoothRealDifferentialMeasure_isHaarMeasure
       (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ)
       (by simp) (by simp)

@@ -28,8 +28,6 @@ local instance baselineLedgerPrimeFact (v : IsDedekindDomain.HeightOneSpectrum �
 local instance baselineLedgerDecidableEq : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 section Scale
 
@@ -137,7 +135,7 @@ theorem lastExtensionValueMultiplier_eq_ledger_of_notMem (hn : 2 ≤ n)
   rw [← W.gspinHorizontalIntegralVolume_div_eq_ledger_of_notMem a ha hn v hvExt hvW hvOddExt hvOddW
     hp ν point hpoint tH hcover]
   unfold lastExtensionValueMultiplier cliffordGeneralSpinHorizontalBaselineScale
-  rw [if_neg hvW, if_neg hvExt, div_eq_mul_inv, inv_inv, mul_comm, ← div_eq_mul_inv]
+  rw [ite_eq_right hvW, ite_eq_right hvExt, div_eq_mul_inv, inv_inv, mul_comm, ← div_eq_mul_inv]
 
 end Ledger
 

@@ -68,7 +68,7 @@ theorem cosetLevelTerm_eq_cosetTerm {k : ℕ} (L : PositiveDefiniteIntegralLatti
     (N : ℕ) [NeZero N] (j : ℤ) :
     L.cosetLevelTerm u lam N j = L.cosetTerm u lam ((j : ℚ) / N) := by
   set t : ℚ := (j : ℚ) / N with ht
-  haveI : NeZero t.den := ⟨t.den_nz⟩
+  have : NeZero t.den := ⟨t.den_nz⟩
   have hdvd : t.den ∣ N := by
     have h := Rat.den_dvd j N
     rw [Rat.divInt_eq_div, Int.cast_natCast] at h
@@ -132,7 +132,7 @@ theorem cosetGRCoeff_eq_cosetGaussRamanujanCoefficient {k : ℕ} (L : PositiveDe
 theorem sum_divisors_cosetGRCoeff (L : PositiveDefiniteIntegralLattice (n + 1)) (u : Fin (n + 1) → ℤ) (lam : ℤ)
     {N : ℕ} (hN : N ≠ 0) :
     ∑ c ∈ N.divisors, L.cosetGRCoeff u lam c = (L.cosetResidueCount u lam N : ℂ) := by
-  haveI : NeZero N := ⟨hN⟩
+  have : NeZero N := ⟨hN⟩
   classical
   unfold cosetGRCoeff
   rw [← sum_range_div_eq_sum_divisors N (L.cosetTerm u lam)]
@@ -151,8 +151,8 @@ theorem sum_divisors_cosetGRCoeff (L : PositiveDefiniteIntegralLattice (n + 1)) 
     intro z
     rw [AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar N), ZMod.card]
     by_cases h : L.zmodCosetPoly u N z = (lam : ZMod N)
-    · rw [if_pos (by rw [h, sub_self]), if_pos h]
-    · rw [if_neg (fun h' ↦ h (sub_eq_zero.1 h').symm), if_neg h, Nat.cast_zero]
+    · rw [ite_eq_left (by rw [h, sub_self]), ite_eq_left h]
+    · rw [ite_eq_right (fun h' ↦ h (sub_eq_zero.1 h').symm), ite_eq_right h, Nat.cast_zero]
   rw [Finset.sum_congr rfl fun z _ ↦ horth z, Finset.sum_ite, Finset.sum_const_zero, add_zero,
     Finset.sum_const, nsmul_eq_mul]
   unfold cosetResidueCount
@@ -208,7 +208,7 @@ theorem isMultiplicative_cosetResidueCountArith (L : PositiveDefiniteIntegralLat
     · simp [h₁]
     by_cases h₂ : m₂ = 0
     · simp [h₂]
-    rw [if_neg (by simp [h₁, h₂]), if_neg h₁, if_neg h₂,
+    rw [ite_eq_right (by simp [h₁, h₂]), ite_eq_right h₁, ite_eq_right h₂,
       L.cosetResidueCount_mul_of_coprime u h lam, Complex.ofReal_mul]
 
 theorem cosetGRArith_mul_zeta (L : PositiveDefiniteIntegralLattice (n + 1)) (u : Fin (n + 1) → ℤ) (lam : ℤ) :
@@ -217,7 +217,7 @@ theorem cosetGRArith_mul_zeta (L : PositiveDefiniteIntegralLattice (n + 1)) (u :
   rw [ArithmeticFunction.coe_mul_zeta_apply]
   rcases N.eq_zero_or_pos with rfl | hN
   · simp
-  simp only [cosetGRArith_apply, cosetResidueCountArith, ArithmeticFunction.coe_mk, if_neg hN.ne']
+  simp only [cosetGRArith_apply, cosetResidueCountArith, ArithmeticFunction.coe_mk, ite_eq_right hN.ne']
   exact L.sum_divisors_cosetGRCoeff u lam hN.ne'
 
 /-- The coset coefficients are multiplicative (Möbius inversion `A^{cos} = R * μ`). -/
@@ -247,7 +247,7 @@ theorem cosetGRCoeff_primePow_eq_gaussRamanujanCoefficient (L : PositiveDefinite
     Nat.Coprime.pow_right j ((Nat.coprime_comm).1 ((Nat.Prime.coprime_iff_not_dvd hp).2 hpD))
   have hR : ∀ j : ℕ, L.cosetResidueCount u lam (p ^ j) =
       L.normalizedResidueCount (L.cosetStandardTarget u lam) (p ^ j) := fun j ↦ by
-    haveI : NeZero (p ^ j) := ⟨pow_ne_zero j hp.ne_zero⟩
+    have : NeZero (p ^ j) := ⟨pow_ne_zero j hp.ne_zero⟩
     exact L.cosetResidueCount_eq_normalizedResidueCount u lam (hcop j)
   rcases k with _ | k
   · rw [pow_zero, L.cosetGRCoeff_one, L.gaussRamanujanCoefficient_one]

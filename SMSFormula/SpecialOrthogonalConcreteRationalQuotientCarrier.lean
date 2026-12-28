@@ -153,10 +153,9 @@ theorem rationalQuadraticSpaceMatrix_diagonal_commutes
   apply Subtype.ext
   apply Subtype.ext
   apply Units.ext
-  simpa using
-    L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalEquiv_apply_matrix
-      (L.rationalQuadraticSpaceMatrix
-        |>.rationalSpecialOrthogonalFullAdelicDiagonalHom g)
+  simp
+  exact (L.rationalOrthogonalFullAdelicDiagonalHom_apply_matrix
+    (g : L.rationalSpecialOrthogonalMatrixSubgroup).1).symm
 
 /-- Mapping the general rational diagonal subgroup across the carrier
 identification gives exactly the lattice diagonal subgroup. -/

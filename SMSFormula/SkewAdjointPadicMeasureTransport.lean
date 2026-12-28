@@ -13,6 +13,8 @@ This file remains on the additive skew-adjoint model. It does not construct a
 measure on an orthogonal group or compare a group stabilizer volume.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -80,7 +82,7 @@ local instance skewAdjointPadicTransportIsTopologicalAddGroup
     IsTopologicalAddGroup
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
-  Submodule.topologicalAddGroup _
+  Submodule.isTopologicalAddGroup _
 
 local instance skewAdjointPadicTransportMeasurableSpace
     (F : Matrix ι ι ℚ) (p : ℕ) [Fact (Nat.Prime p)] :
@@ -101,9 +103,9 @@ local instance skewAdjointPadicTransportSecondCountableTopology
     SecondCountableTopology
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule := by
-  letI : SecondCountableTopology (ι → ℚ_[p]) :=
+  let : SecondCountableTopology (ι → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix ι ι ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix ι ι ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact TopologicalSpace.secondCountableTopology_induced
     (skewAdjointMatricesLieSubalgebra
@@ -174,7 +176,6 @@ theorem skewAdjointPadicIntegralCoordinateAutomorphism_image_lattice
       rw [c.apply_symm_apply]
     _ = c.symm '' S := by rw [hu]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_skewAdjointPadicCoordinateMeasure_integralCoordinateAutomorphism
     (F : Matrix ι ι ℚ) (p : ℕ) [Fact (Nat.Prime p)]
     (U : GL
@@ -182,9 +183,9 @@ theorem map_skewAdjointPadicCoordinateMeasure_integralCoordinateAutomorphism
     Measure.map (skewAdjointPadicIntegralCoordinateAutomorphism F p U)
         (skewAdjointPadicCoordinateMeasure F p) =
       skewAdjointPadicCoordinateMeasure F p := by
-  letI := skewAdjointPadicTransportIsTopologicalAddGroup F p
-  letI := skewAdjointPadicTransportMeasurableSpace F p
-  letI := skewAdjointPadicTransportBorelSpace F p
+  let := skewAdjointPadicTransportIsTopologicalAddGroup F p
+  let := skewAdjointPadicTransportMeasurableSpace F p
+  let := skewAdjointPadicTransportBorelSpace F p
   unfold skewAdjointPadicCoordinateMeasure
   exact Measure.map_addHaarMeasure_of_image_eq
     (skewAdjointPadicCoordinateLattice F p) (skewAdjointPadicCoordinateLattice F p)

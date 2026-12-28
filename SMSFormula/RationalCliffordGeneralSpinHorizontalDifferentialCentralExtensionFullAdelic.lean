@@ -49,9 +49,9 @@ noncomputable local instance horizontalDifferentialFullAdelicPadicUnitBorelSpace
 
 noncomputable local instance horizontalDifferentialFullAdelicPadicUnitSecondCountable
     (p : ℕ) [Fact (Nat.Prime p)] : SecondCountableTopology ℚ_[p]ˣ := by
-  letI : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
+  let : SecondCountableTopology ℚ_[p]ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.secondCountableTopology
-  letI : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
+  let : SecondCountableTopology (ℚ_[p] × ℚ_[p]ᵐᵒᵖ) := inferInstance
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
 noncomputable local instance horizontalDifferentialFullAdelicRealGSpinMeasurableSpace
@@ -120,8 +120,6 @@ local instance horizontalDifferentialFullAdelicFullGSpinBorelSpace
       L.rationalQuadraticSpaceMatrix.FullAdelicCliffordGeneralSpinGroup :=
   ⟨rfl⟩
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-! ## Direct full-adelic transport -/
 
@@ -209,8 +207,9 @@ theorem
       S
   change c • Measure.map reconstruct (κ ∘ₘ μ) = _
   rw [← Measure.map_smul]
-  rw [← hconvert]
-  exact hweighted
+  · rw [← hconvert]
+    exact hweighted
+  · exact (V.measurable_cliffordGeneralSpinHorizontalRealFiniteSplitToFullAdelic E).aemeasurable
 
 /-! ## Calibration against fixed horizontal Haar -/
 

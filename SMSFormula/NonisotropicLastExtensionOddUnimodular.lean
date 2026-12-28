@@ -78,7 +78,6 @@ theorem matrixDenominatorProduct_nonisotropicLastBlockMatrix {n : ℕ} (F : Matr
   rw [Fin.prod_univ_castSucc]
   simp [Fin.prod_univ_castSucc]
 
-set_option maxHeartbeats 800000 in
 /-- Good places of the block: off the odd-unimodular bad set of `B = W ⊕ ⟨a⟩`, with `a` a unit,
 the place is odd, not odd-unimodular bad for `W`, and not an exceptional prime of `(W, a)`. -/
 theorem goodConditions_of_not_mem_oddUnimodular_block {n : ℕ} (W : RationalQuadraticSpaceMatrix n)
@@ -91,7 +90,7 @@ theorem goodConditions_of_not_mem_oddUnimodular_block {n : ℕ} (W : RationalQua
       (Rat.HeightOneSpectrum.primesEquiv v).1 ∉ W.goodPlaceExceptionalPrimes a ha ∧
       (Rat.HeightOneSpectrum.primesEquiv v).1 ≠ 2 := by
   set p := (Rat.HeightOneSpectrum.primesEquiv v).1 with hpdef
-  haveI : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
+  have : Fact (Nat.Prime p) := ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
   have hpp : p.Prime := Fact.out
   set FB := (W.nonisotropicLastExtension a ha).pairingMatrix
   set FW := W.pairingMatrix

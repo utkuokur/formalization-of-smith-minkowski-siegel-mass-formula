@@ -38,16 +38,16 @@ local instance rcdPadicBorelSpace : BorelSpace ℚ_[p] := ⟨rfl⟩
 /-- Eventual level stability at every prime and every nonzero value, in dimension `n + 1`. -/
 theorem exists_card_residue_pow_eq_pow_mul {n : ℕ}
     (F : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ_[p]) (a : ℤ_[p]) (ha : (a : ℚ_[p]) ≠ 0)
-    (hform : ∃ v, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' v ≠ 0) :
+    (hform : ∃ v, (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' v ≠ 0) :
     ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
       (Finset.univ.filter (fun r : Fin (n + 1) → ZMod (p ^ k) ↦
           r ⬝ᵥ (F.map (toZModPow k)) *ᵥ r = toZModPow k a)).card =
         p ^ ((k - k₀) * n) * (Finset.univ.filter (fun r : Fin (n + 1) → ZMod (p ^ k₀) ↦
           r ⬝ᵥ (F.map (toZModPow k₀)) *ᵥ r = toZModPow k₀ a)).card := by
-  set Q := (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap' with hQ
+  set Q := (F.map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm' with hQ
   obtain ⟨point, hpoint, hcover⟩ := Q.exists_padicSquareBranchAtlas_cover p hform
   let tH : ∀ i, Measure (Q.anisotropicOrthogonal (point i)) := fun _ ↦ Measure.addHaar
-  haveI : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
+  have : ∀ i, (tH i).IsAddHaarMeasure := fun _ ↦ by simp only [tH]; infer_instance
   let νs : Measure ℚ_[p] := Measure.addHaar
   let νv : Measure (Fin (n + 1) → ℚ_[p]) := Measure.addHaar
   obtain ⟨B₀, hB₀o, haB₀, hB₀⟩ := Q.exists_isOpen_padicSquareBranchAtlasGlue_integralPoints_mul p
@@ -160,7 +160,7 @@ theorem tendsto_factorization_factorial (p : ℕ) [hp : Fact p.Prime] :
     (Nat.factorial_ne_zero _)).2 hdvd p
   rw [Nat.factorization_def _ hp.out, Nat.factorization_def _ hp.out] at hle
   rw [Nat.factorization_def _ hp.out]
-  have hmul := padicValNat_factorial_mul (p := p) j
+  have hmul := multiplicity_factorial_mul (p := p) j
   omega
 
 /-- The block limit is the product of the local residue densities. -/
@@ -174,7 +174,7 @@ theorem tendsto_blockResidueCount_prod_localResidueDensity (L : PositiveDefinite
         L.localResidueDensity M p := by
     rw [Filter.eventually_all_finset]
     intro p hp
-    haveI : Fact p.Prime := ⟨(Finset.mem_filter.1 hp).2⟩
+    have : Fact p.Prime := ⟨(Finset.mem_filter.1 hp).2⟩
     exact (tendsto_factorization_factorial p).eventually
       (L.eventually_normalizedResidueCount_eq_localResidueDensity p hM)
   exact tendsto_const_nhds.congr' (hev.mono fun k h ↦ (Finset.prod_congr rfl h).symm)
@@ -204,16 +204,16 @@ theorem finiteLocalValueDensity_integralIndicator_eq_tprod_localResidueDensity
   have hfinite : (Function.mulSupport h).Finite := by
     refine (T.finite_toSet.preimage (Nat.Primes.coe_nat_injective.injOn)).subset fun p hp ↦ ?_
     by_contra hpT
-    exact hp (if_neg hpT)
-  have hhmult : Multipliable h := multipliable_of_finite_mulSupport hfinite
+    exact hp (ite_eq_right hpT)
+  have hhmult : Multipliable h := multipliable_of_hasFiniteMulSupport hfinite
   have hsplit : (fun p : Nat.Primes ↦ L.localResidueDensity M p) =
       fun p ↦ h p * L.goodResidueFactor M T p := by
     funext p
-    haveI : Fact (p : ℕ).Prime := ⟨p.2⟩
+    have : Fact (p : ℕ).Prime := ⟨p.2⟩
     simp only [h, goodResidueFactor]
     by_cases hpT : (p : ℕ) ∈ T
-    · rw [if_pos hpT, if_pos hpT, mul_one]
-    · rw [if_neg hpT, if_neg hpT, one_mul]
+    · rw [ite_eq_left hpT, ite_eq_left hpT, mul_one]
+    · rw [ite_eq_right hpT, ite_eq_right hpT, one_mul]
       exact L.localResidueDensity_eq_levelOne (fun h2 ↦ hpT (by rw [h2]; exact hT.1)) hM0
         (fun hd ↦ hpT (hT.2.1 p p.2 hd))
   have htprod_h : ∏' p, h p = ∏ p ∈ T.filter Nat.Prime, L.localResidueDensity M p := by
@@ -221,13 +221,13 @@ theorem finiteLocalValueDensity_integralIndicator_eq_tprod_localResidueDensity
         ((fun p : Nat.Primes ↦ (p : ℕ)) ⁻¹' (T : Set ℕ)) :=
       Nat.Primes.coe_nat_injective.injOn
     have hout : ∀ p ∉ T.preimage (fun p : Nat.Primes ↦ (p : ℕ)) hinj, h p = 1 :=
-      fun p hp ↦ if_neg fun hpT ↦ hp (Finset.mem_preimage.2 hpT)
+      fun p hp ↦ ite_eq_right fun hpT ↦ hp (Finset.mem_preimage.2 hpT)
     rw [tprod_eq_prod hout, Finset.prod_filter,
       ← Finset.prod_preimage (fun p : Nat.Primes ↦ (p : ℕ)) T hinj
         (fun x ↦ if x.Prime then L.localResidueDensity M x else 1)
-        (fun x _ hx ↦ if_neg fun hp ↦ hx ⟨⟨x, hp⟩, rfl⟩)]
+        (fun x _ hx ↦ ite_eq_right fun hp ↦ hx ⟨⟨x, hp⟩, rfl⟩)]
     refine Finset.prod_congr rfl fun p hp ↦ ?_
-    simp only [h, if_pos (Finset.mem_preimage.1 hp), if_pos p.2]
+    simp only [h, ite_eq_left (Finset.mem_preimage.1 hp), ite_eq_left p.2]
   refine ⟨hsplit ▸ hhmult.mul hmult, ?_⟩
   rw [hfin, hsplit, hhmult.tprod_mul hmult, htprod_h, hBeq]
 
@@ -275,11 +275,11 @@ theorem localResidueDensity_eq_blockFactor_mul_goodResidueFactor (L : PositiveDe
     {M : ℤ} (hM : M ≠ 0) {T : Finset ℕ} (hT : L.IsResidueBadBlock M T) (p : Nat.Primes) :
     L.localResidueDensity M p =
       (if (p : ℕ) ∈ T then L.localResidueDensity M p else 1) * L.goodResidueFactor M T p := by
-  haveI : Fact (p : ℕ).Prime := ⟨p.2⟩
+  have : Fact (p : ℕ).Prime := ⟨p.2⟩
   simp only [goodResidueFactor]
   by_cases hpT : (p : ℕ) ∈ T
-  · rw [if_pos hpT, if_pos hpT, mul_one]
-  · rw [if_neg hpT, if_neg hpT, one_mul]
+  · rw [ite_eq_left hpT, ite_eq_left hpT, mul_one]
+  · rw [ite_eq_right hpT, ite_eq_right hpT, one_mul]
     exact L.localResidueDensity_eq_levelOne (fun h2 ↦ hpT (by rw [h2]; exact hT.1)) hM
       (fun hd ↦ hpT (hT.2.1 p p.2 hd))
 
@@ -293,20 +293,20 @@ theorem multipliable_blockFactor_and_tprod (L : PositiveDefiniteIntegralLattice 
   have hfinite : (Function.mulSupport h).Finite := by
     refine (T.finite_toSet.preimage (Nat.Primes.coe_nat_injective.injOn)).subset fun p hp ↦ ?_
     by_contra hpT
-    exact hp (if_neg hpT)
-  refine ⟨multipliable_of_finite_mulSupport hfinite, ?_⟩
+    exact hp (ite_eq_right hpT)
+  refine ⟨multipliable_of_hasFiniteMulSupport hfinite, ?_⟩
   have hinj : Set.InjOn (fun p : Nat.Primes ↦ (p : ℕ))
       ((fun p : Nat.Primes ↦ (p : ℕ)) ⁻¹' (T : Set ℕ)) :=
     Nat.Primes.coe_nat_injective.injOn
   have hout : ∀ p ∉ T.preimage (fun p : Nat.Primes ↦ (p : ℕ)) hinj, h p = 1 :=
-    fun p hp ↦ if_neg fun hpT ↦ hp (Finset.mem_preimage.2 hpT)
+    fun p hp ↦ ite_eq_right fun hpT ↦ hp (Finset.mem_preimage.2 hpT)
   change ∏' p, h p = _
   rw [tprod_eq_prod hout, Finset.prod_filter,
     ← Finset.prod_preimage (fun p : Nat.Primes ↦ (p : ℕ)) T hinj
       (fun x ↦ if x.Prime then L.localResidueDensity M x else 1)
-      (fun x _ hx ↦ if_neg fun hp ↦ hx ⟨⟨x, hp⟩, rfl⟩)]
+      (fun x _ hx ↦ ite_eq_right fun hp ↦ hx ⟨⟨x, hp⟩, rfl⟩)]
   refine Finset.prod_congr rfl fun p hp ↦ ?_
-  simp only [h, if_pos (Finset.mem_preimage.1 hp), if_pos p.2]
+  simp only [h, ite_eq_left (Finset.mem_preimage.1 hp), ite_eq_left p.2]
 
 /-- The local residue densities are multipliable in rank at least four, with product the block
 product times the positive good Euler product. -/
@@ -357,7 +357,6 @@ theorem tendsto_normalizedResidueCount_factorial_tprod_localResidueDensity
   have hkT : ∀ t ∈ T, t ≤ k := fun t ht ↦ le_trans (Finset.le_sup (f := id) ht) hk
   exact (L.normalizedResidueCount_factorial_eq_block_mul hT hkT).symm
 
-set_option maxHeartbeats 2000000 in
 /-- The Fourier-free finite value density in rank at least four: the `k!`-tube masses
 `k! · ∫ 1_Ẑ(x) 1_Ẑ((Q(x) - M)/k!) dx` of the integral indicator at `M ≠ 0` converge to the singular
 series `∏'_p δ_p(M)`.  In rank four the Bruhat coefficient is not integrable, so this tube limit (not

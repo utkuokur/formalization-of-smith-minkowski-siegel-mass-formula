@@ -27,7 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 100000
 
 /-! ## Exact fundamental-domain structure -/
 
@@ -98,7 +97,7 @@ theorem lintegral_generalSpinReferenceHaar_restrict_leftPeriodize_eq_lintegral
       ∂V.fullAdelicCliffordGeneralSpinReferenceHaarMeasure.restrict
         V.fullAdelicCliffordGeneralSpinMeasurableFundamentalDomain =
       ∫⁻ y, f y ∂V.fullAdelicCliffordGeneralSpinReferenceHaarMeasure := by
-  letI : Countable
+  let : Countable
       V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup :=
     V.rationalCliffordGeneralSpinFullAdelicDiagonalSubgroup_countable
   exact

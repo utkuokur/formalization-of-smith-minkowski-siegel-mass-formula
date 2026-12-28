@@ -15,6 +15,8 @@ The final comparison with an arbitrary Haar measure only records the scalar
 supplied by Haar uniqueness. No value is assigned to that scalar here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -59,7 +61,7 @@ theorem specialFormPreservingSmoothRealChartSourceDensityMeasure_isLocallyFinite
     IsLocallyFiniteMeasure
       (specialFormPreservingSmoothRealChartSourceDensityMeasure
         F hF hdet g) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (specialFormPreservingSmoothRealChartTargetDensityMeasure
         F hF hdet g) :=
     specialFormPreservingSmoothRealChartTargetDensityMeasure_isLocallyFinite
@@ -79,7 +81,7 @@ theorem specialFormPreservingSmoothRealChartSourceDensityMeasure_isOpenPosMeasur
     Measure.IsOpenPosMeasure
       (specialFormPreservingSmoothRealChartSourceDensityMeasure
         F hF hdet g) := by
-  letI : Measure.IsOpenPosMeasure
+  let : Measure.IsOpenPosMeasure
       (specialFormPreservingSmoothRealChartTargetDensityMeasure
         F hF hdet g) :=
     specialFormPreservingSmoothRealChartTargetDensityMeasure_isOpenPosMeasure
@@ -92,7 +94,6 @@ theorem specialFormPreservingSmoothRealChartSourceDensityMeasure_isOpenPosMeasur
         (specialFormPreservingSmoothRealChart
           F hF hdet g).toHomeomorphSourceTarget.symm.surjective
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The real special-orthogonal group is locally compact. This follows from
 one exact Cayley chart and does not use a measure. -/
 theorem specialFormPreservingRealGroup_locallyCompact
@@ -104,11 +105,15 @@ theorem specialFormPreservingRealGroup_locallyCompact
   let e :=
     (specialFormPreservingSmoothRealChart
       F hF hdet g).toHomeomorphSourceTarget
-  letI : LocallyCompactSpace
+  -- Mathlib's instance is for the norm topology; instance search finds the subtype topology.
+  have : LocallyCompactSpace
+      (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℝ))).toSubmodule :=
+    @locallyCompact_of_proper _ _ (FiniteDimensional.proper_real _)
+  let : LocallyCompactSpace
       (specialFormPreservingSmoothRealChart F hF hdet g).target :=
     (specialFormPreservingSmoothRealChart
       F hF hdet g).open_target.locallyCompactSpace
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingSmoothRealChart F hF hdet g).source :=
     e.isOpenEmbedding.locallyCompactSpace
   let x :
@@ -158,12 +163,11 @@ theorem
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0) :
     IsFiniteMeasureOnCompacts
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet) := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet) :=
     specialFormPreservingSmoothRealDifferentialMeasure_isLocallyFinite
       F hF hdet
-  set_option synthInstance.maxHeartbeats 200000 in
-    infer_instance
+  infer_instance
 
 instance specialFormPreservingSmoothRealDifferentialMeasure_instFiniteOnCompacts
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0) :
@@ -221,13 +225,13 @@ theorem specialFormPreservingSmoothRealDifferentialMeasure_regular
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0) :
     Measure.Regular
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet) := by
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_locallyCompact F hF hdet
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       (specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_secondCountable F
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet) :=
     specialFormPreservingSmoothRealDifferentialMeasure_isLocallyFinite
       F hF hdet

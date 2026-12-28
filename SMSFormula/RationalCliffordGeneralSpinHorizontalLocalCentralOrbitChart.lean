@@ -16,8 +16,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- A real central orbit through a fixed Spin-chart point meets the intrinsic
 identity sheet in exactly the chosen real square branch. -/
@@ -49,7 +47,7 @@ theorem preimage_realCliffordGeneralSpinCentralOrbit_identityChart
         simpa [hnegUnits] using hy.1
       have hother : (-a, s) ∈ e.source := ⟨hnegSource, hs⟩
       have heq : e y = e (-a, s) := by
-        simpa [e, hnegUnits] using hcoord
+        simpa [e, hnegUnits] using! hcoord
       have hparam : y = (-a, s) := e.injOn hy hother heq
       have horbit :
           V.cliffordGeneralSpinCentralSpinMultiplication ℝ (-a, s) =

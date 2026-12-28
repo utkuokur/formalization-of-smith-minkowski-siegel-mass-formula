@@ -76,9 +76,9 @@ theorem isFiberEulerRatio_of_measure (hn : 1 ≤ n) (b : ℝ)
       (σ ((fun g ↦ g • x₀) '' (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup)) /
         nativeShellMeasureOnValueFiber L P hx
           ((fun g ↦ g • x₀) '' (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))) := by
-  letI := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n + 1)
-  letI := secondCountableTopology_fiberActingGroup L
-  letI := sigmaCompactSpace_fiberActingGroup L
+  let := smulInvariantMeasure_nativeShellMeasureOnValueFiber L P hx (by omega : 2 ≤ n + 1)
+  let := secondCountableTopology_fiberActingGroup L
+  let := sigmaCompactSpace_fiberActingGroup L
   have hσ := eq_smul_of_compactOpen_subgroup σ (nativeShellMeasureOnValueFiber L P hx)
     (isTransitiveAction_nativeValueFiber L P hx) x₀ K hc ho (nativeShellMeasureOnValueFiber_ne_zero L P hx)
   have key : ∀ A, (σ ((fun g ↦ g • x₀) ''

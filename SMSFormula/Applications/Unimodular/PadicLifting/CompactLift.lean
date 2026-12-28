@@ -49,7 +49,7 @@ lemma isClosed_powDiv_preimage {X : Type*} [TopologicalSpace X]
   have hset : {x | PowDiv k (f x)} =
       ⋂ i : Fin n, ⋂ j : Fin n, {x | (p : ℤ_[p]) ^ k ∣ f x i j} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, PowDiv]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, PowDiv]
   rw [hset]
   exact isClosed_iInter fun i => isClosed_iInter fun j =>
     (isClosed_powDiv_scalar k).preimage (hf.matrix_elem i j)
@@ -66,7 +66,7 @@ lemma eq_zero_of_forall_pow_dvd (x : ℤ_[p])
 
 lemma matrix_eq_zero_of_forall_powDiv (A : Mat p n)
     (hA : ∀ k : ℕ, PowDiv k A) : A = 0 := by
-  ext i j
+  funext i j
   exact eq_zero_of_forall_pow_dvd (A i j) (fun k => hA k i j)
 
 /-- Nested closed constraints in a compact space. Only finite solvability is

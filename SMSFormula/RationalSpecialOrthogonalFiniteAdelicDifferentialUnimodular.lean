@@ -26,8 +26,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 1600000
 
 local instance finiteAdelicUnimodularPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -195,7 +193,7 @@ instance heightOnePadicSpecialOrthogonalIntegralMeasure_isInvInvariant
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Measure.IsInvInvariant
       (V.heightOnePadicSpecialOrthogonalIntegralMeasure v) := by
-  letI : Measure.IsInvInvariant
+  let : Measure.IsInvInvariant
       (V.padicInvariantDifferentialGroupMeasure
         (Rat.HeightOneSpectrum.primesEquiv v).1) :=
     V.padicInvariantDifferentialGroupMeasure_isInvInvariant
@@ -226,12 +224,12 @@ instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsInvInvariant
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) := by
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       IsProbabilityMeasure
         (V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1) :=
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isProbability
       V v.1
-  letI (v : {v // v ∉ S}) :
+  let (v : {v // v ∉ S}) :
       Measure.IsInvInvariant
         (V.heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure v.1) :=
     heightOnePadicSpecialOrthogonalNormalizedIntegralMeasure_isInvInvariant
@@ -260,21 +258,21 @@ instance
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     Measure.IsInvInvariant
       (V.finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure S) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S) :=
     finiteAdelicSpecialOrthogonalExceptionalProductMeasure_isSigmaFinite V S
-  letI : SFinite
+  let : SFinite
       (V.finiteAdelicSpecialOrthogonalExceptionalProductMeasure S) := by
     infer_instance
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) :=
     finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure_isProbability V S
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) := by
     infer_instance
-  letI : SFinite
-      (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) := by
-    infer_instance
+  let : SFinite
+      (V.finiteAdelicSpecialOrthogonalNormalizedIntegralTailMeasure S) :=
+    @instSFiniteOfSigmaFinite _ _ _ (IsFiniteMeasure.toSigmaFinite _)
   unfold finiteAdelicSpecialOrthogonalExceptionalTailCylinderSourceMeasure
   exact Measure.isInvInvariant_prod _ _
 
@@ -292,8 +290,9 @@ instance
     (V.finiteAdelicSpecialOrthogonalExceptionalTailMixedHomeomorph S
       |>.continuous.measurable)
     (fun x ↦
-      (V.finiteAdelicSpecialOrthogonalExceptionalTailMixedContinuousMulEquiv S
-        |>.map_inv x))
+      @MulEquiv.map_inv _ _ _ Group.toDivisionMonoid
+        (V.finiteAdelicSpecialOrthogonalExceptionalTailMixedContinuousMulEquiv
+          S).toMulEquiv x)
 
 /-- Coherent scalar normalization preserves mixed-block inversion
 invariance. -/

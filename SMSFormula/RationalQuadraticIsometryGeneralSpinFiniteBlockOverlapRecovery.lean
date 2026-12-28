@@ -21,8 +21,6 @@ open MeasureTheory
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -78,7 +76,6 @@ theorem measurableSet_blockFiniteExceptionalPadicCentralFiberSourceOverlapCarrie
     (P.isOpen_blockPadicCentralFiberSourceOverlap
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx).measurableSet
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The dependent product of transported overlap measures maps under the
 existing inverse-presentation coordinate map to the literal restriction of
 the fixed block exceptional Haar product. -/
@@ -102,15 +99,11 @@ theorem map_transportedFiniteExceptionalPadicCentralFiberSourceOverlapMeasure_eq
   let μ := fun v : I ↦
     P.transportedPadicCentralFiberSourceOverlapProductMeasure
       (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
-  let f := fun v : J ↦
-    fun g : α (e v) ↦
-      (by
-        let h := P.transportedPadicCentralFiberSourceOverlapHomeomorphBlock
-          (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
-          (by
-            simpa only [e, blockFiniteExceptionalPlaceEquiv] using g)
-        simpa only [e, blockFiniteExceptionalPlaceEquiv] using h.1 :
-        (P.blockSpace hx).HeightOnePadicCliffordGeneralSpinGroup v.1)
+  let f : (v : J) → α (e v) →
+      (P.blockSpace hx).HeightOnePadicCliffordGeneralSpinGroup v.1 :=
+    fun v g ↦
+      (P.transportedPadicCentralFiberSourceOverlapHomeomorphBlock
+        (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx g).1
   have hlocal (v : J) :
       Measure.map (f v) (μ (e v)) =
         ((P.blockSpace hx)
@@ -123,22 +116,21 @@ theorem map_transportedFiniteExceptionalPadicCentralFiberSourceOverlapMeasure_eq
     rw [show f v = Subtype.val ∘ h by
       funext g
       rfl]
-    rw [← Measure.map_map continuous_subtype_val.measurable h.measurable]
+    refine (Measure.map_map continuous_subtype_val.measurable h.measurable).symm.trans ?_
     have htransport :
         Measure.map h
             (P.transportedPadicCentralFiberSourceOverlapProductMeasure
               (Rat.HeightOneSpectrum.primesEquiv (e v).1).1 hx) =
           P.blockPadicCentralFiberSourceOverlapHaarMeasure
             (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx := by
-      simpa only [e, blockFiniteExceptionalPlaceEquiv] using
-        P.map_transportedPadicCentralFiberSourceOverlapProductMeasure_to_block
-          (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
-    rw [htransport]
+      exact P.map_transportedPadicCentralFiberSourceOverlapProductMeasure_to_block
+        (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
+    refine (congrArg (Measure.map Subtype.val) htransport).trans ?_
     simpa only [e, blockFiniteExceptionalPlaceEquiv,
       heightOnePadicCliffordGeneralSpinHorizontalHaarMeasure] using
       P.map_blockPadicCentralFiberSourceOverlapHaarMeasure_subtype
         (Rat.HeightOneSpectrum.primesEquiv v.1).1 hx
-  letI (v : J) : SigmaFinite (Measure.map (f v) (μ (e v))) := by
+  let (v : J) : SigmaFinite (Measure.map (f v) (μ (e v))) := by
     rw [hlocal]
     infer_instance
   let reindex := (MeasurableEquiv.piCongrLeft α e).symm
@@ -150,7 +142,7 @@ theorem map_transportedFiniteExceptionalPadicCentralFiberSourceOverlapMeasure_eq
       MeasureTheory.measurePreserving_piCongrLeft μ e
     exact (MeasurePreserving.symm reindex.symm hback).map_eq
   have hfiber : Measurable fiber := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro v
     have hfv : Measurable (f v) := by
       let h := P.transportedPadicCentralFiberSourceOverlapHomeomorphBlock
@@ -248,8 +240,8 @@ theorem map_transportedFiniteAdelicPresentationOverlapCylinderSourceMeasure_eq_r
   let μT := (P.blockSpace hx)
     |>.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S
   let f := P.blockFiniteExceptionalOverlapToExceptionalProduct hx hS
-  letI : SigmaFinite μE := Measure.pi.sigmaFinite _
-  letI : SFinite μE := by infer_instance
+  let : SigmaFinite μE := Measure.pi.sigmaFinite _
+  let : SFinite μE := by infer_instance
   have hf : Measurable f :=
     P.measurable_blockFiniteExceptionalOverlapToExceptionalProduct hx hS
   have hE : Measure.map f μE =

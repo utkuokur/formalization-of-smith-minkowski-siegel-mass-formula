@@ -5,7 +5,7 @@ import SMSFormula.AdelicGaussianDualCarrierCore
 import SMSFormula.RationalAdeleDualTestGeometricCovariance
 import SMSFormula.RationalAdeleRankOneEisensteinSiegelWeyl
 import SMSFormula.RationalAdeleRealCuspGaussianFactorization
-import Mathlib.Data.Rat.Star
+import Mathlib.Algebra.Order.Star.Rat
 
 /-!
 # Rank-one adelic Poisson summation for the DUAL-carrier test
@@ -56,7 +56,7 @@ theorem rationalAdeleRankOneAdelicBruhatCoefficient_polarGaussianDual_eq_real_mu
       polarRealGaussianFourierProduct L
           (b - (rationalAdeleRealScalar a : ℂ) * Complex.I) 0 *
         L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegralAt a.2 := by
-  letI : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
+  let : SigmaFinite (rationalFiniteAdeleCoordinateAddHaarMeasure n) := by
     rw [rationalFiniteAdeleCoordinateAddHaarMeasure]
     infer_instance
   let V := L.rationalQuadraticSpaceMatrix
@@ -112,8 +112,13 @@ theorem polarDeterminant_sq_mul_finiteAdelicQuadraticFormValue_mem_integral (L :
     PositiveDefiniteIntegralLattice.IntegralFiniteAdelePhase.finitePolarDualLattice_subset_standardDividedLattice L hx
   have hQ : L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue
       (L.polarDeterminant.natAbs • x) ∈ integralFiniteAdeleSubring := by
-    simpa [finiteAdelicQuadraticFormValue] using
-      L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring _ _ hD hD
+    have hmat : L.rationalQuadraticSpaceMatrix.finiteAdelicFormMatrix =
+        L.finiteAdelicFormMatrix := by
+      rw [RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
+        rationalQuadraticSpaceMatrix_pairingMatrix,
+        ← L.finiteAdelicFormMatrix_eq_map_rationalFormMatrix]
+    rw [finiteAdelicQuadraticFormValue, hmat]
+    exact L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring _ _ hD hD
   have hhom : L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue
       (L.polarDeterminant.natAbs • x) =
       ((L.polarDeterminant.natAbs ^ 2 : ℕ) : RationalFiniteAdele) *
@@ -615,12 +620,11 @@ theorem complexValueFourierDensity_polarGaussianDual_div_eq (L : PositiveDefinit
       (by simpa using hc) (-((k : ℚ) / L.dualGaussPeriod)),
     L.integral_dualFiniteLocal_eq_tsum_of_int hrank hint,
     integral_archimedeanLocal_eq_real, fourier_polarArchimedeanBruhatFactor_eq_integral]
-  congr 1
+  refine congrArg₂ (· * ·) ?_ ?_
   · refine integral_congr_ae (Filter.Eventually.of_forall fun v ↦ ?_)
     push_cast
     rfl
-  · congr 1
-    refine tsum_congr fun r ↦ ?_
+  · refine congrArg (fun t => ((L.dualGaussPeriod : ℂ))⁻¹ * t) (tsum_congr fun r ↦ ?_)
     rw [fourier_coe_div_eq_fourierChar_inv]
 
 /-! ## The canonical splitting `ℚ ≃ (ℚ ∩ [0,N)) × ℤ` and the assembly -/
@@ -653,7 +657,6 @@ def rationalPeriodFloorEquiv {N : ℕ} (hN : N ≠ 0) : ℚ ≃ RationalPeriodRe
     · change ⌊(r + N * m) / N⌋ = m
       rw [hdiv, Int.floor_add_intCast, hfl, zero_add]
 
-set_option maxHeartbeats 1000000 in
 /-- Rank-one adelic Poisson summation for the dual Bruhat family:
 `∑_{t ∈ ℚ} B_Ψ(t) = ∑_{k ∈ ℤ} d_Ψ(k / N)`. -/
 theorem tsum_bruhat_polarGaussianDual_eq_tsum_int_density (L : PositiveDefiniteIntegralLattice n) {c : ℝ}
@@ -692,14 +695,13 @@ theorem tsum_bruhat_polarGaussianDual_eq_tsum_int_density (L : PositiveDefiniteI
       intro m
       rw [hB]
       congr 1
-      · push_cast; rfl
-      · change L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegralAt
-            (algebraMap ℚ RationalFiniteAdele (r.1 + N * m)) =
-          L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegralAt
-            (algebraMap ℚ RationalFiniteAdele r.1)
-        rw [map_add, map_mul]
-        exact RationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegralAt_add_period
-          L _ _ (algebraMap_intCast_mem_integralFiniteAdeleSubring m)
+      change L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegralAt
+          (algebraMap ℚ RationalFiniteAdele (r.1 + N * m)) =
+        L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegralAt
+          (algebraMap ℚ RationalFiniteAdele r.1)
+      rw [map_add, map_mul]
+      exact RationalQuadraticSpaceMatrix.rationalFiniteAdeleDualQuadraticGaussIntegralAt_add_period
+        L _ _ (algebraMap_intCast_mem_integralFiniteAdeleSubring m)
     simp_rw [hper]
     rw [tsum_mul_right, L.tsum_polarArchimedeanBruhatFactor_add_mul_int hc hn3 hNpos,
       tsum_mul_right]

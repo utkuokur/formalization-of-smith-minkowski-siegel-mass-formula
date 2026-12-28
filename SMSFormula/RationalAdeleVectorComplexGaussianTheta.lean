@@ -249,7 +249,7 @@ theorem tsum_shiftedMatrixGaussianSummand_complex_pureImaginaryLinear_eq_schur
     intro u
     simpa [f, e, complexSchurDualGaussianFamilyOfRealLinear,
       pureImaginaryLinear, ← mul_assoc, ← pow_two, Complex.I_sq,
-      sumInrTransformedLinear_pureImaginaryLinear S hs.ne' r] using
+      sumInrTransformedLinear_pureImaginaryLinear S hs.ne' r, ← sub_eq_add_neg] using
         (tsum_shiftedMatrixGaussianSummand_sum_eq_schur
           S hS hb (pureImaginaryLinear r) u)
   calc

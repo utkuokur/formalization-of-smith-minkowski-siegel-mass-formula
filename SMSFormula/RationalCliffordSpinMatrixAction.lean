@@ -44,7 +44,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 returns the original matrix when two is invertible. -/
 theorem toMatrix'_toQuadraticMap'_of_isSymm
     (A : Matrix ι ι R) (hA : A.IsSymm) :
-    A.toQuadraticMap'.toMatrix' = A := by
+    A.toQuadraticForm'.toMatrix' = A := by
   rw [QuadraticForm.toMatrix']
   have hsymm : (Matrix.toBilin' A).IsSymm := by
     constructor
@@ -75,7 +75,7 @@ variable {n : ℕ}
 /-- The rational quadratic form represented by `V.pairingMatrix`. -/
 def quadraticForm (V : RationalQuadraticSpaceMatrix n) :
     QuadraticForm ℚ (Fin n → ℚ) :=
-  V.pairingMatrix.toQuadraticMap'
+  V.pairingMatrix.toQuadraticForm'
 
 @[simp]
 theorem quadraticForm_toMatrix' (V : RationalQuadraticSpaceMatrix n) :

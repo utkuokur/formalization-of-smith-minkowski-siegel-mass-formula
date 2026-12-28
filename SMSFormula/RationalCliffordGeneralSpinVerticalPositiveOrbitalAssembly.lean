@@ -19,8 +19,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 900000
-set_option maxHeartbeats 3000000
 
 local instance positiveOrbitalAssemblyDiagonalImageNormal
     (L : PositiveDefiniteIntegralLattice (r + 2)) :

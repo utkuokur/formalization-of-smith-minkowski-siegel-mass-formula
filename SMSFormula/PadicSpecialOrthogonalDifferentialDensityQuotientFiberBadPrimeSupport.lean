@@ -36,7 +36,7 @@ theorem
                 q.1 //
             L.localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRangeToQuotientFamily
                 q.1 u = Y} = 1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   intro Y
   exact
     L.natCard_localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRangeToQuotientFamily_fiber_eq_one_of_polarDeterminant_val_eq_zero
@@ -57,7 +57,7 @@ theorem
       associatedBilinearDualQuotientCount L q.1
         (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
           q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   exact
     L.natCard_localPadicSpecialOrthogonalDifferentialDensityOrdinaryReductionRange_eq_associatedBilinearDualQuotientCount_of_polarDeterminant_val_eq_zero
       q.1

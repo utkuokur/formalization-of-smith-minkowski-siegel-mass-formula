@@ -21,8 +21,6 @@ local instance horizontalFullCentralOrbitDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-- The full `GSpin` real--finite equivalence carries a central scalar to the
 pair of the corresponding real and finite central scalars. -/

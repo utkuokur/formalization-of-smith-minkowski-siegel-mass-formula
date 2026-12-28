@@ -20,8 +20,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance localPointRestrictionRealPointGroupMeasurableSpace :
     MeasurableSpace (V.specialOrthogonalMatrixGroup ℝ) := borel _
@@ -74,7 +72,8 @@ theorem map_eq_smul_restrict_range_of_map_rangeRestrict_eq_smul_comap
     _ = Measure.map f.range.subtype
         (c • Measure.comap f.range.subtype nu) := congrArg _ h
     _ = c • Measure.map f.range.subtype
-        (Measure.comap f.range.subtype nu) := by rw [Measure.map_smul]
+        (Measure.comap f.range.subtype nu) := by
+      rw [Measure.map_smul _ i.measurable.aemeasurable]
     _ = c • nu.restrict (Set.range f.range.subtype) := by
       rw [i.map_comap]
     _ = c • nu.restrict (f.range : Set H) := by
@@ -102,7 +101,8 @@ theorem map_eq_smul_smul_restrict_range_of_map_rangeRestrict_eq_smul_smul_comap
         (c • (d • Measure.comap f.range.subtype nu)) := congrArg _ h
     _ = c • (d • Measure.map f.range.subtype
         (Measure.comap f.range.subtype nu)) := by
-      rw [Measure.map_smul, Measure.map_smul]
+      rw [Measure.map_smul _ i.measurable.aemeasurable,
+        Measure.map_smul _ i.measurable.aemeasurable]
     _ = c • (d • nu.restrict (Set.range f.range.subtype)) := by
       rw [i.map_comap]
     _ = c • (d • nu.restrict (f.range : Set H)) := by
@@ -128,7 +128,7 @@ theorem map_realCliffordSpinCandidateChartGluedMeasure_eq_two_smul_restrict_imag
     2 V.realCliffordSpinCandidateChartGluedMeasure
     (show Measure V.RealSpecialOrthogonalGroup from
       V.realInvariantDifferentialGroupMeasure)
-  simpa [realCliffordSpinCandidateImageDifferentialMeasure] using
+  simpa [realCliffordSpinCandidateImageDifferentialMeasure] using!
     V.map_realCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure
 
 /-- At every p-adic place the point-map pushforward in ambient `SO` is twice
@@ -150,7 +150,7 @@ theorem map_padicCliffordSpinCandidateChartGluedMeasure_eq_two_smul_restrict_ima
     2 (V.padicCliffordSpinCandidateChartGluedMeasure p)
     (show Measure (V.specialOrthogonalMatrixGroup ℚ_[p]) from
       V.padicInvariantDifferentialGroupMeasure p)
-  simpa [padicCliffordSpinCandidateImageDifferentialMeasure] using
+  simpa [padicCliffordSpinCandidateImageDifferentialMeasure] using!
     V.map_padicCliffordSpinCandidateChartGluedMeasure_eq_two_smul_imageMeasure p
 
 local instance localPointRestrictionHeightPrimeFact

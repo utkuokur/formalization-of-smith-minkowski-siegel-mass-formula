@@ -55,7 +55,7 @@ theorem
   let ν :=
     identitySpecialOrthogonalNorthPoleCoordinateHemisphereProbabilityMeasure
       (n + 1)
-  letI : IsFiniteMeasure ν :=
+  let : IsFiniteMeasure ν :=
     ⟨by
       change
         identitySpecialOrthogonalNorthPoleCoordinateHemisphereProbabilityMeasure

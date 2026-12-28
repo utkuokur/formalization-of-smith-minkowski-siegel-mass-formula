@@ -19,6 +19,8 @@ difference expansion.  It is odd-prime only: at `p = 2`, `g + 1` need not be a
 matrix unit over `Z_2`.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -269,8 +271,15 @@ theorem
     have h :=
       L.add_mem_localPadicSpecialOrthogonalDifferentialDensityCongruenceSourceAmbientSet_of_mem_formElementaryBall_add_pairingDeterminantVal
         p hp2 (X + Y) (-Y) hXY (by
-          simpa only [mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper,
-            Submodule.coe_neg, Matrix.mul_neg, Matrix.neg_apply, norm_neg] using hY)
+          have hY' :=
+            (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper p _
+              L.rationalFormMatrix (L.form_symm.map _) L.rationalFormMatrix_det_ne_zero Y).mp hY
+          refine
+            (mem_skewAdjointFormElementaryPadicUniformCoordinateBall_iff_upper p _
+              L.rationalFormMatrix (L.form_symm.map _) L.rationalFormMatrix_det_ne_zero
+                (-Y)).mpr fun q => ?_
+          have hq := hY' q
+          rwa [Submodule.coe_neg, Matrix.mul_neg, Matrix.neg_apply, norm_neg])
     simpa [add_assoc] using h
   · intro hX
     exact

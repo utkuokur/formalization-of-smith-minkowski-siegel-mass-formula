@@ -10,7 +10,7 @@ variable {p n : ℕ} [Fact p.Prime]
 theorem matrix_isUnit_of_unit_reduction_det (precision : ℕ) (hprecision : 0 < precision)
     (matrix : Mat p n)
     (hdet : IsUnit (matrix.map (PadicInt.toZModPow precision)).det) : IsUnit matrix := by
-  letI : Fact (p ^ 1).Prime := ⟨by simpa using (Fact.out : p.Prime)⟩
+  let : Fact (p ^ 1).Prime := ⟨by simpa using (Fact.out : p.Prime)⟩
   apply (Matrix.isUnit_iff_isUnit_det matrix).mpr
   have hfinite : IsUnit (PadicInt.toZModPow precision matrix.det) := by
     simpa only [RingHom.map_det, RingHom.mapMatrix_apply] using hdet

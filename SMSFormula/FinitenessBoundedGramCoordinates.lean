@@ -20,7 +20,6 @@ open Matrix
 
 noncomputable section
 
-set_option linter.unusedSimpArgs false
 
 namespace PositiveDefiniteIntegralLattice
 
@@ -154,7 +153,7 @@ def intMatrixRatLinear {m n : ℕ} (P : Matrix (Fin n) (Fin m) ℤ) :
   map_smul' r v := by
     ext i
     simp [Matrix.mulVec, dotProduct, Finset.mul_sum, smul_eq_mul, mul_assoc,
-      mul_left_comm, mul_comm]
+      mul_comm]
 
 @[simp]
 lemma intMatrixRatLinear_apply {m n : ℕ}
@@ -218,8 +217,6 @@ def denominatorClearedSubmodule (d : ℤ)
     intro z w hz hw
     change (d : ℚ)⁻¹ • intVectorToRatLinear n (z + w) ∈ Ω
     rw [map_add]
-    change (d : ℚ)⁻¹ •
-        (intVectorToRatLinear n z + intVectorToRatLinear n w) ∈ Ω
     rw [smul_add]
     exact add_mem hz hw
   smul_mem' := by
@@ -434,7 +431,7 @@ def scaledComplementMap
   toFun z := (m : ℚ)⁻¹ • intVectorToRatLinear n (C.mulVec z)
   map_add' z w := by
     ext i
-    simp [Matrix.mulVec, Finset.sum_add_distrib, mul_add]
+    simp [Matrix.mulVec, mul_add]
   map_smul' r z := by
     ext i
     simp [Matrix.mulVec, dotProduct, Finset.mul_sum, smul_eq_mul, mul_assoc,
@@ -457,7 +454,7 @@ lemma intMatrixRatLinear_scaledComplementMap
       scaledComplementMap (P * C) m z := by
   ext i
   simp [intMatrixRatLinear, scaledComplementMap, Matrix.mulVec, dotProduct,
-    Matrix.mul_apply, Finset.sum_mul, Finset.mul_sum, smul_eq_mul, mul_assoc,
+    Matrix.mul_apply, Finset.mul_sum, smul_eq_mul, mul_assoc,
     mul_left_comm, mul_comm]
   rw [Finset.sum_comm]
 

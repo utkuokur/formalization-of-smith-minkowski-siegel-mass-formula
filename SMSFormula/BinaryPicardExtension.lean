@@ -41,7 +41,7 @@ theorem orderLocalizationMap_eq_id (hD : b^2-4*a*c < 0) :
       (orderToRingOfIntegers a b c).toRingHom
       (orderToRingOfIntegers_nonZeroDivisors a b c) =
         RingHom.id (FractionRing (CoefficientOrder a b c)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply IsLocalization.map_unique
   intro x
   rfl
@@ -53,9 +53,9 @@ theorem coe_orderIdealExtension (hD : b^2-4*a*c < 0)
       Submodule (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
         (FractionRing (CoefficientOrder a b c))) =
       Submodule.span _ (J : Set (FractionRing (CoefficientOrder a b c))) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   simp only [orderIdealExtension,FractionalIdeal.extendedHom'_apply,
-    FractionalIdeal.coe_extended_eq_span,orderLocalizationMap_eq_id a b c hD,
+    FractionalIdeal.coeToSubmodule_extended_eq_span,orderLocalizationMap_eq_id a b c hD,
     RingHom.id_apply]
   congr 1
   exact Set.image_id _
@@ -66,7 +66,7 @@ theorem orderIdealExtension_spanSingleton (hD : b^2-4*a*c < 0)
     letI := fractionNumberField a b c hD
     orderIdealExtension a b c hD (FractionalIdeal.spanSingleton _ x) =
       FractionalIdeal.spanSingleton _ x := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply FractionalIdeal.coeToSubmodule_injective
   change (orderIdealExtension a b c hD (FractionalIdeal.spanSingleton _ x) :
     Submodule (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
@@ -77,13 +77,13 @@ theorem orderIdealExtension_spanSingleton (hD : b^2-4*a*c < 0)
           (FractionRing (CoefficientOrder a b c))) : Submodule
           (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
           (FractionRing (CoefficientOrder a b c)))
-  rw [coe_orderIdealExtension,FractionalIdeal.coe_spanSingleton]
+  rw [coe_orderIdealExtension,FractionalIdeal.coeToSubmodule_spanSingleton]
   apply le_antisymm
   · apply Submodule.span_le.mpr
     intro y hy
     obtain ⟨r,hr⟩ := (FractionalIdeal.mem_spanSingleton _).mp hy
     rw [← hr]
-    simpa only [Algebra.smul_def,orderToRingOfIntegers_coe] using
+    simpa only [Algebra.smul_def,orderToRingOfIntegers_coe,SetLike.mem_coe] using
       (Submodule.span (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) {x}).smul_mem (orderToRingOfIntegers a b c r)
       (Submodule.subset_span (Set.mem_singleton x))
   · apply Submodule.span_le.mpr
@@ -113,20 +113,20 @@ theorem orderIdealExtension_mem_iff_mul_maximalOrder (hD : b^2-4*a*c < 0)
       change y ∈ ((J*maximalOrderFractionalIdeal a b c hD : FractionalIdeal
         (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) :
           Submodule (CoefficientOrder a b c) (FractionRing (CoefficientOrder a b c))) at hy
-      rw [FractionalIdeal.coe_mul] at hy
+      rw [FractionalIdeal.coeToSubmodule_mul] at hy
       refine Submodule.mul_induction_on hy (fun u hu v hv => ?_) (fun u v hu hv => ?_)
       · have hm := (maximalOrderSubalgebra a b c).mul_mem ⟨r,rfl⟩ hv
         have hh := FractionalIdeal.mul_mem_mul hu
           (show algebraMap _ _ r*v ∈ maximalOrderFractionalIdeal a b c hD from hm)
         convert hh using 1
         ring
-      · simpa only [mul_add] using ((J*maximalOrderFractionalIdeal a b c hD : FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) : Submodule (CoefficientOrder a b c) (FractionRing (CoefficientOrder a b c))).add_mem
+      · simpa only [mul_add,FractionalIdeal.mem_coeToSubmodule] using ((J*maximalOrderFractionalIdeal a b c hD : FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) : Submodule (CoefficientOrder a b c) (FractionRing (CoefficientOrder a b c))).add_mem
           hu hv
   · intro hx
     change x ∈ ((J*maximalOrderFractionalIdeal a b c hD : FractionalIdeal
         (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c))) :
           Submodule (CoefficientOrder a b c) (FractionRing (CoefficientOrder a b c))) at hx
-    rw [FractionalIdeal.coe_mul] at hx
+    rw [FractionalIdeal.coeToSubmodule_mul] at hx
     refine Submodule.mul_induction_on hx (fun u hu v hv => ?_)
       (fun u v hu hv => Submodule.add_mem _ hu hv)
     obtain ⟨r,rfl⟩ := (mem_maximalOrderFractionalIdeal a b c hD v).mp hv
@@ -144,7 +144,7 @@ theorem orderIdealExtension_toPrincipalIdeal (hD : b^2-4*a*c < 0)
       (toPrincipalIdeal (CoefficientOrder a b c) _ x) =
         toPrincipalIdeal
           (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c))) _ x := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   apply Units.ext
   simp only [Units.coe_map,coe_toPrincipalIdeal]
   exact orderIdealExtension_spanSingleton a b c hD x.val
@@ -164,7 +164,7 @@ noncomputable def orderPicardExtension (hD : b^2-4*a*c < 0) :
     (toPrincipalIdeal _ _ x))=1
   rw [orderIdealExtension_toPrincipalIdeal]
   apply ClassGroup.mk_eq_one_iff.mpr
-  rw [coe_toPrincipalIdeal,FractionalIdeal.coe_spanSingleton]
+  rw [coe_toPrincipalIdeal,FractionalIdeal.coeToSubmodule_spanSingleton]
   exact ⟨⟨_,rfl⟩⟩
 
 /-- The class extension computes on any actual invertible ideal, with no
@@ -175,7 +175,7 @@ theorem orderPicardExtension_mk (hD : b^2-4*a*c < 0)
     orderPicardExtension a b c hD (ClassGroup.mk _ J) =
       ClassGroup.mk (FractionRing (CoefficientOrder a b c))
         (Units.map (orderIdealExtension a b c hD).toMonoidHom J) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [← ClassGroup.Quot_mk_eq_mk]
   rfl
 
@@ -194,7 +194,7 @@ theorem orderIdealExtension_residueConnectingIdeal (hD : b^2-4*a*c < 0)
 theorem orderPicardExtension_conductorResidueClassHom (hD : b^2-4*a*c < 0)
     (q : ConductorResidueUnits a b c) :
     orderPicardExtension a b c hD (conductorResidueClassHom a b c hD q)=1 := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [conductorResidueClassHom,MonoidHom.comp_apply,orderPicardExtension_mk]
   have h : Units.map (orderIdealExtension a b c hD).toMonoidHom
       (residueConnectingIdealUnit a b c hD q)=1 := by
@@ -228,7 +228,7 @@ theorem orderPicardExtension_mk_eq_one_iff (hD : b^2-4*a*c < 0)
     orderPicardExtension a b c hD (ClassGroup.mk _ J)=1 ↔
       ∃ x : (FractionRing (CoefficientOrder a b c))ˣ,
         orderIdealExtension a b c hD J = FractionalIdeal.spanSingleton _ x.val := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [orderPicardExtension_mk]
   constructor
   · exact FractionalIdeal.exists_unit_generator_of_class_eq_one _
@@ -237,7 +237,7 @@ theorem orderPicardExtension_mk_eq_one_iff (hD : b^2-4*a*c < 0)
     change (orderIdealExtension a b c hD J : Submodule
       (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))
         (FractionRing (CoefficientOrder a b c))).IsPrincipal
-    rw [hx,FractionalIdeal.coe_spanSingleton]
+    rw [hx,FractionalIdeal.coeToSubmodule_spanSingleton]
     exact ⟨⟨_,rfl⟩⟩
 
 
@@ -248,7 +248,7 @@ theorem exists_unit_representative_extension_one (hD : b^2-4*a*c < 0)
     (d : ClassGroup (CoefficientOrder a b c)) (hd : orderPicardExtension a b c hD d=1) :
     ∃ J : (FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c)))ˣ,
       ClassGroup.mk _ J=d ∧ orderIdealExtension a b c hD J=1 := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   revert hd
   refine ClassGroup.induction (FractionRing (CoefficientOrder a b c)) (fun J hd => ?_) d
   obtain ⟨x,hx⟩ := (orderPicardExtension_mk_eq_one_iff a b c hD J).mp hd
@@ -259,12 +259,12 @@ theorem exists_unit_representative_extension_one (hD : b^2-4*a*c < 0)
       rw [show (P : FractionalIdeal (CoefficientOrder a b c)⁰
         (FractionRing (CoefficientOrder a b c))) =
         FractionalIdeal.spanSingleton _ x⁻¹.val from coe_toPrincipalIdeal x⁻¹,
-        FractionalIdeal.coe_spanSingleton]
+        FractionalIdeal.coeToSubmodule_spanSingleton]
       exact ⟨⟨_,rfl⟩⟩
     rw [map_mul,hp,mul_one]
   · change orderIdealExtension a b c hD ((J : FractionalIdeal (CoefficientOrder a b c)⁰ (FractionRing (CoefficientOrder a b c)))*P.val)=1
     rw [map_mul,hx,show P.val=FractionalIdeal.spanSingleton _ x⁻¹.val from coe_toPrincipalIdeal x⁻¹,
-      orderIdealExtension_spanSingleton,FractionalIdeal.spanSingleton_mul_spanSingleton]
+      orderIdealExtension_spanSingleton,← map_mul]
     simp
 
 /-- A normalized ideal lies inside the same maximal order and absorbs the
@@ -339,12 +339,12 @@ theorem orderPicardExtension_injective_of_index_one (hD : b^2-4*a*c < 0)
   have hC : conductorFractionalIdeal a b c hD=1 := by
     have hCT : conductorFractionalIdeal a b c hD=maximalOrderFractionalIdeal a b c hD := by
       unfold conductorFractionalIdeal
-      rw [hI,Nat.cast_one,FractionalIdeal.spanSingleton_one,one_mul]
+      rw [hI,Nat.cast_one,map_one,one_mul]
     exact le_antisymm (conductorFractionalIdeal_le_one a b c hD)
       (hCT ▸ one_le_maximalOrderFractionalIdeal a b c hD)
   obtain ⟨hl,hu,_⟩ := conductor_bounds_of_extension_one a b c hD J.val hJ
   have hT : maximalOrderFractionalIdeal a b c hD=1 := by
-    simpa only [conductorFractionalIdeal,hI,Nat.cast_one,FractionalIdeal.spanSingleton_one,one_mul]
+    simpa only [conductorFractionalIdeal,hI,Nat.cast_one,map_one,one_mul]
       using hC
   have hval : J.val=1 := le_antisymm (hT ▸ hu) (hC ▸ hl)
   have hunit : J=1 := Units.ext hval
@@ -370,7 +370,7 @@ extension kernel, with original content and discriminant unchanged. -/
 theorem binaryConductorConnectingImage_le_extension_ker (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     K.binaryConductorResidueQuotientClassHom.range ≤ K.binaryOrderPicardExtension.ker := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   exact conductorResidueQuotientClassHom_range_le_extension_ker _ _ _
     K.binaryDiscriminantOrder_discriminant_neg
 

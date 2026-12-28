@@ -30,8 +30,6 @@ local instance retainedFixedSquareDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 /-- Membership in the existing finite identity carrier is exactly its local
 exceptional chart condition together with integrality at every good place. -/
@@ -55,7 +53,7 @@ theorem mem_cliffordGeneralSpinHorizontalIdentityChartFiniteAdelicCarrier_iff_co
         (V.finiteAdelicCliffordGeneralSpinHeightOneComponentHom v.1) hxh
       rw [V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
         at hc
-      rw [dif_pos v.2] at hc
+      rw [dite_eq_left v.2] at hc
       rw [← hc]
       exact hx.1 v (Set.mem_univ v)
     · intro v
@@ -63,7 +61,7 @@ theorem mem_cliffordGeneralSpinHorizontalIdentityChartFiniteAdelicCarrier_iff_co
         (V.finiteAdelicCliffordGeneralSpinHeightOneComponentHom v.1) hxh
       rw [V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
         at hc
-      rw [dif_neg v.2] at hc
+      rw [dite_eq_right v.2] at hc
       rw [← hc]
       exact (x.2 v).2
   · rintro ⟨hExceptional, hTail⟩
@@ -85,8 +83,8 @@ theorem mem_cliffordGeneralSpinHorizontalIdentityChartFiniteAdelicCarrier_iff_co
           V.finiteAdelicCliffordGeneralSpinHeightOneComponentHom v h
       rw [V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
       by_cases hv : v ∈ S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces
-      · rw [dif_pos hv]
-      · rw [dif_neg hv]
+      · rw [dite_eq_left hv]
+      · rw [dite_eq_right hv]
 
 /-- Multiplying the finite central-orbit origin by a fixed scalar
 from the retained square source does not change its Spin-orbit intersection
@@ -122,7 +120,7 @@ theorem cliffordSpinCandidate_fixedSquare_finiteOrbitOrigin_mem_identityCarrier_
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_scalarGroupHom,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
         at h
-      rw [dif_pos v.2] at h
+      rw [dite_eq_left v.2] at h
       have ha : finiteAdelicUnitHeightOneComponentHom v.1
           (rationalFiniteIdeleDifferentialSquareChartToAmbient
             (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces) z) = z.1 v := by
@@ -141,7 +139,7 @@ theorem cliffordSpinCandidate_fixedSquare_finiteOrbitOrigin_mem_identityCarrier_
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_scalarGroupHom,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
         at h
-      rw [dif_neg v.2] at h
+      rw [dite_eq_right v.2] at h
       have ha : finiteAdelicUnitHeightOneComponentHom v.1
           (rationalFiniteIdeleDifferentialSquareChartToAmbient
             (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces) z) =
@@ -168,7 +166,7 @@ theorem cliffordSpinCandidate_fixedSquare_finiteOrbitOrigin_mem_identityCarrier_
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_cliffordSpinCandidateToCliffordGeneralSpinHom,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_scalarGroupHom,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
-      rw [dif_pos v.2]
+      rw [dite_eq_left v.2]
       have ha : finiteAdelicUnitHeightOneComponentHom v.1
           (rationalFiniteIdeleDifferentialSquareChartToAmbient
             (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces) z) = z.1 v := by
@@ -185,7 +183,7 @@ theorem cliffordSpinCandidate_fixedSquare_finiteOrbitOrigin_mem_identityCarrier_
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_cliffordSpinCandidateToCliffordGeneralSpinHom,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_scalarGroupHom,
         V.finiteAdelicCliffordGeneralSpinHeightOneComponent_identityChartSourceToAmbient]
-      rw [dif_neg v.2]
+      rw [dite_eq_right v.2]
       have ha : finiteAdelicUnitHeightOneComponentHom v.1
           (rationalFiniteIdeleDifferentialSquareChartToAmbient
             (S ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces) z) =

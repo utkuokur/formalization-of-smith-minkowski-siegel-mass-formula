@@ -59,12 +59,12 @@ theorem firstRowEliminatedMatrix_eq_integralDiagonalIntegral_of_lower
             Matrix (Fin d) (Fin d) ℚ_[p])) :
     P.firstRowEliminatedMatrix =
       (GeneralLinearGroup.map PadicInt.Coe.ringHom
-            (GeneralLinearGroup.reindex (finZeroSuccEquiv d).symm
+            (GeneralLinearGroup.reindex ℤ_[p] (finZeroSuccEquiv d).symm
               (GeneralLinearGroup.inrBlock U)) :
           Matrix (Fin (d + 1)) (Fin (d + 1)) ℚ_[p]) *
         P.firstRowEliminatedOriginalIndexDiagonalBlock z *
       (GeneralLinearGroup.map PadicInt.Coe.ringHom
-            (GeneralLinearGroup.reindex (finZeroSuccEquiv d).symm
+            (GeneralLinearGroup.reindex ℤ_[p] (finZeroSuccEquiv d).symm
               (GeneralLinearGroup.inrBlock V)) :
           Matrix (Fin (d + 1)) (Fin (d + 1)) ℚ_[p]) := by
   let e := finZeroSuccEquiv d
@@ -93,15 +93,15 @@ theorem firstRowEliminatedMatrix_eq_integralDiagonalIntegral_of_lower
         Matrix.reindex e.symm e.symm R := by
       change Matrix.reindexAlgEquiv ℚ_[p] ℚ_[p] e.symm (L * D * R) = _
       rw [map_mul, map_mul]
-      simp only [Matrix.reindexAlgEquiv_apply]
+      simp only [Matrix.coe_reindexAlgEquiv]
     _ =
         (GeneralLinearGroup.map PadicInt.Coe.ringHom
-              (GeneralLinearGroup.reindex e.symm
+              (GeneralLinearGroup.reindex ℤ_[p] e.symm
                 (GeneralLinearGroup.inrBlock U)) :
             Matrix (Fin (d + 1)) (Fin (d + 1)) ℚ_[p]) *
           P.firstRowEliminatedOriginalIndexDiagonalBlock z *
         (GeneralLinearGroup.map PadicInt.Coe.ringHom
-              (GeneralLinearGroup.reindex e.symm
+              (GeneralLinearGroup.reindex ℤ_[p] e.symm
                 (GeneralLinearGroup.inrBlock V)) :
             Matrix (Fin (d + 1)) (Fin (d + 1)) ℚ_[p]) := by
       simp only [e, L, D, R, firstRowEliminatedOriginalIndexDiagonalBlock]

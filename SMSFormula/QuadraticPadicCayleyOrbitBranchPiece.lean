@@ -9,6 +9,8 @@ small Cayley images move `x_old` onto the branch (when the base last coordinate
 is in the source, e.g. at the identity base), so these statements apply to
 the orbit pieces `K' · x_old`. No chart, section or square root is chosen: the
 branch is the one. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter QuadraticMap
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -44,7 +46,7 @@ theorem mem_range_lastBranch_iff (value : ℚ_[p])
     y ∈ Set.range (((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).padicSquareBranchFiberMap p lastCoordinateVector (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha) value) ↔
       y.1 (Fin.last n) ∈ Rat.padicUnitSquareScalarSource p := by
   rw [QuadraticMap.range_padicSquareBranchFiberMap]
-  simp only [mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   rw [W.lastDecomposition_symm_snd p a ha]
 
 /-- Lower coordinates determine branch points: two points of the fiber `{Q = a}`
@@ -95,7 +97,7 @@ theorem lastSquareBranchFiberMeasure_lowerCylinder_eq {A : Set {y : Fin (n+1) �
   have hfm := ((W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p]).measurable_padicSquareBranchFiberMap p lastCoordinateVector (by rw [W.nonisotropicLastExtension_quadratic_last]; exact (map_ne_zero _).mpr ha)
     (algebraMap ℚ ℚ_[p] a)
   have hlowc : Measurable (fun y : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦ fun i : Fin n ↦ y.1 i.castSucc) :=
-    measurable_pi_lambda _ fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe
+    Measurable.of_eval fun i ↦ (measurable_pi_apply _).comp measurable_subtype_coe
   have hpre : f ⁻¹' ((fun y : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦ fun i : Fin n ↦ y.1 i.castSucc) ⁻¹'
       ((fun y : {y : Fin (n+1) → ℚ_[p] // (W.nonisotropicLastExtension a ha).commutativeScalarExtensionQuadraticForm ℚ_[p] y = algebraMap ℚ ℚ_[p] a} ↦ fun i : Fin n ↦ y.1 i.castSucc) '' A)) = f ⁻¹' A := by
     ext t

@@ -9,6 +9,8 @@ scalar-extension basis and then uses linear extensionality.  This pointwise
 bridge is needed before comparing derivatives of cross-form charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator ContDiff TensorProduct
@@ -108,7 +110,8 @@ theorem coe_skewAdjointRealCongruenceContinuousLinearEquiv_apply
             Matrix.coe_skewAdjointScalarExtensionEquiv_tmul,
             Matrix.coe_skewAdjointCongruenceLinearEquiv_apply,
             Matrix.coe_skewAdjointScalarExtensionEquiv_tmul]
-          simp [C] <;> rfl
+          simp [C]
+          rfl
     apply ContinuousLinearMap.ext
     intro y
     exact LinearMap.congr_fun hlin y

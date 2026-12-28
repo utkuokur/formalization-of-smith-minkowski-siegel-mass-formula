@@ -27,8 +27,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1600000
 
 local instance finiteCylinderRestrictedDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -137,9 +135,9 @@ theorem finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_sourceCylinder
   let h := V.cliffordGeneralSpinHorizontalExceptionalTailRestrictedPrincipalBlockHomeomorph S
   have hiS : MeasurableEmbedding iS :=
     V.cliffordGeneralSpinHorizontalGenuinePrincipalBlockAmbientInclusion_measurableEmbedding S
-  letI : SigmaFinite (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) :=
+  let : SigmaFinite (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) :=
     V.cliffordGeneralSpinHorizontalExceptionalProductMeasure_isSigmaFinite S
-  letI : IsProbabilityMeasure (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
+  let : IsProbabilityMeasure (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_isProbability S
   unfold cliffordGeneralSpinHorizontalSourceCylinder
   rw [← hiS.comap_apply, V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_comap_genuineBlock,
@@ -148,7 +146,7 @@ theorem finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure_sourceCylinder
   change (V.cliffordGeneralSpinHorizontalCoherentRestrictedPrincipalBlockMeasure S)
       (g '' (g ⁻¹' (h '' (Set.pi Set.univ s ×ˢ Set.univ)))) = _
   rw [Set.image_preimage_eq _ g.surjective, cliffordGeneralSpinHorizontalCoherentRestrictedPrincipalBlockMeasure,
-    Measure.smul_apply, smul_eq_mul, cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure]
+    smul_apply, smul_eq_mul, cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure]
   rw [h.measurableEmbedding.map_apply, Set.preimage_image_eq _ h.injective, cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure,
     Measure.prod_prod, measure_univ, mul_one,
     cliffordGeneralSpinHorizontalExceptionalProductMeasure_pi]

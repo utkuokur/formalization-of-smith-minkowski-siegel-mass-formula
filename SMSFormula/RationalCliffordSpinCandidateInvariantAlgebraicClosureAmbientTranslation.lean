@@ -16,8 +16,6 @@ its translates cover the target.
 
 noncomputable section
 
-set_option maxHeartbeats 3000000
-set_option synthInstance.maxHeartbeats 800000
 
 open TensorProduct
 
@@ -38,6 +36,11 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 -- `IsScalarTower.rat` branch.  The found instance terms are unchanged.
 attribute [local instance 2000] Algebra.TensorProduct.right_isScalarTower
 
+-- Instance search no longer finds the tensor ring on the invariant subalgebra (as in the sibling
+-- files `…TranslatedPatch`, `…Cover`): name it.
+local instance ambientInvariantTensorCommRing : CommRing (V.C ⊗[ℚ] Qbar) :=
+  Algebra.TensorProduct.instCommRing (R := ℚ) (A := V.C) (B := Qbar)
+
 /-- Pullback by left translation on the base-changed `SO` coordinate ring. -/
 def specialOrthogonalAlgebraicClosureLeftTranslationAlgEquiv
     (φ : V.A ⊗[ℚ] Qbar →ₐ[Qbar] Qbar) :
@@ -51,7 +54,7 @@ def negOneInvariantAlgebraicClosureLeftTranslationAlgEquiv
     (φ : V.C ⊗[ℚ] Qbar →ₐ[Qbar] Qbar) :
     V.C ⊗[ℚ] Qbar ≃ₐ[Qbar] V.C ⊗[ℚ] Qbar :=
   V.negOneInvariantAffinePointGroupData.rightTensorLeftTranslationAlgEquiv
-    (algebraicClosureRightTensorPointCoordinateAlgHom φ)
+    (algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φ)
 
 @[simp]
 theorem negOneInvariantAlgebraicClosureLeftTranslationAlgEquiv_tmul
@@ -59,10 +62,10 @@ theorem negOneInvariantAlgebraicClosureLeftTranslationAlgEquiv_tmul
     V.negOneInvariantAlgebraicClosureLeftTranslationAlgEquiv φ
         (c ⊗ₜ[ℚ] k) =
       V.negOneInvariantAffinePointGroupData.rightTensorLeftTranslatedPoint
-          (algebraicClosureRightTensorPointCoordinateAlgHom φ) c *
+          (algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φ) c *
         Algebra.TensorProduct.includeRight k :=
   V.negOneInvariantAffinePointGroupData.rightTensorLeftTranslationAlgHom_tmul
-    (algebraicClosureRightTensorPointCoordinateAlgHom φ) c k
+    (algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φ) c k
 
 theorem rightTensorLeftTranslatedPoint_comp_invariantComparison
     (φA : V.A ⊗[ℚ] Qbar →ₐ[Qbar] Qbar)
@@ -70,19 +73,19 @@ theorem rightTensorLeftTranslatedPoint_comp_invariantComparison
     (hφ : φC.comp
       V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom = φA) :
     (V.negOneInvariantAffinePointGroupData.rightTensorLeftTranslatedPoint
-        (algebraicClosureRightTensorPointCoordinateAlgHom φC)).comp
+        (algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φC)).comp
         V.specialOrthogonalToNegOneInvariantRatAlgHom =
       (V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom.restrictScalars ℚ).comp
         (V.specialOrthogonalAffinePointGroupData.rightTensorLeftTranslatedPoint
           (algebraicClosureRightTensorPointCoordinateAlgHom φA)) := by
   let pA := algebraicClosureRightTensorPointCoordinateAlgHom φA
-  let pC := algebraicClosureRightTensorPointCoordinateAlgHom φC
+  let pC := algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φC
   let f := V.specialOrthogonalToNegOneInvariantRatAlgHom
   let fK := V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom
   let uA : V.A →ₐ[ℚ] V.A ⊗[ℚ] Qbar :=
     AffinePointGroupData.rightTensorUniversalPoint
   let uC : V.C →ₐ[ℚ] V.C ⊗[ℚ] Qbar :=
-    AffinePointGroupData.rightTensorUniversalPoint
+    AffinePointGroupData.rightTensorUniversalPoint (R := ℚ) (A := V.C) (K := Qbar)
   let cA := V.specialOrthogonalAffinePointGroupData.rightTensorConstantPoint pA
   let cC := V.negOneInvariantAffinePointGroupData.rightTensorConstantPoint pC
   have hp : pC.comp f = pA := by
@@ -130,12 +133,22 @@ theorem algebraicClosureLeftTranslationAlgEquiv_comp_invariantComparison
         (V.specialOrthogonalAlgebraicClosureLeftTranslationAlgEquiv φA).toAlgHom := by
   apply AlgHom.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | add x y hx hy => simp only [map_add, hx, hy]
+  induction z using TensorProduct.inductionOn with
+  | add x y hx hy =>
+      exact
+        (RingHom.map_add
+            ((V.negOneInvariantAlgebraicClosureLeftTranslationAlgEquiv φC).toAlgHom.comp
+              V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom).toRingHom
+            x y).trans
+          ((congrArg₂ (· + ·) hx hy).trans
+            (RingHom.map_add
+              (V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom.comp
+                (V.specialOrthogonalAlgebraicClosureLeftTranslationAlgEquiv
+                  φA).toAlgHom).toRingHom
+              x y).symm)
   | tmul a k =>
       change V.negOneInvariantAffinePointGroupData.rightTensorLeftTranslationAlgHom
-          (algebraicClosureRightTensorPointCoordinateAlgHom φC)
+          (algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φC)
           (V.specialOrthogonalToNegOneInvariantAlgHom a ⊗ₜ[ℚ] k) =
         V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom
           (V.specialOrthogonalAffinePointGroupData.rightTensorLeftTranslationAlgHom
@@ -147,7 +160,7 @@ theorem algebraicClosureLeftTranslationAlgEquiv_comp_invariantComparison
       have hpoint := DFunLike.congr_fun
         (V.rightTensorLeftTranslatedPoint_comp_invariantComparison φA φC hφ) a
       change V.negOneInvariantAffinePointGroupData.rightTensorLeftTranslatedPoint
-          (algebraicClosureRightTensorPointCoordinateAlgHom φC)
+          (algebraicClosureRightTensorPointCoordinateAlgHom (D := V.C) φC)
           (V.specialOrthogonalToNegOneInvariantAlgHom a) =
         V.specialOrthogonalToNegOneInvariantAlgebraicClosureAlgHom
           (V.specialOrthogonalAffinePointGroupData.rightTensorLeftTranslatedPoint

@@ -49,15 +49,14 @@ def antipode (D : AffinePointGroupData R A) : A →ₐ[R] A := by
   letI := D.pointGroup A
   exact (AlgHom.id R A)⁻¹
 
-set_option maxHeartbeats 1200000 in
 theorem comul_coassoc (D : AffinePointGroupData R A) :
     (Algebra.TensorProduct.assoc R R R A A A).toAlgHom.comp
       ((Algebra.TensorProduct.map D.comul (AlgHom.id R A)).comp D.comul) =
     (Algebra.TensorProduct.map (AlgHom.id R A) D.comul).comp D.comul := by
   let AA := A ⊗[R] A
   let AAA := A ⊗[R] AA
-  letI := D.pointGroup AA
-  letI := D.pointGroup AAA
+  let := D.pointGroup AA
+  let := D.pointGroup AAA
   let l : A →ₐ[R] AA := Algebra.TensorProduct.includeLeft
   let r : A →ₐ[R] AA := Algebra.TensorProduct.includeRight
   let p1 : A →ₐ[R] AAA := Algebra.TensorProduct.includeLeft
@@ -168,15 +167,14 @@ theorem comul_coassoc (D : AffinePointGroupData R A) :
     _ = tR.comp D.comul :=
       D.map_apply (B := AA) (C := AAA) tR D.comul
 
-set_option maxHeartbeats 800000 in
 theorem comul_rTensor_counit (D : AffinePointGroupData R A) :
     (Algebra.TensorProduct.map D.counit (AlgHom.id R A)).comp D.comul =
       (Algebra.TensorProduct.lid R A).symm := by
   let AA := A ⊗[R] A
   let RA := R ⊗[R] A
-  letI := D.pointGroup R
-  letI := D.pointGroup AA
-  letI := D.pointGroup RA
+  let := D.pointGroup R
+  let := D.pointGroup AA
+  let := D.pointGroup RA
   let l : A →ₐ[R] AA := Algebra.TensorProduct.includeLeft
   let r : A →ₐ[R] AA := Algebra.TensorProduct.includeRight
   let t : AA →ₐ[R] RA :=
@@ -215,15 +213,14 @@ theorem comul_rTensor_counit (D : AffinePointGroupData R A) :
     _ = 1 * p := by rw [ht_l, ht_r]
     _ = p := one_mul p
 
-set_option maxHeartbeats 800000 in
 theorem comul_lTensor_counit (D : AffinePointGroupData R A) :
     (Algebra.TensorProduct.map (AlgHom.id R A) D.counit).comp D.comul =
       (Algebra.TensorProduct.rid R R A).symm := by
   let AA := A ⊗[R] A
   let AR := A ⊗[R] R
-  letI := D.pointGroup R
-  letI := D.pointGroup AA
-  letI := D.pointGroup AR
+  let := D.pointGroup R
+  let := D.pointGroup AA
+  let := D.pointGroup AR
   let l : A →ₐ[R] AA := Algebra.TensorProduct.includeLeft
   let r : A →ₐ[R] AA := Algebra.TensorProduct.includeRight
   let t : AA →ₐ[R] AR :=
@@ -268,17 +265,16 @@ def mulAlgHom : A ⊗[R] A →ₐ[R] A :=
 
 def unitAlgHom : R →ₐ[R] A := Algebra.ofId R A
 
-set_option maxHeartbeats 800000 in
 theorem antipode_rTensor (D : AffinePointGroupData R A) :
     (mulAlgHom (R := R) (A := A)).comp
       ((Algebra.TensorProduct.map D.antipode (AlgHom.id R A)).comp D.comul) =
       (unitAlgHom (R := R) (A := A)).comp D.counit := by
   let AA := A ⊗[R] A
-  letI := D.pointGroup R
-  letI := D.pointGroup A
-  letI := D.pointGroup AA
-  letI : Monoid (A →ₐ[R] A) := (D.pointGroup A).toMonoid
-  letI : Monoid (A →ₐ[R] AA) := (D.pointGroup AA).toMonoid
+  let := D.pointGroup R
+  let := D.pointGroup A
+  let := D.pointGroup AA
+  let : Monoid (A →ₐ[R] A) := (D.pointGroup A).toMonoid
+  let : Monoid (A →ₐ[R] AA) := (D.pointGroup AA).toMonoid
   let l : A →ₐ[R] AA := Algebra.TensorProduct.includeLeft
   let r : A →ₐ[R] AA := Algebra.TensorProduct.includeRight
   let t : AA →ₐ[R] A := (mulAlgHom (R := R) (A := A)).comp
@@ -326,17 +322,16 @@ theorem antipode_rTensor (D : AffinePointGroupData R A) :
       D.map_apply (B := R) (C := A)
         (unitAlgHom (R := R) (A := A)) D.counit
 
-set_option maxHeartbeats 800000 in
 theorem antipode_lTensor (D : AffinePointGroupData R A) :
     (mulAlgHom (R := R) (A := A)).comp
       ((Algebra.TensorProduct.map (AlgHom.id R A) D.antipode).comp D.comul) =
       (unitAlgHom (R := R) (A := A)).comp D.counit := by
   let AA := A ⊗[R] A
-  letI := D.pointGroup R
-  letI := D.pointGroup A
-  letI := D.pointGroup AA
-  letI : Monoid (A →ₐ[R] A) := (D.pointGroup A).toMonoid
-  letI : Monoid (A →ₐ[R] AA) := (D.pointGroup AA).toMonoid
+  let := D.pointGroup R
+  let := D.pointGroup A
+  let := D.pointGroup AA
+  let : Monoid (A →ₐ[R] A) := (D.pointGroup A).toMonoid
+  let : Monoid (A →ₐ[R] AA) := (D.pointGroup AA).toMonoid
   let l : A →ₐ[R] AA := Algebra.TensorProduct.includeLeft
   let r : A →ₐ[R] AA := Algebra.TensorProduct.includeRight
   let t : AA →ₐ[R] A := (mulAlgHom (R := R) (A := A)).comp
@@ -390,7 +385,6 @@ noncomputable def bialgebra (D : AffinePointGroupData R A) : Bialgebra R A :=
   Bialgebra.ofAlgHom D.comul D.counit D.comul_coassoc
     D.comul_rTensor_counit D.comul_lTensor_counit
 
-set_option maxHeartbeats 800000 in
 /-- The Hopf algebra represented by the natural affine-point group. -/
 @[implicit_reducible]
 noncomputable def hopfAlgebra (D : AffinePointGroupData R A) : HopfAlgebra R A := by
@@ -403,10 +397,10 @@ noncomputable def hopfAlgebra (D : AffinePointGroupData R A) : HopfAlgebra R A :
   · apply LinearMap.ext
     intro x
     have h := congrArg (fun F : A →ₐ[R] A => F x) D.antipode_rTensor
-    simpa [mulAlgHom, unitAlgHom] using h
+    exact h
   · apply LinearMap.ext
     intro x
     have h := congrArg (fun F : A →ₐ[R] A => F x) D.antipode_lTensor
-    simpa [mulAlgHom, unitAlgHom] using h
+    exact h
 
 end AffinePointGroupData

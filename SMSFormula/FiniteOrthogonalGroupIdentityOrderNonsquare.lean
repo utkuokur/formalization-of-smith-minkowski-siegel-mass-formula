@@ -163,8 +163,7 @@ theorem natCard_identityOrthogonalGroups_eq_closedExpressions_of_neg_one_nonsqua
                 Nat.card (finiteGramOrthogonalGroup
                   (1 : Matrix (Fin (2 * (2 * r + 3)))
                     (Fin (2 * (2 * r + 3))) K)) := by
-            simpa only [show 2 * (r + 1) + 1 = 2 * r + 3 by omega]
-              using hrecOddNonsplit.symm
+            exact hrecOddNonsplit.symm
           _ = ((Nat.card K) ^ (2 * (2 * r + 3)) -
                 (Nat.card K) ^ (2 * r + 3)) *
                 nonsplitEvenIdentityOrthogonalOrderExpression
@@ -223,8 +222,7 @@ theorem natCard_identityOrthogonalGroups_eq_closedExpressions_of_neg_one_nonsqua
                 Nat.card (finiteGramOrthogonalGroup
                   (1 : Matrix (Fin (2 * (2 * r + 4)))
                     (Fin (2 * (2 * r + 4))) K)) := by
-            simpa only [show 2 * (r + 1) + 2 = 2 * r + 4 by omega]
-              using hrecOddSplit.symm
+            exact hrecOddSplit.symm
           _ = ((Nat.card K) ^ (2 * (2 * r + 4)) +
                 (Nat.card K) ^ (2 * r + 4)) *
                 splitEvenIdentityOrthogonalOrderExpression
@@ -233,13 +231,6 @@ theorem natCard_identityOrthogonalGroups_eq_closedExpressions_of_neg_one_nonsqua
                 (Nat.card K) (2 * r + 4) :=
             splitEvenToOddOrthogonalOrderExpression
               (Nat.card K) (by omega)
-      exact ⟨by simpa only [Nat.succ_eq_add_one,
-          show 2 * (r + 1) + 1 = 2 * r + 3 by omega] using hevenNonsplit,
-        by simpa only [Nat.succ_eq_add_one,
-          show 2 * (r + 1) + 1 = 2 * r + 3 by omega] using hoddNonsplit,
-        by simpa only [Nat.succ_eq_add_one,
-          show 2 * (r + 1) + 2 = 2 * r + 4 by omega] using hevenSplit,
-        by simpa only [Nat.succ_eq_add_one,
-          show 2 * (r + 1) + 2 = 2 * r + 4 by omega] using hoddSplit⟩
+      exact ⟨hevenNonsplit, hoddNonsplit, hevenSplit, hoddSplit⟩
 
 end PositiveDefiniteIntegralLattice

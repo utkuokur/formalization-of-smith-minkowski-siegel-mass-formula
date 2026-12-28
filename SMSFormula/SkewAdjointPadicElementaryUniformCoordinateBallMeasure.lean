@@ -12,6 +12,8 @@ set transport with the measure pushforward and the fixed-coordinate
 ball mass gives the form-adapted ball mass.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -37,7 +39,6 @@ local instance skewAdjointPadicElementaryUniformBallMeasureBorelSpace
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
   ⟨rfl⟩
 
-set_option maxRecDepth 2000 in
 /-- The form-to-fixed basis change maps each form-adapted level-`k`
 uniform coordinate ball onto the fixed-coordinate ball at the same
 level. -/
@@ -60,7 +61,7 @@ theorem
   change e '' (A '' (C : Set _)) = A '' (D : Set _)
   have hcomm : (fun x ↦ e (A x)) = (fun x ↦ A (e x)) := by
     funext x
-    exact e.map_smul ((p : ℚ_[p]) ^ k) x
+    simp only [A, skewAdjointPadicUniformCoordinateDilation_apply, map_smul]
   rw [← hCD, Set.image_image, Set.image_image, hcomm]
 
 /-- The inverse image of a fixed-coordinate ball under the

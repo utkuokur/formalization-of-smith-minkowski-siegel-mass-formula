@@ -234,7 +234,7 @@ theorem heightOnePadicSpecialOrthogonalIntegralSpinorNormRangeDegree_le_two_of_u
   have hcardU : Nat.card U = 2 :=
     Rat.natCard_padicUnitSquareClassSubgroup_eq_two
       (Rat.HeightOneSpectrum.primesEquiv v).1 hpodd
-  letI : Finite U :=
+  let : Finite U :=
     (Nat.card_pos_iff.mp (hcardU.symm ▸ (by norm_num : 0 < 2))).2
   have hcard := Nat.card_le_card_of_injective
     (Subgroup.inclusion hunit) (Subgroup.inclusion_injective hunit)
@@ -271,8 +271,8 @@ theorem commutativeScalarExtensionQuadraticForm_apply_eq_gramQuadraticValue
       gramQuadraticValue (V.specialOrthogonalMappedFormMatrix K) x := by
   simp only [commutativeScalarExtensionQuadraticForm,
     commutativeScalarExtensionFormMatrix,
-    specialOrthogonalMappedFormMatrix, Matrix.toQuadraticMap',
-    LinearMap.BilinMap.toQuadraticMap, gramQuadraticValue]
+    specialOrthogonalMappedFormMatrix, 
+    gramQuadraticValue]
   exact Matrix.toLinearMap₂'_apply'
     (V.specialOrthogonalMappedFormMatrix K) x x
 
@@ -431,8 +431,8 @@ theorem LocalPadicIntegralReflectionData.specialPairDifferential_coe
   let Q := V.commutativeScalarExtensionQuadraticForm ℚ_[p]
   let xFirst := dFirst.anisotropicVector
   let xSecond := dSecond.anisotropicVector
-  letI : Invertible (Q xFirst.1) := invertibleOfNonzero xFirst.2
-  letI : Invertible (Q xSecond.1) := invertibleOfNonzero xSecond.2
+  let : Invertible (Q xFirst.1) := invertibleOfNonzero xFirst.2
+  let : Invertible (Q xSecond.1) := invertibleOfNonzero xSecond.2
   apply Subtype.ext
   apply Subtype.ext
   rw [L.localPadicSpecialOrthogonalDifferentialStabilizerFromHistorical_units]
@@ -475,7 +475,8 @@ noncomputable def LocalPadicIntegralReflectionData.specialPairHeightOneIntegral
   let p := (Rat.HeightOneSpectrum.primesEquiv v).1
   let g := dFirst.specialPairDifferential dSecond
   refine ⟨g.1, ?_⟩
-  rw [L.rationalQuadraticSpaceMatrix.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic]
+  refine (L.rationalQuadraticSpaceMatrix.mem_heightOnePadicSpecialOrthogonalIntegralSubgroup_iff_padic
+    v _).mpr ?_
   exact
     (L.mem_localPadicSpecialOrthogonalDifferentialStabilizerSubgroup_iff_integral
       p g.1).mp g.2
@@ -598,7 +599,7 @@ theorem heightOnePadicSpecialOrthogonalIntegralSpinorNormRangeDegree_ge_two_of_r
     · exfalso
       exact hne (by simpa [f] using hab.symm)
     · rfl
-  letI : Finite h.range :=
+  let : Finite h.range :=
     V.heightOnePadicSpecialOrthogonalIntegralSpinorNormRange_finite S v
   have hcard := Nat.card_le_card_of_injective f hf
   have hbool : Nat.card Bool = 2 := by

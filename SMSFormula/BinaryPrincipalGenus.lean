@@ -70,7 +70,7 @@ theorem binaryClassGroup_mk_fractionalConjugation (K : PositiveDefiniteIntegralL
         (Units.map (fractionalConjugation 1 (K.binaryPrimitiveDiscriminant%2)
           (((K.binaryPrimitiveDiscriminant%2)^2-K.binaryPrimitiveDiscriminant)/4)).toMonoidHom J)=
       (ClassGroup.mk (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant)) J)⁻¹ := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   let mk := ClassGroup.mk (R := DiscriminantOrder K.binaryPrimitiveDiscriminant)
     (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))
   let conj := Units.map (fractionalConjugation 1 (K.binaryPrimitiveDiscriminant%2)
@@ -106,7 +106,7 @@ theorem exists_square_of_mem_binaryIdealLocalNormKernel (K : PositiveDefiniteInt
       xi ∈ K.binaryIdealLocalNormKernel) :
     letI := K.binaryDiscriminantOrder_isDomain
     ∃ eta : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant), eta*eta=xi := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨L,hg,hD,hclass,beta,hb,J,hprod⟩ := K.exists_binaryKernelClass_global_patch xi hxi
   let mk := ClassGroup.mk (R := DiscriminantOrder K.binaryPrimitiveDiscriminant)
     (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))
@@ -127,7 +127,7 @@ theorem mem_binaryIdealLocalNormKernel_iff_square (K : PositiveDefiniteIntegralL
     letI := K.binaryDiscriminantOrder_isDomain
     xi ∈ K.binaryIdealLocalNormKernel ↔
       ∃ eta : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant), eta*eta=xi := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   constructor
   · exact K.exists_square_of_mem_binaryIdealLocalNormKernel xi
   · rintro ⟨eta,rfl⟩
@@ -139,7 +139,7 @@ theorem binaryIdealLocalNormKernel_eq_squares (K : PositiveDefiniteIntegralLatti
     K.binaryIdealLocalNormKernel=
       (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   ext xi
   rw [K.mem_binaryIdealLocalNormKernel_iff_square]
   simp only [MonoidHom.mem_range,powMonoidHom_apply,pow_two]
@@ -153,7 +153,7 @@ theorem isSameGenus_iff_binaryIdealClass_square (K L : PositiveDefiniteIntegralL
     K.IsSameGenus L ↔ ∃ eta : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant),
       eta*eta=L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD*
         (K.binaryIdealClassAt K.binaryPrimitiveDiscriminant rfl)⁻¹ := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.isSameGenus_iff_binaryIdealLocalNormKernel_mem L hg hD,
     K.mem_binaryIdealLocalNormKernel_iff_square]
 
@@ -164,7 +164,7 @@ theorem binaryProperGenusIdealClass_range_eq_squareCoset (K : PositiveDefiniteIn
       {xi | xi*(K.binaryIdealClassAt K.binaryPrimitiveDiscriminant rfl)⁻¹ ∈
         (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
           ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range} := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [K.binaryProperGenusIdealClass_range_eq_kernelCoset]
   change {xi | xi*(K.binaryIdealClassAt K.binaryPrimitiveDiscriminant rfl)⁻¹ ∈
     K.binaryIdealLocalNormKernel}=_
@@ -185,7 +185,7 @@ theorem card_binaryIdealClassSquares (K : PositiveDefiniteIntegralLattice 2) :
     letI := K.binaryDiscriminantOrder_isDomain
     Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
       ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range=Fintype.card K.properGenus := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [← K.binaryIdealLocalNormKernel_eq_squares]
   exact K.card_binaryIdealLocalNormKernel
 
@@ -199,7 +199,7 @@ theorem ordinaryGenusMass_eq_card_binaryIdealClassSquares_div_two_normOneUnits
       (Nat.card (powMonoidHom 2 : ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant) →*
         ClassGroup (DiscriminantOrder K.binaryPrimitiveDiscriminant)).range : ℚ)/
         (2*(Nat.card (DiscriminantNormOneUnits K.binaryPrimitiveDiscriminant) : ℚ)) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   rw [← K.binaryIdealLocalNormKernel_eq_squares]
   exact K.ordinaryGenusMass_eq_card_binaryIdealLocalNormKernel_div_two_normOneUnits
 

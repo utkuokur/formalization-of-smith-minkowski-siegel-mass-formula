@@ -12,6 +12,8 @@ transforms by the inverse norm of the linear determinant.
 No p-adic orthogonal-group chart or stabilizer gauge volume is constructed.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -85,7 +87,6 @@ theorem skewAdjointPadicIntegralCoordinateAutomorphism_coordinate_apply
   simp [skewAdjointPadicIntegralCoordinateAutomorphism,
     padicIntegralCoordinateAutomorphism]
 
-set_option maxRecDepth 2048
 
 /-- A factorization package identifies the arbitrary coordinate
 automorphism with the composed automorphism. The package's right
@@ -184,15 +185,14 @@ local instance skewAdjointPadicGeneralTransportSecondCountableTopology
     SecondCountableTopology
       (skewAdjointMatricesLieSubalgebra
         (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule := by
-  letI : SecondCountableTopology (ι → ℚ_[p]) :=
+  let : SecondCountableTopology (ι → ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
-  letI : SecondCountableTopology (Matrix ι ι ℚ_[p]) :=
+  let : SecondCountableTopology (Matrix ι ι ℚ_[p]) :=
     TopologicalSpace.instSecondCountableTopologyForallOfCountable
   exact TopologicalSpace.secondCountableTopology_induced _ _
     ((↑) : (skewAdjointMatricesLieSubalgebra
       (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule → Matrix ι ι ℚ_[p])
 
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_skewAdjointPadicCoordinateMeasure_of_image_lattice
     (F : Matrix ι ι ℚ) (G : Matrix κ κ ℚ) (p : ℕ) [Fact (Nat.Prime p)]
     (e : (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule
@@ -208,16 +208,16 @@ theorem map_skewAdjointPadicCoordinateMeasure_of_image_lattice
   have hpre : e ⁻¹' (D : Set _) = (C : Set _) := by
     rw [← himage]
     exact e.toEquiv.preimage_image _
-  letI : Measure.IsAddHaarMeasure μ := skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
-  letI : Measure.IsAddHaarMeasure (Measure.map e μ) := e.isAddHaarMeasure_map μ
-  letI : LocallyCompactSpace
+  let : Measure.IsAddHaarMeasure μ := skewAdjointPadicCoordinateMeasure_isAddHaarMeasure F p
+  let : Measure.IsAddHaarMeasure (Measure.map e μ) := e.isAddHaarMeasure_map μ
+  let : LocallyCompactSpace
       (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℚ_[p]))).toSubmodule :=
     (skewAdjointPadicCoordinateEquiv F p).toHomeomorph.isClosedEmbedding.locallyCompactSpace
-  letI : SigmaFinite μ := by
+  let : SigmaFinite μ := by
     dsimp [μ]
     unfold skewAdjointPadicCoordinateMeasure
     exact Measure.sigmaFinite_addHaarMeasure (K₀ := C)
-  letI : SigmaFinite (Measure.map e μ) := e.toHomeomorph.toMeasurableEquiv.sigmaFinite_map
+  let : SigmaFinite (Measure.map e μ) := e.toHomeomorph.toMeasurableEquiv.sigmaFinite_map
   have hnormalized : Measure.map e μ D = 1 := by
     rw [Measure.map_apply e.continuous.measurable D.isCompact.measurableSet, hpre]
     exact skewAdjointPadicCoordinateMeasure_lattice F p

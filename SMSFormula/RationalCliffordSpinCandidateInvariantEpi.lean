@@ -47,8 +47,6 @@ equivalent stronger quotient theorem.
 
 noncomputable section
 
-set_option maxHeartbeats 5000000
-set_option synthInstance.maxHeartbeats 800000
 
 open RationalTamagawa
 
@@ -110,25 +108,21 @@ attribute [-instance] Subalgebra.smulCommClass_right Subalgebra.isScalarTower_le
 `A`-algebra. -/
 theorem leftBaseChange_injective (D : Type*) [CommRing D] [Algebra V.A D] :
     Function.Injective (V.leftBaseChange D) := by
-  letI : Module.FaithfullyFlat V.C V.B :=
+  let : Module.FaithfullyFlat V.C V.B :=
     RingHom.faithfullyFlat_algebraMap_iff.mp
       V.negOneInvariantToCliffordSpinCandidateCoordinateRingHom_faithfullyFlat
-  haveI : SMulCommClass V.A V.C V.C := Algebra.to_smulCommClass
-  letI : Module V.C (TensorProduct V.A V.C D) :=
+  have : SMulCommClass V.A V.C V.C := Algebra.to_smulCommClass
+  let : Module V.C (TensorProduct V.A V.C D) :=
     TensorProduct.leftModule (R := V.A) (M := V.C) (N := D)
-  have hj : Function.Injective (TensorProduct.mk V.C V.B (TensorProduct V.A V.C D) 1) :=
-    Module.FaithfullyFlat.tensorProduct_mk_injective (A := V.C) (B := V.B)
+  have hj : Function.Injective (TensorProduct.mk V.C V.B (TensorProduct V.A V.C D) 1) := by
+    let : AddCommGroup V.C := inferInstance
+    exact Module.FaithfullyFlat.tensorProduct_mk_injective (A := V.C) (B := V.B)
       (TensorProduct V.A V.C D)
   have hej (z : TensorProduct V.A V.C D) :
       Algebra.TensorProduct.cancelBaseChange V.A V.C V.B V.B D
           (TensorProduct.mk V.C V.B (TensorProduct V.A V.C D) 1 z) =
         V.leftBaseChange D z := by
-    induction z using TensorProduct.induction_on with
-    | zero =>
-        rw [LinearMap.map_zero]
-        exact Eq.trans
-          (Algebra.TensorProduct.cancelBaseChange V.A V.C V.B V.B D).toLinearEquiv.map_zero
-          (V.leftBaseChange D).toLinearMap.map_zero.symm
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy =>
         rw [LinearMap.map_add]
         exact ((Algebra.TensorProduct.cancelBaseChange V.A V.C V.B V.B D).toLinearEquiv.map_add
@@ -154,12 +148,7 @@ theorem leftBaseChange_comm_eq_rightBaseChange (z : V.BAC) :
     (TensorProduct.comm V.A V.B V.B)
         (V.leftBaseChange V.B ((TensorProduct.comm V.A V.B V.C) z)) =
       V.rightBaseChange z := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      rw [LinearEquiv.map_zero]
-      exact (congrArg (TensorProduct.comm V.A V.B V.B)
-          (V.leftBaseChange V.B).toLinearMap.map_zero).trans
-        ((LinearEquiv.map_zero _).trans V.rightBaseChange.toLinearMap.map_zero.symm)
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       rw [LinearEquiv.map_add]
       exact (congrArg (TensorProduct.comm V.A V.B V.B)
@@ -187,10 +176,7 @@ attribute [-instance] Subalgebra.smulCommClass_right Subalgebra.isScalarTower_le
   IsScalarTower.subalgebra' in
 theorem rightBaseChange_leftBaseChange (z : V.CAC) :
     V.rightBaseChange (V.leftBaseChange V.C z) = V.doubleBaseChange z := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      exact (congrArg V.rightBaseChange (V.leftBaseChange V.C).toLinearMap.map_zero).trans
-        (V.rightBaseChange.toLinearMap.map_zero.trans V.doubleBaseChange.toLinearMap.map_zero.symm)
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       exact (congrArg V.rightBaseChange ((V.leftBaseChange V.C).toLinearMap.map_add x y)).trans
         ((V.rightBaseChange.toLinearMap.map_add _ _).trans
@@ -212,14 +198,7 @@ theorem csToInvariant_doubleBaseChange (z : V.CAC) :
     V.csToInvariant (V.doubleBaseChange z) =
       (Algebra.TensorProduct.includeLeft : V.B →ₐ[V.C] V.CSI)
         (algebraMap V.C V.B (V.invariantMultiplication z)) := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      exact (congrArg V.csToInvariant V.doubleBaseChange.toRingHom.map_zero).trans
-        (V.csToInvariant.toRingHom.map_zero.trans
-          ((congrArg (Algebra.TensorProduct.includeLeft : V.B →ₐ[V.C] V.CSI)
-            ((congrArg (algebraMap V.C V.B) V.invariantMultiplication.toRingHom.map_zero).trans
-              (RingHom.map_zero _))).trans
-            (Algebra.TensorProduct.includeLeft : V.B →ₐ[V.C] V.CSI).toRingHom.map_zero).symm)
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       exact (congrArg V.csToInvariant (V.doubleBaseChange.toRingHom.map_add x y)).trans
         ((V.csToInvariant.toRingHom.map_add _ _).trans
@@ -241,6 +220,9 @@ theorem csToInvariant_doubleBaseChange (z : V.CAC) :
         change algebraMap V.C V.B d * algebraMap V.C V.B c =
           algebraMap V.C V.B (c * d)
         rw [map_mul, mul_comm]
+      -- Given directly: the `CompatibleSMul` search for `tmul_smul` otherwise tries
+      -- `Subalgebra.isScalarTower_left` first, through a slow failing `SMul B ↥C` search.
+      have : IsScalarTower V.C V.C V.B := IsScalarTower.left _
       exact (congrArg (fun x : V.B => (c : V.B) ⊗ₜ[V.C] x) hd).trans
         ((TensorProduct.tmul_smul d (c : V.B) (1 : V.B)).trans
           (congrArg (fun x : V.B => x ⊗ₜ[V.C] (1 : V.B)) hmul))

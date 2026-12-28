@@ -28,8 +28,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 300000
-set_option maxHeartbeats 600000
 
 local instance fullAdelicSpinProductFiniteMeasurableSpace
     (V : RationalQuadraticSpaceMatrix n) :
@@ -57,12 +55,12 @@ noncomputable def realFiniteCliffordSpinCandidateCoherentGroupMeasure
 theorem realFiniteCliffordSpinCandidateCoherentGroupMeasure_sigmaFinite
     (V : RationalQuadraticSpaceMatrix n) :
     SigmaFinite V.realFiniteCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isLocallyFinite
-  letI : SigmaFinite V.realCliffordSpinCandidateChartGluedMeasure :=
+  let : SigmaFinite V.realCliffordSpinCandidateChartGluedMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
   unfold realFiniteCliffordSpinCandidateCoherentGroupMeasure
@@ -73,23 +71,23 @@ theorem realFiniteCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure
       V.realFiniteCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isHaarMeasure
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
-  letI : IsLocallyFiniteMeasure
+  let : IsLocallyFiniteMeasure
       V.realCliffordSpinCandidateChartGluedMeasure :=
     V.realCliffordSpinCandidateChartGluedMeasure_isLocallyFinite
-  letI : SigmaFinite V.realCliffordSpinCandidateChartGluedMeasure :=
+  let : SigmaFinite V.realCliffordSpinCandidateChartGluedMeasure :=
     sigmaFinite_of_locallyFinite
-  letI : SigmaFinite
+  let : SigmaFinite
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure_isSigmaFinite
-  letI : SFinite V.realCliffordSpinCandidateChartGluedMeasure := by
+  let : SFinite V.realCliffordSpinCandidateChartGluedMeasure := by
     infer_instance
-  letI : SFinite
+  let : SFinite
       V.finiteAdelicCliffordSpinCandidateCoherentGroupMeasure := by
     infer_instance
   unfold realFiniteCliffordSpinCandidateCoherentGroupMeasure
@@ -126,7 +124,7 @@ theorem map_fullAdelicCliffordSpinCandidateCoherentGroupMeasure_realFinite
 theorem fullAdelicCliffordSpinCandidateCoherentGroupMeasure_sigmaFinite
     (V : RationalQuadraticSpaceMatrix n) :
     SigmaFinite V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : SigmaFinite
+  let : SigmaFinite
       V.realFiniteCliffordSpinCandidateCoherentGroupMeasure :=
     V.realFiniteCliffordSpinCandidateCoherentGroupMeasure_sigmaFinite
   unfold fullAdelicCliffordSpinCandidateCoherentGroupMeasure
@@ -138,7 +136,7 @@ theorem fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsHaarMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.realFiniteCliffordSpinCandidateCoherentGroupMeasure :=
     V.realFiniteCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   unfold fullAdelicCliffordSpinCandidateCoherentGroupMeasure
@@ -154,7 +152,7 @@ instance fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isLocallyFinite
     (V : RationalQuadraticSpaceMatrix n) :
     IsLocallyFiniteMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   infer_instance
@@ -164,7 +162,7 @@ theorem fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulLeftInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsMulLeftInvariant
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   infer_instance
@@ -173,7 +171,7 @@ theorem fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulLeftInvariant
 theorem fullAdelicCliffordSpinCandidateCoherentGroupMeasure_regular
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.Regular V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   infer_instance
@@ -195,7 +193,7 @@ noncomputable def fullAdelicCliffordSpinCandidateCoherentToReferenceHaarScalar
 theorem fullAdelicCliffordSpinCandidateCoherentToReferenceHaarScalar_pos
     (V : RationalQuadraticSpaceMatrix n) :
     0 < V.fullAdelicCliffordSpinCandidateCoherentToReferenceHaarScalar := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
   unfold fullAdelicCliffordSpinCandidateCoherentToReferenceHaarScalar
@@ -209,13 +207,13 @@ theorem fullAdelicCliffordSpinCandidateCoherentGroupMeasure_eq_smul_referenceHaa
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure =
       V.fullAdelicCliffordSpinCandidateCoherentToReferenceHaarScalar •
         V.fullAdelicCliffordSpinCandidateReferenceHaarMeasure := by
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isHaarMeasure
-  letI : IsFiniteMeasureOnCompacts
+  let : IsFiniteMeasureOnCompacts
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure := by
     infer_instance
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure :=
     V.fullAdelicCliffordSpinCandidateCoherentGroupMeasure_isMulLeftInvariant
   exact Measure.isMulLeftInvariant_eq_smul

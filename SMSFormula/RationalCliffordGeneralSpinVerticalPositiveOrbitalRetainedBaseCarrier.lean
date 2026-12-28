@@ -20,8 +20,6 @@ open PositiveDefiniteIntegralLattice
 
 namespace RationalQuadraticSpaceMatrix
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedBaseCarrierDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -145,7 +143,7 @@ theorem map_rationalIdeleDifferentialExceptionalSquareTargetToProduct
       (μ := rationalPadicIdeleDifferentialHaarMeasure v.1)
       (Rat.unitSquareIdentityChart
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).open_target.measurableSet
-  letI (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
+  let (v : {v // v ∈ S}) : SigmaFinite ((μ v).map (f v)) := by
     rw [hlocal]
     infer_instance
   have hpi :
@@ -153,11 +151,11 @@ theorem map_rationalIdeleDifferentialExceptionalSquareTargetToProduct
         Measure.pi fun v ↦ (μ v).map (f v) :=
     Measure.pi_map_pi fun v ↦ continuous_subtype_val.measurable.aemeasurable
   simp_rw [hlocal] at hpi
-  simpa only [rationalIdeleDifferentialExceptionalSquareTargetToProduct,
-    rationalIdeleDifferentialExceptionalSquareChartTargetMeasure,
+  simp only [rationalIdeleDifferentialExceptionalSquareChartTargetMeasure,
     rationalIdeleDifferentialExceptionalProductMeasure,
     rationalIdeleDifferentialExceptionalSquareTargetCarrier,
-    Measure.restrict_pi_pi, f, μ] using hpi
+    Measure.restrict_pi_pi]
+  exact hpi
 
 /-- Retained exceptional square targets together with the normalized integral
 tail. -/
@@ -175,7 +173,7 @@ def rationalFiniteIdeleDifferentialSquareTargetSourceMeasure
 instance rationalFiniteIdeleDifferentialSquareTargetSourceMeasure_sigmaFinite
     (S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)) :
     SigmaFinite (rationalFiniteIdeleDifferentialSquareTargetSourceMeasure S) := by
-  letI (v : {v // v ∈ S}) : SigmaFinite
+  let (v : {v // v ∈ S}) : SigmaFinite
       (padicUnitSquareIdentityChartDifferentialTargetMeasure v.1) := by
     unfold padicUnitSquareIdentityChartDifferentialTargetMeasure
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
@@ -183,11 +181,11 @@ instance rationalFiniteIdeleDifferentialSquareTargetSourceMeasure_sigmaFinite
       (Rat.unitSquareIdentityChart
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).open_target.measurableSet]
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialExceptionalSquareChartTargetMeasure S) := by
     unfold rationalIdeleDifferentialExceptionalSquareChartTargetMeasure
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (rationalIdeleDifferentialNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   unfold rationalFiniteIdeleDifferentialSquareTargetSourceMeasure
@@ -276,9 +274,9 @@ theorem rationalFiniteIdeleDifferentialHaarMeasure_restrict_squareTarget
   have hf_sub : Set.range f ⊆ B := by
     rintro _ ⟨x, rfl⟩
     exact ⟨_, rfl⟩
-  letI : SigmaFinite μchart := by
+  let : SigmaFinite μchart := by
     unfold μchart rationalIdeleDifferentialExceptionalSquareChartTargetMeasure
-    letI (v : {v // v ∈ S}) : SigmaFinite
+    let (v : {v // v ∈ S}) : SigmaFinite
         (padicUnitSquareIdentityChartDifferentialTargetMeasure v.1) := by
       unfold padicUnitSquareIdentityChartDifferentialTargetMeasure
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
@@ -287,7 +285,7 @@ theorem rationalFiniteIdeleDifferentialHaarMeasure_restrict_squareTarget
           ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).open_target.measurableSet]
       infer_instance
     infer_instance
-  letI : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
+  let : SigmaFinite μT := IsFiniteMeasure.toSigmaFinite _
   have hprod :
       (Measure.map chart μchart).prod μT =
         Measure.map (Prod.map chart id) (μchart.prod μT) := by
@@ -430,16 +428,16 @@ theorem rationalIdeleDifferentialHaarMeasure_restrict_retainedBaseCarrier
         Measure.map finiteMap
           (rationalFiniteIdeleDifferentialSquareTargetSourceMeasure S) :=
     rationalFiniteIdeleDifferentialHaarMeasure_restrict_squareTarget S
-  letI : SigmaFinite (Measure.haar : Measure ℝˣ) :=
+  let : SigmaFinite (Measure.haar : Measure ℝˣ) :=
     Measure.IsHaarMeasure.sigmaFinite _
-  letI : SigmaFinite rationalFiniteIdeleDifferentialHaarMeasure := by
+  let : SigmaFinite rationalFiniteIdeleDifferentialHaarMeasure := by
     rw [← rationalFiniteIdeleDifferentialDirectedMeasure_eq_haar]
     infer_instance
-  letI : SFinite
+  let : SFinite
       (Measure.map finiteMap
         (rationalFiniteIdeleDifferentialSquareTargetSourceMeasure S)) :=
     inferInstance
-  letI : SigmaFinite realUnitSquareIdentityChartTargetMeasure := by
+  let : SigmaFinite realUnitSquareIdentityChartTargetMeasure := by
     apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
     rw [hrealMeasure]
     infer_instance
@@ -568,8 +566,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedBaseDisintegrationDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -642,10 +638,10 @@ theorem lintegral_positiveRationalIdele_retainedBase_disintegration
       (insert RationalQuadraticSpaceMatrix.rationalIdeleDyadicPlace S))
   have htoPositive : Measurable toPositive :=
     RationalQuadraticSpaceMatrix.measurable_rationalIdeleDifferentialRetainedBaseTargetToPositive B
-  letI : SigmaFinite νE := by
+  let : SigmaFinite νE := by
     unfold νE
       RationalQuadraticSpaceMatrix.rationalIdeleDifferentialExceptionalSquareChartTargetMeasure
-    letI (v : {v // v ∈ B}) : SigmaFinite
+    let (v : {v // v ∈ B}) : SigmaFinite
         (RationalQuadraticSpaceMatrix.padicUnitSquareIdentityChartDifferentialTargetMeasure v.1) := by
       unfold RationalQuadraticSpaceMatrix.padicUnitSquareIdentityChartDifferentialTargetMeasure
       apply SigmaFinite.of_map _ continuous_subtype_val.measurable.aemeasurable
@@ -654,7 +650,7 @@ theorem lintegral_positiveRationalIdele_retainedBase_disintegration
           ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1]).open_target.measurableSet]
       infer_instance
     infer_instance
-  letI : SigmaFinite μScalar := IsFiniteMeasure.toSigmaFinite _
+  let : SigmaFinite μScalar := IsFiniteMeasure.toSigmaFinite _
   have htail (z :
       (Rat.unitSquareIdentityChart ℝ).source ×
         RationalQuadraticSpaceMatrix.RationalIdeleDifferentialExceptionalSquareChartSource B) :
@@ -671,7 +667,8 @@ theorem lintegral_positiveRationalIdele_retainedBase_disintegration
     have hh : Measurable h := by
       exact hf.comp (htoPositive.comp
         (measurable_const.prodMk (measurable_const.prodMk measurable_id)))
-    simpa only [h, V, E, B, μSO, μScalar, g, rootMap, toPositive] using
+    simpa only [h, V, E, B, μSO, μScalar, g, rootMap, toPositive, Prod.map_fst,
+      Prod.map_snd] using
       L.lintegral_retainedIntegralTailSimilitude_disintegration S h hh
   let H :
       (Rat.unitSquareIdentityChart ℝ).target ×

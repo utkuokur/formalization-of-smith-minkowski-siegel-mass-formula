@@ -32,8 +32,6 @@ local instance horizontalCentralOrbitChartProductDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 /-! ## Integral local orbit -/
 

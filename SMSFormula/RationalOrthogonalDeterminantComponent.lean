@@ -41,7 +41,7 @@ theorem quotientSpanSubOne_isLocalizationAwayAddOne
   let I : Ideal R := Ideal.span {d - 1}
   let S := R ⧸ I
   let q : R →+* S := Ideal.Quotient.mk I
-  letI : Algebra R S := q.toAlgebra
+  let : Algebra R S := q.toAlgebra
   have hq_surj : Function.Surjective (algebraMap R S) := by
     change Function.Surjective q
     exact Ideal.Quotient.mk_surjective
@@ -206,7 +206,6 @@ theorem specialOrthogonalIndependentRelationIdeal_eq_sup :
 abbrev orthogonalDetOneComponentRing :=
   V.orthogonalCoordinateRing ⧸ Ideal.span {V.orthogonalDeterminant - 1}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The determinant-one component is the localization away from
 `det(X) + 1`. -/
 instance orthogonalDetOneComponentRing_isLocalizationAway :
@@ -215,7 +214,7 @@ instance orthogonalDetOneComponentRing_isLocalizationAway :
       (Ideal.Quotient.mk (Ideal.span {V.orthogonalDeterminant - 1}))
     IsLocalization.Away (V.orthogonalDeterminant + 1)
       V.orthogonalDetOneComponentRing := by
-  letI : Invertible (2 : V.orthogonalCoordinateRing) :=
+  let : Invertible (2 : V.orthogonalCoordinateRing) :=
     Invertible.copy
       (Invertible.map (algebraMap ℚ V.orthogonalCoordinateRing) (2 : ℚ))
       (2 : V.orthogonalCoordinateRing)

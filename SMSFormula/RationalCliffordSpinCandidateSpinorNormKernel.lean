@@ -280,7 +280,6 @@ section CharZero
 
 variable [CharZero K]
 
-set_option maxHeartbeats 800000 in
 /-- Every field-valued candidate Clifford point is a scalar multiple of the
 Clifford unit attached to a determinant-one reflection-pair presentation of
 its matrix component.  The final equation records the normalization forced
@@ -447,7 +446,6 @@ theorem CliffordSpinCandidatePointData.exists_reflectionPairs_scalar_factorizati
             exact map_one _
   exact ⟨ps, r, hps, hx_eq, hnorm⟩
 
-set_option maxHeartbeats 800000 in
 /-- The special-orthogonal matrix of every field-valued candidate point has
 trivial spinor norm. -/
 theorem CliffordSpinCandidatePointData.specialOrthogonalSpinorNorm_matrixGroup_eq_one
@@ -493,7 +491,6 @@ theorem specialOrthogonalSpinorNorm_candidateToSpecialOrthogonal_eq_one
   change V.specialOrthogonalSpinorNormHom K d.matrixGroup = 1
   exact d.specialOrthogonalSpinorNorm_matrixGroup_eq_one
 
-set_option maxHeartbeats 800000 in
 /-- Trivial spinor norm supplies a normalized reflection-pair candidate
 point above the given special-orthogonal matrix. -/
 theorem exists_cliffordSpinCandidate_of_specialOrthogonalSpinorNorm_eq_one

@@ -64,7 +64,7 @@ theorem
       L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P := by
   rw [
     localPadicSpecialOrthogonalDifferentialAllPrimeStabilizerProductMeasure,
-    Measure.smul_apply, measure_univ]
+    smul_apply, measure_univ]
   change
     L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P * 1 =
       L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P
@@ -134,9 +134,15 @@ instance
     Measure.IsMulLeftInvariant
       (L.localPadicSpecialOrthogonalDifferentialAllPrimeStabilizerProductMeasure
         P) := by
+  let (q : {p : ℕ // Nat.Prime p}) :
+      MeasurableMul
+        (L.localPadicSpecialOrthogonalDifferentialStabilizerAtPrime q) :=
+    inferInstance
+  refine ⟨fun g ↦ ?_⟩
   unfold
     localPadicSpecialOrthogonalDifferentialAllPrimeStabilizerProductMeasure
-  infer_instance
+  rw [Measure.map_smul _ (measurable_const_mul g).aemeasurable,
+    map_mul_left_eq_self]
 
 /-- Every finite coordinate marginal of the absolute all-prime differential
 product is the same finite differential volume scalar times the finite
@@ -159,7 +165,7 @@ theorem
             S.restrict := by
       rw [
         localPadicSpecialOrthogonalDifferentialAllPrimeStabilizerProductMeasure,
-        Measure.map_smul]
+        Measure.map_smul _ (Finset.measurable_restrict S).aemeasurable]
     _ =
         L.localPadicSpecialOrthogonalDifferentialFiniteStabilizerVolume P •
           Measure.pi fun q : {q // q ∈ S} ↦

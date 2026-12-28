@@ -234,7 +234,7 @@ theorem finite_discriminantAlgebra_residue (n : ℕ) [NeZero n] (D : ℤ) :
 /-- The actual finite norm-one kernel is finite and nonempty. -/
 theorem card_orderUnitNorm_ker_residue_pos (n : ℕ) [NeZero n] (D : ℤ) :
     0<Nat.card (orderUnitNorm (ZMod n) D).ker := by
-  letI := finite_discriminantAlgebra_residue n D
+  let := finite_discriminantAlgebra_residue n D
   exact Nat.card_pos
 
 /-- The scalar unit denominator is evaluated exactly at every stable depth. -/

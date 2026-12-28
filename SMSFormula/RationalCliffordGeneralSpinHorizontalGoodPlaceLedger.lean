@@ -29,8 +29,6 @@ local instance gpLedgerPrimeFact (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
 local instance gpLedgerDecidableEq : DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
   Classical.decEq _
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 section Lift
 
@@ -89,7 +87,6 @@ theorem padicCliffordGeneralSpinHorizontalIntegralVolume_eq_haar_mul_heightOne_o
     intro g hg
     have hg' : g ∈ V.heightOnePadicSpecialOrthogonalIntegralSubgroup v.1 := by
       have := congrArg (fun T ↦ g ∈ T) (V.padicSpecialOrthogonalIntegralSubgroup_eq_heightOne v.1)
-      simp only at this
       exact this.mp hg
     obtain ⟨x, hx, hxg⟩ := V.exists_integral_padicCliffordGeneralSpin_toSpecialOrthogonal_eq_of_two_le
       hm v.1 hvOdd
@@ -105,8 +102,8 @@ end Lift
 /-- The common central mass `Haar(ℤ_p^×)` is positive and finite. -/
 theorem padicIntegralUnitsHaarMass_pos_lt_top (p : ℕ) [Fact p.Prime] :
     0 < padicIntegralUnitsHaarMass p ∧ padicIntegralUnitsHaarMass p < ∞ := by
-  letI : MeasurableSpace ℚ_[p]ˣ := borel _
-  haveI : BorelSpace ℚ_[p]ˣ := ⟨rfl⟩
+  let : MeasurableSpace ℚ_[p]ˣ := borel _
+  have : BorelSpace ℚ_[p]ˣ := ⟨rfl⟩
   exact ⟨(isOpen_padicIntegralUnitsSubgroup p).measure_pos _ ⟨1, (padicIntegralUnitsSubgroup p).one_mem⟩,
     (isCompact_padicIntegralUnitsSubgroup p).measure_lt_top⟩
 

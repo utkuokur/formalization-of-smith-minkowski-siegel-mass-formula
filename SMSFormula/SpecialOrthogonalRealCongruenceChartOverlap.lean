@@ -12,6 +12,8 @@ All commutation statements are pointwise. No equality of functions between
 nested dependent subtypes is packaged.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

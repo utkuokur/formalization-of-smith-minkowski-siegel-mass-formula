@@ -12,6 +12,8 @@ empty, so only left invariance of the lower Haar is consumed; the rectangle is
 where the fiber product was proved, and `K` inside its image is what makes the
 full fiber land in the rectangle. No chart, section, baseline, representative or
 Haar normalization is chosen; the existence of such `K` is not asserted here. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -139,8 +141,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
     (hv : (Pi.basisFun ℚ_[p] (Fin n)).det
       (fun i j ↦ (dS (v i) *ᵥ lastCoordinateVector) j.castSucc) ≠ 0)
 
-set_option maxHeartbeats 3200000 in
-set_option backward.isDefEq.respectTransparency false in
+/-- The image of a product preimage under `Prod.map f id`, over abstract carriers (so that
+the carriers may be spelled differently at the call site). -/
+private theorem image_prodMap_preimage_prodMap_eq_prod {α β γ δ : Type*} (f : α → β)
+    (i : α → γ) {S : Set (γ × δ)} {U : Set γ} {C : Set δ} (hS : S = U ×ˢ C) :
+    Prod.map f _root_.id '' (Prod.map i _root_.id ⁻¹' S) = (f '' (i ⁻¹' U)) ×ˢ C := by
+  rw [hS, preimage_prod_map_prod, prodMap_image_prod, image_id, preimage_id]
+
 include hSs hSO hY hproduct hs hv in
 /-- Local stabilizer volume identity: for every sufficiently small exact
 coordinate rectangle around `(Y, 0)` and every supplied compact subgroup `K` of
@@ -179,21 +186,23 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
                   ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])) k *ᵥ
                   lastCoordinateVector) j.castSucc) '' (K : Set _)) := by
   classical
-  set eE := W.lastCayleyProductSourceCoordinates p with heE
-  set h1 := skewAdjointPadicCayleyTranslatedHomeomorph W.pairingMatrix p W.form_det_ne_zero 1 with hh1
-  set mH := specialFormPreservingMatrixHom
+  -- `set!` everywhere: rewriting the large goal and context with `set` is slow
+  set! eE := W.lastCayleyProductSourceCoordinates p with heE
+  set! h1 := skewAdjointPadicCayleyTranslatedHomeomorph W.pairingMatrix p W.form_det_ne_zero 1 with hh1
+  set! mH := specialFormPreservingMatrixHom
     ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])) with hmH
-  set mL := specialFormPreservingMatrixHom (W.pairingMatrix.map (algebraMap ℚ ℚ_[p])) with hmL
-  obtain ⟨δ1, hδ1, hBG⟩ := W.lastCayleyProduct_exists_forall_lintegral_bothGroups p a ha S dS z hSs
-    hSO Y hY X hX hproduct v hs hv
-  obtain ⟨δ2, hδ2, hGR⟩ := W.lastCayleyProduct_exists_forall_lintegral_groupHaar_repository p a ha S dS
-    z hSs hSO Y hY X hX hproduct v hs hv
-  obtain ⟨δ3, hδ3, hRep⟩ := W.lastCayleyProduct_exists_forall_lintegral_image_repository a ha p S dS z
-    hSs hSO Y hY X hX hproduct v hs hv
-  obtain ⟨δ4, hδ4, hH⟩ := lastCayleyHorizontalLower_exists_forall_lintegral_image p v hv hSs
-  obtain ⟨δ5, hδ5, hL⟩ := lastCayleyProduct_orbitRelative_horizontal_eq_leray (p := p) (v := v)
+  set! mL := specialFormPreservingMatrixHom (W.pairingMatrix.map (algebraMap ℚ ℚ_[p])) with hmL
+  -- `Exists.elim` instead of `obtain`: case splits on this large goal are slow
+  refine (W.lastCayleyProduct_exists_forall_lintegral_bothGroups p a ha S dS z hSs
+    hSO Y hY X hX hproduct v hs hv).elim fun δ1 hBG ↦ ?_
+  refine (W.lastCayleyProduct_exists_forall_lintegral_groupHaar_repository p a ha S dS
+    z hSs hSO Y hY X hX hproduct v hs hv).elim fun δ2 hGR ↦ ?_
+  refine (W.lastCayleyProduct_exists_forall_lintegral_image_repository a ha p S dS z
+    hSs hSO Y hY X hX hproduct v hs hv).elim fun δ3 hRep ↦ ?_
+  refine (lastCayleyHorizontalLower_exists_forall_lintegral_image p v hv hSs).elim fun δ4 hH ↦ ?_
+  refine (lastCayleyProduct_orbitRelative_horizontal_eq_leray (p := p) (v := v)
     (hv := hv) (W := W) (a := a) (ha := ha) (hSO := hSO) (Y := Y) (hY := hY) (X := X) (hX := hX)
-    (hproduct := hproduct) (hs := hs) hSs
+    (hproduct := hproduct) (hs := hs) hSs).elim fun δ5 hL ↦ ?_
   have hCM := W.lastCayleyProduct_eventually_chart_matrix a ha p S dS z hSs hSO Y hY X hX hproduct v
   have ht : Tendsto eE.symm (𝓝 (eE (Y, 0))) (𝓝 (Y, 0)) := by
     simpa only [eE.symm_apply_apply] using eE.symm.continuous.tendsto (eE (Y, 0))
@@ -205,9 +214,9 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
       (W.specialOrthogonalMappedFormMatrix ℚ_[p]) × (Fin n → ℚ_[p])) :=
     continuousAt_fst.preimage_mem_nhds ((isOpen_skewAdjointPadicCayleySource _ p).mem_nhds hY)
   have hsrcC := ht.eventually hsrcN
-  obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem hCMc hsrcC)
+  refine (Metric.mem_nhds_iff.mp (Filter.inter_mem hCMc hsrcC)).elim fun ε hεsub ↦ ?_
   refine ⟨min (min (min δ1 δ2) (min δ4 δ5)) (min ε δ3),
-    lt_min (lt_min (lt_min hδ1 hδ2) (lt_min hδ4 hδ5)) (lt_min hε hδ3),
+    lt_min (lt_min (lt_min hBG.1 hGR.1) (lt_min hH.1 hL.1)) (lt_min hεsub.1 hRep.1),
     fun r hr hrδ K hKc hKU ↦ ?_⟩
   have hr1 : r < δ1 := hrδ.trans_le ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _)))
   have hr2 : r < δ2 := hrδ.trans_le ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _)))
@@ -215,16 +224,18 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
   have hr5 : r < δ5 := hrδ.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   have hr3 : r < ε := hrδ.trans_le ((min_le_right _ _).trans (min_le_left _ _))
   have hr6 : r < δ3 := hrδ.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  obtain ⟨hsubsrc, -, -⟩ := hGR r hr hr2
-  obtain ⟨-, hFVc, -⟩ := hRep r hr hr6
-  obtain ⟨hinjH, hcontH, -⟩ := hH r hr hr4
+  have hsubsrc := (hGR.2 r hr hr2).1
+  have hFVc := (hRep.2 r hr hr6).2.1
+  have hinjH := (hH.2 r hr hr4).1
+  have hcontH := (hH.2 r hr hr4).2.1
   have hKm0 : MeasurableSet (K : Set (specialFormPreservingMatrixSubgroup
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])))) :=
     hKc.isClosed.measurableSet
-  set hor := lastCayleyHorizontalLower p S z v with hhor
-  set R := eE ⁻¹' closedBall (eE (Y,0)) r with hR
-  set B := closedBall (0 : Fin n → ℚ_[p]) r with hB
-  set U1 : Set (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
+  set! hor := lastCayleyHorizontalLower p S z v with hhor
+  rw [← hhor] at hinjH hcontH
+  set! R := eE ⁻¹' closedBall (eE (Y,0)) r with hR
+  set! B := closedBall (0 : Fin n → ℚ_[p]) r with hB
+  set! U1 : Set (skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p])) :=
     (skewAdjointPadicCoordinateEquiv W.pairingMatrix p) ⁻¹'
       closedBall (skewAdjointPadicCoordinateEquiv W.pairingMatrix p Y) r with hU1
   have hrect : R = U1 ×ˢ B := W.lastCayleyProductSourceCoordinates_preimage_closedBall p Y hr.le
@@ -243,8 +254,8 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
         (W.pairingMatrix.map (algebraMap ℚ ℚ_[p]))).toSubmodule) ∈
         skewAdjointPadicCayleySource W.pairingMatrix p := by
     intro q hq
-    have h := hεsub (closedBall_subset_ball hr3 hq)
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, ContinuousLinearEquiv.symm_apply_apply] at h
+    have h := hεsub.2 (closedBall_subset_ball hr3 hq)
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, ContinuousLinearEquiv.symm_apply_apply] at h
     exact ⟨h.1, h.2⟩
   -- every element of the image decomposes as the actual product
   have hdec : ∀ k ∈ Subtype.val '' (skewAdjointPadicCayleyTranslatedHomeomorph
@@ -285,32 +296,29 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
     have hq2B : q.2 ∈ B := by rw [hrect] at hqR; exact hqR.2
     have hq2 : q.2 = c := hinjH hq2B hc (by rw [← hkc, hkq, hhor_prod])
     exact ⟨q, hqR, hq2, hq1, by rw [hkq, hq2]⟩
-  -- the higher group-Haar volume of `K` as the fiber-product lintegral of its indicator
-  rw [← lintegral_indicator_one hKm0,
-    ← setLIntegral_eq_of_support_subset (Set.support_indicator_subset.trans hKU), hBG r hr hr1]
   have hemb : MeasurableEmbedding (fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1) :=
     (MeasurableEmbedding.subtype_coe
       (isOpen_padicCayleySpecialOrthogonalTranslatedTarget _ p 1).measurableSet).comp
       h1.measurableEmbedding
   have hU1m : MeasurableSet U1 :=
     (isClosed_closedBall.preimage (skewAdjointPadicCoordinateEquiv W.pairingMatrix p).continuous).measurableSet
-  set A := (fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1) ''
+  set! A := (fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1) ''
     (Subtype.val ⁻¹' U1) with hA
   have hAm : MeasurableSet A := hemb.measurableSet_image.mpr (measurable_subtype_coe hU1m)
   have hTW : Prod.map (fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1) _root_.id ''
-      (Prod.map Subtype.val _root_.id ⁻¹' R) = A ×ˢ B := by
-    rw [hrect, preimage_prod_map_prod, prodMap_image_prod, image_id, preimage_id]
-  set jL := (fixLastBlockMonoidHom n ℚ_[p]).comp mL with hjL
+      (Prod.map Subtype.val _root_.id ⁻¹' R) = A ×ˢ B :=
+    image_prodMap_preimage_prodMap_eq_prod _ _ hrect
+  set! jL := (fixLastBlockMonoidHom n ℚ_[p]).comp mL with hjL
   have hjL_apply : ∀ h, jL h = fixLastBlockMatrix (mL h) := fun h ↦ rfl
   have hj : ∀ X' : skewAdjointPadicCayleySource W.pairingMatrix p,
       jL (h1 X').1 = fixLastBlockMatrix (skewAdjointPadicCayleyForwardMatrix W.pairingMatrix p X'.1) :=
     fun X' ↦ by rw [hjL_apply, W.lastCayleyLowerChart_matrix p]
-  set KM := mH '' (K : Set (specialFormPreservingMatrixSubgroup
+  set! KM := mH '' (K : Set (specialFormPreservingMatrixSubgroup
     ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])))) with hKM
   have hmHc : Continuous mH :=
     Units.continuous_val.comp (continuous_subtype_val.comp continuous_subtype_val)
   have hKMc : IsClosed KM := (hKc.image hmHc).isClosed
-  set P := (fun k ↦ fun j : Fin n ↦ (mH k *ᵥ (lastCoordinateVector : Fin (n+1) → ℚ_[p])) j.castSucc) ''
+  set! P := (fun k ↦ fun j : Fin n ↦ (mH k *ᵥ (lastCoordinateVector : Fin (n+1) → ℚ_[p])) j.castSucc) ''
     (K : Set (specialFormPreservingMatrixSubgroup
       ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])))) with hP
   have hPm : MeasurableSet P := by
@@ -344,15 +352,15 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
     have hqU1 : q.1 ∈ U1 := by rw [hrect] at hqR; exact hqR.1
     rw [hh]
     exact ⟨⟨q.1, hq1⟩, hqU1, rfl⟩
-  haveI : Measure.IsMulLeftInvariant (padicCayleySpecialOrthogonalDifferentialMeasure p n
+  have : Measure.IsMulLeftInvariant (padicCayleySpecialOrthogonalDifferentialMeasure p n
       W.pairingMatrix W.form_det_ne_zero) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_isMulLeftInvariant p n W.pairingMatrix W.form_symm
       W.form_det_ne_zero
-  haveI : SigmaFinite (padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix
+  have : SigmaFinite (padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix
       W.form_det_ne_zero) :=
     padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite p n W.pairingMatrix W.form_symm
       W.form_det_ne_zero
-  set μL := padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix W.form_det_ne_zero
+  set! μL := padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix W.form_det_ne_zero
     with hμL
   -- the fiber over a coefficient is a left translate of `K ∩ H` or empty
   have hfib : ∀ c ∈ B, μL ((fun h ↦ S (z + ∑ i, c i • v i) * jL h) ⁻¹' KM) =
@@ -372,10 +380,10 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
         exact hcP ⟨k, hk, by dsimp only; rw [hke]; exact hhor_prod c _⟩
       rw [hempty, measure_empty]
   -- the joint test set on the group rectangle, and its measurability
-  set Q : Set (specialFormPreservingMatrixSubgroup (W.pairingMatrix.map (algebraMap ℚ ℚ_[p])) ×
+  set! Q : Set (specialFormPreservingMatrixSubgroup (W.pairingMatrix.map (algebraMap ℚ ℚ_[p])) ×
       (Fin n → ℚ_[p])) :=
     {x | x ∈ A ×ˢ B ∧ S (z + ∑ i, x.2 i • v i) * jL x.1 ∈ KM} with hQ
-  set Mq := fun q : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) ×
+  set! Mq := fun q : skewAdjointMatricesLieSubalgebra (W.specialOrthogonalMappedFormMatrix ℚ_[p]) ×
       (Fin n → ℚ_[p]) ↦
     S (z + ∑ i, q.2 i • v i) * fixLastBlockMatrix (skewAdjointPadicCayleyForwardMatrix W.pairingMatrix p q.1)
     with hMq
@@ -450,10 +458,10 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
           ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p]))))
       · simp only [Set.indicator_of_mem he', Set.indicator_of_mem (hiff.1 he'), Pi.one_apply]
       · rw [Set.indicator_of_notMem he', Set.indicator_of_notMem (mt hiff.2 he')]
-    simp only [lastCayleyProductLowerGroupTest, dif_pos (h1 X').2, Subtype.coe_eta]
+    simp only [lastCayleyProductLowerGroupTest, dite_eq_left (h1 X').2, Subtype.coe_eta]
     rw [← hh1, Homeomorph.symm_apply_apply]
     simp only [lastCayleyChartPullback]
-    rw [dif_pos hfsrc]
+    refine (dite_eq_left hfsrc).trans ?_
     exact key _ (by rw [hmatX, hj])
   -- slices of the joint set
   have hslice : ∀ c, μL ((fun h ↦ (h, c)) ⁻¹' Q) =
@@ -477,7 +485,7 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
       ((Padic.unitHaar p (Fin n)).restrict B) :=
     (measurable_one.indicator hPm).comp_aemeasurable
       (hcontH.aemeasurable isClosed_closedBall.measurableSet)
-  have hLr := hL r hr hr5 (P.indicator (1 : (Fin n → ℚ_[p]) → ℝ≥0∞))
+  have hLr := hL.2 r hr hr5 (P.indicator (1 : (Fin n → ℚ_[p]) → ℝ≥0∞))
   have hPvol : ∫⁻ y in lastCayleyHorizontalLower p S z v '' closedBall 0 r,
       P.indicator (1 : (Fin n → ℚ_[p]) → ℝ≥0∞) y ∂(Padic.unitHaar p (Fin n)) = Padic.unitHaar p (Fin n) P := by
     rw [lintegral_indicator_one hPm, Measure.restrict_apply hPm, Set.inter_eq_left.mpr hPsub]
@@ -485,11 +493,26 @@ theorem lastCayleyProduct_exists_forall_measure_subgroup :
     intro g0 b t I L m h
     calc g0 * b * (t * I) = g0 * t * (b * I) := by ring
       _ = g0 * t * L * m := by rw [h]; ring
-  rw [hTW, setLIntegral_congr_fun (hAm.prod isClosed_closedBall.measurableSet) hpt,
-    lintegral_indicator_one hQm, Measure.restrict_apply hQm,
-    Set.inter_eq_left.mpr (fun x hx ↦ hx.1), Measure.prod_apply_symm hQm, lintegral_congr hslice,
-    lintegral_indicator isClosed_closedBall.measurableSet, lintegral_const_mul'' _ hae]
-  exact final _ _ _ _ _ _ (hLr.trans (by rw [hPvol]))
+  -- the lower fiber-product lintegral, computed on a small goal
+  have hI : ∫⁻ x in Prod.map (fun X' : skewAdjointPadicCayleySource W.pairingMatrix p ↦ (h1 X').1)
+        _root_.id '' (Prod.map Subtype.val _root_.id ⁻¹' R),
+        W.lastCayleyProductLowerGroupTest p a ha S z v
+          ((K : Set (specialFormPreservingMatrixSubgroup
+            ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])))).indicator
+            (1 : specialFormPreservingMatrixSubgroup
+              ((W.nonisotropicLastExtension a ha).pairingMatrix.map (algebraMap ℚ ℚ_[p])) → ℝ≥0∞)) x
+          ∂(μL.prod (Padic.unitHaar p (Fin n))) =
+      μL (jL ⁻¹' KM) * ∫⁻ c in B, P.indicator (1 : (Fin n → ℚ_[p]) → ℝ≥0∞) (hor c)
+        ∂(Padic.unitHaar p (Fin n)) := by
+    rw [hTW, setLIntegral_congr_fun (hAm.prod isClosed_closedBall.measurableSet) hpt,
+      lintegral_indicator_one hQm, Measure.restrict_apply hQm,
+      Set.inter_eq_left.mpr (fun x hx ↦ by exact hx.1), Measure.prod_apply_symm hQm, lintegral_congr hslice,
+      lintegral_indicator isClosed_closedBall.measurableSet, lintegral_const_mul'' _ hae]
+  -- the higher group-Haar volume of `K` as the fiber-product lintegral of its indicator
+  exact (lintegral_indicator_one hKm0).symm.trans <|
+    (setLIntegral_eq_of_support_subset (Set.support_indicator_subset.trans hKU)).symm.trans <|
+    (hBG.2 r hr hr1 _).trans <| (congrArg (_ * ·) hI).trans <|
+    final _ _ _ _ _ _ (hLr.trans (by rw [hPvol]))
 
 end StabilizerVolume
 

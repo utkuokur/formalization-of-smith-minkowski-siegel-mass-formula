@@ -24,8 +24,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 local instance retainedPeriodizedRestrictionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -195,7 +193,7 @@ theorem
     (RationalQuadraticSpaceMatrix.rationalIdeleClassHaarToDifferentialWeilScalar : ℝ≥0∞) *
       ((D.spinFiniteScale : ℝ≥0∞) *
         V.finiteAdelicCliffordSpinCandidateAdmissibleBlockWeight B)
-  letI : Measure.IsHaarMeasure ν :=
+  let : Measure.IsHaarMeasure ν :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
   have hp := D.periodizedVerticalSpinFiberHaarBoundMeasure_eq_smul_horizontal
     L (by omega) hsurj
@@ -227,8 +225,8 @@ theorem
   have hνtop : ν K ≠ ∞ := hK.measure_ne_top
   have hcancel : (d * q) * ν K = a * ν K := by
     change ((d * q) • ν.restrict C) K = (a • ν.restrict C) K at hmass
-    rw [Measure.smul_apply, Measure.restrict_apply hKmeas,
-      Measure.smul_apply, Measure.restrict_apply hKmeas] at hmass
+    rw [smul_apply, Measure.restrict_apply hKmeas,
+      smul_apply, Measure.restrict_apply hKmeas] at hmass
     rw [Set.inter_eq_left.mpr hKC] at hmass
     simpa only [ENNReal.smul_def, smul_eq_mul] using hmass
   apply (ENNReal.mul_right_inj hν0 hνtop).mp

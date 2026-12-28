@@ -14,6 +14,8 @@ transition Jacobian by `LinearMap.det_conj`.  It remains present in the
 separate coordinate-measure transport theorem.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator ContDiff
@@ -47,11 +49,15 @@ private theorem det_skewAdjointRealCongruence_conj
         (D.comp (Matrix.skewAdjointRealCongruenceContinuousLinearEquiv
           F W).toContinuousLinearMap)).toLinearMap =
       LinearMap.det D.toLinearMap := by
-  rw [← ContinuousLinearMap.comp_assoc]
-  simpa only [ContinuousLinearMap.comp_assoc] using
-    LinearMap.det_conj D.toLinearMap
-      (Matrix.skewAdjointRealCongruenceContinuousLinearEquiv
-        F W).symm.toLinearEquiv
+  have h := LinearMap.det_conj D.toLinearMap
+    (Matrix.skewAdjointRealCongruenceContinuousLinearEquiv
+      F W).symm.toLinearEquiv
+  rw [ContinuousLinearEquiv.toLinearEquiv_symm, LinearEquiv.symm_symm] at h
+  rw [ContinuousLinearMap.toLinearMap_comp, ContinuousLinearMap.toLinearMap_comp,
+    ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap,
+    ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap,
+    ContinuousLinearEquiv.toLinearEquiv_symm]
+  exact h
 
 /-- Absolute Jacobian of the fixed-source cross-form transition. -/
 def specialFormPreservingSmoothRealCongruenceChartSourceTransitionJacobian

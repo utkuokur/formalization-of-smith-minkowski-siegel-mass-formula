@@ -42,7 +42,7 @@ theorem det_mul_rectangular_expansion
         ∑ p : m → n, ∑ σ : Equiv.Perm m,
           ((Equiv.Perm.sign σ : ℤ) : R) *
             ∏ i, J (σ i) (p i) * K (p i) i := by
-      simp only [det_apply', mul_apply, prod_univ_sum, mul_sum,
+      simp only [det_apply', Matrix.mul_apply, prod_univ_sum, mul_sum,
         Fintype.piFinset_univ]
       rw [Finset.sum_comm]
     _ = ∑ p : m → n,

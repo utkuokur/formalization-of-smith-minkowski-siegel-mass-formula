@@ -75,7 +75,7 @@ local instance rationalFiniteAdeleCoordinateAddHaarMeasure_isAddLeftInvariant'
     (d : ℕ) :
     Measure.IsAddLeftInvariant
       (rationalFiniteAdeleCoordinateAddHaarMeasure d) := by
-  letI : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
+  let : Measure.IsAddHaarMeasure rationalFiniteAdeleAddHaarMeasure :=
     rationalFiniteAdeleAddHaarMeasure_isAddHaarMeasure
   refine ⟨fun z => ?_⟩
   change Measure.map (fun x => z + x)
@@ -244,8 +244,13 @@ theorem rationalFiniteAdeleQuadraticPhase_add_denDilation_of_mem
       L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticPhase t x := by
   have hq : L.rationalQuadraticSpaceMatrix.finiteAdelicQuadraticFormValue z ∈
       integralFiniteAdeleSubring := by
-    simpa [finiteAdelicQuadraticFormValue] using
-      L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring z z hz hz
+    have hmat : L.rationalQuadraticSpaceMatrix.finiteAdelicFormMatrix =
+        L.finiteAdelicFormMatrix := by
+      rw [RationalQuadraticSpaceMatrix.finiteAdelicFormMatrix,
+        rationalQuadraticSpaceMatrix_pairingMatrix,
+        ← L.finiteAdelicFormMatrix_eq_map_rationalFormMatrix]
+    rw [finiteAdelicQuadraticFormValue, hmat]
+    exact L.finiteAdelicBilinearFormValue_mem_integralFiniteAdeleSubring z z hz hz
   have hphase :
       L.rationalQuadraticSpaceMatrix.rationalFiniteAdeleQuadraticPhase t
         (t.den • z) = 1 := by
@@ -341,7 +346,7 @@ theorem rationalFiniteAdeleQuadraticGaussFourier_eq_zero_of_not_mem_carrier
   obtain ⟨z, hz, hzne⟩ : ∃ z ∈ integralFiniteAdeleVectors n,
       rationalFiniteAdeleVectorPairingChar z (t.den • w) ≠ 1 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hw ((rationalFiniteAdeleVector_integral_annihilator_iff (t.den • w)).mp hcon)
   have hcirc : rationalFiniteAdeleFourierChar (-(dotProduct (t.den • z) w)) ≠ 1 := by
     rw [gaussFourier_dotProduct_nsmul_comm, AddChar.map_neg_eq_inv]

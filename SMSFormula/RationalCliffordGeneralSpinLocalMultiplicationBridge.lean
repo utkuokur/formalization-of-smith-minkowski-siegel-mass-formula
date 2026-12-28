@@ -145,7 +145,6 @@ theorem continuousOn_cliffordGeneralSpinCentralSpinSheetDefect
       hparameter
   exact hmultiplication.inv.mul continuous_id.continuousOn
 
-set_option synthInstance.maxHeartbeats 100000 in
 /-- Over the product-chart target the sheet defect is one of the two literal
 central-fiber points. -/
 theorem cliffordGeneralSpinCentralSpinSheetDefect_eq_one_or_negOne
@@ -168,7 +167,6 @@ theorem cliffordGeneralSpinCentralSpinSheetDefect_eq_one_or_negOne
   rw [cliffordGeneralSpinCentralSpinSheetDefect, map_mul, map_inv, ← he,
     e.right_inv hg, inv_mul_cancel]
 
-set_option synthInstance.maxHeartbeats 100000 in
 /-- The first intrinsic sheet is exactly the open target-preimage part where
 the sheet defect is not the nontrivial central-fiber point. -/
 theorem image_cliffordGeneralSpinCentralSpinMultiplication_source_eq
@@ -372,7 +370,6 @@ theorem centralFiberGroupHom_padicCliffordGeneralSpinCentralSpinIdentityChart
     V.padicCliffordGeneralSpinHorizontalProductIdentityChart_apply,
     V.centralFiberGroupHom_cliffordGeneralSpinCentralSpinMultiplication]
 
-set_option synthInstance.maxHeartbeats 100000 in
 /-- Algebraic two-sheet completion over an arbitrary local product chart whose
 underlying map is the combined map after scalar-times-Spin multiplication. -/
 theorem exists_centralSpinParameter_or_parameter_mul_negOne_of_mem_target

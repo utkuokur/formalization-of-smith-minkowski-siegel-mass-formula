@@ -45,8 +45,6 @@ local instance horizontalAmbientCentralFiberFullSOBorelSpace :
     BorelSpace V.FullAdelicSpecialOrthogonalGroup :=
   ⟨rfl⟩
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-! ## The source-indexed ambient fiber -/
 
@@ -209,8 +207,6 @@ local instance horizontalAmbientCentralFiberLatticeFullSOBorelSpace
       L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup :=
   ⟨rfl⟩
 
-set_option synthInstance.maxHeartbeats 600000
-set_option maxHeartbeats 1800000
 
 /-! ## Measurable descent to ambient `SO` -/
 
@@ -273,24 +269,24 @@ theorem measurable_fullAdelicDifferentialCentralFiberMeasureAtSO
     Measurable L.fullAdelicDifferentialCentralFiberMeasureAtSO := by
   let V := L.rationalQuadraticSpaceMatrix
   let f := V.fullAdelicCliffordGeneralSpinToSpecialOrthogonalHom
-  letI : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
+  let : StandardBorelSpace V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupStandardBorelSpaceForMeasurableDescent
-  letI : SecondCountableTopology
+  let : SecondCountableTopology
       L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup :=
     L.rationalQuadraticSpaceMatrixFullAdelicSpecialOrthogonalContinuousEquiv.isEmbedding.secondCountableTopology
-  letI : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
-  letI : T2Space RationalInfiniteAdele :=
+  let : T2Space RationalFiniteAdele := RestrictedProduct.instT2Space
+  let : T2Space RationalInfiniteAdele :=
     rationalInfiniteAdeleHomeomorphReal.symm.t2Space
-  letI : T2Space RationalAdele := by
+  let : T2Space RationalAdele := by
     change T2Space (RationalInfiniteAdele × RationalFiniteAdele)
     infer_instance
-  letI : T2Space
+  let : T2Space
       L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup := by
     infer_instance
-  letI : T1Space V.FullAdelicSpecialOrthogonalGroup := T2Space.t1Space
-  letI : CountablyGenerated V.FullAdelicSpecialOrthogonalGroup :=
+  let : T1Space V.FullAdelicSpecialOrthogonalGroup := T2Space.t1Space
+  let : CountablyGenerated V.FullAdelicSpecialOrthogonalGroup :=
     BorelSpace.countablyGenerated
-  letI : CountablySeparated V.FullAdelicSpecialOrthogonalGroup :=
+  let : CountablySeparated V.FullAdelicSpecialOrthogonalGroup :=
     countablySeparated_of_separatesPoints
   have hf : Measurable f :=
     V.continuous_fullAdelicCliffordGeneralSpinToSpecialOrthogonalHom.measurable

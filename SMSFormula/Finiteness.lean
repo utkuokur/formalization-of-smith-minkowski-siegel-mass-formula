@@ -63,7 +63,6 @@ open Matrix
 
 noncomputable section
 
-set_option linter.unusedSimpArgs false
 
 namespace PositiveDefiniteIntegralLattice
 

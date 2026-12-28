@@ -129,7 +129,7 @@ theorem congruenceMeasure_mul_of_coprime (L : PositiveDefiniteIntegralLattice n)
 /-- At level one the residue cube is a single point. -/
 theorem card_residueSet_one (L : PositiveDefiniteIntegralLattice n) (M : ℤ) :
     Nat.card {z : Fin n → ZMod 1 // L.zmodQuadForm 1 z = ((M : ℤ) : ZMod 1)} = 1 := by
-  haveI : Unique {z : Fin n → ZMod 1 // L.zmodQuadForm 1 z = ((M : ℤ) : ZMod 1)} := by
+  have : Unique {z : Fin n → ZMod 1 // L.zmodQuadForm 1 z = ((M : ℤ) : ZMod 1)} := by
     refine ⟨⟨⟨fun _ => 0, Subsingleton.elim _ _⟩⟩, fun a => ?_⟩
     exact Subtype.ext (Subsingleton.elim _ _)
   simp

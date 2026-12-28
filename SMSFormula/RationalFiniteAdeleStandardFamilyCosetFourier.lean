@@ -199,7 +199,7 @@ theorem standardFiniteFourier_finsetSum {ι : Type*} (s : Finset ι)
       fun x => ∑ i ∈ s, (rationalFiniteAdeleFourierChar (-(dotProduct x w)) : ℂ) * F i x by
     funext x
     rw [Finset.mul_sum]]
-  exact integral_finset_sum s fun i hi => integrable_negativeChar_mul (hF i hi) w
+  exact integral_finsetSum s fun i hi => integrable_negativeChar_mul (hF i hi) w
 
 theorem standardFiniteFourier_const_mul (c : ℂ)
     (f : (Fin n → RationalFiniteAdele) → ℂ) (w : Fin n → RationalFiniteAdele) :

@@ -86,7 +86,7 @@ theorem
             L.rationalFormMatrix
             (L.form_symm.map (algebraMap ℤ ℚ))
             L.rationalFormMatrix_det_ne_zero)‖₊ : ℝ≥0∞) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold localPadicSpecialOrthogonalDifferentialLocalCorrection
   rw [
     L.localPadicSpecialOrthogonalDifferentialCoordinateNormalizationCorrection_eq_comparisonNorm_of_not_mem_massBadPrimeSet
@@ -109,7 +109,7 @@ theorem
         L.rationalFormMatrix_det_ne_zero) :
     letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
     L.localPadicSpecialOrthogonalDifferentialLocalCorrection q.1 = 1 := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialLocalCorrection_eq_comparisonNorm_of_not_mem_massBadPrimeSet
       q hqSP,
@@ -137,7 +137,7 @@ theorem
   · exact Or.inl hqSP
   · apply Or.inr
     by_contra hqBasis
-    letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+    let : Fact (Nat.Prime q.1) := ⟨q.2⟩
     exact hne
       (L.localPadicSpecialOrthogonalDifferentialLocalCorrection_eq_one_of_not_mem
         q hqSP hqBasis)

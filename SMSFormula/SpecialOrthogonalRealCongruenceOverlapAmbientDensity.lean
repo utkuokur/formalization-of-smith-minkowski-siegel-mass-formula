@@ -9,6 +9,8 @@ module extends them measurably by zero to the fixed source tangent carrier so
 they can be used with the ambient restricted change-of-variables theorem.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

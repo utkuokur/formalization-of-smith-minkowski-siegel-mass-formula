@@ -83,7 +83,7 @@ theorem continuous_blockToAmbientSpecialOrthogonalMatrixPoint
   have hcont : Continuous (fun g :
       (P.blockSpace hx).specialOrthogonalMatrixPoint A ↦
       E (Matrix.mulVec g.1 (E.symm b)) i) := by
-    simpa only [b] using
+    exact
       (continuous_conjugatedMatrixCoordinate E
         (P.continuous_blockToAmbientBaseChangeIsometryEquiv hx A)
         (fun g : (P.blockSpace hx).specialOrthogonalMatrixPoint A ↦ g.1)
@@ -121,7 +121,7 @@ theorem continuous_ambientToBlockSpecialOrthogonalMatrixPoint
   let b : Fin (m + 1) → A := Pi.single j 1
   have hcont : Continuous (fun g : V.specialOrthogonalMatrixPoint A ↦
       E.symm (Matrix.mulVec g.1 (E b)) i) := by
-    simpa only [b] using
+    exact
       (continuous_conjugatedMatrixCoordinate E.symm
         (P.continuous_blockToAmbientBaseChangeIsometryEquiv_symm hx A)
         (fun g : V.specialOrthogonalMatrixPoint A ↦ g.1)
@@ -223,7 +223,7 @@ theorem blockToAmbientTransportedRealCentralFiberIdentityChart_apply
     P.blockToAmbientTransportedRealCentralFiberIdentityChart hx g =
       CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom V ℝ g := by
   rw [blockToAmbientTransportedRealCentralFiberIdentityChart,
-    OpenPartialHomeomorph.trans_apply, OpenPartialHomeomorph.trans_apply]
+    OpenPartialHomeomorph.trans_apply]
   change P.blockToAmbientCentralFiberTargetMulEquiv ℝ hx
       (CliffordGeneralSpinIntrinsicPoint.centralFiberGroupHom
         (P.blockSpace hx) ℝ
@@ -231,7 +231,6 @@ theorem blockToAmbientTransportedRealCentralFiberIdentityChart_apply
   rw [P.blockToAmbientGeneralSpin_centralFiber_commutes ℝ hx]
   rw [P.blockToAmbientGeneralSpinIntrinsicPoint_ambientToBlock ℝ hx]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Membership in the transported chart source is exactly membership of the
 inverse presentation image in the block identity-chart source. -/
 theorem mem_blockToAmbientTransportedRealCentralFiberIdentityChart_source_iff
@@ -241,12 +240,8 @@ theorem mem_blockToAmbientTransportedRealCentralFiberIdentityChart_source_iff
       P.ambientToBlockGeneralSpinIntrinsicPoint ℝ hx g ∈
         ((P.blockSpace hx).realCliffordGeneralSpinCentralFiberIdentityChart).source := by
   simp [blockToAmbientTransportedRealCentralFiberIdentityChart]
-  change (P.blockToAmbientGeneralSpinContinuousMulEquiv hx ℝ).toMulEquiv.symm g ∈
-    ((P.blockSpace hx).realCliffordGeneralSpinCentralFiberIdentityChart).source ↔ _
-  rw [P.blockToAmbientGeneralSpinContinuousMulEquiv_toMulEquiv hx ℝ]
-  rfl
+  exact (and_true _).to_iff
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Membership in the transported chart target is exactly membership of the
 inverse crossed-target image in the block chart target. -/
 theorem mem_blockToAmbientTransportedRealCentralFiberIdentityChart_target_iff
@@ -256,9 +251,7 @@ theorem mem_blockToAmbientTransportedRealCentralFiberIdentityChart_target_iff
       (P.blockToAmbientCentralFiberTargetMulEquiv ℝ hx).symm y ∈
         ((P.blockSpace hx).realCliffordGeneralSpinCentralFiberIdentityChart).target := by
   simp [blockToAmbientTransportedRealCentralFiberIdentityChart]
-  change (P.blockToAmbientCentralFiberTargetContinuousMulEquiv hx ℝ).toMulEquiv.symm y ∈
-    ((P.blockSpace hx).realCliffordGeneralSpinCentralFiberIdentityChart).target ↔ _
-  rw [P.blockToAmbientCentralFiberTargetContinuousMulEquiv_toMulEquiv hx ℝ]
+  exact (true_and _).to_iff
 
 /-! ## The transported p-adic identity chart -/
 

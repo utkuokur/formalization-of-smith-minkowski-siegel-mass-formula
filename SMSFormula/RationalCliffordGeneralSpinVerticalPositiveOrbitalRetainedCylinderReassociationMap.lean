@@ -25,8 +25,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2400000
 
 local instance retainedCylinderMapDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -144,7 +142,7 @@ theorem measurable_retainedExceptionalSpinIdentityChartValue
   let E := L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces S
   let B := E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces
   unfold retainedExceptionalSpinIdentityChartValue
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   let va : {v // v ∈ V.cliffordSpinCandidateAdmissibleExceptionalPlaces B} :=
     ⟨v.1, by
@@ -159,7 +157,7 @@ theorem measurable_retainedExceptionalSpinIdentityChartValue
           (Rat.HeightOneSpectrum.primesEquiv v.1).1).source} :=
     (V.padicCliffordSpinCandidateIdentityChart
       (Rat.HeightOneSpectrum.primesEquiv v.1).1).open_source.measurableSet.preimage hEval
-  simpa only [Set.piecewise] using hEval.piecewise hmem
+  exact hEval.piecewise hmem
     (measurable_const : Measurable
       (fun _ : V.FiniteAdelicCliffordSpinCandidateAdmissibleExceptionalProduct B =>
         (1 : V.HeightOnePadicCliffordSpinCandidateGroup v.1)))
@@ -173,7 +171,7 @@ theorem measurable_retainedExceptionalSpinIdentityChartTotal
   let E := L.cliffordGeneralSpinHorizontalCentralExtensionExceptionalPlaces S
   let B := E ∪ V.cliffordGeneralSpinHorizontalIntegralBadPlaces
   unfold retainedExceptionalSpinIdentityChartTotal
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   apply Measurable.subtype_mk
   exact (measurable_pi_apply v).comp
@@ -214,7 +212,7 @@ theorem retainedExceptionalSpinIdentityChartTotal_apply_of_mem
   change L.retainedExceptionalSpinIdentityChartValue S u v = u va
   unfold retainedExceptionalSpinIdentityChartValue
   dsimp only
-  rw [dif_pos]
+  rw [dite_eq_left]
   simpa using hva
 
 /-- An integral Spin-tail coordinate embedded in the horizontal integral
@@ -328,13 +326,13 @@ theorem measurable_cliffordGeneralSpinVerticalRetainedCylinderToSplit
   exact
     (((measurable_fst.comp measurable_fst).prodMk
       (measurable_fst.comp measurable_snd)).prodMk
-    ((measurable_pi_lambda _ fun v =>
+    ((Measurable.of_eval fun v =>
       ((measurable_pi_apply v).comp
         (measurable_fst.comp (measurable_snd.comp measurable_fst))).prodMk
       ((measurable_pi_apply v).comp
         ((L.measurable_retainedExceptionalSpinIdentityChartTotal S).comp
           (measurable_fst.comp (measurable_snd.comp measurable_snd))))).prodMk
-    (measurable_pi_lambda _ fun v =>
+    (Measurable.of_eval fun v =>
       Measurable.subtype_mk
         (((continuous_subtype_val.measurable.comp
           ((V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom E v).measurable.comp

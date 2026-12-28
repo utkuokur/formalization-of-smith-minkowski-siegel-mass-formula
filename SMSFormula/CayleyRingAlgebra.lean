@@ -12,13 +12,14 @@ units, the transform gives an exact equivalence between its skew-adjoint
 source and its special-orthogonal inverse domain.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix
 
 namespace Matrix
 
-set_option maxHeartbeats 3000000
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 

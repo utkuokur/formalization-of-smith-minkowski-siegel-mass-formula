@@ -29,7 +29,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} {V : RationalQuadraticSpaceMatrix n}
 
-set_option synthInstance.maxHeartbeats 200000
 
 local instance rawRightQuotientRealUnderlyingMeasurableSpace
     (V : RationalQuadraticSpaceMatrix n) :
@@ -76,16 +75,16 @@ theorem isInvInvariant
       finiteScale mu) :
     Measure.IsInvInvariant mu := by
   let E := V.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
     finiteAdelicInvariantDifferentialGroupMeasure_isSigmaFinite V
-  letI : SFinite V.realInvariantDifferentialGroupMeasure := by
+  let : SFinite V.realInvariantDifferentialGroupMeasure := by
     infer_instance
-  letI : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
+  let : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
     infer_instance
-  letI : Measure.IsInvInvariant
+  let : Measure.IsInvInvariant
       (finiteScale • V.finiteAdelicInvariantDifferentialGroupMeasure) :=
     Measure.isInvInvariant_smul finiteScale
       V.finiteAdelicInvariantDifferentialGroupMeasure

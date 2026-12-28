@@ -152,7 +152,7 @@ theorem integral_fourierChar_polarRealGaussian_sub (L : PositiveDefiniteIntegral
   rw [hintegrand]
   -- change of variables
   have hgcont : Continuous g := by
-    refine Continuous.mul ?_ ?_
+    refine Continuous.fun_mul ?_ ?_
     · exact Complex.continuous_exp.comp (by fun_prop)
     · exact (continuous_realCoordinateGaussian n ((b : ℂ))).comp
         (continuous_id.sub continuous_const)
@@ -185,7 +185,7 @@ theorem integral_fourierChar_polarRealGaussian_sub (L : PositiveDefiniteIntegral
     Fintype.card_fin]
   rw [mul_assoc, ← Complex.exp_add]
   rw [SMSFormula.ArchimedeanCentre.shiftedCoefficient]
-  congr 1
+  refine congrArg₂ (· * ·) ?_ (congrArg Complex.exp ?_)
   · -- the amplitude
     rw [div_pow, one_pow, ← Complex.cpow_nat_mul, one_div, ← Complex.cpow_neg, ← hw]
     congr 1
@@ -208,7 +208,6 @@ theorem integral_fourierChar_polarRealGaussian_sub (L : PositiveDefiniteIntegral
       push_cast
       ring
     rw [hexp, hvsq, SMSFormula.ArchimedeanCentre.shiftExponent, ← hw]
-    congr 1
     have hb' : (s : ℂ) * Complex.I = (b : ℂ) - w := by
       rw [hw, SMSFormula.ArchimedeanCentre.width]; ring
     have hpi : ((Real.pi : ℂ)) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
@@ -249,11 +248,11 @@ theorem lintegral_norm_shiftedArchimedeanFactor_lt_top (L : PositiveDefiniteInte
       (b ^ 2 + s ^ 2) ^ (-(n : ℝ) / 4)) (volume : Measure ℝ) :=
     (SMSFormula.Archimedean.integrable_shifted_bound hn hb).const_mul _
   have hfin := hint.hasFiniteIntegral
-  rw [hasFiniteIntegral_iff_enorm] at hfin
+  rw [hasFiniteIntegral_iff_eNorm] at hfin
   refine lt_of_le_of_lt (lintegral_mono fun s ↦ ?_) hfin
   rw [show (rationalInfiniteAdeleContinuousAddEquivReal
       (rationalInfiniteAdeleContinuousAddEquivReal.symm s) : ℝ) = s from by simp,
-    L.integral_fourierChar_polarRealGaussian_sub hb s u, norm_mul, ← ofReal_norm_eq_enorm]
+    L.integral_fourierChar_polarRealGaussian_sub hb s u, norm_mul, ← _root_.ofReal_norm]
   refine ENNReal.ofReal_le_ofReal (le_trans ?_ (le_abs_self _))
   rw [norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hscale]
   exact mul_le_mul_of_nonneg_left

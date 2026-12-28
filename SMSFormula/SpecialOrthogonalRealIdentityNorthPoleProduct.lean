@@ -13,6 +13,8 @@ tangent unsplit map. No local inverse, change of variables, or measure
 comparison is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator ContDiff
 
 noncomputable section

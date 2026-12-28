@@ -40,10 +40,10 @@ theorem continuousOn_padicUnitSquareScalarInverse :
       (((chart.toHomeomorphSourceTarget.symm (lift value) : chart.source) : ℚ_[prime]ˣ) : ℚ_[prime])) :=
     Units.continuous_val.comp (continuous_subtype_val.comp
       (chart.toHomeomorphSourceTarget.symm.continuous.comp hlift))
-  apply continuousOn_iff_continuous_restrict.mpr
+  apply continuousOn_iff_continuous_domRestrict.mpr
   convert hinverse using 1
   funext value
-  simp only [Set.restrict_apply, padicUnitSquareScalarInverse, dif_pos (hnonzero value)]
+  simp only [Set.domRestrict_apply, padicUnitSquareScalarInverse, dite_eq_left (hnonzero value)]
   rfl
 
 def padicUnitSquareTargetSupportedInverse : ℚ_[prime] → ℚ_[prime] :=

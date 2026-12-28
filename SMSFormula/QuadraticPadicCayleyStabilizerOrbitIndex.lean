@@ -11,6 +11,8 @@ where `[K : K'(K ∩ H)]` is the number of `K'`-orbits in `K · x_old`. Reading 
 count times `vol(K' · x_old)` as the fiber mass of `K · x_old` uses the
 fiber-measure covariance and is not asserted here. No chart, section, baseline
 or Haar normalization is chosen. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology

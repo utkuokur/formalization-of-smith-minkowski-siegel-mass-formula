@@ -50,7 +50,7 @@ theorem continuous_identitySpecialOrthogonalLastBlockMatrix :
       cases j using Fin.lastCases with
       | last => simpa using continuous_const
       | cast j =>
-          simpa using
+          simpa [Function.comp_def] using
             ((continuous_apply j).comp (continuous_apply i))
 
 theorem continuous_identitySpecialOrthogonalLastColumnFiberEmbedGroup :

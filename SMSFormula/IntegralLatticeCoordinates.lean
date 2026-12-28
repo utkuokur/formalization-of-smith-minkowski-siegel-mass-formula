@@ -43,7 +43,7 @@ noncomputable def intMatrixLinearEquivOfIsUnit
     (Fin n → ℤ) ≃ₗ[ℤ] (Fin n → ℤ) := by
   have hdet : IsUnit U.det := by
     rwa [Matrix.isUnit_iff_isUnit_det] at hU
-  refine LinearEquiv.ofLinear (Matrix.toLin' U) (Matrix.toLin' U⁻¹) ?_ ?_
+  refine LinearEquiv.ofLinearMap (Matrix.toLin' U) (Matrix.toLin' U⁻¹) ?_ ?_
   · rw [← Matrix.toLin'_mul, Matrix.mul_nonsing_inv U hdet]
     ext v i
     simp
@@ -55,7 +55,7 @@ noncomputable def intMatrixLinearEquivOfIsUnit
 element. -/
 lemma nat_card_quotient_top_integral_coordinates :
     Nat.card ((Fin n → ℤ) ⧸ (⊤ : Submodule ℤ (Fin n → ℤ))) = 1 := by
-  haveI : Subsingleton ((Fin n → ℤ) ⧸ (⊤ : Submodule ℤ (Fin n → ℤ))) := by
+  have : Subsingleton ((Fin n → ℤ) ⧸ (⊤ : Submodule ℤ (Fin n → ℤ))) := by
     refine ⟨?_⟩
     intro q r
     refine Quotient.inductionOn₂ q r ?_
@@ -65,7 +65,7 @@ lemma nat_card_quotient_top_integral_coordinates :
       Submodule.Quotient.mk y
     rw [Submodule.Quotient.eq]
     simp
-  haveI : Fintype ((Fin n → ℤ) ⧸ (⊤ : Submodule ℤ (Fin n → ℤ))) :=
+  have : Fintype ((Fin n → ℤ) ⧸ (⊤ : Submodule ℤ (Fin n → ℤ))) :=
     Fintype.ofSubsingleton 0
   simp [Nat.card_eq_fintype_card]
 

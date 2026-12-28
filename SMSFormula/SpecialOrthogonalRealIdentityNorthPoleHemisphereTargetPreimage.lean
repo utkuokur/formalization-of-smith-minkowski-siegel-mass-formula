@@ -94,7 +94,7 @@ theorem
     identitySpecialOrthogonalNorthPoleProductLowerSourceSubtypeCoordinate,
     identitySpecialOrthogonalNorthPoleProductSourceSubtypeToAmbient,
     Subtype.coe_eta]
-  rw [
+  erw [
     identitySpecialOrthogonalLowerChartRankGroup_measurableIdentityChartCoordinate
       (n + 1)
       (Prod.map

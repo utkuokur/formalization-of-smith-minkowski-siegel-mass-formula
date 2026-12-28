@@ -23,8 +23,6 @@ namespace PositiveDefiniteIntegralLattice
 
 variable {r : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3200000
 
 local instance retainedTailSimilitudeDisintegrationDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -150,7 +148,7 @@ theorem lintegral_retainedIntegralTailSimilitude_disintegration
         fun a v =>
           V.padicCliffordGeneralSpinHorizontalIntegralScalarHom E v (a v) * g q v
       have htailMap : Measurable tailMap :=
-        measurable_pi_lambda _ fun v =>
+        Measurable.of_eval fun v =>
           measurable_mul_const (g q v) |>.comp
             ((V.continuous_padicCliffordGeneralSpinHorizontalIntegralScalarHom E v).measurable.comp
               (measurable_pi_apply v))

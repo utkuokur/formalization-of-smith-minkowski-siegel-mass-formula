@@ -205,8 +205,7 @@ theorem polarRealGaussianFourierProduct_of_mulVec_eq_integerVector
             ((dotProduct (integerVectorReal z)
               (C⁻¹.mulVec (integerVectorReal z)) : ℝ) : ℂ))
   rw [hquad]
-  congr 1
-  apply congrArg Complex.exp
+  refine congrArg (fun t => shiftedMatrixThetaNormalization C a * Complex.exp t) ?_
   push_cast
   field_simp [ha.ne']
 

@@ -21,6 +21,8 @@ compare independently selected Spin chart domains, transport a measure, or
 form a finite-adelic cylinder.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory PositiveDefiniteIntegralLattice Matrix
@@ -99,7 +101,6 @@ theorem blockToAmbientBaseChangeIsometryEquiv_padic_symm_eq_mulVec
     _ = Matrix.mulVec M (Matrix.mulVec N y) :=
       (Matrix.mulVec_mulVec y M N).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The p-adic tangent transport is literal matrix conjugation. -/
 theorem coe_blockToAmbientPadicSkewAdjointLinearEquiv_apply
     (hx : V.nativeRationalQuadraticForm x ≠ 0)
@@ -245,7 +246,6 @@ theorem blockToAmbientPadicCayleySourceHomeomorph_apply
       P.blockToAmbientPadicSkewAdjointLinearEquiv hx p X.1 :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Presentation conjugation preserves the exact identity Cayley target in
 the native units-valued special-orthogonal carrier. -/
 theorem blockToAmbientPadicCayleyIdentityTarget_iff
@@ -266,8 +266,10 @@ theorem blockToAmbientPadicCayleyIdentityTarget_iff
     simpa [M, N, Matrix.map_mul] using congrArg
       (fun A ↦ A.map (algebraMap ℚ ℚ_[p]))
       (P.ambientToBlockRationalMatrix_mul_blockToAmbientRationalMatrix hx)
-  rw [mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff,
-    mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff]
+  refine (mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff V.pairingMatrix p
+      (P.blockToAmbientSpecialOrthogonalGroupContinuousMulEquiv hx ℚ_[p] g)).trans
+    (Iff.trans ?_ (mem_padicCayleySpecialOrthogonalSubgroupInverseDomain_iff
+      (P.blockSpace hx).pairingMatrix p g).symm)
   change IsUnit
       (((P.blockToAmbientSpecialOrthogonalGroupContinuousMulEquiv hx ℚ_[p] g).1.1.1 :
           Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ_[p]) + 1) ↔
@@ -306,7 +308,9 @@ theorem blockToAmbientPadicCayleyIdentityHomeomorph_commutes
     (((P.blockToAmbientSpecialOrthogonalGroupContinuousMulEquiv hx ℚ_[p]
       (padicCayleySpecialOrthogonalIdentityHomeomorph (P.blockSpace hx) p X).1).1.1.1) :
         Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ_[p]) i j = _
-  rw [P.coe_blockToAmbientPadicSpecialOrthogonalGroupContinuousMulEquiv_apply hx p]
+  refine (congrArg (fun A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ_[p] => A i j)
+    (P.coe_blockToAmbientPadicSpecialOrthogonalGroupContinuousMulEquiv_apply hx p
+      (padicCayleySpecialOrthogonalIdentityHomeomorph (P.blockSpace hx) p X).1)).trans ?_
   change (M * Matrix.padicCayleyForwardMatrix p
       (X.1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ_[p]) * N) i j =
     (Matrix.padicCayleyForwardMatrix p

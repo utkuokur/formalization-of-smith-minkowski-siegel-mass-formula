@@ -98,7 +98,7 @@ lemma leftCoset_mk_eq_iff {G : Type u} [Group G]
       IsLeftCosetRelated Gamma x y := by
   constructor
   · intro hxy
-    simpa [leftCosetSetoid] using Quotient.exact hxy
+    exact Quotient.exact hxy
   · intro hxy
     exact Quotient.sound hxy
 
@@ -142,7 +142,6 @@ theorem leftCosetRepresentativeSlice_decomp {G : Type u} [Group G]
   rcases (leftCoset_mk_eq_iff Gamma c x).mp hmk with ⟨gamma, hx⟩
   exact ⟨gamma, c, hc, hx⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The chosen left-coset representative in a coset is unique: two chosen
 representatives that differ by a left subgroup element are equal. -/
 theorem leftCosetRepresentativeSlice_unique {G : Type u} [Group G]
@@ -163,11 +162,8 @@ theorem leftCosetRepresentativeSlice_unique {G : Type u} [Group G]
       Quot.mk (leftCosetSetoid Gamma) (Quot.out C₁) =
         Quot.mk (leftCosetSetoid Gamma) (Quot.out C₂) :=
     (leftCoset_mk_eq_iff Gamma (Quot.out C₁) (Quot.out C₂)).mpr hrel
-  have hC : C₁ = C₂ := by
-    calc
-      C₁ = Quot.mk (leftCosetSetoid Gamma) (Quot.out C₁) := (Quot.out_eq C₁).symm
-      _ = Quot.mk (leftCosetSetoid Gamma) (Quot.out C₂) := hmk
-      _ = C₂ := Quot.out_eq C₂
+  have hC : C₁ = C₂ :=
+    ((Quot.out_eq C₁).symm.trans hmk).trans (Quot.out_eq C₂)
   rw [hC]
 
 /-- A concrete left-coset transversal for a subgroup.
@@ -318,7 +314,7 @@ theorem measure_eq_univ_mul_inv_natCard {G : Type u}
     μ S =
       μ Set.univ * ENNReal.ofReal (1 / (Nat.card Gamma : ℝ)) := by
   have hcard_pos : 0 < Nat.card Gamma := by
-    haveI : Nonempty Gamma := ⟨1⟩
+    have : Nonempty Gamma := ⟨1⟩
     exact Nat.card_pos
   have hprod :
       (Nat.card Gamma : ℝ≥0∞) * μ S = μ Set.univ :=
@@ -631,7 +627,7 @@ theorem leftCosetRepresentativeSlice_measure_eq_inv_natCard
       ENNReal.ofReal (1 / (Nat.card Gamma : ℝ)) := by
   let S : Set G := leftCosetRepresentativeSlice Gamma
   have hcard_pos : 0 < Nat.card Gamma := by
-    haveI : Nonempty Gamma := ⟨1⟩
+    have : Nonempty Gamma := ⟨1⟩
     exact Nat.card_pos
   have htranslate_meas :
       ∀ gamma : Gamma, MeasurableSet ((fun c : G => (gamma : G) * c) '' S) := by

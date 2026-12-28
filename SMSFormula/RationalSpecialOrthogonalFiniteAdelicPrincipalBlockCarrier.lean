@@ -29,8 +29,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 200000
-set_option maxHeartbeats 800000
 
 local instance finiteAdelicPrincipalBlockPrimeFact
     (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
@@ -271,7 +269,7 @@ private theorem isOpen_isFiniteAdelicSpecialOrthogonalIntegralOutside
           {a : V.FiniteAdelicSpecialOrthogonalGroup |
             finiteAdeleNonintegralPlaces (a.1.1.1 i j) ⊆ S} by
         ext a
-        simp only [Set.mem_setOf_eq, Set.mem_iInter]]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter]]
     apply isOpen_iInter_of_finite
     intro i
     apply isOpen_iInter_of_finite
@@ -293,7 +291,7 @@ private theorem isOpen_isFiniteAdelicSpecialOrthogonalIntegralOutside
           {a : V.FiniteAdelicSpecialOrthogonalGroup |
             finiteAdeleNonintegralPlaces ((a.1.1⁻¹).1 i j) ⊆ S} by
         ext a
-        simp only [Set.mem_setOf_eq, Set.mem_iInter]]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter]]
     apply isOpen_iInter_of_finite
     intro i
     apply isOpen_iInter_of_finite

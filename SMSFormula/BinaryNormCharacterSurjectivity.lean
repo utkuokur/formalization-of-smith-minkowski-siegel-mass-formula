@@ -38,7 +38,7 @@ theorem primeSet_prod_chiFour (m : ℕ) (hm : m≠0)
       ∏ p ∈ S, ZMod.χ₄ (p.val : ZMod 4)^m.factorization p.val :=
     Finset.prod_image Subtype.val_injective.injOn
   rw [hmap] at hc
-  simpa only [Nat.factorization_def _ (Subtype.property _)] using hc
+  simpa only [Nat.factorization_def _ (Subtype.property _), Nat.padicValNat_def] using hc
 
 /-- Negativity of the native signed odd part follows from the same D. -/
 theorem dyadicOddPart_neg (D : ℤ) (hD : D<0) : dyadicOddPart D<0 := by
@@ -56,10 +56,10 @@ theorem padicValInt_dyadicOddPart (p : ℕ) [Fact p.Prime] (hp : p≠2)
     intro hz
     apply hD
     rw [dyadicOddPart_decomposition D,hz,mul_zero]
-  change padicValNat p D.natAbs=_
-  rw [he,padicValNat.mul (by positivity)
+  change multiplicity p D.natAbs=_
+  rw [Nat.padicValNat_def,he,Nat.multiplicity_mul (by positivity)
     (Int.natAbs_ne_zero.mpr hd0)]
-  rw [padicValNat_prime_prime_pow _ hp,zero_add]
+  rw [multiplicity_prime_prime_pow _ hp,zero_add]
 
 /-- An actual negative-one class is evaluated directly as a unit, not as a
 natural scalar. The original discriminant valuation remains in the exponent. -/
@@ -100,16 +100,20 @@ theorem dyadicOrderNormCharacter_neg_one (D : ℤ) (hD : D%4=0 ∨ D%4=1)
   rw [dyadicOrderNormCharacter_quotientMap]
   change (dyadicResidueCharacter (padicValInt 2 D) (dyadicOddPart D)
     (normResidueUnits 2 (-1 : ℤ_[2]ˣ)) : ℤ)=_
-  rw [dyadicResidueCharacter_apply]
-  have he : (normResidueUnits 2 (-1 : ℤ_[2]ˣ)).val=(-1 : ZMod 8) := by
-    change normResidueHom 2 ((-1 : ℤ_[2]ˣ) : ℤ_[2])=(-1 : ZMod 8)
+  have he : ((normResidueUnits 2 (-1 : ℤ_[2]ˣ) : (ZMod (normResidueModulus 2))ˣ) :
+      ZMod (normResidueModulus 2))=-1 := by
+    change normResidueHom 2 ((-1 : ℤ_[2]ˣ) : ℤ_[2])=-1
     simp only [Units.val_neg,Units.val_one,map_neg,map_one]
-    rfl
-  rw [he]
-  have h4 : (ZMod.cast (-1 : ZMod 8) : ZMod 4)=-1 := by decide
-  have h8 : ZMod.χ₈ (-1 : ZMod 8)=1 := by decide
-  rw [h4,h8,one_pow,mul_one]
-  exact chiFour_negative_one _ (odd_int_unit_mod_four _ (dyadicOddPart_odd D hzero))
+  have key : ∀ u : (ZMod 8)ˣ, (u : ZMod 8)=-1 →
+      (dyadicResidueCharacter (padicValInt 2 D) (dyadicOddPart D) u : ℤ)=
+        ZMod.χ₄ (dyadicOddPart D : ZMod 4) := by
+    intro u hu
+    rw [dyadicResidueCharacter_apply,hu]
+    have h4 : (ZMod.cast (-1 : ZMod 8) : ZMod 4)=-1 := by decide
+    have h8 : ZMod.χ₈ (-1 : ZMod 8)=1 := by decide
+    rw [h4,h8,one_pow,mul_one]
+    exact chiFour_negative_one _ (odd_int_unit_mod_four _ (dyadicOddPart_odd D hzero))
+  exact key (normResidueUnits 2 (-1 : ℤ_[2]ˣ)) he
 
 /-- The signed odd part and its positive magnitude have opposite chi4 signs. -/
 theorem chiFour_natAbs_mul_of_neg_odd (d : ℤ) (hd : Odd d) (hneg : d<0) :
@@ -155,7 +159,8 @@ theorem binaryOddNormCharacter_negativeOneTuple (K : PositiveDefiniteIntegralLat
     rw [he]
     exact hp.trans (dvd_mul_left _ _)
   have hv2 : padicValNat 2 m=0 := by
-    apply padicValNat.eq_zero_of_not_dvd
+    rw [Nat.padicValNat_def]
+    apply multiplicity_eq_zero_of_not_dvd
     intro hd
     obtain ⟨t,ht⟩ := (dyadicOddPart_odd D hzero).natAbs
     obtain ⟨s,hs⟩ := hd
@@ -169,8 +174,8 @@ theorem binaryOddNormCharacter_negativeOneTuple (K : PositiveDefiniteIntegralLat
       intro p _
       by_cases hp : p.val.val=2
       · simp [hp,hv2]
-      · letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
-        simp only [dif_neg hp,binaryNegativeOneNormTuple]
+      · let : Fact p.val.val.Prime := ⟨p.val.prop⟩
+        simp only [dite_eq_right hp,binaryNegativeOneNormTuple]
         change (oddOrderNormCharacter p.val.val hp D K.binaryPrimitiveDiscriminant_mod_four
           (orderUnitNormQuotientMap ℤ_[p.val.val] D (-1 : ℤ_[p.val.val]ˣ)) : ℤ)=_
         rw [oddOrderNormCharacter_neg_one,padicValInt_dyadicOddPart p.val.val hp D hzero]

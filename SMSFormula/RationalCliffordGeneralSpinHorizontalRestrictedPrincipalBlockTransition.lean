@@ -29,8 +29,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ}
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 2400000
 
 local instance horizontalRestrictedTransitionDecidableEq :
     DecidableEq (IsDedekindDomain.HeightOneSpectrum ℤ) :=
@@ -221,11 +219,11 @@ def cliffordGeneralSpinHorizontalExceptionalTransitionHomeomorph
     intro v
     by_cases hv : v.1 ∈ V.cliffordGeneralSpinHorizontalExceptionalPlaces S
     · simpa [cliffordGeneralSpinHorizontalExceptionalTransitionAssemble, hv]
-        using (continuous_apply (⟨v.1, hv⟩ :
+        using! (continuous_apply (⟨v.1, hv⟩ :
           {v // v ∈ V.cliffordGeneralSpinHorizontalExceptionalPlaces S}))
           |>.comp continuous_fst
     · simpa [cliffordGeneralSpinHorizontalExceptionalTransitionAssemble, hv]
-        using (continuous_apply
+        using! (continuous_apply
           (⟨v.1, Finset.mem_sdiff.mpr ⟨v.2, hv⟩⟩ :
             {v // v ∈
               V.cliffordGeneralSpinHorizontalExceptionalPlaces T \
@@ -294,12 +292,12 @@ def cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph
         ((if h : v.1 ∈ V.cliffordGeneralSpinHorizontalExceptionalPlaces T then
           _ else _ :
           V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v).1) = g v
-      rw [dif_pos hv]
+      rw [dite_eq_left hv]
     · change
         ((if h : v.1 ∈ V.cliffordGeneralSpinHorizontalExceptionalPlaces T then
           _ else _ :
           V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S v).1) = g v
-      rw [dif_neg hv]
+      rw [dite_eq_right hv]
       rfl
   right_inv := by
     intro g
@@ -312,7 +310,7 @@ def cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph
           _ else _ :
           V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S
             ⟨v.1, (Finset.mem_sdiff.mp v.2).2⟩).1) = (g.1 v).1
-      rw [dif_pos hv]
+      rw [dite_eq_left hv]
     · funext v
       apply Subtype.ext
       change
@@ -320,7 +318,7 @@ def cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph
           _ else _ :
           V.padicCliffordGeneralSpinHorizontalIntegralSubgroup S
             (horizontalTailCommonPlace V S T hST v)).1) = (g.2 v).1
-      rw [dif_neg v.2]
+      rw [dite_eq_right v.2]
       rfl
   continuous_toFun := by
     apply Continuous.prodMk
@@ -330,8 +328,7 @@ def cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph
     · apply continuous_pi
       intro v
       exact Continuous.subtype_mk
-        (continuous_subtype_val.comp
-          (continuous_apply (horizontalTailCommonPlace V S T hST v))) _
+        (continuous_apply (horizontalTailCommonPlace V S T hST v)).subtype_val _
   continuous_invFun := by
     apply continuous_pi
     intro v
@@ -498,7 +495,7 @@ theorem cliffordGeneralSpinHorizontalNewExceptionalProductMeasure_comap_inclusio
     (V.cliffordGeneralSpinHorizontalNewExceptionalProductMeasure S T).comap
         (V.cliffordGeneralSpinHorizontalNewIntegralExceptionalInclusion S T) =
       V.cliffordGeneralSpinHorizontalNewIntegralProductMeasure S T := by
-  letI (v : {v // v ∈
+  let (v : {v // v ∈
       V.cliffordGeneralSpinHorizontalExceptionalPlaces T \
         V.cliffordGeneralSpinHorizontalExceptionalPlaces S}) :
       SigmaFinite
@@ -656,9 +653,8 @@ theorem cliffordGeneralSpinHorizontalExceptionalProductMeasure_map_transition
         V.cliffordGeneralSpinHorizontalExceptionalTransitionHomeomorph S T hST := by
     funext g
     apply Prod.ext <;> funext v <;> rfl
-  simpa only [cliffordGeneralSpinHorizontalExceptionalProductMeasure,
-    cliffordGeneralSpinHorizontalNewExceptionalProductMeasure, hfun] using
-      hCombined.map_eq
+  rw [← hfun]
+  exact hCombined.map_eq
 
 theorem cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_map_transition
     (V : RationalQuadraticSpaceMatrix n)
@@ -669,11 +665,11 @@ theorem cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_map_transitio
         (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) =
       (V.cliffordGeneralSpinHorizontalNewNormalizedIntegralProductMeasure S T).prod
         (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T) := by
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace S) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v) :=
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability S v
-  letI (v : V.CliffordGeneralSpinHorizontalIntegralPlace T) :
+  let (v : V.CliffordGeneralSpinHorizontalIntegralPlace T) :
       IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure T v) :=
     V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability T v
@@ -705,14 +701,13 @@ theorem cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_map_transitio
               S v.1)
         (V.cliffordGeneralSpinHorizontalNewNormalizedIntegralProductMeasure S T) := by
     refine ⟨newReindex.measurable, ?_⟩
-    simpa only [cliffordGeneralSpinHorizontalNewNormalizedIntegralProductMeasure,
-      Measure.infinitePi_eq_pi] using
-        (Measure.infinitePi_map_piCongrLeft
-          (fun v : {v // v ∈ V.cliffordGeneralSpinHorizontalExceptionalPlaces T \
-            V.cliffordGeneralSpinHorizontalExceptionalPlaces S} ↦
-              V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S
-                ⟨v.1, (Finset.mem_sdiff.mp v.2).2⟩)
-          (horizontalTailNewIndexEquiv V S T).symm)
+    have h := Measure.infinitePi_map_piCongrLeft
+      (fun v : {v // v ∈ V.cliffordGeneralSpinHorizontalExceptionalPlaces T \
+        V.cliffordGeneralSpinHorizontalExceptionalPlaces S} ↦
+          V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S
+            ⟨v.1, (Finset.mem_sdiff.mp v.2).2⟩)
+      (horizontalTailNewIndexEquiv V S T).symm
+    exact h.trans (Measure.infinitePi_eq_pi _)
   have hCommonIndex :
       MeasurePreserving commonIndexReindex
         (Measure.infinitePi fun
@@ -723,7 +718,7 @@ theorem cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_map_transitio
             V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S
               (horizontalTailCommonPlace V S T hST v)) := by
     refine ⟨commonIndexReindex.measurable, ?_⟩
-    simpa only [commonIndexReindex] using
+    exact
       (Measure.infinitePi_map_piCongrLeft
         (fun v : V.CliffordGeneralSpinHorizontalIntegralPlace T ↦
           V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S
@@ -750,12 +745,12 @@ theorem cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_map_transitio
   have hTailSFinite (q : V.CliffordGeneralSpinHorizontalIntegralPlace S → Prop) :
       SFinite (Measure.infinitePi fun v : Subtype q ↦
         V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v.1) := by
-    letI (v : Subtype q) : IsProbabilityMeasure
+    let (v : Subtype q) : IsProbabilityMeasure
         (V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure S v.1) :=
       V.padicCliffordGeneralSpinHorizontalNormalizedIntegralFactorMeasure_isProbability S v.1
     infer_instance
-  letI := hTailSFinite p
-  letI := hTailSFinite (fun v ↦ ¬ p v)
+  let := hTailSFinite p
+  let := hTailSFinite (fun v ↦ ¬ p v)
   have hCombined := (MeasurePreserving.prod
     (μa := Measure.infinitePi fun
       v : {v : V.CliffordGeneralSpinHorizontalIntegralPlace S // p v} ↦
@@ -772,8 +767,8 @@ theorem cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure_map_transitio
         V.cliffordGeneralSpinHorizontalIntegralTailTransitionHomeomorph S T hST := by
     funext g
     apply Prod.ext <;> funext v <;> rfl
-  simpa only [cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure, hfun]
-    using hCombined.map_eq
+  rw [← hfun]
+  exact hCombined.map_eq
 
 /-! ## Nested source comparison -/
 
@@ -866,9 +861,9 @@ theorem cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_map_largerTran
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S).prod
         ((V.cliffordGeneralSpinHorizontalNewExceptionalProductMeasure S T).prod
           (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure T) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T) :=
     IsFiniteMeasure.toSigmaFinite _
   have hidTail :
@@ -909,9 +904,9 @@ theorem cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure_map_smallerTra
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S).prod
         ((V.cliffordGeneralSpinHorizontalNewNormalizedIntegralProductMeasure S T).prod
           (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T)) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure S) :=
     IsFiniteMeasure.toSigmaFinite _
   have hid :
@@ -936,22 +931,22 @@ theorem cliffordGeneralSpinHorizontalTransitionSourceProduct_comap
         ((V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S).prod
           ((V.cliffordGeneralSpinHorizontalNewNormalizedIntegralProductMeasure S T).prod
             (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T))) := by
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalExceptionalProductMeasure S) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNewExceptionalProductMeasure S T) := inferInstance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNormalizedIntegralTailMeasure T) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNewIntegralProductMeasure S T) := by
     unfold cliffordGeneralSpinHorizontalNewIntegralProductMeasure
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       (V.cliffordGeneralSpinHorizontalNewNormalizedIntegralProductMeasure S T) := by
     unfold cliffordGeneralSpinHorizontalNewNormalizedIntegralProductMeasure
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       ((V.cliffordGeneralSpinHorizontalNewExceptionalProductMeasure S T).comap
         (V.cliffordGeneralSpinHorizontalNewIntegralExceptionalInclusion S T)) := by
     rw [V.cliffordGeneralSpinHorizontalNewExceptionalProductMeasure_comap_inclusion S T]
@@ -1123,7 +1118,7 @@ theorem cliffordGeneralSpinHorizontalRestrictedPrincipalBlockMeasure_comap_trans
     _ = V.cliffordGeneralSpinHorizontalTransitionVolume S T •
         Measure.map sourceToBlockS
           (V.cliffordGeneralSpinHorizontalExceptionalTailSourceMeasure S) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ sourceToBlockS.measurable.aemeasurable]
 
 /-- Reciprocal-volume normalization makes the actual block-cylinder
 transition strictly coherent.  The reciprocal is only a finite product; no

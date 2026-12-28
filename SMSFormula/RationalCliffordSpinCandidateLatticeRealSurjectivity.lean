@@ -68,12 +68,13 @@ theorem realCliffordSpinCandidateToSpecialOrthogonalHom_surjective
     exact RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.ofScalar_matrixGroup
       V ℝ z
   refine ⟨s, ?_⟩
+  change
+    RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom
+        V ℝ (V.cliffordSpinCandidateToCliffordGeneralSpinHom ℝ s) = g
   calc
-    V.realCliffordSpinCandidateToSpecialOrthogonalHom s =
+    RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom
+          V ℝ (V.cliffordSpinCandidateToCliffordGeneralSpinHom ℝ s) =
         RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom
-          V ℝ
-            (V.cliffordSpinCandidateToCliffordGeneralSpinHom ℝ s) := rfl
-    _ = RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom
           V ℝ y := by rw [hs]
     _ = RationalQuadraticSpaceMatrix.CliffordGeneralSpinIntrinsicPoint.toSpecialOrthogonalGroupHom
           V ℝ

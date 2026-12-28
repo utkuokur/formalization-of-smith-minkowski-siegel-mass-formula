@@ -7,6 +7,8 @@ horizontal unit Haar (existing chart recovery for the lower form). General
 measure-theoretic lemmas: comaps along measurable embeddings stay sigma-finite,
 and lintegrals against a product measure over a subset of (range of an
 embedding) x everything pull back to the comap product measure. -/
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open MeasureTheory Matrix PositiveDefiniteIntegralLattice Metric Set Filter
 open scoped Matrix.Norms.Operator ENNReal NNReal Topology
@@ -88,7 +90,6 @@ theorem skewAdjointPadicCoordinateMeasure_sigmaFinite :
   rw [W.skewAdjointPadicCoordinateMeasure_eq_map_unitHaar p]
   exact (skewAdjointPadicCoordinateEquiv W.pairingMatrix p).symm.toHomeomorph.toMeasurableEquiv.sigmaFinite_map
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Lower side on the lower group: for a measurable set `U` of lower Lie-algebra ×
 horizontal points with lower coordinate in the exact lower Cayley source, the
 lower-Cayley-density-weighted lintegral against (repository lower coordinate
@@ -117,11 +118,11 @@ theorem lastCayleyLower_setLIntegral_eq_groupHaar
   set μH := padicCayleySpecialOrthogonalDifferentialMeasure p n W.pairingMatrix W.form_det_ne_zero with hμH
   set ν := Padic.unitHaar p (Fin n) with hν
   set A : Set (src × (Fin n → ℚ_[p])) := Prod.map Subtype.val _root_.id ⁻¹' U with hA
-  haveI : SigmaFinite μW := W.skewAdjointPadicCoordinateMeasure_sigmaFinite p
+  have : SigmaFinite μW := W.skewAdjointPadicCoordinateMeasure_sigmaFinite p
   have hiS : MeasurableEmbedding (Subtype.val : src → _) :=
     MeasurableEmbedding.subtype_coe (isOpen_skewAdjointPadicCayleySource _ p).measurableSet
-  haveI : SigmaFinite (μW.comap Subtype.val) := hiS.sigmaFinite_comap μW
-  haveI : SigmaFinite μH :=
+  have : SigmaFinite (μW.comap Subtype.val) := hiS.sigmaFinite_comap μW
+  have : SigmaFinite μH :=
     padicCayleySpecialOrthogonalDifferentialMeasure_sigmaFinite p n W.pairingMatrix W.form_symm
       W.form_det_ne_zero
   have hiT : MeasurableEmbedding (Subtype.val :
@@ -129,7 +130,7 @@ theorem lastCayleyLower_setLIntegral_eq_groupHaar
         specialFormPreservingMatrixSubgroup (W.pairingMatrix.map (algebraMap ℚ ℚ_[p]))) :=
     MeasurableEmbedding.subtype_coe
       (isOpen_padicCayleySpecialOrthogonalTranslatedTarget _ p 1).measurableSet
-  haveI : SigmaFinite (μH.comap Subtype.val) := hiT.sigmaFinite_comap μH
+  have : SigmaFinite (μH.comap Subtype.val) := hiT.sigmaFinite_comap μH
   have hemb : MeasurableEmbedding h1 := h1.measurableEmbedding
   have hAm : MeasurableSet A := (measurable_subtype_coe.prodMap measurable_id) hUm
   -- step a: pull the lower coordinate side back to the source subtype
@@ -147,9 +148,10 @@ theorem lastCayleyLower_setLIntegral_eq_groupHaar
     apply setLIntegral_congr_fun hAm
     intro y _
     simp only [Pi.mul_apply, Function.comp_apply, lastCayleyLowerChartPullback]
-    rw [dif_pos y.1.2]
-    rfl
-  rw [hint, ← setLIntegral_withDensity_eq_setLIntegral_mul_non_measurable _
+    exact congrArg (skewAdjointPadicCayleyAmbientDensity p n W.pairingMatrix y.1.1 * ·)
+      (dite_eq_left y.1.2)
+  refine hint.trans ?_
+  rw [← setLIntegral_withDensity_eq_setLIntegral_mul_non_measurable _
       ((Matrix.measurable_skewAdjointPadicCayleySourceDifferentialDensityENNReal p n _).comp
         measurable_fst) _ hAm
       (Eventually.of_forall fun z ↦ by
@@ -168,8 +170,8 @@ theorem lastCayleyLower_setLIntegral_eq_groupHaar
     rw [comap_padicCayleySpecialOrthogonalDifferentialMeasure_translatedTarget p n W.pairingMatrix
       W.form_symm W.form_det_ne_zero 1]
     rfl
-  haveI : SFinite (σW.map h1) := by rw [← hchart]; infer_instance
-  haveI : SFinite ((σW.map h1).comap h1) := by rw [hemb.comap_map]; infer_instance
+  have : SFinite (σW.map h1) := by rw [← hchart]; infer_instance
+  have : SFinite ((σW.map h1).comap h1) := by rw [hemb.comap_map]; infer_instance
   set T := Prod.map (fun X : src ↦ (h1 X).1) _root_.id '' A with hT
   have hTsub : T ⊆ range (Subtype.val : padicCayleySpecialOrthogonalTranslatedTarget W.pairingMatrix p 1 → _)
       ×ˢ univ := by
@@ -274,7 +276,6 @@ def lastCayleyProductLowerGroupTest
         ⟨x.1, hx⟩).1, x.2))
   else 0
 
-set_option backward.isDefEq.respectTransparency false in
 include hs hv in
 /-- Relative fiber product with both sides on groups: on every sufficiently small
 exact compact open coordinate ball `U` around `(Y, 0)`, the repository higher
@@ -337,16 +338,17 @@ theorem lastCayleyProduct_exists_forall_lintegral_bothGroups :
         skewAdjointPadicCayleySource W.pairingMatrix p := by
     intro q hq
     have := hεsub (closedBall_subset_ball (hrδ.trans_le (min_le_right _ _)) hq)
-    simpa only [Set.mem_setOf_eq, ContinuousLinearEquiv.symm_apply_apply] using this
+    simpa only [Set.mem_ofPred_eq, ContinuousLinearEquiv.symm_apply_apply] using this
   rw [hlaw G]
   congr 1
-  rw [← W.lastCayleyLower_setLIntegral_eq_groupHaar p U hUm hUsrc]
+  refine Eq.trans ?_ (W.lastCayleyLower_setLIntegral_eq_groupHaar p U hUm hUsrc
+    (W.lastCayleyProductLowerGroupTest p a ha S z v G))
   apply setLIntegral_congr_fun hUm
   intro q hq
-  simp only [lastCayleyLowerChartPullback, dif_pos (hUsrc q hq)]
+  simp only [lastCayleyLowerChartPullback, dite_eq_left (hUsrc q hq)]
   congr 1
   simp only [lastCayleyProductLowerGroupTest]
-  rw [dif_pos (h1 ⟨q.1, hUsrc q hq⟩).2]
+  rw [dite_eq_left (h1 ⟨q.1, hUsrc q hq⟩).2]
   simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply]
 
 end BothGroups

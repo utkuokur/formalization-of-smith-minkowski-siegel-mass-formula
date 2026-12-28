@@ -366,7 +366,7 @@ theorem exists_residueData_div_nativeShellMeasure_eq_orbitTestDensity
                     Set _))) := by
   obtain ⟨e, R, he, -, hO⟩ := exists_residueData_image_centralCutoffOrbit_eq L P hx S s hodd haunit
     hden hOc hOo hOint
-  haveI : NeZero (localRestrictionLevel (placeBlockPrimes
+  have : NeZero (localRestrictionLevel (placeBlockPrimes
         (S ∪ (P.blockSpace hx).cliffordGeneralSpinHorizontalIntegralBadPlaces)) e) :=
     ⟨localRestrictionLevel_ne_zero fun _ hp ↦ prime_of_mem_placeBlockPrimes hp⟩
   exact ⟨e, R, he, div_nativeShellMeasure_eq_scalar_mul_orbitTestDensity_div L P hx hn hb x₀ K hc ho

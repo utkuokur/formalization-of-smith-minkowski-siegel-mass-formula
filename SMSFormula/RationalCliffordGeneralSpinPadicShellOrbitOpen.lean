@@ -32,12 +32,11 @@ variable {n : ℕ}
 theorem continuous_commutativeScalarExtensionQuadraticForm_padic (V : RationalQuadraticSpaceMatrix n)
     (p : ℕ) [Fact p.Prime] : Continuous (V.commutativeScalarExtensionQuadraticForm ℚ_[p]) := by
   unfold commutativeScalarExtensionQuadraticForm
-  have h : ∀ v, (V.commutativeScalarExtensionFormMatrix ℚ_[p]).toQuadraticMap' v =
+  have h : ∀ v, (V.commutativeScalarExtensionFormMatrix ℚ_[p]).toQuadraticForm' v =
       v ⬝ᵥ ((V.commutativeScalarExtensionFormMatrix ℚ_[p]) *ᵥ v) := fun v ↦ by
-    change Matrix.toQuadraticForm' (V.commutativeScalarExtensionFormMatrix ℚ_[p]) v = _
     simp only [Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
       Matrix.toLinearMap₂'_apply']
-  rw [show ⇑((V.commutativeScalarExtensionFormMatrix ℚ_[p]).toQuadraticMap') =
+  rw [show ⇑((V.commutativeScalarExtensionFormMatrix ℚ_[p]).toQuadraticForm') =
     fun v ↦ v ⬝ᵥ ((V.commutativeScalarExtensionFormMatrix ℚ_[p]) *ᵥ v) from funext h]
   unfold dotProduct Matrix.mulVec dotProduct
   fun_prop
@@ -45,11 +44,13 @@ theorem continuous_commutativeScalarExtensionQuadraticForm_padic (V : RationalQu
 variable (W : RationalQuadraticSpaceMatrix n) [NeZero n] (a : ℚ) (ha : a ≠ 0)
 variable (p : ℕ) [Fact p.Prime]
 
+omit [NeZero n] in
 theorem isClosed_nonisotropicLastQuadraticShell_padic :
     IsClosed (W.nonisotropicLastQuadraticShell a ha ℚ_[p]) :=
   isClosed_eq ((W.nonisotropicLastExtension a ha).continuous_commutativeScalarExtensionQuadraticForm_padic
     p) continuous_const
 
+omit [NeZero n] in
 /-- The vector underlying the `ℚ_p` shell orbit of a product. -/
 theorem CliffordGeneralSpinIntrinsicPoint.coe_nonisotropicLastShellOrbitMap_mul_padic
     (g h : (W.nonisotropicLastExtension a ha).CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :
@@ -80,6 +81,7 @@ theorem coe_padicNonisotropicLastShellTranslate
       (CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap_surjective W a ha ℚ_[p] v)]
 
 /-- The `ℚ_p` matrix action of `GSpin` on the block shell. -/
+@[instance_reducible]
 def padicNonisotropicLastShellMulAction :
     MulAction ((W.nonisotropicLastExtension a ha).CliffordGeneralSpinIntrinsicPoint ℚ_[p])
       (W.nonisotropicLastQuadraticShell a ha ℚ_[p]) where
@@ -106,6 +108,7 @@ theorem padicNonisotropicLastShellTranslate_orbit
   rw [coe_padicNonisotropicLastShellTranslate,
     ← CliffordGeneralSpinIntrinsicPoint.coe_nonisotropicLastShellOrbitMap_mul_padic, mul_one]
 
+omit [NeZero n] in
 /-- The `ℚ_p` shell orbit map is continuous. -/
 theorem continuous_padic_nonisotropicLastShellOrbitMap :
     Continuous (CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap W a ha ℚ_[p]) := by
@@ -121,15 +124,15 @@ theorem continuous_padic_nonisotropicLastShellOrbitMap :
 theorem isOpenMap_padic_nonisotropicLastShellOrbitMap :
     IsOpenMap (CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap W a ha ℚ_[p]) := by
   let V := W.nonisotropicLastExtension a ha
-  letI := W.padicNonisotropicLastShellMulAction a ha p
-  letI : LocallyCompactSpace (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
+  let := W.padicNonisotropicLastShellMulAction a ha p
+  let : LocallyCompactSpace (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
     V.padicCliffordGeneralSpinGroupLocallyCompactSpace p
-  letI : SecondCountableTopology (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
+  let : SecondCountableTopology (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p]) :=
     (V.cliffordGeneralSpinClosedCoordinateMap_isClosedEmbedding ℚ_[p]).isEmbedding
       |>.secondCountableTopology
-  letI : LocallyCompactSpace (W.nonisotropicLastQuadraticShell a ha ℚ_[p]) :=
+  let : LocallyCompactSpace (W.nonisotropicLastQuadraticShell a ha ℚ_[p]) :=
     (W.isClosed_nonisotropicLastQuadraticShell_padic a ha p).locallyCompactSpace
-  letI : ContinuousSMul (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p])
+  let : ContinuousSMul (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p])
       (W.nonisotropicLastQuadraticShell a ha ℚ_[p]) := ⟨by
     apply Continuous.subtype_mk
     apply continuous_pi
@@ -138,10 +141,10 @@ theorem isOpenMap_padic_nonisotropicLastShellOrbitMap :
       W.nonisotropicLastQuadraticShell a ha ℚ_[p] ↦
         (W.padicNonisotropicLastShellTranslate a ha p q.1 q.2).val i)
     simp only [coe_padicNonisotropicLastShellTranslate, Matrix.mulVec, dotProduct]
-    exact continuous_finset_sum _ (fun j _ ↦
+    exact continuous_finsetSum _ (fun j _ ↦
       ((V.continuous_cliffordGeneralSpinMatrixCoordinate ℚ_[p] i j).comp continuous_fst).mul
         ((continuous_apply j).comp (continuous_subtype_val.comp continuous_snd)))⟩
-  letI : MulAction.IsPretransitive (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p])
+  let : MulAction.IsPretransitive (V.CliffordGeneralSpinIntrinsicPoint ℚ_[p])
       (W.nonisotropicLastQuadraticShell a ha ℚ_[p]) := ⟨fun x y ↦ by
     obtain ⟨h, rfl⟩ :=
       CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap_surjective W a ha ℚ_[p] x

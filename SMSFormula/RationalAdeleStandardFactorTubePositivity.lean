@@ -47,7 +47,6 @@ theorem isClosed_nonnegReal : IsClosed {z : ℂ | z.im = 0 ∧ 0 ≤ z.re} :=
   (isClosed_eq Complex.continuous_im continuous_const).inter
     (isClosed_le continuous_const Complex.continuous_re)
 
-set_option maxHeartbeats 4000000 in
 /-- The tube limit of a standard factor nonnegative on the finite fiber has nonnegative real
 part (rank at least four, `M ≠ 0`). -/
 theorem re_nonneg_of_tendsto_finiteTubeMass_of_fiber_nonneg (L : PositiveDefiniteIntegralLattice (n + 1))
@@ -71,8 +70,8 @@ theorem re_nonneg_of_tendsto_finiteTubeMass_of_fiber_nonneg (L : PositiveDefinit
       (Nat.Prime.factorization_pos_of_dvd (Nat.prime_of_mem_primeFactors hp)
         (mul_ne_zero hc hd) (Nat.dvd_of_mem_primeFactors hp))⟩
   have hlevel : localRestrictionLevel P e = c * d :=
-    Nat.factorization_prod_pow_eq_self (mul_ne_zero hc hd)
-  haveI : NeZero (localRestrictionLevel P e) :=
+    Nat.prod_factorization_pow_eq_self (mul_ne_zero hc hd)
+  have : NeZero (localRestrictionLevel P e) :=
     ⟨localRestrictionLevel_ne_zero fun p hp ↦ (hP p hp).1⟩
   have hper' : IsStandardPeriodic (localRestrictionLevel P e) gt := by
     rw [hlevel]; exact isStandardPeriodic_mul_comp_scale hc hper
@@ -87,7 +86,7 @@ theorem re_nonneg_of_tendsto_finiteTubeMass_of_fiber_nonneg (L : PositiveDefinit
     exact (Nat.dvd_factorial (Nat.pos_of_ne_zero hN) hk).mul_left _
   have hcC : (c : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hc
   -- the decomposed limit
-  have hlim := (tendsto_finset_sum Finset.univ fun ρ _ ↦
+  have hlim := (tendsto_finsetSum Finset.univ fun ρ _ ↦
     (hDρ ρ m hm0 hmdvd).const_mul (gt (residueFiniteAdeleLift _ ρ))).const_mul ((c : ℂ) ^ (n + 1) / (c : ℂ) ^ 2)
   have hlim' : Tendsto (fun k ↦ L.finiteTubeMass g (Nat.factorial k) M) atTop
       (𝓝 ((c : ℂ) ^ (n + 1) / (c : ℂ) ^ 2 * ∑ ρ, gt (residueFiniteAdeleLift _ ρ) * Dρ ρ)) := by
@@ -126,15 +125,15 @@ theorem re_nonneg_of_tendsto_finiteTubeMass_of_fiber_nonneg (L : PositiveDefinit
           intro σ
           have hint : (fun i ↦ ((y i : IntegralFiniteAdele) : RationalFiniteAdele)) ∈
               integralFiniteAdeleVectors (n + 1) := fun i ↦ (y i).2
-          rw [residueRestrictedIndicator, dif_pos hint]
+          rw [residueRestrictedIndicator, dite_eq_left hint]
           have hy' : integralVectorResidue (n + 1) (localRestrictionLevel P e)
               (fun i ↦ ⟨((y i : IntegralFiniteAdele) : RationalFiniteAdele), hint i⟩) = ρ := hyρ
           simp only [Set.mem_singleton_iff, hy']
           by_cases h : σ = ρ
-          · rw [if_pos h.symm, if_pos h]
-          · rw [if_neg (Ne.symm h), if_neg h]
+          · rw [ite_eq_left h.symm, ite_eq_left h]
+          · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
         simp_rw [hind, mul_ite, mul_one, mul_zero]
-        rw [Finset.sum_ite_eq', if_pos (Finset.mem_univ _)]
+        rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _)]
       rw [hval]
       change 0 ≤ ((ψ (rationalFiniteAdeleCoordinateScale ((c : ℚ))⁻¹
         (fun i ↦ ((y i : IntegralFiniteAdele) : RationalFiniteAdele))) : ℝ) : ℂ).re

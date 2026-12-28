@@ -19,7 +19,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 300000
 
 /-- The inverse image of the quotient image of a set is the union of its
 rational left translates. -/
@@ -91,9 +90,6 @@ theorem continuous_rationalIdeleClassActionOnFullAdelicCliffordGeneralSpinLeftQu
     V.fullAdelicCliffordGeneralSpinLeftQuotientMap_isQuotientMap.continuous.comp
       ((V.continuous_fullAdelicCliffordGeneralSpinScalarGroupHom.comp
         continuous_fst).mul continuous_snd)
-  simpa [Q, Prod.map,
-    rationalIdeleClassActionOnFullAdelicCliffordGeneralSpinLeftQuotient,
-    fullAdelicCliffordGeneralSpinLeftQuotientScalarActionOfIdele]
-    using hrep
+  exact hrep
 
 end RationalQuadraticSpaceMatrix

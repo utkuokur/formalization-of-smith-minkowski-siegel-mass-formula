@@ -10,6 +10,8 @@ identity of the group-valued product, rather than expanding the section
 blocks.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open scoped Matrix Matrix.Norms.Operator ContDiff
 
 noncomputable section
@@ -117,8 +119,9 @@ theorem identitySpecialOrthogonalNorthPoleProductPointwiseDerivative_orthogonali
       (hasFDerivAt_const
         (x := p)
         (c := (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)))
-  have hq := congrArg (fun L => L q) hderiv
-  simpa [M, D, add_comm] using hq
+  have hq : (M p)ᵀ * D q + (D q)ᵀ * M p = 0 :=
+    congrArg (fun L => L q) hderiv
+  exact (add_comm _ _).trans hq
 
 /-- The ambient left-trivialized product derivative is a skew-adjoint
 higher-rank identity tangent vector. -/

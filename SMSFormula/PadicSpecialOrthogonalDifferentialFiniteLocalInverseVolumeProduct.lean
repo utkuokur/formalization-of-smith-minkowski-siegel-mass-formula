@@ -94,7 +94,7 @@ theorem
     (L : PositiveDefiniteIntegralLattice n) (q : {p : ℕ // Nat.Prime p}) :
     (L.normalizedLocalDensityENNRealAtPrime q)⁻¹ =
       ENNReal.ofReal (massLocalInverseFactorAtPrime L q) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   unfold normalizedLocalDensityENNRealAtPrime
   change
     (ENNReal.ofReal (normalizedLocalDensity L q.1))⁻¹ =

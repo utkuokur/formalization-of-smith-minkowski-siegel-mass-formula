@@ -27,7 +27,7 @@ theorem exists_prime_dvd_discriminantOrder_norm (D : ℤ)
   have hleg : legendreSym l (r^2+4*(-c))=1 := by
     have he : r^2+4*(-c)=D := by linear_combination hcanon
     rw [he]
-    simpa only [conductorPrimeSign_eq,if_neg hl] using hs
+    simpa only [conductorPrimeSign_eq,ite_eq_right hl] using hs
   have hcount := card_quadraticRoots_odd l hl (-c) r
   rw [hleg] at hcount
   have hpos : 0<Nat.card {z : ZMod l // z*z+(r : ZMod l)*z-(-c : ℤ)=0} := by
@@ -55,7 +55,7 @@ theorem prime_coefficients_gcd_eq_one (D B C : ℤ) (l : ℕ) [Fact l.Prime]
     have hz := (legendreSym.eq_zero_iff l D).mpr
       ((ZMod.intCast_zmod_eq_zero_iff_dvd D l).mpr hd)
     have he : legendreSym l D=1 := by
-      simpa only [conductorPrimeSign_eq,if_neg hl] using hs
+      simpa only [conductorPrimeSign_eq,ite_eq_right hl] using hs
     omega
   have hdiv : Int.gcd (l : ℤ) (Int.gcd B C : ℤ)∣l := by
     exact_mod_cast Int.gcd_dvd_left (l : ℤ) (Int.gcd B C : ℤ)
@@ -105,7 +105,7 @@ theorem exists_binaryPrimeForm (K : PositiveDefiniteIntegralLattice 2)
       ∀ (R : Type*) [CommRing R] (v : Fin 2 → R),
         L.binaryPrimitivePolynomialOver R v=
           (l.val : R)*(v 0)^2+(B : R)*v 0*v 1+(C : R)*(v 1)^2 := by
-  letI : Fact l.val.Prime := ⟨l.prop⟩
+  let : Fact l.val.Prime := ⟨l.prop⟩
   obtain ⟨B,C,hD,hprim⟩ := exists_primitive_prime_coefficients
     K.binaryPrimitiveDiscriminant K.binaryPrimitiveDiscriminant_mod_four l.val
     (not_mem_massBadPrimeSet_ne_two K hl) hs
@@ -131,11 +131,11 @@ theorem binaryPrimitivePrimeSign_eq_fieldSign_of_good (K : PositiveDefiniteInteg
     conductorPrimeSign K.binaryPrimitiveDiscriminant l.val=
       conductorPrimeSign (NumberField.discr
         (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) l.val := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
-  letI : Fact l.val.Prime := ⟨l.prop⟩
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
+  let : Fact l.val.Prime := ⟨l.prop⟩
   have hnot : ¬l.val∣K.binaryOrderIndex := fun h => hl (K.binary_mem_bad_of_dvd_orderIndex l h)
-  rw [K.binaryPrimitivePrimeSign_eq_masked_fieldSign,if_neg hnot]
+  rw [K.binaryPrimitivePrimeSign_eq_masked_fieldSign,ite_eq_right hnot]
 
 /-- If a whole original tuple has a scalar representative at a same-field
 split good prime, its actual prime-form class maps to that tuple. This is a
@@ -153,14 +153,14 @@ theorem mem_binaryBadLocalNormImage_of_field_split_prime (K : PositiveDefiniteIn
         orderUnitNormQuotientMap ℤ_[p.val.val] K.binaryPrimitiveDiscriminant u=x p) :
     letI := K.binaryDiscriminantOrder_isDomain
     x∈K.binaryBadLocalNormImage := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   have hs' := (K.binaryPrimitivePrimeSign_eq_fieldSign_of_good l hl).trans hs
   obtain ⟨B,C,L,hg,hD,_,hpoly⟩ := K.exists_binaryPrimeForm l hl hs'
   change ∃ xi, K.binaryBadLocalNormHom xi=x
   refine ⟨L.binaryIdealClassAt K.binaryPrimitiveDiscriminant hD,?_⟩
   funext p
-  letI : Fact p.val.val.Prime := ⟨p.val.prop⟩
+  let : Fact p.val.val.Prime := ⟨p.val.prop⟩
   obtain ⟨u,hu,hq⟩ := hx p
   have hv : L.binaryPrimitivePolynomialOver ℤ_[p.val.val] ![1,0]=(u : ℤ_[p.val.val]) := by
     rw [hpoly]
@@ -181,8 +181,8 @@ theorem exists_progression_binaryBadLocalNormImage_of_fieldSign
         conductorPrimeSign (NumberField.discr
           (FractionRing (DiscriminantOrder K.binaryPrimitiveDiscriminant))) l.val=1 →
         x∈K.binaryBadLocalNormImage := by
-  letI := K.binaryDiscriminantOrder_isDomain
-  letI := K.binaryFractionNumberField
+  let := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryFractionNumberField
   obtain ⟨a,ha,hcop,hclasses⟩ := K.exists_progression_binaryBadNormProduct x
   refine ⟨a,ha,hcop,?_⟩
   intro l hlarge hmod hs

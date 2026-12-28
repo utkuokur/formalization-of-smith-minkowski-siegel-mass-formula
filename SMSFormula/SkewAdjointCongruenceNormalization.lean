@@ -15,10 +15,12 @@ measure-theoretic scale needed before a form-congruence argument can be used
 in the global real differential measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
-open scoped Matrix Matrix.Norms.Operator
+open scoped Matrix Matrix.Norms.OperatorMatrixTopology
 
 namespace Matrix
 
@@ -255,7 +257,7 @@ theorem map_addHaar_eq_inv_abs_det_smul
     exact Units.ne_zero _
   have hqabs : 0 < |q| := abs_pos.mpr hq
   rw [(b.map e.toLinearEquiv).addHaar_eq_iff]
-  rw [Measure.smul_apply]
+  rw [smul_apply]
   rw [ENNReal.smul_def, smul_eq_mul]
   rw [Module.Basis.coe_parallelepiped]
   rw [Measure.addHaar_parallelepiped]
@@ -267,6 +269,14 @@ theorem map_addHaar_eq_inv_abs_det_smul
       exact ne_of_gt (Real.toNNReal_pos.mpr hqabs)))
     ENNReal.coe_ne_top
   exact ne_of_gt (Real.toNNReal_pos.mpr hqabs)
+
+/-- `map_addHaar_eq_inv_abs_det_smul` for a basis reindexed to the index type of `b'`. -/
+private theorem map_addHaar_eq_inv_abs_det_reindex_smul {ι' : Type*} [Fintype ι']
+    (b : Basis ι' ℝ E) (σ : ι' ≃ ι) (b' : Basis ι ℝ E') (e : E ≃L[ℝ] E') :
+    Measure.map e b.addHaar =
+      (Real.toNNReal |b'.det (fun i => e (b.reindex σ i))|)⁻¹ • b'.addHaar := by
+  rw [← b.addHaar_reindex σ]
+  exact map_addHaar_eq_inv_abs_det_smul (b.reindex σ) b' e
 
 end Module.Basis
 
@@ -417,7 +427,6 @@ theorem skewAdjointRealLinearEquivDetScalar_ne_zero
     exact (Module.Basis.det_basis b b').trans hzero
   exact hdetBasis
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A continuous linear equivalence transports the real differential
 coordinate measure by the reciprocal absolute determinant comparing the two
 rationally normalized bases. -/
@@ -435,13 +444,12 @@ theorem map_skewAdjointRealCoordinateDetMeasure_linearEquiv
   rw [skewAdjointRealCoordinateDetMeasure_eq_addHaar,
     skewAdjointRealCoordinateDetMeasure_eq_addHaar,
     skewAdjointRealBasisHaarMeasure,
-    skewAdjointRealBasisHaarMeasure,
-    ← Module.Basis.addHaar_reindex
-      (skewAdjointScalarExtensionFinBasis (K := ℝ) F)
-      (Fin.castOrderIso
-        (finrank_skewAdjoint_eq_of_real_linearEquiv F F' e)).toEquiv]
-  exact Module.Basis.map_addHaar_eq_inv_abs_det_smul
-    (skewAdjointRealLinearEquivSourceBasis F F' e)
+    skewAdjointRealBasisHaarMeasure]
+  exact Module.Basis.map_addHaar_eq_inv_abs_det_reindex_smul
+    (E := (skewAdjointMatricesLieSubalgebra (F.map (algebraMap ℚ ℝ))).toSubmodule)
+    (E' := (skewAdjointMatricesLieSubalgebra (F'.map (algebraMap ℚ ℝ))).toSubmodule)
+    (skewAdjointScalarExtensionFinBasis (K := ℝ) F)
+    (Fin.castOrderIso (finrank_skewAdjoint_eq_of_real_linearEquiv F F' e)).toEquiv
     (skewAdjointScalarExtensionFinBasis (K := ℝ) F') e
 
 /-- The determinant scale of the real congruence map relative to the

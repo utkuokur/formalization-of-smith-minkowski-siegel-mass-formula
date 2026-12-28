@@ -71,7 +71,6 @@ noncomputable def unitsKernelEquivAddKernel (f : R →+* S)
   left_inv u := by
     apply Subtype.ext
     apply Units.ext
-    change _=u.val.val
     rw [IsUnit.unit_spec]
     ring
   right_inv x := by
@@ -138,7 +137,7 @@ theorem card_maximalOrderResidueUnits_two_fieldDiscr (hD : b^2-4*a*c<0) :
     (Nat.card (NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)) ⧸
       Ideal.span {(2 : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))})ˣ : ℤ) =
         2-ZMod.χ₈ (NumberField.discr (FractionRing (CoefficientOrder a b c)) : ZMod 8) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   rw [card_maximalOrderResidueUnits_mod_two a b c hD]
   push_cast
   rw [dyadic_parity_count_eq_chi_eight, maximalOrder_parameters_discriminant a b c hD]
@@ -160,7 +159,7 @@ theorem card_maximalOrderResidueUnits_two_power (hD : b^2-4*a*c<0) (k : ℕ) (hk
       Ideal.span {((2 : NumberField.RingOfIntegers (FractionRing (CoefficientOrder a b c)))^k)})ˣ : ℤ) =
         (2-ZMod.χ₈ (NumberField.discr (FractionRing (CoefficientOrder a b c)) : ZMod 8)) *
           (2 : ℤ)^(2*(k-1)) := by
-  letI := fractionNumberField a b c hD
+  let := fractionNumberField a b c hD
   have h := card_maximalOrderResidueUnits_power a b c hD 2 k (by norm_num) hk
   have hc := congrArg (fun n : ℕ => (n : ℤ)) h
   push_cast at hc

@@ -16,6 +16,8 @@ a compact-open measurable source set.  Its coordinate mass is not evaluated
 here.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -112,7 +114,7 @@ theorem
   rw [hg i j]
   by_cases hij : i = j
   · subst j
-    simp only [Matrix.one_apply, if_pos]
+    simp only [Matrix.one_apply, ite_eq_left]
     exact ZMod.cast_one (pow_dvd_pow p hkl)
   · simp [hij]
 
@@ -196,10 +198,10 @@ theorem
     L.localPadicSpecialOrthogonalLatticeStabilizerSubgroup p
   let e :=
     L.localPadicSpecialOrthogonalDifferentialStabilizerContinuousMulEquiv p
-  letI : CompactSpace D :=
+  let : CompactSpace D :=
     isCompact_iff_compactSpace.mp
       (L.isCompact_localPadicSpecialOrthogonalDifferentialStabilizerSubgroup p)
-  letI : CompactSpace H := e.toHomeomorph.compactSpace
+  let : CompactSpace H := e.toHomeomorph.compactSpace
   by_contra hex
   have hnone : ∀ k, ¬
       (L.localPadicSpecialOrthogonalLatticePrincipalCongruenceSubgroup p k :
@@ -282,7 +284,8 @@ theorem
   have honeV : (1 :
       L.localPadicSpecialOrthogonalLatticeStabilizerSubgroup p) ∈ V := by
     change e.toHomeomorph.symm 1 ∈ U
-    simpa only [map_one] using hone
+    rw [show e.toHomeomorph.symm 1 = 1 from map_one e.symm]
+    exact hone
   rcases
       L.exists_localPadicSpecialOrthogonalLatticePrincipalCongruenceSubgroup_subset
         p hV honeV with

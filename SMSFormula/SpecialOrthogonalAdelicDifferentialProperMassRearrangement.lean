@@ -28,7 +28,7 @@ variable {n : ℕ}
 theorem concreteRealSpecialOrthogonalDifferentialMeasure_univ_ne_top
     (L : PositiveDefiniteIntegralLattice n) :
     L.concreteRealSpecialOrthogonalDifferentialMeasure Set.univ ≠ ⊤ := by
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       L.concreteRealSpecialOrthogonalDifferentialMeasure :=
     L.concreteRealSpecialOrthogonalDifferentialMeasure_isFinite
   exact ne_of_lt IsFiniteMeasure.measure_univ_lt_top

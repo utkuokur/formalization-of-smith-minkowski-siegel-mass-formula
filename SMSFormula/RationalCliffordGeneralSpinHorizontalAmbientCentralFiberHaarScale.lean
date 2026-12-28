@@ -62,8 +62,6 @@ local instance horizontalAmbientCentralFiberHaarScaleFullGSpinT2
       L.rationalQuadraticSpaceMatrix.FullAdelicCliffordGeneralSpinGroup :=
   L.rationalQuadraticSpaceMatrix.cliffordGeneralSpinIntrinsicPointT2Space RationalAdele
 
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxHeartbeats 3000000
 
 /-! ## The explicit scalar on the calibrated cylinder -/
 
@@ -185,9 +183,9 @@ theorem fullAdelicInvariantDifferentialCentralFiberBoundMeasure_isHaarMeasure
   let μ := L.fullAdelicInvariantDifferentialCentralFiberBoundMeasure
   let ν := V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure
   let a := L.fullAdelicInvariantDifferentialCentralFiberToHorizontalScalar S
-  letI : Measure.IsHaarMeasure ν :=
+  let : Measure.IsHaarMeasure ν :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
-  letI : Measure.IsMulLeftInvariant μ :=
+  let : Measure.IsMulLeftInvariant μ :=
     L.fullAdelicInvariantDifferentialCentralFiberBoundMeasure_isMulLeftInvariant
   obtain ⟨K, hK, hKint, hKC⟩ :=
     L.exists_compact_nonemptyInterior_subset_identityChart S
@@ -197,7 +195,7 @@ theorem fullAdelicInvariantDifferentialCentralFiberBoundMeasure_isHaarMeasure
       S)
   have hmass : μ K = (a : ℝ≥0∞) * ν K := by
     change (μ.restrict C) K = (a • ν.restrict C) K at hlocal
-    rw [Measure.restrict_apply hKmeas, Measure.smul_apply,
+    rw [Measure.restrict_apply hKmeas, smul_apply,
       Measure.restrict_apply hKmeas] at hlocal
     rw [Set.inter_eq_left.mpr hKC] at hlocal
     simpa only [ENNReal.smul_def, smul_eq_mul] using hlocal
@@ -229,13 +227,13 @@ theorem fullAdelicInvariantDifferentialCentralFiberBoundMeasure_eq_scalar_smul_h
   let μ := L.fullAdelicInvariantDifferentialCentralFiberBoundMeasure
   let ν := V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure
   let a := L.fullAdelicInvariantDifferentialCentralFiberToHorizontalScalar S
-  letI : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
+  let : SecondCountableTopology V.FullAdelicCliffordGeneralSpinGroup :=
     V.fullAdelicCliffordGeneralSpinGroupSecondCountableTopology
-  letI : Measure.IsHaarMeasure ν :=
+  let : Measure.IsHaarMeasure ν :=
     V.fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_isHaarMeasure
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     L.fullAdelicInvariantDifferentialCentralFiberBoundMeasure_isHaarMeasure S
-  letI : Measure.IsMulLeftInvariant μ := by infer_instance
+  let : Measure.IsMulLeftInvariant μ := by infer_instance
   let q := Measure.haarScalarFactor μ ν
   have hunique : μ = q • ν :=
     Measure.isMulLeftInvariant_eq_smul μ ν
@@ -247,14 +245,14 @@ theorem fullAdelicInvariantDifferentialCentralFiberBoundMeasure_eq_scalar_smul_h
       S)
   have hmass : μ K = (a : ℝ≥0∞) * ν K := by
     change (μ.restrict C) K = (a • ν.restrict C) K at hlocal
-    rw [Measure.restrict_apply hKmeas, Measure.smul_apply,
+    rw [Measure.restrict_apply hKmeas, smul_apply,
       Measure.restrict_apply hKmeas] at hlocal
     rw [Set.inter_eq_left.mpr hKC] at hlocal
     simpa only [ENNReal.smul_def, smul_eq_mul] using hlocal
   have huniqueMass := congrArg
     (fun ρ : Measure V.FullAdelicCliffordGeneralSpinGroup => ρ K) hunique
   have hqmass : μ K = (q : ℝ≥0∞) * ν K := by
-    simpa only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] using huniqueMass
+    simpa only [smul_apply, ENNReal.smul_def, smul_eq_mul] using huniqueMass
   have hnu0 : ν K ≠ 0 :=
     (Measure.measure_pos_of_nonempty_interior ν hKint).ne'
   have hnutop : ν K ≠ ∞ := hK.measure_ne_top

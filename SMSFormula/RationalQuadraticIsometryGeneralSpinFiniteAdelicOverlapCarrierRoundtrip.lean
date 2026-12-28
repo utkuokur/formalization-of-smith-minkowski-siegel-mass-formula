@@ -7,8 +7,6 @@ noncomputable section
 namespace RationalQuadraticSpaceMatrix
 namespace AnisotropicComplementPresentation
 
-set_option synthInstance.maxHeartbeats 700000
-set_option maxHeartbeats 2600000
 
 variable {n m : ℕ}
 variable {V : RationalQuadraticSpaceMatrix n} {x : Fin n → ℚ}
@@ -28,7 +26,6 @@ local instance overlapCarrierRoundtripSubtypePrimeFact
     Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v.1).1) :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv v.1).2⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem blockFiniteExceptionalOverlapToExceptionalProduct_apply
     (hx : V.nativeRationalQuadraticForm x ≠ 0)
     {S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ)}
@@ -37,9 +34,10 @@ theorem blockFiniteExceptionalOverlapToExceptionalProduct_apply
     (v : {v // v ∈ S ∪
       (P.blockSpace hx).cliffordGeneralSpinHorizontalIntegralBadPlaces}) :
     P.blockFiniteExceptionalOverlapToExceptionalProduct hx hS g v =
-      P.ambientToBlockGeneralSpinIntrinsicPoint
+      (P.ambientToBlockGeneralSpinIntrinsicPoint
         ℚ_[(Rat.HeightOneSpectrum.primesEquiv v.1).1] hx
-        (g (P.blockFiniteExceptionalPlaceEquiv hx hS v)).1 := by
+        (g (P.blockFiniteExceptionalPlaceEquiv hx hS v)).1 :
+          (P.blockSpace hx).HeightOnePadicCliffordGeneralSpinGroup v.1) := by
   rfl
 
 theorem ambientFiniteExceptionalOverlapToExceptionalProduct_apply

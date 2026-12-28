@@ -16,6 +16,8 @@ rank identification, local chart, Haar measure, integral structure, raw
 normalization certificate, quotient measure, or Tamagawa value is selected.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open PositiveDefiniteIntegralLattice

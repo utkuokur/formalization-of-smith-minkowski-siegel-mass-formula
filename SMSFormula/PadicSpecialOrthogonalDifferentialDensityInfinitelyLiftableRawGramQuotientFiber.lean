@@ -15,6 +15,8 @@ The pointwise gauge criterion is restated as a sum of these exact liftable
 fiber cardinalities.  No fiber uniformity or cardinality value is asserted.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 namespace PositiveDefiniteIntegralLattice
@@ -211,7 +213,7 @@ theorem
           associatedBilinearDualQuotientCount L q.1
             (L.localPadicSpecialOrthogonalDifferentialDensityCongruenceDepth
               q.1) := by
-  letI : Fact (Nat.Prime q.1) := ⟨q.2⟩
+  let : Fact (Nat.Prime q.1) := ⟨q.2⟩
   rw [
     L.localPadicSpecialOrthogonalDifferentialGaugeDefect_eq_explicitTwoGramGaugeFactor_iff_densityResidueCardinalityPrimePower
       q hq2,

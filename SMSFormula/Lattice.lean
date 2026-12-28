@@ -22,7 +22,7 @@ half-integral while its polar Gram matrix is integral with even diagonal.
 
 After choosing a ℤ-basis the quadratic form is `q(x) = xᵀ F x` with
 `F ∈ Mₙ(ℤ)`.  We store this quadratic matrix `F`, and use Mathlib's
-`Matrix.toQuadraticMap'` for the corresponding `QuadraticForm`.  The bilinear
+`Matrix.toQuadraticForm'` for the corresponding `QuadraticForm`.  The bilinear
 Gram matrix for the polar form is then `A = F + Fᵀ`, which is `2F` in the
 symmetric case.
 
@@ -82,7 +82,7 @@ theorem pairing_comm (x y : Fin n → ℤ) : L.pairing x y = L.pairing y x := by
 
 /-- The quadratic form `q(x) = xᵀ F x`, using Mathlib's quadratic-form API. -/
 def quadraticForm : QuadraticForm ℤ (Fin n → ℤ) :=
-  L.pairingMatrix.toQuadraticMap'
+  L.pairingMatrix.toQuadraticForm'
 
 /-- The polar Gram matrix `A = F + Fᵀ`, the Gram matrix of the polar bilinear
 form `polar(q)(x,y) = q(x+y) - q(x) - q(y)`.  Since `F` is symmetric this is `2F`
@@ -103,7 +103,7 @@ def quadForm (x : Fin n → ℤ) : ℤ :=
 `xᵀ F x`. -/
 lemma quadForm_eq_dotProduct (x : Fin n → ℤ) :
     L.quadForm x = dotProduct x (L.pairingMatrix.mulVec x) := by
-  simpa [quadForm, quadraticForm, Matrix.toQuadraticMap']
+  simpa [quadForm, quadraticForm, Matrix.toQuadraticForm']
     using Matrix.toLinearMap₂'_apply' L.pairingMatrix x x
 
 /-- The quadratic form is the norm of the integral pairing. -/
@@ -166,9 +166,10 @@ def pairingDeterminant : ℤ := L.pairingMatrix.det
 /-- The Schulze--Pillot determinant `det_B(L) = det(F)` is positive for a
 positive-definite integral lattice. -/
 theorem pairingDeterminant_pos : 0 < L.pairingDeterminant := by
-  have h : 0 < (L.pairingMatrix.map (Int.cast : ℤ → ℝ)).det := L.form_posDef.det_pos
-  rw [← Int.cast_det] at h
-  exact Int.cast_pos.mp (by simpa [pairingDeterminant] using h)
+  have h : (0 : ℝ) < ((L.pairingMatrix.det : ℤ) : ℝ) := by
+    rw [Int.cast_det]; exact L.form_posDef.det_pos
+  show 0 < L.pairingMatrix.det
+  exact_mod_cast h
 
 /-- The polar discriminant `det(A)` of the polar Gram matrix `A = 2F`; it equals
 `2^n · pairingDeterminant` (so it is `2^n`, not `1`, for a unimodular

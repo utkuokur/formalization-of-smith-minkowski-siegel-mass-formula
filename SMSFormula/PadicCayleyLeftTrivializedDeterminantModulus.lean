@@ -10,6 +10,8 @@ This file does not pull back determinant forms, transport measures, or glue
 charts.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator NNReal Topology
@@ -34,7 +36,7 @@ theorem
         (‖Matrix.det
           (1 - (X : Matrix (Fin n) (Fin n) ℚ_[p]))‖₊ ^ (n - 1))⁻¹ := by
   apply NNReal.eq
-  simpa only [coe_nnnorm, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_inv] using
+  simpa only [coe_nnNorm, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_inv] using
     norm_det_skewAdjointPadicCayleyLeftTrivializedEndomorphism
       p n F hF hdet X hX
 

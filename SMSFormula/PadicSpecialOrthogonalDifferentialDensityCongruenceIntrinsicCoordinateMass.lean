@@ -13,6 +13,8 @@ A separate theorem uses the common-level partition and identifies
 its numerical ball factor with this intrinsic ambient coordinate mass.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory

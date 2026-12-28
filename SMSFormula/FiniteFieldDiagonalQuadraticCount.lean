@@ -34,7 +34,7 @@ theorem card_mul_sq_eq (hF : ringChar F ≠ 2) {c : F} (hc : c ≠ 0) (t : F) :
     ((univ.filter fun x : F ↦ c * x ^ 2 = t).card : ℤ) = 1 + quadraticChar F (c * t) := by
   have hset : (univ.filter fun x : F ↦ c * x ^ 2 = t) = {x : F | x ^ 2 = t / c}.toFinset := by
     ext x
-    simp only [mem_filter, mem_univ, true_and, Set.mem_toFinset, Set.mem_setOf_eq,
+    simp only [mem_filter, mem_univ, true_and, Set.mem_toFinset, Set.mem_ofPred_eq,
       eq_div_iff hc, mul_comm c]
   rw [hset, quadraticChar_card_sqrts hF, add_comm]
   congr 1
@@ -59,7 +59,7 @@ theorem sum_quadraticChar_mul_sub (hF : ringChar F ≠ 2) (a : F) :
         MulChar.coeToFun_mul, Pi.mul_apply]
       ring
     rw [sum_congr rfl fun t _ ↦ h t, ← mul_sum, MulChar.sum_one_eq_card_units,
-      Fintype.card_units, if_pos rfl, Nat.cast_sub Fintype.card_pos, Nat.cast_one]
+      Fintype.card_units, ite_eq_left rfl, Nat.cast_sub Fintype.card_pos, Nat.cast_one]
   · have h : ∀ s : F, quadraticChar F (a * s) * quadraticChar F (a - a * s) =
         quadraticChar F s * quadraticChar F (1 - s) := by
       intro s
@@ -68,7 +68,7 @@ theorem sum_quadraticChar_mul_sub (hF : ringChar F ≠ 2) (a : F) :
       linear_combination (quadraticChar F s * quadraticChar F (1 - s)) * this
     rw [← Equiv.sum_comp (Equiv.mulLeft₀ a ha)]
     change ∑ s, quadraticChar F (a * s) * quadraticChar F (a - a * s) = _
-    rw [sum_congr rfl fun s _ ↦ h s, if_neg ha]
+    rw [sum_congr rfl fun s _ ↦ h s, ite_eq_right ha]
     have hJ := jacobiSum_nontrivial_inv (quadraticChar_ne_one hF)
     rw [hq.inv, jacobiSum] at hJ
     rw [hJ]
@@ -113,7 +113,7 @@ theorem diagonalQuadraticCount_zero (w : Fin 0 → F) (a : F) :
 
 theorem sum_quadraticChar_mul_ite (c a : F) (r : ℤ) :
     ∑ t, quadraticChar F (c * t) * (if a - t = 0 then r else 0) = r * quadraticChar F (c * a) := by
-  simp only [sub_eq_zero, mul_ite, mul_zero, sum_ite_eq, mem_univ, if_true]
+  simp only [sub_eq_zero, mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true]
   ring
 
 theorem diagonalQuadraticCount_one (hF : ringChar F ≠ 2) {n : ℕ} (hn : n = 1)

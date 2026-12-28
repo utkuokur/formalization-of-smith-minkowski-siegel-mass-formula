@@ -27,6 +27,8 @@ ball, identify the source with a finite residue preimage, or evaluate its
 measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open Matrix
@@ -119,8 +121,7 @@ theorem
       (mem_skewAdjointFormElementaryPadicCoordinateLattice_iff_upper
         p L.rationalFormMatrix (L.form_symm.map _)
           L.rationalFormMatrix_det_ne_zero Z).1 hZ q
-    simpa only [
-      coe_skewAdjointFormPadicSkewSymmetricLinearEquiv_apply] using hq
+    exact hq
   have hYall : ∀ i j,
       ‖(Y : Matrix (Fin n) (Fin n) ℚ_[p]) i j‖ ≤ 1 :=
     by
@@ -135,9 +136,8 @@ theorem
     change
       ‖(L.pairingMatrix_padicField p *
         (Z : Matrix (Fin n) (Fin n) ℚ_[p])) i j‖ ≤ 1
-    simpa only [
-      L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField p] using
-        hYall i j
+    rw [← L.rationalFormMatrix_map_padic_eq_pairingMatrix_padicField p]
+    exact hYall i j
   choose u hu using fun j ↦
     L.exists_padicIntVector_eq_primePow_mul_of_isLocalDual
       p (padicValInt p L.pairingDeterminant) (le_refl _) _ (hdual j)

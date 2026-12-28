@@ -106,17 +106,17 @@ theorem specialFormPreservingSmoothRealDifferentialMeasure_isInvInvariant
     Measure.IsInvInvariant
       (specialFormPreservingSmoothRealDifferentialMeasure F hF hdet) := by
   let μ := specialFormPreservingSmoothRealDifferentialMeasure F hF hdet
-  letI : LocallyCompactSpace
+  let : LocallyCompactSpace
       (specialFormPreservingMatrixSubgroup
         (F.map (algebraMap ℚ ℝ))) :=
     specialFormPreservingRealGroup_locallyCompact F hF hdet
-  letI : Measure.IsHaarMeasure μ :=
+  let : Measure.IsHaarMeasure μ :=
     specialFormPreservingSmoothRealDifferentialMeasure_isHaarMeasure
       F hF hdet
-  letI : Measure.IsMulRightInvariant μ :=
+  let : Measure.IsMulRightInvariant μ :=
     specialFormPreservingSmoothRealDifferentialMeasure_isMulRightInvariant
       F hF hdet
-  letI : Measure.Regular μ :=
+  let : Measure.Regular μ :=
     specialFormPreservingSmoothRealDifferentialMeasure_regular F hF hdet
   exact Measure.isInvInvariant_of_isMulRightInvariant_of_regular μ
 

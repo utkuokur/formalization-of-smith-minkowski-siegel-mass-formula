@@ -59,17 +59,17 @@ theorem localMass_eq_of_carry_of_integralTrace {n m : ℕ} (L : PositiveDefinite
         PadicInt.restrictedIntegralVectors (e p) (R p) ↔ z ∈ O')
     (hrep : ∃ z ∈ O', ∀ i, P.blockToAmbientBaseChangeIsometryEquiv hx ℚ_[p] z.1 i ∈
       PadicInt.subring p)
-    (hgood : ∀ w : Fin n → ℚ_[p], (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') w = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) →
+    (hgood : ∀ w : Fin n → ℚ_[p], (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') w = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) →
       (w ∈ (P.blockToAmbientPadicContinuousLinearEquiv hx p) '' (Subtype.val '' O') ↔ ‖w‖ ≤ 1)) :
     gR = gF := by
   obtain ⟨z₀, _, hz₀⟩ := hrep
   set u := P.blockToAmbientBaseChangeIsometryEquiv hx ℚ_[p] z₀.1 with hudef
   have hu1 : ‖u‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i ↦ hz₀ i
-  have hu : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap') u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
+  have hu : (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm') u = (((M : ℤ) : ℤ_[p]) : ℚ_[p]) := by
     rw [← hMx, hudef, ← P.blockToAmbientPadicContinuousLinearEquiv_apply,
       latticeGram_blockToAmbient L P hx p]
     exact z₀.2
-  obtain ⟨point₂, hpoint₂, hcover₂⟩ := (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticMap').exists_padicSquareBranchAtlas_cover p
+  obtain ⟨point₂, hpoint₂, hcover₂⟩ := (((L.pairingMatrix.map (Int.castRingHom ℤ_[p])).map (PadicInt.Coe.ringHom : ℤ_[p] →+* ℚ_[p])).toQuadraticForm').exists_padicSquareBranchAtlas_cover p
     ⟨u, by rw [hu]; exact hM⟩
   have hG := padicSquareBranchAtlasGlue_integral_ne_zero_ne_top _ point₂ hpoint₂
     (fun _ ↦ Measure.addHaar) Measure.addHaar Measure.addHaar hcover₂ hM hu1 hu
@@ -80,7 +80,7 @@ theorem localMass_eq_of_carry_of_integralTrace {n m : ℕ} (L : PositiveDefinite
   refine localMass_eq_of_slice_eq_integral L M Pr e R hPr hp hloc hFne hM point₂ hpoint₂
     (fun _ ↦ Measure.addHaar) Measure.addHaar Measure.addHaar hcover₂ hG.1 hG.2 ?_
   ext w
-  simp only [Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq]
   rw [← hgood w.1 w.2, ← htrace]
   exact ⟨fun h ↦ ⟨h, w.2⟩, fun h ↦ h.1⟩
 
@@ -103,7 +103,6 @@ variable (hc : IsCompact (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpeci
 variable (ho : IsOpen (K : Set L.rationalQuadraticSpaceMatrix.FullAdelicSpecialOrthogonalGroup))
 include hn hc ho
 
-set_option maxHeartbeats 4000000 in
 /-- The orbit Riesz ratio with the local densities cancelled. -/
 theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct
     (M : ℤ) (hM : L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x = ((M : ℤ) : ℚ))
@@ -175,7 +174,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct
               (Kv v : Set ((P.blockSpace hx).specialOrthogonalMatrixGroup ℚ_[(primesEquiv v.1).1]))) *
             ((Measure.addHaar : Measure ℚ_[(primesEquiv v.1).1]) (Metric.closedBall 0 1) * ((P.blockSpace hx).commutativeScalarExtensionQuadraticForm ℚ_[(primesEquiv v.1).1]).padicSquareBranchAtlasGlue (primesEquiv v.1).1 point₁ hpoint₁ (fun _ ↦ Measure.addHaar) Measure.addHaar (Padic.unitHaar (primesEquiv v.1).1 (Fin (m + 1))) (((M : ℤ) : ℤ_[(primesEquiv v.1).1]) : ℚ_[(primesEquiv v.1).1]) (Subtype.val ⁻¹' Tb)))
     (hgood : ∀ (v : IsDedekindDomain.HeightOneSpectrum ℤ) (h : v ∈ (S ∪ (P.blockSpace hx).cliffordGeneralSpinHorizontalIntegralBadPlaces)), v ∉ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx →
-      ∀ w : Fin (n + 1) → ℚ_[(primesEquiv v).1], (((L.pairingMatrix.map (Int.castRingHom ℤ_[(primesEquiv v).1])).map (PadicInt.Coe.ringHom : ℤ_[(primesEquiv v).1] →+* ℚ_[(primesEquiv v).1])).toQuadraticMap') w = (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) →
+      ∀ w : Fin (n + 1) → ℚ_[(primesEquiv v).1], (((L.pairingMatrix.map (Int.castRingHom ℤ_[(primesEquiv v).1])).map (PadicInt.Coe.ringHom : ℤ_[(primesEquiv v).1] →+* ℚ_[(primesEquiv v).1])).toQuadraticForm') w = (((M : ℤ) : ℤ_[(primesEquiv v).1]) : ℚ_[(primesEquiv v).1]) →
         (w ∈ ((P.blockToAmbientPadicContinuousLinearEquiv hx (primesEquiv v).1)) '' (Subtype.val '' ((CliffordGeneralSpinIntrinsicPoint.nonisotropicLastShellOrbitMap P.lowerSpace (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx ℚ_[(primesEquiv v).1]) '' ((P.lowerSpace.integralCompletedLocalSubgroups (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx S
           (fun v ↦ (P.blockSpace hx).padicCentralCutoffSubgroup v.1 (Uv v) (Kv v))) ⟨v, h⟩ : Set _))) ↔ ‖w‖ ≤ 1)) :
     ∃ (e : ℕ → ℕ) (R : ∀ p : ℕ, Set (Fin (n + 1) → ZMod (p ^ e p))) (gF gR : ℕ → ℝ≥0∞)
@@ -239,7 +238,7 @@ theorem exists_div_nativeShellMeasure_eq_localScale_eulerProduct
   let D : IsDedekindDomain.HeightOneSpectrum ℤ → ℝ≥0∞ := fun v ↦
     if h : v ∈ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx then Dv ⟨v, h⟩ else 1
   have hDeq : ∀ (v : IsDedekindDomain.HeightOneSpectrum ℤ) (h : v ∈ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx), D v = Dv ⟨v, h⟩ :=
-    fun v h ↦ dif_pos h
+    fun v h ↦ dite_eq_left h
   have hrest : ∀ v ∈ (S ∪ (P.blockSpace hx).cliffordGeneralSpinHorizontalIntegralBadPlaces) \ P.lowerSpace.lastExtensionHorizontalBadPlaces (L.rationalQuadraticSpaceMatrix.nativeRationalQuadraticForm x) hx, gR (primesEquiv v).1 = gF (primesEquiv v).1 := by
     intro v hv
     obtain ⟨hvT, hvB⟩ := Finset.mem_sdiff.1 hv

@@ -69,14 +69,14 @@ instance realInvariantDifferentialGroupMeasure_isInvInvariant
 instance realFiniteInvariantDifferentialGroupMeasure_isInvInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsInvInvariant V.realFiniteInvariantDifferentialGroupMeasure := by
-  letI : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.realInvariantDifferentialGroupMeasure :=
     PositiveDefiniteIntegralLattice.specialFormPreservingSmoothRealDifferentialMeasure_sigmaFinite
       V.pairingMatrix V.form_symm V.form_det_ne_zero
-  letI : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
+  let : SigmaFinite V.finiteAdelicInvariantDifferentialGroupMeasure :=
     finiteAdelicInvariantDifferentialGroupMeasure_isSigmaFinite V
-  letI : SFinite V.realInvariantDifferentialGroupMeasure := by
+  let : SFinite V.realInvariantDifferentialGroupMeasure := by
     infer_instance
-  letI : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
+  let : SFinite V.finiteAdelicInvariantDifferentialGroupMeasure := by
     infer_instance
   unfold realFiniteInvariantDifferentialGroupMeasure
   exact Measure.isInvInvariant_prod
@@ -102,7 +102,7 @@ theorem fullAdelicInvariantDifferentialGroupMeasure_isMulRightInvariant
     (V : RationalQuadraticSpaceMatrix n) :
     Measure.IsMulRightInvariant
       V.fullAdelicInvariantDifferentialGroupMeasure := by
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       V.fullAdelicInvariantDifferentialGroupMeasure :=
     V.fullAdelicInvariantDifferentialGroupMeasure_isMulLeftInvariant
   exact Measure.isMulRightInvariant_of_isInvInvariant

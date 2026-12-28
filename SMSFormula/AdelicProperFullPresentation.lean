@@ -151,7 +151,6 @@ theorem mem_realSpecialOrthogonalMatrixSubgroup_iff
 
 /-! ## Compactness of the real groups -/
 
-set_option maxHeartbeats 800000 in
 private lemma exists_pos_quadratic_lower_bound
     (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.PosDef) :
     ∃ c > 0, ∀ v : Fin n → ℝ,
@@ -165,7 +164,7 @@ private lemma exists_pos_quadratic_lower_bound
           {v : Fin n → ℝ | (∑ i, v i ^ 2) = 1} := by
         refine Metric.isCompact_iff_isClosed_bounded.mpr ?_
         exact ⟨isClosed_eq
-            (continuous_finset_sum _ fun _ _ =>
+            (continuous_finsetSum _ fun _ _ =>
               Continuous.pow (continuous_apply _) _)
             continuous_const,
           isBounded_iff_forall_norm_le.mpr ⟨1, by
@@ -205,7 +204,7 @@ private lemma exists_pos_quadratic_lower_bound
           ← sq, Real.sq_sqrt <| Finset.sum_nonneg fun _ _ => sq_nonneg _]
         rw [mul_assoc, mul_inv_cancel₀ (ne_of_gt <| lt_of_le_of_ne
           (Finset.sum_nonneg fun _ _ => sq_nonneg _) <| Ne.symm <| by
-            contrapose! hv
+            contrapose hv
             ext i
             simp_all +decide [Finset.sum_eq_zero_iff_of_nonneg, sq_nonneg]),
           mul_one]
@@ -213,7 +212,7 @@ private lemma exists_pos_quadratic_lower_bound
           Real.sq_sqrt <| Finset.sum_nonneg fun _ _ => sq_nonneg _]
         rw [← Finset.sum_div, div_self <| ne_of_gt <| lt_of_le_of_ne
           (Finset.sum_nonneg fun _ _ => sq_nonneg _) <| Ne.symm <| by
-            contrapose! hv
+            contrapose hv
             ext i
             simp_all +decide [Finset.sum_eq_zero_iff_of_nonneg, sq_nonneg]]
 
@@ -228,7 +227,6 @@ private lemma isClosed_realFormPreservingMatrixSet (L : PositiveDefiniteIntegral
       continuous_id)
     continuous_const
 
-set_option maxHeartbeats 800000 in
 private lemma realFormPreservingMatrixSet_subset_compactBox
     (L : PositiveDefiniteIntegralLattice n) :
     ∃ B : ℝ, L.realFormPreservingMatrixSet ⊆ (Set.Icc (-B) B).matrix := by
@@ -307,7 +305,8 @@ private noncomputable def rawRealOrthogonalToOrthogonal
   let hunit := L.realFormPreservingMatrix_isUnit M.property
   ⟨hunit.unit, by
     change hunit.unit.1ᵀ * L.pairingMatrix_real * hunit.unit.1 = L.pairingMatrix_real
-    simpa only [hunit.unit_spec] using M.property⟩
+    rw [hunit.unit_spec]
+    exact M.property⟩
 
 private lemma rawRealOrthogonalToOrthogonal_inverse_val
     (L : PositiveDefiniteIntegralLattice n) (M : L.RawRealOrthogonalGroup) :
@@ -373,7 +372,6 @@ private lemma surjective_rawRealOrthogonalToOrthogonal
   refine ⟨M, ?_⟩
   apply Subtype.ext
   apply Units.ext
-  change (L.rawRealOrthogonalToOrthogonal M).1.1 = g.1.1
   simp [rawRealOrthogonalToOrthogonal, M]
 
 /-- The real orthogonal group of a positive-definite integral lattice is
@@ -465,7 +463,6 @@ instance concreteRealSpecialOrthogonalNormalizedHaarMeasure_isFiniteMeasure
   ⟨by rw [L.concreteRealSpecialOrthogonalNormalizedHaarMeasure_univ]
       exact ENNReal.one_lt_top⟩
 
-set_option synthInstance.maxHeartbeats 200000 in
 instance concreteRealSpecialOrthogonalNormalizedHaarMeasure_isSigmaFinite
     (L : PositiveDefiniteIntegralLattice n) :
     SigmaFinite L.concreteRealSpecialOrthogonalNormalizedHaarMeasure := by
@@ -803,7 +800,6 @@ theorem fullAdelicGeneralLinearGroupProdEquiv_apply_snd
       g.1.map (RingHom.snd RationalInfiniteAdele RationalFiniteAdele) :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Projection of a full-adelic special orthogonal matrix to its infinite and
 finite special orthogonal components. -/
 def fullAdelicSpecialOrthogonalToProdHom (L : PositiveDefiniteIntegralLattice n) :
@@ -863,7 +859,6 @@ def fullAdelicSpecialOrthogonalToProdHom (L : PositiveDefiniteIntegralLattice n)
     · exact Matrix.GeneralLinearGroup.map_mul
         (RingHom.snd RationalInfiniteAdele RationalFiniteAdele) g.1.1 h.1.1
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The component projection on full-adelic special orthogonal matrices is
 bijective. -/
 theorem fullAdelicSpecialOrthogonalToProdHom_bijective
@@ -1041,20 +1036,20 @@ instance concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure_isMulLeftInvari
     Measure.IsMulLeftInvariant
       L.concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure := by
   unfold concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       L.concreteRealSpecialOrthogonalNormalizedHaarMeasure :=
     concreteRealSpecialOrthogonalNormalizedHaarMeasure_isMulLeftInvariant L
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       L.concreteFiniteAdelicSpecialOrthogonalHaarMeasure :=
     concreteFiniteAdelicSpecialOrthogonalHaarMeasure_isMulLeftInvariant L
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteRealSpecialOrthogonalNormalizedHaarMeasure :=
     concreteRealSpecialOrthogonalNormalizedHaarMeasure_isSigmaFinite L
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       L.concreteFiniteAdelicSpecialOrthogonalHaarMeasure := by
     unfold concreteFiniteAdelicSpecialOrthogonalHaarMeasure
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteFiniteAdelicSpecialOrthogonalHaarMeasure := by
     infer_instance
   exact Measure.prod.instIsMulLeftInvariant
@@ -1063,14 +1058,14 @@ instance concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure_isSigmaFinite
     (L : PositiveDefiniteIntegralLattice n) :
     SigmaFinite L.concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure := by
   unfold concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteRealSpecialOrthogonalNormalizedHaarMeasure :=
     concreteRealSpecialOrthogonalNormalizedHaarMeasure_isSigmaFinite L
-  letI : Measure.IsHaarMeasure
+  let : Measure.IsHaarMeasure
       L.concreteFiniteAdelicSpecialOrthogonalHaarMeasure := by
     unfold concreteFiniteAdelicSpecialOrthogonalHaarMeasure
     infer_instance
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteFiniteAdelicSpecialOrthogonalHaarMeasure := by
     infer_instance
   exact Measure.prod.instSigmaFinite
@@ -1100,7 +1095,7 @@ instance concreteFullAdelicSpecialOrthogonalReferenceHaarMeasure_isSigmaFinite
     (L : PositiveDefiniteIntegralLattice n) :
     SigmaFinite L.concreteFullAdelicSpecialOrthogonalReferenceHaarMeasure := by
   unfold concreteFullAdelicSpecialOrthogonalReferenceHaarMeasure
-  letI : SigmaFinite
+  let : SigmaFinite
       L.concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure :=
     concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure_isSigmaFinite L
   exact L.fullAdelicSpecialOrthogonalGroupRealFiniteContinuousEquiv.symm
@@ -1111,7 +1106,7 @@ instance concreteFullAdelicSpecialOrthogonalReferenceHaarMeasure_isMulLeftInvari
     Measure.IsMulLeftInvariant
       L.concreteFullAdelicSpecialOrthogonalReferenceHaarMeasure := by
   unfold concreteFullAdelicSpecialOrthogonalReferenceHaarMeasure
-  letI : Measure.IsMulLeftInvariant
+  let : Measure.IsMulLeftInvariant
       L.concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure :=
     concreteRealFiniteSpecialOrthogonalReferenceHaarMeasure_isMulLeftInvariant L
   exact isMulLeftInvariant_map
@@ -1162,7 +1157,7 @@ theorem rationalOrthogonalFullAdelicDiagonalHom_apply_matrix
 def rationalSpecialOrthogonalFullAdelicDiagonalHom (L : PositiveDefiniteIntegralLattice n) :
     L.rationalSpecialOrthogonalMatrixSubgroup →*
       L.ConcreteFullAdelicSpecialOrthogonalGroup :=
-  (L.rationalOrthogonalFullAdelicDiagonalHom.restrict
+  (L.rationalOrthogonalFullAdelicDiagonalHom.domRestrict
       L.rationalSpecialOrthogonalMatrixSubgroup).codRestrict
     L.fullAdelicSpecialOrthogonalMatrixSubgroup (by
       intro g

@@ -13,6 +13,8 @@ The result is local. This file does not construct a measure on the full
 real special orthogonal group or compare it with a reference Haar measure.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open MeasureTheory
@@ -48,7 +50,6 @@ local instance realOverlapModelBorelSpace
         (F.map (algebraMap ℚ ℝ))).toSubmodule :=
   ⟨rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The exact real overlap transition pushes the left coordinate measure
 weighted by its absolute Jacobian to the right coordinate measure. -/
 theorem map_specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageMeasureFromLeft_withJacobian
@@ -72,9 +73,16 @@ theorem map_specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageMeas
   let eR :=
     specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageFromRightHomeomorphTarget
       F hF hdet g h
+  have hdet' : (F.map (algebraMap ℚ ℝ)).det ≠ 0 := by
+    rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    exact (map_ne_zero _).2 hdet
+  have hchar : ringChar ℝ ≠ 2 := by norm_num [ringChar.eq ℝ]
+  -- Spelled like the types of `eL`, `eR` (not via the abbreviation
+  -- `specialFormPreservingSmoothRealSkewAdjointTransition`): unifying `↑t.source`
+  -- across the abbreviation times out.
   let t :=
-    (specialFormPreservingSmoothRealChart F hF hdet g).symm.trans
-      (specialFormPreservingSmoothRealChart F hF hdet h)
+    specialFormPreservingSmoothSkewAdjointTransition (F.map (algebraMap ℚ ℝ))
+      (hF.map _) hdet' hchar g h
   let μL :=
     specialFormPreservingSmoothRealChartSourceOverlapCoordinateImageMeasureFromLeft
       F hF hdet g h

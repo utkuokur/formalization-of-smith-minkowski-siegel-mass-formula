@@ -23,8 +23,6 @@ namespace RationalQuadraticSpaceMatrix
 
 variable {n : ℕ} (V : RationalQuadraticSpaceMatrix n)
 
-set_option synthInstance.maxHeartbeats 500000
-set_option maxHeartbeats 1800000
 
 /-- Central scalar points commute with every intrinsic general-Spin point. -/
 private theorem scalarGroupHom_comm
@@ -215,12 +213,14 @@ def rationalCliffordSpinCandidateFullAdelicDiagonalConjugationEquiv
         V.rational_fullAdelic_diagonal_generalSpinConjugation gamma⁻¹ d⟩
   left_inv delta := by
     apply Subtype.ext
-    simpa only [map_inv] using
+    simp only [map_inv]
+    exact
       (V.cliffordSpinCandidateGeneralSpinConjugationMulEquiv RationalAdele
         (V.rationalCliffordGeneralSpinFullAdelicDiagonalHom gamma)).left_inv delta
   right_inv delta := by
     apply Subtype.ext
-    simpa only [map_inv] using
+    simp only [map_inv]
+    exact
       (V.cliffordSpinCandidateGeneralSpinConjugationMulEquiv RationalAdele
         (V.rationalCliffordGeneralSpinFullAdelicDiagonalHom gamma)).right_inv delta
 
@@ -236,7 +236,7 @@ theorem map_eq_self_of_continuousMulEquiv_sq_eq_inner
     (e : G ≃ₜ* G) (s : G)
     (hsq : ∀ x, e (e x) = s⁻¹ * x * s) :
     Measure.map e mu = mu := by
-  letI : Measure.IsHaarMeasure (Measure.map e mu) :=
+  let : Measure.IsHaarMeasure (Measure.map e mu) :=
     e.toMulEquiv.isHaarMeasure_map mu e.continuous e.symm.continuous
   let c : ℝ≥0∞ := Measure.haarScalarFactor (Measure.map e mu) mu
   have hc : Measure.map e mu = c • mu :=
@@ -250,7 +250,7 @@ theorem map_eq_self_of_continuousMulEquiv_sq_eq_inner
     rw [MeasureTheory.map_mul_right_eq_self,
       MeasureTheory.map_mul_left_eq_self]
   have hdouble : Measure.map e (Measure.map e mu) = c ^ 2 • mu := by
-    rw [hc, Measure.map_smul, hc, smul_smul, pow_two]
+    rw [hc, Measure.map_smul _ (f := e) e.continuous.aemeasurable, hc, smul_smul, pow_two]
   have hmapmap :
       Measure.map (fun x : G => e x)
           (Measure.map (fun x : G => e x) mu) =
@@ -294,15 +294,15 @@ theorem map_spin_adelicMeasure_rationalGeneralSpinConjugation
           (V.rationalCliffordGeneralSpinFullAdelicDiagonalHom gamma))
         D.spinData.adelicMeasure =
       D.spinData.adelicMeasure := by
-  letI : Measure.IsInvInvariant D.spinData.adelicMeasure :=
+  let : Measure.IsInvInvariant D.spinData.adelicMeasure :=
     D.spinRaw.adelicMeasure_isInvInvariant
-  letI : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
+  let : Measure.IsHaarMeasure D.spinData.adelicMeasure := by
     rw [D.spinRaw.adelicMeasure_eq]
     exact V.fullAdelicCliffordSpinCandidateRawDifferentialGroupMeasure_isHaarMeasure
       D.spinFiniteScale D.spinRaw.volumeProductCertificate
-  letI : Measure.IsMulLeftInvariant D.spinData.adelicMeasure := by
+  let : Measure.IsMulLeftInvariant D.spinData.adelicMeasure := by
     infer_instance
-  letI : Measure.IsMulRightInvariant D.spinData.adelicMeasure :=
+  let : Measure.IsMulRightInvariant D.spinData.adelicMeasure :=
     Measure.isMulRightInvariant_of_isInvInvariant D.spinData.adelicMeasure
   let conj :=
     V.cliffordSpinCandidateGeneralSpinConjugationContinuousMulEquiv
@@ -327,7 +327,7 @@ theorem map_spin_quotientMeasure_rationalGeneralSpinConjugation
           gamma)
         D.spinData.quotientMeasure =
       D.spinData.quotientMeasure := by
-  letI : Countable V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
+  let : Countable V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup :=
     V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup_countable
   let translated := Measure.map
     (V.fullAdelicCliffordSpinCandidateLeftQuotientRationalGeneralSpinConjugation
@@ -421,7 +421,7 @@ theorem map_spin_quotientMeasure_rationalGeneralSpinConjugation
         V.rationalCliffordSpinCandidateFullAdelicDiagonalSubgroup rfl
         V.measurableSet_fullAdelicCliffordSpinCandidateMeasurableFundamentalDomain
         V.existsUnique_rationalDiagonal_smul_mem_measurableFundamentalDomain
-  simpa only [translated] using htranslatedEq.trans horiginalEq.symm
+  exact htranslatedEq.trans horiginalEq.symm
 
 end CliffordSpinCandidateRawOnoTamagawaData
 

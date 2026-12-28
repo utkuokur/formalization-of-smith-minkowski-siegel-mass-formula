@@ -347,7 +347,6 @@ theorem fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_preimage_prod
         V.finiteAdelicCliffordGeneralSpinHorizontalGroupMeasure Afin := by
   have h := congrArg (fun μ ↦ μ (Areal ×ˢ Afin))
     V.map_fullAdelicCliffordGeneralSpinHorizontalGroupMeasure_realFinite
-  simp only at h
   rw [Measure.map_apply V.fullAdelicCliffordGeneralSpinRealFiniteContinuousEquiv.toHomeomorph.measurable
     (hAreal.prod hAfin), Measure.prod_prod] at h
   exact h

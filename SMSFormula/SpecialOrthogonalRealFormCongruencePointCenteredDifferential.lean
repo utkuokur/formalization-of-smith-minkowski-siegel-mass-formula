@@ -9,6 +9,8 @@ small component derivative certificates.  All derivatives are complete
 endomorphisms of the fixed source tangent carrier.
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 noncomputable section
 
 open scoped Matrix Matrix.Norms.Operator

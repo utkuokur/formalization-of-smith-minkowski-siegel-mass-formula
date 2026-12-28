@@ -35,7 +35,7 @@ theorem exists_binaryKernel_leading_padic_norm (K L : PositiveDefiniteIntegralLa
     (p : ℕ) [Fact (Nat.Prime p)] :
     ∃ z : (DiscriminantAlgebra ℚ_[p] K.binaryPrimitiveDiscriminant)ˣ,
       z.val.norm=((L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) : ℚ_[p]) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨v,u,hu⟩ := L.binaryPrimitivePolynomialOver_padic_exists_unit p
   have hv := hu.symm
   have hm : orderUnitNormQuotientMap ℤ_[p] K.binaryPrimitiveDiscriminant u=1 :=
@@ -89,7 +89,7 @@ theorem exists_binaryKernelClass_local_norms (K : PositiveDefiniteIntegralLattic
             z.val.norm=((L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) : ℚ_[p])) ∧
         ∃ z : (DiscriminantAlgebra ℝ K.binaryPrimitiveDiscriminant)ˣ,
           z.val.norm=((L.pairingMatrix 0 0/(L.binaryContent : ℤ) : ℤ) : ℝ) := by
-  letI := K.binaryDiscriminantOrder_isDomain
+  let := K.binaryDiscriminantOrder_isDomain
   obtain ⟨L,hg,hD,hclass⟩ := K.exists_lattice_of_binaryIdealClass xi
   refine ⟨L,hg,hD,hclass,?_,?_,L.exists_binary_leading_real_norm _⟩
   · exact_mod_cast L.binaryPrimitivePolynomial_leading_pos
@@ -106,8 +106,8 @@ open scoped nonZeroDivisors QuadraticAlgebra
 fraction field. This is the inverse carrier bridge needed by a conic proof. -/
 theorem fractionRationalMap_surjective (a b c : ℤ) [IsDomain (CoefficientOrder a b c)]
     (hD : b^2-4*a*c<0) : Function.Surjective (fractionRationalMap a b c hD) := by
-  letI := fractionField_charZero a b c hD
-  letI := rationalField a b c hD
+  let := fractionField_charZero a b c hD
+  let := rationalField a b c hD
   intro w
   refine ⟨(w.re : FractionRing (CoefficientOrder a b c))+
     (w.im : FractionRing (CoefficientOrder a b c))*algebraMap _ _ (QuadraticAlgebra.omega : CoefficientOrder a b c),?_⟩
@@ -149,7 +149,7 @@ theorem exists_fraction_div_conjugation_of_norm_eq_one
     (x : FractionRing (CoefficientOrder a b c)) (hx : fractionNorm a b c hD x=1) :
     ∃ y : (FractionRing (CoefficientOrder a b c))ˣ,
       (y : FractionRing (CoefficientOrder a b c))/fractionConjugation a b c y.val=x := by
-  letI := fractionField_charZero a b c hD
+  let := fractionField_charZero a b c hD
   by_cases hm : x=-1
   · subst x
     let j : FractionRing (CoefficientOrder a b c) :=

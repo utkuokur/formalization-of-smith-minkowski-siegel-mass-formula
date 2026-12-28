@@ -61,8 +61,10 @@ def includeLeftRetraction (φ : B →ₗ[R] R) :
 theorem includeLeftRetraction_includeLeft
     (φ : B →ₗ[R] R) (hφ : φ 1 = 1) (x : A) :
     includeLeftRetraction 𝒜 ℬ φ (includeLeft 𝒜 ℬ x) = x := by
-  simp [includeLeftRetraction, includeLeft, includeLeftRingHom,
-    GradedTensorProduct.tmul, hφ]
+  simp only [includeLeftRetraction, includeLeft, includeLeftRingHom, LinearMap.comp_apply,
+    LinearEquiv.coe_coe]
+  erw [LinearEquiv.symm_apply_apply]
+  simp [hφ]
 
 theorem includeLeft_injective_of_linearMap_one
     (φ : B →ₗ[R] R) (hφ : φ 1 = 1) :
@@ -162,7 +164,7 @@ theorem nonisotropicLastComplementCliffordMap_injective
     (W : RationalQuadraticSpaceMatrix n) (a : ℚ) (ha : a ≠ 0)
     (A : Type*) [CommRing A] [Algebra ℚ A] :
     Function.Injective (W.nonisotropicLastComplementCliffordMap a ha A) := by
-  letI : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
+  let : Invertible (2 : A) := rationalAlgebraInvertibleTwo A
   rw [W.nonisotropicLastComplementCliffordMap_eq_prod a ha A]
   exact (CliffordAlgebra.equivOfIsometry
       (W.nonisotropicLastProductIsometryEquiv a ha A)).injective.comp
@@ -201,7 +203,8 @@ theorem nonisotropicLastComplementSpinPointHom_injective
   intro x y hxy
   apply CliffordSpinIntrinsicPoint.ext
   apply W.nonisotropicLastComplementCoordinateCliffordMap_injective a ha A
-  simpa only [nonisotropicLastComplementSpinPoint_coe] using
+  simpa only [nonisotropicLastComplementSpinPointHom, MonoidHom.coe_mk, OneHom.coe_mk,
+    nonisotropicLastComplementSpinPoint_coe] using
     congrArg (fun z :
       (W.nonisotropicLastExtension a ha).CliffordSpinIntrinsicPoint A => z.1) hxy
 
@@ -215,7 +218,8 @@ theorem nonisotropicLastComplementGeneralSpinPointHom_injective
   apply CliffordGeneralSpinIntrinsicPoint.ext_cliffordUnit
   apply Units.ext
   apply W.nonisotropicLastComplementCoordinateCliffordMap_injective a ha A
-  simpa only [nonisotropicLastComplementGeneralSpinPoint_cliffordUnit,
+  simpa only [nonisotropicLastComplementGeneralSpinPointHom, MonoidHom.coe_mk, OneHom.coe_mk,
+    nonisotropicLastComplementGeneralSpinPoint_cliffordUnit,
     coe_nonisotropicLastComplementGeneralSpinCliffordUnit] using
       congrArg (fun z :
         (W.nonisotropicLastExtension a ha).CliffordGeneralSpinIntrinsicPoint A =>

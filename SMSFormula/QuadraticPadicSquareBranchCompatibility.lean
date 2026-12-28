@@ -53,10 +53,10 @@ theorem padicSquareBranch_normalized_density_eq
       (form.anisotropicOrthogonalProductHaarScalar firstPoint hfirst firstHaar scalarHaar vectorHaar : ℝ≥0∞) =
     form.padicSquareBranchValueDensity prime secondPoint secondHaar (fun vector ↦ ENNReal.ofReal (weight vector)) value /
       (form.anisotropicOrthogonalProductHaarScalar secondPoint hsecond secondHaar scalarHaar vectorHaar : ℝ≥0∞) := by
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal firstPoint) :=
-    (form.anisotropicOrthogonal firstPoint).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
-  letI : LocallyCompactSpace (form.anisotropicOrthogonal secondPoint) :=
-    (form.anisotropicOrthogonal secondPoint).closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal firstPoint) :=
+    (form.anisotropicOrthogonal firstPoint).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  let : LocallyCompactSpace (form.anisotropicOrthogonal secondPoint) :=
+    (form.anisotropicOrthogonal secondPoint).isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.locallyCompactSpace
   have hfirstMeasure := form.map_padicSquareBranch_withDensity prime firstPoint hfirst firstHaar scalarHaar vectorHaar
     (fun vector ↦ ENNReal.ofReal (weight vector)) hweight.measurable.ennreal_ofReal
   have hsecondMeasure := form.map_padicSquareBranch_withDensity prime secondPoint hsecond secondHaar scalarHaar vectorHaar
