@@ -118,7 +118,7 @@ theorem posDef_map_intCast_real_iff {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (
     rw [star_trivial]
     refine lt_of_le_of_ne (hnn x) (fun h0 => ?_)
     have hker : B *ᵥ x = 0 :=
-      (hpsd.dotProduct_mulVec_zero_iff x).mp (by simpa [star_trivial] using h0.symm)
+      (hpsd.dotProduct_mulVec_zero_iff (x := x)).mp (by simpa [star_trivial] using h0.symm)
     have hdetB : B.det = 0 := Matrix.exists_mulVec_eq_zero_iff.mp ⟨x, hx, hker⟩
     have hdet : A.det = 0 := by
       have : ((A.det : ℤ) : ℝ) = 0 := by
@@ -210,8 +210,7 @@ theorem ofQuadraticForm_quadraticForm (H : PositiveDefiniteIntegralQuadraticForm
     ofQuadraticForm H.quadraticForm H.quadraticForm_posDef = H := by
   cases H with
   | mk A hs he hp =>
-    simp only [ofQuadraticForm, mk.injEq]
-    exact polarMatrix_quadraticForm _
+    exact (mk.injEq _ _ _ _ _ _ _ _).mpr (polarMatrix_quadraticForm _)
 
 /-- Positive-definite integral quadratic forms on `ℤⁿ` are exactly the stored polar Gram matrices. -/
 def equivQuadraticForm :
@@ -332,7 +331,7 @@ variable {n : ℕ}
 
 /-- The polar matrix of `x ↦ xᵀ M x` is `M + Mᵀ`. -/
 theorem polarMatrix_toQuadraticMap' (M : Matrix (Fin n) (Fin n) ℤ) :
-    (M.toQuadraticMap').polarMatrix = M + Mᵀ := by
+    (M.toQuadraticForm').polarMatrix = M + Mᵀ := by
   ext i j
   change QuadraticMap.polar (Matrix.toQuadraticForm' M) _ _ = _
   simp [Matrix.toQuadraticForm', LinearMap.BilinMap.polar_toQuadraticMap,
@@ -347,9 +346,8 @@ variable {n : ℕ}
 /-- A symmetric integral matrix is determined by its quadratic form. -/
 theorem eq_of_forall_dotProduct_mulVec_self {M N : Matrix (Fin n) (Fin n) ℤ} (hM : M.IsSymm)
     (hN : N.IsSymm) (h : ∀ x, x ⬝ᵥ M *ᵥ x = x ⬝ᵥ N *ᵥ x) : M = N := by
-  have hQ : M.toQuadraticMap' = N.toQuadraticMap' := by
+  have hQ : M.toQuadraticForm' = N.toQuadraticForm' := by
     ext x
-    change Matrix.toQuadraticForm' M x = Matrix.toQuadraticForm' N x
     simpa [Matrix.toQuadraticForm', Matrix.toLinearMap₂'_apply'] using h x
   have h2 := congrArg QuadraticMap.polarMatrix hQ
   rw [QuadraticMap.polarMatrix_toQuadraticMap', QuadraticMap.polarMatrix_toQuadraticMap', hM.eq,

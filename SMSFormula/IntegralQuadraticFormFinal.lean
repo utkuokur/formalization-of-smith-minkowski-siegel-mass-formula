@@ -33,7 +33,7 @@ theorem fullAdelicDifferentialTamagawaNumberENNReal_eq_two
     H.fullAdelicDifferentialTamagawaNumberENNReal
         (lt_of_lt_of_le (by norm_num) hn) inst hP = 2 := by
   have hnpos : 0 < n := lt_of_lt_of_le (by norm_num) hn
-  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
+  let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
   have hconvIntegralModel :
       PositiveDefiniteIntegralLattice.massLocalInverseProductTendsTo
         H.latticeOfPolarForm P :=
@@ -67,7 +67,7 @@ theorem transportedOrdinaryGenusMass_eq_massFormulaProductSide_ENNReal
     ENNReal.ofReal (((H.transportedOrdinaryGenusMass : ℚ) : ℝ)) =
       ENNReal.ofReal (H.massFormulaProductSide P) := by
   have hnpos : 0 < n := lt_of_lt_of_le (by norm_num) hn
-  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
+  let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
   let inst : Fintype
       H.latticeOfPolarForm.ConcreteProperRationalDoubleCosetSet :=
     inferInstance

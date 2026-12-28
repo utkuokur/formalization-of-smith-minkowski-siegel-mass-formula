@@ -86,7 +86,7 @@ theorem polarQuotientPhase_pairingMatrix_intCast {n : ℕ} (lattice : PositiveDe
   rw [rectangularResidueToPolarMatrixQuotient_apply_intCast] at hphase
   calc
     _ = quadraticOscillation lattice.rationalQuadraticSpaceMatrix.realPolarMatrix⁻¹
-        1 (lattice.pairingMatrix.mulVec vector) := by simpa only [Rat.cast_one] using hphase
+        1 (lattice.pairingMatrix.mulVec vector) := by simpa only [Rat.cast_one] using! hphase
     _ = _ := by
       rw [quadraticOscillation, inversePolarValue_pairingMatrix lattice hunimodular,
         quarticPhase_eq_stdAddChar,
@@ -106,7 +106,7 @@ theorem dualGaussIntegral_one_eq_binaryPhaseSum {n : ℕ} (lattice : PositiveDef
     _ = ∑ vector : Fin n → R2,
         rationalFiniteAdelePolarDualQuadraticPhaseOnPolarMatrixQuotient lattice 1
           (binaryFormPolarQuotientEquiv lattice hunimodular vector) := by
-      simpa using (Equiv.sum_comp (binaryFormPolarQuotientEquiv lattice hunimodular).toEquiv
+      simpa using! (Equiv.sum_comp (binaryFormPolarQuotientEquiv lattice hunimodular).toEquiv
         (rationalFiniteAdelePolarDualQuadraticPhaseOnPolarMatrixQuotient lattice 1)).symm
     _ = _ := by
       apply Finset.sum_congr rfl

@@ -52,7 +52,7 @@ lemma evenRankOrdinaryMassProductLimit_pos_of_one_lt
   rw [evenRankOrdinaryMassProductLimit,
     H.massPartialPrimeInverseProduct_eq_latticeOfPolarForm,
     PositiveDefiniteIntegralLattice.goodPrimeEvenCharacterDirichletTailFactor,
-    if_neg (Nat.ne_of_gt hs)]
+    ite_eq_right (Nat.ne_of_gt hs)]
   exact
     PositiveDefiniteIntegralLattice.evenRankOrdinaryMassProductExpression_pos
       H.latticeOfPolarForm N s hs hn
@@ -99,7 +99,7 @@ lemma massLocalInverseProductTendsTo_evenRankExplicit
   simpa [evenRankOrdinaryMassProductLimit,
     H.massPartialPrimeInverseProduct_eq_latticeOfPolarForm,
     PositiveDefiniteIntegralLattice.goodPrimeEvenCharacterDirichletTailFactor,
-    if_neg (Nat.ne_of_gt hs)] using
+    ite_eq_right (Nat.ne_of_gt hs)] using
     (PositiveDefiniteIntegralLattice.massLocalInverseProductTendsTo_of_goodPrimeEvenDirichletEulerProduct_one_lt
         H.latticeOfPolarForm hBintegralModel hs hn)
 

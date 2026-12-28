@@ -875,6 +875,10 @@ Changes of Mathlib met so far, and how the library now follows them:
   `p.toAddSubgroup.index`), where a bare `exact` times out at whnf: prove the subgroup equation by `rfl` in a `have`,
   `rw` it, then `exact`.  `simpa … using h` with `h : a ∣ b` against `∃ c, b = a * c`: `rw [...] at h; exact h`.
   `ext i j; simp` on `fromBlocks (fun _ _ => a) …` entries: write local blocks as `Matrix.of fun _ _ => a`.
+* `e := Submodule.Quotient.equiv … (LinearEquiv.refl …) _` with the `@[simp]` lemma `e (D.mkQ x) = D'.mkQ x`: goals
+  `e.symm … = e.symm (Submodule.Quotient.mk y)` need a private `e.symm (Submodule.Quotient.mk x) = Submodule.Quotient.mk x
+  := (LinearEquiv.symm_apply_eq _).mpr (e_mkQ x).symm` in the simp set (or `using!`).  `simp [def,
+  Submodule.Quotient.equiv]` now closes the `_mkQ` lemma itself: delete a trailing `rfl`.
 
 Lean 4.36 is stricter than 4.30 (most new failures):
 

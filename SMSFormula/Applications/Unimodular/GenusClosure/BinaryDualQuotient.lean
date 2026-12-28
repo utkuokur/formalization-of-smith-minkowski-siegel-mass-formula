@@ -103,7 +103,7 @@ theorem dualGaussIntegral_one_eq_binaryQuotientSum {n : ℕ} (lattice : Positive
         rationalFiniteAdelePolarDualQuadraticPhaseOnPolarMatrixQuotient lattice 1
           (binaryPolarQuotientEquiv lattice hunimodular vector) := by
   rw [rationalFiniteAdeleDualQuadraticGaussIntegral_eq_polarMatrixQuotientSum]
-  simpa using (Equiv.sum_comp (binaryPolarQuotientEquiv lattice hunimodular).toEquiv
+  simpa using! (Equiv.sum_comp (binaryPolarQuotientEquiv lattice hunimodular).toEquiv
     (rationalFiniteAdelePolarDualQuadraticPhaseOnPolarMatrixQuotient lattice 1)).symm
 
 #assert_standard_axioms integralMatrixAction_surjective

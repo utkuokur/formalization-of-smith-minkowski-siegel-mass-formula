@@ -158,8 +158,6 @@ def halveOfEven (M : PositiveDefiniteIntegralLattice n)
         ext i j
         simp only [Matrix.smul_apply, Matrix.map_apply, smul_eq_mul,
           halfFormMatrix]
-        change (2 : ℝ) * (M.pairingMatrix i j / 2 : ℤ) =
-          (M.pairingMatrix i j : ℝ)
         norm_cast
         rw [mul_comm, Int.ediv_mul_cancel
           (even_iff_two_dvd.mp (hEven i j))]
@@ -235,7 +233,7 @@ theorem scaleByTwo_isLocallyIsometricAt_iff
     rw [L.scaleByTwo_pairingMatrix_padic p,
       M.scaleByTwo_pairingMatrix_padic p] at hEq
     rw [Matrix.mul_smul, Matrix.smul_mul] at hEq
-    ext i j
+    ext i j : 1
     have hij := congr_fun₂ hEq i j
     change 2 * (Uᵀ * M.pairingMatrix_padic p * U) i j =
       2 * L.pairingMatrix_padic p i j at hij

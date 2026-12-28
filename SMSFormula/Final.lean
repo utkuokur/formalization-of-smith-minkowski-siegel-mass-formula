@@ -58,7 +58,7 @@ lemma evenRankOrdinaryMassProductLimit_pos_of_one_lt
     0 < evenRankOrdinaryMassProductLimit L N s := by
   rw [evenRankOrdinaryMassProductLimit,
     goodPrimeEvenCharacterDirichletTailFactor,
-    if_neg (Nat.ne_of_gt hs)]
+    ite_eq_right (Nat.ne_of_gt hs)]
   exact evenRankOrdinaryMassProductExpression_pos L N s hs hn
 
 /-- The positive-definite ordinary mass formula in odd rank with
@@ -90,7 +90,7 @@ theorem ordinaryGenusMass_eq_massFormulaProductSide_evenRankProductLimit
     (evenRankOrdinaryMassProductLimit_pos_of_one_lt L N s hs1 hn)
   simpa [evenRankOrdinaryMassProductLimit,
     goodPrimeEvenCharacterDirichletTailFactor,
-    if_neg (Nat.ne_of_gt hs1)] using
+    ite_eq_right (Nat.ne_of_gt hs1)] using
     (massLocalInverseProductTendsTo_of_goodPrimeEvenDirichletEulerProduct_one_lt
       L hB hs1 hn)
 

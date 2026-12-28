@@ -242,7 +242,7 @@ private lemma card_roots_odd_prime_cube (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) 
     Nat.card {z : ZMod (p ^ 3) // z ^ 2 = 1} = 2 := by
   have hlarge : 2 < p ^ 3 := lt_of_lt_of_le (by norm_num : 2 < 2 ^ 3)
     (pow_le_pow_left' (Fact.out : p.Prime).two_le 3)
-  letI : Fact (2 < p ^ 3) := ⟨hlarge⟩
+  let : Fact (2 < p ^ 3) := ⟨hlarge⟩
   let f : Bool → {z : ZMod (p ^ 3) // z ^ 2 = 1} := fun b =>
     if b then ⟨1, by norm_num⟩ else ⟨-1, by norm_num⟩
   have hinj : Function.Injective f := by

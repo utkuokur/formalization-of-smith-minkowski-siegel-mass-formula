@@ -103,7 +103,6 @@ def toIntegralQuadraticForm_polarDualQuotientEquivAssociated
       (L.associatedBilinearDualPadicDenominatorIntegralPreimage p k).mkQ x := by
   simp [toIntegralQuadraticForm_polarDualQuotientEquivAssociated,
     Submodule.Quotient.equiv]
-  rfl
 
 /-- Transport one direct basis-image family to the old associated quotient. -/
 def toIntegralQuadraticForm_polarDualFamilyToAssociated
@@ -181,7 +180,7 @@ theorem associatedQuotientFamilyToToIntegralQuadraticFormPolarDual_mem
     apply
       (L.toIntegralQuadraticForm_polarDualQuotientEquivAssociated p k).symm.injective
     simpa [associatedQuotientFamilyToToIntegralQuadraticFormPolarDual,
-      quotientBasisFamilyMap, map_sum] using hxy
+      quotientBasisFamilyMap, map_sum] using! hxy
   simpa [L.toIntegralQuadraticForm_quadForm] using
     ((mem_localDualQuotientSolutionFamilies_iff.mp Y.2) x y hmap)
 
@@ -347,7 +346,7 @@ theorem toIntegralQuadraticForm_massLocalFactorAtPrime
     (p : {p : ℕ // Nat.Prime p}) :
     L.toIntegralQuadraticForm.massLocalFactorAtPrime p =
       L.massLocalFactorAtPrime p := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   exact L.toIntegralQuadraticForm_massLocalFactor p.1
 
 theorem toIntegralQuadraticForm_massLocalInverseFactorAtPrime
