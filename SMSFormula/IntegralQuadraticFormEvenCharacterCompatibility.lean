@@ -95,12 +95,12 @@ theorem toIntegralQuadraticForm_latticeOfPolarForm_evenDirichletCharacter_eq_cha
   let M := goodPrimeEvenDirichletModulus S s
   let hdiv : m ∣ M :=
     L.toIntegralQuadraticForm_evenDirichletModulus_dvd_latticeOfPolarForm s hn
-  letI : NeZero m :=
+  let : NeZero m :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos L s)⟩
-  letI : NeZero M :=
+  let : NeZero M :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos S s)⟩
-  rw [goodPrimeEvenDirichletCharacter, dif_pos hn,
-    goodPrimeEvenDirichletCharacter, dif_pos hn]
+  rw [goodPrimeEvenDirichletCharacter, dite_eq_left hn,
+    goodPrimeEvenDirichletCharacter, dite_eq_left hn]
   apply MulChar.ext
   intro u
   let v : (ZMod m)ˣ := ZMod.unitsMap hdiv u
@@ -182,9 +182,9 @@ theorem toIntegralQuadraticForm_latticeOfPolarForm_evenDirichletCharacter_apply_
   let hdiv : m ∣ M :=
     L.toIntegralQuadraticForm_evenDirichletModulus_dvd_latticeOfPolarForm s hn
   let χ := goodPrimeEvenDirichletCharacter L s
-  letI : NeZero m :=
+  let : NeZero m :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos L s)⟩
-  letI : NeZero M :=
+  let : NeZero M :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos S s)⟩
   rw [L.toIntegralQuadraticForm_latticeOfPolarForm_evenDirichletCharacter_eq_changeLevel
     s hn]
@@ -233,9 +233,9 @@ theorem toIntegralQuadraticForm_latticeOfPolarForm_evenDirichletCharacter_LSerie
   let hdiv : m ∣ M :=
     L.toIntegralQuadraticForm_evenDirichletModulus_dvd_latticeOfPolarForm s hn
   let χ := goodPrimeEvenDirichletCharacter L s
-  letI : NeZero m :=
+  let : NeZero m :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos L s)⟩
-  letI : NeZero M :=
+  let : NeZero M :=
     ⟨ne_of_gt (goodPrimeEvenDirichletModulus_pos S s)⟩
   rw [L.toIntegralQuadraticForm_latticeOfPolarForm_evenDirichletCharacter_eq_changeLevel
     s hn]
@@ -301,7 +301,7 @@ theorem toIntegralQuadraticForm_latticeOfPolarForm_evenCharacterDirichletTailFac
       goodPrimeEvenCharacterDirichletTailFactor L N s := by
   rw [goodPrimeEvenCharacterDirichletTailFactor,
     goodPrimeEvenCharacterDirichletTailFactor,
-    if_neg (Nat.ne_of_gt hs), if_neg (Nat.ne_of_gt hs)]
+    ite_eq_right (Nat.ne_of_gt hs), ite_eq_right (Nat.ne_of_gt hs)]
   exact
     L.toIntegralQuadraticForm_latticeOfPolarForm_evenDirichletTailFactorOfCharacter
       N s hn hs

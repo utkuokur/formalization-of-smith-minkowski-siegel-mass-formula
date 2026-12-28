@@ -60,7 +60,7 @@ theorem transportedOrdinaryGenusMassENNReal_eq_inv_realDifferentialMass_mul_inv_
         ((2 : ℝ≥0∞)⁻¹ *
           H.reciprocalVolumeNormalizedDifferentialTamagawaNumberENNReal
             hnpos inst hP) := by
-  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
+  let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
   simpa [transportedOrdinaryGenusMass,
     reciprocalVolumeNormalizedDifferentialTamagawaNumberENNReal] using
       H.transportedOrdinaryGenusMassENNReal_eq_inv_realDifferentialMass_mul_inv_two_mul_normalizedTamagawaNumber
@@ -140,7 +140,7 @@ theorem transportedOrdinaryGenusMassENNReal_eq_massFormulaProductSide_mul_inv_tw
       ENNReal.ofReal (H.massFormulaProductSide P) *
         ((2 : ℝ≥0∞)⁻¹ *
           H.fullAdelicDifferentialTamagawaNumberENNReal hnpos inst hP) := by
-  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
+  let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
   let L := H.latticeOfPolarForm
   let τ : ℝ≥0∞ :=
     H.fullAdelicDifferentialTamagawaNumberENNReal hnpos inst hP
@@ -203,8 +203,8 @@ theorem transportedOrdinaryGenusMass_eq_massFormulaProductSide_mul_tamagawa_ENNR
           H.fullAdelicDifferentialTamagawaNumberENNReal
             (lt_of_lt_of_le (by norm_num) hn) inst hP) := by
   have hnpos : 0 < n := lt_of_lt_of_le (by norm_num) hn
-  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
-  letI : NeZero n := ⟨Nat.ne_of_gt hnpos⟩
+  let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hnpos
+  let : NeZero n := ⟨Nat.ne_of_gt hnpos⟩
   have _hconvIntegralModel :
       PositiveDefiniteIntegralLattice.massLocalInverseProductTendsTo
         H.latticeOfPolarForm P :=

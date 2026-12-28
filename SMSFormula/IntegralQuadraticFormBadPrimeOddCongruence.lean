@@ -65,8 +65,7 @@ theorem mem_massBadPrimeSet_iff
 theorem latticeOfPolarForm_polarDeterminant_eq_two_pow_mul_polarDeterminant :
     H.latticeOfPolarForm.polarDeterminant =
       (2 : ℤ) ^ n * H.polarDeterminant := by
-  simpa [PositiveDefiniteIntegralLattice.pairingDeterminant, polarDeterminant] using
-    H.latticeOfPolarForm.polarDeterminant_eq_two_pow_mul_pairingDeterminant
+  exact H.latticeOfPolarForm.polarDeterminant_eq_two_pow_mul_pairingDeterminant
 
 /-- Inserting the dyadic prime makes the direct polar-discriminant support
 identical to the scaled integral model's bilinear-discriminant support. -/

@@ -78,7 +78,17 @@ noncomputable def
   simp
     [polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociatedSuccDyadic,
       Submodule.Quotient.equiv]
-  rfl
+
+/-- The inverse quotient equivalence on classes, in simp normal form. -/
+private theorem
+    polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociatedSuccDyadic_symm_mk
+    (k : ℕ) (x : Fin n → ℤ) :
+    (H.polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociatedSuccDyadic
+        k).symm (Submodule.Quotient.mk x) =
+      Submodule.Quotient.mk x :=
+  (LinearEquiv.symm_apply_eq _).mpr
+    (H.polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociatedSuccDyadic_mkQ
+      k x).symm
 
 /-! ## Quadratic congruence depth shift -/
 
@@ -200,7 +210,9 @@ theorem latticeOfPolarFormAssociatedSuccDyadicQuotientFamilyToPolarDual_mem
       (H.polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociatedSuccDyadic
         k).symm.injective
     simpa [latticeOfPolarFormAssociatedSuccDyadicQuotientFamilyToPolarDual,
-      PositiveDefiniteIntegralLattice.quotientBasisFamilyMap, map_sum] using hxy
+      PositiveDefiniteIntegralLattice.quotientBasisFamilyMap, map_sum,
+      polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociatedSuccDyadic_symm_mk]
+      using hxy
   exact (H.quadForm_zmod_eq_iff_latticeOfPolarForm_succ_dyadic k x y).mpr
     ((PositiveDefiniteIntegralLattice.mem_localDualQuotientSolutionFamilies_iff.mp Y.2) x y hmap)
 

@@ -80,7 +80,7 @@ theorem massLocalFactorAtPrime_eq_latticeOfPolarForm
     H.massLocalFactorAtPrime p =
       PositiveDefiniteIntegralLattice.massLocalFactorAtPrime
         H.latticeOfPolarForm p := by
-  letI : Fact (Nat.Prime p.1) := ⟨p.2⟩
+  let : Fact (Nat.Prime p.1) := ⟨p.2⟩
   exact H.massLocalFactor_eq_latticeOfPolarForm p.1
 
 theorem massLocalInverseFactorAtPrime_eq_latticeOfPolarForm

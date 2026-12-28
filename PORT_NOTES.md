@@ -871,6 +871,11 @@ Changes of Mathlib met so far, and how the library now follows them:
   term (not `simpa only [lets] using h`).  `isoEquiv ℚ (d⁻¹)` with `d : V.RationalSpecialOrthogonalGroup` takes the
   inverse in `V.specialOrthogonalMatrixGroup ℚ`: rewrite the other side, close with `congrArg … (helper V d⁻¹ x).symm`.
 
+* `convert h using 1` leaving `Submodule.toAddSubgroup (comap …)` vs `AddSubgroup.comap f …` (or `Nat.card (M ⧸ p)` vs
+  `p.toAddSubgroup.index`), where a bare `exact` times out at whnf: prove the subgroup equation by `rfl` in a `have`,
+  `rw` it, then `exact`.  `simpa … using h` with `h : a ∣ b` against `∃ c, b = a * c`: `rw [...] at h; exact h`.
+  `ext i j; simp` on `fromBlocks (fun _ _ => a) …` entries: write local blocks as `Matrix.of fun _ _ => a`.
+
 Lean 4.36 is stricter than 4.30 (most new failures):
 
 * `simp` does not unfold local `let` definitions inside proof terms, and it no longer matches simp lemmas whose

@@ -208,7 +208,18 @@ noncomputable def
   simp
     [polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociated,
       Submodule.Quotient.equiv]
-  rfl
+
+/-- The inverse quotient equivalence on classes, in simp normal form. -/
+private theorem
+    polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociated_symm_mk
+    (p k : ℕ) [Fact (Nat.Prime p)] (hp_two : p ≠ 2)
+    (x : Fin n → ℤ) :
+      (H.polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociated
+        p k hp_two).symm (Submodule.Quotient.mk x) =
+      Submodule.Quotient.mk x :=
+  (LinearEquiv.symm_apply_eq _).mpr
+    (H.polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociated_mkQ
+      p k hp_two x).symm
 
 /-! ## Direct quadratic solution families -/
 
@@ -274,7 +285,7 @@ theorem mem_polarDualQuotientSolutionFamilies_iff
         (H.quadForm y : ZMod (PositiveDefiniteIntegralLattice.primePowModulus p k : ℕ)) =
           (H.quadForm x : ZMod (PositiveDefiniteIntegralLattice.primePowModulus p k : ℕ)) := by
   classical
-  simp [polarDualQuotientSolutionFamilies]
+  simp only [polarDualQuotientSolutionFamilies, Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- The finite type of direct `Q_H` solution families. -/
 abbrev polarDualQuotientSolutionFamily
@@ -365,7 +376,9 @@ theorem latticeOfPolarFormAssociatedQuotientFamilyToPolarDual_mem
       (H.polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociated
         p k hp_two).symm.injective
     simpa [latticeOfPolarFormAssociatedQuotientFamilyToPolarDual,
-      PositiveDefiniteIntegralLattice.quotientBasisFamilyMap, map_sum] using hxy
+      PositiveDefiniteIntegralLattice.quotientBasisFamilyMap, map_sum,
+      polarDualPadicDenominatorIntegralPreimageQuotientEquivLatticeOfPolarFormAssociated_symm_mk]
+      using hxy
   exact (H.quadForm_zmod_eq_iff_latticeOfPolarForm_of_ne_two p k hp_two x y).mpr
     ((PositiveDefiniteIntegralLattice.mem_localDualQuotientSolutionFamilies_iff.mp Y.2) x y hmap)
 
