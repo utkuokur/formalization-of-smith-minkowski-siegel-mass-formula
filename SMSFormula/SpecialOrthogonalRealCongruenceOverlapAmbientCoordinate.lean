@@ -50,7 +50,7 @@ theorem specialFormPreservingSmoothRealCongruenceAmbientTransportedCoordinate_me
     (skewAdjointCongruenceForm_det_ne_zero F hdet W)
   let C := specialFormPreservingRealCongruenceContinuousMulEquiv F W
   let e := Matrix.skewAdjointRealCongruenceContinuousLinearEquiv F W
-  change x ∈ realCrossChartAmbientSource I J C.toHomeomorph at hx
+  have hx' : x ∈ realCrossChartAmbientSource I J C.toHomeomorph := hx
   change
     ((specialFormPreservingSmoothRealCongruenceChartHomeomorph
       F hF hdet W).symm
@@ -60,7 +60,7 @@ theorem specialFormPreservingSmoothRealCongruenceAmbientTransportedCoordinate_me
     specialFormPreservingSmoothRealCongruenceAmbientTransportedCoordinate,
     coe_specialFormPreservingSmoothRealCongruenceChartTargetHomeomorph_apply,
     e.symm_apply_apply]
-  exact hx.2
+  exact hx'.2
 
 /-- Pulling the transported coordinate back through tangent congruence
 recovers the original fixed-source coordinate. -/
@@ -106,7 +106,7 @@ theorem specialFormPreservingSmoothRealCongruenceAmbientTransition_ambientTransp
     (skewAdjointCongruenceForm_det_ne_zero F hdet W)
   let C := specialFormPreservingRealCongruenceContinuousMulEquiv F W
   let e := Matrix.skewAdjointRealCongruenceContinuousLinearEquiv F W
-  change x ∈ realCrossChartAmbientSource I J C.toHomeomorph at hx
+  have hx' : x ∈ realCrossChartAmbientSource I J C.toHomeomorph := hx
   rw [specialFormPreservingSmoothRealCongruenceChartAmbientTransition,
     coe_specialFormPreservingSmoothRealCongruenceChartHomeomorph_symm_apply,
     specialFormPreservingSmoothRealCongruenceAmbientTransportedCoordinate,
@@ -114,6 +114,6 @@ theorem specialFormPreservingSmoothRealCongruenceAmbientTransition_ambientTransp
     e.symm_apply_apply]
   exact
     (specialFormPreservingSmoothRealCongruenceChartSourceTransition_eq_identityChart
-      F hF hdet W x hx.1 hx.2).symm
+      F hF hdet W x hx'.1 hx'.2).symm
 
 end PositiveDefiniteIntegralLattice

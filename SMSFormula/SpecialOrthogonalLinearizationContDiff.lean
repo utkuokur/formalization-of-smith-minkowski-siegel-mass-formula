@@ -350,7 +350,7 @@ noncomputable def specialOrthogonalContDiffIdentityZeroFiberHomeomorph
 
 /-- The finite-order smooth skew-adjoint coordinate neighborhood at the
 identity. -/
-def specialOrthogonalContDiffIdentitySkewAdjointNeighborhood
+noncomputable def specialOrthogonalContDiffIdentitySkewAdjointNeighborhood
     (F : Matrix ι ι K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) (n : ℕ) :
     Set ((skewAdjointMatricesLieSubalgebra F).toSubmodule) :=
@@ -440,7 +440,7 @@ theorem contDiffOn_specialOrthogonalContDiffIdentityZeroFiberCoordinate_symm
       (symmetricSkewAdjointOperatorKerContinuousLinearEquiv
         F hF).symm.contDiff).contDiffOn
   · rintro y ⟨x, hx, rfl⟩
-    simpa using hx
+    simpa [specialOrthogonalContDiffIdentityKernelNeighborhood] using hx
 
 /-- The open identity neighborhood in the matrix-valued special-orthogonal
 carrier cut out by the finite-order smooth zero-fiber chart source. -/

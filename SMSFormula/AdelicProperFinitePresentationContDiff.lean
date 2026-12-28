@@ -459,6 +459,18 @@ theorem specialFormPreservingContDiffChartedSpace_atlas
             F hF hdet hchar m g :=
   rfl
 
+/-- An explicit charted space on the special subgroup, read with the operator-norm topology of
+the skew-adjoint model space (the topology of `modelWithCornersSelf`).  The two topologies agree
+by definition, but instance search does not unfold the matrix topology. -/
+local instance specialFormPreservingContDiffChartedSpace_normedModel
+    (F : Matrix (Fin n) (Fin n) K)
+    [h : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+      (specialFormPreservingMatrixSubgroup F)] :
+    @ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+      (@NormedAddCommGroup.toSeminormedAddCommGroup _ _).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      (specialFormPreservingMatrixSubgroup F) _ :=
+  h
+
 /-- A finite-order translated chart is the finite-order identity chart after
 translating its argument back to the identity. -/
 theorem
@@ -616,7 +628,7 @@ theorem contDiffOn_specialFormPreservingContDiffSkewAdjointTransition
   have hfwd : ContDiff K m forwardCoord := by
     exact e.contDiff.comp (contDiff_snd.comp hchart)
   have hcomp : ContDiffOn K m (fun y ↦ forwardCoord (c * invCoord y)) s := by
-    simpa only [Function.comp_apply] using hfwd.comp_contDiffOn hshift
+    exact hfwd.comp_contDiffOn hshift
   apply hcomp.congr
   intro y hy
   change y ∈ (specialFormPreservingContDiffSkewAdjointTransition
@@ -682,13 +694,12 @@ theorem specialFormPreservingContDiffSkewAdjointTransition_mem_contDiffGroupoid
       contDiffGroupoid m
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra F).toSubmodule) := by
-  rw [contDiffGroupoid, mem_groupoid_of_pregroupoid]
-  constructor
-  · simpa [contDiffPregroupoid] using
+  refine mem_groupoid_of_pregroupoid.2 ⟨?_, ?_⟩
+  · simpa [contDiffPregroupoid] using!
       contDiffOn_specialFormPreservingContDiffSkewAdjointTransition
         F hF hdet hchar m g h
   · simpa [contDiffPregroupoid,
-      specialFormPreservingContDiffSkewAdjointTransition] using
+      specialFormPreservingContDiffSkewAdjointTransition] using!
       contDiffOn_specialFormPreservingContDiffSkewAdjointTransition
         F hF hdet hchar m h g
 
@@ -720,8 +731,7 @@ theorem specialFormPreservingContDiffChartedSpace_compatible
 
 /-- The explicit finite-order charted space carries the corresponding smooth
 structure groupoid. This is a parameterized value, not a registered instance. -/
-@[implicit_reducible]
-noncomputable def specialFormPreservingContDiffHasGroupoid
+theorem specialFormPreservingContDiffHasGroupoid
     (F : Matrix (Fin n) (Fin n) K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) (m : ℕ) :
     @HasGroupoid
@@ -731,7 +741,7 @@ noncomputable def specialFormPreservingContDiffHasGroupoid
       (contDiffGroupoid m
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra F).toSubmodule)) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingContDiffChartedSpace F hF hdet hchar m
   refine { compatible := ?_ }
@@ -741,8 +751,7 @@ noncomputable def specialFormPreservingContDiffHasGroupoid
 
 /-- The explicit finite-order chart and groupoid values define a finite-order
 real/complex manifold value. This is not a registered instance. -/
-@[implicit_reducible]
-noncomputable def specialFormPreservingContDiffIsManifold
+theorem specialFormPreservingContDiffIsManifold
     (F : Matrix (Fin n) (Fin n) K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) (m : ℕ) :
     @IsManifold K _
@@ -752,7 +761,7 @@ noncomputable def specialFormPreservingContDiffIsManifold
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       m (specialFormPreservingMatrixSubgroup F) _
       (specialFormPreservingContDiffChartedSpace F hF hdet hchar m) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingContDiffChartedSpace F hF hdet hchar m
   let gr := specialFormPreservingContDiffHasGroupoid F hF hdet hchar m
@@ -763,13 +772,12 @@ continuously linearly equivalent to the skew-adjoint matrix submodule. -/
 noncomputable def specialFormPreservingContDiffIdentityTangentEquiv
     (F : Matrix (Fin n) (Fin n) K) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (hchar : ringChar K ≠ 2) :
-    @TangentSpace K _
-        (skewAdjointMatricesLieSubalgebra F).toSubmodule _ _
-        (skewAdjointMatricesLieSubalgebra F).toSubmodule _
+    letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+        (specialFormPreservingMatrixSubgroup F) :=
+      specialFormPreservingContDiffChartedSpace F hF hdet hchar 1
+    TangentSpace
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra F).toSubmodule)
-        (specialFormPreservingMatrixSubgroup F) _
-        (specialFormPreservingContDiffChartedSpace F hF hdet hchar 1)
         (1 : specialFormPreservingMatrixSubgroup F) ≃L[K]
       (skewAdjointMatricesLieSubalgebra F).toSubmodule := by
   letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
@@ -850,10 +858,10 @@ theorem specialFormPreservingSmoothLeftMulTangentEquiv_model
           F hF hdet hchar x).symm.toContinuousLinearMap) =
       ContinuousLinearMap.id K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingSmoothChartedSpace F hF hdet hchar
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup F) :=
@@ -867,8 +875,7 @@ theorem specialFormPreservingSmoothLeftMulTangentEquiv_model
       ContinuousLinearMap.id K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule
   apply HasMFDerivAt.mfderiv
-  rw [HasMFDerivAt]
-  constructor
+  refine ⟨?_, ?_⟩
   · fun_prop
   · let A :=
       specialFormPreservingSmoothTranslatedSkewAdjointOpenPartialHomeomorph
@@ -876,20 +883,18 @@ theorem specialFormPreservingSmoothLeftMulTangentEquiv_model
     have hsource_x : x ∈ (A x).source :=
       self_mem_specialFormPreservingSmoothTranslatedSkewAdjointOpenPartialHomeomorph_source
         F hF hdet hchar x
-    rw [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm]
-    simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
-      Set.range_id]
-    simp only [specialFormPreservingSmoothChartedSpace_chartAt]
     apply (hasFDerivAt_id _).hasFDerivWithinAt.congr_of_eventuallyEq
-    · rw [nhdsWithin_univ]
+    · rw [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm]
+      simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+        Set.range_id]
+      rw [nhdsWithin_univ]
       filter_upwards [(A x).open_target.mem_nhds ((A x).map_source hsource_x)]
         with y hy
-      simp only [Function.comp_apply, id_eq]
       exact specialFormPreservingSmooth_left_mul_coordinate
         F hF hdet hchar a x y hy
-    · simp only [Function.comp_apply, id_eq, extChartAt_coe,
-        modelWithCornersSelf_coe,
-        specialFormPreservingSmoothChartedSpace_chartAt]
+    · rw [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm]
+      simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+        Function.comp_apply, id_eq]
       exact specialFormPreservingSmooth_left_mul_coordinate
         F hF hdet hchar a x ((A x) x) ((A x).map_source hsource_x)
 
@@ -949,10 +954,10 @@ theorem contMDiffAt_specialFormPreservingContDiff_left_mul
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       1 (fun y ↦ a * y) x := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingContDiffChartedSpace F hF hdet hchar 1
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule) 1
       (specialFormPreservingMatrixSubgroup F) :=
@@ -971,13 +976,14 @@ theorem contMDiffAt_specialFormPreservingContDiff_left_mul
   have hsource_ax : a * x ∈ (A (a * x)).source :=
     self_mem_specialFormPreservingContDiffTranslatedSkewAdjointOpenPartialHomeomorph_source
       F hF hdet hchar 1 (a * x)
-  rw [contMDiffAt_iff_of_mem_source hsource_x hsource_ax]
-  constructor
+  refine (contMDiffAt_iff_of_mem_source
+    (I := modelWithCornersSelf K (skewAdjointMatricesLieSubalgebra F).toSubmodule)
+    (I' := modelWithCornersSelf K (skewAdjointMatricesLieSubalgebra F).toSubmodule)
+    (n := 1) hsource_x hsource_ax).2 ⟨?_, ?_⟩
   · fun_prop
   · rw [extChartAt_coe, extChartAt_coe_symm]
     simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
       Set.range_id]
-    simp only [specialFormPreservingContDiffChartedSpace_chartAt]
     apply contDiffAt_id.contDiffWithinAt.congr_of_eventuallyEq
     · rw [nhdsWithin_univ]
       filter_upwards [(A x).open_target.mem_nhds ((A x).map_source hsource_x)]
@@ -1009,10 +1015,10 @@ theorem hasMFDerivAt_specialFormPreservingContDiff_left_mul
       (fun y ↦ a * y) x
       (ContinuousLinearMap.id K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingContDiffChartedSpace F hF hdet hchar 1
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule) 1
       (specialFormPreservingMatrixSubgroup F) :=
@@ -1030,23 +1036,20 @@ theorem hasMFDerivAt_specialFormPreservingContDiff_left_mul
   have hsource_x : x ∈ (A x).source :=
     self_mem_specialFormPreservingContDiffTranslatedSkewAdjointOpenPartialHomeomorph_source
       F hF hdet hchar 1 x
-  rw [HasMFDerivAt]
-  constructor
+  refine ⟨?_, ?_⟩
   · fun_prop
-  · rw [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm]
-    simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
-      Set.range_id]
-    simp only [specialFormPreservingContDiffChartedSpace_chartAt]
-    apply (hasFDerivAt_id _).hasFDerivWithinAt.congr_of_eventuallyEq
-    · rw [nhdsWithin_univ]
+  · apply (hasFDerivAt_id _).hasFDerivWithinAt.congr_of_eventuallyEq
+    · rw [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm]
+      simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+        Set.range_id]
+      rw [nhdsWithin_univ]
       filter_upwards [(A x).open_target.mem_nhds ((A x).map_source hsource_x)]
         with y hy
-      simp only [Function.comp_apply, id_eq]
       exact specialFormPreservingContDiff_left_mul_coordinate_at
         F hF hdet hchar 1 a x y hy
-    · simp only [Function.comp_apply, id_eq, extChartAt_coe,
-        modelWithCornersSelf_coe,
-        specialFormPreservingContDiffChartedSpace_chartAt]
+    · rw [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm]
+      simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+        Function.comp_apply, id_eq]
       exact specialFormPreservingContDiff_left_mul_coordinate_at
         F hF hdet hchar 1 a x ((A x) x) ((A x).map_source hsource_x)
 
@@ -1072,10 +1075,10 @@ theorem mfderiv_specialFormPreservingContDiff_left_mul
       (fun y ↦ a * y) x =
         ContinuousLinearMap.id K
           (skewAdjointMatricesLieSubalgebra F).toSubmodule := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingContDiffChartedSpace F hF hdet hchar 1
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule) 1
       (specialFormPreservingMatrixSubgroup F) :=
@@ -1111,10 +1114,10 @@ theorem contMDiff_specialFormPreservingContDiff_left_mul
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule)
       1 (fun y ↦ a * y) := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingContDiffChartedSpace F hF hdet hchar 1
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule) 1
       (specialFormPreservingMatrixSubgroup F) :=
@@ -1244,10 +1247,10 @@ theorem specialFormPreservingContDiffLeftMulTangentEquiv_model
           F hF hdet hchar x).symm.toContinuousLinearMap) =
       ContinuousLinearMap.id K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule := by
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra F).toSubmodule
       (specialFormPreservingMatrixSubgroup F) :=
     specialFormPreservingContDiffChartedSpace F hF hdet hchar 1
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra F).toSubmodule) 1
       (specialFormPreservingMatrixSubgroup F) :=
@@ -1282,19 +1285,18 @@ tangent space at a supplied point of the explicit order-one manifold. -/
 noncomputable def specialFormPreservingContDiffDetFormAt
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (x : specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ K))) :
-    @TangentSpace K _
+    letI : ChartedSpace
         (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _ _
-        (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _
+          (F.map (algebraMap ℚ K))).toSubmodule
+        (specialFormPreservingMatrixSubgroup
+          (F.map (algebraMap ℚ K))) :=
+      specialFormPreservingContDiffChartedSpace
+        (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
+        (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two 1
+    TangentSpace
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra
             (F.map (algebraMap ℚ K))).toSubmodule)
-        (specialFormPreservingMatrixSubgroup
-          (F.map (algebraMap ℚ K))) _
-        (specialFormPreservingContDiffChartedSpace
-          (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
-          (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two 1)
         x [⋀^Fin (Module.finrank ℚ
           (skewAdjointMatricesLieSubalgebra F))]→ₗ[K] K := by
   exact (Matrix.skewAdjointScalarExtensionDetForm (K := K) F).compLinearMap
@@ -1308,19 +1310,18 @@ form on the tangent model at a supplied point. -/
 noncomputable def specialFormPreservingContDiffContinuousDetFormAt
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (x : specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ K))) :
-    @TangentSpace K _
+    letI : ChartedSpace
         (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _ _
-        (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _
+          (F.map (algebraMap ℚ K))).toSubmodule
+        (specialFormPreservingMatrixSubgroup
+          (F.map (algebraMap ℚ K))) :=
+      specialFormPreservingContDiffChartedSpace
+        (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
+        (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two 1
+    TangentSpace
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra
             (F.map (algebraMap ℚ K))).toSubmodule)
-        (specialFormPreservingMatrixSubgroup
-          (F.map (algebraMap ℚ K))) _
-        (specialFormPreservingContDiffChartedSpace
-          (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
-          (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two 1)
         x [⋀^Fin (Module.finrank ℚ
           (skewAdjointMatricesLieSubalgebra F))]→L[K] K := by
   exact
@@ -1335,19 +1336,18 @@ form on the common smooth tangent model at a supplied point. -/
 noncomputable def specialFormPreservingSmoothContinuousDetFormAt
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (x : specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ K))) :
-    @TangentSpace K _
+    letI : ChartedSpace
         (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _ _
-        (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _
+          (F.map (algebraMap ℚ K))).toSubmodule
+        (specialFormPreservingMatrixSubgroup
+          (F.map (algebraMap ℚ K))) :=
+      specialFormPreservingSmoothChartedSpace
+        (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
+        (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two
+    TangentSpace
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra
             (F.map (algebraMap ℚ K))).toSubmodule)
-        (specialFormPreservingMatrixSubgroup
-          (F.map (algebraMap ℚ K))) _
-        (specialFormPreservingSmoothChartedSpace
-          (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
-          (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two)
         x [⋀^Fin (Module.finrank ℚ
           (skewAdjointMatricesLieSubalgebra F))]→L[K] K := by
   exact
@@ -1392,10 +1392,10 @@ theorem specialFormPreservingSmoothContinuousDetFormAt_left_invariant
   let hFK : FK.IsSymm := isSymm_map_algebraMap (K := K) F hF
   let hdetK : FK.det ≠ 0 := det_map_algebraMap_ne_zero (K := K) F hdet
   let hchar := rclike_ringChar_ne_two (K := K)
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
       (specialFormPreservingMatrixSubgroup FK) :=
     specialFormPreservingSmoothChartedSpace FK hFK hdetK hchar
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra FK).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup FK) :=
@@ -1429,21 +1429,20 @@ smooth tangent model at a supplied point. -/
 noncomputable def specialFormPreservingSmoothTangentFinBasis
     (F : Matrix (Fin n) (Fin n) ℚ) (hF : F.IsSymm) (hdet : F.det ≠ 0)
     (x : specialFormPreservingMatrixSubgroup (F.map (algebraMap ℚ K))) :
+    letI : ChartedSpace
+        (skewAdjointMatricesLieSubalgebra
+          (F.map (algebraMap ℚ K))).toSubmodule
+        (specialFormPreservingMatrixSubgroup
+          (F.map (algebraMap ℚ K))) :=
+      specialFormPreservingSmoothChartedSpace
+        (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
+        (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two
     Module.Basis
       (Fin (Module.finrank ℚ (skewAdjointMatricesLieSubalgebra F))) K
-      (@TangentSpace K _
-        (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _ _
-        (skewAdjointMatricesLieSubalgebra
-          (F.map (algebraMap ℚ K))).toSubmodule _
+      (TangentSpace
         (modelWithCornersSelf K
           (skewAdjointMatricesLieSubalgebra
             (F.map (algebraMap ℚ K))).toSubmodule)
-        (specialFormPreservingMatrixSubgroup
-          (F.map (algebraMap ℚ K))) _
-        (specialFormPreservingSmoothChartedSpace
-          (F.map (algebraMap ℚ K)) (isSymm_map_algebraMap F hF)
-          (det_map_algebraMap_ne_zero F hdet) rclike_ringChar_ne_two)
         x) :=
   (Matrix.skewAdjointScalarExtensionFinBasis (K := K) F).map
     (specialFormPreservingSmoothTangentModelEquiv
@@ -1519,10 +1518,10 @@ theorem specialFormPreservingSmoothTangentFinBasis_left_invariant
   let hFK : FK.IsSymm := isSymm_map_algebraMap (K := K) F hF
   let hdetK : FK.det ≠ 0 := det_map_algebraMap_ne_zero (K := K) F hdet
   let hchar := rclike_ringChar_ne_two (K := K)
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
       (specialFormPreservingMatrixSubgroup FK) :=
     specialFormPreservingSmoothChartedSpace FK hFK hdetK hchar
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra FK).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup FK) :=
@@ -1575,10 +1574,10 @@ theorem specialFormPreservingSmoothLeftMulTangentEquiv_toMatrix_eq_one
   let hFK : FK.IsSymm := isSymm_map_algebraMap (K := K) F hF
   let hdetK : FK.det ≠ 0 := det_map_algebraMap_ne_zero (K := K) F hdet
   let hchar := rclike_ringChar_ne_two (K := K)
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
       (specialFormPreservingMatrixSubgroup FK) :=
     specialFormPreservingSmoothChartedSpace FK hFK hdetK hchar
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra FK).toSubmodule)
       (∞ : WithTop ℕ∞) (specialFormPreservingMatrixSubgroup FK) :=
@@ -1722,10 +1721,10 @@ theorem specialFormPreservingContDiffDetFormAt_left_invariant
   let hFK : FK.IsSymm := isSymm_map_algebraMap (K := K) F hF
   let hdetK : FK.det ≠ 0 := det_map_algebraMap_ne_zero (K := K) F hdet
   let hchar := rclike_ringChar_ne_two (K := K)
-  letI : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
+  let : ChartedSpace (skewAdjointMatricesLieSubalgebra FK).toSubmodule
       (specialFormPreservingMatrixSubgroup FK) :=
     specialFormPreservingContDiffChartedSpace FK hFK hdetK hchar 1
-  letI : IsManifold
+  let : IsManifold
       (modelWithCornersSelf K
         (skewAdjointMatricesLieSubalgebra FK).toSubmodule) 1
       (specialFormPreservingMatrixSubgroup FK) :=

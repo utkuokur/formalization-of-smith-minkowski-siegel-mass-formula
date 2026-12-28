@@ -58,7 +58,7 @@ theorem map_withDensity_abs_det_fderiv_specialFormPreservingSmoothRealCongruence
   let Ψ :=
     specialFormPreservingSmoothRealCongruenceChartSourceTransition
       F hF hdet W
-  letI : Measure.IsAddHaarMeasure μ :=
+  let : Measure.IsAddHaarMeasure μ :=
     Matrix.skewAdjointRealCoordinateDetMeasure_isAddHaarMeasure F 0
   have hderiv : ∀ x ∈ U,
       HasFDerivWithinAt Ψ (fderiv ℝ Ψ x) U x := by
@@ -81,6 +81,7 @@ theorem map_withDensity_abs_det_fderiv_specialFormPreservingSmoothRealCongruence
   have himage : Ψ '' U = V :=
     image_specialFormPreservingSmoothRealCongruenceAmbientSourceOverlapSet
       F hF hdet W
-  simpa [μ, U, V, Ψ, himage] using hmap
+  rw [himage] at hmap
+  exact hmap
 
 end PositiveDefiniteIntegralLattice

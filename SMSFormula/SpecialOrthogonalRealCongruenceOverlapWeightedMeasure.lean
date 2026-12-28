@@ -77,7 +77,7 @@ theorem measurable_specialFormPreservingSmoothRealCongruenceAmbientMeasurableTra
     Measurable
       (specialFormPreservingSmoothRealCongruenceAmbientMeasurableTransition
         F hF hdet W) := by
-  letI : OpensMeasurableSpace
+  let : OpensMeasurableSpace
       (specialFormPreservingSmoothRealCongruenceAmbientSourceOverlapSet F hF hdet W) :=
     @Subtype.opensMeasurableSpace
       (skewAdjointMatricesLieSubalgebra
@@ -99,7 +99,7 @@ theorem measurable_specialFormPreservingSmoothRealCongruenceAmbientMeasurableTra
         specialFormPreservingSmoothRealCongruenceChartSourceTransition
           F hF hdet W x.1) :=
     ((contDiffOn_specialFormPreservingSmoothRealCongruenceChartSourceTransition
-      F hF hdet W).continuousOn.mono fun _ hx => hx.1).restrict
+      F hF hdet W).continuousOn.mono fun _ hx => by exact hx.1).domRestrict
   exact hcontinuous.measurable
 
 /-- The absolute Frechet Jacobian is continuous on the exact ambient source. -/

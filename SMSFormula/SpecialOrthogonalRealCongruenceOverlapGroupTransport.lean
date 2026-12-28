@@ -142,10 +142,10 @@ theorem coe_specialFormPreservingSmoothRealCongruenceAmbientSourceToStandardTarg
     (realCrossChartAmbientSourceToTargetRange I J C.toHomeomorph x).1 =
       e (specialFormPreservingSmoothRealCongruenceChartSourceTransition
         F hF hdet W x.1)
-  rw [coe_realCrossChartAmbientSourceToTargetRange]
-  exact congrArg e
-    (specialFormPreservingSmoothRealCongruenceChartSourceTransition_eq_crossChart
-      F hF hdet W x.1 x.2).symm
+  exact (coe_realCrossChartAmbientSourceToTargetRange I J C.toHomeomorph e x).trans
+    (congrArg e
+      (specialFormPreservingSmoothRealCongruenceChartSourceTransition_eq_crossChart
+        F hF hdet W x.1 x.2).symm)
 
 /-- The weighted source ambient measure pulled back to its exact overlap
 subtype. -/
@@ -321,7 +321,7 @@ theorem map_specialFormPreservingSmoothRealCongruenceAmbientSourceToStandardTarg
     _ = c • Measure.map Subtype.val μt := by
       rw [map_specialFormPreservingSmoothRealCongruenceAmbientStandardTargetOverlapMeasure]
     _ = Measure.map Subtype.val (c • μt) := by
-      rw [Measure.map_smul]
+      rw [Measure.map_smul _ measurable_subtype_coe.aemeasurable]
 
 /-- The local measure on the common group overlap induced by transported
 source coordinates. -/
@@ -369,9 +369,6 @@ theorem specialFormPreservingSmoothRealCongruenceTransportedGroupOverlapMeasure_
   let R :=
     specialFormPreservingSmoothRealCongruenceAmbientStandardTargetOverlapToGroup
       F hF hdet W
-  let K :=
-    specialFormPreservingSmoothRealCongruenceAmbientSourceToStandardTarget
-      F hF hdet W
   let μs :=
     specialFormPreservingSmoothRealCongruenceAmbientSourceOverlapMeasure
       F hF hdet W
@@ -383,8 +380,8 @@ theorem specialFormPreservingSmoothRealCongruenceTransportedGroupOverlapMeasure_
   change Measure.map S μs = c • Measure.map R μt
   apply map_left_eq_smul_map_right_of_map_trans_symm
     S.toMeasurableEquiv R.toMeasurableEquiv μs μt c
-  simpa only [S, R, K] using
-      map_specialFormPreservingSmoothRealCongruenceAmbientSourceToStandardTarget
-        F hF hdet W
+  exact
+    map_specialFormPreservingSmoothRealCongruenceAmbientSourceToStandardTarget
+      F hF hdet W
 
 end PositiveDefiniteIntegralLattice

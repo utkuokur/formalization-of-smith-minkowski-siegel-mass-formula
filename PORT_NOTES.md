@@ -883,6 +883,12 @@ Changes of Mathlib met so far, and how the library now follows them:
   `simp only [myDef, mk.injEq]` does nothing when a Prop field of `myDef … where` is an anonymous constructor for a
   def-Prop (`Even` as `⟨r, h⟩`): `exact (mk.injEq _ _ …).mpr h`.  `simpa using (Equiv.sum_comp e.toEquiv f).symm` for
   `e : _ ≃+ _` failing with identically printed types: `using!`.
+* `change … at h` retypes `h` in place, also where `h` is an argument of a def in the goal, and a later `rw [thatDef]`
+  fails ("Failed to rewrite using equation theorems"): `have h' : <unfolded> := h` instead.  An explicit
+  `@TangentSpace … _ (modelWithCornersSelf K E) M _ cs x` on a matrix submodule has no tangent-space instances (subtype
+  vs norm topology): `letI : ChartedSpace E M := cs; TangentSpace (modelWithCornersSelf K E) x` with the norm-topology
+  bridge instance.  `HasMFDerivAt` unfolds to `tangentSpaceCastModel … ∘L f' ∘L ….symm`: `refine ⟨?_, ?_⟩`, apply
+  `HasFDerivWithinAt.congr_of_eventuallyEq` first, then rewrite in the side goals.
 
 Lean 4.36 is stricter than 4.30 (most new failures):
 
@@ -920,7 +926,8 @@ uses `.coeff`); those of the clean-up (omitted unused instance arguments, Prop `
 `[IsAddLeftInvariant]` next to `[IsAddHaarMeasure]` removed, two `@[simp]` removed from lambda-headed lemmas,
 `CartanMatrix.E₈` written `CartanMatrix.E 8`, also in Challenge.lean, same matrix; explicit `.toAlgHom` in two
 statements; `QuadraticMap.polarMatrix_toQuadraticMap'` states its claim with `Matrix.toQuadraticForm'`, the new
-name of the same map); of the option removal: a type ascription on one right-hand side
+name of the same map; in `AdelicProperFinitePresentationContDiff` (used by no other file) two Prop defs became theorems and five
+tangent-space types are written `letI : ChartedSpace E M := cs; TangentSpace (modelWithCornersSelf K E) x`, same meaning); of the option removal: a type ascription on one right-hand side
 (`blockFiniteExceptionalOverlapToExceptionalProduct_apply`, reads the same), two public helper theorems
 (`real/padicCliffordSpinCandidateIdentityChartTargetMeasure_sigmaFinite`) and private helpers.
 

@@ -71,7 +71,7 @@ theorem specialFormPreservingRealCongruenceFiniteTransportedOverlapMass_eq_smul
         (specialFormPreservingRealCongruenceFiniteCommonOverlapSet
           F hF hdet W)
     at h
-  simpa only [Measure.smul_apply, ENNReal.smul_def,
+  simpa only [smul_apply, ENNReal.smul_def, smul_eq_mul,
     specialFormPreservingRealCongruenceFiniteStandardOverlapMass] using h
 
 end PositiveDefiniteIntegralLattice
