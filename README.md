@@ -1,6 +1,6 @@
 # Formalization of the Smith–Minkowski–Siegel mass formula
 
-> This fork ports the library of
+> Port to Lean 4.36 by Utku Okur. This fork ports Chul-hee Lee's library
 > [chlee-0/formalization-of-smith-minkowski-siegel-mass-formula](https://github.com/chlee-0/formalization-of-smith-minkowski-siegel-mass-formula)
 > (commit `68f9dd1`, Lean 4.30) to Lean 4.36.0 and Mathlib v4.36.0: no
 > compatibility layer, no `set_option` lines, and `lake build` without warnings,
