@@ -190,5 +190,4 @@ rank, with applications to such lattices.
 
 ## License
 
-Apache License 2.0; see [`LICENSE`](LICENSE). Citation metadata is in
-[`CITATION.cff`](CITATION.cff).
+Apache License 2.0; see [`LICENSE`](LICENSE).
